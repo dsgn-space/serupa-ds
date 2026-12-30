@@ -757,7 +757,9 @@ t('/health: the numbers are drawn with the page', !/Loading the health numbers/.
         await new Promise((r) => requestAnimationFrame(() => setTimeout(r, 100)));
         const e = /** @type {HTMLElement} */ (document.querySelector('[data-site-frame]'));
         return e.innerText + /** @type {HTMLInputElement[]} */ ([...e.querySelectorAll('input, textarea')]).filter((x) => x.checkVisibility()).map((x) => `${x.placeholder} ${x.value}`).join(' ');
-      });
+      // Without the marks no one sees (U+200E, the isolates around a name): Arabic's "72‎%‎" is "72%", as a reader
+      // sees it, and as Firefox's innerText gives it, which leaves them out where Chromium's keeps them.
+      }).then((text) => text.replace(/\p{Cf}/gu, ''));
     };
     const same = await seen('en').then(async (en) => en === await seen('ar')).catch((e) => String(e.message).split('\n')[0]);
     if (same) still.push(`${p.component} (${p.languages})${same === true ? '' : `: ${same}`}`);

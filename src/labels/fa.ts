@@ -11,7 +11,7 @@ import { bidi } from '../internal/bidi';
 export const locale = 'fa';
 
 const iso = (s: string) => bidi(s, 'rtl');
-const n = (x: number) => new Intl.NumberFormat('fa').format(x);
+const n = (x: number) => new Intl.NumberFormat('fa', { numberingSystem: 'arabext' }).format(x);
 // A value the page wrote (an input's min, max or step), in Persian digits.
 const digits = (s: string | undefined) => String(s ?? '').replace(/\d/g, (d) => '۰۱۲۳۴۵۶۷۸۹'[Number(d)]!);
 const HUES: Record<string, string> = { red: 'قرمز', orange: 'نارنجی', yellow: 'زرد', green: 'سبز', teal: 'سبزآبی', blue: 'آبی', purple: 'بنفش', pink: 'صورتی', brown: 'قهوه‌ای', gray: 'خاکستری', black: 'سیاه', white: 'سفید' };

@@ -1,4 +1,4 @@
-import { latinDigits } from './digits';
+import { latinDigits, withDigits } from './digits';
 
 // Numbers as people type them in their locale: "1.500,25" in id-ID and de-DE, "1,500.25" in en-US, "1 500,25" in fr.
 
@@ -104,6 +104,6 @@ const shown = new Map<string, Intl.NumberFormat>();
 export function displayNumber(n: number, locale?: string, options?: Intl.NumberFormatOptions): string {
   const key = (locale || '') + '|' + (options ? JSON.stringify(options) : '');
   let f = shown.get(key);
-  if (!f) shown.set(key, f = new Intl.NumberFormat(locale, options));
+  if (!f) shown.set(key, f = new Intl.NumberFormat(locale, withDigits(locale, options)));
   return formatSign(f, n);
 }

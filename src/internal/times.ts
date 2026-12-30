@@ -1,4 +1,4 @@
-import { latinDigits } from './digits';
+import { latinDigits, withDigits } from './digits';
 
 // Times of day as minutes since midnight, written "HH:mm" for forms and APIs.
 
@@ -28,7 +28,7 @@ export function formatTime(n: number, locale?: string, hour12?: boolean): string
   const h12 = hour12 ?? uses12h(locale);
   const key = (locale || '') + '|' + h12;
   let f = formats.get(key);
-  if (!f) formats.set(key, f = new Intl.DateTimeFormat(locale, { hour: h12 ? 'numeric' : '2-digit', minute: '2-digit', hour12: h12 }));
+  if (!f) formats.set(key, f = new Intl.DateTimeFormat(locale, withDigits(locale, { hour: h12 ? 'numeric' : '2-digit', minute: '2-digit', hour12: h12 })));
   return f.format(new Date(2000, 0, 1, Math.floor(n / 60), n % 60));
 }
 // module state: a cache by locale and hour cycle.

@@ -23,6 +23,7 @@ import { en as DatePickerWords } from '../DatePicker/labels';
 import { windowBlur } from '../../internal/focus';
 import { warnOnce } from '../../internal/warn';
 import { holdDelay, holdRepeat } from '../../internal/timing';
+import { ownDigits } from '../../internal/digits';
 // This component's words and the ones it shares with DatePicker.
 const words = /* @__PURE__ */ Object.assign({}, NumberInputWords, DatePickerWords);
 
@@ -117,7 +118,7 @@ function NumberInputRender({ ref, ...props }: NumberInputProps & React.RefAttrib
   // Strings made with String(), which the compiler knows can't change later, so the memos below keep their deps.
   const digits = String(props.numberingSystem || formatOptions?.numberingSystem || '');
   const shownOptions = React.useMemo((): Intl.NumberFormatOptions => ({ ...(keyed(optionsKey) || { useGrouping: false, maximumFractionDigits: 20 }),
-    numberingSystem: digits || new Intl.NumberFormat(locale).resolvedOptions().numberingSystem }), [locale, optionsKey, digits]);
+    numberingSystem: digits || ownDigits(locale) || new Intl.NumberFormat(locale).resolvedOptions().numberingSystem }), [locale, optionsKey, digits]);
   const show = (v: number | null) => (v == null ? '' : formatNumber(v, locale, shownOptions));
   // A value is taken as it's shown (GR47): one with more decimals than the format writes (19.995 as US$20,00) is the
   // number shown, so the form sends what people see, and leaving the field without an edit changes nothing.

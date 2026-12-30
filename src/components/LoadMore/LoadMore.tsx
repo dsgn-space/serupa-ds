@@ -7,6 +7,7 @@ import { useLocale, useSettings } from '../../internal/provider';
 import { announce } from '../../internal/announce';
 import { Button } from '../Button/Button';
 import { en as words } from './labels';
+import { withDigits } from '../../internal/digits';
 
 export interface LoadMoreProps extends React.HTMLAttributes<HTMLDivElement> {
   /** Loads the next page. Return a promise: the button shows loading and takes no second press until it settles. */
@@ -43,7 +44,7 @@ function LoadMoreRender({ ref, onLoadMore, hasMore: more, loading, count: countI
   const hadFocus = React.useRef(false);
   // A load from the focused button, with the count it started at: keep the button in view once it lands (GR2).
   const follow = React.useRef<{ from: number | undefined } | null>(null);
-  const num = (n: number) => n.toLocaleString(locale);
+  const num = (n: number) => n.toLocaleString(locale, withDigits(locale));
 
   // A second press before React shows the first as busy (two clicks in one frame) loads nothing more.
   const inFlight = React.useRef(false);
@@ -68,7 +69,7 @@ function LoadMoreRender({ ref, onLoadMore, hasMore: more, loading, count: countI
     const was = before.current;
     before.current = count;
     if (count == null || was == null || count <= was) return;
-    const { labels: l, total: all, locale: at } = latest.current, n = (x: number) => x.toLocaleString(at);
+    const { labels: l, total: all, locale: at } = latest.current, n = (x: number) => x.toLocaleString(at, withDigits(at));
     const added = l.loadedMore(n(count - was));
     announce(all != null ? added + '. ' + l.showingOf(n(count), n(all)) + '.' : added);
   }, [count]);

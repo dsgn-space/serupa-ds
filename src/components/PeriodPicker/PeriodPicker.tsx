@@ -21,6 +21,7 @@ import { useControllable } from '../../internal/controllable';
 import { useRequired } from '../../internal/required';
 import { useOpenState, type OpenChangeDetails, type OpenChangeReason } from '../../internal/openChange';
 import { gridKey, periodCell } from '../../internal/gridKeys';
+import { withDigits } from '../../internal/digits';
 
 /** What a PeriodPicker chooses: a month, a quarter or a year. */
 export type PeriodUnit = 'month' | 'quarter' | 'year';
@@ -152,9 +153,9 @@ function PeriodPickerRender({ ref, ...props }: PeriodPickerProps & React.RefAttr
   // The words: "November 2026", "Q4 2026", "2026", in the locale's names and digits, of the Gregorian calendar the
   // value is in (fa-IR, ar-SA and th-TH would otherwise name another calendar's months and years).
   const fmt = React.useMemo(() => ({
-    year: new Intl.DateTimeFormat(locale, { calendar: 'gregory', year: 'numeric' }),
-    short: new Intl.DateTimeFormat(locale, { calendar: 'gregory', month: 'short' }),
-    long: new Intl.DateTimeFormat(locale, { calendar: 'gregory', month: 'long', year: 'numeric' }),
+    year: new Intl.DateTimeFormat(locale, withDigits(locale, { calendar: 'gregory', year: 'numeric' })),
+    short: new Intl.DateTimeFormat(locale, withDigits(locale, { calendar: 'gregory', month: 'short' })),
+    long: new Intl.DateTimeFormat(locale, withDigits(locale, { calendar: 'gregory', month: 'long', year: 'numeric' })),
   }), [locale]);
   const yearText = (y: number) => { const d = new Date(2000, 6, 1); d.setFullYear(y); return fmt.year.format(d); };
   const name = (n: number) => {

@@ -9,7 +9,7 @@ import type { SerupaLabels } from '../internal/labels';
 /** The locale the words are written for. */
 export const locale = 'bn';
 
-const n = (x: number) => new Intl.NumberFormat('bn').format(x);
+const n = (x: number) => new Intl.NumberFormat('bn', { numberingSystem: 'beng' }).format(x);
 /** A count of things: "১টি ফাইল", "৫টি ফাইল". */
 const c = (x: number, noun: string) => n(x) + 'টি ' + noun;
 const HUES: Record<string, string> = { red: 'লাল', orange: 'কমলা', yellow: 'হলুদ', green: 'সবুজ', teal: 'নীলাভ সবুজ', blue: 'নীল', purple: 'বেগুনি', pink: 'গোলাপি', brown: 'বাদামি', gray: 'ধূসর', black: 'কালো', white: 'সাদা' };

@@ -8,6 +8,7 @@ import { useLocale, useSettings } from '../../internal/provider';
 import { localeDir } from '../../internal/locale';
 import { Combobox, type ComboboxSingleProps } from '../Combobox/Combobox';
 import { en as words } from './labels';
+import { withDigits } from '../../internal/digits';
 
 export interface TimeZonePickerProps extends Omit<ComboboxSingleProps, 'options' | 'loadOptions' | 'debounce' | 'filter' | 'multiple'> {
   /** The time zones to offer, as IANA names ("Asia/Jakarta"). Default: every zone the browser knows, and "UTC". */
@@ -75,7 +76,7 @@ const formats = new Map<string, Intl.DateTimeFormat>();
 const formatter = (locale: string, zone: string, timeZoneName: 'longOffset' | 'long') => {
   const key = locale + '|' + zone + '|' + timeZoneName;
   let f = formats.get(key);
-  if (!f) { f = new Intl.DateTimeFormat(locale, { timeZone: zone, timeZoneName }); formats.set(key, f); }
+  if (!f) { f = new Intl.DateTimeFormat(locale, withDigits(locale, { timeZone: zone, timeZoneName })); formats.set(key, f); }
   return f;
 };
 export function timeZoneInfo(zone: string, locale: string, at: Date = new Date()): TimeZoneInfo | null {
