@@ -123,7 +123,7 @@ function shortDay(iso: string, locale: string): string {
 
 const PAGE = 4;
 // In the provider's locale, as the days are, so the server's render and the browser's agree.
-const gb = (n: number, locale: string) => `${n.toLocaleString(locale, { maximumFractionDigits: 1 })} GB`;
+const gb = (n: number, locale: string) => `${formatNumber(n, locale, { maximumFractionDigits: 1 })} GB`;
 
 /** The dashboard page: a skip link, a header, then main with the h1 and its parts. */
 export function Dashboard({ data = demo, loading = false, loadFailed = false, onRetry, name = 'Ana', onCreateProject, onInvite, onUpload, onLoadMoreActivity, hasMoreActivity = false, activityFailed = false, online }: DashboardProps) {

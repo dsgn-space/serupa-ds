@@ -9,6 +9,10 @@ import { formatNumber } from '../components/FormattedNumber/formatNumber';
 import { Meter } from '../components/Meter/Meter';
 import { Progress } from '../components/Progress/Progress';
 import { labels as ar, locale as arLocale } from '../labels/ar';
+import { Agenda } from '../patterns/Agenda/Agenda';
+import { Billing } from '../patterns/Billing/Billing';
+import { Dashboard } from '../patterns/Dashboard/Dashboard';
+import { Timesheet } from '../patterns/Timesheet/Timesheet';
 
 // The server and the browser write a number in the same digits, whatever CLDR each engine ships. The engines disagree
 // where CLDR changed: plain "ar" writes Latin digits in Node and Chromium but Arabic-Indic ones in WebKit, so a page
@@ -27,7 +31,19 @@ function likeWebKit<T>(run: () => T): T {
     Object.assign(Old, { supportedLocalesOf: (C as unknown as typeof Intl.NumberFormat).supportedLocalesOf, prototype: C.prototype as object });
     (Intl as unknown as Record<string, unknown>)[k] = Old;
   });
-  try { return run(); } finally { KINDS.forEach((k, i) => { (Intl as unknown as Record<string, unknown>)[k] = real[i]; }); }
+  // toLocaleString and its kin ask the engine's ICU directly, not through Intl, so they're made to default the same way.
+  const methods = [[Number.prototype, 'toLocaleString'], [Date.prototype, 'toLocaleString'], [Date.prototype, 'toLocaleDateString'], [Date.prototype, 'toLocaleTimeString']] as const;
+  const realMethods = methods.map(([o, m]) => o[m as keyof typeof o] as (l?: string | string[], o?: { numberingSystem?: string }) => string);
+  methods.forEach(([o, m], i) => {
+    const f = realMethods[i]!;
+    Object.defineProperty(o, m, { configurable: true, writable: true, value(this: unknown, l?: string | string[], opt?: { numberingSystem?: string }) {
+      return f.call(this, typeof l === 'string' && /^ar(-|$)/.test(l) && !/-u-/.test(l) && !opt?.numberingSystem ? l + '-u-nu-arab' : l, opt);
+    } });
+  });
+  try { return run(); } finally {
+    KINDS.forEach((k, i) => { (Intl as unknown as Record<string, unknown>)[k] = real[i]; });
+    methods.forEach(([o, m], i) => { Object.defineProperty(o, m, { configurable: true, writable: true, value: realMethods[i] }); });
+  }
 }
 const day = new Date(Date.UTC(2026, 11, 30, 12));
 
@@ -52,6 +68,16 @@ describe('the same digits in every engine', () => {
     const text = (html: string) => { const d = document.createElement('div'); d.innerHTML = html; return d.textContent; };
     expect(text(likeWebKit(page))).toBe(text(page()));
     expect(text(page())).toMatch(/68/);
+  });
+
+  test('the patterns server-rendered in "ar" write their times, dates, sizes and amounts the same where the engine defaults differently', () => {
+    const text = (html: string) => { const d = document.createElement('div'); d.innerHTML = html; return d.textContent; };
+    for (const page of [<Agenda key="a" />, <Dashboard key="d" />, <Billing key="b" />, <Timesheet key="t" />]) {
+      const html = () => renderToString(<SerupaProvider locale={arLocale} labels={ar}>{page}</SerupaProvider>);
+      const shown = text(html());
+      expect(text(likeWebKit(html)), String(page.key)).toBe(shown);
+      expect(shown).toMatch(/[0-9]/);
+    }
   });
 
   test('a locale the engine has no data for gets its own digits all the same: ckb and sd in Arabic-Indic, as in Node', () => {

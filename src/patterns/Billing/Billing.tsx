@@ -108,7 +108,7 @@ export function billingDate(iso: string, locale: string): string {
 
 /** An amount in the reader's locale: "$24.00". */
 export function money(amount: number, currency: string, locale: string): string {
-  try { return new Intl.NumberFormat(locale, { style: 'currency', currency }).format(amount); } catch { return `${amount} ${currency}`; }
+  return /^[a-z]{3}$/i.test(currency) ? formatNumber(amount, locale, { format: 'currency', currency }) : `${amount} ${currency}`;
 }
 
 /** The method in words: "Visa ending 4242", "Direct debit from BCA, account ending 7781", "GoPay, phone ending 4410". */
