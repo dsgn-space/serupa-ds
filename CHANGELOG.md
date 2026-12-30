@@ -4,6 +4,15 @@ Every change to Serupa (called the Diki Design System up to 4.8.1), newest first
 
 ## [Unreleased]
 
+## [21.2.2] - 2026-12-30
+
+### Fixed
+
+- Three fixes for Safari and Firefox:
+  - ShowMore and TruncatedText with `lines`: text cut after its lines gets its Show more button, and TruncatedText its tooltip and tab stop, in Safari's newer line-clamp too. That WebKit leaves the lines past the clamp out of `scrollHeight`, so cut text read as fitting: the text is now read once without the clamp when `scrollHeight` says it fits.
+  - Combobox with `multiple`: a pick that empties the search text draws every option in the same render. The list had drawn only the rows that filled its old, shorter height until the next frame's resize report.
+  - Kanban: a click on another card's handle that comes after focus left a card moved by keyboard, before that drop is drawn, no longer drops the card a second time, so `onMove` is called once.
+
 ## [21.2.1] - 2026-12-27
 
 ### Fixed
@@ -4300,7 +4309,8 @@ These still work and will be removed in 2.0.0:
 - `<Button variant="destructive">`: use `<Button destructive>`.
 - `<Button size="icon">`: use `<Button icon="…" aria-label="…">`.
 
-[Unreleased]: https://github.com/dsgn-space/serupa-ds/compare/v21.2.1...HEAD
+[Unreleased]: https://github.com/dsgn-space/serupa-ds/compare/v21.2.2...HEAD
+[21.2.2]: https://github.com/dsgn-space/serupa-ds/compare/v21.2.1...v21.2.2
 [21.2.1]: https://github.com/dsgn-space/serupa-ds/compare/v21.2.0...v21.2.1
 [21.2.0]: https://github.com/dsgn-space/serupa-ds/compare/v21.1.0...v21.2.0
 [21.1.0]: https://github.com/dsgn-space/serupa-ds/compare/v21.0.0...v21.1.0
