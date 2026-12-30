@@ -4,6 +4,7 @@ import { cn, omit, oneOf } from '../../internal/cn';
 import { named } from '../../internal/component';
 import { canonicalLocale, localeDir } from '../../internal/locale';
 import { useLocale, useOwnLang } from '../../internal/provider';
+import { withDigits } from '../../internal/digits';
 
 /** A unit a duration is given in or written down to. */
 export type DurationUnit = 'millisecond' | 'second' | 'minute' | 'hour' | 'day';
@@ -63,10 +64,10 @@ export function formatDuration(value: number, locale?: string, options: FormatDu
   const parts = split(value, options);
   const display = oneOf(['long', 'short', 'narrow', 'digital'] as const, options.display, 'short');
   if (display === 'digital') {
-    const one = new Intl.NumberFormat(l, { useGrouping: false }), two = new Intl.NumberFormat(l, { minimumIntegerDigits: 2, useGrouping: false });
+    const one = new Intl.NumberFormat(l, withDigits(l, { useGrouping: false })), two = new Intl.NumberFormat(l, withDigits(l, { minimumIntegerDigits: 2, useGrouping: false }));
     return parts.map(([n], i) => (i ? two : one).format(n)).join(':');
   }
-  const word = (n: number, u: Unit) => new Intl.NumberFormat(l, { style: 'unit', unit: u, unitDisplay: display }).format(n);
+  const word = (n: number, u: Unit) => new Intl.NumberFormat(l, withDigits(l, { style: 'unit', unit: u, unitDisplay: display })).format(n);
   const said = parts.filter(([n]) => n > 0).map(([n, u]) => word(n, u));
   const last = parts[parts.length - 1]!;
   return said.length ? new Intl.ListFormat(l, { type: 'unit', style: display }).format(said) : word(0, last[1]);

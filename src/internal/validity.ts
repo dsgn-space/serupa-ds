@@ -1,6 +1,7 @@
 import * as React from 'react';
 import type { ValidityProblem } from '../components/Input/labels';
 import { useLocale, useSettings } from './provider';
+import { withDigits } from './digits';
 import { en as inputWords } from '../components/Input/labels';
 
 type Field = HTMLInputElement | HTMLTextAreaElement;
@@ -50,7 +51,7 @@ export function problemText(el: Field | HTMLSelectElement, say: (p: ValidityProb
    one of those (a step of "any", a week) stays as it is. */
 function shown(v: string | undefined, type: string, locale: string): string | undefined {
   if (v == null) return v;
-  if (type === 'number' || type === 'range') { const n = Number(v); return v.trim() && isFinite(n) ? new Intl.NumberFormat(locale, { maximumFractionDigits: 20 }).format(n) : v; }
+  if (type === 'number' || type === 'range') { const n = Number(v); return v.trim() && isFinite(n) ? new Intl.NumberFormat(locale, withDigits(locale, { maximumFractionDigits: 20 })).format(n) : v; }
   const m = /^(\d{4,})-(\d\d)(?:-(\d\d))?(?:T(\d\d):(\d\d))?$|^(\d\d):(\d\d)(?::\d\d(?:\.\d+)?)?$/.exec(v);
   if (!m) return v;
   const at = m[6] ? new Date(2000, 0, 1, +m[6], Number(m[7])) : new Date(Number(m[1]), Number(m[2]) - 1, m[3] ? +m[3] : 1, m[4] ? +m[4] : 0, m[5] ? +m[5] : 0);
@@ -58,5 +59,5 @@ function shown(v: string | undefined, type: string, locale: string): string | un
     : type === 'month' && !m[3] ? { year: 'numeric', month: 'long' }
     : type === 'datetime-local' && m[4] ? { dateStyle: 'medium', timeStyle: 'short' }
     : type === 'time' && m[6] ? { timeStyle: 'short' } : null;
-  return style && !isNaN(at.getTime()) ? new Intl.DateTimeFormat(locale, style).format(at) : v;
+  return style && !isNaN(at.getTime()) ? new Intl.DateTimeFormat(locale, withDigits(locale, style)).format(at) : v;
 }

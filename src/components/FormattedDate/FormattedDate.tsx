@@ -5,6 +5,7 @@ import { named } from '../../internal/component';
 import { canonicalLocale, localeDir } from '../../internal/locale';
 import { useLocale, useOwnLang } from '../../internal/provider';
 import { warnOnce } from '../../internal/warn';
+import { withDigits } from '../../internal/digits';
 
 /** A moment or a day: a Date, a timestamp in ms, an ISO date and time ("2026-11-20T09:30:00Z"), or a plain
  *  "yyyy-mm-dd" day, which is that calendar day wherever it's read. */
@@ -67,10 +68,10 @@ function intlOptions(day: boolean, o: FormatDateOptions, zone: string | undefine
 // The formatter, or the plain medium date when the options are ones Intl rejects (a zone it doesn't know), so a
 // typo writes a date rather than throwing and unmounting the page.
 function formatter(locale: string | undefined, options: Intl.DateTimeFormatOptions, day: boolean): Intl.DateTimeFormat {
-  try { return new Intl.DateTimeFormat(locale, options); }
+  try { return new Intl.DateTimeFormat(locale, withDigits(locale, options)); }
   catch (e) {
     if (process.env.NODE_ENV !== 'production') warnOnce('date-options', `FormattedDate: ${(e as Error).message}, so it's written as a medium date. Check timeZone and options.`);
-    return new Intl.DateTimeFormat(locale, { dateStyle: 'medium', timeZone: day ? 'UTC' : undefined });
+    return new Intl.DateTimeFormat(locale, withDigits(locale, { dateStyle: 'medium', timeZone: day ? 'UTC' : undefined }));
   }
 }
 

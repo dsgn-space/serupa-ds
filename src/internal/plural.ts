@@ -1,4 +1,5 @@
 import { canonicalLocale } from './locale';
+import { withDigits } from './digits';
 
 /** The words for a count in each plural category a language has (CLDR: zero, one, two, few, many, other). Only
  *  `other` is required; a category left out falls back to it. A `#` stands for the count, written the locale's way. */
@@ -18,7 +19,7 @@ function toolsFor(locale: string): [Intl.PluralRules, Intl.NumberFormat] {
   let t = rules.get(locale);
   if (!t) {
     const l = canonicalLocale(locale) ?? 'en';
-    t = [new Intl.PluralRules(l), new Intl.NumberFormat(l)];
+    t = [new Intl.PluralRules(l), new Intl.NumberFormat(l, withDigits(l))];
     if (rules.size > 50) rules.clear();
     rules.set(locale, t);
   }

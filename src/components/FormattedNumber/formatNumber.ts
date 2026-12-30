@@ -13,6 +13,7 @@ export interface FormatNumberOptions extends Intl.NumberFormatOptions {
 
 import { pinCurrencyDigits } from '../../internal/currency';
 import { formatSign } from '../../internal/numbers';
+import { withDigits } from '../../internal/digits';
 
 const BYTES = ['byte', 'kilobyte', 'megabyte', 'gigabyte', 'terabyte', 'petabyte'];
 
@@ -56,9 +57,9 @@ function formatterFor(locale: string | undefined, o: Intl.NumberFormatOptions): 
   const key = (locale || '') + '|' + JSON.stringify(o);
   let f = formatters.get(key);
   if (!f) {
-    try { f = new Intl.NumberFormat(locale, o); } catch (e) {
+    try { f = new Intl.NumberFormat(locale, withDigits(locale, o)); } catch (e) {
       if (process.env.NODE_ENV !== 'production') warnOnce('number-options', `FormattedNumber: Intl can't use these options (${e instanceof Error ? e.message : String(e)}), so the number is written plainly. Check the currency (an ISO code such as "IDR") or unit (such as "kilometer-per-hour").`, 'number-options:' + key);
-      f = new Intl.NumberFormat(locale);
+      f = new Intl.NumberFormat(locale, withDigits(locale));
     }
     if (formatters.size > 200) formatters.clear();
     formatters.set(key, f);

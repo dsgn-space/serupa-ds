@@ -9,7 +9,7 @@ import { bidi } from '../internal/bidi';
 export const locale = 'ar';
 
 const iso = (s: string) => bidi(s, 'rtl');
-const n = (x: number) => new Intl.NumberFormat('ar').format(x);
+const n = (x: number) => new Intl.NumberFormat('ar', { numberingSystem: 'latn' }).format(x);
 /** zero, one, two, few (3–10), many (11–99), other (100 and up, fractions). */
 const p6 = (x: number, f: { zero: string; one: string; two: string; few: string; many: string; other: string }) => plural('ar', x, f);
 const HUES: Record<string, string> = { red: 'أحمر', orange: 'برتقالي', yellow: 'أصفر', green: 'أخضر', teal: 'أزرق مخضر', blue: 'أزرق', purple: 'بنفسجي', pink: 'وردي', brown: 'بني', gray: 'رمادي', black: 'أسود', white: 'أبيض' };

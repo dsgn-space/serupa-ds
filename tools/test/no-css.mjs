@@ -29,8 +29,9 @@ const look = () => {
   const shows = new Map();
   // Text past a line-clamp (ShowMore's closed text) is cut on purpose, in a box that shows, not hidden like a closed
   // panel. Chromium keeps its lines under overflow: hidden; WebKit lays them out no more, so a paragraph there has no
-  // box and no innerText. It counts as shown where its clamped box shows, by its textContent.
-  const clampOf = (e) => { for (let a = e.parentElement; a; a = a.parentElement) { const c = getComputedStyle(a).webkitLineClamp; if (c && c !== 'none') return a; } return null; };
+  // box and no innerText. It counts as shown where its clamped box shows, by its textContent. WebKit (December 2026)
+  // reads the clamp as line-clamp only ("3 ellipsis"), with -webkit-line-clamp empty.
+  const clampOf = (e) => { for (let a = e.parentElement; a; a = a.parentElement) { const s = getComputedStyle(a), c = s.webkitLineClamp || s.getPropertyValue('line-clamp'); if (c && c !== 'none') return a; } return null; };
   const drawn = (e) => {
     if (shows.has(e)) return shows.get(e);
     const s = getComputedStyle(e), clamp = clampOf(e);

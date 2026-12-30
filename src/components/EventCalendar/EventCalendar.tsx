@@ -170,7 +170,7 @@ function formatsFor(locale: string) {
     time: numericHour(new Intl.DateTimeFormat(locale, { numberingSystem: 'latn', hour: 'numeric', minute: '2-digit' })),
     hour: numericHour(new Intl.DateTimeFormat(locale, { numberingSystem: 'latn', hour: 'numeric' })),
     range: new Intl.DateTimeFormat(locale, { calendar: 'gregory', numberingSystem: 'latn', month: 'long', day: 'numeric', year: 'numeric' }),
-    zone: new Intl.DateTimeFormat(locale, { timeZoneName: 'short' }),
+    zone: new Intl.DateTimeFormat(locale, { numberingSystem: 'latn', timeZoneName: 'short' }),
   };
 }
 type Formats = ReturnType<typeof formatsFor>;
