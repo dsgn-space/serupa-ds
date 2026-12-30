@@ -1,5 +1,7 @@
 /// <reference types="vite/client" />
 declare const __VERSION__: string;
+/** Each language pack's name in English and in itself, from the build (tools/site/vite.config.mjs). */
+declare const __LANGUAGE_NAMES__: Record<string, { en: string; own: string }>;
 
 declare module '*.mdx' {
   import type * as React from 'react';
