@@ -26,6 +26,11 @@ import { drawPages } from './prerender.mjs';
 const ROOT = path.resolve(import.meta.dirname, '..', '..');
 const SITE = path.join(ROOT, 'site');
 const { version } = JSON.parse(fs.readFileSync(path.join(ROOT, 'package.json'), 'utf8'));
+// Each language pack's name in English and in itself, worked out here once, so the page drawn ahead of time and the
+// browser show the same words: WebKit's Intl calls Czech "Čeština" where Node's says "čeština", which failed hydration
+// on every page that lists the languages (Cross-browser run 52650231460).
+const nameIn = (id, language) => { try { return new Intl.DisplayNames([language], { type: 'language' }).of(id) ?? id; } catch { return id; } };
+const LANGUAGE_NAMES = Object.fromEntries(fs.readdirSync(path.join(ROOT, 'src', 'labels')).filter((f) => /\.ts$/.test(f) && !/\.test\.ts$/.test(f)).map((f) => f.slice(0, -3)).map((id) => [id, { en: nameIn(id, 'en'), own: nameIn(id, id) }]));
 
 // src/styles/index.css imports the generated utilities.css, and the docs' blocks the lists in src/generated/ and
 // docs/generated/: make them first, as Storybook does.
@@ -204,7 +209,7 @@ export default defineConfig({
   // On Cloudflare Pages (CF_PAGES), warnings and errors only: the list of every file written is 850 lines.
   logLevel: process.env.CF_PAGES ? 'warn' : 'info',
   // __SITE__ tells a docs block it draws on the site, not in Storybook (docs/blocks.tsx).
-  define: { __VERSION__: js(version), __SITE__: 'true' },
+  define: { __VERSION__: js(version), __SITE__: 'true', __LANGUAGE_NAMES__: JSON.stringify(LANGUAGE_NAMES) },
   // Keep :dir(rtl) as the package ships it (see .storybook/main.ts).
   css: { lightningcss: { exclude: Features.DirSelector } },
   build: {
