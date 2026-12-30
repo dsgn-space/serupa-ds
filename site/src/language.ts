@@ -15,11 +15,13 @@ const packs = import.meta.glob<{ labels: SerupaLabels; locale: string }>(['../..
 const idOf = (file: string) => file.replace(/^.*\/|\.ts$/g, '');
 const loaders = new Map(Object.entries(packs).map(([file, load]) => [idOf(file), load]));
 
-const nameIn = (id: string, language: string) => { try { return new Intl.DisplayNames([language], { type: 'language' }).of(id) ?? id; } catch { return id; } };
+// The names come from the build, not the browser's Intl: engines spell some differently ("čeština", "Čeština"), and
+// the page drawn ahead of time has to match what the browser draws.
+const named = (id: string) => __LANGUAGE_NAMES__[id];
 /** A language's name in English: "Japanese". */
-export const languageName = (id: string) => (id === ENGLISH.id ? 'English' : nameIn(id, 'en'));
+export const languageName = (id: string) => (id === ENGLISH.id ? 'English' : named(id)?.en ?? id);
 /** A language's name in itself: "日本語". */
-export const ownName = (id: string) => nameIn(id, id);
+export const ownName = (id: string) => named(id)?.own ?? id;
 /** Every language there is a pack for: English, then the rest by their English names. */
 export const languages = (): string[] => [ENGLISH.id, ...[...loaders.keys()].sort((a, b) => languageName(a).localeCompare(languageName(b), 'en'))];
 
