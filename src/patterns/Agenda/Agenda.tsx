@@ -82,7 +82,7 @@ export function Agenda({ sessions = demo, defaultSaved = [], onSavedChange, load
   const tracks = [...new Set(sessions.map((s) => s.track))];
   const shown = sessions.filter((s) => !track || s.track === track);
   const clash = clashes(sessions, saved);
-  const time = (day: string, t: string) => new Date(`${day}T${t}`).toLocaleTimeString(locale, { hour: 'numeric', minute: '2-digit' });
+  const time = (day: string, t: string) => formatDate(new Date(`${day}T${t}`), locale, { options: { hour: 'numeric', minute: '2-digit' } });
   const dayName = (d: string) => formatDate(d, locale, { options: { weekday: 'long', day: 'numeric', month: 'long' } });
   const sessionsWords = (n: number) => `${num(n)} ${n === 1 ? 'session' : 'sessions'}`;
 

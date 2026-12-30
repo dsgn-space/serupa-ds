@@ -110,7 +110,7 @@ export function Timesheet({ weekStart = '2026-02-09', projects = demoProjects, d
   const [sent, setSent] = React.useState<Week | null>(null);
   const answer = React.useRef<HTMLHeadingElement>(null);
   const dates = blankDays().map((_, i) => { const d = new Date(`${weekStart}T00:00`); d.setDate(d.getDate() + i); return d; });
-  const dayLong = dates.map((d) => d.toLocaleDateString(locale, { weekday: 'long', day: 'numeric', month: 'long' }));
+  const dayLong = dates.map((d) => formatDate(d, locale, { options: { weekday: 'long', day: 'numeric', month: 'long' } }));
   const ids = Object.keys(hours);
   const rows = ids.map((id) => projects.find((p) => p.id === id) ?? { id, name: id });
   const left = projects.filter((p) => !ids.includes(p.id));
@@ -204,8 +204,8 @@ export function Timesheet({ weekStart = '2026-02-09', projects = demoProjects, d
                   <TableHeaderCell>Project</TableHeaderCell>
                   {dates.map((d, i) => (
                     <TableHeaderCell key={i} align="end">
-                      <abbr title={dayLong[i]} className="no-underline">{d.toLocaleDateString(locale, { weekday: 'short' })}</abbr>
-                      <span className="block font-normal text-fg-secondary">{d.toLocaleDateString(locale, { day: 'numeric', month: 'short' })}</span>
+                      <abbr title={dayLong[i]} className="no-underline">{formatDate(d, locale, { options: { weekday: 'short' } })}</abbr>
+                      <span className="block font-normal text-fg-secondary">{formatDate(d, locale, { options: { day: 'numeric', month: 'short' } })}</span>
                     </TableHeaderCell>
                   ))}
                   <TableHeaderCell align="end">Total</TableHeaderCell>
