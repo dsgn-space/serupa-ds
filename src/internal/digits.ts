@@ -19,13 +19,13 @@ export function latinDigits(text: string): string {
    Chromium but Arabic-Indic ones in WebKit, and Chromium has no data for ckb or sd, which it then writes in Latin.
    A server render in one and a hydration in another then differ ("68%" against "٦٨٪"). Every locale not listed is
    Latin; a region is looked up before its script and its language. */
-// module state: a fixed table, filled once as the module loads; no request writes it.
-const OWN: Record<string, string> = {};
-for (const [nu, list] of Object.entries({
+// module state: a fixed table, filled on first use (not as the module loads, so a bundler can drop it unused); no request writes it.
+let OWN: Record<string, string> | undefined;
+const ownTable = (): Record<string, string> => OWN ??= Object.fromEntries(Object.entries({
   arab: 'ar-BH ar-DJ ar-EG ar-ER ar-IL ar-IQ ar-JO ar-KM ar-KW ar-LB ar-MR ar-OM ar-PS ar-QA ar-SA ar-SD ar-SO ar-SS ar-SY ar-TD ar-YE ars ckb sd',
   arabext: 'fa ks lrc mzn pa-Arab pa-PK ps ur-IN uz-Arab uz-AF', beng: 'as bn mni', deva: 'bgc bho mr ne raj sa',
   adlm: 'ff-Adlm', cakm: 'ccp', mymr: 'my', nkoo: 'nqo', olck: 'sat', tibt: 'dz', latn: 'ks-Deva sd-Deva sd-IN',
-})) for (const l of list.split(' ')) OWN[l] = nu;
+}).flatMap(([nu, list]) => list.split(' ').map((l) => [l, nu])));
 // module state: each locale string's digits, kept; it holds no request's data.
 const own = new Map<string, string | undefined>();
 
@@ -37,7 +37,7 @@ export function ownDigits(locale: string | undefined): string | undefined {
   let nu: string | undefined;
   try {
     const l = new Intl.Locale(locale.trim().replace(/_/g, '-'));
-    if (!l.numberingSystem) nu = OWN[l.language + '-' + l.region] ?? OWN[l.language + '-' + l.script] ?? OWN[l.language] ?? 'latn';
+    if (!l.numberingSystem) { const t = ownTable(); nu = t[l.language + '-' + l.region] ?? t[l.language + '-' + l.script] ?? t[l.language] ?? 'latn'; }
   } catch { nu = undefined; }
   if (own.size > 100) own.clear();
   own.set(locale, nu);
