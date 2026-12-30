@@ -1,0 +1,7 @@
+{
+  "version": 3,
+  "sources": ["../../../src/internal/offScreen.ts"],
+  "sourcesContent": ["// module state: refs attach only in a browser, so a server request never sets it.\nlet seen: IntersectionObserver | undefined;\n\n/** Marks an element with `data-off-screen` while none of it shows, so its CSS can stop motion nobody sees: an endless\n    animation has the browser redo the page on every frame, scrolling included. One observer for the whole page. Returns\n    what stops it. */\nexport function watchOffScreen(el: Element | null): (() => void) | undefined {\n  if (!el || typeof IntersectionObserver === 'undefined') return undefined;\n  const all = seen ||= new IntersectionObserver(function (list) {\n    for (const e of list) e.target.toggleAttribute('data-off-screen', !e.isIntersecting);\n  });\n  all.observe(el);\n  return function () { all.unobserve(el); };\n}\n"],
+  "mappings": ";AACA,IAAI;AAKG,SAAS,eAAe,IAA8C;AAC3E,MAAI,CAAC,MAAM,OAAO,yBAAyB,YAAa,QAAO;AAC/D,QAAM,MAAM,SAAS,IAAI,qBAAqB,SAAU,MAAM;AAC5D,eAAW,KAAK,KAAM,GAAE,OAAO,gBAAgB,mBAAmB,CAAC,EAAE,cAAc;AAAA,EACrF,CAAC;AACD,MAAI,QAAQ,EAAE;AACd,SAAO,WAAY;AAAE,QAAI,UAAU,EAAE;AAAA,EAAG;AAC1C;",
+  "names": []
+}
