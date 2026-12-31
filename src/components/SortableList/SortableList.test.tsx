@@ -657,3 +657,60 @@ describe('SortableList: Gemini, 26 December', () => {
     expect(calls).toBeLessThan(100);
   });
 });
+
+describe('SortableList: the row keeps up with the finger', () => {
+  const point = (type: string, x: number, y: number) => new PointerEvent(type, { bubbles: true, cancelable: true, button: 0, pointerId: 7, pointerType: 'mouse', clientX: x, clientY: y });
+  for (const orientation of ['vertical', 'horizontal'] as const) {
+    test(`${orientation}, dragged by the row: it's under the pointer as soon as the pointer moves, and moves within one place draw no row again`, async () => {
+      let draws = 0;
+      const moves: number[] = [];
+      function Counted() {
+        const [items, set] = React.useState(['Ada', 'Bo', 'Cy', 'Di']);
+        return <div style={{ width: 600 }}><SortableList aria-label="People" dragFrom="item" orientation={orientation} items={items} getKey={(x) => x} getLabel={(x) => x}
+          renderItem={(x) => { draws++; return <span>{x}</span>; }} onReorder={(next, m) => { moves.push(m.to); set(next); }} /></div>;
+      }
+      await render(<Counted />);
+      const li = page.getByText('Ada').element().closest('li')!, at = li.getBoundingClientRect(), across = orientation === 'horizontal';
+      const from = { x: at.left + 40, y: at.top + 10 };
+      const to = (by: number) => point('pointermove', from.x + (across ? by : 0), from.y + (across ? 0 : by));
+      const moved = () => { const b = li.getBoundingClientRect(); return Math.round(across ? b.left - at.left : b.top - at.top); };
+      li.dispatchEvent(point('pointerdown', from.x, from.y));
+      window.dispatchEvent(to(5));
+      await expect.poll(() => li.dataset.state).toBe('dragging');
+      const before = draws;
+      for (const by of [7, 9, 12]) {
+        window.dispatchEvent(to(by));
+        expect(moved()).toBe(by);   // in the same task: before React could have drawn anything
+      }
+      await new Promise((r) => requestAnimationFrame(r));
+      expect(draws).toBe(before);
+      const next = page.getByText('Bo').element().closest('li')!.getBoundingClientRect(), far = Math.round((across ? next.left - at.left : next.top - at.top) + 4);
+      window.dispatchEvent(to(far));
+      await expect.poll(() => [...li.parentElement!.children].indexOf(li)).toBe(1);
+      expect(moved()).toBe(far);
+      window.dispatchEvent(point('pointerup', from.x + (across ? far : 0), from.y + (across ? 0 : far)));
+      await expect.poll(() => moves).toEqual([1]);
+      expect(li.style.transform).toBe('');
+    });
+  }
+
+  test('let go of, the row glides from the pointer into its slot, even back into the place it came from', async () => {
+    await withMotion(async () => {
+      await render(<SortableList aria-label="People" items={['Ada', 'Bo', 'Cy']} getKey={(x) => x} getLabel={(x) => x} renderItem={(x) => x} onReorder={() => {}} />);
+      const ada = () => page.getByRole('button', { name: 'Reorder Ada' }).element();
+      const li = ada().closest('li')!, at = li.getBoundingClientRect();
+      ada().dispatchEvent(point('pointerdown', at.left + 12, at.top + 12));
+      window.dispatchEvent(point('pointermove', at.left + 12, at.top + 24));
+      await expect.poll(() => li.dataset.state).toBe('dragging');
+      let start: number | null = null;
+      const run = (e: TransitionEvent) => { if (e.target === li && e.propertyName === 'translate') start ??= li.getBoundingClientRect().top - at.top; };
+      document.addEventListener('transitionrun', run, true);
+      window.dispatchEvent(point('pointerup', at.left + 12, at.top + 24));
+      await expect.poll(() => start).not.toBeNull();
+      document.removeEventListener('transitionrun', run, true);
+      expect(start!).toBeGreaterThan(6);
+      await settled();
+      expect(Math.round(li.getBoundingClientRect().top - at.top)).toBe(0);
+    });
+  });
+});

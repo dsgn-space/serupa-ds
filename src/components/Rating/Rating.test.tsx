@@ -1,8 +1,8 @@
 import * as React from 'react';
 import { describe, expect, test } from 'vitest';
 import { render } from 'vitest-browser-react';
-import { page, userEvent } from 'vitest/browser';
-import { THEMES, color, contrast, css, forcedColors } from '../../../tools/test/vitest/helpers';
+import { page, server, userEvent } from 'vitest/browser';
+import { THEMES, color, contrast, css, drag, finger, forcedColors } from '../../../tools/test/vitest/helpers';
 import { SerupaProvider } from '../../internal/provider';
 import { Rating } from './Rating';
 import { idLabels } from '../../internal/labels';
@@ -333,5 +333,46 @@ describe('Rating: Gemini, 24 December', () => {
     expect(sent.get('score')).toBe('4');
     // Still one image, with nothing to pick.
     expect(document.querySelectorAll('#rt-ro-form input:not([type="hidden"])')).toHaveLength(0);
+  });
+});
+
+describe('Rating: slid across', () => {
+  const spot = (id: string, star: number, share = 0.5) => { const b = stars(id)[star - 1]!.getBoundingClientRect(); return { x: b.left + b.width * share, y: b.top + b.height / 2 }; };
+  const within = (id: string, p: { x: number; y: number }) => { const b = el(id).getBoundingClientRect(); return { x: p.x - b.left, y: p.y - b.top }; };
+
+  test('with the mouse held down: letting go picks that star, once; back over the start, before the first star, picks the lowest and never clears', async () => {
+    const calls: (number | null)[] = [];
+    await render(<div style={{ padding: 40 }}><Rating id="r" aria-label="Score" clearable onValueChange={(v) => calls.push(v)} /></div>);
+    await drag(el('r'), within('r', spot('r', 1)), within('r', spot('r', 4)));
+    expect([calls, picked('r'), (document.activeElement as HTMLInputElement).value]).toEqual([[4], ['4'], '4']);
+    // Away and back to the star it's on: the same rating, not cleared by the click a slide ends in.
+    await drag(el('r'), within('r', spot('r', 4, 0.2)), within('r', spot('r', 4, 0.8)));
+    expect(calls).toEqual([4]);
+    await drag(el('r'), within('r', spot('r', 4)), { x: -20, y: 10 });
+    expect([calls, picked('r')]).toEqual([[4, 1], ['1']]);
+    await userEvent.keyboard('{ArrowRight}');
+    expect(picked('r')).toEqual(['2']);
+  });
+
+  test('disabled, a slide picks nothing', async () => {
+    const calls: (number | null)[] = [];
+    await render(<Rating id="r" aria-label="Score" disabled defaultValue={2} onValueChange={(v) => calls.push(v)} />);
+    await drag(el('r'), within('r', spot('r', 1)), within('r', spot('r', 4)));
+    expect([calls, picked('r')]).toEqual([[], ['2']]);
+  });
+
+  test.runIf(server.browser === 'chromium')('with a finger: the stars light up as it goes, halves too, right to left too; up and down it scrolls and picks nothing', async () => {
+    const calls: (number | null)[] = [];
+    await render(<div dir="rtl" style={{ padding: 40, blockSize: 2000 }}><Rating id="r" aria-label="Score" size="lg" allowHalf onValueChange={(v) => calls.push(v)} /></div>);
+    const lit = new Set<string>(), look = new MutationObserver(() => lit.add(filled('r').join()));
+    look.observe(el('r'), { subtree: true, attributes: true, attributeFilter: ['style'] });
+    await finger(spot('r', 1), spot('r', 4, 0.75));   // the start half of the fourth star, from the right
+    look.disconnect();
+    expect([calls, picked('r')]).toEqual([[3.5], ['3.5']]);
+    expect(lit.size).toBeGreaterThan(3);
+    const p = spot('r', 1);
+    await finger(p, { x: p.x, y: p.y - 80 });
+    expect(calls).toEqual([3.5]);
+    window.scrollTo(0, 0);
   });
 });

@@ -2,7 +2,7 @@ import * as React from 'react';
 import { describe, expect, test } from 'vitest';
 import { render } from 'vitest-browser-react';
 import { page, server, userEvent } from 'vitest/browser';
-import { THEMES, color, contrast, css, finger, press } from '../../../tools/test/vitest/helpers';
+import { THEMES, color, contrast, css, finger, press, settled, withMotion } from '../../../tools/test/vitest/helpers';
 import { SerupaProvider } from '../../internal/provider';
 import { idLabels } from '../../internal/labels';
 import { SortableList } from '../SortableList/SortableList';
@@ -603,5 +603,105 @@ describe('Kanban: the columns change while a card is held (bug hunt r3)', () => 
     expect(names()).toEqual(['To do: abc', 'Doing: d', 'Archive: ']);
     await userEvent.keyboard(' ');
     expect(moves).toEqual([]);
+  });
+});
+
+describe('Kanban: cards glide', () => {
+  const li = (key: string) => document.querySelector<HTMLElement>(`li[data-key="${key}"]`)!;
+  const place = (key: string) => { const b = li(key).getBoundingClientRect(); return [Math.round(b.left), Math.round(b.top)]; };
+  // Where a card shows as its move starts, taken as the transition starts: a busy machine draws the next frame late.
+  const starts = (prop: 'translate' | 'transform') => {
+    const seen: Record<string, number[]> = {};
+    const run = (e: TransitionEvent) => { const key = (e.target as HTMLElement).dataset.key; if (key && e.propertyName === prop) seen[key] ??= place(key); };
+    document.addEventListener('transitionrun', run, true);
+    return { seen, stop: () => document.removeEventListener('transitionrun', run, true) };
+  };
+  const near = (a: number[] | undefined, b: number[]) => !!a && Math.hypot(a[0]! - b[0]!, a[1]! - b[1]!) < 12;
+  const point = (type: string, x: number, y: number) => new PointerEvent(type, { bubbles: true, cancelable: true, button: 0, pointerId: 9, pointerType: 'mouse', clientX: x, clientY: y });
+
+  test('within a column, from the keyboard: the card and the one it passes start where they were', async () => {
+    await withMotion(async () => {
+      await render(<Board />);
+      const a = place('a'), b = place('b');
+      const { seen, stop } = starts('translate');
+      handle('Alpha').element().focus();
+      await userEvent.keyboard(' {ArrowDown}');
+      await expect.poll(() => Object.keys(seen).sort()).toEqual(['a', 'b']);
+      stop();
+      expect([near(seen.a, a), near(seen.b, b)]).toEqual([true, true]);
+      await settled();
+      expect([place('a'), place('b')]).toEqual([b, a].map((p) => [p[0], p[1]]));
+      expect(names()[0]).toBe('To do: bac');
+    });
+  });
+
+  test('to another column it flies above the board from where it was, and the cards there make room; then it is back in its column', async () => {
+    await withMotion(async () => {
+      await render(<Board />);
+      const a = place('a'), d = place('d');
+      const flies = starts('transform');
+      handle('Alpha').element().focus();
+      await userEvent.keyboard(' {ArrowRight}');
+      await expect.poll(() => flies.seen.a).toBeTruthy();
+      flies.stop();
+      expect(near(flies.seen.a, a)).toBe(true);
+      await expect.poll(() => li('a').hasAttribute('data-lifted')).toBe(false);
+      await settled();
+      expect([place('a'), li('a').style.transform, document.activeElement === handle('Alpha').element(), names()[1]]).toEqual([d, '', true, 'Doing: ad']);
+      expect(columns()[1]!.querySelectorAll('li:not([data-key])')).toHaveLength(0);
+    });
+  });
+
+  test('let go of by the pointer, it flies from there into its slot; "Move to…" flies too', async () => {
+    await withMotion(async () => {
+      const moves: KanbanMove<T>[] = [];
+      await render(<Board moves={moves} />);
+      const h = handle('Alpha').element().getBoundingClientRect(), a = place('a'), done = columns()[2]!.getBoundingClientRect();
+      handle('Alpha').element().dispatchEvent(point('pointerdown', h.x + 4, h.y + 4));
+      window.dispatchEvent(point('pointermove', h.x + 20, h.y + 4));
+      const x = done.left + 60, y = done.top + 140;
+      window.dispatchEvent(point('pointermove', x, y));
+      await expect.poll(() => names()[2]).toBe('Done: a');
+      const drop = starts('transform');
+      window.dispatchEvent(point('pointerup', x, y));
+      await expect.poll(() => drop.seen.a).toBeTruthy();
+      drop.stop();
+      const from = [Math.round(a[0]! + x - h.x - 4), Math.round(a[1]! + y - h.y - 4)];
+      expect([drop.seen.a, near(drop.seen.a, from)]).toEqual([drop.seen.a, true]);
+      await expect.poll(() => li('a').hasAttribute('data-lifted')).toBe(false);
+      expect(moves).toHaveLength(1);
+
+      await settled();
+      await userEvent.click(li('b').querySelector('[aria-haspopup="menu"]')!);
+      await settled();
+      const was = place('b'), menu = starts('transform');   // as the board stands now: the click scrolled it
+      (page.getByRole('menuitem', { name: 'Done' }).element() as HTMLElement).click();
+      await expect.poll(() => menu.seen.b).toBeTruthy();
+      menu.stop();
+      expect(near(menu.seen.b, was)).toBe(true);
+      await expect.poll(() => [names()[2], li('b').hasAttribute('data-lifted')]).toEqual(['Done: ab', false]);
+    });
+  });
+
+  test('sent on before it lands, it goes on from where it shows; Escape flies it back; with reduced motion nothing flies', async () => {
+    await withMotion(async () => {
+      await render(<Board />);
+      const a = place('a');
+      handle('Alpha').element().focus();
+      await userEvent.keyboard(' {ArrowRight}{ArrowDown}{ArrowRight}');
+      await expect.poll(() => [names()[2], li('a').hasAttribute('data-lifted')]).toEqual(['Done: a', false]);
+      const back = starts('transform');
+      await userEvent.keyboard('{Escape}');
+      await expect.poll(() => back.seen.a).toBeTruthy();
+      back.stop();
+      await expect.poll(() => li('a').hasAttribute('data-lifted')).toBe(false);
+      expect([place('a'), names()[0]]).toEqual([a, 'To do: abc']);
+      document.documentElement.dataset.motion = 'reduce';
+      try {
+        await userEvent.keyboard(' {ArrowRight}');
+        await expect.poll(() => names()[1]).toBe('Doing: ad');
+        expect([li('a').hasAttribute('data-lifted'), li('a').getAnimations()]).toEqual([false, []]);
+      } finally { delete document.documentElement.dataset.motion; }
+    });
   });
 });

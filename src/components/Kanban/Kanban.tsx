@@ -15,6 +15,9 @@ import * as icons from '../../material/builtin';
 import { en as words } from './labels';
 import { isRtl } from '../../internal/position';
 import { modified } from '../../internal/roving';
+import { glide, notePlaces } from '../../internal/glide';
+import { reflow } from '../../internal/reflow';
+import { prefersReducedMotion } from '../../internal/media';
 import { edgeScroll, onControl, useHandleDrag, type HandlePointer } from '../../internal/handleDrag';
 
 /** One column of a Kanban board. */
@@ -147,6 +150,22 @@ function KanbanRender({ ref, ...props }: KanbanProps<unknown> & React.RefAttribu
     return null;
   };
   const from = drag ? find(drag.key) : null;
+
+  // How cards move on screen. The others glide within their column (glide, as SortableList's rows). A card let go of, or
+  // one that goes to another column, flies there: floating above the board as a dragged one does, so no column clips it,
+  // from where it showed to the slot that holds its place. flying is that card, and flight where it starts.
+  const lists = () => board.current ? [...board.current.querySelectorAll<HTMLElement>('.srp-kanban__cards')] : [];
+  const cardOf = (key: string | number) => board.current ? board.current.querySelector<HTMLElement>(`li[data-key="${CSS.escape(String(key))}"]`) : null;
+  const [flying, setFlying] = React.useState<string | number | null>(null);
+  const flight = React.useRef<DOMRect | null>(null);
+  const fly = (key: string | number) => {
+    const li = cardOf(key);
+    if (!li || !board.current || prefersReducedMotion(li)) return;
+    const b = li.getBoundingClientRect();
+    flight.current = b;
+    board.current.style.setProperty('--srp-kanban-slot', b.height + 'px');
+    setFlying(key);
+  };
   // Columns added or taken away while a card is held (a sync, another person): it stays over the same column, by id,
   // and goes back to its own place when that column is gone. Drag keeps the column's index, so it's moved with it.
   const [seen, setSeen] = React.useState(props.columns);
@@ -179,6 +198,8 @@ function KanbanRender({ ref, ...props }: KanbanProps<unknown> & React.RefAttribu
   const finish = (d: Drag, drop: boolean) => {
     if (ended.current === d) return;
     ended.current = d;
+    const back = !drop && !d.pointer && d.to.column !== d.from.column;
+    if (d.pointer || back) fly(d.key);
     setDrag(null);
     const at = find(d.key), col = at && columns[at.column], item = at && col?.items[at.index];
     if (!at || !col || item === undefined) return;
@@ -196,6 +217,7 @@ function KanbanRender({ ref, ...props }: KanbanProps<unknown> & React.RefAttribu
     if (drag && !drag.pointer) { finish(drag, true); return; }
     const at = find(key), col = at && columns[at.column], item = at && col?.items[at.index];
     if (!at || !col || item === undefined) return;
+    lists().forEach((l) => notePlaces(l));
     setDrag({ key, from: at, to: at, pointer: false });
     announce(L.kanbanGrabbed(getLabel(item), col.title, at.index + 1, col.items.length));
   };
@@ -222,6 +244,8 @@ function KanbanRender({ ref, ...props }: KanbanProps<unknown> & React.RefAttribu
     e.preventDefault();
     const item = columns[from.column]?.items[from.index], col = columns[to.column];
     if ((to.column !== drag.to.column || to.index !== drag.to.index) && item !== undefined && col) {
+      // Up or down as it's still on its way from another column, it flies on from where it shows.
+      if (to.column !== drag.to.column || flying === drag.key) fly(drag.key);
       setDrag({ ...drag, to });
       announce(L.kanbanMoved(getLabel(item), col.title, to.index + 1, sizeAt(to, true)));
     }
@@ -237,12 +261,18 @@ function KanbanRender({ ref, ...props }: KanbanProps<unknown> & React.RefAttribu
     if (key == null) return;
     const h = handles.current.get(key);
     if (h && document.activeElement !== h) h.focus({ preventScroll: true });
-    if (h && typeof h.scrollIntoView === 'function' && (drag ? drag.to !== drag.from : true)) h.closest('li')!.scrollIntoView({ block: 'nearest', inline: 'nearest' });
+    if (h && typeof h.scrollIntoView === 'function' && (drag ? drag.to !== drag.from : true)) {
+      // A card on its way to its slot is out of the column's flow: the slot is what has to be in view.
+      const li = h.closest('li')!, slot = li.previousElementSibling;
+      (slot && slot.classList.contains('srp-kanban__slot') ? slot : li).scrollIntoView({ block: 'nearest', inline: 'nearest' });
+    }
     if (refocus != null && !drag) setRefocus(null);
   });
 
   // "Move to…": the card goes to the end of the chosen column.
   const moveTo = (key: string | number, column: number) => {
+    lists().forEach((l) => notePlaces(l));
+    fly(key);
     commit(key, { column, index: columns[column]?.items.length ?? 0 });
     setRefocus(key);
   };
@@ -260,7 +290,6 @@ function KanbanRender({ ref, ...props }: KanbanProps<unknown> & React.RefAttribu
     const box = row.getBoundingClientRect();
     liftSize.current = { width: box.width, height: box.height };
     if (board.current) board.current.style.setProperty('--srp-kanban-slot', box.height + 'px');
-    const lists = () => board.current ? [...board.current.querySelectorAll<HTMLElement>('.srp-kanban__cards')] : [];
     const placeAt = (p: HandlePointer): Drag | undefined => {
       const at = latest.current.find(p.key);
       if (!at) return undefined;
@@ -275,7 +304,7 @@ function KanbanRender({ ref, ...props }: KanbanProps<unknown> & React.RefAttribu
         if (d < best) { best = d; column = c; }
       });
       // The place in it: how many of its other cards have their middle above the dragged card's middle.
-      const self = board.current && board.current.querySelector<HTMLElement>(`li[data-key="${CSS.escape(String(p.key))}"]`);
+      const self = cardOf(p.key);
       const middle = p.y - p.gy + (self ? self.getBoundingClientRect().height / 2 : 0);
       let index = 0;
       const list = ls[column];
@@ -288,6 +317,8 @@ function KanbanRender({ ref, ...props }: KanbanProps<unknown> & React.RefAttribu
       // pointer through its transform, not through state (GR239: every move re-rendered every card).
       const d = current.current;
       if (d && d.pointer && d.key === p.key && d.to.column === column && d.to.index === index && d.from.column === at.column && d.from.index === at.index) return d;
+      if (!d) ls.forEach((l) => notePlaces(l));
+      setFlying(null);
       const next = { key: p.key, from: at, to: { column, index }, pointer: true };
       setDrag(next);
       return next;
@@ -311,10 +342,11 @@ function KanbanRender({ ref, ...props }: KanbanProps<unknown> & React.RefAttribu
   // on each pointer move or scroll that doesn't (those leave the board's state alone).
   // Only the dragged card is moved, so only it (and the one moved last, if another) is touched, not every card.
   const moved = React.useRef<HTMLElement | null>(null);
+  const putDown = (li: HTMLElement) => { li.style.transform = ''; li.style.inlineSize = ''; delete li.dataset.lifted; delete li.dataset.flying; };
   const follow = () => {
     const p = pointerRef.current, d = current.current;
-    const li = p && p.moved && d && d.pointer && board.current ? board.current.querySelector<HTMLElement>(`li[data-key="${CSS.escape(String(d.key))}"]`) : null;
-    if (moved.current && moved.current !== li) { moved.current.style.transform = ''; moved.current.style.inlineSize = ''; delete moved.current.dataset.lifted; }
+    const li = p && p.moved && d && d.pointer ? cardOf(d.key) : null;
+    if (moved.current && moved.current !== li) putDown(moved.current);
     moved.current = li;
     if (li && p) {
       // Lifted out of its column (position: fixed, at its own width), so no column's scrolling list clips it.
@@ -350,6 +382,39 @@ function KanbanRender({ ref, ...props }: KanbanProps<unknown> & React.RefAttribu
   }, [press, keepStill, props.dragFrom]);
   // every render: a render moves the cards; outside a drag it only clears a transform left behind.
   useIsoLayoutEffect(() => { follow(); });
+
+  // The other cards of each column glide to their new places while a card moves, and as it lands.
+  const gliding = React.useRef(false);
+  // every render: nothing is read unless a card is moving, or has just been put down.
+  useIsoLayoutEffect(() => {
+    const on = !!drag || flying != null;
+    if (on || gliding.current) lists().forEach((l) => glide(l, drag && drag.pointer ? String(drag.key) : flying != null ? String(flying) : null));
+    gliding.current = on;
+  });
+  // The flying card, from where it showed to its slot. The board draws it again only when it's there: the slot goes, and the card is
+  // back in its column.
+  const landed = React.useRef<HTMLElement | null>(null);
+  // every render: only a new flight does anything.
+  useIsoLayoutEffect(() => {
+    const from = flight.current, li = flying == null ? null : cardOf(flying), slot = li && li.previousElementSibling;
+    if (landed.current && landed.current !== li) { putDown(landed.current); landed.current = null; }
+    if (!from) return;
+    flight.current = null;
+    if (!li || !slot) return;
+    landed.current = li;
+    putDown(li);
+    li.dataset.lifted = '';
+    li.style.inlineSize = slot.getBoundingClientRect().width + 'px';
+    const b = li.getBoundingClientRect(), to = slot.getBoundingClientRect();
+    const place = (r: DOMRect) => { li.style.transform = 'translate(' + Math.round(r.left - b.left) + 'px, ' + Math.round(r.top - b.top) + 'px)'; };
+    place(from);
+    reflow(li);
+    li.dataset.flying = '';
+    place(to);
+    // Over when its transition is (at once when it has none), unless it was sent on somewhere else meanwhile.
+    const runs = li.getAnimations();
+    void Promise.allSettled(runs.map((a) => a.finished)).then(() => { if (li.isConnected && landed.current === li && !li.getAnimations().some((a) => a.playState === 'running' && !runs.includes(a))) setFlying(null); });
+  });
 
   const api = useLatest<KanbanCardApi>({
     click: onClick, keyDown: onKeyDown, blur: onBlur, pointerDown: onPointerDown, moveTo,
@@ -393,7 +458,8 @@ function KanbanRender({ ref, ...props }: KanbanProps<unknown> & React.RefAttribu
                   dragging={dragging} pressed={dragging && !drag.pointer} disabled={!!props.disabled} targets={targets}
                   renderCard={props.renderCard} labels={L} hint={base + '-hint'} api={api} />;
                 // Dragged by the pointer, the card floats above the board and a dashed slot its size holds its place.
-                return dragging && drag.pointer ? [<li key="srp-slot" className="srp-kanban__slot" aria-hidden="true" />, card] : [card];
+                // On its way there by itself, the slot is only the room it takes.
+                return (dragging && drag.pointer) || key === flying ? [<li key="srp-slot" className="srp-kanban__slot" data-flying={key === flying ? '' : undefined} aria-hidden="true" />, card] : [card];
               })}
               {loading != null || col.items.length ? null : <li className="srp-kanban__empty">{L.kanbanEmpty}</li>}
             </ul>

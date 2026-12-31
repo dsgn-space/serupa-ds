@@ -9,11 +9,12 @@ interface StepperStep {
     title: React.ReactNode;
     description?: React.ReactNode | undefined;
     optional?: boolean | undefined;
-    status?: "error" | "warning" | undefined;
+    status?: "error" | "loading" | "warning" | undefined;
 }
 interface StepperProps extends React.HTMLAttributes<HTMLElement> {
     steps: StepperStep[];
     current: number;
+    variant?: "bar" | "circles" | undefined;
     orientation?: "horizontal" | "vertical" | undefined;
     size?: "md" | "sm" | undefined;
     onStepClick?: ((index: number) => void) | undefined;
@@ -22,6 +23,7 @@ interface StepperProps extends React.HTMLAttributes<HTMLElement> {
         completed?: string;
         error?: string;
         warning?: string;
+        loading?: string;
         optional?: string;
         stepOf?: (step: number, total: number, stepText: string, totalText: string) => string;
     }) | undefined;

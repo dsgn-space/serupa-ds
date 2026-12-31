@@ -6,6 +6,7 @@ import { onFontsLoaded } from '../../internal/fontsLoaded';
 import { Icon } from '../Icon/Icon';
 import { VisuallyHidden } from '../VisuallyHidden/VisuallyHidden';
 import { named } from '../../internal/component';
+import { LoaderRing } from '../../internal/loaderRing';
 import { displayNumber } from '../../internal/numbers';
 import { useLocale, useSettings } from '../../internal/provider';
 import * as icons from '../../material/builtin';
@@ -19,15 +20,19 @@ export interface StepperStep {
   /** Shows "Optional" under the title. */
   optional?: boolean | undefined;
   /** 'error': marks the step in danger, such as a step with a problem to fix. 'warning': amber, for a softer
-      problem that doesn't block going on, such as a field left for later. */
-  status?: 'error' | 'warning' | undefined;
+      problem that doesn't block going on, such as a field left for later. 'loading': a spinner in place of its number
+      or check, while its work runs (saving, checking a file). */
+  status?: 'error' | 'warning' | 'loading' | undefined;
 }
 export interface StepperProps extends React.HTMLAttributes<HTMLElement> {
   /** The steps, in order. */
   steps: StepperStep[];
   /** The current step's index, from 0. Steps before it are complete; steps.length marks them all complete. */
   current: number;
-  /** 'horizontal' (default): side by side, joined by lines. 'vertical': stacked, for narrow spaces or long descriptions. */
+  /** 'circles' (default): a numbered circle for each step, joined by lines. 'bar': a thin bar over each title, all as
+      wide as each other, with no numbers: quieter, for a few steps with short titles. Bars always stand side by side. */
+  variant?: 'circles' | 'bar' | undefined;
+  /** 'horizontal' (default): side by side, joined by lines. 'vertical': stacked, for narrow spaces or long descriptions. The bar variant is always horizontal. */
   orientation?: 'horizontal' | 'vertical' | undefined;
   /** 'sm' (24px circles, text-xs) or 'md' (32px, text-sm, default). */
   size?: 'sm' | 'md' | undefined;
@@ -36,11 +41,11 @@ export interface StepperProps extends React.HTMLAttributes<HTMLElement> {
   /** Which steps onStepClick makes buttons. 'completed' (default): the ones before the current step. 'all': every
       step but the current one, for a form people can fill in any order. */
   clickable?: 'completed' | 'all' | undefined;
-  /** Words read out or shown: { completed: 'completed', error: 'has an error', warning: 'needs attention', optional: 'Optional', stepOf: (step, total, stepText, totalText) => `Step ${stepText} of ${totalText}` }; stepText and totalText are the numbers in the locale's digits. */
-  labels?: ({ completed?: string; error?: string; warning?: string; optional?: string; stepOf?: (step: number, total: number, stepText: string, totalText: string) => string }) | undefined;
+  /** Words read out or shown: { completed: 'completed', error: 'has an error', warning: 'needs attention', loading: 'Loading…', optional: 'Optional', stepOf: (step, total, stepText, totalText) => `Step ${stepText} of ${totalText}` }; stepText and totalText are the numbers in the locale's digits. */
+  labels?: ({ completed?: string; error?: string; warning?: string; loading?: string; optional?: string; stepOf?: (step: number, total: number, stepText: string, totalText: string) => string }) | undefined;
 }
 
-const OWN = { steps: 1, current: 1, orientation: 1, size: 1, onStepClick: 1, clickable: 1, labels: 1, className: 1 } as const;
+const OWN = { steps: 1, current: 1, variant: 1, orientation: 1, size: 1, onStepClick: 1, clickable: 1, labels: 1, className: 1 } as const;
 
 function StepperRender({ ref, ...props }: StepperProps & React.RefAttributes<HTMLElement>) {
   const sds = useSettings(words);
@@ -48,9 +53,9 @@ function StepperRender({ ref, ...props }: StepperProps & React.RefAttributes<HTM
   const rest = omit(props, OWN);
   const steps = props.steps || [];
   const current = Math.max(0, Math.min(steps.length, Math.floor(Number(props.current)) || 0));
-  const vertical = props.orientation === 'vertical';
+  const bar = props.variant === 'bar', vertical = props.orientation === 'vertical' && !bar;
   const size = props.size === 'sm' ? 'sm' : 'md';
-  const L = { completed: sds.labels.completed, error: sds.labels.hasError, warning: sds.labels.hasWarning, optional: sds.labels.optional, stepOf: sds.labels.stepOf, ...(props.labels || {}) };
+  const L = { completed: sds.labels.completed, error: sds.labels.hasError, warning: sds.labels.hasWarning, loading: sds.labels.loading, optional: sds.labels.optional, stepOf: sds.labels.stepOf, ...(props.labels || {}) };
   const nav = React.useRef<HTMLElement | null>(null);
   const [compact, setCompact] = React.useState(false);
   const [tight, setTight] = React.useState(false);
@@ -75,7 +80,7 @@ function StepperRender({ ref, ...props }: StepperProps & React.RefAttributes<HTM
       // Circles only and still too wide (many steps): the sm circles (GN2). Lay the row out compact with md circles
       // for a moment to tell.
       let small = false;
-      if (narrow && size === 'md') {
+      if (narrow && size === 'md' && !bar) {
         const was = [has('srp-stepper--compact'), has('srp-stepper--tight')];
         el.classList.add('srp-stepper--compact'); el.classList.remove('srp-stepper--tight');
         small = list.scrollWidth > el.clientWidth;
@@ -93,7 +98,7 @@ function StepperRender({ ref, ...props }: StepperProps & React.RefAttributes<HTM
     const ro = typeof ResizeObserver === 'undefined' ? null : new ResizeObserver(fit);
     if (ro) ro.observe(el);
     return () => { live = false; off(); if (ro) ro.disconnect(); };
-  }, [vertical, shape, size]);
+  }, [vertical, bar, shape, size]);
   // Going to a step makes its button the current step's plain head, so React replaces the element that has focus
   // and focus would drop to the page: put it on the new current head instead (GN1).
   const going = React.useRef<number | null>(null);
@@ -119,30 +124,33 @@ function StepperRender({ ref, ...props }: StepperProps & React.RefAttributes<HTM
   const mergedRef = useMergedRef(ref, (node) => { nav.current = node; });
   return (
     <nav {...rest} ref={mergedRef} aria-label={rest['aria-label'] || (rest['aria-labelledby'] ? undefined : sds.labels.progress)}
-      className={cn('srp-stepper', vertical ? 'srp-stepper--vertical' : 'srp-stepper--horizontal', compact && 'srp-stepper--compact', compact && tight && 'srp-stepper--tight', 'srp-stepper--size-' + size, props.className)}
-      data-component="stepper" data-orientation={vertical ? 'vertical' : 'horizontal'} data-size={size} onBlur={leave}>
+      className={cn('srp-stepper', vertical ? 'srp-stepper--vertical' : 'srp-stepper--horizontal', compact && 'srp-stepper--compact', compact && tight && 'srp-stepper--tight', 'srp-stepper--size-' + size, bar && 'srp-stepper--bar', props.className)}
+      data-component="stepper" data-variant={bar ? 'bar' : undefined} data-orientation={vertical ? 'vertical' : 'horizontal'} data-size={size} onBlur={leave}>
       <ol role="list" className="srp-stepper__list">
         {steps.map((s, i) => {
-          const state = s.status === 'error' || s.status === 'warning' ? s.status : i < current ? 'complete' : i === current ? 'current' : 'upcoming';
+          const loading = s.status === 'loading';
+          // A step still working isn't complete yet, so until it's done it looks like one to come.
+          const state = s.status === 'error' || s.status === 'warning' ? s.status : i === current ? 'current' : i < current && !loading ? 'complete' : 'upcoming';
+          const mark = loading ? <LoaderRing size="sm" /> : state === 'complete' ? <Icon icon={icons.Check} /> : state === 'error' ? <Icon icon={icons.PriorityHigh} /> : state === 'warning' ? <Icon icon={icons.Warning} /> : null;
+          const said = loading ? L.loading : state === 'complete' ? L.completed : state === 'error' ? L.error : state === 'warning' ? L.warning : null;
           const clickable = !!props.onStepClick && (props.clickable === 'all' ? i !== current : i < current);
           const Head: React.ElementType = clickable ? 'button' : 'div';
           const hasDesc = s.description != null && s.description !== '';
           return (
             <li key={i} className={cn('srp-stepper__step', 'srp-stepper__step--' + state, i < current && 'srp-stepper__step--done')} data-done={(i < current) ? '' : undefined} data-state={state} aria-current={i === current ? 'step' : undefined}>
               <Head className="srp-stepper__head" {...(clickable ? { type: 'button', onClick: () => { going.current = i; props.onStepClick!(i); } } : props.onStepClick && i === current ? { tabIndex: -1 } : {})}>
-                <span className="srp-stepper__indicator" aria-hidden>
-                  {state === 'complete' ? <Icon icon={icons.Check} /> : state === 'error' ? <Icon icon={icons.PriorityHigh} /> : state === 'warning' ? <Icon icon={icons.Warning} /> : displayNumber(i + 1, locale)}
-                </span>
+                {bar ? <span className="srp-stepper__bar" aria-hidden /> : <span className="srp-stepper__indicator" aria-hidden>{mark || displayNumber(i + 1, locale)}</span>}
                 <span className="srp-stepper__text">
                   <span className="srp-stepper__title">
+                    {bar && mark ? <span className="srp-stepper__mark" aria-hidden>{mark}</span> : null}
                     {s.title}
-                    {state === 'complete' ? <VisuallyHidden>{', ' + L.completed}</VisuallyHidden> : state === 'error' ? <VisuallyHidden>{', ' + L.error}</VisuallyHidden> : state === 'warning' ? <VisuallyHidden>{', ' + L.warning}</VisuallyHidden> : null}
+                    {said ? <VisuallyHidden>{', ' + said}</VisuallyHidden> : null}
                   </span>
                   {hasDesc ? <span className="srp-stepper__description">{s.description}</span> : null}
                   {s.optional ? <span className="srp-stepper__description srp-stepper__optional">{L.optional}</span> : null}
                 </span>
               </Head>
-              {i < steps.length - 1 ? <span className="srp-stepper__connector" aria-hidden /> : null}
+              {i < steps.length - 1 && !bar ? <span className="srp-stepper__connector" aria-hidden /> : null}
             </li>
           );
         })}
@@ -154,7 +162,8 @@ function StepperRender({ ref, ...props }: StepperProps & React.RefAttributes<HTM
 
 /* Stepper: where people are in a task split into steps (sign-up, checkout, setup). Each step has a numbered
    circle, a title and an optional description; completed steps show a check and fill in primary, the current
-   one is filled and ringed, a step with status "error" turns danger and one with "warning" amber. Horizontal (default), joined by lines, or
+   one is filled, a step with status "error" turns danger and one with "warning" amber, and one that's "loading" shows a spinner. variant="bar"
+   draws a thin bar over each title instead of the circles and lines. Horizontal (default), joined by lines, or
    vertical. A <nav> around an <ol>; the current step has aria-current="step", and completed or error steps say
    so to screen readers. With onStepClick, completed steps are buttons that go back to them (every step but the
    current one with clickable="all"). When a horizontal

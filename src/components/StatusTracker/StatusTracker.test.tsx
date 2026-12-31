@@ -1,8 +1,8 @@
 import * as React from 'react';
 import { afterEach, beforeEach, describe, expect, test, vi, type MockInstance } from 'vitest';
 import { render } from 'vitest-browser-react';
-import { page, userEvent } from 'vitest/browser';
-import { color, css, forcedColors, lowContrast, planBright, ringCut, withMotion } from '../../../tools/test/vitest/helpers';
+import { page, server, userEvent } from 'vitest/browser';
+import { color, css, finger, forcedColors, lowContrast, planBright, ringCut, withMotion } from '../../../tools/test/vitest/helpers';
 import { SerupaProvider } from '../../internal/provider';
 import { idLabels } from '../../internal/labels';
 import { StatusTracker, type StatusDay, type StatusState } from './StatusTracker';
@@ -354,5 +354,40 @@ describe('StatusTracker: the summary\'s counts', () => {
     items[1]!.focus();
     await userEvent.keyboard('{ArrowLeft}');
     expect(document.activeElement).toBe(items[1]);
+  });
+});
+
+// A real finger: only Chromium takes one from a test.
+describe.runIf(server.browser === 'chromium')('StatusTracker: a finger slid along the strip', () => {
+  const mid = (i: number) => { const b = bar(i).getBoundingClientRect(); return { x: b.left + b.width / 2, y: b.top + 16 }; };
+  const shown = () => bars().findIndex((b) => b.hasAttribute('data-shown'));
+  for (const dir of ['ltr', 'rtl'] as const) {
+    test(`shows each day it passes, and the one it's let go on keeps the caption and the tab stop (${dir})`, async () => {
+      await render(<div dir={dir}><Days days={sampleDays(30)} /></div>);
+      const seen = new Set<number>(), look = new MutationObserver(() => { if (shown() >= 0) seen.add(shown()); });
+      look.observe(root(), { subtree: true, attributes: true, attributeFilter: ['data-shown'] });
+      const to = mid(20);
+      await finger(mid(4), { x: to.x, y: to.y + 40 });   // off the strip as it goes: it still follows
+      look.disconnect();
+      expect(seen.size).toBeGreaterThan(4);
+      expect([shown(), bar(20).tabIndex, document.activeElement === bar(20)]).toEqual([20, 0, true]);
+      await userEvent.keyboard('{Escape}');
+      expect(shown()).toBe(-1);
+    });
+  }
+
+  test('a strip that scrolls sideways keeps its swipe; a finger held on it first slides along the days', async () => {
+    await render(<SerupaProvider locale="en-US"><div style={{ width: 200 }}><StatusTracker id="st" label="API" days={sampleDays()} /></div></SerupaProvider>);
+    const list = page.getByRole('list', { name: 'API' }).element() as HTMLElement, box = list.getBoundingClientRect(), y = box.top + 16;
+    await expect.poll(() => list.scrollLeft).toBeGreaterThan(50);
+    const was = list.scrollLeft;
+    await finger({ x: box.left + 20, y }, { x: box.left + 120, y });
+    await expect.poll(() => list.scrollLeft).toBeLessThan(was - 20);
+    expect(shown()).toBe(-1);
+    await new Promise((r) => setTimeout(r, 400));   // the swipe's own glide ends
+    const still = list.scrollLeft;
+    await finger({ x: box.left + 20, y }, { x: box.left + 120, y }, 400);
+    const at = bar(shown()).getBoundingClientRect();
+    expect([list.scrollLeft, Math.abs(at.left - box.left - 120) < 6]).toEqual([still, true]);
   });
 });
