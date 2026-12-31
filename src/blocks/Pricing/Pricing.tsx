@@ -136,7 +136,7 @@ export function Pricing({ plans, currency, period, defaultPeriod = 'monthly', on
                 {shown === 'yearly' && plan.yearly > 0 && <span className="w-full text-sm text-fg-secondary">{l.billedYearly(money(plan.yearly))}</span>}
               </p>
               <ul role="list" aria-label={l.included(plan.name)} className="m-0 flex list-none flex-col gap-2 p-0 text-sm">
-                {plan.features.map((f) => <li key={f} className="flex min-w-0 items-center gap-2"><Icon name="check" size="sm" className="shrink-0 text-fg-success" />{f}</li>)}
+                {plan.features.map((f, i) => <li key={i} className="flex min-w-0 items-center gap-2"><Icon name="check" size="sm" className="shrink-0 text-fg-success" />{f}</li>)}
               </ul>
               <div className="min-w-0 self-center">
                 {plan.current

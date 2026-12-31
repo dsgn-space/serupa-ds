@@ -43,7 +43,8 @@ const SIZES = ['sm', 'md', 'lg'] as const;
 const STATUSES = ['active', 'loading', 'expired', 'scanned'] as const;
 const QUIET = 4;   function QRCodeRender({ ref, ...props }: QRCodeProps & React.RefAttributes<HTMLDivElement>) {
   const sds = useSettings(words);
-  const rest = omit(props, { value: 1, label: 1, size: 1, level: 1, logo: 1, status: 1, onRefresh: 1, className: 1 });
+  const rest = omit(props, { value: 1, label: 1, size: 1, level: 1, logo: 1, status: 1, onRefresh: 1, className: 1, 'aria-describedby': 1 });
+  const described = props['aria-describedby'];   // on the image while it's one, so it's read with its name
   const size = oneOf(SIZES, props.size, 'md');
   const status = oneOf(STATUSES, props.status, 'active');
   const level = props.level && /^[LMQH]$/.test(props.level) ? props.level : props.logo ? 'H' : 'M';
@@ -78,9 +79,9 @@ const QUIET = 4;   function QRCodeRender({ ref, ...props }: QRCodeProps & React.
   const logo = props.logo && path ? Math.round(n * 0.2) | 1 : 0;   // an odd number of modules, centred on a module
   const at = QUIET + (n - logo) / 2;
   return (
-    <div {...rest} ref={ref} className={cn('srp-qr-code', 'srp-qr-code--' + size, status !== 'active' && 'srp-qr-code--' + status, props.className)} data-component="qr-code" data-status={status}>
+    <div {...rest} aria-describedby={status === 'active' ? undefined : described} ref={ref} className={cn('srp-qr-code', 'srp-qr-code--' + size, status !== 'active' && 'srp-qr-code--' + status, props.className)} data-component="qr-code" data-status={status}>
       {/* A code that can't be scanned now (loading, expired, scanned) isn't shown to a screen reader: the status says why. */}
-      <svg className="srp-qr-code__code" viewBox={'0 0 ' + box + ' ' + box} {...(status === 'active' ? { role: 'img', 'aria-label': props.label } : { role: 'none', 'aria-hidden': true })} shapeRendering="crispEdges" focusable="false">
+      <svg className="srp-qr-code__code" viewBox={'0 0 ' + box + ' ' + box} {...(status === 'active' ? { role: 'img', 'aria-label': props.label, 'aria-describedby': described } : { role: 'none', 'aria-hidden': true })} shapeRendering="crispEdges" focusable="false">
         <rect className="srp-qr-code__light" width={box} height={box} />
         {path ? <path className="srp-qr-code__dark" d={path.d} /> : null}
         {logo ? <>

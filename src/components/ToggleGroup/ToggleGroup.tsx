@@ -1,6 +1,7 @@
 'use client';
 import * as React from 'react';
 import { cn, oneOf, omit, useIsoLayoutEffect } from '../../internal/cn';
+import { ariaOn } from '../../internal/ariaOn';
 import { named } from '../../internal/component';
 import { ButtonGroup, type ButtonGroupProps } from '../ButtonGroup/ButtonGroup';
 import type { ToggleButtonProps } from '../ToggleButton/ToggleButton';
@@ -29,6 +30,8 @@ export interface ToggleGroupProps extends Omit<ButtonGroupProps, 'defaultValue' 
 }
 
 function ToggleGroupRender({ ref, ...props }: ToggleGroupProps & React.RefAttributes<HTMLDivElement>) {
+  // aria-disabled passed straight in is the same as disabled: every button in it is disabled.
+  const off = !!props.disabled || ariaOn(props['aria-disabled']);
   const rest = omit(props, { selectionMode: 1, value: 1, defaultValue: 1, onValueChange: 1, required: 1, disabled: 1, size: 1, variant: 1, attached: 1, orientation: 1, className: 1, children: 1 });
   const vertical = oneOf(['horizontal', 'vertical'] as const, props.orientation, 'horizontal') === 'vertical';
   const single = props.selectionMode !== 'multiple';
@@ -58,14 +61,14 @@ function ToggleGroupRender({ ref, ...props }: ToggleGroupProps & React.RefAttrib
       onPressedChange: (on: boolean) => { if (blocked(on)) return; if (own.onPressedChange) own.onPressedChange(on); },
       size: own.size ?? props.size,
       variant: own.variant ?? props.variant,
-      disabled: own.disabled || props.disabled,
+      disabled: own.disabled || off,
     });
   });
   // A ButtonGroup, so it looks, lays out and wraps the same (GP1). size goes to each button rather than through
   // ButtonGroup's, so a button's own size still wins.
   return (
-    <ButtonGroup {...rest} ref={ref} {...{ 'data-component': 'toggle-group', 'data-type': single ? 'single' : 'multiple', 'data-disabled': props.disabled ? '' : undefined }}
-      aria-disabled={props.disabled || undefined}
+    <ButtonGroup {...rest} ref={ref} {...{ 'data-component': 'toggle-group', 'data-type': single ? 'single' : 'multiple', 'data-disabled': off ? '' : undefined }}
+      aria-disabled={off || undefined}
       onClick={(e: React.MouseEvent<HTMLDivElement>) => {
         if (rest.onClick) rest.onClick(e);
         // After the button's own click: one it prevented changes nothing, as it doesn't change the button.

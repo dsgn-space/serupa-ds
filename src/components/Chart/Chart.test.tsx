@@ -560,4 +560,9 @@ describe('Chart: long labels on a narrow screen', () => {
       await page.viewport(800, 600);
     }
   });
+
+  test('view="table" keeps the name a Chart takes from aria-labelledby', async () => {
+    const { container } = await draw(<div><h2 id="ch-title">Monthly sales</h2><Chart aria-labelledby="ch-title" view="table" categories={['Jan', 'Feb']} series={[{ name: 'Sales', values: [10, 20] }]} /></div>);
+    await expect.poll(() => container.querySelector('table')?.getAttribute('aria-labelledby')).toBe('ch-title');
+  });
 });

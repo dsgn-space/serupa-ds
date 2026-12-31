@@ -39,6 +39,18 @@ describe('Blocks/Page header', () => {
     expect(order).toEqual(['Home', 'Projects', 'New task', 'Share', 'Export', 'Overview', 'Tasks']);
   });
 
+  test('an action with both href and onSelect calls onSelect on a wide screen too, as its menu item does on a phone', async () => {
+    await page.viewport(1024, 768);
+    let selected = 0;
+    const stay = (e: Event) => e.preventDefault();
+    document.addEventListener('click', stay);
+    try {
+      const screen = await render(<PageHeader title="Report" secondary={[{ label: 'Export', href: '#export', onSelect: () => { selected++; } }]} />);
+      await screen.getByRole('link', { name: 'Export' }).click();
+      expect(selected).toBe(1);
+    } finally { document.removeEventListener('click', stay); }
+  });
+
   test('on a phone, the secondary actions move into "More actions" and still work, and the primary stays a button', async () => {
     await page.viewport(360, 720);
     let shared = 0;

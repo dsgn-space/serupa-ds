@@ -48,6 +48,15 @@ describe('Patterns/Order history', () => {
     await screen.getByRole('button', { name: /^Clear filters/ }).click();
     await expect.poll(headings).toEqual(['Order A-1', 'Order A-2', 'Order A-3']);
     expect((document.querySelector('input[type="search"]') as HTMLInputElement).value).toBe('');
+    expect(active()).toBe(document.querySelector('input[type="search"]'));   // not lost with the button
+  });
+
+  test('a new pageSize shows that many at once', async () => {
+    const many = Array.from({ length: 4 }, (_, i) => o(`B-${i}`, 'delivered', ['Linen shirt']));
+    const screen = await render(<OrderHistory orders={many} pageSize={3} />);
+    expect(headings()).toHaveLength(3);
+    await screen.rerender(<OrderHistory orders={many} pageSize={2} />);
+    expect(headings()).toHaveLength(2);
   });
 
   test('Show more adds the next orders and puts focus on the first new one', async () => {

@@ -217,4 +217,20 @@ describe('Menubar', () => {
       expect(openMenu()!.getBoundingClientRect().right).toBeLessThanOrEqual(320);
     } finally { document.documentElement.style.fontSize = ''; await page.viewport(900, 700); }
   });
+
+  test('a disabled menu doesn\'t call onClick, and aria-disabled passed straight in doesn\'t open on a click either', async () => {
+    let clicks = 0;
+    await render(
+      <Menubar aria-label="Editor">
+        <MenubarMenu label="File" disabled onClick={() => { clicks++; }}><MenuItem>New</MenuItem></MenubarMenu>
+        <MenubarMenu label="Edit" aria-disabled="true"><MenuItem>Cut</MenuItem></MenubarMenu>
+      </Menubar>,
+    );
+    const tops = [...document.querySelectorAll<HTMLButtonElement>('[role=menubar] > [role=menuitem]')];
+    const opened = () => [...document.querySelectorAll<HTMLElement>('[role=menu]')].some((m) => !m.hidden && m.checkVisibility());
+    tops[0]!.click();
+    tops[1]!.click();
+    await new Promise((r) => setTimeout(r, 50));
+    expect({ clicks, opened: opened(), edit: tops[1]!.getAttribute('aria-disabled') }).toEqual({ clicks: 0, opened: false, edit: 'true' });
+  });
 });

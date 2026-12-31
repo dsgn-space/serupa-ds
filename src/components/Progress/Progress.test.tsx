@@ -309,4 +309,10 @@ describe('Progress: Gemini, 25 December', () => {
     watch.disconnect();
     expect(said.at(-1)).toBe('0: complete');
   });
+
+  test('a label of only spaces names nothing, bar or circle', async () => {
+    const { container } = await render(<div><Progress data-testid="bar" value={50} label="   " /><Progress data-testid="ring" variant="circle" value={50} label="   " /></div>);
+    const bars = [...container.querySelectorAll('[role="progressbar"]')];
+    expect(bars.map((b) => [b.getAttribute('aria-labelledby'), (b.getAttribute('aria-label') ?? '').trim() === '' ? null : b.getAttribute('aria-label')])).toEqual([[null, null], [null, null]]);
+  });
 });

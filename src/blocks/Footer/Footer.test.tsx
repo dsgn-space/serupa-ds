@@ -52,6 +52,17 @@ describe('Blocks/Footer', () => {
     expect(onLanguageChange).toHaveBeenCalledWith('id');
   });
 
+  test('a picked language taken out of languages is neither shown nor sent: Change sends nothing new', async () => {
+    const onLanguageChange = vi.fn();
+    const screen = await render(<Footer groups={groups} legal="©" languages={languages} language="en" onLanguageChange={onLanguageChange} />);
+    await userEvent.selectOptions(page.getByRole('combobox', { name: 'Language' }), 'id');
+    await screen.rerender(<Footer groups={groups} legal="©" languages={[languages[0]!]} language="en" onLanguageChange={onLanguageChange} />);
+    await screen.rerender(<Footer groups={groups} legal="©" languages={[languages[0]!, { value: 'fr', label: 'Français' }]} language="en" onLanguageChange={onLanguageChange} />);
+    await userEvent.click(page.getByRole('button', { name: 'Change' }));
+    expect(onLanguageChange).not.toHaveBeenCalled();
+    await expect.element(page.getByRole('combobox', { name: 'Language' })).toHaveValue('en');
+  });
+
   test('the theme applies as soon as it is picked', async () => {
     const onThemeChange = vi.fn();
     await render(<Footer groups={groups} legal="©" theme="system" onThemeChange={onThemeChange} />);

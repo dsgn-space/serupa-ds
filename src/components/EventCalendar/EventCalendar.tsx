@@ -511,8 +511,8 @@ function EventCalendarRender({ ref, events, locale: ownLocale, className, defaul
     stopDrag.current = end;
   };
   const onKeyDown = (e: React.KeyboardEvent<HTMLTableElement>) => {
-    // With Alt, Ctrl or ⌘ the keys are the browser's or the system's: leave them.
-    if (e.altKey || e.ctrlKey || e.metaKey) return;
+    // With Alt, Ctrl or ⌘ the keys are the browser's or the system's: leave them, and one prevented before this.
+    if (e.defaultPrevented || e.altKey || e.ctrlKey || e.metaKey) return;
     const target = e.target as HTMLElement;
     // Escape on an event goes back to its day (not from a Popover's list, which closes on its own).
     if (e.key === 'Escape' && target.tagName === 'BUTTON' && !target.closest('[role=dialog]')) { const cell = target.closest('td'); if (cell) { e.preventDefault(); cell.focus(); } return; }

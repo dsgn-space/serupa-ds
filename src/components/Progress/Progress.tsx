@@ -58,7 +58,7 @@ function ProgressRender({ ref, ...props }: ProgressProps & React.RefAttributes<H
   const known = props.value != null && isFinite(Number(props.value));
   const value = known ? Math.min(max, Math.max(0, Number(props.value))) : 0;
   const text = known ? (props.formatValue ? props.formatValue(value, max) : displayNumber(Math.floor(+(value / max * 100).toPrecision(12)) / 100, locale, PERCENT)) : '';
-  const hasLabel = props.label != null && props.label !== false && props.label !== '';
+  const hasLabel = props.label != null && props.label !== false && (typeof props.label !== 'string' || props.label.trim() !== '');   // only spaces names nothing
   const showValue = !!props.showValue && known;
   const share = known ? value / max : 0;
   // Reaching max is said once, and onComplete called, when the value gets there (not when it renders there).

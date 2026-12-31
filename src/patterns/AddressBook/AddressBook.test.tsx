@@ -195,4 +195,28 @@ describe('AddressBook: Gemini, 25 December, AUD-002', () => {
     await screen.rerender(<SerupaProvider locale="en-US"><AddressBook addresses={initial} onRemove={onRemove} loading={false} /></SerupaProvider>);
     await expect.poll(() => !!card('Office')).toBe(true);
   });
+
+  test('a second press of Remove or Make default before the list changes sends once', async () => {
+    const onRemove = vi.fn(), onDefaultChange = vi.fn();
+    const screen = await render(<AddressBook onRemove={onRemove} onDefaultChange={onDefaultChange} />);
+    const def = screen.getByRole('button', { name: 'Make default: Office' }).element() as HTMLElement;
+    def.click(); def.click();
+    await expect.poll(() => onDefaultChange.mock.calls.length).toBe(1);
+    await expect.element(screen.getByRole('button', { name: 'Remove Home' })).toBeVisible();
+    const rm = screen.getByRole('button', { name: 'Remove Home' }).element() as HTMLElement;
+    rm.click(); rm.click();
+    await expect.poll(() => document.querySelectorAll('button[aria-label="Dismiss"]').length).toBeGreaterThanOrEqual(1);
+    for (const b of document.querySelectorAll<HTMLButtonElement>('button[aria-label="Dismiss"]')) b.click();
+    await expect.poll(() => onRemove.mock.calls.length).toBe(1);
+    await new Promise((r) => setTimeout(r, 40));
+    expect([onDefaultChange.mock.calls.length, onRemove.mock.calls.length]).toEqual([1, 1]);
+  });
+
+  test('long unbroken labels, names and streets wrap at 320 px', async () => {
+    await page.viewport(320, 720);
+    try {
+      await render(<AddressBook addresses={[{ id: 'a1', label: 'SuperLongUnbrokenAddressLabel2026', name: 'SuperLongUnbrokenRecipientName2026', line1: 'VeryLongUnbrokenStreetNameWithoutAnySpacesOrBreaks1234567890', city: 'Jakarta', postalCode: '12345', country: 'Indonesia' }]} />);
+      expect(document.documentElement.scrollWidth).toBeLessThanOrEqual(320);
+    } finally { await page.viewport(900, 700); }
+  });
 });

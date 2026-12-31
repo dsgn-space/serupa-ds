@@ -45,7 +45,9 @@ const RENAMED: Record<string, string> = {
   'America/Cordoba': 'America/Argentina/Cordoba', 'America/Jujuy': 'America/Argentina/Jujuy', 'America/Mendoza': 'America/Argentina/Mendoza',
   'America/Indianapolis': 'America/Indiana/Indianapolis', 'America/Louisville': 'America/Kentucky/Louisville', 'America/Coral_Harbour': 'America/Atikokan',
 };
-const oldName = (zone: string) => Object.keys(RENAMED).find((o) => RENAMED[o] === zone) || '';
+// module state: built once from the fixed list of renames, the same for every request.
+const OLD = new Map(Object.entries(RENAMED).map(([o, n]) => [n, o]));
+const oldName = (zone: string) => OLD.get(zone) || '';
 // What people type that isn't in a zone's name: abbreviations and big cities that share another city's zone.
 const ALSO: Record<string, string> = {
   UTC: 'gmt', 'Europe/London': 'gmt bst', 'America/New_York': 'est edt eastern nyc', 'America/Chicago': 'cst cdt central',
@@ -53,12 +55,27 @@ const ALSO: Record<string, string> = {
   'Asia/Shanghai': 'china beijing', 'Asia/Jakarta': 'wib', 'Asia/Makassar': 'wita bali', 'Asia/Jayapura': 'wit', 'Asia/Tokyo': 'jst',
   'Asia/Seoul': 'kst', 'Europe/Paris': 'cet cest', 'Europe/Berlin': 'cet cest', 'Australia/Sydney': 'aest aedt', 'Asia/Karachi': 'pkt',
 };
+// The words a zone is found by, folded once: its city, its name, its IANA name and the one it had, and what people
+// type for it. A break between them that no typed text holds, so a search can't run from one into the next.
+// module state: keyed by the zone's info object, which is the same for every request that reads it.
+const WORDS = new WeakMap<TimeZoneInfo, string>();
+function wordsOf(i: TimeZoneInfo): string {
+  let w = WORDS.get(i);
+  if (w === undefined) WORDS.set(i, w = [i.city, i.name, i.zone.replace(/_/g, ' '), oldName(i.zone).replace(/_/g, ' '), ALSO[i.zone] || ''].map((x) => fold(x)).join('\u0000'));
+  return w;
+}
 /** A zone's current IANA name: the browser's own form of what it's given, then its newer name if it has been renamed
     ("Europe/Kiev" and "Europe/Kyiv" are both "Europe/Kyiv"). A name the browser doesn't know comes back as it is. */
+// module state: a zone's name is the same for every request (it says nothing of a reader), so each is worked out once.
+const CURRENT = new Map<string, string>();
 function currentTimeZone(zone: string): string {
+  const known = CURRENT.get(zone);
+  if (known !== undefined) return known;
   let listed = zone;
   try { listed = new Intl.DateTimeFormat('en-US', { timeZone: zone }).resolvedOptions().timeZone || zone; } catch { /* not a zone */ }
-  return RENAMED[listed] || RENAMED[zone] || listed;
+  const out = RENAMED[listed] || RENAMED[zone] || listed;
+  CURRENT.set(zone, out);
+  return out;
 }
 
 const part = (f: Intl.DateTimeFormat, d: Date) => f.formatToParts(d).find((p) => p.type === 'timeZoneName')?.value || '';
@@ -149,12 +166,18 @@ function TimeZonePickerRender({ ref, ...props }: TimeZonePickerProps & React.Ref
   // A typed offset ("+7", "07:00", "utc-5", "−3:30") finds the zones at it; anything else is looked for in the city,
   // the zone's name and its IANA name. The offset's text only once it has a digit or a sign: every one starts "UTC",
   // so "utc" alone would find them all.
+  // Called for each of some 420 zones on every key: the typed text is folded once a key, and each zone's words once.
+  const typed = React.useRef({ text: '', t: '', m: null as RegExpExecArray | null, digit: false });
   const filter = React.useCallback((o: { value: string; label: string }, text: string) => {
-    const i = byZone.get(o.value), t = fold(text.trim().replace(/_/g, ' '));   // "America/New_York" as pasted
+    const q = typed.current;
+    if (q.text !== text) {
+      const t = fold(text.trim().replace(/_/g, ' '));   // "America/New_York" as pasted
+      typed.current = { text, t, m: /^(?:utc|gmt)?\s*([+\-−])\s*(\d{1,2})(?::?(\d{2}))?$/.exec(t), digit: /[\d+\-−]/.test(t) };
+    }
+    const { t, m, digit } = typed.current, i = byZone.get(o.value);
     if (!i || !t) return true;
-    const m = /^(?:utc|gmt)?\s*([+\-−])\s*(\d{1,2})(?::?(\d{2}))?$/.exec(t);
     if (m) return i.offset === (m[1] === '+' ? 1 : -1) * (Number(m[2]) * 60 + Number(m[3] || 0));
-    return [i.city, i.name, i.zone.replace(/_/g, ' '), oldName(i.zone).replace(/_/g, ' '), ALSO[i.zone] || '', /[\d+\-−]/.test(t) ? i.offsetText : ''].some((s) => s && fold(s).includes(t));
+    return wordsOf(i).includes(t) || (digit && fold(i.offsetText).includes(t));
   }, [byZone]);
   return <Combobox placeholder={labels.timeZonePlaceholder} {...rest} ref={ref} className={cn('srp-time-zone-picker', className)} options={options} filter={filter}
     onFocus={(e) => { wake(); if (rest.onFocus) rest.onFocus(e); }} onPointerEnter={(e) => { wake(); if (rest.onPointerEnter) rest.onPointerEnter(e); }}

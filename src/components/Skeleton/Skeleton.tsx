@@ -42,7 +42,10 @@ function SkeletonRender({ ref, ...props }: SkeletonProps & React.RefAttributes<H
   const shape = oneOf(SHAPES, props.shape, 'text');
   const size = oneOf(SIZES, props.size, 'md');
   const tone = oneOf(TONES, props.tone, 'neutral');
-  const label = props.label == null ? sds.labels.loading : String(props.label);
+  // Its name: an aria-label you pass, else label ("Loading…" by default, but none beside your aria-labelledby). One
+  // of only spaces is none, so it's hidden rather than a progress bar with a blank name.
+  const by = !!rest['aria-labelledby'];
+  const label = String(rest['aria-label'] ?? '').trim() || (props.label == null ? (by ? '' : sds.labels.loading) : String(props.label).trim());
   const lines = Math.min(20, Math.max(1, Math.floor(Number(props.lines)) || 1));
   const delay = props.delay == null ? spinnerDelay : Math.max(0, Number(props.delay) || 0);
   const [wait] = React.useState(delay);   // the delay it mounted with: a later change doesn't restart the wait
@@ -59,10 +62,10 @@ function SkeletonRender({ ref, ...props }: SkeletonProps & React.RefAttributes<H
   rest['data-component'] = 'skeleton';
   rest['data-shape'] = shape;
   rest['data-size'] = size;
-  if (shown && label) {   // an indeterminate progress bar (no value), named by label
+  if (shown && (label || by)) {   // an indeterminate progress bar (no value), named by label or aria-labelledby
     rest.role = 'progressbar';
-    rest['aria-label'] = label;
-  } else rest['aria-hidden'] = true;
+    rest['aria-label'] = label || undefined;
+  } else { rest['aria-hidden'] = true; delete rest['aria-label']; }
   // The shapes are drawn even while waiting, so the space they keep is the content's.
   const bones: React.ReactNode[] = [];
   if (shape === 'text') for (let i = 0; i < lines; i++) bones.push(<span className="srp-skeleton__line" key={i}><span className="srp-skeleton__bone" /></span>);

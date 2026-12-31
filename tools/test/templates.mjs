@@ -94,6 +94,16 @@ try {
   t('--to writes to another folder', forced.status === 0 && fs.existsSync(path.join(app, 'ui', 'Billing.tsx')), forced.stderr);
   const list = bin();
   t('with no name it lists the patterns and blocks with what they\'re for', list.status === 0 && /Patterns: [^\n]*\n {2}[A-Z]\w*: /.test(list.stdout) && list.stdout.includes('\n  AccountSecurity: ') && list.stdout.includes('Blocks: '), list.stdout.slice(0, 200));
+  const crlf = path.join(app, 'src', 'serupa', 'StatsRow.tsx');
+  fs.writeFileSync(crlf, fs.readFileSync(crlf, 'utf8').replace(/\n/g, '\r\n'));
+  const windows = bin('StatsRow');
+  t('a file the same but for CRLF line endings counts as the same: kept, and it exits 0', windows.status === 0 && /kept\s+\S*StatsRow\.tsx/.test(windows.stdout), windows.stderr || windows.stdout);
+  fs.writeFileSync(path.join(app, 'not-a-folder'), 'hello');
+  const notFolder = bin('StatsRow', '--to', 'not-a-folder');
+  t('--to a file says it isn\'t a folder and exits 1, with no stack trace', notFolder.status === 1 && notFolder.stderr.includes('isn\'t a folder') && !/\n\s+at /.test(notFolder.stderr), notFolder.stderr);
+  fs.mkdirSync(path.join(app, 'clash', 'StatsRow.tsx'), { recursive: true });
+  const clash = bin('StatsRow', '--to', 'clash', '--force');
+  t('a folder where a file goes is named, even with --force, and nothing is written', clash.status === 1 && clash.stderr.includes('is a folder') && !/\n\s+at /.test(clash.stderr), clash.stderr);
   const unknown = bin('Dashbored');
   t('an unknown name exits 1 and writes nothing', unknown.status === 1 && unknown.stderr.includes('Dashbored'), unknown.stderr);
 } finally {

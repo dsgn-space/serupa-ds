@@ -109,6 +109,13 @@ function ToolbarRender({ ref, ...props }: ToolbarProps & React.RefAttributes<HTM
   }, [sync]);
   const [entries, setEntries] = React.useState<Entry[]>([]);
   // The menu lists the hidden controls as they are when it opens; choosing one presses the control itself.
+  // The words a control shows, without what's hidden in it: a disabledReason is a hidden span in the button, not
+  // part of its name ("Second", not "SecondLocked").
+  const shownText = (el: HTMLElement) => {
+    const copy = el.cloneNode(true) as HTMLElement;
+    for (const h of Array.from(copy.querySelectorAll('[hidden], [aria-hidden="true"]'))) h.remove();
+    return copy.textContent || '';
+  };
   const collect = function (): Entry[] {
     const r = root.current;
     if (!r) return [];
@@ -117,7 +124,7 @@ function ToolbarRender({ ref, ...props }: ToolbarProps & React.RefAttributes<HTM
       if (!(k instanceof HTMLElement) || k === more.current || !k.hasAttribute(OUT) || k.matches(POPUP)) continue;
       for (const el of itemsOf(k, true).concat(k.matches(ITEMS) ? [k] : [])) {
         const state = el.getAttribute('aria-pressed') || el.getAttribute('aria-checked');
-        const label = (el.getAttribute('aria-label') || el.textContent || '').trim();
+        const label = (el.getAttribute('aria-label') || shownText(el)).trim();
         if (label) out.push({ el, label, disabled: el.matches(':disabled') || el.getAttribute('aria-disabled') === 'true', checked: state == null ? null : state === 'true' });
       }
     }

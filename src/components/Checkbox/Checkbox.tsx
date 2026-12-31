@@ -71,6 +71,10 @@ export interface CheckboxGroupProps<V extends string | number = string | number>
 interface GroupState {
   name: string;
   values: readonly string[];
+  /** values as a set, made once a render: each box asks whether it's in, so a 1,000-box group doesn't scan 1,000 times. */
+  on: ReadonlySet<string>;
+  /** No box of the group is checked (a value with no box doesn't count): worked out once a render too. */
+  none: boolean;
   size: unknown;
   variant: unknown;
   invalid: boolean;
@@ -101,10 +105,10 @@ function boxView(g: GroupState, key: string, all: boolean): string {
   const head = [g.name, g.size, g.variant, g.invalid, g.errorMessage, g.disabled, g.required, g.readOnly, g.resets].join('|');
   if (all) {
     let enabled = 0, on = 0;
-    g.boxes.forEach((dis, k) => { if (!dis) { enabled++; if (g.values.includes(k)) on++; } });
+    g.boxes.forEach((dis, k) => { if (!dis) { enabled++; if (g.on.has(k)) on++; } });
     return head + '|' + enabled + '/' + on;
   }
-  return head + '|' + g.values.includes(key) + '|' + (g.required && !g.values.some((v) => g.boxes.has(v)));
+  return head + '|' + g.on.has(key) + '|' + (g.required && g.none);
 }
 
 const VARIANTS = ['plain', 'card'] as const;
@@ -177,7 +181,8 @@ function CheckboxGroupRender({ ref, ...props }: CheckboxGroupProps & React.RefAt
   // stand in, so select-all is enabled, and checked or mixed, from the first paint.
   const known = boxes.size ? boxes : childBoxes(props.children, !!props.disabled);
   const around = useControlSize(props.size);   // its own size, else a SerupaProvider's around it
-  const state: GroupState = { name: props.name || autoName, values: raw.map(String), size: around, variant: props.variant, invalid, errorMessage, disabled: !!props.disabled, required: !!props.required, readOnly: !!props.readOnly && !props.disabled, resets, boxes: known };
+  const values = raw.map(String);
+  const state: GroupState = { name: props.name || autoName, values, on: new Set(values), none: !values.some((v) => known.has(v)), size: around, variant: props.variant, invalid, errorMessage, disabled: !!props.disabled, required: !!props.required, readOnly: !!props.readOnly && !props.disabled, resets, boxes: known };
   const api: GroupApi = {
     register(v: string | number, dis: boolean) {
       const k = String(v);
@@ -267,7 +272,7 @@ function CheckboxRender({ ref, ...props }: CheckboxProps & React.RefAttributes<H
     if (group.readOnly) rest.readOnly = true;
     if (all) {
       // Checked when every enabled box is, indeterminate when some are; a click checks them all, or clears them when all are.
-      const enabled = [...group.boxes].filter(([, dis]) => !dis).map(([k]) => k), on = enabled.filter((k) => group.values.includes(k)).length;
+      const enabled = [...group.boxes].filter(([, dis]) => !dis).map(([k]) => k), on = enabled.filter((k) => group.on.has(k)).length;
       rest.checked = enabled.length > 0 && on === enabled.length;
       mixed = on > 0 && on < enabled.length;
       if (!enabled.length) rest.disabled = true;
@@ -275,10 +280,10 @@ function CheckboxRender({ ref, ...props }: CheckboxProps & React.RefAttributes<H
       rest.onChange = function (e: React.ChangeEvent<HTMLInputElement>) { if (ownChange) ownChange(e); group.toggleAll(on < enabled.length, e); };
     } else {
       rest.name = group.name;
-      rest.checked = group.values.includes(key);
+      rest.checked = group.on.has(key);
       rest.onChange = function (e: React.ChangeEvent<HTMLInputElement>) { if (ownChange) ownChange(e); group.toggle(key, e.currentTarget.checked, e); };
       // Required means at least one: every box is required while none is checked, so the browser asks for one.
-      if (group.required && !group.values.some((v) => group.boxes.has(v))) rest.required = true;
+      if (group.required && group.none) rest.required = true;
       // The browser's message is for one box ("check this box if you want to proceed"), which reads as if every
       // box were mandatory, so each says the group's instead (EW1).
       need = !!rest.required;

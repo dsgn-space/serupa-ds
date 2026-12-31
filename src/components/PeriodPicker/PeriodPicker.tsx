@@ -182,10 +182,11 @@ function PeriodPickerRender({ ref, ...props }: PeriodPickerProps & React.RefAttr
   };
   const move = (n: number) => { setFocus(clamp(n)); wantFocus.current = true; };
   // Escape anywhere in the popup closes it without a change, and focus goes back to the button.
-  const escape = (e: React.KeyboardEvent) => { if (e.key === 'Escape' && !isComposing(e)) { e.preventDefault(); e.stopPropagation(); close(true, 'escape'); } };
+  // A key a listener before this one prevented is left alone, here and in the grid.
+  const escape = (e: React.KeyboardEvent) => { if (e.key === 'Escape' && !e.defaultPrevented && !isComposing(e)) { e.preventDefault(); e.stopPropagation(); close(true, 'escape'); } };
   const onKeyDown = (e: React.KeyboardEvent<HTMLTableElement>) => {
     if (e.key === 'Escape') return escape(e);
-    if (e.altKey || e.ctrlKey || e.metaKey || isComposing(e)) return;
+    if (e.defaultPrevented || e.altKey || e.ctrlKey || e.metaKey || isComposing(e)) return;
     const k = gridKey(e);
     if (!k) return;
     e.preventDefault();

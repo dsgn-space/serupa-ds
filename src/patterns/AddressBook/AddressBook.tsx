@@ -118,7 +118,10 @@ export function AddressBook({ addresses: start = demo, defaultId, countries = CO
 
   const open = (a: Draft) => { setDraft(a); setMakeDefault(false); setProblems({}); setFailed(false); };
   const edit = (patch: Partial<Draft>) => { setDraft((d) => (d ? { ...d, ...patch } : d)); setFailed(false); };
-  const makeDef = (a: SavedAddress) => { setDef(a.id); onDefaultChange?.(a.id); announce(`${a.label} is now your default address`); later(focusId(`edit-${a.id}`)); };
+  // Make default and Remove act once: a second press before the list changes sends nothing more. Undo frees a remove.
+  const acting = React.useRef({ def: null as string | null, removed: new Set<string>() });
+  React.useEffect(() => { acting.current.def = null; }, [def]);   // once it's the default, Make default can come back later
+  const makeDef = (a: SavedAddress) => { if (acting.current.def === a.id) return; acting.current.def = a.id; setDef(a.id); onDefaultChange?.(a.id); announce(`${a.label} is now your default address`); later(focusId(`edit-${a.id}`)); };
 
   const save = (e: React.FormEvent) => {
     e.preventDefault();
@@ -143,6 +146,8 @@ export function AddressBook({ addresses: start = demo, defaultId, countries = CO
   };
 
   const remove = (a: SavedAddress) => {
+    if (acting.current.removed.has(a.id)) return;
+    acting.current.removed.add(a.id);
     const at = shown.indexOf(a), next = shown[at + 1] ?? shown[at - 1];
     setGone((g) => new Set(g).add(a.id));
     later(next ? focusId(`edit-${next.id}`) : () => heading.current?.focus());
@@ -150,7 +155,7 @@ export function AddressBook({ addresses: start = demo, defaultId, countries = CO
       title: `Removed ${a.label}`,
       // Gone for good: out of the list, and no longer hidden, so a reload that still has it (the remove failed) shows it.
       commit: () => { onRemove?.(a.id); setList((l) => l.filter((x) => x.id !== a.id)); setGone((g) => { const n = new Set(g); n.delete(a.id); return n; }); },
-      onUndo: () => { setGone((g) => { const n = new Set(g); n.delete(a.id); return n; }); later(focusId(`remove-${a.id}`)); },
+      onUndo: () => { acting.current.removed.delete(a.id); setGone((g) => { const n = new Set(g); n.delete(a.id); return n; }); later(focusId(`remove-${a.id}`)); },
     });
   };
 
@@ -177,7 +182,7 @@ export function AddressBook({ addresses: start = demo, defaultId, countries = CO
                     const isDef = a.id === def;
                     return (
                       <li key={a.id} className="flex">
-                        <Card className="flex w-full flex-col gap-3">
+                        <Card className="flex w-full min-w-0 flex-col gap-3 wrap-anywhere">
                           <div className="flex flex-wrap items-center gap-2">
                             <h3 className="m-0 text-base font-semibold">{a.label}</h3>
                             {isDef ? <Badge tone="info">Default</Badge> : null}

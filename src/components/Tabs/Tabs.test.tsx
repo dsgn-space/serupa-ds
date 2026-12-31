@@ -944,4 +944,21 @@ describe('Tabs (bug hunt, 24 December)', () => {
       expect(tab.hasAttribute('aria-controls')).toBe(false);
     });
   });
+
+  test('a Tab with aria-disabled passed straight in is not chosen by a click, and the arrows go past it', async () => {
+    const chosen: string[] = [];
+    await render(
+      <Tabs defaultValue="a" onValueChange={(v) => chosen.push(v)}>
+        <TabList aria-label="Sections"><Tab value="a">A</Tab><Tab value="b" aria-disabled="true">B</Tab><Tab value="c">C</Tab></TabList>
+        <TabPanel value="a">PA</TabPanel><TabPanel value="b">PB</TabPanel><TabPanel value="c">PC</TabPanel>
+      </Tabs>,
+    );
+    const tabs = [...document.querySelectorAll<HTMLButtonElement>('[role=tab]')];
+    tabs[1]!.click();
+    await new Promise((r) => setTimeout(r, 0));
+    expect([chosen, tabs[1]!.getAttribute('aria-selected')]).toEqual([[], 'false']);
+    tabs[0]!.focus();
+    await userEvent.keyboard('{ArrowRight}');
+    await expect.poll(() => chosen).toEqual(['c']);
+  });
 });

@@ -206,4 +206,13 @@ describe('ToggleGroup: Gemini, 24 December', () => {
     await btn('Left').click();
     expect(pressed()).toBe('left');
   });
+
+  test('aria-disabled passed straight in disables it as disabled does', async () => {
+    const onValueChange = vi.fn();
+    await render(<ToggleGroup aria-label="Format" aria-disabled="true" onValueChange={onValueChange}><ToggleButton value="bold">Bold</ToggleButton><ToggleButton value="italic">Italic</ToggleButton></ToggleGroup>);
+    const btn = document.querySelector<HTMLButtonElement>('button[value="bold"]')!;
+    btn.click();
+    await new Promise((r) => setTimeout(r, 0));
+    expect({ calls: onValueChange.mock.calls.length, pressed: btn.getAttribute('aria-pressed'), disabled: btn.disabled }).toEqual({ calls: 0, pressed: 'false', disabled: true });
+  });
 });

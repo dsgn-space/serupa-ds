@@ -57,9 +57,10 @@ export interface PageHeaderProps {
   headingRef?: React.Ref<HTMLHeadingElement> | undefined;
 }
 
-const button = (a: PageHeaderAction, variant: 'primary' | 'secondary') =>
-  a.href && !a.disabled ? <Button key={a.label} href={a.href} variant={variant} startIcon={a.icon}>{a.label}</Button>
-    : <Button key={a.label} variant={variant} startIcon={a.icon} disabled={a.disabled} onClick={a.onSelect}>{a.label}</Button>;
+// A link with onSelect calls it too, as its menu item does on a phone. Keys by place: two actions can share a label.
+const button = (a: PageHeaderAction, variant: 'primary' | 'secondary', i = 0) =>
+  a.href && !a.disabled ? <Button key={i} href={a.href} variant={variant} startIcon={a.icon} onClick={a.onSelect}>{a.label}</Button>
+    : <Button key={i} variant={variant} startIcon={a.icon} disabled={a.disabled} onClick={a.onSelect}>{a.label}</Button>;
 
 /** The top of a page: where it is, what it's called, what it's for, and what you can do there. */
 export function PageHeader({ breadcrumb, title, description, primary, secondary = [], sections, sectionsLabel = 'Sections', moreLabel = 'More actions', headingRef }: PageHeaderProps) {
@@ -68,7 +69,7 @@ export function PageHeader({ breadcrumb, title, description, primary, secondary 
     <div className={sections?.length ? 'flex flex-col gap-4' : 'flex flex-col gap-4 border-b border-separator pb-4'}>
       {breadcrumb?.length ? (
         <Breadcrumb>
-          {breadcrumb.map((b, i) => <BreadcrumbItem key={b.label} href={i < breadcrumb.length - 1 ? b.href : undefined}>{b.label}</BreadcrumbItem>)}
+          {breadcrumb.map((b, i) => <BreadcrumbItem key={i} href={i < breadcrumb.length - 1 ? b.href : undefined}>{b.label}</BreadcrumbItem>)}
         </Breadcrumb>
       ) : null}
       <div className="flex flex-wrap items-start justify-between gap-4">
@@ -81,10 +82,10 @@ export function PageHeader({ breadcrumb, title, description, primary, secondary 
             {primary ? button(primary, 'primary') : null}
             {secondary.length ? (
               <>
-                <div className="hidden min-w-0 max-w-full flex-wrap gap-2 sm:flex">{secondary.map((a) => button(a, 'secondary'))}</div>
+                <div className="hidden min-w-0 max-w-full flex-wrap gap-2 sm:flex">{secondary.map((a, i) => button(a, 'secondary', i))}</div>
                 <div className="sm:hidden">
                   <Menu placement="bottom-end" trigger={<IconButton variant="secondary" icon="more_horiz" label={moreLabel} hideTitle />}>
-                    {secondary.map((a) => <MenuItem key={a.label} href={a.disabled ? undefined : a.href} icon={a.icon} disabled={a.disabled} onSelect={a.onSelect}>{a.label}</MenuItem>)}
+                    {secondary.map((a, i) => <MenuItem key={i} href={a.disabled ? undefined : a.href} icon={a.icon} disabled={a.disabled} onSelect={a.onSelect}>{a.label}</MenuItem>)}
                   </Menu>
                 </div>
               </>

@@ -99,7 +99,7 @@ export function StatsRow({ title, headingLevel = 2, stats, period, loading = fal
         {loading
           // One name for all of them: the first skeleton is named, the others are only pictures.
           ? Array.from({ length: loadingCount }, (_, i) => <StatTile as="li" key={i} label="" value="" loading loadingLabel={i === 0 ? w.loading(title) : ''} />)
-          : stats.map((s) => <StatTile as="li" key={s.label} label={s.label} value={s.value} change={s.change} period={s.change ? period : undefined} trend={s.trend} />)}
+          : stats.map((s, i) => <StatTile as="li" key={i} label={s.label} value={s.value} change={s.change} period={s.change ? period : undefined} trend={s.trend} />)}
       </ul></SerupaProvider>}
     </section>
   );

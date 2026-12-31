@@ -186,4 +186,23 @@ describe('Skeleton', () => {
     expect(document.getElementById('done')).not.toBeNull();
     await expect.poll(() => document.getElementById('done'), { timeout: 2000 }).toBeNull();
   });
+
+  test('your aria-label names it; aria-labelledby names it with no "Loading…" beside it; a label of spaces names nothing', async () => {
+    const { container } = await render(
+      <div>
+        <h2 id="sk-title">Profile</h2>
+        <Skeleton data-testid="a" delay={0} aria-label="Loading profile" />
+        <Skeleton data-testid="b" delay={0} label="" aria-labelledby="sk-title" />
+        <Skeleton data-testid="c" delay={0} label="   " />
+        <Skeleton data-testid="d" delay={0} aria-labelledby="sk-title" />
+      </div>,
+    );
+    const at = (id: string) => container.querySelector(`[data-testid="${id}"]`)!;
+    expect({
+      a: at('a').getAttribute('aria-label'),
+      b: [at('b').getAttribute('role'), at('b').getAttribute('aria-hidden')],
+      c: [at('c').getAttribute('role'), at('c').getAttribute('aria-hidden'), at('c').getAttribute('aria-label')],
+      d: [at('d').getAttribute('role'), at('d').getAttribute('aria-label')],
+    }).toEqual({ a: 'Loading profile', b: ['progressbar', null], c: [null, 'true', null], d: ['progressbar', null] });
+  });
 });

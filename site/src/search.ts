@@ -52,8 +52,9 @@ function wordScore(typed: string, word: string): number {
   return [0, most].some((more) => edits(typed, word.slice(0, typed.length + more), most) <= most) || edits(typed, word, most) <= most ? 1 : 0;
 }
 
-// As CommandPalette scores the whole query: 5 the label, 4 its start, 3 a word in it, 2 inside it, 1.5 a keyword (a
-// page's other names, which say what it is about), 1 its summary (which only mentions it).
+// As CommandPalette scores the whole query: 5 the label, 4 its start, 3 a word in it, 2.5 a keyword said whole (a page's
+// other names: "vite" is Getting started's, before "Accept invite", which only holds the letters), 2 inside the label,
+// 1.5 inside a keyword, 1 its summary (which only mentions it).
 function whole(c: Command, q: string): number {
   // "empty state" is the name of EmptyState as much as "emptystate" is: a component's name, said as words.
   const label = fold(q.includes(' ') ? c.label.replace(/([a-z])([A-Z])/g, '$1 $2') : c.label);
@@ -61,8 +62,10 @@ function whole(c: Command, q: string): number {
   if (label.startsWith(q)) return 4;
   const at = label.indexOf(q);
   if (at > 0 && /[\s\-_/.:]/.test(label.charAt(at - 1))) return 3;
+  const keys = (c.keywords || []).map((k) => fold(k));
+  if (keys.includes(q)) return 2.5;
   if (at > 0) return 2;
-  if ((c.keywords || []).some((k) => fold(k).includes(q))) return 1.5;
+  if (keys.some((k) => k.includes(q))) return 1.5;
   return c.description && fold(c.description).includes(q) ? 1 : 0;
 }
 

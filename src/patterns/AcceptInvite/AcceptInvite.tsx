@@ -99,7 +99,12 @@ export function AcceptInvite({ invite = demo, signedInAs = invite.email, now, on
     setBusy(true);
     void Promise.resolve().then(() => onJoin?.()).then(() => setDone('joined'), () => setFailed(true)).finally(() => { inFlight.current = false; setBusy(false); });
   };
-  const decline = () => { onDecline?.(); setDone('declined'); };
+  const decline = () => {
+    if (inFlight.current) return;   // the same for Decline: a second press declines once
+    inFlight.current = true;
+    onDecline?.();
+    setDone('declined');
+  };
   React.useEffect(() => { if (done) answer.current?.focus(); }, [done]);
 
   return (
@@ -112,7 +117,7 @@ export function AcceptInvite({ invite = demo, signedInAs = invite.email, now, on
       <Container as="main" size="prose" className="py-8 outline-none" id="main">
         <Stack gap={0}>
           <OfflineBanner online={online} placement="inline" className="mb-6">You can read the invitation; joining needs a connection.</OfflineBanner>
-          <Card padding="lg" className="flex flex-col gap-4">
+          <Card padding="lg" className="flex flex-col gap-4 wrap-anywhere">
             {done ? (
               <section aria-labelledby="invite-answer" className="flex flex-col items-start gap-3">
                 <h1 id="invite-answer" ref={answer} tabIndex={-1} className="m-0 text-2xl font-semibold outline-none">
@@ -134,16 +139,16 @@ export function AcceptInvite({ invite = demo, signedInAs = invite.email, now, on
               <>
                 <div className="flex items-center gap-3">
                   <Avatar name={invite.from} size="lg" />
-                  <h1 className="m-0 text-2xl font-semibold">{invite.from} invited you to join {invite.workspace}</h1>
+                  <h1 className="m-0 min-w-0 text-2xl font-semibold">{invite.from} invited you to join {invite.workspace}</h1>
                 </div>
                 <DescriptionList>
                   <DescriptionItem term="Your role">{invite.role}: {invite.roleCan}</DescriptionItem>
                   <DescriptionItem term="Members">
                     <span className="flex flex-wrap items-center gap-2">
                       <AvatarGroup size="sm" max={4} total={invite.members.length} aria-label={`Members of ${invite.workspace}`}>
-                        {shown.map((m) => <Avatar key={m} name={m} />)}
+                        {shown.map((m, i) => <Avatar key={`${i}:${m}`} name={m} />)}
                       </AvatarGroup>
-                      <span>{formatNumber(invite.members.length, locale)} people</span>
+                      <span>{formatNumber(invite.members.length, locale)} {invite.members.length === 1 ? 'person' : 'people'}</span>
                     </span>
                   </DescriptionItem>
                   <DescriptionItem term="Invite ends">{ends}</DescriptionItem>

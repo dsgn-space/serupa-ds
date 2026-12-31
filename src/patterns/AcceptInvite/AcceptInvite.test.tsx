@@ -1,7 +1,7 @@
 import * as React from 'react';
 import { describe, expect, test, vi } from 'vitest';
 import { render } from 'vitest-browser-react';
-import { userEvent } from 'vitest/browser';
+import { page, userEvent } from 'vitest/browser';
 import { AcceptInvite, inviteState, type WorkspaceInvite } from './AcceptInvite';
 
 const active = () => document.activeElement as HTMLElement;
@@ -75,5 +75,38 @@ describe('AcceptInvite: a second press before the first send settles sends nothi
     await expect.poll(() => onJoin.mock.calls.length).toBe(1);
     await new Promise((r) => setTimeout(r, 50));
     expect(onJoin).toHaveBeenCalledTimes(1);
+  });
+
+  test('a second press of Decline before it answers declines once', async () => {
+    const onDecline = vi.fn();
+    const screen = await render(<AcceptInvite invite={invite} now={before} onDecline={onDecline} />);
+    const btn = screen.getByRole('button', { name: 'Decline' }).element() as HTMLElement;
+    btn.click();
+    btn.click();
+    await expect.poll(() => document.querySelector('h1')?.textContent).toBe('Invite declined');
+    expect(onDecline).toHaveBeenCalledTimes(1);
+  });
+
+  test('one member is "1 person", and members with the same name are each shown with no key warning', async () => {
+    const err = vi.spyOn(console, 'error');
+    try {
+      await render(<AcceptInvite invite={{ ...invite, members: ['Dewi Lestari'] }} now={before} />);
+      expect(document.body.textContent).toContain('1 person');
+      expect(document.body.textContent).not.toContain('1 people');
+      await render(<AcceptInvite invite={{ ...invite, members: ['Alex Rivera', 'Alex Rivera', 'Chen Wei'] }} now={before} />);
+      expect(err.mock.calls.map((c) => c.map(String).join(' ')).filter((m) => m.includes('same key'))).toEqual([]);
+    } finally { err.mockRestore(); }
+  });
+
+  test('long unbroken names and addresses wrap at 320 px, before and after answering', async () => {
+    await page.viewport(320, 720);
+    try {
+      const long = { ...invite, from: 'AbdulrahmanMuhammadAlTaweelWithoutSpaces', workspace: 'AcmeSuperLongWorkspaceNameWithoutAnySpaces2026', email: 'verylongaddress.withoutspaces.testaccount@subdomain.example.org' };
+      const screen = await render(<AcceptInvite invite={long} signedInAs="another.verylongaddress.withoutspaces@subdomain.example.org" now={before} />);
+      expect(document.documentElement.scrollWidth).toBeLessThanOrEqual(320);
+      await screen.getByRole('button', { name: 'Decline' }).click();
+      await expect.poll(() => document.querySelector('h1')?.textContent).toBe('Invite declined');
+      expect(document.documentElement.scrollWidth).toBeLessThanOrEqual(320);
+    } finally { await page.viewport(900, 700); }
   });
 });

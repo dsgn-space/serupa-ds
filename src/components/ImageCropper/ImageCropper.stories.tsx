@@ -37,7 +37,7 @@ function ProfilePhotoDemo(args: React.ComponentProps<typeof ImageCropper>) {
   const [out, setOut] = React.useState<string | null>(null);
   return (
     <div className="flex flex-wrap gap-6 items-start">
-      <Field label="Profile photo" hint="Shown round, beside your name." style={{ inlineSize: 320 }}>
+      <Field label="Profile photo" hint="Shown round, beside your name." style={{ inlineSize: '100%', maxInlineSize: 320 }}>
         <ImageCropper {...args} aria-label={undefined} onCropChange={setArea} />
       </Field>
       <div className="grid gap-2 justify-items-start">

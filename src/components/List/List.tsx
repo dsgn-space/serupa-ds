@@ -125,7 +125,7 @@ function ListRender({ ref, ...props }: ListProps & React.RefAttributes<HTMLUList
   };
   const onKeyDown = (e: React.KeyboardEvent<HTMLUListElement>) => {
     const t = e.target as HTMLElement, row = t.closest<HTMLElement>('[data-list-value]');
-    if (!row || row.parentElement !== ul.current || (modified(e) && e.key.indexOf('Arrow') === 0)) return;
+    if (!row || e.defaultPrevented || row.parentElement !== ul.current || (modified(e) && e.key.indexOf('Arrow') === 0)) return;
     const all = rows(), i = all.indexOf(row), onRow = t === row;
     const inside = Array.from(row.querySelectorAll<HTMLElement>(INSIDE)).filter((c) => !(c as HTMLButtonElement).disabled);
     const rtl = isRtl(row);

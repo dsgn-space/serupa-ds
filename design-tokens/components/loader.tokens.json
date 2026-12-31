@@ -133,7 +133,7 @@
       "breathe-opacity": {
         "$type": "number",
         "$value": 0.5,
-        "$description": "How far the pulse variant fades at the middle of its breath (50% opacity).",
+        "$description": "How far the ring fades at the middle of its breath under reduced motion (50% opacity).",
         "$extensions": {
           "com.serupa": {
             "cssVar": "--loader-breathe-opacity"

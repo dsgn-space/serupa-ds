@@ -73,7 +73,9 @@ export function Footer({ groups, languages = [], language, onLanguageChange, the
   const [was, setWas] = React.useState(language);
   if (language !== was) { setWas(language); if (language != null) setPicked(language); }
   const choices = themes ?? [{ value: 'system', label: l.system }, { value: 'light', label: l.light }, { value: 'dark', label: l.dark }];
-  const changeLanguage = (e: React.FormEvent) => { e.preventDefault(); if (picked !== language) onLanguageChange?.(picked); };
+  // A choice taken out of languages since is no choice: the picker shows, and Change sends, the page's language.
+  const current = languages.some((x) => x.value === picked) ? picked : (language ?? languages[0]?.value ?? '');
+  const changeLanguage = (e: React.FormEvent) => { e.preventDefault(); if (current !== language) onLanguageChange?.(current); };
   return (
     <footer className="border-t border-separator bg-bg-raised text-fg">
       {/* The same width and side padding as a PageSection size="lg" above it, so their content lines up. */}
@@ -93,7 +95,7 @@ export function Footer({ groups, languages = [], language, onLanguageChange, the
             {languages.length > 1 && onLanguageChange ? (
               <form onSubmit={changeLanguage} className="flex items-end gap-2">
                 <Field label={l.language}>
-                  <Select value={picked} onChange={(e) => setPicked(e.target.value)}>
+                  <Select value={current} onChange={(e) => setPicked(e.target.value)}>
                     {languages.map((x) => <option key={x.value} value={x.value} lang={x.lang ?? x.value}>{x.label}</option>)}
                   </Select>
                 </Field>

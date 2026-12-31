@@ -355,4 +355,23 @@ describe('TagGroup: quick presses (Gemini, 24 December, the kind of ToggleGroup 
     row('bug').click();
     expect(calls.at(-1)).toEqual(['design', 'bug']);
   });
+
+  test('your onKeyDown runs first: preventDefault() in it keeps a tag from being removed or focus from moving', async () => {
+    const onRemove = vi.fn(), seen: string[] = [];
+    await render(<TagGroup aria-label="Tags" items={[{ id: 'a', label: 'Alpha' }, { id: 'b', label: 'Beta' }]} onRemove={onRemove} onKeyDown={(e) => { seen.push(e.key); e.preventDefault(); }} />);
+    const first = document.querySelector<HTMLElement>('[data-tag-id="a"]')!;
+    first.focus();
+    await userEvent.keyboard('{Delete}{ArrowRight}');
+    expect({ seen, removed: onRemove.mock.calls.length, stayed: document.activeElement === first }).toEqual({ seen: ['Delete', 'ArrowRight'], removed: 0, stayed: true });
+  });
+
+  test('picking a tag with 499 picked reads each tag once, not every tag for each picked one', async () => {
+    let reads = 0;
+    const items = Array.from({ length: 500 }, (_, i) => { const id = `t${i}`; return { get id() { reads++; return id; }, label: `Tag ${i}` }; });
+    await render(<TagGroup aria-label="Tags" items={items} selectionMode="multiple" defaultSelected={items.slice(0, 499).map((i) => i.id)} />);
+    reads = 0;
+    document.querySelector<HTMLElement>('[data-tag-id="t499"]')!.click();
+    await new Promise((r) => setTimeout(r, 0));
+    expect(reads).toBeLessThan(10000);
+  });
 });

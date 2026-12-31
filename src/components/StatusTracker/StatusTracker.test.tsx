@@ -339,4 +339,20 @@ describe('StatusTracker: the summary\'s counts', () => {
     await rerender(<SerupaProvider locale="id-ID" labels={idLabels}><StatusTracker label="API" days={sampleDays(1200)} /></SerupaProvider>);
     expect(document.querySelector('[data-component="status-tracker"] p')!.textContent).toContain('selama 1.200 hari');
   });
+
+  test('aria-describedby goes on the list, with its name, not on the wrapper', async () => {
+    const days: StatusDay[] = [{ date: '2026-11-01', state: 'up' }, { date: '2026-11-02', state: 'down' }];
+    const { container } = await render(<div><p id="st-hint">Last 90 days.</p><StatusTracker label="API" days={days} aria-describedby="st-hint" /></div>);
+    const root = container.firstElementChild!.lastElementChild!;
+    expect([root.getAttribute('aria-describedby'), container.querySelector('ol[role="list"]')!.getAttribute('aria-describedby')]).toEqual([null, 'st-hint']);
+  });
+
+  test('an arrow a listener before it prevented is left alone', async () => {
+    const days: StatusDay[] = [{ date: '2026-11-01', state: 'up' }, { date: '2026-11-02', state: 'down' }];
+    await render(<div onKeyDownCapture={(e) => e.preventDefault()}><StatusTracker label="API" days={days} /></div>);
+    const items = document.querySelectorAll<HTMLElement>('ol[role="list"] li');
+    items[1]!.focus();
+    await userEvent.keyboard('{ArrowLeft}');
+    expect(document.activeElement).toBe(items[1]);
+  });
 });

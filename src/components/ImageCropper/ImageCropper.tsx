@@ -231,7 +231,7 @@ function ImageCropperRender({ ref, ...given }: ImageCropperProps & React.RefAttr
     if (!left) setDragging(null);
   };
   const onKey = (e: React.KeyboardEvent<HTMLDivElement>) => {
-    if (!live || !nat || !area || e.altKey || e.ctrlKey || e.metaKey) return;
+    if (!live || !nat || !area || e.defaultPrevented || e.altKey || e.ctrlKey || e.metaKey) return;
     const k = e.key, f = e.shiftKey ? 0.5 : 0.1;
     const dx = k === 'ArrowLeft' ? -1 : k === 'ArrowRight' ? 1 : 0, dy = k === 'ArrowUp' ? -1 : k === 'ArrowDown' ? 1 : 0;
     if (dx || dy) {

@@ -110,6 +110,13 @@ export function writeView(v: View): string {
   return s ? `?${s}` : '';
 }
 
+
+/** The projects a view shows, in the list's order: not archived, and matching its search and filters. */
+function matchProjects(projects: readonly Project[], archived: ReadonlySet<string>, v: View): Project[] {
+  const q = v.q.trim().toLowerCase();
+  return projects.filter((p) => !archived.has(p.name) && (!q || p.name.toLowerCase().includes(q)) && (!v.status || p.status === v.status) && (!v.owner || p.owner === v.owner));
+}
+
 /** The list page: a skip link, a header, then main with the h1, the search and filters, the table and the pages. */
 export function ListSearch({ projects = demo, search = '', onSearchChange, pageSize = 10, onArchive, onExport, loading = false, loadFailed = false, onRetry, online }: ListSearchProps) {
   const locale = useLocale();
@@ -117,10 +124,7 @@ export function ListSearch({ projects = demo, search = '', onSearchChange, pageS
   const [picked, setPicked] = React.useState<string[]>([]);
   const mainRef = React.useRef<HTMLElement>(null);
   const [archived, setArchived] = React.useState<ReadonlySet<string>>(() => new Set());
-  const matches = (v: View) => {
-    const q = v.q.trim().toLowerCase();
-    return projects.filter((p) => !archived.has(p.name) && (!q || p.name.toLowerCase().includes(q)) && (!v.status || p.status === v.status) && (!v.owner || p.owner === v.owner));
-  };
+  const matches = (v: View) => matchProjects(projects, archived, v);
   const change = (next: Partial<View>, keepPage = false) => {
     const v = { ...view, ...next, page: keepPage ? next.page ?? view.page : 1 };
     setView(v);
@@ -148,8 +152,11 @@ export function ListSearch({ projects = demo, search = '', onSearchChange, pageS
   };
 
   const live = projects.length - archived.size;
-  const found = matches(view)
-    .sort((a, b) => (view.dir === 'ascending' ? 1 : -1) * a[view.sort].localeCompare(b[view.sort]));
+  // Sorted again only when the list or the view changes, not on every row's checkbox.
+  const found = React.useMemo(() => {
+    const compare = new Intl.Collator().compare;
+    return matchProjects(projects, archived, view).sort((a, b) => (view.dir === 'ascending' ? 1 : -1) * compare(a[view.sort], b[view.sort]));
+  }, [projects, archived, view]);
   const pages = Math.max(1, Math.ceil(found.length / pageSize));
   const page = Math.min(view.page, pages);
   const rows = found.slice((page - 1) * pageSize, page * pageSize);

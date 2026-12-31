@@ -53,7 +53,9 @@ export interface SidebarItemOwnProps {
   defaultOpen?: boolean | undefined;
   /** With children: whether the group is open, controlled. Pair it with onOpenChange. */
   open?: boolean | undefined;
-  /** With children: called when the group's button asks to open or close it, with why: { reason: 'trigger' }. */
+  /** With children: called when the group's button asks to open or close it, with why: { reason: 'trigger' }. In the
+   * collapsed rail the group is a menu, and this is called as that menu opens and closes, with its reason; open and
+   * defaultOpen keep the group's own state for when the sidebar expands again. */
   onOpenChange?: ((open: boolean, details: OpenChangeDetails) => void) | undefined;
 }
 
@@ -253,10 +255,10 @@ function SidebarItemBaseRender({ ref, ...props }: ItemProps & React.RefAttribute
   if (group && rail) {
     return (
       <li className="srp-sidebar__li">
-        <Menu placement="right-start" trigger={
+        <Menu placement="right-start" onOpenChange={props.onOpenChange} trigger={
           props.label != null && props.label !== false && props.label !== ''
-            ? <Tooltip content={props.label} placement="right" role="label"><button type="button" {...btnProps} ref={ref as React.Ref<HTMLButtonElement>} className={cls} data-current={here}>{inner(false)}</button></Tooltip>
-            : <button type="button" {...btnProps} ref={ref as React.Ref<HTMLButtonElement>} className={cls} data-current={here}>{inner(false)}</button>
+            ? <Tooltip content={props.label} placement="right" role="label"><button type="button" {...btnProps} ref={ref as React.Ref<HTMLButtonElement>} className={cls} data-current={here} onClick={props.onClick}>{inner(false)}</button></Tooltip>
+            : <button type="button" {...btnProps} ref={ref as React.Ref<HTMLButtonElement>} className={cls} data-current={here} onClick={props.onClick}>{inner(false)}</button>
         }>
           {railItems(kids)}
         </Menu>

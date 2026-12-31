@@ -1337,4 +1337,40 @@ describe('hunt s2', () => {
     await render(<SerupaProvider locale="en-US"><Table caption="Rates"><TableBody><TableRow><TableCell id="rate">{0.00045}</TableCell><TableCell id="pi">{3.14159}</TableCell></TableRow></TableBody></Table></SerupaProvider>);
     expect([el('rate').textContent, el('pi').textContent]).toEqual(['0.00045', '3.14159']);
   });
+
+  test('the resize handle leaves an arrow a listener before it prevented alone', async () => {
+    const onWidthChange = vi.fn();
+    await render(
+      <div onKeyDownCapture={(e) => e.preventDefault()}>
+        <Table layout="fixed" caption="Resize">
+          <TableHead><TableRow><TableHeaderCell resizable width={120} onWidthChange={onWidthChange}>Name</TableHeaderCell></TableRow></TableHead>
+          <TableBody><TableRow><TableCell>Alpha</TableCell></TableRow></TableBody>
+        </Table>
+      </div>,
+    );
+    const handle = document.querySelector<HTMLElement>('[role="separator"]')!;
+    handle.focus();
+    await userEvent.keyboard('{ArrowRight}');
+    expect(onWidthChange).not.toHaveBeenCalled();
+  });
+
+  test('Fit column puts every cell on one line before it measures any: one layout, not one a row', async () => {
+    const rows = Array.from({ length: 20 }, (_, i) => i);
+    const { container } = await render(
+      <Table layout="fixed" caption="Resize">
+        <TableHead><TableRow><TableHeaderCell resizable width={120}>Name</TableHeaderCell><TableHeaderCell>Val</TableHeaderCell></TableRow></TableHead>
+        <TableBody>{rows.map((i) => <TableRow key={i}><TableCell>Item {i}</TableCell><TableCell>{i}</TableCell></TableRow>)}</TableBody>
+      </Table>,
+    );
+    const cells = [...container.querySelectorAll<HTMLTableCellElement>('tbody td:first-child')];
+    const orig = Range.prototype.getBoundingClientRect;
+    let interleaved = 0, measured = 0;
+    const spy = vi.spyOn(Range.prototype, 'getBoundingClientRect').mockImplementation(function (this: Range) {
+      if (measured > 0 && cells[0]!.style.whiteSpace !== 'nowrap') interleaved++;
+      measured++;
+      return orig.call(this);
+    });
+    try { container.querySelector<HTMLElement>('[role="separator"]')!.dispatchEvent(new MouseEvent('dblclick', { bubbles: true })); } finally { spy.mockRestore(); }
+    expect([measured > 1, interleaved]).toEqual([true, 0]);
+  });
 });

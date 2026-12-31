@@ -185,11 +185,11 @@ export function Invoice({ invoice: start = demo, currency = 'USD', today = '2025
                 <div className="grid gap-6 md:grid-cols-3">
                   <section aria-labelledby="from">
                     <h2 id="from" className="m-0 text-sm font-semibold text-fg-secondary">From</h2>
-                    <address className="not-italic">{inv.from.map((l) => <div key={l}>{l}</div>)}</address>
+                    <address className="not-italic">{inv.from.map((l, i) => <div key={i}>{l}</div>)}</address>
                   </section>
                   <section aria-labelledby="to">
                     <h2 id="to" className="m-0 text-sm font-semibold text-fg-secondary">To</h2>
-                    <address className="not-italic">{inv.to.map((l) => <div key={l}>{l}</div>)}</address>
+                    <address className="not-italic">{inv.to.map((l, i) => <div key={i}>{l}</div>)}</address>
                   </section>
                   <section aria-labelledby="dates">
                     <h2 id="dates" className="m-0 text-sm font-semibold text-fg-secondary">Dates</h2>

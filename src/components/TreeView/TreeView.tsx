@@ -1,5 +1,6 @@
 'use client';
 import * as React from 'react';
+import { ariaOn } from '../../internal/ariaOn';
 import { cn, isInvalid, omit, useMergedRef, useIsoLayoutEffect, useLatest } from '../../internal/cn';
 import { NAME_HOW, useNameCheck } from '../../internal/nameCheck';
 import { named } from '../../internal/component';
@@ -207,7 +208,11 @@ function TreeViewRender({ ref, ...props }: TreeViewProps & React.RefAttributes<H
     if (parent != null) go(parent); else if (near) go(near.item.id);
   }, [rows, focusId]);
 
+  // aria-disabled passed straight in on the tree: its items can still be moved through and read, but nothing in it
+  // is chosen, expanded or collapsed.
+  const off = ariaOn(props['aria-disabled']);
   const pick = (next: string[]) => {
+    if (off) return;
     // Ctrl+A or a Shift range over items all picked already changes nothing.
     const cur = valueNow.current;
     if (next.length === cur.length && next.every((v, n) => (cascade ? cur[n] === v : cur.includes(v)))) return;
@@ -224,7 +229,7 @@ function TreeViewRender({ ref, ...props }: TreeViewProps & React.RefAttributes<H
     if (props.onExpandedChange) props.onExpandedChange(next);
   };
   const toggleOpen = (item: TreeViewItem) => {
-    if (item.disabled || !opens(item)) return;
+    if (item.disabled || off || !opens(item)) return;
     const now = openNow.current, was = now.includes(item.id);
     setOpen(was ? now.filter((x) => x !== item.id) : now.concat(item.id));
     // Closing an item that holds the focused one brings focus up to it.

@@ -70,6 +70,18 @@ describe('Patterns/Activity log', () => {
     await screen.getByRole('button', { name: /Clear filters/ }).click();
     await expect.poll(status).toBe('11 events');
     await expect.element(screen.getByRole('searchbox')).toHaveValue('');
+    expect(active()).toBe(screen.getByRole('searchbox').element());   // not lost with the button
+  });
+
+  test('a new pageSize shows that many at once; Export waits for the log to load', async () => {
+    const events = Array.from({ length: 10 }, (_, i) => ev(`e${i}`, `User ${i}`, `did action ${i}`, 'members'));
+    const screen = await render(<ActivityLog events={events} pageSize={8} />);
+    expect(rows()).toHaveLength(8);
+    await screen.rerender(<ActivityLog events={events} pageSize={3} />);
+    expect(rows()).toHaveLength(3);
+    const onExport = vi.fn();
+    await screen.rerender(<ActivityLog loading events={[]} onExport={onExport} />);
+    expect(screen.getByRole('button', { name: 'Export' }).elements()).toHaveLength(0);
   });
 
   test('a type with no events says so by its name; one event is "1 event"', async () => {

@@ -30,15 +30,23 @@ ${END}
 `;
 
 /**
- * An AGENTS.md with the section in it: added at the end, or put in place of an older one between the markers.
+ * An AGENTS.md with the section in it: added at the end, or put in place of an older one between the markers. A file
+ * with CRLF line endings keeps them, so running it again on one changes nothing. Markers that don't pair up, a start
+ * with no end after it or an end with no start, throw rather than guess, since a guess could delete the file's own
+ * words between them.
  * @param {string} text the file as it is ('' when there is none)
  * @param {string} [title] the heading for a new file
  */
 export function withSection(text, title = 'Agents') {
-  const at = text.indexOf(START), end = text.indexOf(END);
-  if (at >= 0 && end > at) return text.slice(0, at) + SECTION.trimEnd() + text.slice(end + END.length);
-  if (!text.trim()) return `# ${title}\n\n${SECTION}`;
-  return text.replace(/\s*$/, '\n\n') + SECTION;
+  const crlf = text.includes('\r\n');
+  const lf = crlf ? text.replace(/\r\n/g, '\n') : text;
+  const starts = lf.split(START).length - 1, ends = lf.split(END).length - 1;
+  const at = lf.indexOf(START), end = lf.indexOf(END);
+  if (starts !== ends || starts > 1 || (starts && end < at)) throw new Error(`AGENTS.md has ${starts} ${START} and ${ends} ${END} out of order or unpaired, so it was left as it is. Leave one pair around the Serupa section, or none, and run it again.`);
+  const out = starts ? lf.slice(0, at) + SECTION.trimEnd() + lf.slice(end + END.length)
+    : !lf.trim() ? `# ${title}\n\n${SECTION}`
+      : lf.replace(/\s*$/, '\n\n') + SECTION;
+  return crlf ? out.replace(/\n/g, '\r\n') : out;
 }
 
 /** CLAUDE.md for a project that has none: Claude Code reads the AGENTS.md it imports. */
@@ -52,14 +60,16 @@ function main(argv) {
   if (extra !== undefined) { console.error(`serupa-agents: one folder only, not ${extra}\n${USAGE}`); return 2; }
   if (!fs.existsSync(dir) || !fs.statSync(dir).isDirectory()) { console.error(`${dir} isn't a folder.`); return 1; }
   const agents = path.join(dir, 'AGENTS.md'), claude = path.join(dir, 'CLAUDE.md');
+  for (const f of [agents, claude]) if (fs.existsSync(f) && !fs.statSync(f).isFile()) { console.error(`serupa-agents: ${f} isn't a file, so nothing was changed.`); return 1; }
   const before = fs.existsSync(agents) ? fs.readFileSync(agents, 'utf8') : '';
-  const after = withSection(before);
+  let after;
+  try { after = withSection(before); } catch (e) { console.error(`serupa-agents: ${e.message}`); return 1; }
   const said = [];
   if (after !== before) { fs.writeFileSync(agents, after); said.push(before ? 'added the Serupa section to AGENTS.md' : 'made AGENTS.md'); }
   if (!fs.existsSync(claude)) { fs.writeFileSync(claude, CLAUDE); said.push('made CLAUDE.md (@AGENTS.md)'); }
   else {
     const text = fs.readFileSync(claude, 'utf8');
-    if (!/^@AGENTS\.md\s*$/m.test(text)) { fs.writeFileSync(claude, text.replace(/\s*$/, '\n\n') + CLAUDE); said.push('added @AGENTS.md to CLAUDE.md'); }
+    if (!/^@AGENTS\.md\s*$/m.test(text)) { fs.writeFileSync(claude, text.trim() ? text.replace(/\s*$/, '\n\n') + CLAUDE : CLAUDE); said.push('added @AGENTS.md to CLAUDE.md'); }
   }
   console.log(said.length ? `serupa-agents: ${said.join(', ')}.` : 'serupa-agents: AGENTS.md already points at the Serupa skill; nothing changed.');
   return 0;

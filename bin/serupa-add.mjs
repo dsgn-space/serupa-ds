@@ -33,11 +33,15 @@ export function plan(list, names) {
   return { files };
 }
 
-/** What writing those files into the folder would do to each: write it, keep it (the same already), or refuse (different). */
+/**
+ * What writing those files into the folder would do to each: write it, keep it (the same already, CRLF line endings
+ * or not), refuse (different), or stop on a folder of that name, which not even --force replaces.
+ */
 export function sort(files, folder, force = false) {
   return Object.entries(files).map(([file, text]) => {
     const at = path.join(folder, file);
-    const now = fs.existsSync(at) ? fs.readFileSync(at, 'utf8') : null;
+    if (fs.existsSync(at) && !fs.statSync(at).isFile()) return { file, at, text, act: 'folder' };
+    const now = fs.existsSync(at) ? fs.readFileSync(at, 'utf8').replace(/\r\n/g, '\n') : null;
     return { file, at, text, act: now === null || (force && now !== text) ? 'write' : now === text ? 'same' : 'refuse' };
   });
 }
@@ -70,14 +74,19 @@ function main(argv) {
     console.error(`serupa-add: no pattern or block called ${p.unknown.join(', ')}. npx serupa-add lists them all.`);
     return 1;
   }
+  if (fs.existsSync(to) && !fs.statSync(to).isDirectory()) { console.error(`serupa-add: ${to} isn't a folder, so nothing was written.`); return 1; }
   const acts = sort(p.files, to, force);
+  const folders = acts.filter((a) => a.act === 'folder');
+  if (folders.length) { console.error(`serupa-add: ${folders.map((a) => a.at).join(', ')} ${folders.length === 1 ? 'is a folder' : 'are folders'}, so nothing was written.`); return 1; }
   const refused = acts.filter((a) => a.act === 'refuse');
   if (refused.length) {
     console.error(`serupa-add: ${refused.map((a) => a.at).join(', ')} already there with other content, so nothing was written. --force replaces ${refused.length === 1 ? 'it' : 'them'}.`);
     return 1;
   }
-  fs.mkdirSync(to, { recursive: true });
-  for (const a of acts) if (a.act === 'write') fs.writeFileSync(a.at, a.text);
+  try {
+    fs.mkdirSync(to, { recursive: true });
+    for (const a of acts) if (a.act === 'write') fs.writeFileSync(a.at, a.text);
+  } catch (e) { console.error(`serupa-add: couldn't write into ${to} (${e.code ?? e.message}).`); return 1; }
   const added = names.map((n) => find(data.templates, n).name);
   if (json) process.stdout.write(JSON.stringify(acts.map(({ text: _, ...a }) => a), null, 1) + '\n');
   else console.log(`${acts.map((a) => `${a.act === 'write' ? 'wrote' : 'kept '} ${a.at}`).join('\n')}\n\nImport ${added.join(', ')} from ${added.map((n) => path.join(to, `${n}.tsx`)).join(', ')}. Its Storybook page shows it working.`);

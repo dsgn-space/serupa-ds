@@ -14,6 +14,7 @@ import { en as comboWords } from '../Combobox/labels';
 import { en as moreWords } from '../ShowMore/labels';
 import { isRtl } from '../../internal/position';
 import { modified } from '../../internal/roving';
+import { isComposing } from '../../internal/ime';
 import { activeIn } from '../../internal/root';
 
 const allWords = /* @__PURE__ */ Object.assign({}, words, comboWords, moreWords);
@@ -57,7 +58,7 @@ export interface TagGroupProps extends Omit<React.HTMLAttributes<HTMLDivElement>
 
 function TagGroupRender({ ref, ...props }: TagGroupProps & React.RefAttributes<HTMLDivElement>) {
   const L = useSettings(allWords).labels;
-  const rest = omit(props, { items: 1, label: 1, onRemove: 1, selectionMode: 1, selected: 1, defaultSelected: 1, onSelectedChange: 1, max: 1, emptyText: 1, className: 1, 'aria-label': 1, 'aria-labelledby': 1 } as const);
+  const rest = omit(props, { items: 1, label: 1, onRemove: 1, selectionMode: 1, selected: 1, defaultSelected: 1, onSelectedChange: 1, max: 1, emptyText: 1, className: 1, 'aria-label': 1, 'aria-labelledby': 1, onKeyDown: 1 } as const);
   const emptyText = props.emptyText;
   const id = React.useId(), labelId = `${id}-label`;
   const mode = props.selectionMode || 'none';
@@ -100,7 +101,8 @@ function TagGroupRender({ ref, ...props }: TagGroupProps & React.RefAttributes<H
   const select = (t: TagItem) => {
     if (mode === 'none' || t.disabled) return;
     // Only tags still in items count: a removed tag's id would otherwise ride along in every later change.
-    const live = now.current.filter((x) => props.items.some((o) => o.id === x)), on = live.includes(t.id);
+    const ids = new Set(props.items.map((o) => o.id));   // once, not a scan of items for every picked tag
+    const live = now.current.filter((x) => ids.has(x)), on = live.includes(t.id);
     const next = mode === 'single' ? (on ? [] : [t.id]) : on ? live.filter((x) => x !== t.id) : [...live, t.id];
     if (props.selected === undefined) { now.current = next; setOwn(next); }
     if (props.onSelectedChange) props.onSelectedChange(next);
@@ -113,8 +115,13 @@ function TagGroupRender({ ref, ...props }: TagGroupProps & React.RefAttributes<H
     pending.current = { id: t.id, label: t.label, next: next ? next.id : null };
     props.onRemove(t.id);
   };
+  // Your onKeyDown runs first, so preventDefault() in it (or in a listener before it) keeps the tags from acting on that
+  // key. A key on a tag reaches it from the tag's own handler, before the tag acts; any other, from the group's.
+  const sent = React.useRef(new WeakSet<Event>());
   const onKeyDown = (e: React.KeyboardEvent<HTMLDivElement>, t: TagItem, i: number) => {
-    if (modified(e)) return;
+    sent.current.add(e.nativeEvent);
+    props.onKeyDown?.(e);
+    if (e.defaultPrevented || isComposing(e) || modified(e)) return;
     const rtl = grid.current ? isRtl(grid.current) : false;
     const step = (d: number) => { const n = shown[Math.min(Math.max(i + d, 0), shown.length - 1)]; if (n) { setActive(n.id); const r = rowOf(n.id); if (r) r.focus(); } };
     switch (e.key) {
@@ -133,18 +140,19 @@ function TagGroupRender({ ref, ...props }: TagGroupProps & React.RefAttributes<H
     e.preventDefault();
   };
 
+  const pickedSet = mode === 'none' ? null : new Set(picked);   // with nothing to pick, nothing looks picked
   // label="" is no label: the grid takes aria-label, rather than the name of an empty one.
   const labelled = props.label != null && props.label !== '';
   const named = labelled ? labelId : props['aria-labelledby'];
   return (
-    <div {...rest} ref={ref} className={cn('srp-tag-group', props.className)} data-component="tag-group">
+    <div {...rest} ref={ref} className={cn('srp-tag-group', props.className)} data-component="tag-group" {...{ onKeyDown: (e: React.KeyboardEvent<HTMLDivElement>) => { if (!sent.current.has(e.nativeEvent)) props.onKeyDown?.(e); } }}>
       {labelled ? <div className="srp-tag-group__label" id={labelId}>{props.label}</div> : null}
       {props.items.length === 0 && emptyText != null ? <div className="srp-tag-group__empty" tabIndex={-1}>{emptyText}</div> : null}
       <div ref={grid} role="grid" className="srp-tag-group__tags" tabIndex={shown.length ? undefined : -1}
         aria-labelledby={named} aria-label={named ? undefined : props['aria-label']}
         aria-multiselectable={mode === 'multiple' || undefined}>
         {shown.map((t, i) => {
-          const on = mode !== 'none' && picked.includes(t.id);   // with nothing to pick, nothing looks picked
+          const on = pickedSet !== null && pickedSet.has(t.id);   // with nothing to pick, nothing looks picked
           return (
             <div key={t.id} role="row" data-tag-id={t.id} tabIndex={t.id === current ? 0 : -1}
               className={cn('srp-tag-group__tag', on && 'srp-tag-group__tag--selected')} data-selected={on ? '' : undefined}

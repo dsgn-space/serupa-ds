@@ -105,9 +105,14 @@ function halves(parts: { type: string; value: string }[]): string[] {
   return out[0]!.length > 20 || out[2]!.length > 20 ? [] : out;
 }
 
-/** The "yyyy-mm-dd" a moment falls on in a time zone (the reader's when none is given). */
+/** The "yyyy-mm-dd" a moment falls on in a time zone (the reader's when none is given, or when Intl rejects it). */
 function dayIn(d: Date, timeZone: string | undefined): string {
-  return new Intl.DateTimeFormat('en-CA', { timeZone, year: 'numeric', month: '2-digit', day: '2-digit' }).format(d);
+  const ymd = { year: 'numeric', month: '2-digit', day: '2-digit' } as const;
+  try { return new Intl.DateTimeFormat('en-CA', { ...ymd, timeZone }).format(d); }
+  catch (e) {
+    if (process.env.NODE_ENV !== 'production') warnOnce('date-options', `FormattedDate: ${(e as Error).message}, so it's written as a medium date. Check timeZone and options.`);
+    return new Intl.DateTimeFormat('en-CA', ymd).format(d);
+  }
 }
 
 type Piece = { text: string; source: 'startRange' | 'endRange' | 'shared' };
@@ -115,7 +120,7 @@ function pieces(value: unknown, locale: string | undefined, o: FormatDateOptions
   const from = read(value);
   if (!from) return null;
   const end = o.to === undefined ? null : read(o.to);
-  const tz = o.timeZone ?? zone;
+  const tz = o.timeZone ?? o.options?.timeZone ?? zone;
   // A range of days takes its end as a day too, so "2026-11-20" to a Date is still a range of days: the day that
   // moment falls on in the time zone the range is written in.
   let to = end && from.day && !end.day ? read(dayIn(end.date, tz)) : end;

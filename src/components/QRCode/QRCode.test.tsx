@@ -174,4 +174,10 @@ describe('QRCode: Gemini, 25 December', () => {
     await screen.rerender(<SerupaProvider locale="en-US"><QRCode id="g-h" value="x" label="Pair your phone" /></SerupaProvider>);
     expect([svg().getAttribute('aria-hidden'), svg().getAttribute('role'), svg().getAttribute('aria-label')]).toEqual([null, 'img', 'Pair your phone']);
   });
+
+  test('aria-describedby goes on the image, with its name, not on the wrapper', async () => {
+    const { container } = await render(<div><p id="qr-hint">Scan with your banking app.</p><QRCode value="https://example.com" label="Pay order 1042" aria-describedby="qr-hint" /></div>);
+    const root = container.firstElementChild!.lastElementChild!;
+    expect([root.getAttribute('aria-describedby'), container.querySelector('[role="img"]')!.getAttribute('aria-describedby')]).toEqual([null, 'qr-hint']);
+  });
 });

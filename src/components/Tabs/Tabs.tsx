@@ -1,6 +1,7 @@
 'use client';
 import * as React from 'react';
 import { cn, domId, oneOf, omit, useMergedRef, useIsoLayoutEffect, useLatest } from '../../internal/cn';
+import { ariaOn } from '../../internal/ariaOn';
 import type { IconSource } from '../Icon/Icon';
 import { asIcon } from '../Icon/asIcon';
 import { named } from '../../internal/component';
@@ -53,7 +54,7 @@ function firstTab(children: React.ReactNode): string | null {
   React.Children.forEach(children, (c) => {
     if (found != null || !React.isValidElement(c)) return;
     const p = c.props as { value?: string; disabled?: boolean; children?: React.ReactNode };
-    if (c.type === Tab) { if (!p.disabled && p.value != null) found = p.value; return; }
+    if (c.type === Tab) { if (!p.disabled && !ariaOn((p as Record<string, unknown>)['aria-disabled']) && p.value != null) found = p.value; return; }
     found = firstTab(p.children);
   });
   return found;
@@ -116,7 +117,7 @@ function TabsRender({ ref, ...props }: TabsProps & React.RefAttributes<HTMLDivEl
   useIsoLayoutEffect(() => {
     if (!self.current) return;
     const tabs = Array.from(self.current.querySelectorAll<HTMLElement>('[role="tab"]')).filter((t) => t.id.startsWith(base + '-tab-'));
-    const all = tabs.map((t) => t.dataset.value as string), enabled = tabs.filter((t) => !t.hasAttribute('disabled')).map((t) => t.dataset.value as string);
+    const all = tabs.map((t) => t.dataset.value as string), enabled = tabs.filter((t) => !off(t)).map((t) => t.dataset.value as string);
     const before = order.current;
     order.current = all;
     const gone = closed.current;
@@ -157,7 +158,7 @@ function TabsRender({ ref, ...props }: TabsProps & React.RefAttributes<HTMLDivEl
     const tabs = Array.from(el.querySelectorAll<HTMLElement>('[role="tab"]')).filter((t) => t.id.startsWith(base + '-tab-'));
     const check = () => {
       const sel = tabs.find((t) => t.getAttribute('aria-selected') === 'true');
-      const next = sel && !sel.getClientRects().length ? tabs.find((t) => !t.hasAttribute('disabled') && t.getClientRects().length > 0) : undefined;
+      const next = sel && !sel.getClientRects().length ? tabs.find((t) => !off(t) && t.getClientRects().length > 0) : undefined;
       setHiddenStop(next ? (next.dataset.value as string) : null);
     };
     check();
@@ -210,7 +211,7 @@ function TabListRender({ ref, ...props }: TabListProps & React.RefAttributes<HTM
     // Delete closes the focused tab, when it can be closed (its × is for the pointer, and hidden from screen readers).
     if (!e.defaultPrevented && e.key === 'Delete' && !e.altKey && !e.ctrlKey && !e.metaKey && !e.shiftKey) {
       const tab = activeIn(e.currentTarget) as HTMLElement | null;
-      if (tab && tab.getAttribute('role') === 'tab' && tab.hasAttribute('data-closable') && !tab.hasAttribute('disabled')) {
+      if (tab && tab.getAttribute('role') === 'tab' && tab.hasAttribute('data-closable') && !off(tab)) {
         e.preventDefault();
         tab.dispatchEvent(new CustomEvent('srp-tab-close'));
         return;
@@ -220,7 +221,7 @@ function TabListRender({ ref, ...props }: TabListProps & React.RefAttributes<HTM
     if (e.defaultPrevented || e.altKey || e.ctrlKey || e.metaKey) return;
     // A tab hidden by CSS or the hidden attribute can't take focus: the keys skip it rather than select it out of
     // sight while focus stays put (L8E81).
-    const tabs = Array.from(e.currentTarget.querySelectorAll<HTMLButtonElement>('[role="tab"]:not([disabled])')).filter((t) => t.getClientRects().length > 0);
+    const tabs = Array.from(e.currentTarget.querySelectorAll<HTMLButtonElement>('[role="tab"]:not([disabled]):not([aria-disabled="true"])')).filter((t) => t.getClientRects().length > 0);
     const i = tabs.indexOf(activeIn(e.currentTarget) as HTMLButtonElement);
     if (i < 0 || !tabs.length) return;
     const rtl = isRtl(e.currentTarget);
@@ -278,7 +279,7 @@ function TabRender({ ref, ...props }: TabProps & React.RefAttributes<HTMLButtonE
   const refs = useMergedRef(ref, (n) => { own.current = n; });
   const selected = ctx.value === props.value;
   const id = ctx.base + '-tab-' + safe(props.value), panel = ctx.base + '-panel-' + safe(props.value);
-  const onClick = (e: React.MouseEvent<HTMLButtonElement>) => { if (props.onClick) props.onClick(e); if (!e.defaultPrevented) ctx.select(props.value); };
+  const onClick = (e: React.MouseEvent<HTMLButtonElement>) => { if (props.onClick) props.onClick(e); if (!e.defaultPrevented && !ariaOn(props['aria-disabled'])) ctx.select(props.value); };
   return (
     <button {...rest} ref={refs} type="button" role="tab" id={id} data-closable={closes ? '' : undefined} aria-keyshortcuts={closes ? 'Delete' : undefined} aria-describedby={cn(hintId, props['aria-describedby']) || undefined} aria-controls={ctx.panels[props.value] ? panel : undefined} aria-selected={selected} data-instant={selected && ctx.keyed ? '' : undefined} tabIndex={selected || ctx.stop === props.value ? 0 : -1}
       data-value={props.value} data-state={selected ? 'active' : 'inactive'} className={cn('srp-tabs__tab', props.className)} onClick={onClick}>
@@ -308,6 +309,9 @@ export interface TabPanelProps extends React.HTMLAttributes<HTMLDivElement> {
   keepMounted?: boolean | undefined;
 }
 
+// A tab that can't be chosen: disabled, or aria-disabled passed straight in (still reachable, as Menubar's are).
+const off = (t: Element) => t.hasAttribute('disabled') || t.getAttribute('aria-disabled') === 'true';
+
 const FOCUSABLE = 'a[href], button:not(:disabled), input:not(:disabled):not([type="hidden"]), select:not(:disabled), textarea:not(:disabled), summary, [contenteditable="true"], [tabindex]:not([tabindex="-1"])';
 /** Whether the first thing in el, in reading order, is something Tab lands on rather than text. */
 function startsFocusable(el: HTMLElement): boolean {
@@ -331,12 +335,12 @@ function TabPanelRender({ ref, ...props }: TabPanelProps & React.RefAttributes<H
   // renders any hidden value as hidden="", so it's set here. A disabled tab's panel stays plainly hidden.
   const own = React.useRef<HTMLDivElement | null>(null);
   const tabOf = () => own.current && (own.current.getRootNode() as Document | ShadowRoot).getElementById(ctx.base + '-tab-' + safe(props.value));
-  const pick = useLatest<(() => void) | null>(selected ? null : () => { const t = tabOf(); if (t && !t.hasAttribute('disabled')) ctx.select(props.value); });
+  const pick = useLatest<(() => void) | null>(selected ? null : () => { const t = tabOf(); if (t && !off(t)) ctx.select(props.value); });
   // every render: the panel's tab can be enabled or disabled in any render of the tab list; nothing is measured.
   useIsoLayoutEffect(() => {
     const el = own.current, t = tabOf();
     if (!el || selected || !keep || !t) return;
-    if (!t.hasAttribute('disabled')) hideUntilFound(el);
+    if (!off(t)) hideUntilFound(el);
     // Its tab disabled since: plainly hidden again, or find-in-page (or a form's invalid field) still showed it.
     else if (el.hasAttribute('data-findable')) { el.removeAttribute('data-findable'); el.setAttribute('hidden', ''); }
   });
@@ -357,7 +361,7 @@ function TabPanelRender({ ref, ...props }: TabPanelProps & React.RefAttributes<H
     const look = () => { const t = startsFocusable(el) ? -1 : 0; if (el.tabIndex !== t) el.tabIndex = t; };
     look();
     const watch = new MutationObserver(look);
-    watch.observe(el, { childList: true, subtree: true, characterData: true, attributes: true, attributeFilter: ['disabled', 'href', 'tabindex', 'hidden', 'style', 'class'] });
+    watch.observe(el, { childList: true, subtree: true, characterData: true, attributes: true, attributeFilter: ['disabled', 'aria-disabled', 'href', 'tabindex', 'hidden', 'style', 'class'] });
     return () => watch.disconnect();
   }, [selected, props.tabIndex]);
   const mergedRef3 = useMergedRef(ref, (n) => { own.current = n; });

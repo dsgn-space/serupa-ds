@@ -104,23 +104,25 @@ export function OrderHistory({ orders = demo, currency = 'USD', pageSize = 5, on
   const locale = useLocale();
   const [q, setQ] = React.useState('');
   const [state, setState] = React.useState<OrderState | ''>('');
-  const [shown, setShown] = React.useState(pageSize);
+  // Pages shown, not rows: a new pageSize takes effect at once.
+  const [pages, setPages] = React.useState(1);
   // The orders on their way to the cart: each shows it's busy until its own answer, however many are going.
   const [buying, setBuying] = React.useState<ReadonlySet<string>>(() => new Set());
   // What's being sent, per item: a second press before its button shows it's busy sends nothing.
   const inFlight = React.useRef(new Set<string>());
   const found = matchOrders(orders, q, state);
-  const page = found.slice(0, shown);
+  const page = found.slice(0, pages * pageSize);
   const n = (x: number) => formatNumber(x, locale);
   const filter = (next: { q?: string; state?: OrderState | '' }) => {
     if (next.q !== undefined) setQ(next.q);
     if (next.state !== undefined) setState(next.state);
-    setShown(pageSize);
+    setPages(1);
   };
   const mainRef = React.useRef<HTMLElement>(null);
+  const search = React.useRef<HTMLInputElement>(null);
   const more = () => {
     const first = page.length;
-    setShown((s) => s + pageSize);
+    setPages((p) => p + 1);
     requestAnimationFrame(() => mainRef.current?.querySelectorAll<HTMLElement>('[data-order-heading]')[first]?.focus());
   };
   const buyAgain = (o: PastOrder) => {
@@ -151,7 +153,7 @@ export function OrderHistory({ orders = demo, currency = 'USD', pageSize = 5, on
               : <>
                 <div role="search" aria-label="Orders" className="flex flex-wrap items-end gap-3">
                   <Field label="Search orders" hint="By order number or what was in it." className="min-w-0 flex-1">
-                    <SearchInput value={q} onChange={(e) => filter({ q: e.target.value })} onClear={() => filter({ q: '' })} />
+                    <SearchInput ref={search} value={q} onChange={(e) => filter({ q: e.target.value })} onClear={() => filter({ q: '' })} />
                   </Field>
                   <Field label="Show">
                     <Select value={state} onChange={(e) => filter({ state: e.target.value as OrderState | '' })}
@@ -163,7 +165,7 @@ export function OrderHistory({ orders = demo, currency = 'USD', pageSize = 5, on
                 </p>
                 {!found.length ? (
                   <EmptyNoResults query={q.trim()} title={(text) => (text ? `No orders match “${text}”` : 'No orders match this filter')}
-                    description="Check the spelling, or clear the search to see every order." headingLevel={2} onClearFilters={() => filter({ q: '', state: '' })} />
+                    description="Check the spelling, or clear the search to see every order." headingLevel={2} onClearFilters={() => { filter({ q: '', state: '' }); search.current?.focus(); }} />
                 ) : (
                   <ul role="list" className="m-0 flex list-none flex-col gap-3 p-0">
                     {page.map((o) => (

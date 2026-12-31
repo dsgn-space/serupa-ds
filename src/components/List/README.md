@@ -154,7 +154,7 @@ Placeholder rows, inside a List, while its rows load.
 
 ### ListVirtualItems
 
-The rows of a List of thousands, drawing only those in view (see Thousands of rows, under Usage).
+The rows of a List of thousands, drawing only those in view (see Thousands of rows, under How to use).
 
 | Prop | Type | Default | What it does |
 | --- | --- | --- | --- |

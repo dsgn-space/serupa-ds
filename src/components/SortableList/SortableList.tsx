@@ -227,10 +227,16 @@ function SortableListRender({ ref, ...props }: SortableListProps<unknown> & Reac
     const rows = list.current ? [...list.current.children] as HTMLElement[] : [];
     const held = pointerRef.current && drag && drag.pointer ? String(drag.key) : null;
     const next = new Map<string, number>(), moved: [HTMLElement, number][] = [];
+    // The window in the rows' own offsets: a row out of it before and after the move has nothing to show gliding, so it
+    // isn't measured (End in a list of 1,000 moves every row, and read each one's style).
+    const first = rows[0], d = first ? first.getBoundingClientRect()[row ? 'left' : 'top'] - (row ? first.offsetLeft : first.offsetTop) : 0;
+    const lo = -d, hi = (row ? window.innerWidth : window.innerHeight) - d;
     for (const r of rows) {
       const key = r.dataset.key || '', top = row ? r.offsetLeft : r.offsetTop, was = tops.current.get(key);
       next.set(key, top);
       if (was === undefined || was === top || key === held) continue;
+      const size = row ? r.offsetWidth : r.offsetHeight, out = (at: number) => at + size < lo || at > hi;
+      if (out(was) && out(top)) continue;
       const cs = getComputedStyle(r);
       const t = cs.transform === 'none' ? null : new DOMMatrix(cs.transform);
       const shift = (t ? (row ? t.m41 : t.m42) : 0) + (parseFloat(cs.translate.split(' ')[row ? 0 : 1] ?? '') || 0);

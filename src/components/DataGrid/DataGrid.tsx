@@ -175,6 +175,8 @@ function DataGridRender({ ref, ...props }: DataGridProps & React.RefAttributes<H
     const ctrl = e.ctrlKey || e.metaKey, shift = e.shiftKey;
     const back = () => (rtl() ? 1 : -1);   // read only for the side arrows: it asks for the computed style
     const go = (p: Pos) => { e.preventDefault(); move(p, shift); };
+    // Alt+arrows go back and forward, Ctrl+PageUp and PageDown change tabs: the browser's keys, not the grid's.
+    if (e.altKey && !e.getModifierState?.('AltGraph')) return;
     switch (e.key) {
       case 'ArrowDown': return go({ r: cur.r + 1, c: cur.c });
       case 'ArrowUp': return go({ r: cur.r - 1, c: cur.c });
@@ -182,8 +184,8 @@ function DataGridRender({ ref, ...props }: DataGridProps & React.RefAttributes<H
       case 'ArrowLeft': { const b = back(); return go({ r: cur.r, c: ctrl ? (b < 0 ? 0 : lastCol) : cur.c + b }); }
       case 'Home': return go(ctrl ? { r: 1, c: 0 } : { r: cur.r, c: 0 });
       case 'End': return go(ctrl ? { r: lastRow, c: lastCol } : { r: cur.r, c: lastCol });
-      case 'PageDown': return go({ r: cur.r + 10, c: cur.c });
-      case 'PageUp': return go({ r: cur.r === 0 ? 0 : Math.max(1, cur.r - 10), c: cur.c });   // from the header it stays there
+      case 'PageDown': if (ctrl) return; return go({ r: cur.r + 10, c: cur.c });
+      case 'PageUp': if (ctrl) return; return go({ r: cur.r === 0 ? 0 : Math.max(1, cur.r - 10), c: cur.c });   // from the header it stays there
     }
     if (ctrl && e.key.toLowerCase() === 'a') { e.preventDefault(); setAnchor({ r: 1, c: 0 }); setAt({ r: lastRow, c: lastCol }); focusCell.current = true; return; }
     // AltGr (Ctrl+Alt in Chrome) types "@", "€" or "{" on many layouts: a character, not a shortcut.
