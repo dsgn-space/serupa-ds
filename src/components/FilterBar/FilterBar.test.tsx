@@ -34,6 +34,7 @@ describe('FilterBar', () => {
     for (const locale of ['en-US', 'id']) for (const due of [{ start: null, end: null }, { start: '2026-11-22', end: '2026-12-28' }]) {
       const r = await render(<SerupaProvider locale={locale}><FilterBar fields={fields} defaultValue={{ due: due.start ? due : { start: '2026-11-02', end: null } }} /></SerupaProvider>);
       await userEvent.click(page.getByRole('button', { name: /^Due/ }).first());
+      await expect.element(page.getByRole('dialog').getByRole('textbox').nth(1)).toBeVisible();   // its editor loads as it opens
       const [from, to] = [0, 1].map((i) => page.getByRole('dialog').getByRole('textbox').nth(i).element().getBoundingClientRect());
       const open = page.getByRole('dialog').getByRole('button').first().element().getBoundingClientRect();
       expect([from!.top === to!.top, open.left >= to!.right, open.top < to!.bottom && open.bottom > to!.top], locale).toEqual([true, true, true]);
