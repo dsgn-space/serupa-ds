@@ -149,13 +149,17 @@ describe('TableOfContents', () => {
     ])).toEqual([]);
   });
 
-  test('the current section keeps the weight of the others, so a long title wraps the same as it becomes current while the page scrolls; the line beside it marks it (GR269)', async () => {
+  test('the current section keeps the weight of the others, so a long title wraps the same as it becomes current while the page scrolls; only the 1px line beside it changes, so no text moves (GR269)', async () => {
     await render(<Page />);
     await expect.poll(current).toBe('Alpha');
     const [a, b] = links();
     expect(getComputedStyle(a!).fontWeight).toBe(getComputedStyle(b!).fontWeight);
     expect(getComputedStyle(a!).borderInlineStartColor).not.toBe(getComputedStyle(b!).borderInlineStartColor);
-    expect([/inset/.test(getComputedStyle(a!).boxShadow), getComputedStyle(b!).boxShadow]).toEqual([true, 'none']);
+    const box = (e: Element) => { const s = getComputedStyle(e); return [s.borderInlineStartWidth, s.boxShadow, s.paddingInlineStart]; };
+    expect(box(a!).slice(0, 2)).toEqual(['1px', 'none']);
+    const at = () => links().map((l) => { const r = document.createRange(); r.selectNodeContents(l); return r.getBoundingClientRect().left; }), was = at();
+    a!.removeAttribute('aria-current');
+    expect(at()).toEqual(was);
   });
 });
 

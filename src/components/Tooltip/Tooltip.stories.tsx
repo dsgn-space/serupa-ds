@@ -3,6 +3,7 @@ import type { Meta, StoryObj } from '@storybook/react-vite';
 import { Tooltip } from './Tooltip';
 import { Button } from '../Button/Button';
 import { IconButton } from '../IconButton/IconButton';
+import { Kbd } from '../Kbd/Kbd';
 import { Field } from '../Field/Field';
 import { PasswordInput } from '../PasswordInput/PasswordInput';
 
@@ -60,6 +61,14 @@ export const BottomEnd: Story = {
 export const OnText: Story = {
   name: 'On a text button',
   args: { content: 'Ctrl + S', children: <Button variant="secondary" startIcon="save">Save</Button> },
+};
+/** What an icon button does, with its keys as [Kbd](../Kbd/README.md). The button has its own name and `aria-keyshortcuts`, so the keys aren't read out as loose letters. */
+export const WithShortcut: Story = {
+  name: 'With a shortcut',
+  args: {
+    placement: 'bottom', content: <span className="inline-flex items-center gap-2">Search <Kbd keys={['mod', 'K']} size="sm" /></span>,
+    children: <IconButton icon="search" label="Search" variant="ghost" hideTitle aria-keyshortcuts="Meta+K Control+K" />,
+  },
 };
 /** Long words and many items, in a narrow space. */
 export const LongText: Story = {

@@ -363,14 +363,12 @@ describe('CheckboxGroup', () => {
     expect((await press(el('pi').closest('label')!, () => look('pi')))[1]).toBe(color('var(--danger)'));
     expect(await press(el('pd').closest('label')!, () => look('pd'))).toEqual(rest);
   });
-  test('the fill eases only under the pointer or focus; a box changed from elsewhere changes at once, so select all on 1,000 rows starts no transitions (GR168)', async () => {
+  test('the box has no transition, under the pointer too: a tick is instant, and select all on 1,000 rows starts none (GR168)', async () => {
     await withMotion(async () => {
       await render(<><Checkbox id="far">Far</Checkbox><Checkbox id="near">Near</Checkbox></>);
-      const input = (id: string) => document.getElementById(id) as HTMLElement;
-      expect(css(input('far')).transitionDuration.split(', ').every((d) => d === '0s')).toBe(true);
-      await userEvent.hover(input('near').closest('label')!);
-      expect(css(input('near')).transitionProperty).toBe('background-color, border-color');
-      expect(css(input('far')).transitionDuration.split(', ').every((d) => d === '0s')).toBe(true);
+      const still = (id: string) => css(document.getElementById(id)).transitionDuration.split(', ').every((d) => d === '0s');
+      await userEvent.hover(document.getElementById('near')!.closest('label')!);
+      expect([still('near'), still('far')]).toEqual([true, true]);
     });
   });
   test('server markup: an indeterminate box, and a select-all box with some checked, show the dash on the fill before the script runs; once it runs, the native state takes over (GI3)', async () => {

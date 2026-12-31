@@ -2,7 +2,7 @@ import * as React from 'react';
 import { describe, expect, test, vi } from 'vitest';
 import { render } from 'vitest-browser-react';
 import { page, userEvent } from 'vitest/browser';
-import { color, contrast, css, forcedColors, press, settle, THEMES, withMotion, withMoreContrast, flexAlign, fillOf, layered, tabTo } from '../../../tools/test/vitest/helpers';
+import { color, contrast, css, forcedColors, press, settle, THEMES, withMotion, withMoreContrast, flexAlign, fillOf, layered, plain, tabTo } from '../../../tools/test/vitest/helpers';
 import { idLabels } from '../../internal/labels';
 import { Text } from '../Text/Text';
 import { Button } from '../Button/Button';
@@ -16,9 +16,10 @@ const ROWS: Array<[string, string, number]> = [['Ada', 'Admin', 1200], ['Grace',
 const el = (id: string) => document.getElementById(id) as HTMLElement;
 const q = (sel: string) => document.querySelector(sel) as HTMLElement;
 const header = () => layered(color('var(--fill-tertiary)'), color('var(--bg-raised)'));
-const bg = (v: string) => { const d = document.createElement('div'); d.style.background = v; document.body.appendChild(d); const c = getComputedStyle(d).backgroundColor; d.remove(); return c; };
+const bg = (v: string) => { const d = document.createElement('div'); d.style.background = v; document.body.appendChild(d); const c = plain(getComputedStyle(d).backgroundColor); d.remove(); return c; };
 const away = () => userEvent.hover(document.body, { position: { x: 880, y: 5 } });
 const NONE = 'rgba(0, 0, 0, 0)';
+const shadeOf = (e: Element) => plain(css(e).backgroundColor);
 
 function Sortable() {
   const [s, set] = React.useState<SortDirection>('none');
@@ -133,16 +134,14 @@ describe('Table', () => {
     expect([e.textAlign, e.fontVariantNumeric]).toEqual(['end', 'tabular-nums']);
   });
 
-  test('a row\'s background eases only while the pointer is over the body, so select all from the header repaints every row at once (GR168)', async () => {
+  test('select all from the header repaints every row at once: no row starts a transition (GR168)', async () => {
     await withMotion(async () => {
-      await render(<Table id="gr168"><TableHead><TableRow><TableHeaderCell id="gr168h">Name</TableHeaderCell></TableRow></TableHead>
+      await render(<Table id="gr168"><TableHead><TableRow><TableHeaderCell><button id="gr168h">All</button></TableHeaderCell></TableRow></TableHead>
         <TableBody><TableRow id="gr168a"><TableCell>Ada</TableCell></TableRow><TableRow id="gr168b"><TableCell>Bo</TableCell></TableRow></TableBody></Table>);
       const row = (id: string) => document.getElementById(id) as HTMLElement;
       await userEvent.hover(document.getElementById('gr168h')!);
-      expect([css(row('gr168a')).transitionDuration, css(row('gr168b')).transitionDuration]).toEqual(['0s', '0s']);
-      await userEvent.hover(row('gr168a'));
-      expect(css(row('gr168a')).transitionProperty).toBe('background-color');
-      expect(css(row('gr168a')).transitionDuration).not.toBe('0s');
+      for (const id of ['gr168a', 'gr168b']) row(id).setAttribute('data-selected', '');
+      expect(['gr168a', 'gr168b'].map((id) => [shadeOf(row(id)), row(id).getAnimations().length])).toEqual([[bg('var(--accent-subtle)'), 0], [bg('var(--accent-subtle)'), 0]]);
     });
   });
 
@@ -150,12 +149,12 @@ describe('Table', () => {
     await setup();
     const r = q('#tdef [data-i="1"]'), bar = css(r.firstElementChild);
     expect([r.hasAttribute('aria-selected'), q('#tdef [data-i="0"]').hasAttribute('aria-selected')]).toEqual([false, false]);
-    await expect.poll(() => css(r).backgroundColor).toBe(bg('var(--accent-subtle)'));
+    await expect.poll(() => shadeOf(r)).toBe(bg('var(--accent-subtle)'));
     expect(bar.boxShadow).toMatch(/\) 0px 0px 0px 0px inset$/);
     await withMoreContrast(() => { expect(bar.boxShadow).toMatch(/\) 2px 0px 0px 0px inset$/); expect(bar.boxShadow).toContain(color('var(--fg)')); });
     // Under the pointer a selected row keeps its tint: hover shades only the rows that aren't selected.
     await userEvent.hover(r);
-    await expect.poll(() => css(r).backgroundColor).toBe(bg('var(--accent-subtle)'));
+    await expect.poll(() => shadeOf(r)).toBe(bg('var(--accent-subtle)'));
     await away();
   });
 
@@ -164,7 +163,7 @@ describe('Table', () => {
       <TableRow data-i="p"><TableCell><Avatar id="avp" name="Ada Lovelace" size="sm" /></TableCell></TableRow>
       <TableRow data-i="s" selected><TableCell><Avatar id="avs" name="Grace Hopper" size="sm" /></TableCell></TableRow>
     </TableBody></Table>);
-    const fill = (i: string) => css(q(`#av${i}`).firstElementChild).backgroundColor;   // the Avatar's frame
+    const fill = (i: string) => plain(css(q(`#av${i}`).firstElementChild).backgroundColor);   // the Avatar's frame
     await expect.poll(() => css(q('[data-i="s"]')).backgroundColor).toBe(bg('var(--accent-subtle)'));
     expect([fill('p'), fill('s')]).toEqual([bg('var(--fill-secondary)'), bg('var(--fill-secondary)')]);
     await userEvent.hover(q('[data-i="s"]'));
@@ -203,16 +202,16 @@ describe('Table', () => {
     expect([boxes.map((b) => b.checked).join(), boxes[0]!.indeterminate]).toEqual(['true,true,true,true', false]);
     const u = q('#tun [data-i="u"]');
     await userEvent.click(u.querySelector('input')!);
-    await expect.poll(() => css(u).backgroundColor).toBe(bg('var(--accent-subtle)'));
+    await expect.poll(() => shadeOf(u)).toBe(bg('var(--accent-subtle)'));
     await withMoreContrast(() => expect(css(u.firstElementChild).boxShadow).toMatch(/\) 2px 0px 0px 0px inset$/));
   });
 
   test('a body row shades on hover', async () => {
     await setup();
     const r = q('#tdef [data-i="2"]');
-    expect(css(r).backgroundColor).toBe(NONE);
+    expect(shadeOf(r)).toBe(NONE);
     await userEvent.hover(r.querySelector('td')!);
-    await expect.poll(() => css(r).backgroundColor).toBe(bg('var(--fill-secondary)'));
+    await expect.poll(() => shadeOf(r)).toBe(bg('var(--fill-secondary)'));
     await away();
   });
 
@@ -226,12 +225,12 @@ describe('Table', () => {
     await setup();
     const rows = [...el('tsm').querySelectorAll('tbody tr')];
     expect(css(q('#tsm td')).paddingTop).toBe('8px');
-    await expect.poll(() => rows.map((x) => css(x).backgroundColor)).toEqual([NONE, bg('var(--fill-tertiary)'), NONE]);
+    await expect.poll(() => rows.map((x) => shadeOf(x))).toEqual([NONE, bg('var(--fill-tertiary)'), NONE]);
     expect(rows[0]!.hasAttribute('aria-selected')).toBe(false);
     await userEvent.hover(rows[0]!.querySelector('td')!);
-    await expect.poll(() => css(rows[0]!).backgroundColor).toBe(bg('var(--fill-secondary)'));
+    await expect.poll(() => shadeOf(rows[0]!)).toBe(bg('var(--fill-secondary)'));
     await userEvent.hover(rows[1]!.querySelector('td')!);
-    await expect.poll(() => css(rows[1]!).backgroundColor).toBe(bg('var(--fill-secondary)'));
+    await expect.poll(() => shadeOf(rows[1]!)).toBe(bg('var(--fill-secondary)'));
     await away();
   });
 
@@ -752,14 +751,14 @@ describe('TableVirtualBody (51)', () => {
     await frames(); await frames();
     const f = el('vt-frame');
     expect(f.scrollTop).toBe(0);
-    const shade = (i: number) => getComputedStyle(el('vt').querySelector<HTMLElement>(`tr[data-index="${i}"]`)!).backgroundColor;
+    const shade = (i: number) => shadeOf(el('vt').querySelector<HTMLElement>(`tr[data-index="${i}"]`)!);
     expect([shade(0) === NONE, shade(1) !== NONE]).toEqual([true, true]);
     for (const top of [4101, 4142, 8333]) {
       f.scrollTop = top;
       await frames(); await frames();
       const r = drawn().filter((x) => x.style.position !== 'absolute');
       const odd = r.filter((x) => Number(x.dataset.index) % 2 === 1);
-      expect([odd.every((x) => getComputedStyle(x).backgroundColor !== NONE), r.filter((x) => Number(x.dataset.index) % 2 === 0).every((x) => getComputedStyle(x).backgroundColor === NONE)]).toEqual([true, true]);
+      expect([odd.every((x) => shadeOf(x) !== NONE), r.filter((x) => Number(x.dataset.index) % 2 === 0).every((x) => shadeOf(x) === NONE)]).toEqual([true, true]);
     }
   });
   test('in print, every row is in the page (the first 5,000), with no spacers; afterwards the view is as it was (GR103)', async () => {
@@ -1147,7 +1146,7 @@ describe('Table column tools (RU10)', () => {
 
   test('striped shades every other data row, whether or not detail rows sit between them', async () => {
     const s = await render(<Expanding striped />);
-    const shade = () => ['1', '2', '3'].map((n) => getComputedStyle(q('[data-row="' + n + '"]')).backgroundColor !== NONE);
+    const shade = () => ['1', '2', '3'].map((n) => shadeOf(q('[data-row="' + n + '"]')) !== NONE);
     expect(shade()).toEqual([false, true, false]);
     await s.getByRole('button', { name: 'Details, Order 1' }).click();
     await away();

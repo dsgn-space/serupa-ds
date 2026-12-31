@@ -22,7 +22,7 @@ export default meta;
 type Story = StoryObj<typeof meta>;
 
 export const Playground: Story = {};
-/** Open on the second of four, with a caption; the arrows and "2 of 4" sit under it. */
+/** Open on the second of four, with a caption; the arrows stand over the picture's sides, and "2 of 4" sits under it. */
 export const Default: Story = { args: { defaultIndex: 1 } };
 
 // A grid of thumbnails, each opening the Lightbox at its own picture.

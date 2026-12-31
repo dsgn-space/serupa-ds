@@ -3,7 +3,7 @@ import { renderToString } from 'react-dom/server';
 import { describe, expect, test } from 'vitest';
 import { render } from 'vitest-browser-react';
 import { page, userEvent } from 'vitest/browser';
-import { THEMES, contrast, css, forcedColors, press, seen, planFill, planBright } from '../../../tools/test/vitest/helpers';
+import { THEMES, contrast, css, forcedColors, press, seen, planFill, planBright, color } from '../../../tools/test/vitest/helpers';
 import { SerupaProvider } from '../../internal/provider';
 import { Stepper, type StepperStep } from './Stepper';
 
@@ -157,11 +157,15 @@ describe('Stepper', () => {
     expect(geo).toEqual([[0, 2, 8, 8, 32], [0, 2, 8, 8, 32], [0, 2, 8, 8, 32]]);
   });
 
-  test('lines after completed steps are primary, others border-control; only the current circle has a ring', async () => {
+  test('lines after completed steps are primary, others the gray fill, as the circles they lead to, which have no edge; the current circle has no ring, and a warning is filled with a white mark', async () => {
     await setup();
     const li = lis('st'), c = (l: Element, s: string) => css(l.querySelector(s));
     expect(c(li[0]!, CONN).backgroundColor).not.toBe(c(li[2]!, CONN).backgroundColor);
-    expect([c(li[2]!, IND).outlineStyle, c(li[0]!, IND).outlineStyle]).toEqual(['solid', 'none']);
+    const fill = color('var(--fill)'), clear = 'rgba(0, 0, 0, 0)';
+    expect([c(li[2]!, CONN).backgroundColor, c(li[3]!, IND).backgroundColor, c(li[3]!, IND).borderTopColor]).toEqual([fill, fill, clear]);
+    expect(li.map((l) => c(l, IND).outlineStyle)).toEqual(['none', 'none', 'none', 'none']);
+    const warn = css(lis('warn')[1]!.querySelector(IND));
+    expect([warn.backgroundColor, warn.color]).toEqual([color('var(--warning)'), color('var(--white)')]);
   });
 
   test('status="error": danger circle with a mark, read as "…, needs attention" (labels); aria-label names the nav', async () => {
@@ -170,7 +174,7 @@ describe('Stepper', () => {
     expect([e[1]!.state, e[1]!.ind, e[1]!.text, el('err').getAttribute('aria-label')]).toEqual(['error', 'priority_high', 'Check, needs attention', 'Import']);
   });
 
-  test('status="warning": a warning-subtle circle with a warning mark, read as "…, needs attention"; it wins over complete', async () => {
+  test('status="warning": a warning circle with a mark, read as "…, needs attention"; it wins over complete', async () => {
     await setup();
     const w = steps('warn');
     expect([w[1]!.state, w[1]!.ind, w[1]!.text, w[0]!.state]).toEqual(['warning', 'warning', 'Photos, needs attention', 'complete']);
@@ -205,25 +209,22 @@ describe('Stepper', () => {
     expect(rect(li[0]!).left).toBeGreaterThan(rect(li[1]!).left);
   });
 
-  test('contrast: numbers and text keep 4.5:1, circles and marks 3:1, the upcoming ring 1.3:1 (border, soft by design), in every theme', async () => {
+  test('contrast: numbers and text keep 4.5:1, circles and the error mark 3:1, in every theme', async () => {
     await setup();
     const low: string[] = []; let n = 0;
     for (const th of THEMES) {
       document.documentElement.setAttribute('data-theme', th);
-      const page = css(document.body).backgroundColor, li = lis('st'), err = lis('err')[1]!, warn = lis('warn')[1]!, c = (l: Element, s: string) => css(l.querySelector(s));
+      const page = css(document.body).backgroundColor, li = lis('st'), err = lis('err')[1]!, c = (l: Element, s: string) => css(l.querySelector(s));
       const pairs: Array<[string, string, string, number]> = [
         ['upcoming number', c(li[3]!, IND).color, c(li[3]!, IND).backgroundColor, 4.5],
-        ['upcoming ring, border-control, soft by design', c(li[3]!, IND).borderTopColor, page, 1.3],
         ['current number', c(li[2]!, IND).color, c(li[2]!, IND).backgroundColor, 4.5],
         ['complete circle', seen(li[0]!.querySelector(IND)!), page, 3],
         ['error mark', c(err, IND).color, c(err, IND).backgroundColor, 3],
-        ['warning mark', c(warn, IND).color, c(warn, IND).backgroundColor, 3],
-        ['warning ring', c(warn, IND).borderTopColor, page, 3],
         ['title', c(li[0]!, TITLE).color, page, 4.5],
         ['description', c(li[0]!, DESC).color, page, 4.5]];
       for (const [k, fg, bg, min] of pairs) { const r = contrast(fg, bg); n++; if (r < min) low.push(`${th} ${k}: ${r.toFixed(2)}`); }
     }
-    expect([planBright(planFill(low)), n]).toEqual([[], 54]);
+    expect([planBright(planFill(low)), n]).toEqual([[], 36]);
   });
 
   test('--stepper-bg-active, --stepper-text-active, --stepper-bg-error and --stepper-text-error override one stepper; the old names, state first (--stepper-active-bg), are gone since 15.0.0', async () => {

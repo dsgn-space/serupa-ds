@@ -50,7 +50,7 @@
 .site-hero__actions { display: flex; flex-wrap: wrap; align-items: center; gap: var(--spacing-3) var(--spacing-5); }
 /* White on the brand color in every theme: the button's own light and dark don't apply here. */
 .site-hero__actions > span { --button-secondary-bg: var(--white); --button-secondary-bg-hover: color-mix(in oklab, var(--accent) 14%, var(--white)); background: none; }
-.site-hero__actions > a { padding-block: var(--spacing-2); color: inherit; text-underline-offset: 4px; }
+.site-hero__actions > a { padding-block: var(--spacing-2); color: inherit; text-underline-offset: 2px; }
 .site-hero__art { position: relative; inline-size: min(100% - 1rem, 600px); margin: auto auto 0; aspect-ratio: 150 / 84; }
 .site-hero__art > .site-art { position: absolute; inset: 0; }
 
@@ -151,7 +151,7 @@
 .site-box__stage > .site-screen { margin-inline: auto; background: var(--bg); }
 .site-box--door { color: var(--fg); text-decoration: none; }
 .site-box--door .site-box__field > .site-art { max-inline-size: 144px; }
-.site-box--door:hover b { text-decoration: underline; text-underline-offset: 4px; }
+.site-box--door:hover b { text-decoration: underline 1px; text-underline-offset: 2px; }
 .site-box--door:focus-visible { outline: var(--focus-ring-width) solid var(--srp-focus-ring, var(--fg-accent)); outline-offset: var(--focus-ring-offset); }
 
 /* ── Phones: four of the boxes stand two by two ────────────────────────────────────────────────────────────── */

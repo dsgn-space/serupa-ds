@@ -4,8 +4,8 @@
     "color": {
       "fill": {
         "$type": "color",
-        "$value": "{color.warning}",
-        "$description": "A star's filled part (3:1 on the page).",
+        "$value": "{color.yellow}",
+        "$description": "A star's filled part: a bright yellow, under 3:1 on a light page by design. The stars' shape against the empty ones, and the value in words, carry the rating.",
         "$extensions": {
           "com.serupa": {
             "cssVar": "--rating-fill"
@@ -14,8 +14,8 @@
       },
       "empty": {
         "$type": "color",
-        "$value": "{color.border}",
-        "$description": "A star's empty part: soft by design, under 3:1 (the filled stars carry the 3:1).",
+        "$value": "{color.fill}",
+        "$description": "A star's empty part: a light gray fill, soft by design.",
         "$extensions": {
           "com.serupa": {
             "cssVar": "--rating-empty"
@@ -44,8 +44,8 @@
       },
       "border-disabled": {
         "$type": "color",
-        "$value": "{color.border}",
-        "$description": "Disabled: the edge.",
+        "$value": "{color.fill}",
+        "$description": "Disabled: the empty stars.",
         "$extensions": {
           "com.serupa": {
             "cssVar": "--rating-border-disabled"

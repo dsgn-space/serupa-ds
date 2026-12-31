@@ -35,6 +35,13 @@ function Main({ r, lr }: { r?: React.Ref<HTMLElement>; lr?: React.Ref<HTMLAnchor
 }
 
 describe('Navbar', () => {
+  test('on a phone the menu button stands 8px after the last action', async () => {
+    await page.viewport(390, 640);
+    await render(<Main />);
+    await expect.poll(() => vis('#nav [aria-expanded]')).toBe(true);
+    expect(Math.round(page.getByRole('button', { name: 'Menu' }).element().getBoundingClientRect().left - el('act').getBoundingClientRect().right)).toBe(8);
+  });
+
   test('a brand passed as text that the actions cut short shows whole on hover', async () => {
     await page.viewport(360, 640);
     await render(<Navbar aria-label="Main" brand="Acme Corporation International Holdings" actions={<Button size="sm">Sign in to your account</Button>} />);

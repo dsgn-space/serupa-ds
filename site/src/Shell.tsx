@@ -11,6 +11,8 @@ import { Menu, MenuRadioGroup, MenuRadioItem } from '../../src/components/Menu/M
 import { Navbar, NavbarLink } from '../../src/components/Navbar/Navbar';
 import { Sidebar, SidebarItem, SidebarSection } from '../../src/components/Sidebar/Sidebar';
 import { SkipLink } from '../../src/components/SkipLink/SkipLink';
+import { Tooltip } from '../../src/components/Tooltip/Tooltip';
+import { useApple } from '../../src/internal/keys';
 import { SerupaProvider } from '../../src/internal/provider';
 import { pageLanguage } from './language';
 import { pages, sectionOf, sections, type NavSection } from './pages';
@@ -105,6 +107,18 @@ function useKeptQuery(): [string, (q: string) => void] {
   }, [])];
 }
 
+/** The list of the section's pages, where it is in a drawer: the page's name in its breadcrumb opens it (blocks.tsx). */
+export const PageList = React.createContext<{ open: boolean; show: () => void } | null>(null);
+
+/** The search, an icon at every width, with its keys in the tooltip. */
+function SearchButton({ onClick }: { onClick: () => void }) {
+  const apple = useApple();
+  // The button has its name and its keys itself, so the tooltip is for the eyes only.
+  return <Tooltip visual placement="bottom" content={<span className="inline-flex items-center gap-2">{say('Search')} <Kbd keys={['mod', 'K']} size="sm" /></span>}>
+    <IconButton className="site-search" icon="search" label={say('Search')} hideTitle variant="ghost" aria-keyshortcuts={apple ? 'Meta+K' : 'Control+K'} onClick={onClick} />
+  </Tooltip>;
+}
+
 /** english: the page's text isn't in the site's other languages, so there it says so and is marked as English. */
 export function Shell({ children, aside, english = false }: { children: React.ReactNode; aside?: React.ReactNode; english?: boolean }) {
   const path = usePath();
@@ -128,6 +142,7 @@ export function Shell({ children, aside, english = false }: { children: React.Re
   // The drawer's list is drawn when it first opens, not hidden in every page; it stays, so closing doesn't empty it.
   const [browsed, setBrowsed] = React.useState(false);
   if (browse && !browsed) setBrowsed(true);
+  const list = React.useMemo(() => (side ? { open: browse, show: () => setBrowse(true) } : null), [side, browse]);
   return <div className="site">
     <PageWords>
     <SkipLink />
@@ -135,8 +150,7 @@ export function Shell({ children, aside, english = false }: { children: React.Re
       brand={<a href={href('/')} className="site-brand" aria-label={say('Serupa, home')}><svg className="site-brand__mark" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M2 2h2v2h-2zM5 2h2v2h-2zM17 2h2v2h-2zM20 2h2v2h-2zM2 5h2v2h-2zM5 5h2v2h-2zM8 5h2v2h-2zM14 5h2v2h-2zM17 5h2v2h-2zM20 5h2v2h-2zM5 8h2v2h-2zM8 8h2v2h-2zM14 8h2v2h-2zM17 8h2v2h-2zM11 11h2v2h-2zM5 14h2v2h-2zM8 14h2v2h-2zM14 14h2v2h-2zM17 14h2v2h-2zM2 17h2v2h-2zM5 17h2v2h-2zM8 17h2v2h-2zM14 17h2v2h-2zM17 17h2v2h-2zM20 17h2v2h-2zM2 20h2v2h-2zM5 20h2v2h-2zM17 20h2v2h-2zM20 20h2v2h-2z" /></svg>Serupa</a>}
       // Search and the theme switches are for the screen: a printed page leaves them out.
       actions={<div className="contents" data-print="hide">
-        <Button className="site-search" variant="outline" startIcon="search" onClick={() => setSearch(true)}>{say('Search')} <Kbd keys={['mod', 'K']} size="sm" /></Button>
-        <IconButton className="site-search-compact" icon="search" label={say('Search')} variant="ghost" onClick={() => setSearch(true)} />
+        <SearchButton onClick={() => setSearch(true)} />
         <SiteLanguageMenu path={path} />
         <ThemeControls />
       </div>}>
@@ -150,13 +164,14 @@ export function Shell({ children, aside, english = false }: { children: React.Re
       {side && <PageWords><Side section={side} path={path} /></PageWords>}
       <main ref={main} id="main" className="site-main">
         {side && <PageWords><div className="site-browse" data-print="hide">
-          <Button variant="outline" size="sm" startIcon="menu" onClick={() => setBrowse(true)}>{say(side.label)}</Button>
-          <Drawer open={browse} onOpenChange={setBrowse} title={say(side.label)} placement="start">
+          {/* A page with a breadcrumb opens the list from its own name there; the section's first page has none. */}
+          {side.path === path && <Button variant="outline" size="sm" startIcon="menu" aria-haspopup="dialog" aria-expanded={browse} onClick={() => setBrowse(true)}>{say(side.label)}</Button>}
+          <Drawer className="site-pages" open={browse} onOpenChange={setBrowse} title={say(side.label)} placement="start">
             {(browse || browsed) && <SectionNav section={side} path={path} />}
           </Drawer>
         </div></PageWords>}
-        {foreign ? <><p className="site-untranslated">{say('This page isn’t translated yet, so it’s in English.')}</p><div {...englishProps()}>{children}</div></>
-          : english ? children : <PageWords>{children}</PageWords>}
+        <PageList value={list}>{foreign ? <><p className="site-untranslated">{say('This page isn’t translated yet, so it’s in English.')}</p><div {...englishProps()}>{children}</div></>
+          : english ? children : <PageWords>{children}</PageWords>}</PageList>
       </main>
       {aside && <aside className="site-aside" aria-label={foreign ? 'On this page' : say('On this page')} lang={foreign ? 'en' : undefined} data-print="hide">{aside}</aside>}
       <PageWords><footer className="site-footer">

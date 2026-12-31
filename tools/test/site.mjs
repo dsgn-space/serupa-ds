@@ -664,7 +664,18 @@ t('/health: the numbers are drawn with the page', !/Loading the health numbers/.
   await page.waitForFunction(() => !document.querySelector('[data-site-demo][inert]'), null, { timeout: 15000 }).catch(() => {});
   const hidden = await page.evaluate(() => ({ side: document.querySelectorAll('.site-side *').length, drawer: document.querySelectorAll('.site-browse dialog a').length, search: document.querySelectorAll('.srp-command-palette [role=option]').length }));
   t('/components/datagrid on a phone holds no hidden page lists', !hidden.side && !hidden.drawer && !hidden.search, JSON.stringify(hidden));
-  await page.locator('.site-browse > button').click();
+  // The page's name in its breadcrumb opens the list, with no other button for it; every name in the list starts under
+  // the drawer's title, 16px in, and a row's highlight stops 8px from the edges.
+  const opener = page.locator('.site-trail [aria-current="page"] button');
+  const was = await opener.evaluate((e) => ({ name: e.textContent, popup: e.getAttribute('aria-haspopup'), open: e.getAttribute('aria-expanded'), others: document.querySelectorAll('.site-browse > button').length }));
+  await opener.click();
+  await page.locator('.site-browse dialog').getByRole('link', { name: 'Table', exact: true }).waitFor();
+  const lined = await page.evaluate(() => {
+    const d = document.querySelector('.site-browse dialog'), at = (e) => { const r = document.createRange(); r.selectNodeContents(e); return Math.round(r.getBoundingClientRect().left); };
+    const row = [...d.querySelectorAll('a')].find((a) => a.textContent === 'Table'), box = row.getBoundingClientRect(), panel = d.firstElementChild.getBoundingClientRect();
+    return { title: at(d.querySelector('h2')), text: at([...row.querySelectorAll('*')].find((e) => !e.children.length && e.textContent === 'Table') ?? row), left: Math.round(box.left - panel.left), right: Math.round(panel.right - box.right) };
+  });
+  t('on a phone the page\'s name in the breadcrumb opens the list, lined up under its title', was.name === 'DataGrid, Components' && was.popup === 'dialog' && was.open === 'false' && !was.others && lined.title === 16 && lined.text === 16 && lined.left === 8 && Math.abs(lined.right - 8) <= 1, JSON.stringify({ was, lined }));
   const link = page.locator('.site-browse dialog').getByRole('link', { name: 'Table', exact: true });
   const went = await link.click({ timeout: 5000 }).then(() => page.waitForURL(/\/components\/table$/, { timeout: 5000 })).then(() => '', (e) => String(e.message).split('\n')[0]);
   t('on a phone the section\'s drawer lists its pages and opens one', !went, went);
@@ -739,13 +750,22 @@ t('/health: the numbers are drawn with the page', !/Loading the health numbers/.
   // Keys are drawn as keys in the keyboard table, and the words between them stay words.
   const keys = await page.locator('#keyboard ~ * td:first-child, :has(> #keyboard) td:first-child').first().evaluate((td) => ({ keys: [...td.querySelectorAll('kbd')].length, text: td.textContent }));
   t('the keyboard table draws its keys with Kbd', keys.keys > 0, JSON.stringify(keys));
+  // The search is an icon, and its tooltip has its name and its keys; the button itself says both to a screen reader.
+  const find = page.locator('.site-search');
+  await find.hover();
+  // The menu's own button has focus back, so its tooltip can still be there as this one opens.
+  const tip = page.locator('[data-component="tooltip"][data-state="open"]', { hasText: 'Search' });
+  const tipText = await tip.innerText({ timeout: 10000 }).catch((e) => `no tooltip: ${e.message}`);
+  const keyed = await find.evaluate((e) => [e.getAttribute('aria-label'), e.getAttribute('aria-keyshortcuts'), e.textContent.trim()]);
+  t('the search is an icon at every width, whose tooltip shows its keys', /^Search\s*(⌘\s*Command|Ctrl\s*Control)\s*K$/.test(tipText) && keyed[0] === 'Search' && /^(Meta|Control)\+K$/.test(keyed[1] ?? '') && !keyed[2], JSON.stringify([tipText, keyed]));
+  await page.mouse.move(0, 400);
   // The side menu keeps its place under the header at the very end of the page: the footer is beside it, not under it.
   await page.evaluate(() => window.scrollTo(0, document.documentElement.scrollHeight));
   await page.waitForTimeout(300);
   const end = await page.evaluate(() => ({ side: document.querySelector('.site-side')?.getBoundingClientRect().top, bar: document.querySelector('.site-bar, header')?.getBoundingClientRect().bottom, search: document.querySelector('.site-search')?.getBoundingClientRect().height,
     links: [...document.querySelectorAll('.site-prevnext a')].map((a) => [a.textContent, Math.round(a.getBoundingClientRect().height)]) }));
   t('at the end of the page the side menu still starts at the header, not under it', end.side !== undefined && end.side >= (end.bar ?? 0) - 1, JSON.stringify(end));
-  t('the header\'s Search is 32px tall, and the previous and next links are small and say which is which', end.search === 32 && end.links.length === 2 && /^Previous: /.test(String(end.links[0]?.[0])) && /^Next: /.test(String(end.links[1]?.[0])) && end.links.every(([, h]) => h === 24), JSON.stringify(end));
+  t('the header\'s Search and the previous and next links are 32px tall, and the links say which is which', end.search === 32 && end.links.length === 2 && /^Previous: /.test(String(end.links[0]?.[0])) && /^Next: /.test(String(end.links[1]?.[0])) && end.links.every(([, h]) => h === 32), JSON.stringify(end));
   await context.close();
 }
 

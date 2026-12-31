@@ -32,7 +32,7 @@ import { StatusTracker } from '@diki-stwn/serupa-ds';
 Drawn from the `Playground` story.
 
 1. **Day** (`.srp-status-tracker__day`): one bar, as tall as the strip, in its state's color. No data is a light fill.
-2. **Caption** (`.srp-status-tracker__caption`): the focused or pointed day in words. While it's shown, the other bars fade; a day without data darkens instead (lightens in dark mode) and the others stay as they are.
+2. **Caption** (`.srp-status-tracker__caption`): the focused or pointed day in words. While it's shown, the other bars fade, for a day without data too.
 3. **Summary** (`.srp-status-tracker__summary`): the share of days up and the number of incidents, or your own line.
 4. **Legend** (`.srp-status-tracker__legend`): the four states with their colors.
 

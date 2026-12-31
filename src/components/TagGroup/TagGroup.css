@@ -17,16 +17,20 @@
 }
 .srp-tag-group__tag:has(.srp-tag-group__remove) { padding-inline-end: var(--spacing-0\.5); }
 .srp-tag-group__tag[aria-selected] { cursor: var(--cursor-interactive); touch-action: manipulation; -webkit-user-select: none; user-select: none; }   /* picked and dropped, no word highlights */
-/* A tag that can be picked answers the pointer as a ToggleButton does: surface-hover, pressed while held; a picked one's tint gets stronger. */
-.srp-tag-group__tag[aria-selected] { transition: background-color var(--motion-hover) var(--ease-move); }
-@media (hover: hover) { .srp-tag-group__tag[aria-selected="false"]:not([aria-disabled="true"]):hover { background: var(--tag-group-bg-hover, var(--fill-secondary)); } }
-.srp-tag-group__tag[aria-selected="false"]:not([aria-disabled="true"]):active { background: var(--tag-group-bg-pressed, var(--fill)); transition-duration: var(--duration-0); }
+@property --srp-hover { syntax: '<number>'; inherits: false; initial-value: 0; }
+/* A tag that can be picked answers the pointer as a ToggleButton does: a tint that fades in, a darker one while held,
+   and a picked one's own tint, stronger. Picking is instant: what fades is how much of the pointer's tint shows
+   (--srp-hover, 0 to 1), never the tag's own colors. */
+.srp-tag-group__tag[aria-selected] { transition: --srp-hover var(--motion-hover) var(--ease-move); }
+@media (hover: hover) { .srp-tag-group__tag:not([aria-disabled="true"]):hover { --srp-hover: 1; } }
+.srp-tag-group__tag[aria-selected="false"] { background: color-mix(in srgb, var(--tag-group-bg-hover, var(--fill-secondary)) calc(var(--srp-hover) * 100%), var(--tag-group-bg, var(--bg-raised))); }
+.srp-tag-group__tag[aria-selected="false"]:not([aria-disabled="true"]):active { background: var(--tag-group-bg-pressed, var(--fill)); }
 @media (prefers-reduced-motion: reduce) { .srp-tag-group__tag[aria-selected] { transition: none; } }
 .srp-tag-group__tag:focus-visible { outline: var(--focus-ring-width) solid var(--tag-group-focus-ring, var(--srp-focus-ring, var(--fg-accent))); outline-offset: var(--focus-ring-offset); }
 .srp-tag-group__tag:where([data-selected]) {
-  border-color: var(--tag-group-border-selected, var(--fg-accent)); background: var(--tag-group-bg-selected, var(--accent-subtle)); color: var(--tag-group-text-selected, var(--fg-accent));
+  --srp-tag-layer: color-mix(in srgb, var(--tag-group-bg-selected, var(--accent-subtle)) calc(var(--srp-hover) * 100%), transparent);
+  border-color: var(--tag-group-border-selected, var(--fg-accent)); background: linear-gradient(var(--srp-tag-layer), var(--srp-tag-layer)), var(--tag-group-bg-selected, var(--accent-subtle)); color: var(--tag-group-text-selected, var(--fg-accent));
 }
-@media (hover: hover) { .srp-tag-group__tag:where([data-selected]:not([aria-disabled="true"])):hover { background-image: linear-gradient(var(--tag-group-bg-selected, var(--accent-subtle)), var(--tag-group-bg-selected, var(--accent-subtle))); } }
 .srp-tag-group__tag:where([data-selected]:not([aria-disabled="true"])):active { background-image: linear-gradient(var(--tag-group-bg-selected, var(--accent-subtle)), var(--tag-group-bg-selected, var(--accent-subtle))), linear-gradient(var(--tag-group-bg-selected, var(--accent-subtle)), var(--tag-group-bg-selected, var(--accent-subtle))); }
 .srp-tag-group__tag[aria-disabled="true"], .srp-tag-group__tag[aria-disabled="true"] * { border-color: var(--tag-group-border-disabled, var(--border)); color: var(--tag-group-text-disabled, var(--fg-tertiary)); }
 @media (forced-colors: active) { .srp-tag-group__tag[aria-disabled="true"], .srp-tag-group__tag[aria-disabled="true"] * { color: GrayText; border-color: GrayText; } }   /* disabled shows in high contrast too, as the system shows it */

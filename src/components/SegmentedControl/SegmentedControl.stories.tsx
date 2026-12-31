@@ -1,13 +1,12 @@
 import * as React from 'react';
 import type { Meta, StoryObj } from '@storybook/react-vite';
 import { SegmentedControl } from './SegmentedControl';
-import { Field } from '../Field/Field';
 
 const PERIODS = [{ value: 'day', label: 'Day' }, { value: 'week', label: 'Week' }, { value: 'month', label: 'Month' }];
 const meta = {
   title: 'Components/Forms/SegmentedControl',
   component: SegmentedControl,
-  args: { 'aria-label': 'Period', options: PERIODS, defaultValue: 'week', size: 'md', fullWidth: false, disabled: false, invalid: false, readOnly: false },
+  args: { 'aria-label': 'Period', options: PERIODS, defaultValue: 'week', size: 'md', fullWidth: false, disabled: false, readOnly: false },
   argTypes: { size: { control: 'inline-radio', options: ['sm', 'md', 'lg'] } },
 } satisfies Meta<typeof SegmentedControl>;
 export default meta;
@@ -31,8 +30,6 @@ export const FullWidth: Story = { args: { fullWidth: true }, decorators: [(Story
 export const Disabled: Story = { args: { disabled: true } };
 /** The value can be read and copied, but not changed. */
 export const ReadOnly: Story = { name: 'Read-only', args: { readOnly: true } };
-/** The red edge goes with an error message from Field. */
-export const Invalid: Story = { render: (args) => <Field label="Period" required error="Choose the period to report on"><SegmentedControl {...args} /></Field> };
 /** Text that's longer than there's room for. */
 export const LongLabels: Story = {
   args: { 'aria-label': 'Report', defaultValue: 'long', options: [{ value: 'long', label: 'Donaudampfschifffahrtsgesellschaftskapitänskajüte' }, { value: 'wrap', label: 'Quarterly revenue by region and product line' }, { value: 'short', label: 'Day' }] },

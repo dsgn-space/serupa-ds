@@ -339,7 +339,7 @@ describe('SegmentedControl', () => {
     expect(new FormData(el('ro-form') as HTMLFormElement).get('p')).toBe('week');
   });
 
-  test('invalid and required: aria-invalid and aria-required on the group, and a danger outline that keeps 3:1 on the page in every theme', async () => {
+  test('invalid (going in 22.0.0) and required: aria-invalid and aria-required on the group, and a danger outline that keeps 3:1 on the page in every theme', async () => {
     await render(<SegmentedControl id="bad" aria-label="Period" options={PERIODS} invalid required />);
     expect([el('bad').getAttribute('aria-invalid'), el('bad').getAttribute('aria-required'), el('bad').hasAttribute('invalid'), el('bad').hasAttribute('required')]).toEqual(['true', 'true', false, false]);
     const low: string[] = [];
@@ -351,7 +351,13 @@ describe('SegmentedControl', () => {
     expect(low).toEqual([]);
   });
 
-  test('in a Field with required and an error: aria-invalid and aria-required on the group, and no invalid attribute or React warning', async () => {
+  test('in a Field, which stretches what it holds, the track is as wide as its segments; fullWidth still fills it', async () => {
+    await render(<div style={{ width: 600 }}><Field label="Period"><SegmentedControl id="own-w" options={PERIODS} /></Field><Field label="Whole"><SegmentedControl id="full-w" options={PERIODS} fullWidth /></Field></div>);
+    const items = [...el('own-w').querySelectorAll('[role=radio]')], last = items.at(-1)!.getBoundingClientRect(), box = el('own-w').getBoundingClientRect();
+    expect([box.right - last.right < 8, Math.round(el('full-w').getBoundingClientRect().width)]).toEqual([true, 600]);
+  });
+
+  test('in a Field with required and an error: aria-invalid and aria-required on the group, no red edge (the message says it), and no invalid attribute or React warning', async () => {
     const warned: unknown[] = [], warn = console.error;
     console.error = (...a: unknown[]) => { warned.push(a[0]); };
     try {
@@ -359,6 +365,7 @@ describe('SegmentedControl', () => {
     } finally { console.error = warn; }
     expect([el('fs').getAttribute('aria-invalid'), el('fs').getAttribute('aria-required'), el('fs').hasAttribute('invalid')]).toEqual(['true', 'true', false]);
     expect(warned.filter((w) => /invalid|required/i.test(String(w)))).toEqual([]);
+    expect(css(el('fs')).boxShadow).toBe('none');
   });
 
   test('pressed: a held segment takes the hover text, with no fill, and stays full size; not when read-only (ED1)', async () => {

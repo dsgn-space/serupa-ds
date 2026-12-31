@@ -20,10 +20,8 @@ const EXEMPT = {
   'Calendar .srp-calendar__day:where([data-selected])': 'the chosen day keeps its primary fill; a held day keeps its fill',
   'Calendar .srp-calendar__period:where([data-selected])': 'the chosen month or year keeps its primary fill, as the chosen day does; a held one keeps its fill',
   // Diki, 2026-12-26: a fill that is already there under the pointer doesn't change again when it's held.
-  'Calendar button.srp-calendar__heading': 'keeps the fill it has under the pointer, as a held day does',
   'Calendar .srp-calendar__period': 'keeps the fill it has under the pointer, as a held day does',
   'Calendar .srp-calendar__day--in-range': 'keeps the fill it has under the pointer, as a held day does',
-  'Calendar .srp-calendar__preset': 'keeps the fill it has under the pointer, as a held day does',
 };
 const GAPS = {};
 

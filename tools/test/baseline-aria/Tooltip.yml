@@ -72,3 +72,7 @@
 - button "Download"
 - tooltip "Saves a copy to your device"
 
+# WithShortcut
+- button "Search"
+- tooltip "Search Control K"
+

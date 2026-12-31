@@ -54,7 +54,7 @@ Drawn from the `WithValue` story.
 
 ### Behavior
 
-- With `presets`, a list of shortcuts sits at the start of the months in the popup (above them on a narrow screen). Picking one sets both ends and shows the range in the months, and the popup stays open so people can see what they got or change an end. The one the range matches is pressed. "Last 7 days" and "Last 30 days" end today; "This month" and "Last month" run from the first day to the last. Your own take a range or a function that returns one: `{ label: "This quarter", value: () => quarterOf(new Date()) }`. A shortcut with an end that can't be chosen is disabled.
+- With `presets`, a list of shortcuts sits at the start of the months in the popup (above them on a narrow screen, in a row that scrolls sideways). Picking one sets both ends, closes the popup and puts focus back in the start field. The one the range matches has a check beside it, as the chosen option in a Select. "Last 7 days" and "Last 30 days" end today; "This month" and "Last month" run from the first day to the last. Your own take a range or a function that returns one: `{ label: "This quarter", value: () => quarterOf(new Date()) }`. A shortcut with an end that can't be chosen is disabled.
 - In the popup, the first pick is the start and the second the end; a day before the start moves the start instead. Pointing at days previews the range. The popup closes once both ends are set, on Escape, on a click outside and when Tab moves focus past it. A finger that starts a scroll outside leaves it open.
 - Opening it with only a start asks for the end.
 - Each field reads typed text on blur and Enter, like DatePicker. Text that can't be used puts back the last good day, and a typed start after the end clears the end. Switching to another window or browser tab isn't leaving the field: the text waits until people come back.
@@ -102,7 +102,7 @@ Drawn from the `WithValue` story.
 | `startName`, `endName` | `string` | | Hidden inputs that send each end as `yyyy-mm-dd`. |
 | `form` | `string` | | The id of a form it sits outside of: both fields and both hidden inputs belong to that form, and reset with it. |
 | `buttonLabel` | `string` | `"Choose dates"` | The calendar button's name, and the popup's. |
-| `presets` | `boolean \| DateRangePreset[]` | | Shortcuts beside the months: `true` for Today, Yesterday, Last 7 days, Last 30 days, This month and Last month (with a `max` inside this month, This month ends at `max`, the month so far), or your own `{ label, value: { start, end } }`. |
+| `presets` | `boolean \| DateRangePreset[]` | | Shortcuts beside the months: `true` for Today, Yesterday, Last 7 days, Last 30 days, This month and Last month (with a `max` inside this month, This month ends at `max`, the month so far), or your own `{ label, value: { start, end } }`. Picking one fills both fields and closes the popup. |
 | `open` | `boolean` | | Whether the calendar popup shows (controlled), with `onOpenChange`. Opened this way, focus stays where it is. |
 | `defaultOpen` | `boolean` | `false` | Shows the popup at first, without moving focus into it. |
 | `onOpenChange` | `(open, { reason }) => void` | | Called when the popup asks to open or close, and why. |

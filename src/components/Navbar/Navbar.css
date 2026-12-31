@@ -134,6 +134,8 @@
   .srp-navbar__menu-button { width: var(--sizing-full); justify-content: space-between; text-align: start; }
   .srp-navbar__menu-panel { position: static; padding-block: var(--spacing-1); background: transparent; border-bottom: none; box-shadow: none; }
   .srp-navbar__menu-inner.srp-container { display: flex; flex-direction: column; gap: var(--spacing-3); padding-inline: var(--spacing-3) var(--spacing-0); }
+  /* The menu button stands as far from the last action as the actions do from each other (8px), not the bar's gap. */
+  .srp-navbar__actions + .srp-navbar__toggle { margin-inline-start: calc(var(--spacing-2) - var(--spacing-1) - var(--navbar-gap, var(--spacing-6))); }
   .srp-navbar__nav + .srp-navbar__toggle, .srp-navbar__brand + .srp-navbar__nav + .srp-navbar__toggle, .srp-navbar__brand + .srp-navbar__toggle, .srp-navbar__toggle:first-child { margin-inline-start: auto; }
 }
 /* Wider than 768px, the same when the links don't fit between the brand and the actions (seven links, long German
@@ -161,6 +163,7 @@
 .srp-navbar[data-fold] .srp-navbar__menu-button { width: var(--sizing-full); justify-content: space-between; text-align: start; }
 .srp-navbar[data-fold] .srp-navbar__menu-panel { position: static; padding-block: var(--spacing-1); background: transparent; border-bottom: none; box-shadow: none; }
 .srp-navbar[data-fold] .srp-navbar__menu-inner.srp-container { display: flex; flex-direction: column; gap: var(--spacing-3); padding-inline: var(--spacing-3) var(--spacing-0); }
+.srp-navbar[data-fold] .srp-navbar__actions + .srp-navbar__toggle { margin-inline-start: calc(var(--spacing-2) - var(--spacing-1) - var(--navbar-gap, var(--spacing-6))); }
 .srp-navbar[data-fold] .srp-navbar__nav + .srp-navbar__toggle, .srp-navbar[data-fold] .srp-navbar__brand + .srp-navbar__nav + .srp-navbar__toggle, .srp-navbar[data-fold] .srp-navbar__brand + .srp-navbar__toggle, .srp-navbar[data-fold] .srp-navbar__toggle:first-child { margin-inline-start: auto; }
 
 @media (prefers-reduced-motion: reduce) { .srp-navbar__link, .srp-navbar__menu-link, .srp-navbar__chevron.srp-icon, .srp-navbar__menu-panel { transition: none; } }

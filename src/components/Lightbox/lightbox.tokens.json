@@ -41,6 +41,16 @@
             "cssVar": "--lightbox-edge"
           }
         }
+      },
+      "arrow-bg": {
+        "$type": "color",
+        "$value": "{color.bg-raised}",
+        "$description": "The arrows' background: solid, so the picture never shows through.",
+        "$extensions": {
+          "com.serupa": {
+            "cssVar": "--lightbox-arrow-bg"
+          }
+        }
       }
     },
     "border": {
@@ -69,7 +79,7 @@
       "stage-max-height": {
         "$type": "dimension",
         "$value": "{spacing.spacing-40}",
-        "$description": "Space kept free above and below the stage: the title, the arrows and the screen's edges (160px).",
+        "$description": "Space kept free above and below the stage: the title, the caption, the count and the screen's edges (160px).",
         "$extensions": {
           "com.serupa": {
             "cssVar": "--lightbox-stage-max-height"
@@ -81,10 +91,32 @@
       "gap": {
         "$type": "dimension",
         "$value": "{spacing.spacing-3}",
-        "$description": "Space between the picture, its caption and the arrows (12px).",
+        "$description": "Space between the picture, its caption and the count (12px).",
         "$extensions": {
           "com.serupa": {
             "cssVar": "--lightbox-gap"
+          }
+        }
+      },
+      "arrow-offset": {
+        "$type": "dimension",
+        "$value": "{spacing.spacing-2}",
+        "$description": "The arrows' distance from the sides (8px).",
+        "$extensions": {
+          "com.serupa": {
+            "cssVar": "--lightbox-arrow-offset"
+          }
+        }
+      }
+    },
+    "shadow": {
+      "arrow-shadow": {
+        "$type": "shadow",
+        "$value": "{shadow.elevation-part}",
+        "$description": "The arrows' shadow, so they stand out on any picture.",
+        "$extensions": {
+          "com.serupa": {
+            "cssVar": "--lightbox-arrow-shadow"
           }
         }
       }

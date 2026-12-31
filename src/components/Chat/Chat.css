@@ -117,8 +117,8 @@
   padding-inline: var(--spacing-1\.5); border: var(--border-width-1) solid var(--chat-divider, var(--separator)); border-radius: var(--rounded-full);
   background: var(--chat-citation-bg, var(--bg-raised)); --surface-behind: var(--chat-citation-bg, var(--bg-raised)); color: var(--chat-text, var(--fg)); font-size: var(--text-xs); line-height: var(--text-xs--line-height); text-decoration: none;
 }
-@media (hover: hover) { .srp-chat-citation:hover .srp-chat-citation__source { text-decoration: underline; } }
-.srp-chat-citation:active .srp-chat-citation__source { text-decoration: underline; }   /* held: on a touch screen, the only sign the press landed */
+@media (hover: hover) { .srp-chat-citation:hover .srp-chat-citation__source { text-decoration: underline var(--decoration-1); text-underline-offset: var(--underline-offset-2); } }
+.srp-chat-citation:active .srp-chat-citation__source { text-decoration: underline var(--decoration-1); text-underline-offset: var(--underline-offset-2); }   /* held: on a touch screen, the only sign the press landed */
 .srp-chat-citation:focus-visible { outline: var(--focus-ring-width) solid var(--chat-focus-ring, var(--srp-focus-ring, var(--fg-accent))); outline-offset: var(--focus-ring-offset); }
 .srp-chat-citation__index { font-weight: var(--font-semibold); font-variant-numeric: tabular-nums; }
 .srp-chat-citation__source { min-inline-size: var(--spacing-0); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
