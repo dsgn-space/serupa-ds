@@ -1044,6 +1044,9 @@ for (const [id, section, note, query, found] of [['id', 'Komponen', 'belum diter
   const arabic = await pick('العربية', '/ar/components');
   t('Arabic picked in the top bar opens the same page in Arabic, right to left', !arabic && await page.evaluate(() => getComputedStyle(document.documentElement).direction) === 'rtl', arabic || at());
   await openUrl(page, base + '/components/button?x=1#when-to-use'); await ready(page, true);
+  // Its examples load after the article: leaving before they have, Firefox reports each unfinished import as an error
+  // on the page ("error loading dynamically imported module", Cross-browser on 31 Dec 2026), which nobody would meet.
+  await page.waitForLoadState('networkidle', { timeout: 15000 }).catch(() => {});
   t('an address without a language then opens in Arabic, at the same place', at() === '/ar/components/button#when-to-use' && page.url().includes('?x=1'), page.url());
   await openUrl(page, base + '/ja/components'); await ready(page, false);
   t('an address with a language stays in it', at() === '/ja/components', at());
