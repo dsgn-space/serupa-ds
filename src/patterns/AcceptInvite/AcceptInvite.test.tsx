@@ -2,6 +2,7 @@ import * as React from 'react';
 import { describe, expect, test, vi } from 'vitest';
 import { render } from 'vitest-browser-react';
 import { page, userEvent } from 'vitest/browser';
+import { SerupaProvider } from '../../internal/provider';
 import { AcceptInvite, inviteState, type WorkspaceInvite } from './AcceptInvite';
 
 const active = () => document.activeElement as HTMLElement;
@@ -90,7 +91,7 @@ describe('AcceptInvite: a second press before the first send settles sends nothi
   test('one member is "1 person", and members with the same name are each shown with no key warning', async () => {
     const err = vi.spyOn(console, 'error');
     try {
-      await render(<AcceptInvite invite={{ ...invite, members: ['Dewi Lestari'] }} now={before} />);
+      await render(<SerupaProvider locale="en-US"><AcceptInvite invite={{ ...invite, members: ['Dewi Lestari'] }} now={before} /></SerupaProvider>);
       expect(document.body.textContent).toContain('1 person');
       expect(document.body.textContent).not.toContain('1 people');
       await render(<AcceptInvite invite={{ ...invite, members: ['Alex Rivera', 'Alex Rivera', 'Chen Wei'] }} now={before} />);
