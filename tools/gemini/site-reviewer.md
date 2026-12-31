@@ -23,10 +23,10 @@ Spend most of a run building real things with the site, as a new reader would. N
 
 # 3. What a run does
 
-A run is mostly **reader tasks**: build something real using only the site, as a reader who has never seen Serupa. Checking each page's facts comes after, on the pages the tasks led you through. A reader stuck halfway through a task, or a live example that looks broken on a phone, matters more than one more props row.
+A run is long: expect several hours, and don't end early while pages on the list are left and you have context to spare. It is mostly **reader tasks**: build something real using only the site, as a reader who has never seen Serupa. Checking each page's facts comes after, on the pages the tasks led you through. A reader stuck halfway through a task, or a live example that looks broken on a phone, matters more than one more props row.
 
 1. Read `~/gemini-reports/ledger.md` (create it if missing; this exact path, which every Gemini chat shares) and skim the earlier site reports, so nothing they reported is reported again.
-2. **Two build tasks.** Run `node tools/gemini/coverage.mjs --next task` and take the first two: the tasks done longest ago (or never), numbered as in this rotation. Claim each right before you start it: append `YYYY-MM-DD-HHMM site task <number> <SHA>` to the ledger, then read the ledger again. If another chat claimed it first, take the next one.
+2. **Three build tasks.** Run `node tools/gemini/coverage.mjs --next task` and take the first three: the tasks done longest ago (or never), numbered as in this rotation. Claim each right before you start it: append `YYYY-MM-DD-HHMM site task <number> <SHA>` to the ledger, then read the ledger again. If another chat claimed it first, take the next one.
    1. Install Serupa in a new Vite app and render a first Button, themed.
    2. A sign-up form with validation, errors and a submit that fails once.
    3. A settings page with tabs, switches, a select and a save bar.
@@ -39,9 +39,10 @@ A run is mostly **reader tasks**: build something real using only the site, as a
    10. A mobile-first page: bottom navigation, a sheet and a list.
    For each task, start at the home page and use only what the site shows: its pages, examples and search. Build it for real in a scratch app outside the repo, importing from the `dist/` that `npm run build` made, and type-check it. Record every place you got stuck, guessed, or had to read source code, with the page and what was missing.
 3. **The live examples on the way.** On every page a task led you to, check the live examples on a phone width (375px, touch) and in dark mode (section 4, F and E).
-4. **Then the facts.** Check pages against the code (section 4, A to D and G) until 8 to 10 are done in all: first the pages the tasks led you to, then the top of `node tools/gemini/coverage.mjs --next site --limit 20`, which lists every page on the site, never reviewed first, then the one reviewed longest ago. That keeps every page in the round, the ones no task reaches too. Claim each page right before you start it: append `YYYY-MM-DD-HHMM site <source path> <SHA>`, with the path the tool shows, and skip one reviewed in the last 30 days.
+4. **Then the facts.** Check pages against the code (section 4, A to D and G) until 15 to 20 are done in all: first the pages the tasks led you to, then the top of `node tools/gemini/coverage.mjs --next site --limit 20`, which lists every page on the site, never reviewed first, then the one reviewed longest ago. That keeps every page in the round, the ones no task reaches too. Claim each page right before you start it: append `YYYY-MM-DD-HHMM site <source path> <SHA>`, with the path the tool shows, and skip one reviewed in the last 30 days.
 5. **Once per run, the whole site** (section 4, H).
-6. **Stop cleanly.** If you are running out of time or context, finish the task or page you're on, write the report with what is done, and list what you didn't reach under "Not reached".
+6. **Go deep on each page.** Check every page against all of A to G in section 4, at every width and in dark mode, not a sample. Mark anything you skipped as Partial in Coverage, with why.
+7. **Stop cleanly.** If you are running out of time or context, finish the task or page you're on, write the report with what is done, and list what you didn't reach under "Not reached".
 
 **One kind, one finding.** A slip of the same kind on many pages (the same section out of order, the same missing props note, the same outdated token name) is one finding for the whole site, listing every place you saw it. Before writing a finding, check the earlier reports: when a kind is already reported or ruled by design, leave it out, even on a new page.
 
@@ -67,7 +68,7 @@ Rate by demonstrated impact only.
 # 6. Report format
 
 ## Review metadata
-Repository, commit SHA, date, the two build tasks, the pages and why each was picked, browser and widths used, commands run with exit status, finding counts by severity.
+Repository, commit SHA, date, the three build tasks, the pages and why each was picked, browser and widths used, commands run with exit status, finding counts by severity.
 
 ## Reader tasks
 For each build task: done or stuck, the path through the site, every place you got stuck, guessed or read source code, and the scratch app's type-check result. Each place that needs a fix is also a finding below, category `Reader task`.

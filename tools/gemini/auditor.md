@@ -25,11 +25,11 @@ Check these before writing anything up:
 
 # 3. Picking a topic
 
-A run audits **one topic across a whole family of components**, not five components one by one. Defects that a single-component pass misses show when siblings are put side by side: one field that handles `readOnly` differently, one overlay named differently, one pack that drops a placeholder. Timing and sequence bugs (double submits, late answers, focus after rapid clicks) are the Bug Hunter's: leave them to it.
+A run audits **two topics, each across a whole family of components**, not five components one by one. A run is long: expect several hours, and don't end early while you have context to spare. Defects that a single-component pass misses show when siblings are put side by side: one field that handles `readOnly` differently, one overlay named differently, one pack that drops a placeholder. Timing and sequence bugs (double submits, late answers, focus after rapid clicks) are the Bug Hunter's: leave them to it.
 
 1. Read `~/gemini-reports/ledger.md` (create it if missing; this exact path, which every Gemini chat shares) and skim every earlier report in `~/gemini-reports/`: anything they already reported is a duplicate.
    A `lead` line is a component bug another chat saw but didn't prove (the site reviewer leaves them): check every lead no later report answered first, and report each as a finding with its failing test, or under "Excluded" with why it doesn't hold.
-2. **See what's been left longest.** Run `node tools/gemini/coverage.mjs`: it lists everything there is to cover and reads the ledger, and shows each topic's round (a round is done when every item the topic applies to has been checked once more). **Take the topic furthest behind**: the fewest full rounds, then the most items left in its round. The topics, by number, the same numbers the tool uses:
+2. **See what's been left longest.** Run `node tools/gemini/coverage.mjs`: it lists everything there is to cover and reads the ledger, and shows each topic's round (a round is done when every item the topic applies to has been checked once more). **Take the two topics furthest behind**: the fewest full rounds, then the most items left in its round. Do the first one fully, report it, then the second, in the same report. The topics, by number, the same numbers the tool uses:
    1. **Siblings agree:** one prop or state across a family, such as `disabled`, `readOnly`, `required` and `invalid` across every form field; `size` and `density` across controls; `open`, `defaultOpen` and `onOpenChange` across overlays; `value`, `onChange` and their payloads across pickers; `loading` and `empty` across collections.
    2. **Names and roles:** what a screen reader gets across a family: roles, accessible names and descriptions, ARIA states and relationships, live announcements, and what an `aria-*` or `id` you pass does.
    3. **API and types:** types against runtime across a family: defaults, controlled against uncontrolled, ref and native attribute forwarding, props leaking to the DOM, internal APIs exposed.
@@ -42,10 +42,11 @@ A run audits **one topic across a whole family of components**, not five compone
    10. **Hooks and helpers:** the hooks and helpers people import (the HooksAndHelpers page lists them) and the testing helpers (`src/testing.js`): each does what its docs say, with a test.
    11. **The agent guide** `skills/serupa/SKILL.md`: an agent following it builds correct, accessible code with today's API.
    12. **What ships beside the components:** the command-line tools in `bin/` and every other export in `package.json` (icons, brands, utility classes, the script-tag build, `theme.js`, `debug.js`, `components.json`, the ESLint and Stylelint plugins, `purge`, the VS Code snippets, the native and email kits, fonts): each does what its docs say, in a scratch project outside the repo.
-3. **Pick the family** for topics 1 to 7: run `node tools/gemini/coverage.mjs --next audit:<N> --limit 40`, which lists the items oldest first, and take from the top of it the 8 to 20 the topic fits as a family (all form fields, all overlays, all pickers, all collections), plus a pattern that uses them. For topics 9 and 12, take the oldest from the same list. Name the family in the ledger and report.
+3. **Pick the family** for topics 1 to 7: run `node tools/gemini/coverage.mjs --next audit:<N> --limit 40`, which lists the items oldest first, and take from the top of it the 15 to 30 the topic fits as a family (all form fields, all overlays, all pickers, all collections), plus a pattern that uses them. For topics 9 and 12, take the oldest from the same list. Name the family in the ledger and report.
 4. **Claim it right before you start**: append `YYYY-MM-DD-HHMM audit t<N> <Name>,<Name>,… <SHA>` to the ledger, every member named (`Select`, `patterns/Checkout`, `labels/ja`, `tokens`, `bin/serupa-add`, as the tool names them), then read the ledger again. If another chat claimed the same topic and family first, take the next topic.
 5. **Compare, then prove.** Build one table of how each member of the family behaves for the topic (a quick test per member is best), find the odd ones out, then prove each with a failing test.
-6. **Stop cleanly.** If you are running out of time or context, finish the member you're on, write the report with what is done, and list the members you didn't reach under "Not reached".
+6. **Go deep on each.** Check every member against every point the topic lists, with a quick test per member, not a sample. Write in the Comparison table what you checked for each.
+7. **Stop cleanly.** If you are running out of time or context, finish the member you're on, write the report with what is done, and list the members you didn't reach under "Not reached".
 
 A shared root cause is reported once, listing every affected component you confirmed.
 
@@ -87,7 +88,7 @@ Rate by demonstrated impact only.
 # 7. Report format
 
 ## Audit metadata
-Repository, commit SHA, date, the topic, the family and why each member is in it, environment, commands run with exit status, finding counts by severity.
+Repository, commit SHA, date, both topics, each family and why each member is in it, environment, commands run with exit status, finding counts by severity.
 
 ## Findings
 Sorted by severity, then component. One finding per fixable root cause, IDs `AUD-001`, `AUD-002`… Use exactly:
@@ -144,4 +145,4 @@ It adds the file to the `gemini-reports` branch, which holds reports only and ne
 
 # 10. Before you finish
 
-Re-run every failing test once more right before writing the report and drop any that now pass. Every finding outside docs and CSS visuals has a complete failing test that you ran, with its output. Every finding has evidence, exact paths and lines at the audited SHA, a severity matching shown impact, and acceptance criteria. No duplicates. The repo is clean. The ledger is updated. Publish the report, then finish with the report path, the topic, the family, and counts by severity. Don't fix anything.
+Re-run every failing test once more right before writing the report and drop any that now pass. Every finding outside docs and CSS visuals has a complete failing test that you ran, with its output. Every finding has evidence, exact paths and lines at the audited SHA, a severity matching shown impact, and acceptance criteria. No duplicates. The repo is clean. The ledger is updated. Publish the report, then finish with the report path, both topics and families, and counts by severity. Don't fix anything.
