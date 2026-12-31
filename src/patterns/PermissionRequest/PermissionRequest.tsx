@@ -108,7 +108,7 @@ export function PermissionRequest({ initial = 'before', request = demo, onAnswer
             )}
           </Card>
           <div className="flex flex-wrap items-center gap-3">
-            <Button ref={join} variant={step === 'granted' ? 'primary' : 'secondary'} onClick={() => { setJoined(true); announce('You joined the call.'); }} disabled={joined}>
+            <Button ref={join} variant={step === 'granted' ? 'primary' : 'secondary'} onClick={() => { setJoined(true); announce('You joined the call.'); }} disabled={joined} disabledReason="You’re in the call">
               {step === 'granted' ? 'Join call' : 'Join with audio only'}
             </Button>
             {joined ? <span className="text-sm text-fg-secondary">You’re in the call.</span> : null}

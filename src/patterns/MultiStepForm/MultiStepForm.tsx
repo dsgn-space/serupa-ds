@@ -176,7 +176,7 @@ export function MultiStepForm({ initial, start = 0, failed: startFailed, sent: s
       <Button type="submit" loading={busy} loadingLabel="Sending your application">
         {s.isLast ? (failed ? 'Try sending again' : 'Send application') : reviewed ? 'Save and go back to your answers' : 'Continue'}
       </Button>
-      {s.isFirst ? null : <Button variant="ghost" onClick={s.back} disabled={busy}>Back</Button>}
+      {s.isFirst ? null : <Button variant="ghost" onClick={s.back} disabled={busy} disabledReason="Your application is being sent">Back</Button>}
     </div>
   );
   const h2 = (i: number) => <Heading level={2} size="lg" {...s.headingProps(i)} className="outline-none">{STEPS[i]?.title}</Heading>;

@@ -237,7 +237,7 @@ export function AddressBook({ addresses: start = demo, defaultId, countries = CO
                 {draft.id === def || !shown.length ? null : <Checkbox checked={makeDefault} onCheckedChange={setMakeDefault}>Make this my default address</Checkbox>}
                 <div className="flex flex-wrap gap-3">
                   <Button type="submit" loading={busy}>Save address</Button>
-                  <Button variant="ghost" onClick={() => setDraft(null)} disabled={busy}>Cancel</Button>
+                  <Button variant="ghost" onClick={() => setDraft(null)} disabled={busy} disabledReason="The address is being saved">Cancel</Button>
                 </div>
               </form>
             ) : null}

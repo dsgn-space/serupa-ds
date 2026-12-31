@@ -144,7 +144,7 @@ export function EmailPreferences({ email = 'ana@example.com', topics = demo, onS
                 {failed ? <Alert tone="danger">Couldn’t save your choices. Try again; they’re still set as you left them.</Alert> : null}
                 <div className="flex flex-wrap gap-x-2 gap-y-3">
                   <Button type="submit" loading={busy}>Save choices</Button>
-                  <Button variant="secondary" disabled={busy} onClick={stopAll}>Stop all emails</Button>
+                  <Button variant="secondary" disabled={busy} disabledReason="Your choices are being saved" onClick={stopAll}>Stop all emails</Button>
                   <p id="email-saved" role="status" className="m-0 self-center">{said ? `Saved. ${said}` : ''}</p>
                 </div>
               </form>

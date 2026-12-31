@@ -158,7 +158,10 @@ describe('Timesheet: Gemini, 24 December (2)', () => {
   describe('Timesheet', () => {
     test('with no projects to add hours to, Send is off rather than pointing its error at a disabled field', async () => {
       const screen = await render(<Timesheet projects={[]} defaultHours={{}} />);
-      expect((screen.getByRole('button', { name: 'Send for approval' }).element() as HTMLButtonElement).disabled).toBe(true);
+      // Off and still reachable, saying why: aria-disabled with a reason, not a button the Tab key skips.
+      const send = screen.getByRole('button', { name: 'Send for approval' });
+      await expect.element(send).toHaveAttribute('aria-disabled', 'true');
+      await expect.element(send).toHaveAccessibleDescription('There are no projects to log hours on');
     });
   });
 });
