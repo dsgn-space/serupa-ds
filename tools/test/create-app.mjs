@@ -92,8 +92,26 @@ const updated = read('AGENTS.md');
 const empty = fs.mkdtempSync(path.join(os.tmpdir(), 'serupa-agents-'));
 spawnSync(process.execPath, [agentsBin, empty], { encoding: 'utf8' });
 const fresh = { agents: fs.readFileSync(path.join(empty, 'AGENTS.md'), 'utf8'), claude: fs.readFileSync(path.join(empty, 'CLAUDE.md'), 'utf8') };
+// A start marker with no end: left as it is, twice over, rather than the second run cutting the file's own words.
+const OPEN = '# Notes\n\n<!-- serupa-ds:start -->\nold stuff\n\n## Important user rules\nKEEP ME!\n';
+fs.writeFileSync(path.join(proj, 'AGENTS.md'), OPEN);
+const unpaired = [1, 2].map(() => spawnSync(process.execPath, [agentsBin, proj], { encoding: 'utf8' }));
+const kept = read('AGENTS.md');
+// CRLF line endings: the second run changes nothing.
+fs.writeFileSync(path.join(proj, 'AGENTS.md'), once.agents.replace(/\n/g, '\r\n'));
+const crlf = spawnSync(process.execPath, [agentsBin, proj], { encoding: 'utf8' });
+const crlfAfter = read('AGENTS.md');
+// An empty CLAUDE.md gets the line alone; an AGENTS.md that is a folder stops with a sentence, not a stack trace.
+const odd = fs.mkdtempSync(path.join(os.tmpdir(), 'serupa-agents-'));
+fs.writeFileSync(path.join(odd, 'CLAUDE.md'), '');
+spawnSync(process.execPath, [agentsBin, odd], { encoding: 'utf8' });
+const emptyClaude = fs.readFileSync(path.join(odd, 'CLAUDE.md'), 'utf8');
+fs.rmSync(path.join(odd, 'AGENTS.md'));
+fs.mkdirSync(path.join(odd, 'AGENTS.md'));
+const folder = spawnSync(process.execPath, [agentsBin, odd], { encoding: 'utf8' });
 fs.rmSync(proj, { recursive: true, force: true });
 fs.rmSync(empty, { recursive: true, force: true });
+fs.rmSync(odd, { recursive: true, force: true });
 const SKILL = 'node_modules/@diki-stwn/serupa-ds/skills/serupa/SKILL.md';
 const shipped = JSON.parse(fs.readFileSync(path.join(PROJECT, 'package.json'), 'utf8')).files.includes('skills/') && fs.existsSync(path.join(PROJECT, 'skills', 'serupa', 'SKILL.md'));
 
@@ -109,6 +127,10 @@ done(report('Starter app', [
   { name: 'the app\'s AGENTS.md sends its agents to the skill the installed release ships, and CLAUDE.md imports it', ok: out['AGENTS.md'].startsWith('# My app\n') && out['AGENTS.md'].includes(SECTION) && SECTION.includes(SKILL) && shipped && out['CLAUDE.md'] === '@AGENTS.md\n', detail: out['AGENTS.md'] + out['CLAUDE.md'] },
   { name: 'serupa-agents adds the section to a project\'s own AGENTS.md and @AGENTS.md to its CLAUDE.md, keeping what they said', ok: first.status === 0 && once.agents.startsWith('# Shop\n\nUse pnpm.\n\n') && once.agents.endsWith(SECTION) && once.claude === 'Be brief.\n\n@AGENTS.md\n', detail: first.stdout + first.stderr + once.agents + once.claude },
   { name: 'run again, it changes nothing; over last release\'s section, it puts the new one in its place', ok: second.status === 0 && /nothing changed/.test(second.stdout) && twice.agents === once.agents && twice.claude === once.claude && updated === '# Shop\n\n' + SECTION.trimEnd() + '\n\nUse pnpm.\n', detail: second.stdout + updated },
+  { name: 'an AGENTS.md with a start marker and no end is left as it is and exits 1, on every run', ok: unpaired.every((r) => r.status === 1 && /left as it is/.test(r.stderr)) && kept === OPEN, detail: unpaired.map(said).join(' | ') + kept },
+  { name: 'an AGENTS.md with CRLF line endings: run again, it changes nothing', ok: crlf.status === 0 && /nothing changed/.test(crlf.stdout) && crlfAfter === once.agents.replace(/\n/g, '\r\n'), detail: said(crlf) },
+  { name: 'an empty CLAUDE.md gets @AGENTS.md with no blank lines before it', ok: emptyClaude === '@AGENTS.md\n', detail: JSON.stringify(emptyClaude) },
+  { name: 'an AGENTS.md that is a folder stops with a sentence and exits 1, with no stack trace', ok: folder.status === 1 && /isn't a file/.test(folder.stderr) && !/\n\s+at /.test(folder.stderr), detail: said(folder) },
   { name: 'in a folder with neither file, it makes both', ok: fresh.agents === '# Agents\n\n' + SECTION && fresh.claude === '@AGENTS.md\n', detail: fresh.agents + fresh.claude },
   { name: 'npm run check runs the types, then ESLint and Stylelint with Serupa\'s configs', ok: app.scripts.check === 'npm run typecheck && npm run lint' && /eslint \./.test(app.scripts.lint) && /stylelint/.test(app.scripts.lint) && /serupa-ds\/eslint/.test(out['eslint.config.js']) && /serupa-ds\/stylelint/.test(out['stylelint.config.js']), detail: out['package.json'] },
   { name: '--template starts the app on a pattern: it and its blocks in src/serupa/, and App.tsx renders it', ok: !!paged['src/serupa/Dashboard.tsx'] && !!paged['src/serupa/StatsRow.tsx'] && /import \{ Dashboard \} from '\.\/serupa\/Dashboard';/.test(paged['src/App.tsx']) && /return <Dashboard \/>;/.test(paged['src/App.tsx']) && paged['package.json'] === out['package.json'].replace('"my-app"', '"lint"').replace('github:diki-stwn/serupa-ds#v1.2.3', 'file:..'), detail: Object.keys(paged).join(', ') },

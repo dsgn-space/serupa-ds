@@ -165,4 +165,16 @@ describe('FormattedDate (hunt s4)', () => {
     // 2026-11-22T20:00Z is 5 AM on the 23rd in Tokyo.
     expect(plain(formatDate('2026-11-20', 'en-US', { to: new Date('2026-11-22T20:00:00Z'), timeZone: 'Asia/Tokyo' }))).toBe('Nov 20 – 23, 2026');
   });
+  test('a range of days that ends at a moment takes the zone in options too', () => {
+    expect(plain(formatDate('2026-11-20', 'en-US', { to: new Date('2026-11-22T20:00:00Z'), options: { timeZone: 'Asia/Tokyo' } }))).toBe('Nov 20 – 23, 2026');
+  });
+  test('a range mixing a day and a moment with a zone Intl rejects writes a medium date and warns, rather than throwing', async () => {
+    const warn = vi.spyOn(console, 'warn').mockImplementation(() => {});
+    try {
+      expect(formatDate('2026-11-20', 'en-US', { to: new Date('2026-11-22T10:00:00Z'), timeZone: 'WIB' })).toMatch(/Nov/);
+      expect(formatDate('2026-11-20T10:00:00Z', 'en-US', { to: '2026-11-22', timeZone: 'WIB' })).toMatch(/Nov/);
+      const screen = await render(<FormattedDate value="2026-11-20" to={new Date('2026-11-22T10:00:00Z')} timeZone="WIB" locale="en-US" />);
+      expect(screen.container.textContent).toMatch(/Nov/);
+    } finally { warn.mockRestore(); }
+  });
 });

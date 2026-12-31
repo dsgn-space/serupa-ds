@@ -92,12 +92,14 @@ export function ActivityLog({ events = demo, pageSize = 8, onExport, loading = f
   const locale = useLocale();
   const [query, setQuery] = React.useState('');
   const [kind, setKind] = React.useState<ActivityKind | 'all'>('all');
-  const [shownCount, setShownCount] = React.useState(pageSize);
+  // Pages shown, not rows: a new pageSize takes effect at once.
+  const [pages, setPages] = React.useState(1);
   const found = matchEvents(events, query, kind);
-  const rows = found.slice(0, shownCount);
+  const rows = found.slice(0, pages * pageSize);
+  const search = React.useRef<HTMLInputElement>(null);
   const filtered = !!query.trim() || kind !== 'all';
   // A new search or filter starts from the first page again.
-  const refine = (f: () => void) => { f(); setShownCount(pageSize); };
+  const refine = (f: () => void) => { f(); setPages(1); };
   const count = loading ? 'Loading activity' : `${formatNumber(found.length, locale)} ${found.length === 1 ? 'event' : 'events'}`;
 
   return (
@@ -110,11 +112,11 @@ export function ActivityLog({ events = demo, pageSize = 8, onExport, loading = f
         <Stack gap={6}>
           <OfflineBanner online={online} placement="inline">These are the events loaded before you went offline. New ones show when you’re back.</OfflineBanner>
           <PageHeader title="Activity log" description="What people did in this workspace, newest first. Kept for a year."
-            primary={onExport && !loadFailed ? { label: 'Export', onSelect: () => onExport(found) } : undefined} />
+            primary={onExport && !loading && !loadFailed ? { label: 'Export', onSelect: () => onExport(found) } : undefined} />
           {loadFailed ? <EmptyLoadFailed title="Couldn’t load the activity log" onRetry={onRetry} headingLevel={2} /> : <>
             <div className="flex flex-wrap items-end gap-3">
               <Field label="Search the log" className="min-w-0 grow basis-60">
-                <SearchInput value={query} onChange={(e) => refine(() => setQuery(e.target.value))} onClear={() => refine(() => setQuery(''))} clearLabel="Clear the search" />
+                <SearchInput ref={search} value={query} onChange={(e) => refine(() => setQuery(e.target.value))} onClear={() => refine(() => setQuery(''))} clearLabel="Clear the search" />
               </Field>
               <Field label="Type" className="w-44">
                 <Select value={kind} onChange={(e) => refine(() => setKind(e.target.value as ActivityKind | 'all'))}
@@ -134,7 +136,10 @@ export function ActivityLog({ events = demo, pageSize = 8, onExport, loading = f
             ) : !found.length ? (
               <EmptyNoResults query={query.trim() || kindLabel(kind as ActivityKind)} headingLevel={2}
                 title={(q) => (query.trim() ? `No events match “${q}”` : `No ${q.toLowerCase()} events`)}
-                description="Try other words, or another type." onClearFilters={() => refine(() => { setQuery(''); setKind('all'); })} />
+                description="Try other words, or another type." onClearFilters={() => {
+                  refine(() => { setQuery(''); setKind('all'); });
+                  search.current?.focus();   // the button goes with the empty state: focus goes back to the search
+                }} />
             ) : <>
               <Table caption="Events" hideCaption>
                 <TableHead><TableRow><TableHeaderCell>When</TableHeaderCell><TableHeaderCell>Who</TableHeaderCell><TableHeaderCell>What</TableHeaderCell></TableRow></TableHead>
@@ -148,7 +153,7 @@ export function ActivityLog({ events = demo, pageSize = 8, onExport, loading = f
                   </TableRow>
                 ))}</TableBody>
               </Table>
-              <LoadMore onLoadMore={() => setShownCount((n) => n + pageSize)} hasMore={rows.length < found.length}
+              <LoadMore onLoadMore={() => setPages((p) => p + 1)} hasMore={rows.length < found.length}
                 count={rows.length} total={found.length} endText={filtered || found.length > pageSize ? 'That’s every event' : null} />
             </>}
           </>}

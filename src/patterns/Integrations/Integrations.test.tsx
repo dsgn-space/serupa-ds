@@ -45,6 +45,7 @@ describe('Patterns/Integrations', () => {
     await expect.element(screen.getByText('No apps match “fax”')).toBeVisible();
     await screen.getByRole('button', { name: /^Clear filters/ }).click();
     await expect.poll(count).toBe('6 apps');
+    expect(active()).toBe(screen.getByRole('searchbox', { name: 'Search integrations' }).element());   // not lost with the button
     await screen.getByRole('searchbox', { name: 'Search integrations' }).fill('slack');
     await screen.getByRole('button', { name: 'Clear the search' }).click();
     await expect.poll(count).toBe('6 apps');

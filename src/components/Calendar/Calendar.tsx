@@ -292,7 +292,7 @@ function CalendarRender({ ref, ...props }: CalendarProps & React.RefAttributes<H
     else { setView('days'); wantPeriod.current = 'heading'; }
   };
   const onPeriodKey = (e: React.KeyboardEvent<HTMLTableElement>) => {
-    if (view === 'days' || isComposing(e)) return;
+    if (view === 'days' || e.defaultPrevented || isComposing(e)) return;
     if (e.key === 'Escape') { e.preventDefault(); e.stopPropagation(); back(); return; }
     if (e.altKey || e.ctrlKey || e.metaKey) return;
     const k = gridKey(e);
@@ -312,7 +312,7 @@ function CalendarRender({ ref, ...props }: CalendarProps & React.RefAttributes<H
 
   const onKeyDown = (e: React.KeyboardEvent) => {
     // With Alt, Ctrl or ⌘ the keys are the browser's or the system's (Alt+← goes back a page): leave them (L8E28).
-    if (e.altKey || e.ctrlKey || e.metaKey) return;
+    if (e.defaultPrevented || e.altKey || e.ctrlKey || e.metaKey) return;
     const k = gridKey(e);
     if (!k) return;
     e.preventDefault();

@@ -140,7 +140,7 @@ Icons take the text color (`currentColor`). Set it with an alias, never a palett
 - **Role and name:** icons are decorative by default (`aria-hidden`). Give an icon an `aria-label` only when it's the sole carrier of meaning, such as a status icon without text. With `aria-label` or `aria-labelledby` it becomes `role="img"` with that name.
 - **Next to text:** leave it decorative; the text already says what it means.
 - **Icon-only buttons:** the button needs the name, not the icon: pass `aria-label` to the Button, or use [IconButton](../IconButton/README.md), which requires a `label`.
-- **Contrast:** icons that carry meaning need 3:1 against their background (see Color, under Usage).
+- **Contrast:** icons that carry meaning need 3:1 against their background (see Color, under How to use).
 - **Translation:** icons are SVGs with no text, so translation tools and screen readers never see an icon's name.
 - **Keyboard:** none: the svg is `focusable="false"`, so it's never a Tab stop of its own, in a button or not.
 
@@ -152,7 +152,7 @@ Icons take the text color (`currentColor`). Set it with an alias, never a palett
 | `name` | `IconName`: any Material Symbol's name, a custom icon's name, or a name you registered | | Give `name` or `icon`. A custom icon with the same name as a Material Symbol wins. All names autocomplete. |
 | `icon` | `IconData`: a Material Symbol imported from `@diki-stwn/serupa-ds/icons` (or `@diki-stwn/serupa-ds/icons/outlined`) | | Give `name` or `icon`: `icon={ArrowForward}`. |
 | `size` | `'xs' \| 'sm' \| 'md' \| 'lg' \| 'xl' \| number \| string` | 24px, or the button's icon size inside a Button | A step of the icon scale (the `icon-size-*` tokens: 14, 16, 20, 24, 40px), pixels as a number (or a string of one: `"20"` is 20px), or any CSS length. Sets the font size; the icon is 1em square. |
-| `weight` | `'regular' \| 'semibold' \| 'bold'` | `'regular'` | How heavy a Material Symbol's lines are, to go with the text beside it (the `icon-weight-*` tokens). See Weight, under Usage. Custom icons keep their own drawing. |
+| `weight` | `'regular' \| 'semibold' \| 'bold'` | `'regular'` | How heavy a Material Symbol's lines are, to go with the text beside it (the `icon-weight-*` tokens). See Weight, under How to use. Custom icons keep their own drawing. |
 | `mirror` | `boolean \| 'auto'` | `'auto'` | Flips the icon in right-to-left text (`dir="rtl"`), so it points the way reading goes. `'auto'` flips Material Symbols' directional icons (`arrow_forward`, `arrow_back`, `chevron_left`, `chevron_right`, `navigate_next`, `first_page`, `last_page`, `send`, `reply`, `undo`, `redo`, `open_in_new`, `logout`, the panel and dock icons such as `left_panel_close`, and the like) and nothing else; `true` flips any icon (your own custom arrow), `false` none (an icon you turn yourself). |
 | `aria-label` | `string` | | Makes the icon meaningful: `role="img"` with this name. Without it (or `aria-labelledby`) the icon is `aria-hidden`. |
 

@@ -304,4 +304,58 @@ describe('AccountSecurity: Gemini, 25 December, AUD-001', () => {
     await expect.poll(() => document.body.textContent).toContain('Turn on two-step verification');
     expect(document.body.textContent).not.toContain('That code didn’t work');
   });
+
+  test('setup opened again while a closed round\'s code is still checked starts ready, not busy', async () => {
+    let first!: () => void;
+    const onEnableTwoStep = vi.fn(() => new Promise<void>((r) => { first = r; }));
+    const screen = await render(<SerupaProvider locale="en-US"><AccountSecurity onEnableTwoStep={onEnableTwoStep} /></SerupaProvider>);
+    await screen.getByRole('button', { name: 'Turn on' }).click();
+    const dialog = screen.getByRole('dialog', { name: 'Turn on two-step verification' });
+    await dialog.getByRole('textbox').first().click();
+    await userEvent.keyboard('123456');
+    await dialog.getByRole('button', { name: 'Turn on' }).click();
+    await expect.poll(() => onEnableTwoStep.mock.calls.length).toBe(1);
+    await userEvent.keyboard('{Escape}');
+    await expect.poll(() => document.querySelectorAll('dialog[open]').length).toBe(0);
+    await screen.getByRole('button', { name: 'Turn on' }).click();
+    const again = screen.getByRole('dialog', { name: 'Turn on two-step verification' });
+    await expect.element(again.getByRole('button', { name: 'Turn on' })).not.toHaveAttribute('aria-busy', 'true');
+    first();
+  });
+
+  test('a delete that fails after its dialog was closed says nothing when it opens again', async () => {
+    let fail!: (e: Error) => void;
+    const onDeleteAccount = vi.fn(() => new Promise<void>((_, r) => { fail = r; }));
+    const screen = await render(<SerupaProvider locale="en-US"><AccountSecurity email="ana@example.com" onDeleteAccount={onDeleteAccount} /></SerupaProvider>);
+    await screen.getByRole('button', { name: 'Delete account' }).click();
+    const dialog = screen.getByRole('alertdialog', { name: 'Delete your account?' });
+    await dialog.getByRole('textbox').fill('ana@example.com');
+    await dialog.getByRole('button', { name: 'Delete my account' }).click();
+    await expect.poll(() => onDeleteAccount.mock.calls.length).toBe(1);
+    await userEvent.keyboard('{Escape}');
+    await expect.poll(() => document.querySelectorAll('dialog[open]').length).toBe(0);
+    fail(new Error('offline'));
+    await new Promise((r) => setTimeout(r, 40));
+    await screen.getByRole('button', { name: 'Delete account' }).click();
+    expect(screen.getByRole('alertdialog', { name: 'Delete your account?' }).element().textContent).not.toContain('Couldn’t delete your account');
+  });
+
+  test('a second press of Turn off, Sign out or Sign out everywhere else before the page changes sends once', async () => {
+    const onDisableTwoStep = vi.fn(), onSignOut = vi.fn(), onSignOutOthers = vi.fn();
+    const screen = await render(<SerupaProvider locale="en-US"><AccountSecurity twoStep onDisableTwoStep={onDisableTwoStep} onSignOut={onSignOut} onSignOutOthers={onSignOutOthers} /></SerupaProvider>);
+    await screen.getByRole('button', { name: 'Turn off' }).click();
+    const off = screen.getByRole('alertdialog').getByRole('button', { name: 'Turn off' }).element() as HTMLElement;
+    off.click(); off.click();
+    await expect.poll(() => screen.getByRole('button', { name: 'Turn on' }).elements().length).toBe(1);
+    expect(onDisableTwoStep).toHaveBeenCalledTimes(1);
+    const all = screen.getByRole('button', { name: 'Sign out everywhere else' }).element() as HTMLElement;
+    all.click(); all.click();
+    await expect.poll(() => onSignOutOthers.mock.calls.length).toBe(1);
+    const again = await render(<SerupaProvider locale="en-US"><AccountSecurity onSignOut={onSignOut} /></SerupaProvider>);
+    const one = again.getByRole('button', { name: 'Sign out of Safari on an iPhone' }).element() as HTMLElement;
+    one.click(); one.click();
+    await expect.poll(() => onSignOut.mock.calls.length).toBe(1);
+    await new Promise((r) => setTimeout(r, 40));
+    expect([onSignOut.mock.calls.length, onSignOutOthers.mock.calls.length]).toEqual([1, 1]);
+  });
 });

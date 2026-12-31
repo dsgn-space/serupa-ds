@@ -152,6 +152,9 @@ export function AccountSecurity({ twoStep: on0 = false, setupKey = 'JBSW Y3DP EH
   const err = (f: string) => errors.find((e) => e.field === f)?.message;
   // Each request goes once: a second press before the first answers (before the busy state has drawn) does nothing.
   const inFlight = React.useRef(new Set<string>());
+  // Turning off, signing out: done once, so a second press before the page shows it sends nothing more.
+  const done = React.useRef(new Set<string>());
+  const first = (key: string) => !done.current.has(key) && !!done.current.add(key);
   const once = <T,>(key: string, work: () => Promise<T>): Promise<T | undefined> => {
     if (inFlight.current.has(key)) return Promise.resolve(undefined);
     inFlight.current.add(key);
@@ -180,7 +183,8 @@ export function AccountSecurity({ twoStep: on0 = false, setupKey = 'JBSW Y3DP EH
   const round = React.useRef(0);
   const openSetup = (o: boolean) => {
     round.current++;
-    if (o) { setCode(''); setCodeError(null); setSetup('code'); return; }
+    // A check still running from a round that was closed doesn't keep this one's Turn on busy.
+    if (o) { setCode(''); setCodeError(null); setChecking(false); setSetup('code'); return; }
     // Closing after the codes were shown ends setup; closing before it leaves two-step off.
     if (setup === 'codes') toast({ title: 'Two-step verification is on', tone: 'success' });
     setSetup('closed');
@@ -188,11 +192,12 @@ export function AccountSecurity({ twoStep: on0 = false, setupKey = 'JBSW Y3DP EH
   const verify = (e: React.FormEvent) => {
     e.preventDefault();
     if (!/^\d{6}$/.test(code)) { setCodeError('Enter the 6-digit code from your authenticator app.'); return; }
-    if (inFlight.current.has('code')) return;
-    setChecking(true);
     const mine = round.current;
-    void once('code', () => Promise.resolve().then(() => onEnableTwoStep?.(code)).then(() => {
+    if (inFlight.current.has(`code${mine}`)) return;
+    setChecking(true);
+    void once(`code${mine}`, () => Promise.resolve().then(() => onEnableTwoStep?.(code)).then(() => {
       setOn(true);
+      done.current.delete('off');
       // Closed while it was checked: two-step is on, and says so, without opening the dialog again.
       if (mine === round.current) setSetup('codes'); else toast({ title: 'Two-step verification is on', tone: 'success' });
     },
@@ -203,9 +208,9 @@ export function AccountSecurity({ twoStep: on0 = false, setupKey = 'JBSW Y3DP EH
         setCodeError('That code didn’t work. Check that your phone’s clock is right, then enter the newest code.');
         requestAnimationFrame(() => document.getElementById('two-step-code')?.focus());
       })
-      .finally(() => setChecking(false)));
+      .finally(() => { if (mine === round.current) setChecking(false); }));
   };
-  const turnOff = () => { setOn(false); setAsking(false); onDisableTwoStep?.(); toast({ title: 'Two-step verification is off' }); };
+  const turnOff = () => { if (!first('off')) return; setOn(false); setAsking(false); onDisableTwoStep?.(); toast({ title: 'Two-step verification is off' }); };
 
   // Devices
   const [gone, setGone] = React.useState<ReadonlySet<string>>(new Set());
@@ -213,6 +218,7 @@ export function AccountSecurity({ twoStep: on0 = false, setupKey = 'JBSW Y3DP EH
   const shown = devices.filter((d) => !gone.has(d.id));
   const others = shown.filter((d) => !d.current);
   const signOut = (d: SignedInDevice) => {
+    if (!first(`out${d.id}`)) return;
     const at = others.indexOf(d), after = others[at + 1] ?? others[at - 1];
     setGone((g) => new Set(g).add(d.id));
     onSignOut?.(d.id);
@@ -220,6 +226,7 @@ export function AccountSecurity({ twoStep: on0 = false, setupKey = 'JBSW Y3DP EH
     requestAnimationFrame(() => (after ? document.getElementById(`sign-out-${after.id}`)?.focus() : devicesHeading.current?.focus()));
   };
   const signOutOthers = () => {
+    if (!first(`others${others.map((d) => d.id).join()}`)) return;
     setGone((g) => new Set([...g, ...others.map((d) => d.id)]));   // the ones signed out one by one stay out
     onSignOutOthers?.();
     toast({ title: `Signed out of ${formatNumber(others.length, locale)} ${others.length === 1 ? 'other device' : 'other devices'}` });
@@ -232,15 +239,18 @@ export function AccountSecurity({ twoStep: on0 = false, setupKey = 'JBSW Y3DP EH
   const [deleted, setDeleted] = React.useState(false);
   const goneHeading = React.useRef<HTMLHeadingElement>(null);
   React.useEffect(() => { if (deleted) goneHeading.current?.focus(); }, [deleted]);
-  const askDelete = (o: boolean) => { setDeleting(o); if (!o) setDeleteFailed(false); };
+  // Each opening of the dialog is a round too: a delete that fails after it was closed says nothing when it opens again.
+  const deleteRound = React.useRef(0);
+  const askDelete = (o: boolean) => { deleteRound.current++; setDeleting(o); setDeleteFailed(false); };
   // The promise goes back to the button, which shows it's busy while a slow delete runs.
   const deleteAccount = () => {
     setDeleteFailed(false);
     const on = deleteAfter == null ? undefined : isoIn(deleteAfter);
+    const mine = deleteRound.current;
     return once('delete', () => Promise.resolve().then(() => onDeleteAccount?.(on)).then(() => {
       setDeleting(false);
       if (on) { setScheduled(on); requestAnimationFrame(() => keepButton.current?.focus()); } else setDeleted(true);
-    }, () => setDeleteFailed(true)));
+    }, () => { if (mine === deleteRound.current) setDeleteFailed(true); }));
   };
   // A delete scheduled for later: a banner with Keep my account until then.
   const locale = useLocale();
@@ -366,7 +376,7 @@ export function AccountSecurity({ twoStep: on0 = false, setupKey = 'JBSW Y3DP EH
             {setup === 'codes' ? (
               <div className="flex flex-col gap-4">
                 <ul role="list" aria-label="Recovery codes" className="m-0 grid list-none grid-cols-2 gap-2 p-0 font-mono">
-                  {recoveryCodes.map((c) => <li key={c}>{c}</li>)}
+                  {recoveryCodes.map((c, i) => <li key={i}>{c}</li>)}
                 </ul>
                 <div className="flex flex-wrap gap-2">
                   <CopyButton value={recoveryCodes.join('\n')} copiedLabel="Copied" size="md">Copy the codes</CopyButton>

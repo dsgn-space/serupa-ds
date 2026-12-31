@@ -7,6 +7,7 @@ import { useLocale, useSettings } from '../../internal/provider';
 import { en as words } from './labels';
 import { isRtl } from '../../internal/position';
 import { modified } from '../../internal/roving';
+import { isComposing } from '../../internal/ime';
 
 /** A day's state: up, degraded (partly working), down, or none (no data). */
 export type StatusState = 'up' | 'degraded' | 'down' | 'none';
@@ -58,7 +59,7 @@ const Bars = /* @__PURE__ */ React.memo(function Bars(p: { days: StatusDay[]; cu
 
 function StatusTrackerRender({ ref, ...props }: StatusTrackerProps & React.RefAttributes<HTMLDivElement>) {
   const sds = useSettings(words), L = sds.labels, locale = useLocale();
-  const rest = omit(props, { days: 1, label: 1, summary: 1, legend: 1, className: 1 } as const);
+  const rest = omit(props, { days: 1, label: 1, summary: 1, legend: 1, className: 1, 'aria-describedby': 1 } as const);   // aria-describedby goes on the list, with its name
   const days = props.days || [];
   // The day with the tab stop; null is the latest, so days loaded after it mounts, or a new day, keep it there.
   const [at, setAtIndex] = React.useState<number | null>(null);
@@ -88,7 +89,7 @@ function StatusTrackerRender({ ref, ...props }: StatusTrackerProps & React.RefAt
     if (el instanceof HTMLElement) el.focus();
   };
   const onKeyDown = (e: React.KeyboardEvent<HTMLOListElement>) => {
-    if (modified(e)) return;
+    if (e.defaultPrevented || isComposing(e) || modified(e)) return;   // a key prevented before it here is left alone
     const rtl = isRtl(e.currentTarget);
     const k = e.key, next = rtl ? 'ArrowLeft' : 'ArrowRight', prev = rtl ? 'ArrowRight' : 'ArrowLeft';
     // From the day focus is on: a second arrow before the render goes on from where the first one moved focus.
@@ -123,7 +124,7 @@ function StatusTrackerRender({ ref, ...props }: StatusTrackerProps & React.RefAt
     <div {...rest} ref={(n) => setRef(ref, n)} className={cn('srp-status-tracker', props.className)} data-component="status-tracker">
       {/* One tab stop for the days (roving tabindex, as Table's and CodeBlock's scroll areas spread theirs): the keys
           move focus between the list's own items, so the list takes them. */}
-      <ol className="srp-status-tracker__days" role="list" ref={list} aria-label={props.label} data-fade={day && day.state !== 'none' ? '' : undefined} {...listEvents}>
+      <ol className="srp-status-tracker__days" role="list" ref={list} aria-label={props.label} aria-describedby={props['aria-describedby']} data-fade={day && day.state !== 'none' ? '' : undefined} {...listEvents}>
         <Bars days={days} current={current} shown={shown} say={say} on={on} />
       </ol>
       <div className="srp-status-tracker__caption" aria-hidden>{(day && say(day)) || ' '}</div>

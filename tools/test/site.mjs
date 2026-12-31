@@ -608,7 +608,9 @@ t('/health: the numbers are drawn with the page', !/Loading the health numbers/.
   }
   // A page that names the word as what it is about comes before one whose summary only mentions it (Gemini's site
   // review, 19 December: "install" listed CodeBlock above Getting started).
-  for (const [query, page] of [['install', 'Getting started'], ['empty state', 'Empty'], ['date picker', 'DatePicker']]) {
+  // A keyword said whole comes before a label that only holds its letters (Gemini's site review, 31 December: "vite"
+  // listed Accept invite first), and the plain-page build is found by what people call it.
+  for (const [query, page] of [['install', 'Getting started'], ['empty state', 'Empty'], ['date picker', 'DatePicker'], ['vite', 'Getting started'], ['script tag', 'Getting started'], ['no bundler', 'Getting started']]) {
     await w.page.keyboard.press('ControlOrMeta+A'); await w.page.keyboard.type(query); await w.page.waitForTimeout(150);
     const first = await w.page.evaluate(() => { const o = document.querySelector('[role="option"]'); return o ? o.firstChild?.textContent?.trim() || o.textContent.trim() : ''; });
     if (!first.startsWith(page)) missed.push(`"${query}" lists ${first || 'nothing'} first, not ${page}`);
@@ -620,6 +622,12 @@ t('/health: the numbers are drawn with the page', !/Loading the health numbers/.
     const found = await w.page.evaluate(() => [...document.querySelectorAll('[role="option"]')].map((o) => o.textContent.trim()));
     if (!found.slice(0, 2).some((f) => f.startsWith(page))) missed.push(`"${query}" lists ${found.slice(0, 3).join(', ') || 'nothing'}, not ${page} in the first two`);
     if (found.some((f) => /<\/?[a-z]+>/.test(f))) missed.push(`"${query}" shows markup: ${found.find((f) => /<\/?[a-z]+>/.test(f))}`);
+  }
+  // A tag a summary names in code is a word of it: Form is "A <form> checked against one schema.", not "A  checked".
+  for (const [query, words] of [['form', '<form>'], ['textarea', '<textarea>']]) {
+    await w.page.keyboard.press('ControlOrMeta+A'); await w.page.keyboard.type(query); await w.page.waitForTimeout(150);
+    const all = await w.page.evaluate(() => [...document.querySelectorAll('[role="option"]')].map((o) => o.textContent.trim()).join(' | '));
+    if (!all.includes(words)) missed.push(`"${query}": no summary says ${words}: ${all.slice(0, 200)}`);
   }
   await w.page.keyboard.press('Escape');
   t('the search finds a page by its other names, by words in any order and past a typo', !missed.length, missed.join('; '));

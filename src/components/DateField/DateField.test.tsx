@@ -431,4 +431,17 @@ describe('bug hunt s5', () => {
     await rerender(<SerupaProvider locale="ar-SA"><DateField aria-label="Date" monthInput="select" /></SerupaProvider>);
     expect(names()).toEqual(gregorian('ar-SA'));
   });
+
+  test('Ctrl+- (zoom out) and other modified separators are left alone, and so is a separator prevented before it', async () => {
+    await render(<DateField aria-label="Birthday" order="dmy" defaultValue="2026-05-12" />);
+    const day = document.querySelector<HTMLInputElement>('input')!;
+    day.focus();
+    const keys = [{ key: '-', ctrlKey: true }, { key: '-', metaKey: true }, { key: ' ', ctrlKey: true }].map((k) => new KeyboardEvent('keydown', { ...k, bubbles: true, cancelable: true }));
+    for (const k of keys) day.dispatchEvent(k);
+    const stopped = new KeyboardEvent('keydown', { key: '/', bubbles: true, cancelable: true });
+    stopped.preventDefault();
+    day.dispatchEvent(stopped);
+    await new Promise((r) => setTimeout(r, 0));
+    expect({ prevented: keys.map((k) => k.defaultPrevented), stayed: document.activeElement === day }).toEqual({ prevented: [false, false, false], stayed: true });
+  });
 });

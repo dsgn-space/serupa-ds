@@ -1163,4 +1163,10 @@ describe('Toast: Gemini, 25 December (the kind of SaveStatus BUG-017)', () => {
     expect([toasts()[0]!.querySelectorAll('p').length, toasts()[0]!.getAttribute('aria-describedby')]).toEqual([1, null]);
     React.act(() => { toast.dismiss(); });
   });
+
+  test('Toaster named by aria-labelledby says no "Notifications" beside it', async () => {
+    const { container } = await render(<div><h2 id="toasts-heading">Alerts</h2><Toaster aria-labelledby="toasts-heading" /></div>);
+    const section = container.querySelector('section')!;
+    expect([section.getAttribute('aria-labelledby'), section.getAttribute('aria-label')]).toEqual(['toasts-heading', null]);
+  });
 });

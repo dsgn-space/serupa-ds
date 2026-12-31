@@ -674,4 +674,17 @@ describe('Sidebar list: Gemini, 25 December (the kind of Breadcrumb AUD-003)', (
     const l = document.querySelector('#g-l ul')!;
     expect([getComputedStyle(l).listStyleType, l.getAttribute('role')]).toEqual(['none', 'list']);
   });
+
+  test('collapsed: a group in the rail still calls its onClick, and onOpenChange as its menu opens', async () => {
+    const calls: string[] = [];
+    await render(
+      <Sidebar collapsed aria-label="Main">
+        <I label="Reports" icon="bar_chart" onClick={() => calls.push('click')} onOpenChange={(o) => calls.push(`open ${o}`)}>
+          <I label="Daily" href="#daily" />
+        </I>
+      </Sidebar>,
+    );
+    (document.querySelector('nav button') as HTMLElement).click();
+    await expect.poll(() => calls).toEqual(['click', 'open true']);
+  });
 });

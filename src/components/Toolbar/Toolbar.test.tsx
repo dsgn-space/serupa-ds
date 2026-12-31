@@ -307,4 +307,13 @@ describe('Toolbar overflow', () => {
     await render(<div style={{ width: 60 }}><Toolbar id="ml" aria-label="B" overflow moreLabel="More actions"><Button>One long label</Button><Button>Two long label</Button></Toolbar></div>);
     await expect.poll(() => el('ml').lastElementChild?.querySelector('button')?.getAttribute('aria-label')).toBe('More actions');
   });
+
+  test('a disabled button with a disabledReason is named by its label alone in More, not with the reason glued on', async () => {
+    await render(<div style={{ width: 80 }}><Toolbar id="of" aria-label="Tools" overflow><Button>First</Button><Button disabled disabledReason="Locked">Second</Button></Toolbar></div>);
+    await expect.poll(() => more() && moreShown()).toBe(true);
+    more()!.click();
+    const items = () => [...document.querySelectorAll('[role=menu] [role^=menuitem]')].map((i) => i.textContent);
+    await expect.poll(items).toContain('Second');
+    expect(items()).not.toContain('SecondLocked');
+  });
 });

@@ -218,7 +218,7 @@ function CommandPaletteRender({ ref, onOpenChange, commands, limit, ...props }: 
   const clear = () => { setQuery(''); setActive(0); if (field.current) field.current.focus(); };
   const onKeyDown = (e: React.KeyboardEvent<HTMLInputElement>) => {
     // With Alt, Ctrl or ⌘ these keys are the browser's or the system's (Ctrl+PageDown changes tabs, ⌘+↓ goes to the end).
-    if (isComposing(e) || e.altKey || e.ctrlKey || e.metaKey) return;
+    if (e.defaultPrevented || isComposing(e) || e.altKey || e.ctrlKey || e.metaKey) return;
     if (e.key === 'ArrowDown') { e.preventDefault(); move(at + 1); }
     else if (e.key === 'ArrowUp') { e.preventDefault(); move(at - 1); }
     else if (e.key === 'PageDown') { e.preventDefault(); move(usable.length - 1); }

@@ -95,8 +95,8 @@ export function TableToolbar({ noun, query, onQueryChange, filters = [], filterB
         <Field label={w.search} className="sm:flex-1">
           <SearchInput ref={search} value={query} onChange={(e) => onQueryChange(e.target.value)} />
         </Field>
-        {filters.map((f) => (
-          <Field key={f.label} label={f.label}>
+        {filters.map((f, i) => (
+          <Field key={i} label={f.label}>
             <Select value={f.value} options={f.options} onChange={(e) => f.onChange(e.target.value)} />
           </Field>
         ))}

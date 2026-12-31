@@ -189,7 +189,8 @@ function DateFieldRender({ ref, ...given }: DateFieldProps & React.RefAttributes
   useAutoFocus(props.autoFocus, firstBox);
 
   const onKeyDown = (k: DatePart) => (e: React.KeyboardEvent<HTMLInputElement>) => {
-    if (isComposing(e) || !SEPARATOR.test(e.key)) return;
+    // Ctrl+- zooms out, Ctrl+Space and the like are the system's: only a plain separator moves on.
+    if (e.defaultPrevented || isComposing(e) || e.ctrlKey || e.metaKey || e.altKey || !SEPARATOR.test(e.key)) return;
     const i = order.indexOf(k), next = order[i + 1];
     // A separator after a number moves on; in an empty box, or the last one, it's ignored.
     e.preventDefault();

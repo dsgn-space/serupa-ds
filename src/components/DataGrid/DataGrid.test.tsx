@@ -614,3 +614,12 @@ test('HUNT3: a row above taken away while a cell has focus: the arrow keys go on
   expect(focused()).toBe('Gula');
 });
 
+test('Alt+arrows and Ctrl+PageUp/PageDown are left to the browser', async () => {
+  const rows = Array.from({ length: 15 }, (_, i) => ({ id: String(i), a: `A${i}`, b: `B${i}` }));
+  await render(<DataGrid aria-label="Grid" rows={rows} columns={[{ key: 'a', header: 'A' }, { key: 'b', header: 'B' }]} />);
+  const cell = document.querySelector<HTMLElement>('[data-cell="1-1"]')!;
+  cell.focus();
+  const keys = [{ key: 'ArrowLeft', altKey: true }, { key: 'ArrowRight', altKey: true }, { key: 'PageDown', ctrlKey: true }, { key: 'PageUp', metaKey: true }].map((k) => new KeyboardEvent('keydown', { ...k, bubbles: true, cancelable: true }));
+  for (const k of keys) cell.dispatchEvent(k);
+  expect(keys.map((k) => k.defaultPrevented)).toEqual([false, false, false, false]);
+});

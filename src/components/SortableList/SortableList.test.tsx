@@ -639,4 +639,21 @@ describe('SortableList: Gemini, 26 December', () => {
     await userEvent.keyboard('{Escape}');
     expect(h.getAttribute('aria-pressed')).toBe('true');
   });
+
+  test('End in a list of 1,000 measures only the rows in view, not every row it moves', async () => {
+    const items = Array.from({ length: 1000 }, (_, i) => ({ id: String(i), name: `Item ${i}` }));
+    await render(<SortableList items={items} getKey={(x) => x.id} getLabel={(x) => x.name} renderItem={(x) => x.name} onReorder={() => {}} />);
+    const h = document.querySelector<HTMLElement>('button[aria-pressed]')!;
+    h.focus();
+    h.click();
+    await new Promise((r) => setTimeout(r, 0));
+    const orig = window.getComputedStyle;
+    let calls = 0;
+    window.getComputedStyle = ((...args: Parameters<typeof window.getComputedStyle>) => { calls++; return orig(...args); });
+    try {
+      h.dispatchEvent(new KeyboardEvent('keydown', { key: 'End', bubbles: true, cancelable: true }));
+      await new Promise((r) => setTimeout(r, 0));
+    } finally { window.getComputedStyle = orig; }
+    expect(calls).toBeLessThan(100);
+  });
 });

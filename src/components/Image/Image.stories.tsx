@@ -7,7 +7,7 @@ import { DUSK } from './imagePictures';
 const meta = {
   title: 'Components/Content/Image',
   component: Image,
-  args: { src: DUSK, alt: 'A hillside at dusk', ratio: 'video', fit: 'cover', rounded: true, viewable: false, frameProps: { style: { width: 320 } } },
+  args: { src: DUSK, alt: 'A hillside at dusk', ratio: 'video', fit: 'cover', rounded: true, viewable: false, frameProps: { style: { width: '100%', maxWidth: 320 } } },
   argTypes: { ratio: { control: 'inline-radio', options: ['auto', 'square', '4:3', 'video'] }, fit: { control: 'inline-radio', options: ['cover', 'contain'] } },
 } satisfies Meta<typeof Image>;
 export default meta;

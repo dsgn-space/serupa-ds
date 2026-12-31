@@ -242,3 +242,15 @@ test('on a page with its own digits, one project is counted in them too', async 
   await render(<SerupaProvider locale="ar-EG"><ListSearch projects={[{ name: 'X', status: 'Active', owner: 'Ana', updated: '2026-11-06' }]} /></SerupaProvider>);
   await expect.poll(() => document.querySelector('main [role="status"]')?.textContent).toBe('١ project');
 });
+
+test('checking a row doesn\'t sort the list again', async () => {
+  const statuses = ['Active', 'Paused', 'Done'] as const;
+  const projects = Array.from({ length: 200 }, (_, i) => ({ name: `Project ${String(i).padStart(5, '0')}`, status: statuses[i % 3]!, owner: 'Ana', updated: '2026-10-01' }));
+  const { container } = await render(<SerupaProvider locale="en-US"><ListSearch projects={projects} pageSize={20} /></SerupaProvider>);
+  const sorts = vi.spyOn(Array.prototype, 'sort');
+  try {
+    container.querySelector<HTMLInputElement>('tbody input[type="checkbox"]')!.click();
+    await new Promise((r) => setTimeout(r, 0));
+    expect(sorts.mock.calls.filter((c) => c[0] && String(c[0]).includes('view.dir')).length).toBe(0);
+  } finally { sorts.mockRestore(); }
+});

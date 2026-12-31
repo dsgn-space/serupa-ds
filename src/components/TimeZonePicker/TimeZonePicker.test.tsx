@@ -172,4 +172,28 @@ describe('TimeZonePicker: the 18 December bug hunt, run 2', () => {
     expect(await typed('gmt')).toEqual(['UTC']);   // GMT already works
     expect(await typed('utc')).toEqual(['UTC']);
   });
+
+  test('typing folds the text once, not again for every zone, and a new zones array of known zones makes no formatters', async () => {
+    const all = allTimeZones();
+    const screen = await draw(<SerupaProvider locale="en-US"><TimeZonePicker aria-label="Zone" zones={all} defaultOpen /></SerupaProvider>);
+    const input = document.querySelector<HTMLInputElement>('input[role="combobox"]')!;
+    const spy = vi.spyOn(String.prototype, 'normalize');
+    try {
+      Object.getOwnPropertyDescriptor(HTMLInputElement.prototype, 'value')!.set!.call(input, 'jakarta');
+      input.dispatchEvent(new Event('input', { bubbles: true }));
+      await new Promise((r) => setTimeout(r, 0));
+      spy.mockClear();
+      Object.getOwnPropertyDescriptor(HTMLInputElement.prototype, 'value')!.set!.call(input, 'jakart');
+      input.dispatchEvent(new Event('input', { bubbles: true }));
+      await new Promise((r) => setTimeout(r, 0));
+      expect(spy.mock.calls.length).toBeLessThan(50);
+    } finally { spy.mockRestore(); }
+    const Orig = Intl.DateTimeFormat;
+    let made = 0;
+    const Counted = function (this: unknown, ...args: ConstructorParameters<typeof Intl.DateTimeFormat>) { made++; return new Orig(...args); } as unknown as typeof Intl.DateTimeFormat;
+    Object.setPrototypeOf(Counted, Orig);
+    Intl.DateTimeFormat = Counted;
+    try { await screen.rerender(<SerupaProvider locale="en-US"><TimeZonePicker aria-label="Zone" zones={[...all]} defaultOpen /></SerupaProvider>); } finally { Intl.DateTimeFormat = Orig; }
+    expect(made).toBeLessThan(5);   // was one a zone, some 420
+  });
 });

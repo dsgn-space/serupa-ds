@@ -91,6 +91,7 @@ export function Integrations({ apps = demo, onConnect, onDisconnect, loading = f
   const done = (id: string) => setBusy((b) => { const n = new Set(b); n.delete(id); return n; });
   // What's being sent, per item: a second press before its button shows it's busy sends nothing.
   const inFlight = React.useRef(new Set<string>());
+  const search = React.useRef<HTMLInputElement>(null);
   const [failed, setFailed] = React.useState<string | null>(null);
   const [asking, setAsking] = React.useState<Integration | null>(null);
   const [disconnectFailed, setDisconnectFailed] = React.useState(false);
@@ -183,7 +184,7 @@ export function Integrations({ apps = demo, onConnect, onDisconnect, loading = f
             </ul>
           ) : <>
             <Field label="Search integrations" className="max-w-md">
-              <SearchInput value={query} onChange={(e) => setQuery(e.target.value)} onClear={() => setQuery('')} clearLabel="Clear the search" />
+              <SearchInput ref={search} value={query} onChange={(e) => setQuery(e.target.value)} onClear={() => setQuery('')} clearLabel="Clear the search" />
             </Field>
             <p role="status" className="m-0 text-sm text-fg-secondary">{`${formatNumber(found.length, locale)} ${found.length === 1 ? 'app' : 'apps'}`}</p>
             {found.length ? <>
@@ -191,7 +192,7 @@ export function Integrations({ apps = demo, onConnect, onDisconnect, loading = f
               {list('Available', available, 'Every one of these is connected.')}
             </> : (
               <EmptyNoResults query={query.trim()} headingLevel={2} title={(q) => `No apps match “${q}”`}
-                description="Try another name, or what you want it to do." onClearFilters={() => setQuery('')} />
+                description="Try another name, or what you want it to do." onClearFilters={() => { setQuery(''); search.current?.focus(); }} />
             )}
           </>}
 

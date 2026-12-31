@@ -223,7 +223,7 @@ export function OrderStatus({ order: start = demo, currency = 'USD', onCancel, l
 
                 <section aria-labelledby="address" className={section}>
                   <h2 id="address" className={h2}>Delivery address</h2>
-                  <address className="not-italic">{order.address.map((line) => <div key={line}>{line}</div>)}</address>
+                  <address className="not-italic">{order.address.map((line, i) => <div key={i}>{line}</div>)}</address>
                 </section>
               </>}
           </div>

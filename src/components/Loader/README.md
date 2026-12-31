@@ -158,7 +158,7 @@ Each is an optional override: set it on the page, a container or one loader. Uns
 | `--loader-label-dim` | `0.65` | How strong the text variant's words are between shines (keeps 4.5:1 on `bg-raised`) |
 | `--loader-dots-duration` | `duration-1000` | One pulse of the dots |
 | `--loader-dots-stagger` | `delay-150` | Delay from one dot to the next |
-| `--loader-breathe-opacity` | `0.5` | How far the pulse variant fades at the middle of its breath (50% opacity). |
+| `--loader-breathe-opacity` | `0.5` | How far the ring fades at the middle of its breath under reduced motion (50% opacity). |
 <!-- token-table:end -->
 
 The ring is a quarter arc that turns once every `motion-loop-spinner` (700ms) with `ease-linear`, the one spinner speed of the library: Switch's loading ring and the indeterminate circular Progress turn with it. Only the drawing turns, so nothing is repainted on each frame. The text shine and the skeleton shimmer take 2s (`duration-1000` twice) with `ease-move`, and both move on `translate`, which the compositor runs without repainting: the skeleton slides a layer three bones wide through each bone, and the text slides a window holding a full-color copy of the words across them. Under reduced motion the ring stands still and breathes over twice its turn (1.4s, `ease-move`). It fades in over `motion-enter-sm` with `ease-enter`.

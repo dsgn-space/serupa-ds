@@ -84,7 +84,9 @@ export function Reviews({ product = 'Featherlight jacket', reviews = demo, pageS
   const num = (n: number) => formatNumber(n, locale);
   const [stars, setStars] = React.useState('0');
   const [sort, setSort] = React.useState<Sort>('recent');
-  const [shown, setShown] = React.useState(pageSize);
+  // Pages shown, not rows: a new pageSize takes effect at once.
+  const [pages, setPages] = React.useState(1);
+  const shown = pages * pageSize;
   const [pressed, setPressed] = React.useState<string[]>([]);
   const firstAdded = React.useRef<string | null>(null);
   const { average, counts } = starSplit(reviews);
@@ -93,7 +95,7 @@ export function Reviews({ product = 'Featherlight jacket', reviews = demo, pageS
   const reviewsWords = (n: number) => `${num(n)} ${n === 1 ? 'review' : 'reviews'}`;
   const helpfulWords = (n: number) => (!n ? 'No one has marked this helpful yet' : `${num(n)} ${n === 1 ? 'person found this helpful' : 'people found this helpful'}`);
 
-  const more = () => { firstAdded.current = list[shown]?.id ?? null; setShown((s) => s + pageSize); };
+  const more = () => { firstAdded.current = list[shown]?.id ?? null; setPages((p) => p + 1); };
   React.useEffect(() => {
     if (!firstAdded.current) return;
     document.getElementById(`review-${firstAdded.current}`)?.focus();
@@ -135,11 +137,11 @@ export function Reviews({ product = 'Featherlight jacket', reviews = demo, pageS
               <h2 id="reviews-list" className="m-0 text-lg font-semibold">What people say</h2>
               <div className="flex flex-wrap items-end gap-3">
                 <Field label="Show">
-                  <Select value={stars} onChange={(e) => { setStars(e.target.value); setShown(pageSize); }}
+                  <Select value={stars} onChange={(e) => { setStars(e.target.value); setPages(1); }}
                     options={[{ value: '0', label: 'All stars' }, ...[5, 4, 3, 2, 1].map((s) => ({ value: String(s), label: `${num(s)} ${s === 1 ? 'star only' : 'stars only'}` }))]} />
                 </Field>
                 <Field label="Sort by">
-                  <Select value={sort} onChange={(e) => { setSort(e.target.value as Sort); setShown(pageSize); }}
+                  <Select value={sort} onChange={(e) => { setSort(e.target.value as Sort); setPages(1); }}
                     options={[{ value: 'recent', label: 'Most recent' }, { value: 'helpful', label: 'Most helpful' }, { value: 'high', label: 'Highest stars' }, { value: 'low', label: 'Lowest stars' }]} />
                 </Field>
               </div>

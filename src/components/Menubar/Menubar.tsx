@@ -1,6 +1,7 @@
 'use client';
 import * as React from 'react';
 import { cn, omit } from '../../internal/cn';
+import { ariaOn } from '../../internal/ariaOn';
 import { named } from '../../internal/component';
 import { isComposing } from '../../internal/ime';
 import { typeahead, type Typed } from '../../internal/typeahead';
@@ -113,7 +114,9 @@ export const Menubar = /* @__PURE__ */ named('Menubar', MenubarRender);
 function MenubarMenuRender({ ref, ...props }: MenubarMenuProps & React.RefAttributes<HTMLButtonElement>) {
   const bar = React.useContext(BarContext);
   const i = React.useContext(IndexContext);
-  const { label, children, disabled, defaultOpen, className, onFocus, onPointerEnter, ...rest } = props;
+  const { label, children, disabled: own, defaultOpen, className, onFocus, onPointerEnter, onClick, ...rest } = props;
+  // aria-disabled passed straight in is the same as disabled: it doesn't open, and onClick isn't called.
+  const disabled = !!own || ariaOn(rest['aria-disabled']);
   const [alone, setAlone] = React.useState(!!defaultOpen);
   // Disabled while open closes it for good, so enabling it again doesn't open it by itself.
   if (disabled && alone) setAlone(false);
@@ -128,6 +131,7 @@ function MenubarMenuRender({ ref, ...props }: MenubarMenuProps & React.RefAttrib
     <button {...rest} ref={ref} type="button" role="menuitem" className={cn('srp-menubar__item', className)}
       tabIndex={bar ? (bar.at === i ? 0 : -1) : 0} aria-disabled={disabled || undefined}
       onFocus={(e) => { if (onFocus) onFocus(e); if (bar) bar.setAt(i); }}
+      onClick={onClick ? (e) => { if (disabled) { e.preventDefault(); return; } onClick(e); } : undefined}
       onPointerEnter={(e) => {
         if (onPointerEnter) onPointerEnter(e);
         // Moving across the bar while a menu is open opens the menu pointed at, as desktop menu bars do.

@@ -489,7 +489,7 @@ function ToasterRender({ ref, ...props }: ToasterProps & React.RefAttributes<HTM
   // "Couldn't save, Retry" toast from inside a dialog can be seen and clicked.
   const modal = React.useSyncExternalStore(onModalChange, topModal, () => null);
   const region = (
-    <section {...rest} ref={mergedRef} onFocus={onFocus} onBlur={onBlur} onPointerDown={onPointerDown} aria-label={rest['aria-label'] || sds.labels.notifications} className={cn('srp-toaster', 'srp-toaster--' + pos, className)} data-component="toaster" data-position={pos}>
+    <section {...rest} ref={mergedRef} onFocus={onFocus} onBlur={onBlur} onPointerDown={onPointerDown} aria-label={rest['aria-label'] || (rest['aria-labelledby'] ? undefined : sds.labels.notifications)} className={cn('srp-toaster', 'srp-toaster--' + pos, className)} data-component="toaster" data-position={pos}>
       <ol className="srp-toaster__list" role="list">
         {pos.startsWith('top') ? null : more}
         {rows.map((r) => <ToastView key={r.item.id} item={r.item} leaving={r.leaving} clocks={clocks} instant={early.has(r.item.id)} onGone={done} dismissLabel={dismissLabel || sds.labels.dismiss} time={(r.item.autoDismiss ?? autoDismiss ?? true) ? Math.max(0, r.item.duration ?? duration ?? 5000) : 0} />)}

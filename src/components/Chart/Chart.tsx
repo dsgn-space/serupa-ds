@@ -328,7 +328,7 @@ function ChartRender({ ref, series: givenSeries, ...props }: ChartProps & React.
     ? (slices.length ? { s: 0, i: last && last.i < slices.length ? last.i : 0 } : null)
     : last && val(last.s, last.i) != null ? last : all[0] ? { s: all[0].s, i: all[0].i } : null;
   const onKeyDown = (e: React.KeyboardEvent<SVGSVGElement>) => {
-    if (!current || e.altKey || e.ctrlKey || e.metaKey) return;
+    if (!current || e.defaultPrevented || e.altKey || e.ctrlKey || e.metaKey) return;
     const { s, i } = current;
     if (donut) {
       // Around the ring: Right or Down to the next slice, Left or Up to the one before (Left and Right swap in right to left).
@@ -481,7 +481,8 @@ function ChartRender({ ref, series: givenSeries, ...props }: ChartProps & React.
           {props.hideLegend ? null : <div className="srp-chart__legend srp-chart__legend--waiting" aria-hidden />}
         </>
       ) : view === 'table' ? (
-        <Table className="srp-chart__table" size="sm" caption={hasTitle ? props.title : rest['aria-label']} hideCaption>
+        <Table className="srp-chart__table" size="sm" caption={hasTitle ? props.title : rest['aria-label']} hideCaption
+          aria-labelledby={!hasTitle && !rest['aria-label'] ? rest['aria-labelledby'] : undefined}>
           <TableHead>
             <TableRow>
               <TableHeaderCell scope="col" sort={sort.col === -1 ? sort.dir : 'none'} onSort={() => onSort(-1)}>{props.categoryLabel || labels.chartCategory}</TableHeaderCell>

@@ -230,4 +230,15 @@ describe('TransferList: Gemini, 26 December', () => {
     const boxes = [...group.querySelectorAll<HTMLInputElement>('input[type="checkbox"]')];
     expect([group.hasAttribute('aria-invalid'), boxes.length > 0, boxes.every((b) => b.getAttribute('aria-invalid') === 'true')]).toEqual([false, true, true]);
   });
+
+  test('unchecking one of 1,000 chosen options asks each box once, not a scan of every value per box', async () => {
+    const options = Array.from({ length: 1000 }, (_, i) => ({ value: `v${i}`, label: `Option ${i}` }));
+    const { container } = await render(<SerupaProvider locale="en-US"><TransferList aria-label="Items" options={options} defaultValue={options.map((o) => o.value)} /></SerupaProvider>);
+    const spy = vi.spyOn(Array.prototype, 'includes');
+    try {
+      container.querySelectorAll<HTMLInputElement>('input[type="checkbox"]')[1]!.click();
+      await new Promise((r) => setTimeout(r, 0));
+      expect(spy.mock.calls.length).toBeLessThan(5000);
+    } finally { spy.mockRestore(); }
+  });
 });

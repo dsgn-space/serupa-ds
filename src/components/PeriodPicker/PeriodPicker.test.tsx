@@ -433,4 +433,14 @@ describe('PeriodPicker: Gemini, 26 December', () => {
     await userEvent.keyboard('{ArrowDown}');
     expect(button().getAttribute('aria-expanded')).toBe('false');
   });
+
+  test('Escape and the grid keys a listener before it prevented are left alone', async () => {
+    const onOpenChange = vi.fn();
+    await render(<div onKeyDownCapture={(e) => e.preventDefault()}><PeriodPicker aria-label="Month" defaultOpen onOpenChange={onOpenChange} /></div>);
+    await new Promise((r) => setTimeout(r, 0));
+    const cell = document.querySelector<HTMLElement>('[role="gridcell"] button')!;
+    cell.focus();
+    await userEvent.keyboard('{ArrowRight}{Escape}');
+    expect([onOpenChange.mock.calls.length, document.activeElement === cell]).toEqual([0, true]);
+  });
 });

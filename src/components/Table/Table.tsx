@@ -401,7 +401,7 @@ const STEP = 16;   function TableHeaderCellRender({ ref, ...props }: TableHeader
     };
     const rtl = () => isRtl(cell);
     const onKey = (e: KeyboardEvent) => {
-      if (e.ctrlKey || e.metaKey || e.altKey) return;   // left to the system and the browser (L8E35)
+      if (e.defaultPrevented || e.ctrlKey || e.metaKey || e.altKey) return;   // left to the system and the browser (L8E35), or prevented before it
       const grow = rtl() ? 'ArrowLeft' : 'ArrowRight', shrink = rtl() ? 'ArrowRight' : 'ArrowLeft';
       if (e.key === grow) set(now() + STEP);
       else if (e.key === shrink) set(now() - STEP);
@@ -462,20 +462,26 @@ const STEP = 16;   function TableHeaderCellRender({ ref, ...props }: TableHeader
       const startOf = (r: HTMLTableRowElement, c: HTMLTableCellElement) => { let n = 0; for (const x of Array.from(r.cells)) { if (x === c) return n; n += x.colSpan; } return -1; };
       const cellAt = (r: HTMLTableRowElement, col: number) => { let n = 0; for (const x of Array.from(r.cells)) { if (n === col) return x; n += x.colSpan; if (n > col) return null; } return null; };
       const at = startOf(row0, cell);
-      let widest = 0;
+      // In passes, so the table is laid out once rather than once a row: every cell's padding read, then every cell
+      // on one line, then every width measured, then each line put back.
+      const cells: { c: HTMLTableCellElement; was: string; pad: number }[] = [];
       for (const row of Array.from(table.rows)) {
         const c = cellAt(row, at);
         if (!c || c.colSpan > 1 || row.hidden) continue;
-        const was = c.style.whiteSpace, cs = getComputedStyle(c), range = document.createRange();
-        c.style.whiteSpace = 'nowrap';
+        const cs = getComputedStyle(c);
+        cells.push({ c, was: c.style.whiteSpace, pad: parseFloat(cs.paddingLeft) + parseFloat(cs.paddingRight) + parseFloat(cs.borderLeftWidth) + parseFloat(cs.borderRightWidth) });
+      }
+      for (const { c } of cells) c.style.whiteSpace = 'nowrap';
+      let widest = 0;
+      for (const { c, pad } of cells) {
+        const range = document.createRange();
         range.selectNodeContents(c);
         // Up to the resize handle, which sits at the cell's far edge, and the width popover after it, in the top layer.
         if (h.parentNode === c) range.setEndBefore(h);
         else if (p && p.parentNode === c) range.setEndBefore(p);
-        const pad = parseFloat(cs.paddingLeft) + parseFloat(cs.paddingRight) + parseFloat(cs.borderLeftWidth) + parseFloat(cs.borderRightWidth);
         widest = Math.max(widest, Math.ceil(range.getBoundingClientRect().width + pad));
-        c.style.whiteSpace = was;
       }
+      for (const { c, was } of cells) c.style.whiteSpace = was;
       if (widest) set(widest + 1);
     };
     act.current = { set, now, fit: onFit };

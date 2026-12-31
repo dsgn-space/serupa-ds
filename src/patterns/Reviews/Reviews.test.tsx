@@ -84,4 +84,12 @@ describe('Patterns/Reviews', () => {
     await screen.getByRole('button', { name: 'Try again' }).click();
     expect(onRetry).toHaveBeenCalledTimes(1);
   });
+
+  test('a new pageSize shows that many at once', async () => {
+    const list = ['a', 'b', 'c', 'd'].map((id) => r(id, 5, '2026-01-01'));
+    const screen = await render(<Reviews reviews={list} pageSize={3} />);
+    expect(titles()).toHaveLength(3);
+    await screen.rerender(<Reviews reviews={list} pageSize={2} />);
+    expect(titles()).toHaveLength(2);
+  });
 });

@@ -627,4 +627,15 @@ describe('TreeView: Gemini, 26 December', () => {
     await userEvent.keyboard('{Control>}a{/Control}');
     expect(items().filter((i) => i.getAttribute('aria-selected') === 'true').length).toBeGreaterThan(1);
   });
+
+  test('aria-disabled passed straight in on the tree: a click or Enter chooses nothing', async () => {
+    const onValueChange = vi.fn();
+    await render(<TreeView aria-label="Files" aria-disabled="true" onValueChange={onValueChange} items={[{ id: 'a', label: 'A' }, { id: 'b', label: 'B' }]} />);
+    const a = [...document.querySelectorAll<HTMLElement>('[role=treeitem]')][0]!;
+    (a.firstElementChild as HTMLElement).click();
+    a.focus();
+    await userEvent.keyboard('{Enter}');
+    await new Promise((r) => setTimeout(r, 0));
+    expect(onValueChange).not.toHaveBeenCalled();
+  });
 });

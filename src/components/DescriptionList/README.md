@@ -87,8 +87,6 @@ Drawn from the `Default` story.
 | `children` | `ReactNode` | | DescriptionItem elements |
 | `id` | string | none | Goes to the `<dl>`. |
 
-It leaves out `title` of the `<div>` it renders.
-
 `className`, `ref` and other props go to the `<dl>`.
 
 ### DescriptionItem
@@ -98,6 +96,8 @@ It leaves out `title` of the `<div>` it renders.
 | `term` | `ReactNode` | | The term, in the `<dt>` |
 | `children` | `ReactNode` | | The details, in the `<dd>` |
 | `emphasis` | `boolean` | `false` | A larger, semibold row, such as a total |
+
+It leaves out `title` of the `<div>` it renders.
 
 `className`, `ref` and other props go to the item's `<div>`.
 
