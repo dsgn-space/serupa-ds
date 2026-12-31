@@ -4,6 +4,31 @@ Every change to Serupa (called the Diki Design System up to 4.8.1), newest first
 
 ## [Unreleased]
 
+## [21.3.0] - 2026-12-31
+
+### Added
+
+- Design feedback, round 6: looks and fixes.
+  - **Colors that flip are instant.** ToggleButton, ToggleGroup, TagGroup, Checkbox, Radio, List and Table rows take their new colors in the same frame, also when clicked with the pointer on them. The pointer's own tint still fades. Switch and its track color glide together, with no jump to another color at the start.
+  - **One underline.** A link-style Button, EmptyState's link, titles in Accordion, Breadcrumb, Chat and Table use Link's underline: 1px, 2px under the text. A link-style Button is now underlined at rest, softly, and in full on hover.
+  - **Stepper:** steps not done yet are a soft gray circle and line, with no edge; the current step has no ring around it; a warning step is filled, with a white mark.
+  - **Rating:** filled stars are yellow and empty ones a soft gray (`fill`).
+  - **Tabs:** the selected tab's 2px line replaces the gray line under it, and no text moves. **TableOfContents:** the line is 1px all along. **PeriodPicker:** the current period has the same weight as the others.
+  - **Date presets** (Calendar, DatePicker, DateRangePicker) look like a Select's options, scroll sideways on a phone, and picking one in DateRangePicker closes the popup. The month heading darkens while it's held.
+  - **Lightbox:** the arrows stand over the picture's sides, and the count under it. **FilterBar:** a date range filter's field keeps both dates on one line. **DataGrid:** a cell being edited has its whole ring, and its text doesn't drop. **Navbar:** the menu button stands 8px from the last action. **StatusTracker:** a day without data fades the others too. **Tooltip:** a Kbd in it is a soft flat fill.
+  - **SegmentedControl:** `invalid` and `--segmented-control-invalid` are deprecated and go in 22.0.0: one segment is always on, so there's nothing left to answer. Use a RadioGroup for a question people can leave unanswered. In a Field with an error, the control no longer draws a red edge; the message says it.
+
+### Fixed
+
+- Fixes from Gemini's audits, bug hunts and site reviews of 31 December.
+  - `npx serupa-agents` no longer deletes the words between a start marker with no end and the section it added: markers that don't pair up leave AGENTS.md as it is and say why. A CRLF AGENTS.md is left unchanged on a second run, an empty CLAUDE.md gets `@AGENTS.md` alone, and an AGENTS.md that is a folder stops with a sentence. `npx serupa-add` keeps a file that differs only in CRLF line endings, and says so in a sentence, not a stack trace, when `--to` is a file or a folder stands where a file goes.
+  - FormattedDate no longer throws on a day-to-moment range with a time zone Intl rejects ("WIB"): it writes a medium date and warns, as a single date does. Such a range also takes the zone in `options.timeZone`.
+  - `aria-disabled` passed straight in now disables Tabs' Tab, ToggleGroup, TreeView and MenubarMenu as `disabled` does, and a disabled MenubarMenu doesn't call `onClick`. Toolbar's More menu names a disabled button by its label alone, not with its `disabledReason` glued on. A SidebarItem group in the collapsed rail calls its `onClick`, and `onOpenChange` as its menu opens and closes.
+  - Skeleton keeps your `aria-label`, gives no "Loading…" beside `aria-labelledby`, and treats a label of spaces as none, as Progress now does. Chart's table view keeps a name from `aria-labelledby`; QRCode and StatusTracker put `aria-describedby` on the image and the list; Toaster gives no "Notifications" beside `aria-labelledby`.
+  - Keys a listener before the component prevented are left alone in Calendar, Chart, CommandPalette, DataGrid, DateField, EventCalendar, ImageCropper, Kanban, List, PeriodPicker, StatusTracker, Table's resize handle and TagGroup, whose `onKeyDown` now runs before it acts. DataGrid leaves Alt+arrows and Ctrl+PageUp/PageDown to the browser, and DateField leaves Ctrl+- (zoom out) and other modified separators alone.
+  - Faster with long lists: Table's Fit column lays the table out once, a CheckboxGroup or TransferList of 1,000 boxes no longer scans every value for each box, TagGroup's picking no longer scans every tag for each picked one, SortableList measures only the rows in view as they glide, and TimeZonePicker folds each zone's words once.
+  - Blocks and patterns: AcceptInvite and AddressBook wrap long names and addresses at 320px; a second press of Decline, Turn off, Sign out, Remove or Make default sends once; AccountSecurity's setup and delete dialogs open clean after a request from a closed one ends; ActivityLog hides Export while loading; Clear filters puts the focus back in the search in ActivityLog, Integrations and OrderHistory; a new `pageSize` takes effect at once in ActivityLog, Reviews and OrderHistory; "1 person", not "1 people"; Footer's Change no longer sends a language taken out of `languages`; a PageHeader action with `href` and `onSelect` calls `onSelect` on a wide screen too; and lists of the app's own words (stats, features, breadcrumbs, address lines, filters) show repeats without a duplicate-key error.
+
 ## [21.2.3] - 2026-12-31
 
 ### Fixed
@@ -4317,7 +4342,8 @@ These still work and will be removed in 2.0.0:
 - `<Button variant="destructive">`: use `<Button destructive>`.
 - `<Button size="icon">`: use `<Button icon="…" aria-label="…">`.
 
-[Unreleased]: https://github.com/dsgn-space/serupa-ds/compare/v21.2.3...HEAD
+[Unreleased]: https://github.com/dsgn-space/serupa-ds/compare/v21.3.0...HEAD
+[21.3.0]: https://github.com/dsgn-space/serupa-ds/compare/v21.2.3...v21.3.0
 [21.2.3]: https://github.com/dsgn-space/serupa-ds/compare/v21.2.2...v21.2.3
 [21.2.2]: https://github.com/dsgn-space/serupa-ds/compare/v21.2.1...v21.2.2
 [21.2.1]: https://github.com/dsgn-space/serupa-ds/compare/v21.2.0...v21.2.1
