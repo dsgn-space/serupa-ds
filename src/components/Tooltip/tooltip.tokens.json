@@ -102,6 +102,18 @@
           }
         }
       }
+    },
+    "state": {
+      "key-fill": {
+        "$type": "number",
+        "$value": 0.16,
+        "$description": "How much of the text's color fills a key (Kbd) in it: a flat, soft fill, with no edge.",
+        "$extensions": {
+          "com.serupa": {
+            "cssVar": "--tooltip-key-fill"
+          }
+        }
+      }
     }
   }
 }

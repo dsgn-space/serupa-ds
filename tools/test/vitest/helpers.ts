@@ -49,6 +49,13 @@ export function tinted(times: 1 | 2 | 3, token = '--accent-subtle', under = 'tra
   return fill;
 }
 
+/** A computed color in one form, "rgba(r, g, b, a)", so one a color-mix() made ("color(srgb …)") equals the same color
+ *  written as rgb(). The channels are rounded to whole numbers and the alpha to two decimals. */
+export function plain(computed: string): string {
+  const [r, g, b, a] = rgba(computed);
+  return a ? `rgba(${Math.round(r)}, ${Math.round(g)}, ${Math.round(b)}, ${Math.round(a * 100) / 100})` : 'rgba(0, 0, 0, 0)';
+}
+
 /** A CSS color (or var()) as the browser resolves it, "rgb(r, g, b)", in the page's current theme. */
 export function color(value: string): string {
   const d = document.createElement('div');

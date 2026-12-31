@@ -207,20 +207,46 @@ describe('Lightbox', () => {
     } finally { document.documentElement.style.fontSize = ''; await page.viewport(1000, 700); }
   });
 
+  test('the arrows stand over the picture\'s sides, 8px in and level with its middle, the count centered under the caption; Tab goes from Previous to Next', async () => {
+    for (const w of [1000, 390]) {
+      await page.viewport(w, 700);
+      const r = await render(<Lightbox items={[pic('red', 800, 500), pic('green', 800, 500), pic('blue', 800, 500)].map((src, i) => ({ src, alt: 'Wide ' + i, caption: 'Said ' + i }))} defaultOpen defaultIndex={1} />, { wrapper: EnUS });
+      await expect.poll(() => dialog().querySelector('img')?.parentElement?.getAttribute('data-state')).toBe('loaded');
+      const box = (e: Element) => e.getBoundingClientRect(), img = box(dialog().querySelector('img')!), a = box(prev().element()), b = box(next().element());
+      expect([a.left - img.left, img.right - b.right].map(Math.round), String(w)).toEqual([8, 8]);
+      for (const x of [a, b]) expect(Math.abs((x.top + x.bottom) / 2 - (img.top + img.bottom) / 2)).toBeLessThanOrEqual(1);
+      const count = box(page.getByText('2 of 3').element()), caption = box(page.getByText('Said 1').element());
+      expect([count.top >= caption.bottom, Math.abs((count.left + count.right) / 2 - (img.left + img.right) / 2) <= 1]).toEqual([true, true]);
+      (prev().element() as HTMLElement).focus();
+      await userEvent.tab();
+      expect(document.activeElement).toBe(next().element());
+      await r.unmount();
+    }
+    await page.viewport(1000, 700);
+  });
+
+  test('a finger that starts on an arrow doesn\'t swipe: it presses it', async () => {
+    const moves: number[] = [];
+    await render(<Lightbox items={PHOTOS} defaultOpen defaultIndex={1} onIndexChange={(i) => moves.push(i)} />);
+    const fire = (type: string, x: number) => next().element().dispatchEvent(new PointerEvent(type, { bubbles: true, pointerType: 'touch', isPrimary: true, pointerId: 5, clientX: x, clientY: 100 }));
+    fire('pointerdown', 300); fire('pointerup', 200);
+    expect(moves).toEqual([]);
+  });
+
   test('on a phone the arrows stay under the finger from one picture to the next, whatever their shapes', async () => {
     await page.viewport(390, 844);
     const shapes = [pic('red', 800, 500), pic('blue', 500, 800), pic('green', 900, 300)].map((src, i) => ({ src, alt: 'Shape ' + (i + 1), caption: i === 1 ? 'Only this one has a caption' : undefined }));
     const screen = await render(<Lightbox items={shapes} defaultOpen />, { wrapper: EnUS });
-    const at: number[] = [], heights: number[] = [];
+    const at: number[] = [], heights: number[] = [], middle = (r: DOMRect) => (r.top + r.bottom) / 2;
     for (let i = 0; i < 3; i++) {
       await expect.element(page.getByText(`${i + 1} of 3`)).toBeInTheDocument();
       await expect.poll(() => dialog().querySelector('img')?.parentElement?.getAttribute('data-state')).toBe('loaded');
-      at.push(Math.round(page.getByText(`${i + 1} of 3`).element().getBoundingClientRect().top));
+      at.push(middle(next().element().getBoundingClientRect()));
       heights.push(dialog().querySelector('img')!.getBoundingClientRect().height);
       if (i < 2) await userEvent.click(next());
     }
     expect(new Set(heights.map(Math.round)).size).toBe(3);   // the shapes do differ
-    expect(at).toEqual([at[0], at[0], at[0]]);
+    expect(at.every((y) => Math.abs(y - at[0]!) <= 1), at.join()).toBe(true);
     await page.viewport(1000, 700);
     await screen.unmount();
   });

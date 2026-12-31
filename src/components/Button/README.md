@@ -233,7 +233,7 @@ Every value comes from a token. Colors, spacing, sizes, borders and micro-intera
 | Type | `font-sans`, `font-medium`, `tracking-normal`, `text-xs`, `text-sm`, `text-base` (each with its `--line-height`) |
 | Shape | `radius-control`, `border-width-1`, `elevation-rest` (`shadow-xs`), `shadow-none` |
 | Focus ring | `focus-ring-width` (the ring), `focus-ring-offset` (the gap), `fg-accent` or `danger` (the color) |
-| States | `fill-secondary` and `fg-tertiary` (disabled), hidden content while loading, `underline-offset-4` (link) |
+| States | `fill-secondary` and `fg-tertiary` (disabled), hidden content while loading, Link's underline on hover (link) |
 | Motion | `motion-hover` and `ease-move` for colors and the focus ring; `motion-press`, `motion-release`, `motion-change-sm`, `motion-enter-sm`, `ease-enter` and `ease-settle` for the micro-interactions; `scale-50`, `scale-100`, `spacing-0` and `blur-xs` inside them |
 | Components and utilities it reuses | the Loader (ring) while loading, `sr-only` on the loading announcement |
 | Icons | `leading-none`, `spacing-6` (Icon's default size) |

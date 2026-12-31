@@ -220,12 +220,27 @@ describe('Tabs', () => {
     await expect.poll(() => document.activeElement === selected('man')).toBe(true);
   });
 
-  test('line: a 1px border under the row, 36px tabs (text-sm, font-medium, 12px sides), a 2px primary line under the selected one, whose label is darker; 16px icons', async () => {
+  test('line: a 1px line under the row, 36px tabs (text-sm, font-medium, 12px sides), a 2px primary line under the selected one, whose label is darker; 16px icons', async () => {
     await setup();
     const r = el('un'), sel = selected('un'), other = r.querySelector('[aria-selected="false"]')!, a = getComputedStyle(sel, '::after'), s = css(sel);
-    expect([css(r.querySelector('[role="tablist"]')).borderBottomWidth, sel.getBoundingClientRect().height, a.height, a.backgroundColor]).toEqual(['1px', 36, '2px', color('var(--fg-accent)')]);
+    expect([css(r.querySelector('[role="tablist"]')).backgroundSize, sel.getBoundingClientRect().height, a.height, a.backgroundColor]).toEqual(['100% 1px', 36, '2px', color('var(--fg-accent)')]);
     expect([s.fontSize, s.fontWeight, s.paddingLeft, css(sel.querySelector('[data-icon]')).fontSize]).toEqual(['14px', '500', '12px', '16px']);
     await expect.poll(() => css(sel).color).not.toBe(css(other).color);
+  });
+
+  test('the selected tab\'s line covers the row\'s own, with none of it left under or beside, and the labels stand where they do unselected: in a row, a column and right to left', async () => {
+    await render(<>{(['ltr', 'rtl'] as const).flatMap((dir) => (['horizontal', 'vertical'] as const).map((o) => <div key={dir + o} dir={dir}><Tabs id={dir + o} orientation={o}><Set3 /></Tabs></div>))}</>);
+    for (const dir of ['ltr', 'rtl']) for (const o of ['horizontal', 'vertical']) {
+      const root = el(dir + o), list = root.querySelector('[role="tablist"]')!, sel = selected(dir + o), a = getComputedStyle(sel, '::after');
+      const t = sel.getBoundingClientRect(), l = list.getBoundingClientRect();
+      // How far the line's outer edge is from the list's: 0 means it ends where the row's own line ends.
+      const gap = o === 'horizontal' ? l.bottom - (t.bottom - parseFloat(a.bottom)) : dir === 'ltr' ? l.right - (t.right - parseFloat(a.right)) : t.left + parseFloat(a.left) - l.left;
+      expect([Math.round(gap), o === 'horizontal' ? a.height : a.width], dir + o).toEqual([0, '2px']);
+      const other = root.querySelectorAll<HTMLElement>('[role="tab"]')[1]!, at = () => { const r = document.createRange(); r.selectNodeContents(other); const { x, y } = r.getBoundingClientRect(); return [x, y]; }, was = at();
+      await userEvent.click(other);
+      await expect.poll(() => other.getAttribute('aria-selected')).toBe('true');
+      expect(at(), dir + o).toEqual(was);
+    }
   });
 
   test('pill, size sm: 32px tabs, the selected one filled in primary with 6px corners, no row border or line', async () => {
@@ -521,7 +536,7 @@ describe('Tabs on the server', () => {
     expect([list.getAttribute('aria-orientation'), el('ver').dataset.orientation, Math.round(tabs[1]!.getBoundingClientRect().left - tabs[0]!.getBoundingClientRect().left), tabs[1]!.getBoundingClientRect().top > tabs[0]!.getBoundingClientRect().top]).toEqual(['vertical', 'vertical', 0, true]);
     const panel = el('ver').querySelector<HTMLElement>('[role="tabpanel"]:not([hidden])')!;
     expect(panel.getBoundingClientRect().left).toBeGreaterThanOrEqual(list.getBoundingClientRect().right);
-    expect([css(list).borderInlineEndWidth, css(list).borderBottomWidth]).toEqual(['1px', '0px']);
+    expect([css(list).backgroundSize, css(list).paddingInlineEnd, css(list).paddingBlockEnd]).toEqual(['1px 100%', '1px', '0px']);
     const line = getComputedStyle(tabs[0]!, '::after');
     expect([line.width, line.height === '2px']).toEqual(['2px', false]);
     tabs[0]!.focus();

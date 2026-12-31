@@ -250,7 +250,7 @@ describe('Calendar', () => {
     await expect.poll(() => look('tok-old')).not.toContain('rgb(1, 2, 3)');
   });
 
-  test('held down, a day, the heading, a month and a shortcut keep the fill they have under the pointer', async () => {
+  test('held down, a day and a month keep the fill they have under the pointer; the heading and a shortcut take the held fill', async () => {
     await render(<Calendar data-testid="cal" locale="en-US" defaultValue={new Date(2025, 2, 10)} weekStartsOn={0} presets={[{ label: 'First', value: new Date(2025, 2, 1) }, { label: 'Tenth', value: new Date(2025, 2, 10) }]} />);
     const same = async (b: HTMLElement) => {
       await userEvent.hover(b);
@@ -258,9 +258,14 @@ describe('Calendar', () => {
       const look = () => css(b).backgroundColor + css(b).backgroundImage, before = look();
       await press(b, async () => { await settled(b); expect(look(), b.textContent).toBe(before); });
     };
-    for (const name of ['First', 'Tenth']) await same(page.getByRole('button', { name, exact: true }).element() as HTMLElement);
     await same(cal('[data-date="2025-03-12"]'));
-    await same(cal('.srp-calendar__heading'));
+    // The heading last: letting go of it opens the months.
+    for (const b of [page.getByRole('button', { name: 'First', exact: true }).element(), page.getByRole('button', { name: /^March 2025/ }).element()] as HTMLElement[]) {
+      await userEvent.hover(b);
+      await settled(b);
+      expect(css(b).backgroundColor).toBe(color('var(--fill-secondary)'));
+      expect(await press(b, async () => { await settled(b); return css(b).backgroundColor; }), b.textContent).toBe(color('var(--fill)'));
+    }
     const may = page.getByRole('button', { name: /^May/ });
     await expect.element(may).toBeVisible();
     await same(may.element() as HTMLElement);
@@ -573,13 +578,14 @@ describe('Calendar presets (RU11)', () => {
     expect(btns[1]!.getAttribute('aria-pressed')).toBe('true');
     expect(document.querySelector(`#cp [data-date="${iso(tomorrow)}"]`)!.closest('td')!.getAttribute('aria-selected')).toBe('true');
   });
-  test('the shortcut the value matches has brand text and edge on the tint; pressed again it keeps the date; two for the same day light only the first', async () => {
+  test('the shortcut the value matches has a check on the tint, as a chosen option in a dropdown; pressed again it keeps the date; two for the same day light only the first', async () => {
     const got: string[] = [];
     await render(<Calendar id="ct" locale="en-US" defaultValue={new Date(2025, 5, 15)} presets={[{ label: 'Launch', value: '2025-06-15' }, { label: 'Party', value: '2025-06-15' }, { label: 'Review', value: '2025-06-20' }]} onValueChange={(_d, { iso: s }) => got.push(s)} />);
     const btns = [...document.querySelectorAll<HTMLElement>('#ct [role=group] button')];
     expect(btns.map((b) => b.getAttribute('aria-pressed'))).toEqual(['true', 'false', 'false']);
-    expect(btns.map((b) => css(b).borderTopColor)).toEqual([color('var(--fg-accent)'), color('var(--border)'), color('var(--border)')]);
-    expect([css(btns[0]!).color, css(btns[0]!).backgroundColor]).toEqual([color('var(--fg-accent)'), color('var(--accent-subtle)')]);
+    expect(btns.map((b) => [css(b).backgroundColor, css(b.querySelector('[data-icon="check"]')).visibility])).toEqual([[color('var(--accent-subtle)'), 'visible'], ['rgba(0, 0, 0, 0)', 'hidden'], ['rgba(0, 0, 0, 0)', 'hidden']]);
+    // Rows as a dropdown's: no edge, 32px tall, regular weight, the words in the text color.
+    for (const b of btns) expect([css(b).borderTopWidth, b.getBoundingClientRect().height, css(b).fontWeight, css(b).color]).toEqual(['0px', 32, '400', color('var(--fg)')]);
     await userEvent.click(btns[0]!);
     expect([got.filter((s) => s !== '2025-06-15'), btns[0]!.getAttribute('aria-pressed')]).toEqual([[], 'true']);
   });
@@ -603,16 +609,27 @@ describe('Calendar presets (RU11)', () => {
     expect(heading!.textContent).toContain('dom.');
     expect(heading!.getBoundingClientRect().height).toBeLessThanOrEqual(day.getBoundingClientRect().height + 0.5);
   });
-  test('on a phone the header is as wide as the days, the shortcuts wrap above them, and nothing runs past a padded box', async () => {
+  test('on a phone the header is as wide as the days, the shortcuts are one row above them that scrolls sideways, and nothing runs past a padded box', async () => {
     await page.viewport(375, 700);
     try {
       await render(<div id="pad" style={{ padding: 24, border: '1px solid' }}><Calendar id="ph" locale="en-US" weekNumbers defaultMonth={new Date(2025, 5, 1)} presets={['Start of term', 'Mid-term break', 'End of term'].map((label, i) => ({ label, value: '2025-06-1' + i }))} /></div>);
       const wide = (sel: string) => Math.round(document.querySelector('#ph ' + sel)!.getBoundingClientRect().width);
-      expect([wide('.srp-calendar__header'), wide('[role=group]')]).toEqual([wide('[role=grid]'), wide('[role=grid]')]);
+      expect(wide('.srp-calendar__header')).toBe(wide('[role=grid]'));
+      const row = document.querySelector<HTMLElement>('#ph [role=group]')!, tops = new Set([...row.children].map((b) => Math.round(b.getBoundingClientRect().top)));
+      expect([tops.size, row.scrollWidth > row.clientWidth, row.getBoundingClientRect().right <= document.getElementById('pad')!.getBoundingClientRect().right]).toEqual([1, true, true]);
       expect(wide('[role=grid]')).toBeLessThanOrEqual(document.getElementById('pad')!.clientWidth - 48);
       expect(document.querySelector('#ph [role=group]')!.getBoundingClientRect().bottom).toBeLessThanOrEqual(page.getByRole('button', { name: 'Previous month' }).element().getBoundingClientRect().top);
       const last = document.querySelectorAll('#ph [data-date]')[6]!.getBoundingClientRect().right;
       expect(last).toBeLessThanOrEqual(document.querySelector('#ph [role=grid]')!.getBoundingClientRect().right + 0.5);
+    } finally { await page.viewport(900, 700); }
+  });
+  test('on a phone the shortcut the value matches is scrolled into view', async () => {
+    await page.viewport(375, 700);
+    try {
+      await render(<Calendar id="pv" locale="en-US" defaultValue={new Date(2025, 5, 14)} presets={['Start of term', 'Mid-term break', 'Exams', 'Sports day', 'End of term'].map((label, i) => ({ label, value: '2025-06-1' + i }))} />);
+      const row = document.querySelector('#pv [role=group]')!, on = page.getByRole('button', { name: 'End of term' }).element();
+      await expect.poll(() => { const r = row.getBoundingClientRect(), b = on.getBoundingClientRect(); return [b.left >= r.left - 1, b.right <= r.right + 1]; }).toEqual([true, true]);
+      expect(row.scrollLeft).toBeGreaterThan(0);
     } finally { await page.viewport(900, 700); }
   });
   test('your own presets jump to their month; without presets there is no list', async () => {

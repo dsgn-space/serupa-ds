@@ -124,7 +124,7 @@ function StatusTrackerRender({ ref, ...props }: StatusTrackerProps & React.RefAt
     <div {...rest} ref={(n) => setRef(ref, n)} className={cn('srp-status-tracker', props.className)} data-component="status-tracker">
       {/* One tab stop for the days (roving tabindex, as Table's and CodeBlock's scroll areas spread theirs): the keys
           move focus between the list's own items, so the list takes them. */}
-      <ol className="srp-status-tracker__days" role="list" ref={list} aria-label={props.label} aria-describedby={props['aria-describedby']} data-fade={day && day.state !== 'none' ? '' : undefined} {...listEvents}>
+      <ol className="srp-status-tracker__days" role="list" ref={list} aria-label={props.label} aria-describedby={props['aria-describedby']} data-fade={day ? '' : undefined} {...listEvents}>
         <Bars days={days} current={current} shown={shown} say={say} on={on} />
       </ol>
       <div className="srp-status-tracker__caption" aria-hidden>{(day && say(day)) || ' '}</div>

@@ -54,7 +54,7 @@ Drawn from the `Playground` story.
 
 ### Behavior
 
-- Upcoming steps have an outlined circle with their number, in the digits of the locale from `SerupaProvider` (or the browser), as Calendar writes its days: ٣ in Egyptian Arabic. The current step is filled in `accent` with a ring around it. Completed steps are filled with a check, and the line after them turns `accent`. Error steps are filled in danger. Warning steps have a warning-subtle circle, ringed and marked in warning text.
+- Upcoming steps have a soft gray circle (`fill`) with their number, and a line in the same gray before them, in the digits of the locale from `SerupaProvider` (or the browser), as Calendar writes its days: ٣ in Egyptian Arabic. The current step is filled in `accent`. Completed steps are filled with a check, and the line after them turns `accent`. Error steps are filled in danger. Warning steps are filled in `warning`, with a white mark.
 - Horizontal lines stretch between steps, level with the middle of the circles.
 - When a horizontal Stepper is too narrow for its titles side by side (a phone, or 400% zoom), it keeps the circles and lines and shows one line under them: "Step 2 of 4: Profile". It switches back as soon as the titles fit, and the page never scrolls sideways. With many steps the lines shrink to 4px, and if the circles still don't fit they take the `sm` size, so eight steps fit a 320px screen. For descriptions people need to read on a phone, use `orientation="vertical"`.
 
@@ -66,7 +66,7 @@ Drawn from the `Playground` story.
 ## Accessibility
 
 - An `<ol>` inside a `<nav>`. The current step has `aria-current="step"`, and completed, error or warning steps add ", completed", ", has an error" or ", needs attention" for screen readers, so the state isn't shown by color alone.
-- Numbers and text keep 4.5:1, and circles, rings and marks keep 3:1, in every theme (`Stepper.test.tsx`).
+- Numbers and text keep 4.5:1, and the focus ring and the current and completed steps' fills 3:1, in every theme (`Stepper.test.tsx`). An upcoming step's circle and line are soft on purpose: its number and title say it's there, and screen readers hear every state in words.
 - When it's too narrow and shows only the current step, the other titles stay in the list, clipped, so screen readers still read every step. The "Step 2 of 4" line is hidden from them, since the list already says it. This keeps it within reflow (WCAG 1.4.10) at 320px.
 - In forced colors (Windows high contrast) the current and completed circles are Highlight with HighlightText, exactly as set, so the browser's text backplate can't hide the number or check.
 
@@ -141,20 +141,20 @@ Each is an optional override: set it on the page, a container or one stepper. Th
 
 | Token | Default | Use |
 | --- | --- | --- |
-| `--stepper-indicator-bg` | `bg-raised` | An upcoming step's circle. |
-| `--stepper-indicator-border` | `border` | An upcoming step's ring: soft by design, under 3:1 (its number carries the step). |
+| `--stepper-indicator-bg` | `fill` | An upcoming step's circle: a soft gray fill, with no edge (its number carries the step). |
+| `--stepper-indicator-border` | `transparent` | An upcoming step's edge: none by default. |
 | `--stepper-indicator-text` | `fg-secondary` | An upcoming step's number. |
 | `--stepper-wash-pressed` | `fg` | The color washed over a step's indicator while its head is held down, at layer-pressed strength. |
 | `--stepper-bg-active` | `accent` | The current and completed steps' circle. |
 | `--stepper-text-active` | `fg-on-accent` | The number or check on them. |
 | `--stepper-bg-error` | `danger` | A step with an error. |
 | `--stepper-text-error` | `white` | The mark on it. |
-| `--stepper-warning-bg` | `warning-subtle` | A step with a warning. |
-| `--stepper-warning-border` | `warning` | Its ring. |
-| `--stepper-warning-text` | `fg-warning` | The mark on it. |
+| `--stepper-warning-bg` | `warning` | A step with a warning. |
+| `--stepper-warning-border` | `warning` | Its edge: the fill's own color. |
+| `--stepper-warning-text` | `white` | The mark on it. |
 | `--stepper-title-color` | `fg` | Step titles. |
 | `--stepper-description-color` | `fg-secondary` | The line under a title, and "Optional". |
-| `--stepper-connector` | `border` | The line to an upcoming step. |
+| `--stepper-connector` | `fill` | The line to an upcoming step. |
 | `--stepper-connector-complete` | `accent` | The line after a completed step. |
 | `--stepper-focus-ring` | `fg-accent` | A clickable step's keyboard focus ring. |
 | `--stepper-edge-active` | `accent` | The current and complete steps' edge and the complete connector's: the fill's own color |

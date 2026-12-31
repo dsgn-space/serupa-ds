@@ -2,7 +2,7 @@ import * as React from 'react';
 import { describe, expect, test } from 'vitest';
 import { render } from 'vitest-browser-react';
 import { page, userEvent } from 'vitest/browser';
-import { THEMES, contrast, css, forcedColors, planBright } from '../../../tools/test/vitest/helpers';
+import { THEMES, color, contrast, css, forcedColors } from '../../../tools/test/vitest/helpers';
 import { SerupaProvider } from '../../internal/provider';
 import { Rating } from './Rating';
 import { idLabels } from '../../internal/labels';
@@ -180,19 +180,16 @@ describe('Rating', () => {
     expect([svg('ok').fill === 'none', svg('bad').fill, path.strokeWidth, path.vectorEffect]).toEqual([false, 'none', '2px', 'non-scaling-stroke']);
   });
 
-  test('the filled star color is 3:1 on the page in every theme, the empty one 1.3:1 (border, soft by design); Indonesian names ("2,5 bintang", "4,5 dari 5")', async () => {
-    await render(<Rating id="t" aria-label="Theme" defaultValue={1} />);
-    const low: string[] = [];
+  test('the filled stars are the bright yellow and the empty ones the gray fill, disabled too, in every theme', async () => {
+    await render(<><Rating id="t" aria-label="Theme" defaultValue={1} /><Rating id="toff" aria-label="Off" defaultValue={1} disabled /></>);
     for (const th of THEMES) {
       document.documentElement.setAttribute('data-theme', th);
-      const page = css(document.body).backgroundColor;
-      for (const [k, layer] of [['fill', 1], ['empty', 0]] as const) {
-        const r = contrast(css(stars('t')[0]!.children[layer]!).color, page);
-        if (r < (k === 'empty' ? 1.3 : 3)) low.push(`${th} ${k}: ${r.toFixed(2)}`);
-      }
+      const paint = (id: string, star: number, layer: number) => css(stars(id)[star]!.children[layer]!).color;
+      expect([paint('t', 0, 1), paint('t', 0, 0), paint('toff', 1, 0)], th).toEqual([color('var(--yellow)'), color('var(--fill)'), color('var(--fill)')]);
     }
     document.documentElement.removeAttribute('data-theme');
-    expect(planBright(low)).toEqual([]);
+  });
+  test('Indonesian names ("2,5 bintang", "4,5 dari 5")', () => {
     expect([idLabels.ratingStars(2.5, '2,5'), idLabels.ratingValue(4.5, 5, '4,5', '5'), idLabels.ratingStars(1, '1')]).toEqual(['2,5 bintang', '4,5 dari 5', '1 bintang']);
   });
   test('translated label packs honor locale-formatted decimals in ratingStars and ratingValue', async () => {

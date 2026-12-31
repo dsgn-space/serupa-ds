@@ -72,7 +72,7 @@ describe('DateRangePicker', () => {
 
   test('both dates are as wide as their text, so the gaps either side of the dash are the same, and spare width goes before the calendar button', async () => {
     await render(<div style={{ width: '400px' }}><DateRangePicker data-testid="w" locale="en-US" style={{ width: '100%' }} defaultValue={{ start: new Date(2026, 0, 1), end: new Date(2026, 11, 31) }} /></div>);
-    const [a, b] = fields('w'), dash = box('w').querySelector(':scope > span[aria-hidden]')!.getBoundingClientRect();
+    const [a, b] = fields('w'), dash = box('w').querySelector('span[aria-hidden]')!.getBoundingClientRect();
     const ra = a!.getBoundingClientRect(), rb = b!.getBoundingClientRect();
     expect([Math.round(dash.left - ra.right), Math.round(rb.left - dash.right)]).toEqual([8, 8]);
     // Each field fits its own date: no room past the text.
@@ -325,7 +325,7 @@ describe('DateRangePicker', () => {
     for (const th of THEMES) {
       document.documentElement.setAttribute('data-theme', th);
       const d = pop('trip'), bg = getComputedStyle(d).backgroundColor;
-      const r = getComputedStyle(ranged('trip')[0]!), st = getComputedStyle(d.querySelector(':scope p[aria-live]')!), dash = getComputedStyle(box('trip').querySelector(':scope > span[aria-hidden]')!);
+      const r = getComputedStyle(ranged('trip')[0]!), st = getComputedStyle(d.querySelector(':scope p[aria-live]')!), dash = getComputedStyle(box('trip').querySelector('span[aria-hidden]')!);
       const field = getComputedStyle(box('trip')).backgroundColor;
       const pairs: Array<[string, string, string, number]> = [['day in range', r.color, r.backgroundColor, 4.5], ['status', st.color, bg, 4.5], ['dash', dash.color, field, 4.5]];
       for (const [k, fg, on, min] of pairs) { const x = contrast(fg, on); n++; if (x < min) low.push(`${th} ${k} ${x.toFixed(2)}`); }
@@ -369,7 +369,7 @@ describe('DateRangePicker popup on a phone (GR9)', () => {
       }
     } finally { await page.viewport(900, 700); }
   });
-  test('a narrow box (200px): what doesn\'t fit wraps onto a second line (the end date, or only the calendar button when both dates fit their text), each date shown in full, and the fields and the calendar button stay inside it, nothing scrolls sideways (GR70, GR73)', async () => {
+  test('a narrow box (200px): the end date wraps onto a second line and the calendar button stays beside the dates, never on a line of its own; each date shown in full, and the fields and the calendar button stay inside it, nothing scrolls sideways (GR70, GR73)', async () => {
     await render(<div style={{ width: '200px' }}><DateRangePicker data-testid="narrow" aria-label="Stay" locale="en-US" defaultValue={{ start: new Date(2025, 11, 28), end: new Date(2026, 0, 6) }} /></div>);
     const b = box('narrow').getBoundingClientRect();
     for (const e of [...fields('narrow'), btn('narrow')]) {
@@ -379,8 +379,9 @@ describe('DateRangePicker popup on a phone (GR9)', () => {
     const [s, e] = fields('narrow');
     // The year isn't cut off: each field's text fits it.
     expect([s!.value, s!.scrollWidth <= s!.clientWidth + 1, e!.value, e!.scrollWidth <= e!.clientWidth + 1]).toEqual(['12/28/2025', true, '01/06/2026', true]);
-    // The button ends the last line, after the end date.
-    expect([btn('narrow').getBoundingClientRect().top > s!.getBoundingClientRect().bottom - 1, btn('narrow').getBoundingClientRect().right > e!.getBoundingClientRect().right]).toEqual([true, true]);
+    // The button is at the end, in the middle of both lines.
+    const at = btn('narrow').getBoundingClientRect();
+    expect([at.left >= Math.max(s!.getBoundingClientRect().right, e!.getBoundingClientRect().right) - 1, Math.abs((at.top + at.bottom) / 2 - (b.top + b.bottom) / 2) <= 1]).toEqual([true, true]);
     // Each line is a full control height, so both fields stay 24px targets (WCAG 2.5.8).
     expect([s, e].map((f) => f!.getBoundingClientRect().height >= 24)).toEqual([true, true]);
     expect(box('narrow').scrollWidth).toBeLessThanOrEqual(box('narrow').clientWidth + 1);
@@ -390,7 +391,7 @@ describe('DateRangePicker popup on a phone (GR9)', () => {
 describe('DateRangePicker presets (RU11)', () => {
   const iso = (d: Date) => d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0');
   const presetBtns = (tid: string) => [...pop(tid).querySelectorAll<HTMLButtonElement>('[role=group][aria-label=Shortcuts] button')];
-  test('presets: a named group at the start of the months; one sets both ends, shows its month and stays open, pressed; one outside min and max is disabled', async () => {
+  test('presets: a named group at the start of the months; one sets both ends and closes the popup, with focus back on the field, and is pressed when it opens again; one outside min and max is disabled', async () => {
     const got: string[] = [];
     const t = new Date(); t.setHours(0, 0, 0, 0);
     const min = new Date(t.getFullYear(), t.getMonth(), t.getDate() - 10);
@@ -410,8 +411,9 @@ describe('DateRangePicker presets (RU11)', () => {
     await userEvent.click(week);
     const from = new Date(t.getFullYear(), t.getMonth(), t.getDate() - 6);
     expect(got).toEqual([iso(from) + '..' + iso(t)]);
-    expect(isOpen('pre')).toBe(true);
-    expect(week.getAttribute('aria-pressed')).toBe('true');
+    await expect.poll(() => [isOpen('pre'), document.activeElement === fields('pre')[0]]).toEqual([false, true]);
+    await userEvent.click(btn('pre'));
+    expect(presetBtns('pre')[2]!.getAttribute('aria-pressed')).toBe('true');
     expect(day('pre', iso(from))?.closest('td')?.getAttribute('aria-selected')).toBe('true');
     presetBtns('pre')[3]!.click();   // disabled: nothing happens
     expect(got).toHaveLength(1);
@@ -426,7 +428,8 @@ describe('DateRangePicker presets (RU11)', () => {
     expect([month.textContent, month.getAttribute('aria-disabled')]).toEqual(['This month', null]);
     await userEvent.click(month);
     expect(got).toEqual([iso(new Date(t.getFullYear(), t.getMonth(), 1)) + '..' + iso(t)]);
-    expect(month.getAttribute('aria-pressed')).toBe('true');
+    await userEvent.click(btn('mx'));
+    expect(presetBtns('mx')[4]!.getAttribute('aria-pressed')).toBe('true');
   });
 
   test('your own presets, as values or functions; without presets there is no list', async () => {
@@ -437,6 +440,7 @@ describe('DateRangePicker presets (RU11)', () => {
     await userEvent.click(btn('own'));
     await userEvent.click(presetBtns('own')[1]!);
     expect(vals('own')).toBe('03/24/2025 – 03/28/2025');
+    await userEvent.click(btn('own'));
     expect(inRange('own')).toBe('03-25,03-26,03-27');
     await userEvent.click(btn('none'));
     expect(pop('none').querySelector('[role=group][aria-label=Shortcuts]')).toBe(null);

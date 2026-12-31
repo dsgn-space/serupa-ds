@@ -30,6 +30,17 @@ beforeEach(async () => { errors = vi.spyOn(console, 'error'); await page.viewpor
 afterEach(() => { expect(errors).not.toHaveBeenCalled(); errors.mockRestore(); });
 
 describe('FilterBar', () => {
+  test('a date range\'s two dates and its calendar button share one line in the editor, empty and filled, in English and Indonesian', async () => {
+    for (const locale of ['en-US', 'id']) for (const due of [{ start: null, end: null }, { start: '2026-11-22', end: '2026-12-28' }]) {
+      const r = await render(<SerupaProvider locale={locale}><FilterBar fields={fields} defaultValue={{ due: due.start ? due : { start: '2026-11-02', end: null } }} /></SerupaProvider>);
+      await userEvent.click(page.getByRole('button', { name: /^Due/ }).first());
+      const [from, to] = [0, 1].map((i) => page.getByRole('dialog').getByRole('textbox').nth(i).element().getBoundingClientRect());
+      const open = page.getByRole('dialog').getByRole('button').first().element().getBoundingClientRect();
+      expect([from!.top === to!.top, open.left >= to!.right, open.top < to!.bottom && open.bottom > to!.top], locale).toEqual([true, true, true]);
+      await r.unmount();
+    }
+  });
+
   test('a group named "Filters" holding a list of chips that say each filter in words, "Add filter" and "Clear all"; props reach the root', async () => {
     const ref = React.createRef<HTMLDivElement>();
     await render(<SerupaProvider locale="en-US"><FilterBar ref={ref} id="fb" className="extra" data-x="y" fields={fields} defaultValue={{ status: ['open', 'closed'], owner: 'Ana', due: { start: '2026-11-02', end: '2026-11-08' }, archived: true, q: 'login' }} /></SerupaProvider>);

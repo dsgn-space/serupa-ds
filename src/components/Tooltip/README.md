@@ -47,6 +47,7 @@ Drawn from the `Bottom` story.
 - A label in the element cut with an ellipsis (a long Button label in a narrow column) shows in full on its own line over `content`, since the tooltip takes the place of the title the Button would give it. Screen readers don't hear it twice: that line is hidden from them, as it is already the element's name. With `role="label"` the content is the name, so it isn't added.
 - Use `role="label"` only when the tooltip is the element's only name; otherwise keep the default, which adds to the element's own name.
 - An IconButton already shows its label in a Tooltip. Wrap it in your own only to say more than the label: yours replaces the built-in one.
+- For a shortcut, put a small [Kbd](../Kbd/README.md) after the words, and `aria-keyshortcuts` on the control: `content={<span className="inline-flex items-center gap-2">Search <Kbd keys={["mod", "K"]} size="sm" /></span>}`. In a tooltip the key is a soft flat fill with no edge.
 - A Tooltip can be the `trigger` of a Menu or Popover (`<Menu trigger={<Tooltip content="More"><IconButton … /></Tooltip>}>`): the props and ref they add pass through to the element, with its own handlers run first and its own id kept.
 - Keep the default `placement` unless it covers something people need to see.
 
@@ -105,4 +106,5 @@ Each is an optional override: set it on the page, a container or one tooltip. Th
 | `--tooltip-offset` | `spacing-1.5` | The gap between the tooltip and what it describes (6px). |
 | `--tooltip-max-width` | `spacing-60` | The widest a tooltip gets before it wraps (240px). |
 | `--tooltip-z-index` | `z-tooltip` | The stacking level where the browser has no top layer (popover). |
+| `--tooltip-key-fill` | `0.16` | How much of the text's color fills a key (Kbd) in it: a flat, soft fill, with no edge. |
 <!-- token-table:end -->

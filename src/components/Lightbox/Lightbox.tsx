@@ -139,9 +139,10 @@ function LightboxRender({ ref, ...props }: LightboxProps & React.RefAttributes<H
     e.preventDefault();
   };
 
-  // A sideways swipe with a finger or pen turns the page; a mouse drag doesn't (it selects, as on any page).
+  // A sideways swipe with a finger or pen turns the page; a mouse drag doesn't (it selects, as on any page),
+  // and neither does a finger that starts on an arrow.
   const start = React.useRef<{ x: number; y: number } | null>(null);
-  const onPointerDown = (e: React.PointerEvent) => { start.current = e.pointerType === 'mouse' || !e.isPrimary ? null : { x: e.clientX, y: e.clientY }; };
+  const onPointerDown = (e: React.PointerEvent) => { start.current = e.pointerType === 'mouse' || !e.isPrimary || (e.target as HTMLElement).closest('button') ? null : { x: e.clientX, y: e.clientY }; };
   const onPointerUp = (e: React.PointerEvent) => {
     const s = start.current;
     start.current = null;
@@ -162,7 +163,7 @@ function LightboxRender({ ref, ...props }: LightboxProps & React.RefAttributes<H
     };
   };
   const first = !loop && index === 0, last = !loop && index === count - 1;
-  // The count between the arrows describes the dialog: shown once, not again under the title.
+  // The count under the picture describes the dialog: shown once, not again under the title.
   const countId = React.useId();
   // Icon mirrors chevrons in a right-to-left page itself.
   const prevIcon = icons.ChevronLeft, nextIcon = icons.ChevronRight;
@@ -171,17 +172,19 @@ function LightboxRender({ ref, ...props }: LightboxProps & React.RefAttributes<H
       aria-describedby={cn(rest['aria-describedby'], count > 1 && countId) || undefined}
       className={cn('srp-lightbox', className)} data-component="lightbox">
       {item ? (
-        <div ref={restyle} className="srp-lightbox__body" data-index={index} onPointerDown={onPointerDown} onPointerUp={onPointerUp} onPointerCancel={() => { start.current = null; }}>
+        <div ref={restyle} className="srp-lightbox__body" data-index={index} data-captioned={items.some((i) => hasContent(i.caption)) || undefined} onPointerDown={onPointerDown} onPointerUp={onPointerUp} onPointerCancel={() => { start.current = null; }}>
           <figure className="srp-lightbox__figure">
             <Stage key={item.src} item={item} />
             {hasContent(item.caption) ? <figcaption className="srp-lightbox__caption">{item.caption}</figcaption> : null}
           </figure>
           {count > 1 ? (
-            <div className="srp-lightbox__nav" ref={keepFocus}>
-              <IconButton icon={prevIcon} label={sds.labels.previousImage} variant="outline" shape="circle" ref={prevNav} disabled={first} onClick={(e) => { handover(e.currentTarget, () => nextNav.current); go(live.current - 1); }} />
+            <>
+              <div className="srp-lightbox__nav" ref={keepFocus}>
+                <IconButton className="srp-lightbox__arrow" icon={prevIcon} label={sds.labels.previousImage} variant="outline" shape="circle" ref={prevNav} disabled={first} onClick={(e) => { handover(e.currentTarget, () => nextNav.current); go(live.current - 1); }} />
+                <IconButton className="srp-lightbox__arrow" icon={nextIcon} label={sds.labels.nextImage} variant="outline" shape="circle" ref={nextNav} disabled={last} onClick={(e) => { handover(e.currentTarget, () => prevNav.current); go(live.current + 1); }} />
+              </div>
               <span className="srp-lightbox__count" id={countId}>{place}</span>
-              <IconButton icon={nextIcon} label={sds.labels.nextImage} variant="outline" shape="circle" ref={nextNav} disabled={last} onClick={(e) => { handover(e.currentTarget, () => prevNav.current); go(live.current + 1); }} />
-            </div>
+            </>
           ) : null}
         </div>
       ) : null}
@@ -190,7 +193,7 @@ function LightboxRender({ ref, ...props }: LightboxProps & React.RefAttributes<H
 }
 
 /* Lightbox: a set of pictures shown full size, one at a time, in a modal Dialog titled with the shown picture's alt
-   text. The arrows (and the arrow keys, Home and End, which follow the reading direction, or a sideways swipe) move
+   text. The arrows over the picture's sides (and the arrow keys, Home and End, which follow the reading direction, or a sideways swipe) move
    through them; "2 of 5" says where you are, and a change is announced. The next and previous pictures load ahead,
    so moving on is quick. Without loop, the arrows stop at the ends. */
 /** A set of pictures shown full size one at a time, with arrows and a count, in a modal dialog. */

@@ -114,13 +114,13 @@ describe('StatusTracker', () => {
     await expect.poll(look).toEqual(['0.3', '1', '0.3', '0.3']);
   });
 
-  test('a day without data darkens while it is shown (lightens in dark mode), and no other bar changes', async () => {
+  test('a day without data darkens while it is shown (lightens in dark mode), and the others fade as for any day', async () => {
     await render(<Days />);
     const rest = css(bar(0)).backgroundColor;
     await userEvent.hover(bar(0));
     await expect.poll(() => css(bar(0)).backgroundColor).toBe(color('var(--fg-tertiary)'));
     expect(rest).toBe(color('var(--fill)'));
-    expect([1, 20, 47, 89].map((i) => css(bar(i)).opacity)).toEqual(['1', '1', '1', '1']);
+    expect([0, 1, 20, 47, 89].map((i) => css(bar(i)).opacity)).toEqual(['1', '0.3', '0.3', '0.3', '0.3']);
   });
 
   test('the focused day has a 1px ring tight against the bar, in front of the bars beside it', async () => {

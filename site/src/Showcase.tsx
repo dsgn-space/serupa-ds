@@ -59,9 +59,9 @@ export function Showcase() {
             <div className="site-showcase__summary"><Markdown plain>{state?.description || page.summary}</Markdown></div>
           </div>
           <div className="flex flex-wrap gap-2">
-            <Button variant="outline" size="sm" startIcon="arrow_back" onClick={() => step(-1)}>{say('Previous')}</Button>
-            <Button variant="outline" size="sm" endIcon="arrow_forward" onClick={() => step(1)}>{say('Next')}</Button>
-            <Button variant="ghost" size="sm" href={page.path}>{say('Read its guide')}</Button>
+            <Button variant="outline" startIcon="arrow_back" onClick={() => step(-1)}>{say('Previous')}</Button>
+            <Button variant="outline" endIcon="arrow_forward" onClick={() => step(1)}>{say('Next')}</Button>
+            <Button variant="ghost" href={page.path}>{say('Read its guide')}</Button>
           </div>
         </div>
         {state && <Screen language={language} key={`${page.id}--${state.slug}`} story={`${page.id}--${state.slug}`} device={DEVICES.find((d) => d.value === device)} title={`${page.name}${state ? `, ${state.name}` : ''}: an example screen`}

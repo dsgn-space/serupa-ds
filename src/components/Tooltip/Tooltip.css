@@ -6,6 +6,8 @@
 @layer srp.components {
 .srp-tooltip {
   --srp-tooltip-offset: var(--tooltip-offset, var(--spacing-1\.5));
+  /* A shortcut's keys: flat, a wash of the tip's own text color, so they show on the dark tip and the light one. */
+  --kbd-text: currentColor; --kbd-border: transparent; --kbd-border-sm: transparent; --kbd-bg: color-mix(in srgb, currentColor calc(var(--tooltip-key-fill, 0.16) * 100%), transparent);
   --kbd-separator: currentColor;   /* a shortcut's "+" in the tooltip: muted, it is under 4.5:1 on the inverse fill */
   position: fixed;
   inset: auto;

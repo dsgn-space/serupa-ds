@@ -39,7 +39,7 @@ Drawn from the `Default` story.
 
 1. **Stage** (`.srp-lightbox__stage`): the picture, as large as the screen lets it be, with its own shape.
 2. **Caption** (`.srp-lightbox__caption`): the picture's `caption`, under it.
-3. **Arrows** (`.srp-lightbox__nav`): the previous and next buttons, with "2 of 4" between them.
+3. **Arrows** (`.srp-lightbox__nav`): the previous and next buttons, over the picture's sides, with "2 of 4" under the picture.
 
 ## How to use
 
@@ -55,7 +55,7 @@ Drawn from the `Default` story.
 - A picture that fails to load shows a broken-image icon on its stage; the arrows still move on.
 - A sideways swipe with a finger or a pen moves to the next or previous picture. A mouse drag doesn't, so the page can still be selected as usual.
 - With one picture there are no arrows and no count.
-- On a phone it stands at the bottom of the screen, so the arrows stay under the finger from one picture to the next, whatever its shape.
+- The arrows stand halfway up the picture's stage, 8px from its sides, so they stay under the pointer from one picture to the next, whatever its shape.
 
 ### Do and don't
 
@@ -107,8 +107,11 @@ Each is an optional override: set it on the page, a container or one Lightbox. T
 | `--lightbox-caption-color` | `fg-secondary` | The caption and the count (4.5:1 on the dialog). |
 | `--lightbox-fallback-color` | `fg-tertiary` | The broken-image icon when a picture fails. |
 | `--lightbox-edge` | `separator` | A faint line around the picture, so a white one stays apart from a white dialog. |
+| `--lightbox-arrow-bg` | `bg-raised` | The arrows' background: solid, so the picture never shows through. |
 | `--lightbox-stage-radius` | `radius-surface` | The stage's corners (8px). |
 | `--lightbox-fallback-icon` | `spacing-6` | The broken-image icon's size (24px). |
-| `--lightbox-stage-max-height` | `spacing-40` | Space kept free above and below the stage: the title, the arrows and the screen's edges (160px). |
-| `--lightbox-gap` | `spacing-3` | Space between the picture, its caption and the arrows (12px). |
+| `--lightbox-stage-max-height` | `spacing-40` | Space kept free above and below the stage: the title, the caption, the count and the screen's edges (160px). |
+| `--lightbox-gap` | `spacing-3` | Space between the picture, its caption and the count (12px). |
+| `--lightbox-arrow-offset` | `spacing-2` | The arrows' distance from the sides (8px). |
+| `--lightbox-arrow-shadow` | `elevation-part` | The arrows' shadow, so they stand out on any picture. |
 <!-- token-table:end -->

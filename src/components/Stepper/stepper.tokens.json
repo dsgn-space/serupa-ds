@@ -4,8 +4,8 @@
     "color": {
       "indicator-bg": {
         "$type": "color",
-        "$value": "{color.bg-raised}",
-        "$description": "An upcoming step's circle.",
+        "$value": "{color.fill}",
+        "$description": "An upcoming step's circle: a soft gray fill, with no edge (its number carries the step).",
         "$extensions": {
           "com.serupa": {
             "cssVar": "--stepper-indicator-bg"
@@ -14,8 +14,17 @@
       },
       "indicator-border": {
         "$type": "color",
-        "$value": "{color.border}",
-        "$description": "An upcoming step's ring: soft by design, under 3:1 (its number carries the step).",
+        "$value": {
+          "colorSpace": "srgb",
+          "components": [
+            0,
+            0,
+            0
+          ],
+          "alpha": 0,
+          "hex": "#000000"
+        },
+        "$description": "An upcoming step's edge: none by default.",
         "$extensions": {
           "com.serupa": {
             "cssVar": "--stepper-indicator-border"
@@ -84,7 +93,7 @@
       },
       "warning-bg": {
         "$type": "color",
-        "$value": "{color.warning-subtle}",
+        "$value": "{color.warning}",
         "$description": "A step with a warning.",
         "$extensions": {
           "com.serupa": {
@@ -95,7 +104,7 @@
       "warning-border": {
         "$type": "color",
         "$value": "{color.warning}",
-        "$description": "Its ring.",
+        "$description": "Its edge: the fill's own color.",
         "$extensions": {
           "com.serupa": {
             "cssVar": "--stepper-warning-border"
@@ -104,7 +113,7 @@
       },
       "warning-text": {
         "$type": "color",
-        "$value": "{color.fg-warning}",
+        "$value": "{color.white}",
         "$description": "The mark on it.",
         "$extensions": {
           "com.serupa": {
@@ -134,7 +143,7 @@
       },
       "connector": {
         "$type": "color",
-        "$value": "{color.border}",
+        "$value": "{color.fill}",
         "$description": "The line to an upcoming step.",
         "$extensions": {
           "com.serupa": {

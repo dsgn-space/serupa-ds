@@ -2,7 +2,7 @@ import * as React from 'react';
 import { describe, expect, test, vi } from 'vitest';
 import { render } from 'vitest-browser-react';
 import { cdp, page, server, userEvent } from 'vitest/browser';
-import { THEMES, color, contrast, css, press, withMotion, disabledLook, fillOf, layered } from '../../../tools/test/vitest/helpers';
+import { THEMES, color, contrast, css, press, withMotion, disabledLook, fillOf, layered, plain, settled } from '../../../tools/test/vitest/helpers';
 import { Field } from '../Field/Field';
 import { Switch } from './Switch';
 
@@ -272,7 +272,7 @@ describe('Switch', () => {
   test('the thumb slides and stretches in 100ms (motion-press: feedback for a toggle is 100ms or less, FI1), a press on it springs back over motion-release, and nothing animates with reduced motion', async () => {
     await setup();
     const dur = () => withMotion(() => css(document.querySelector('input + span')).transitionDuration + '|' + css(document.querySelector('[role=switch]')).transitionDuration);
-    expect(dur()).toBe('0.1s, 0.1s, 0.3s|0.1s');
+    expect(dur()).toBe('0.1s, 0.1s, 0.3s|0.1s, 0.1s');
     if (server.browser === 'chromium') {
       const session = cdp() as unknown as { send: (method: string, params: object) => Promise<unknown> };
       await session.send('Emulation.setEmulatedMedia', { features: [{ name: 'prefers-reduced-motion', value: 'reduce' }] });
@@ -285,6 +285,23 @@ describe('Switch', () => {
       const s = document.createElement('style'); s.textContent = '@layer srp.components {' + rm.map((r) => [...r.cssRules].map((x) => x.cssText).join('')).join('') + '}'; document.head.appendChild(s);
       try { expect([rm.length, dur()]).toEqual([1, '0s|0s']); } finally { s.remove(); }
     }
+  });
+
+  test('flipped under the pointer, the pointer\'s tint on the track fades with it: no jump to another color in the first frame', async () => {
+    await withMotion(async () => {
+      await render(<Switch id="blink">Blink</Switch>);
+      const i = el('blink');
+      await userEvent.hover(i.closest('label') as HTMLElement);
+      for (const on of [true, false]) {
+        await settled();
+        const tint = () => plain(css(i).getPropertyValue('--srp-switch-layer')), before = tint();
+        i.click();
+        const runs = i.getAnimations();
+        runs.forEach((a) => { a.pause(); a.currentTime = 0; });
+        expect([i.checked, runs.length > 0, tint()]).toEqual([on, true, before]);
+        runs.forEach((a) => a.finish());
+      }
+    });
   });
 
   test('contrast in every theme: label and description 4.5:1; the on track on the page (not Yellow Light), thumbs on their tracks (rest and hover) and the focus ring 3:1', () => {
@@ -352,15 +369,15 @@ describe('Switch', () => {
     const edges = (id: string) => { const t = thumb(id).getBoundingClientRect(), k = el(id).getBoundingClientRect(); return [Math.round(t.left - k.left), Math.round(k.right - t.right)]; };
     // How far the pill reaches past the thumb: + toward the end, - toward the start.
     const reach = (id: string) => { const t = thumb(id).getBoundingClientRect(), p = getComputedStyle(thumb(id), '::before'); return parseFloat(p.left) < 0 ? -(parseFloat(p.width) - t.width) + 'px' : (parseFloat(p.width) - t.width) + 'px'; };
-    const look = (id: string) => [fillOf(el(id)), css(thumb(id)).scale.replace('none', '1'), css(thumb(id)).width, reach(id), ...edges(id)];
+    const look = (id: string) => [plain(fillOf(el(id))), css(thumb(id)).scale.replace('none', '1'), css(thumb(id)).width, reach(id), ...edges(id)];
     const rest = look('pd');
     // Each press starts with focus on the page. Under Playwright, Firefox doesn't make a label :active when the press
     // takes focus from another switch's input (it does from the page, and from its own input); that one is in the work queue.
     const fresh = () => (document.activeElement as HTMLElement | null)?.blur();
     fresh();
-    expect(await press(el('ps').closest('label')!, () => look('ps'))).toEqual([layered(color('var(--fill-secondary)'), color('var(--fill)')), '1', '16px', '4px', 2, 18]);
+    expect(await press(el('ps').closest('label')!, () => look('ps'))).toEqual([plain(layered(color('var(--fill-secondary)'), color('var(--fill)'))), '1', '16px', '4px', 2, 18]);
     fresh();
-    expect(await press(el('pk').closest('label')!, () => look('pk'))).toEqual([color('color-mix(in srgb, var(--accent) 88%, transparent)'), '1', '16px', '-4px', 18, 2]);
+    expect(await press(el('pk').closest('label')!, () => look('pk'))).toEqual([plain(color('color-mix(in srgb, var(--accent) 88%, transparent)')), '1', '16px', '-4px', 18, 2]);
     fresh();
     expect(await press(el('pd').closest('label')!, () => look('pd'))).toEqual(rest);
   });

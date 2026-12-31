@@ -85,7 +85,8 @@
       "invalid": {
         "$type": "color",
         "$value": "{color.danger}",
-        "$description": "The outline when invalid (3:1 on the surface).",
+        "$description": "Removed in 22.0.0, with the `invalid` prop: the outline when invalid.",
+        "$deprecated": "Removed in 22.0.0, with the `invalid` prop: the outline when invalid.",
         "$extensions": {
           "com.serupa": {
             "cssVar": "--segmented-control-invalid"
