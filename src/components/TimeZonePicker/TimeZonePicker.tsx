@@ -45,9 +45,10 @@ const RENAMED: Record<string, string> = {
   'America/Cordoba': 'America/Argentina/Cordoba', 'America/Jujuy': 'America/Argentina/Jujuy', 'America/Mendoza': 'America/Argentina/Mendoza',
   'America/Indianapolis': 'America/Indiana/Indianapolis', 'America/Louisville': 'America/Kentucky/Louisville', 'America/Coral_Harbour': 'America/Atikokan',
 };
-// module state: built once from the fixed list of renames, the same for every request.
-const OLD = new Map(Object.entries(RENAMED).map(([o, n]) => [n, o]));
-const oldName = (zone: string) => OLD.get(zone) || '';
+// module state: built once, on first use, from the fixed list of renames, the same for every request. Built lazily
+// so that importing the package without TimeZonePicker ships none of it.
+let OLD: Map<string, string> | undefined;
+const oldName = (zone: string) => (OLD ??= new Map(Object.entries(RENAMED).map(([o, n]) => [n, o]))).get(zone) || '';
 // What people type that isn't in a zone's name: abbreviations and big cities that share another city's zone.
 const ALSO: Record<string, string> = {
   UTC: 'gmt', 'Europe/London': 'gmt bst', 'America/New_York': 'est edt eastern nyc', 'America/Chicago': 'cst cdt central',
