@@ -254,8 +254,13 @@ describe('Patterns/Session time-out', () => {
 describe('Patterns/Session time-out: onExtend that is slow, throws or fails (bug hunt C50)', () => {
   const wait = (ms: number) => new Promise((r) => setTimeout(r, ms));
   // Said in the warning itself, not anywhere on the page: the page's announcer can still hold the last failure when the
-  // next warning comes (seen in Firefox, Cross-browser, 5 Dec).
-  const failed = () => !!document.querySelector('[role="alertdialog"]')?.textContent.includes('Couldn’t keep you signed in');
+  // next warning comes (seen in Firefox, Cross-browser, 5 Dec). The announcer moves into an open modal, this warning
+  // too, and keeps that text there until its next message replaces it a moment later, so its regions are left out.
+  const failed = () => {
+    const d = document.querySelector('[role="alertdialog"]')?.cloneNode(true) as Element | undefined;
+    d?.querySelectorAll('[data-srp-announcer], [data-srp-announcer-assertive]').forEach((n) => n.remove());
+    return !!d?.textContent.includes('Couldn’t keep you signed in');
+  };
 
   test('Sign out while "Stay signed in" is still waiting stays signed out when onExtend answers', async () => {
     let answer: () => void = () => {}, asked = 0;

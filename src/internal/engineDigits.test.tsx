@@ -57,6 +57,8 @@ describe('the same digits in every engine', () => {
       dateFormat('ar', { day: 'numeric', month: 'numeric', year: 'numeric', timeZone: 'UTC' }).format(day),
       relativeFormat('ar', { numeric: 'always', style: 'short' }).format(3, 'day'),
       ar.cascadeLevel(2, '2'),
+      // Zero too, which takes its own plural form ("# آخرين") in Arabic.
+      ar.avatarMore(0, '0'), ar.chatThoughtFor(0), ar.tableSelected(0, '0'),
     ]);
     expect(seen.filter((s) => s !== latinDigits(s))).toEqual([]);
   });

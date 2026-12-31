@@ -1,4 +1,5 @@
 import { expect, test } from 'vitest';
+import { withDigits } from '../internal/digits';
 import * as ar from './ar';
 import * as fa from './fa';
 import * as hi from './hi';
@@ -30,8 +31,11 @@ test('Arabic says "copy code" with the word it uses for code elsewhere (شيفر
 });
 
 test('Arabic writes zero in the digits its other numbers use', () => {
-  // The engine's own digits for 'ar': Latin in current ICU, Arabic-Indic in older ones (Playwright's WebKit).
-  const zero = new Intl.NumberFormat('ar').format(0);
+  // The digits the pack writes its other counts in: 'ar' pinned to its own (withDigits), not the engine's default,
+  // which is Latin in current ICU and Arabic-Indic in older ones (Playwright's WebKit).
+  const nf = new Intl.NumberFormat('ar', withDigits('ar'));
+  const zero = nf.format(0);
+  expect(ar.labels.tableSelected(5, '5')).toBe(`${nf.format(5)} عناصر محددة`);
   expect(ar.labels.avatarMore(0, '0')).toBe(`و${zero} آخرين`);
   expect(ar.labels.chatThoughtFor(0)).toBe(`مدة التفكير: ${zero} ثوانٍ`);
   expect(ar.labels.statusSummary('99%', 0, 0)).toContain(`${zero} أيام`);
