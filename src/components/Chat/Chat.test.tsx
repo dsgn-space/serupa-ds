@@ -734,6 +734,10 @@ describe('Chat with a long history', () => {
     }
     await render(<Long />);
     await expect.poll(() => atBottom(log())).toBe(true);
+    // A web font that finishes loading while the trace runs restyles the whole log, which is the page's work, not the
+    // new message's (3,631 elements in the Thai nightly on 30 Dec 2026): measure once the fonts are in.
+    await document.fonts.ready;
+    await new Promise((r) => requestAnimationFrame(() => requestAnimationFrame(r)));
     const session = cdp() as unknown as Session, events: Trace[] = [];
     const collect = (d: { value: Trace[] }) => { events.push(...d.value); };
     session.on('Tracing.dataCollected', collect);
