@@ -753,8 +753,9 @@ t('/health: the numbers are drawn with the page', !/Loading the health numbers/.
   // The search is an icon, and its tooltip has its name and its keys; the button itself says both to a screen reader.
   const find = page.locator('.site-search');
   await find.hover();
-  const tip = page.locator('[data-component="tooltip"][data-state="open"]');
-  const tipText = await tip.innerText({ timeout: 3000 }).catch(() => 'no tooltip');
+  // The menu's own button has focus back, so its tooltip can still be there as this one opens.
+  const tip = page.locator('[data-component="tooltip"][data-state="open"]', { hasText: 'Search' });
+  const tipText = await tip.innerText({ timeout: 10000 }).catch((e) => `no tooltip: ${e.message}`);
   const keyed = await find.evaluate((e) => [e.getAttribute('aria-label'), e.getAttribute('aria-keyshortcuts'), e.textContent.trim()]);
   t('the search is an icon at every width, whose tooltip shows its keys', /^Search\s*(⌘\s*Command|Ctrl\s*Control)\s*K$/.test(tipText) && keyed[0] === 'Search' && /^(Meta|Control)\+K$/.test(keyed[1] ?? '') && !keyed[2], JSON.stringify([tipText, keyed]));
   await page.mouse.move(0, 400);
