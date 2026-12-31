@@ -25,12 +25,13 @@ const DRAGS = {
   Splitter: { drag: 'drag the handle to resize the panes', press: ['Splitter.test.tsx', 'a press on the handle without dragging, then a press elsewhere'] },
   ImageCropper: { drag: 'drag the picture in the frame', press: ['ImageCropper.test.tsx', 'moving without dragging: a tap brings the spot tapped to the middle'] },
   EventCalendar: { drag: 'drag an event to another day or time, its end to change its length, or down the hours to choose a slot', press: ['EventCalendar.test.tsx', 'Shift and the arrow keys move the focused event'] },
+  Rating: { drag: 'slide across the stars to pick a rating', press: ['Rating.test.tsx', 'a press in the gap between two stars picks the nearer one'] },
+  StatusTracker: { drag: 'slide a finger along the strip to go through its days', press: ['StatusTracker.test.tsx', 'pointing at a bar shows its day in the caption'] },
 };
 // Moves that aren't a drag: nothing is held down while the pointer moves.
 const NOT_DRAG = {
   Menu: 'onPointerMove only moves focus to the item under the pointer, as hover does',
   Chart: 'onPointerMove only shows the tip for the category under the pointer, as hover does; focus and the arrow keys show the same',
-  Rating: 'onPointerMove only lights the half or whole star under the pointer, as hover does; a press picks',
 };
 // What has no single-pointer way yet, by component: the queue item that adds one, and why. Empty since FG1.
 const KNOWN = {};

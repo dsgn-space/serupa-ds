@@ -2,6 +2,7 @@ import { reflow } from './reflow';
 
 // Where each row stood in its list, by its data-key, when it was last noted: along the list's axis, in the list's own
 // coordinates, so a scroll between two moves isn't one.
+// module state: browser only, by the list element itself. Rows are noted in effects and handlers, never in a render.
 const places = new WeakMap<HTMLElement, Map<string, number>>();
 const rowsOf = (list: HTMLElement) => ([...list.children] as HTMLElement[]).filter((r) => r.dataset.key !== undefined);
 const at = (r: HTMLElement, across: boolean) => (across ? r.offsetLeft : r.offsetTop);
