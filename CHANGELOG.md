@@ -4,6 +4,14 @@ Every change to Serupa (called the Diki Design System up to 4.8.1), newest first
 
 ## [Unreleased]
 
+## [21.2.3] - 2026-12-31
+
+### Fixed
+
+- Numbers, percentages, dates and times are written in the same digits on the server and in every browser. The digits a locale uses come from Serupa's own table (CLDR 48) instead of each engine's data, which differ: plain `ar` writes Latin digits in Node and Chromium but Arabic-Indic ones in Safari, so a page rendered on the server failed to hydrate there (Meter, Progress, FormattedNumber, FormattedDate, Duration, LoadMore, PeriodPicker, TimeZonePicker, NumberInput and every component that counts). `ar-EG`, `fa`, `bn` and the other locales with their own digits keep them, and a locale or option that names its digits (`ar-u-nu-arab`, `numberingSystem`) still wins.
+- Twelve pattern buttons that turn off now say why and stay reachable by keyboard and screen reader (`disabledReason`), as Button's guide asks. They are in AcceptInvite, AddressBook, Checkout, DataImport, EmailPreferences, MultiStepForm, PermissionRequest, SendMoney, SupportTicket and Timesheet; examples are "Your money is being sent" and "Choose a project first". Before, they dropped out of the Tab order without a word. PermissionRequest's Join button, once pressed, now keeps focus instead of dropping it to the page.
+- Agenda, Dashboard, Billing and Timesheet write their times, dates, storage sizes and amounts in the same digits on the server and in every browser, as the components do. Before, Safari wrote Arabic-Indic digits for plain `ar` where the server wrote Latin ones, so the page didn't hydrate cleanly. They now format with `formatNumber` and `formatDate`.
+
 ## [21.2.2] - 2026-12-30
 
 ### Fixed
@@ -4309,7 +4317,8 @@ These still work and will be removed in 2.0.0:
 - `<Button variant="destructive">`: use `<Button destructive>`.
 - `<Button size="icon">`: use `<Button icon="…" aria-label="…">`.
 
-[Unreleased]: https://github.com/dsgn-space/serupa-ds/compare/v21.2.2...HEAD
+[Unreleased]: https://github.com/dsgn-space/serupa-ds/compare/v21.2.3...HEAD
+[21.2.3]: https://github.com/dsgn-space/serupa-ds/compare/v21.2.2...v21.2.3
 [21.2.2]: https://github.com/dsgn-space/serupa-ds/compare/v21.2.1...v21.2.2
 [21.2.1]: https://github.com/dsgn-space/serupa-ds/compare/v21.2.0...v21.2.1
 [21.2.0]: https://github.com/dsgn-space/serupa-ds/compare/v21.1.0...v21.2.0
