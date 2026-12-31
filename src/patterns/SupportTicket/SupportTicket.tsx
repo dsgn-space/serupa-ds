@@ -208,7 +208,7 @@ export function SupportTicket({ ticket = demo, onReply, onSolve, onReopen, onlin
                 {failed ? <Alert tone="danger">Couldn’t send your reply. Try again; your words and files are still here.</Alert> : null}
                 <div className="flex flex-wrap gap-2">
                   <Button type="submit" loading={busy}>Send reply</Button>
-                  <Button variant="ghost" disabled={busy} onClick={solve}>Mark as solved</Button>
+                  <Button variant="ghost" disabled={busy} disabledReason="Your reply is being sent" onClick={solve}>Mark as solved</Button>
                 </div>
               </form>
             )}

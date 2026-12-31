@@ -172,7 +172,7 @@ export function SendMoney({ account = { currency: 'USD', balance: 1240.5 }, reci
                 {failed ? <Alert tone="danger">Couldn’t send it, and nothing has moved. Try again in a moment.</Alert> : null}
                 <div className="flex flex-wrap gap-3">
                   <Button onClick={send} loading={busy}>Send {money(q.total)}</Button>
-                  <Button variant="secondary" onClick={() => { setFailed(false); go('form'); }} disabled={busy}>Change</Button>
+                  <Button variant="secondary" onClick={() => { setFailed(false); go('form'); }} disabled={busy} disabledReason="Your money is being sent">Change</Button>
                 </div>
               </section>
             ) : done ? (

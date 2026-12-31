@@ -159,7 +159,7 @@ export function AcceptInvite({ invite = demo, signedInAs = invite.email, now, on
                 {failed ? <Alert tone="danger">Couldn’t join {invite.workspace}. Nothing has changed; try again.</Alert> : null}
                 <div className="flex flex-wrap gap-2">
                   <Button loading={busy} onClick={join}>Join {invite.workspace}</Button>
-                  <Button variant="secondary" disabled={busy} onClick={decline}>Decline</Button>
+                  <Button variant="secondary" disabled={busy} disabledReason={`Joining ${invite.workspace}`} onClick={decline}>Decline</Button>
                 </div>
               </>
             )}

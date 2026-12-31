@@ -283,9 +283,9 @@ export function DataImport({ start = 'upload', file: given, existing = DEMO_EXIS
                   ) : null}
                   {failed ? <Alert tone="danger" title="Couldn’t import">Nothing was saved. Check your connection and try again.</Alert> : null}
                   <div className="flex flex-wrap gap-3">
-                    <Button type="submit" loading={busy} disabled={!good.length}>{failed ? 'Try again' : `Import ${plural(good.length, 'customer', 'customers')}`}</Button>
+                    <Button type="submit" loading={busy} disabled={!good.length} disabledReason="No row can be imported: fix the file and choose it again">{failed ? 'Try again' : `Import ${plural(good.length, 'customer', 'customers')}`}</Button>
                     {/* Not while the rows are saving: they're saved with these matches, so there's no going back to change them. */}
-                    <Button variant="secondary" disabled={busy} onClick={() => go('match')}>Back</Button>
+                    <Button variant="secondary" disabled={busy} disabledReason="The rows are being imported" onClick={() => go('match')}>Back</Button>
                   </div>
                 </form>
               </>

@@ -518,7 +518,7 @@ function PromoCode({ applied, locked, onApply, onRemove }: {
   return (
     <div className="flex flex-col gap-2 border-t border-separator pt-3">
       <div>
-        <Button ref={opener} variant="link" size="sm" aria-expanded={open} aria-controls="checkout-promo" disabled={locked}
+        <Button ref={opener} variant="link" size="sm" aria-expanded={open} aria-controls="checkout-promo" disabled={locked} disabledReason={locked ? 'Your order is being placed' : undefined}
           onClick={() => setOpen((o) => !o)}>Add promo code</Button>
       </div>
       {open ? (

@@ -196,7 +196,7 @@ export function Timesheet({ weekStart = '2026-02-09', projects = demoProjects, d
                   <Select id="ts-add" placeholder={left.length ? 'Choose one' : 'All added'} disabled={!left.length}
                     options={left.map((p) => ({ value: p.id, label: p.name }))} value={adding} onChange={(e) => setAdding(e.target.value)} />
                 </Field>
-                <Button variant="secondary" onClick={add} disabled={!adding}>Add</Button>
+                <Button variant="secondary" onClick={add} disabled={!adding} disabledReason="Choose a project first">Add</Button>
                 <Button variant="ghost" onClick={copy}>Copy last week</Button>
               </div>
               <Table caption={`Hours by project and day, ${range}, with the totals`} hideCaption size="sm" pinStart>
@@ -243,7 +243,7 @@ export function Timesheet({ weekStart = '2026-02-09', projects = demoProjects, d
               </Field>
               <div className="flex flex-col items-start gap-3">
                 {failed ? <Alert tone="danger">Couldn’t send your timesheet. Try again; every hour is still here.</Alert> : null}
-                <Button type="submit" loading={busy} disabled={!ids.length && !left.length}>Send for approval</Button>
+                <Button type="submit" loading={busy} disabled={!ids.length && !left.length} disabledReason="There are no projects to log hours on">Send for approval</Button>
               </div>
             </form>
           )}
