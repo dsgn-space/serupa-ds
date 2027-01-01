@@ -150,9 +150,9 @@ export function lowContrast(pairs: Array<[string, string | (() => string), strin
   return low;
 }
 
-// What steps back in fg-tertiary: a calendar's days of another month, and the placeholder of a control that isn't an input.
-const STEPS_BACK = '.srp-calendar__day--outside, .srp-event-calendar__day--outside .srp-event-calendar__date, .srp-select[data-empty] .srp-select__field, :is(.srp-cascade-select__value, .srp-period-picker__value)[data-empty], .srp-inline-edit__text--placeholder';
-/** Whether an axe contrast finding is one of those, which keep 3:1 rather than 4.5:1 (Diki, 23 and 24 December 2026;
+// What steps back in fg-tertiary: a calendar's days of another month, a Stepper's steps not reached yet, and the placeholder of a control that isn't an input.
+const STEPS_BACK = '.srp-calendar__day--outside, .srp-event-calendar__day--outside .srp-event-calendar__date, .srp-select[data-empty] .srp-select__field, :is(.srp-cascade-select__value, .srp-period-picker__value)[data-empty], .srp-inline-edit__text--placeholder, .srp-stepper__step[data-state="upcoming"] :is(.srp-stepper__indicator, .srp-stepper__title, .srp-stepper__description)';
+/** Whether an axe contrast finding is one of those, which keep 3:1 rather than 4.5:1 (Diki, 23 and 24 December 2026, 1 January 2027;
  *  tools/test/storybook.mjs and site.mjs have the same rule). */
 export function stepsBack(node: { target: unknown[]; any: { data?: unknown }[] }): boolean {
   return !!document.querySelector(node.target.join(' '))?.matches(STEPS_BACK) && (node.any[0]?.data as { contrastRatio: number }).contrastRatio >= 3;
