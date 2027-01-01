@@ -180,6 +180,36 @@
             "cssVar": "--stepper-edge-active"
           }
         }
+      },
+      "mark": {
+        "$type": "color",
+        "$value": "{color.fg-accent}",
+        "$description": "variant=\"bar\": the check before a completed step's title.",
+        "$extensions": {
+          "com.serupa": {
+            "cssVar": "--stepper-mark"
+          }
+        }
+      },
+      "mark-error": {
+        "$type": "color",
+        "$value": "{color.fg-danger}",
+        "$description": "variant=\"bar\": the mark before the title of a step with an error.",
+        "$extensions": {
+          "com.serupa": {
+            "cssVar": "--stepper-mark-error"
+          }
+        }
+      },
+      "mark-warning": {
+        "$type": "color",
+        "$value": "{color.fg-warning}",
+        "$description": "variant=\"bar\": the mark before the title of a step with a warning.",
+        "$extensions": {
+          "com.serupa": {
+            "cssVar": "--stepper-mark-warning"
+          }
+        }
       }
     },
     "sizing": {
@@ -200,6 +230,16 @@
         "$extensions": {
           "com.serupa": {
             "cssVar": "--stepper-indicator-size-md"
+          }
+        }
+      },
+      "bar-height": {
+        "$type": "dimension",
+        "$value": "{spacing.spacing-1}",
+        "$description": "variant=\"bar\": how thick the bars are (4px).",
+        "$extensions": {
+          "com.serupa": {
+            "cssVar": "--stepper-bar-height"
           }
         }
       }
@@ -244,6 +284,16 @@
         "$extensions": {
           "com.serupa": {
             "cssVar": "--stepper-connector-gap"
+          }
+        }
+      },
+      "bar-spacing": {
+        "$type": "dimension",
+        "$value": "{spacing.spacing-2}",
+        "$description": "variant=\"bar\": the room between two bars.",
+        "$extensions": {
+          "com.serupa": {
+            "cssVar": "--stepper-bar-spacing"
           }
         }
       }

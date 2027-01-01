@@ -5,7 +5,7 @@ import { named } from '../../internal/component';
 import { useAutoFocus } from '../../internal/focus';
 import { announce } from '../../internal/announce';
 import { isComposing } from '../../internal/ime';
-import { reflow } from '../../internal/reflow';
+import { glide } from '../../internal/glide';
 import { useSettings } from '../../internal/provider';
 import { Icon } from '../Icon/Icon';
 import * as icons from '../../material/builtin';
@@ -139,6 +139,20 @@ function SortableListRender({ ref, ...props }: SortableListProps<unknown> & Reac
     if (row && typeof row.scrollIntoView === 'function') row.scrollIntoView({ block: 'nearest', inline: 'nearest' });
   });
 
+  // The dragged row sits where the pointer is, between the others: moved here on each pointer move and scroll, straight
+  // away and not through React, and after each render that gives it a new place.
+  const carried = React.useRef<HTMLElement | null>(null);
+  const follow = () => {
+    const p = pointerRef.current, d = current.current;
+    const li = p && d && d.pointer && list.current ? ([...list.current.children] as HTMLElement[]).find((r) => r.dataset.key === String(d.key)) || null : null;
+    if (carried.current && carried.current !== li) carried.current.style.transform = '';
+    carried.current = li;
+    if (!li || !p) return;
+    li.style.transform = '';
+    li.style.transform = (row ? 'translateX(' : 'translateY(') + Math.round(along(p) - grab(p) - lead(li.getBoundingClientRect())) + 'px)';
+  };
+  const followRef = useLatest(follow);
+
   // Pointer: press a handle (or, with dragFrom="item", the row) and move more than a few pixels to drag; the row follows
   // the pointer.
   // A list disabled while a row is carried, or while a finger rests on one, ends the drag: nothing is dropped. A hold
@@ -173,7 +187,10 @@ function SortableListRender({ ref, ...props }: SortableListProps<unknown> & Reac
         const b = r.getBoundingClientRect(), mid = lead(b) + span(b) / 2;
         if (r !== self && (flip ? mid > middle : mid < middle)) to++;
       }
-      // A new object every move, so the row is placed under the pointer again.
+      // Only a new place draws the list again: most moves stay in the same one, and the row itself follows the pointer
+      // through its transform, not through state, which left it behind a finger.
+      const d = current.current;
+      if (d && d.pointer && d.key === p.key && d.from === at && d.to === to) return d;
       const next = { key: p.key, from: at, to, pointer: true };
       setDrag(next);
       return next;
@@ -191,7 +208,7 @@ function SortableListRender({ ref, ...props }: SortableListProps<unknown> & Reac
     };
     begin(key, e, item, {
       axis: row ? 'x' : 'y',
-      place: placeAt,
+      place: (p) => { placeAt(p); followRef.current(); },
       scroll: (p) => {
         const box = scroller(), page = box === document.scrollingElement || box === document.documentElement;
         const b = box.getBoundingClientRect();
@@ -218,49 +235,12 @@ function SortableListRender({ ref, ...props }: SortableListProps<unknown> & Reac
     if (props.dragFrom === 'item') n.addEventListener('touchmove', keepStill, { passive: false });
     return () => { n.removeEventListener('pointerdown', on); n.removeEventListener('touchmove', keepStill); };
   }, [press, keepStill, props.dragFrom]);
-  const tops = React.useRef(new Map<string, number>());
-  // The rows that change place glide there (FLIP): each starts where it showed (mid-way through an earlier move, or
-  // where the pointer left it), offset by translate, and the transition in the CSS takes it to its new slot. The row
-  // under the pointer is left to follow it. Reduced motion has no transition, so they move at once.
-  // every render: a move re-renders the rows; reads each row's offsetTop, and styles only the rows that moved.
-  useIsoLayoutEffect(() => {
-    const rows = list.current ? [...list.current.children] as HTMLElement[] : [];
-    const held = pointerRef.current && drag && drag.pointer ? String(drag.key) : null;
-    const next = new Map<string, number>(), moved: [HTMLElement, number][] = [];
-    // The window in the rows' own offsets: a row out of it before and after the move has nothing to show gliding, so it
-    // isn't measured (End in a list of 1,000 moves every row, and read each one's style).
-    const first = rows[0], d = first ? first.getBoundingClientRect()[row ? 'left' : 'top'] - (row ? first.offsetLeft : first.offsetTop) : 0;
-    const lo = -d, hi = (row ? window.innerWidth : window.innerHeight) - d;
-    for (const r of rows) {
-      const key = r.dataset.key || '', top = row ? r.offsetLeft : r.offsetTop, was = tops.current.get(key);
-      next.set(key, top);
-      if (was === undefined || was === top || key === held) continue;
-      const size = row ? r.offsetWidth : r.offsetHeight, out = (at: number) => at + size < lo || at > hi;
-      if (out(was) && out(top)) continue;
-      const cs = getComputedStyle(r);
-      const t = cs.transform === 'none' ? null : new DOMMatrix(cs.transform);
-      const shift = (t ? (row ? t.m41 : t.m42) : 0) + (parseFloat(cs.translate.split(' ')[row ? 0 : 1] ?? '') || 0);
-      const dy = Math.round(was + shift - top);
-      if (dy) moved.push([r, dy]);
-    }
-    tops.current = next;
-    if (!moved.length || !list.current) return;
-    for (const [r, dy] of moved) { r.dataset.flip = ''; r.style.translate = row ? dy + 'px 0' : '0 ' + dy + 'px'; }
-    reflow(list.current);   // one reflow: they start from where they were
-    for (const [r] of moved) { delete r.dataset.flip; r.style.translate = ''; }
-  });
+  // The rows that change place glide there; the one under the pointer is left to follow it (below).
+  // every render: a move re-renders the rows; reads each row's place, and styles only the rows that moved.
+  useIsoLayoutEffect(() => { if (list.current) glide(list.current, pointerRef.current && drag && drag.pointer ? String(drag.key) : null, row); });
 
-  // The dragged row sits where the pointer is, between the others.
-  // every render: each pointer move re-renders; outside a drag it only clears a transform left behind.
-  useIsoLayoutEffect(() => {
-    const p = pointerRef.current, rows = list.current ? [...list.current.children] as HTMLElement[] : [];
-    for (const r of rows) {
-      if (p && drag && drag.pointer && r.dataset.key === String(drag.key)) {
-        r.style.transform = '';
-        r.style.transform = (row ? 'translateX(' : 'translateY(') + Math.round(along(p) - grab(p) - lead(r.getBoundingClientRect())) + 'px)';
-      } else if (r.style.transform) r.style.transform = '';
-    }
-  });
+  // every render: a render can move the row; outside a drag it only clears a transform left behind.
+  useIsoLayoutEffect(() => { follow(); });
 
   const name = props.reorderLabel || sds.labels.reorder;
   // Stable handlers for the memoised rows, reading the latest through a ref: moving an item redraws the rows whose

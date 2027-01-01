@@ -1,3 +1,20 @@
+# Bar
+- navigation "Progress":
+  - list:
+    - listitem: Account , completed Email and password
+    - listitem: Profile , completed Optional
+    - listitem: Billing Card or invoice
+    - listitem: Review
+
+# BarStates
+- navigation "Progress":
+  - list:
+    - listitem: Details , completed
+    - listitem: Photos , needs attention
+    - listitem: Price , has an error
+    - listitem: Review , Loading…
+    - listitem: Publish
+
 # DoShortTitles
 - navigation "Progress":
   - list:
@@ -86,6 +103,13 @@
   - list:
     - listitem: Upload , completed
     - listitem: Check , has an error 3 rows need fixing
+    - listitem: Import
+
+# WithLoading
+- navigation "Progress":
+  - list:
+    - listitem: Upload , completed
+    - listitem: Check , Loading… Reading 240 rows
     - listitem: Import
 
 # WithWarning

@@ -380,3 +380,41 @@ describe('Stepper: Gemini, 25 December (the kind of Breadcrumb AUD-003)', () => 
     expect([getComputedStyle(l).listStyleType, l.getAttribute('role')]).toEqual(['none', 'list']);
   });
 });
+
+describe('Stepper: loading and bars', () => {
+  test('status="loading": a spinner in place of the number or check, read as "…, Loading…"; a step already passed isn\'t complete until it ends', async () => {
+    const at = (current: number) => <Stepper id="l" steps={[{ title: 'Upload' }, { title: 'Check', status: 'loading' }, { title: 'Import' }]} current={current} />;
+    const { rerender } = await render(at(1), { wrapper: EnUS });
+    const seen = () => { const li = lis('l')[1]!; return [li.dataset.state, li.querySelector(`${IND} [data-component="loader"]`) !== null, li.querySelector(IND)!.textContent, li.querySelector(TITLE)!.textContent]; };
+    expect(seen()).toEqual(['current', true, '', 'Check, Loading…']);
+    await rerender(at(2));
+    expect(seen()).toEqual(['upcoming', true, '', 'Check, Loading…']);
+    expect(rect(lis('l')[1]!.querySelector(`${IND} svg`)!).width).toBe(16);
+  });
+
+  const BARS: StepperStep[] = [{ title: 'Details' }, { title: 'Photos', status: 'warning' }, { title: 'Price', status: 'error' }, { title: 'Review' }, { title: 'Publish', status: 'loading' }];
+  test('variant="bar": a 4px bar over each title, all as wide, in the state\'s color, with a mark by the title and no numbers or lines', async () => {
+    await render(<div style={{ width: 700 }}><Stepper id="b" variant="bar" orientation="vertical" steps={BARS} current={3} onStepClick={() => {}} /></div>, { wrapper: EnUS });
+    const bars = lis('b').map((li) => li.querySelector<HTMLElement>(IND)!);
+    expect(new Set(bars.map((b) => [Math.round(rect(b).width), rect(b).height].join())).size).toBe(1);
+    expect([rect(bars[0]!).height, new Set(bars.map((b) => rect(b).top)).size]).toEqual([4, 1]);
+    expect(bars.map((b) => css(b).backgroundColor)).toEqual(['--accent', '--warning', '--danger', '--accent', '--fill'].map((t) => color(`var(${t})`)));
+    expect(lis('b').map((li) => [li.querySelector<HTMLElement>('[data-icon]')?.dataset.icon ?? (li.querySelector('[data-component="loader"]') ? 'loader' : null), li.getAttribute('aria-current'), li.querySelector(TITLE)!.textContent])).toEqual([
+      ['check', null, 'Details, completed'], ['warning', null, 'Photos, needs attention'], ['priority_high', null, 'Price, has an error'], [null, 'step', 'Review'], ['loader', null, 'Publish, Loading…']]);
+    expect([el('b').querySelectorAll(inStep(CONN)).length, el('b').dataset.orientation]).toEqual([0, 'horizontal']);
+    // The current title is in the text color, the others a step back.
+    expect(lis('b').slice(2, 4).map((li) => css(li.querySelector(TITLE)).color)).toEqual([color('var(--fg-secondary)'), color('var(--fg)')]);
+  });
+
+  test('variant="bar" too narrow for its titles: the bars stay, one line under them, and each is still pressed over 24px', async () => {
+    await render(<div style={{ width: 288 }}><Stepper id="b" variant="bar" steps={BARS} current={3} onStepClick={() => {}} /></div>, { wrapper: EnUS });
+    await expect.poll(() => el('b').textContent).toContain('Step 4 of 5: Review');
+    expect([el('b').scrollWidth <= 288, rect(lis('b')[0]!.querySelector('button')!).height >= 24]).toEqual([true, true]);
+  });
+
+  test('variant="bar": titles and marks keep their contrast in every theme', async () => {
+    const low: string[] = [];
+    try { for (const t of THEMES) { document.documentElement.dataset.theme = t; for (const [c, min] of [['--fg-secondary', 4.5], ['--fg', 4.5], ['--fg-accent', 3], ['--fg-danger', 3], ['--fg-warning', 3]] as const) { const r = contrast(`var(${c})`, css(document.body).backgroundColor); if (r < min) low.push(`${t} ${c} ${r.toFixed(2)}`); } } } finally { delete document.documentElement.dataset.theme; }
+    expect(low).toEqual([]);
+  });
+});
