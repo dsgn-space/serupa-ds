@@ -203,7 +203,7 @@ export function HotelBooking({ hotel = 'Tirta Pagi Hotel', rooms = demo, today =
             {failed ? <Alert tone="danger" title="Your room isn’t booked yet">Something went wrong on our side, and nothing was charged. Try again, or call us on 0363 555 0142.</Alert> : null}
             <div><Button type="submit" size="lg" loading={sending}>{rate === 'prepaid' ? `Book and pay ${money(total)}` : `Book for ${money(total)}`}</Button></div>
           </form>
-          <Card as="section" aria-label="Your stay" className="flex flex-col gap-4 lg:sticky lg:top-4">
+          <Card as="section" aria-label="Your stay" className="flex flex-col gap-4 top-4 lg:sticky">
             <Image src={room.picture.src} alt={room.picture.alt} ratio={1.6} />
             <div className="flex flex-col gap-1">
               <Heading level={2} size="lg">{room.name}</Heading>
