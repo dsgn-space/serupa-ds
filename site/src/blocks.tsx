@@ -300,8 +300,36 @@ export function Languages() {
 
 /** A story in its frame: <Canvas of={Stories.Default} />. */
 export function Canvas({ of }: { of?: unknown }) {
+  const { page, componentStories } = useDocs();
   const entry = entryOf(of);
-  return entry ? <Demo entry={entry} /> : null;
+  if (!entry) return null;
+  // A block's or pattern's page has one live example, and a menu of its states: a screen for each was up to 14 frames.
+  const all = componentStories();
+  return page?.part && all.length > 1 ? <Picker label="Example" entries={all} /> : <Demo entry={entry} />;
+}
+
+/** Several stories in one frame, with a menu to pick which: a screen's states, a popup's placements. A link to one of
+ *  them (#offline) opens the page with it picked. nameOf: what the menu calls each. labelledBy: the heading
+ *  over it that already says what it picks. */
+function Picker({ label, labelledBy, entries, nameOf = (e) => e.name }: { label?: string; labelledBy?: string; entries: StoryEntry[]; nameOf?: (entry: StoryEntry) => string }) {
+  const [slug, setSlug] = React.useState(entries[0]!.slug);
+  const box = React.useRef<HTMLDivElement>(null);
+  const arrived = React.useRef(false);
+  React.useEffect(() => {
+    if (arrived.current) return;
+    arrived.current = true;
+    const asked = entries.find((e) => e.slug === window.location.hash.slice(1));
+    if (!asked) return;
+    setSlug(asked.slug);
+    box.current?.scrollIntoView();
+  }, [entries]);
+  const entry = entries.find((e) => e.slug === slug) ?? entries[0]!;
+  const pick = { value: entry.slug, onChange: (e: React.ChangeEvent<HTMLSelectElement>) => setSlug(e.target.value), options: entries.map((e) => ({ value: e.slug, label: nameOf(e) })) };
+  return <div ref={box} className="site-picker">
+    {labelledBy ? <div className="site-picker__field"><Select aria-labelledby={labelledBy} {...pick} /></div> : <Field label={label} className="site-picker__field"><Select {...pick} /></Field>}
+    {entry.description && <div className="site-picker__text" aria-live="polite"><Markdown plain>{lead(entry)}</Markdown></div>}
+    <Demo key={entry.id} entry={entry} />
+  </div>;
 }
 
 /** A story on its own, without a frame: the docs' diagrams draw over it. One with the siteFrame parameter (a page shell,
@@ -334,17 +362,33 @@ const lead = (entry: { name: string; description: string }) => {
   return rest.charAt(0).toUpperCase() + rest.slice(1);
 };
 
-/** Every story of the page, each under its name. On a component's page, only where the guide places them. */
+// What tools/test/contract.mjs asks of each component, a story with more text than there is room for, is for the
+// pictures that check it. One with something of its own to show says so in its description, and stays.
+const STRESS = new Set(['Long words and many items, in a narrow space.', "Text that's longer than there's room for."]);
+
+// Stories named alike ("Placement: top", "Placement: left") are one example with a menu.
+const KIND = /^(\w+): /;
+const kindOf = (entry: StoryEntry) => KIND.exec(entry.name)?.[1];
+
+/** Every story of the page, each under its name. On a component's page, only where the guide places them; a block's or
+ *  pattern's are all in its one example (Canvas). */
 export function Stories({ title, includePrimary = true, placed = false }: { title?: string; includePrimary?: boolean; placed?: boolean }) {
   const { page, componentStories } = useDocs();
   // A Do or a Don't is drawn in the guide's "Do and don't" section, beside its rule, and a story made for the
   // Anatomy section is drawn there: not again among the examples.
-  const all = componentStories().filter((entry) => !VERDICT.test(entry.name) && entry.exportName !== 'Anatomy');
+  const all = componentStories().filter((entry) => !VERDICT.test(entry.name) && entry.exportName !== 'Anatomy' && !STRESS.has(entry.description));
   const list = includePrimary ? all : all.slice(1);
-  if (page?.component && !placed || !list.length) return null;
+  const groups = list.flatMap((entry) => {
+    const kind = kindOf(entry), alike = kind ? list.filter((e) => kindOf(e) === kind) : [];
+    return alike.length < 3 ? [[entry]] : alike[0] === entry ? [alike] : [];
+  });
+  if (page?.part || page?.component && !placed || !list.length) return null;
   return <>
     {title ? <Heading level={2} className="site-h site-h2">{title}</Heading> : null}
-    {list.map((entry) => <section key={entry.id} className="site-story" aria-labelledby={entry.slug}>
+    {groups.map(([entry, ...rest]) => entry && rest.length > 0 ? <section key={entry.id} className="site-story" aria-labelledby={kindOf(entry)!.toLowerCase()}>
+      <Heading level={3} id={kindOf(entry)!.toLowerCase()} className="site-h site-h3">{kindOf(entry)}</Heading>
+      <Picker labelledBy={kindOf(entry)!.toLowerCase()} entries={[entry, ...rest]} nameOf={(e) => e.name.replace(KIND, '')} />
+    </section> : entry && <section key={entry.id} className="site-story" aria-labelledby={entry.slug}>
       <Heading level={3} id={entry.slug} className="site-h site-h3">{entry.name}</Heading>
       {entry.description && <Markdown plain>{lead(entry)}</Markdown>}
       <Demo entry={entry} />

@@ -15,7 +15,7 @@ export type Anatomy = { story?: string; opened?: boolean; parts: AnatomyPart[] }
 /** The parts and the story an "## Anatomy" section names. */
 export function parseAnatomy(section: string): Anatomy {
   const drawn = /^Drawn from the `(\w+)` story(, opened)?\./m.exec(section);
-  const parts = [...section.matchAll(/^(\d+)\. \*\*(.+?)\*\* \(`([^`]+)`\)/gm)].map((m) => ({ n: Number(m[1]), name: m[2], selector: m[3] }));
+  const parts = [...section.matchAll(/^(\d+)\. \*\*(.+?)\*\* \(`([^`]+)`\)/gm)].map((m) => ({ n: Number(m[1]), name: m[2]!, selector: m[3]! }));
   return { story: drawn?.[1], opened: !!drawn?.[2], parts };
 }
 

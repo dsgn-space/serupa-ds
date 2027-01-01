@@ -54,7 +54,7 @@ export function Home() {
     <header className="site-box site-hero"><Squares seed={2} from="end" />
       <div className="site-hero__words">
         <Heading level={1} className="site-hero__title">{say('Serupa, a design system by Diki')}</Heading>
-        <p>{say('{count} React components that any project can start from, whether it’s a shop, a booking site or a dashboard. The boxes below change this page, so you can see how far they go.', { count: COUNT })}</p>
+        <p>{say('{count} React components for shops, booking sites, dashboards and other products. The settings below apply to this page.', { count: COUNT })}</p>
         <div className="site-hero__actions">
           <span data-mode="light"><Button href="/components" size="lg" variant="secondary">{say('See the components')}</Button></span>
           <RouterLink href="/about">{say('About Serupa')}</RouterLink>
@@ -63,12 +63,12 @@ export function Home() {
       <div className="site-hero__art" dir="ltr">{PARTS.map(([name, own]) => <Art key={name} name={name} brand={own} />)}</div>
     </header>
 
-    <Box name="color" title={say('Color')} text={say('{count} brand colors. Choose one, or spin for one, and the page takes it on, chameleon included.', { count: BRANDS.length })}>
+    <Box name="color" title={say('Color')} text={say('{count} brand colors. Choosing one changes the whole page.', { count: BRANDS.length })}>
       <div className="site-colors__branch"><Squares seed={12} /><Art name="balance" /></div>
       <Colors icons={icons} />
     </Box>
 
-    <Box name="mode" title={say('Light and dark')} text={say('Follows the device until someone chooses.')} field={{ brand: dark ? 'indigo' : 'yellow', seed: 8 }}
+    <Box name="mode" title={say('Light and dark')} text={say('Follows the device setting by default.')} field={{ brand: dark ? 'indigo' : 'yellow', seed: 8 }}
       control={<Choices label={say('Light and dark')} stack={`${HALF}, ${SNUG}`} value={mode} onChange={(v) => set({ mode: v as typeof mode })} options={[
         { value: 'auto', label: say('System'), icon: icons.Contrast },
         { value: 'light', label: say('Light'), icon: icons.LightMode },
@@ -77,7 +77,7 @@ export function Home() {
       <Window dark={dark} brand={brand} />
     </Box>
 
-    <Box name="icons" title={say('Icons')} text={say('Every icon is drawn both ways.')} field={{ brand: 'emerald', seed: 9 }}
+    <Box name="icons" title={say('Icons')} text={say('Every icon comes filled and outlined.')} field={{ brand: 'emerald', seed: 9 }}
       control={<Choices label={say('Icons')} stack={HALF} value={outline ? 'outline' : 'fill'} onChange={pick('icons')} options={[
         { value: 'fill', label: say('Filled'), icon: FILLED.Favorite },
         { value: 'outline', label: say('Outline'), icon: OUTLINED.Favorite },
@@ -95,7 +95,7 @@ export function Home() {
       </div>
     </Box>
 
-    <Box name="roundness" title={say('Roundness')} text={say('One setting for every corner.')} field={{ brand: 'violet', seed: 6 }}
+    <Box name="roundness" title={say('Roundness')} text={say('One setting for the corners of every component.')} field={{ brand: 'violet', seed: 6 }}
       control={<Choices label={say('Roundness')} stack={SNUG} value={radius} onChange={pick('radius')} options={[
         { value: 'sharp', label: say('Sharp'), icon: CORNERS.sharp },
         { value: 'default', label: say('Default'), icon: CORNERS.default },
@@ -104,7 +104,7 @@ export function Home() {
       <Art name={DICE[radius] ?? 'diceDefault'} brand="rose" />
     </Box>
 
-    <Box name="density" title={say('Density')} text={say('More room, or more on the screen.')} field={{ brand: 'sky', seed: 7 }}
+    <Box name="density" title={say('Density')} text={say('Default or compact spacing.')} field={{ brand: 'sky', seed: 7 }}
       control={<Choices label={say('Density')} stack={HALF} value={density} onChange={pick('density')} options={[
         { value: 'comfortable', label: say('Default'), icon: icons.DensityMedium },
         { value: 'compact', label: say('Compact'), icon: icons.DensitySmall },
@@ -123,7 +123,7 @@ export function Home() {
     <Screens settings={settings} icons={icons} />
 
     <Door href="/foundations" title={say('Foundations')} text={say('Colors, type, spacing and icons.')} art="foundations" brand="violet" field={{ brand: 'yellow', seed: 11 }} />
-    <Door href="/components" title={say('Components')} text={say('{count} parts, each with examples and a guide.', { count: COUNT })} art="components" brand="blue" field={{ brand: 'orange', seed: 12 }} />
+    <Door href="/components" title={say('Components')} text={say('{count} components, each with examples and a guide.', { count: COUNT })} art="components" brand="blue" field={{ brand: 'orange', seed: 12 }} />
     <Door href="/patterns" title={say('Patterns')} text={say('{count} whole pages, such as sign in and checkout.', { count: SCREENS.length })} art="patterns" brand="rose" field={{ brand: 'sky', seed: 13 }} />
   </div></Shell></OutlinedIcons>;
 }

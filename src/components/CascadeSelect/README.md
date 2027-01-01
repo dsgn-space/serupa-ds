@@ -86,8 +86,8 @@ Drawn from the `Open` story.
 | Enter, Space, ↓, ↑ (on the button) | Opens the panel |
 | ↓ ↑ | The next or previous option in the column, skipping disabled ones |
 | Home, End | The first or last option |
-| → (← right to left) | Into the highlighted option's children |
-| ← (→ right to left) | Back to the column before |
+| → (← in a right-to-left language) | Into the highlighted option's children |
+| ← (→ in a right-to-left language) | Back to the column before |
 | Enter, Space | Chooses a last step and closes; on an option with children, goes into them (with `selectParents`, chooses it) |
 | A letter | The next option that starts with it |
 | Escape | Closes without a change |
