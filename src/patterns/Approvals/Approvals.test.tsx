@@ -2,7 +2,8 @@ import * as React from 'react';
 import { describe, expect, test, vi } from 'vitest';
 import { render } from 'vitest-browser-react';
 import { page, userEvent } from 'vitest/browser';
-import { Approvals, nextAfter } from './Approvals';
+import { Approvals, nextAfter, type ApprovalRequest } from './Approvals';
+import { SerupaProvider } from '../../internal/provider';
 
 const active = () => document.activeElement as HTMLElement;
 const norm = (t: string | null | undefined) => (t ?? '').replace(/[٠-٩]/g, (c) => String(c.charCodeAt(0) - 0x660)).replace(/٫/g, '.').replace(/٬/g, ',');
@@ -147,5 +148,44 @@ describe('Patterns/Approvals: Gemini, 25 December, AUD-002', () => {
       await render(<Approvals />);
       expect(spy.mock.calls.map((c) => String(c[0])).filter((m) => m.includes('no-name'))).toEqual([]);
     } finally { spy.mockRestore(); }
+  });
+});
+
+describe('Approvals: focus after a refused decline and a late undo, and long words (Gemini 31 Dec)', () => {
+  const en = (ui: React.ReactNode) => <SerupaProvider locale="en-US">{ui}</SerupaProvider>;
+  test('Decline with no reason marks the reason and moves focus to it', async () => {
+    const screen = await render(en(<Approvals />));
+    await screen.getByRole('button', { name: /^Decline Dewi/ }).click();
+    const dialog = screen.getByRole('dialog', { name: /Decline Dewi/ });
+    await dialog.getByRole('button', { name: 'Decline' }).click();
+    await expect.element(dialog.getByRole('textbox')).toHaveAttribute('aria-invalid', 'true');
+    expect(document.activeElement).toBe(dialog.getByRole('textbox').element());
+  });
+
+  test('Undo of a request the parent already took away moves focus to the list, not to the page', async () => {
+    const all: ApprovalRequest[] = [
+      { id: 'r1', who: 'Dewi', kind: 'expense', what: 'Taxi', amount: 10, asked: '2026-11-14' },
+      { id: 'r2', who: 'Kofi', kind: 'leave', what: 'Leave', days: 1, asked: '2026-11-13' },
+    ];
+    const screen = await render(en(<Approvals requests={all} />));
+    await screen.getByRole('button', { name: /^Approve Dewi/ }).click();
+    await screen.rerender(en(<Approvals requests={all.slice(1)} />));
+    await screen.getByRole('button', { name: 'Undo' }).click();
+    await expect.poll(() => document.getElementById('approvals-shown')?.textContent).toBe('1 waiting');
+    await expect.poll(() => document.activeElement).not.toBe(document.body);
+  });
+
+  test('a long unbroken reason wraps in Decided at 320 px', async () => {
+    await page.viewport(320, 720);
+    try {
+      const requests: ApprovalRequest[] = [{ id: 'r1', who: 'SuperLongUnbrokenRequesterName2026', kind: 'purchase', what: 'VeryLongUnbrokenPurchaseDescriptionWithoutAnySpaces2026', amount: 999, asked: '2026-11-14' }];
+      const screen = await render(en(<Approvals requests={requests} />));
+      await screen.getByRole('button', { name: /^Decline / }).click();
+      const dlg = screen.getByRole('dialog');
+      await dlg.getByRole('textbox').fill('LongUnbrokenDeclineReasonWithoutSpacesForOverflowTest1234567890');
+      await dlg.getByRole('button', { name: 'Decline' }).click();
+      await screen.getByRole('radio', { name: 'Decided' }).click();
+      expect(document.documentElement.scrollWidth).toBeLessThanOrEqual(320);
+    } finally { await page.viewport(900, 700); }
   });
 });

@@ -96,3 +96,16 @@ describe('Duration', () => {
     expect(Math.round(p.getBoundingClientRect().height / parseFloat(css(p).lineHeight))).toBe(3);
   });
 });
+
+test('a thousand durations in one locale make their formatters once (Gemini 31 Dec)', () => {
+  const I = Intl as unknown as Record<'NumberFormat' | 'ListFormat', object>, NF = I.NumberFormat, LF = I.ListFormat;
+  let nf = 0, lf = 0;
+  I.NumberFormat = new Proxy(NF, { construct(t, a, nt) { nf++; return Reflect.construct(t as typeof Intl.NumberFormat, a, nt) as object; } });
+  I.ListFormat = new Proxy(LF, { construct(t, a, nt) { lf++; return Reflect.construct(t as typeof Intl.ListFormat, a, nt) as object; } });
+  try {
+    for (let i = 0; i < 1000; i++) { formatDuration(93784 + i, 'en-GB', { display: 'short' }); formatDuration(93784 + i, 'en-GB', { display: 'digital' }); }
+    expect(nf).toBeLessThanOrEqual(6);
+    expect(lf).toBeLessThanOrEqual(1);
+  } finally { I.NumberFormat = NF; I.ListFormat = LF; }
+  expect(formatDuration(5400, 'en-US')).toBe(formatDuration(5400, 'en-US'));
+});

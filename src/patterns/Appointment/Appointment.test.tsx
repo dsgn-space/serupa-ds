@@ -1,7 +1,8 @@
 import * as React from 'react';
 import { describe, expect, test, vi } from 'vitest';
 import { render } from 'vitest-browser-react';
-import { userEvent } from 'vitest/browser';
+import { page as browser, userEvent } from 'vitest/browser';
+import { SerupaProvider } from '../../internal/provider';
 import { Appointment, detailProblems, freeDays, slotWords, timeWords, type AppointmentSlot } from './Appointment';
 // What the shared announcer has been given to say.
 const said = () => [...document.querySelectorAll('[data-srp-announcer]')].map((e) => e.textContent).join(' ');
@@ -184,5 +185,30 @@ describe('HUNT4: Appointment flows', () => {
     await userEvent.keyboard('{Enter}');
     await expect.element(screen.getByRole('button', { name: 'Book' })).toBeVisible();
     expect(active()).not.toBe(document.body);
+  });
+});
+
+describe('Appointment: the heading’s article and a long email (Gemini 31 Dec)', () => {
+  test('the heading says "a" before a consonant and "an" before a vowel', async () => {
+    const slots = { '2025-03-04': [{ time: '09:00', free: true }] };
+    const screen = await render(<SerupaProvider locale="en-US"><Appointment service={{ name: 'Dental checkup', minutes: 30, with: 'Dr. Sari', where: 'Clinic' }} slots={slots} today="2025-03-03" /></SerupaProvider>);
+    expect(document.querySelector('h1')?.textContent).toBe('Book a dental checkup');
+    await screen.rerender(<SerupaProvider locale="en-US"><Appointment service={{ name: 'Eye exam', minutes: 30, with: 'Dr. Sari', where: 'Clinic' }} slots={slots} today="2025-03-03" /></SerupaProvider>);
+    expect(document.querySelector('h1')?.textContent).toBe('Book an eye exam');
+  });
+
+  test('a long unbroken email wraps in the confirmation at 320 px', async () => {
+    await browser.viewport(320, 720);
+    try {
+      const screen = await render(<SerupaProvider locale="en-US"><Appointment service={{ name: 'Consultation', minutes: 30, with: 'Dr. Sari', where: 'Clinic' }}
+        slots={{ '2025-03-04': [{ time: '09:00', free: true }] }} today="2025-03-03" onBook={() => Promise.resolve()} /></SerupaProvider>);
+      await userEvent.click(day('2025-03-04'));
+      await userEvent.click(radio('09:00'));
+      await screen.getByRole('textbox', { name: /^Name/ }).fill('Sara');
+      await screen.getByRole('textbox', { name: /^Email/ }).fill('verylongunbrokenemailaddressfortestingoverflow@subdomain.example.org');
+      await screen.getByRole('button', { name: 'Book' }).click();
+      await expect.poll(() => document.querySelector('#booked')?.textContent).toMatch(/^You’re booked/);
+      expect(document.documentElement.scrollWidth).toBeLessThanOrEqual(320);
+    } finally { await browser.viewport(900, 700); }
   });
 });

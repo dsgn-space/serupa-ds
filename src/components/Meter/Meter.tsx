@@ -76,7 +76,7 @@ function MeterRender({ ref, ...props }: MeterProps & React.RefAttributes<HTMLDiv
   // Outside the best zone, the default words say where the value falls, shown and read out, so the warning isn't
   // only a color (WCAG 1.4.1).
   const spoken = props.formatValue || state === 'none' || state === 'optimum' ? text : labels.meterZone(text, zone(value, min, max, num(props.low), num(props.high)));
-  const hasLabel = props.label != null && props.label !== false && props.label !== '';
+  const hasLabel = props.label != null && props.label !== false && !(typeof props.label === 'string' && !props.label.trim());   // spaces name nothing
   const showValue = !!props.showValue;
   const outer = omit(rest, { 'aria-label': 1, 'aria-labelledby': 1, 'aria-describedby': 1 } as const);   // these go to the meter itself
   return (

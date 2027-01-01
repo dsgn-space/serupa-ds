@@ -114,7 +114,7 @@ export interface AuthCardProps {
   labels?: Partial<AuthCardLabels> | undefined;
 }
 
-const EMAIL = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+const EMAIL = /^[^\s@]+@[^\s@.]+(\.[^\s@.]+)+$/;
 const thenable = (v: unknown): v is PromiseLike<unknown> => v != null && typeof (v as PromiseLike<unknown>).then === 'function';
 /** Runs `then` with the answer: now when it's a boolean, so nothing waits a tick; when it settles when it's a promise.
  *  An answer that comes once the card has gone (the page moved on) does nothing: no onSignedIn, nothing said. */

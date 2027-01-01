@@ -74,7 +74,7 @@ export function giftProblems(d: { amount: string; other: number | null; name: st
   else if (d.amount === 'other' && (d.other === null || d.other < min)) out.other = `Enter an amount of ${money(min)} or more.`;
   if (!d.name.trim()) out.name = 'Enter your name, for the receipt.';
   if (!d.email.trim()) out.email = 'Enter your email address, for the receipt.';
-  else if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(d.email.trim())) out.email = 'Enter an email address like name@example.com.';
+  else if (!/^[^\s@]+@[^\s@.]+(\.[^\s@.]+)+$/.test(d.email.trim())) out.email = 'Enter an email address like name@example.com.';
   return out;
 }
 

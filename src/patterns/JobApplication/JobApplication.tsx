@@ -85,7 +85,7 @@ export function applicationProblems(a: JobApplicationAnswers): Problems {
   const out: Problems = {};
   if (!a.name.trim()) out.name = 'Enter your full name.';
   if (!a.email.trim()) out.email = 'Enter your email address, so we can reply.';
-  else if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(a.email.trim())) out.email = 'Enter an email address like name@example.com.';
+  else if (!/^[^\s@]+@[^\s@.]+(\.[^\s@.]+)+$/.test(a.email.trim())) out.email = 'Enter an email address like name@example.com.';
   if (a.phone.trim() && a.phone.replace(/\D/g, '').length < 7) out.phone = 'Enter a phone number with its area code, like +62 21 555 0142.';
   if (!a.cv) out.cv = 'Choose your CV.';
   const link = linkProblems(a.links ?? []).find(Boolean);

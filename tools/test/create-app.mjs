@@ -69,6 +69,10 @@ const signApp = (f) => (fs.existsSync(path.join(tmp, 'sign', f)) ? fs.readFileSy
 const signed = { page: signApp('src/serupa/SignIn.tsx'), card: signApp('src/serupa/AuthCard.tsx'), app: signApp('src/App.tsx') };
 const noPage = spawnSync(process.execPath, [bin, path.join(tmp, 'nope'), '--template', 'Spaceship'], { encoding: 'utf8' });
 const listed = spawnSync(process.execPath, [bin, '--template'], { encoding: 'utf8' });
+// An option with no value stops before anything is written, and a file where the folder goes is a sentence.
+const noValue = [['nb', '--brand'], ['ns', '--serupa'], ['nt', '--template', '--brand', 'teal']].map(([d, ...a]) => ({ r: spawnSync(process.execPath, [bin, path.join(tmp, d), ...a], { encoding: 'utf8' }), wrote: fs.existsSync(path.join(tmp, d)) }));
+fs.writeFileSync(path.join(tmp, 'a-file'), 'hi');
+const onFile = spawnSync(process.execPath, [bin, path.join(tmp, 'a-file')], { encoding: 'utf8' });
 fs.writeFileSync(path.join(lintApp, 'src', 'Team.tsx'), `import { Image } from '@diki-stwn/serupa-ds';\n\nexport const Team = () => <Image src="team.png" />;\n`);
 fs.writeFileSync(path.join(lintApp, 'src', 'team.css'), '.team { color: #6b7280; }\n');
 const planted = lint();
@@ -136,6 +140,8 @@ done(report('Starter app', [
   { name: '--template starts the app on a pattern: it and its blocks in src/serupa/, and App.tsx renders it', ok: !!paged['src/serupa/Dashboard.tsx'] && !!paged['src/serupa/StatsRow.tsx'] && /import \{ Dashboard \} from '\.\/serupa\/Dashboard';/.test(paged['src/App.tsx']) && /return <Dashboard \/>;/.test(paged['src/App.tsx']) && paged['package.json'] === out['package.json'].replace('"my-app"', '"lint"').replace('github:diki-stwn/serupa-ds#v1.2.3', 'file:..'), detail: Object.keys(paged).join(', ') },
   { name: `the app passes its own lint and type check with all ${list.length} patterns and blocks in it, as serupa-add writes them`, ok: list.length >= 40 && onPage.eslint.status === 0 && onPage.tsc.status === 0, detail: said(onPage.eslint) + said(onPage.tsc) },
   { name: 'serupa-create --template sign-in writes SignIn and the AuthCard it builds on; an unknown page lists the pages', ok: signIn.status === 0 && /export function SignIn\(/.test(signed.page) && /export function AuthCard/.test(signed.card) && /<SignIn \/>/.test(signed.app) && noPage.status === 2 && /no page called "Spaceship"/.test(noPage.stderr) && !fs.existsSync(path.join(tmp, 'nope')), detail: signIn.stdout + signIn.stderr + noPage.stderr },
+  { name: '--brand, --serupa or --template with no value after it says which needs one, exits 2 and writes nothing', ok: noValue.every(({ r, wrote }) => r.status === 2 && /needs/.test(r.stderr) && !wrote), detail: noValue.map(({ r }) => `${r.status} ${r.stderr}`).join(' | ') },
+  { name: 'a file where the folder goes is a sentence, not a stack trace', ok: onFile.status === 1 && /is a file, not a folder/.test(onFile.stderr) && !/\n\s+at /.test(onFile.stderr), detail: onFile.stderr },
   { name: '--template alone lists every pattern a page can start on (each with demo data), and none that needs props', ok: listed.status === 0 && pages(list).length >= 20 && pages(list).every((t) => listed.stdout.includes(`  ${t.name}: `)) && !/ErrorPages/.test(listed.stdout) && /Dashboard/.test(listed.stdout), detail: listed.stdout.slice(0, 400) + listed.stderr },
   { name: 'the lint passes on the app as made', ok: clean.eslint.status === 0 && clean.stylelint.status === 0, detail: said(clean.eslint) + said(clean.stylelint) },
   { name: 'and fails an <Image> with no alt (jsx-a11y) and a #hex in the app\'s CSS (serupa/no-raw-color)', ok: planted.eslint.status !== 0 && /alt-text/.test(planted.eslint.stdout) && planted.stylelint.status !== 0 && /serupa\/no-raw-color/.test(planted.stylelint.stdout + planted.stylelint.stderr), detail: said(planted.eslint) + said(planted.stylelint) },

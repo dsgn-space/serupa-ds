@@ -101,3 +101,59 @@ describe('ContactForm: a second press before the first send settles sends nothin
     expect(onSend).toHaveBeenCalledTimes(1);
   });
 });
+
+describe('ContactForm: a gone field’s error, the copy that was sent, long words and what counts (Gemini 31 Dec)', () => {
+  const fill = async (screen: Awaited<ReturnType<typeof render>>) => {
+    await screen.getByRole('textbox', { name: /^Name/ }).fill('Ana Lima');
+    await screen.getByRole('textbox', { name: /^Email/ }).fill('ana@example.com');
+  };
+  test('a topic that isn’t an order takes the order number’s link out of the summary', async () => {
+    const screen = await render(<ContactForm />);
+    await fill(screen);
+    await pick('An order', 'It hasn’t arrived');
+    await screen.getByRole('textbox', { name: /^Order number/ }).fill('123');
+    await screen.getByRole('textbox', { name: /^Message/ }).fill('My parcel has not arrived yet.');
+    await screen.getByRole('button', { name: 'Send message' }).click();
+    await expect.poll(() => document.querySelectorAll('a[href="#contact-order"]').length).toBe(1);
+    await pick('Something else');
+    await expect.poll(() => document.getElementById('contact-order')).toBeNull();
+    expect(document.querySelectorAll('a[href="#contact-order"]')).toHaveLength(0);
+  });
+
+  test('the answer says what was sent: checking Send me a copy while it sends doesn’t promise a copy', async () => {
+    let done!: (ref: string) => void;
+    const onSend = vi.fn((_m: ContactMessage) => new Promise<string>((r) => { done = r; }));
+    const screen = await render(<ContactForm onSend={onSend} />);
+    await fill(screen);
+    await pick('Something else');
+    await screen.getByRole('textbox', { name: /^Message/ }).fill('Question about opening hours.');
+    await screen.getByRole('button', { name: 'Send message' }).click();
+    await expect.poll(() => onSend.mock.calls.length).toBe(1);
+    expect(onSend.mock.calls[0]![0].copy).toBe(false);
+    await screen.getByRole('checkbox', { name: 'Send me a copy' }).click();
+    done('CF-9999');
+    await expect.poll(() => active().textContent).toBe('Message sent');
+    expect(document.body.textContent).not.toContain('A copy of your message is on its way there too.');
+  });
+
+  test('a long unbroken reference wraps at 320 px', async () => {
+    await page.viewport(320, 720);
+    try {
+      const screen = await render(<ContactForm onSend={() => Promise.resolve('REF-' + 'X'.repeat(80))} />);
+      await fill(screen);
+      await pick('Something else');
+      await screen.getByRole('textbox', { name: /^Message/ }).fill('Question about opening hours.');
+      await screen.getByRole('button', { name: 'Send message' }).click();
+      await expect.poll(() => active().textContent).toBe('Message sent');
+      expect(document.documentElement.scrollWidth).toBeLessThanOrEqual(320);
+    } finally { await page.viewport(900, 700); }
+  });
+
+  test('an email with an empty part of its domain is refused, and five emoji are five characters', () => {
+    const base: ContactMessage = { name: 'Ana', email: 'ana@.example.com', topic: 'other', order: '', message: 'Hello there, a real question.', copy: false };
+    expect(contactProblems(base).email).toBeTruthy();
+    expect(contactProblems({ ...base, email: 'ana@example..com' }).email).toBeTruthy();
+    expect(contactProblems({ ...base, email: 'ana@mail.example.co.uk' }).email).toBeUndefined();
+    expect(contactProblems({ ...base, message: '😀😀😀😀😀' }).message).toBe('Tell us a little more: at least 10 characters.');
+  });
+});

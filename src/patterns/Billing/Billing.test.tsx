@@ -217,3 +217,28 @@ describe('Billing: Gemini, 25 December, AUD-001', () => {
     await screen.unmount();
   });
 });
+
+describe('Billing: focus after canceling, 0 of 0, and long names (Gemini 31 Dec)', () => {
+  const en = (ui: React.ReactNode) => <SerupaProvider locale="en-US">{ui}</SerupaProvider>;
+  test('confirming Cancel plan moves focus to Resume plan', async () => {
+    const screen = await render(en(<Billing onCancel={() => Promise.resolve()} />));
+    await screen.getByRole('button', { name: 'Cancel plan' }).click();
+    await screen.getByRole('alertdialog').getByRole('button', { name: 'Cancel plan' }).click();
+    await expect.element(screen.getByRole('button', { name: 'Resume plan' })).toBeVisible();
+    await expect.poll(() => active().textContent).toBe('Resume plan');
+  });
+
+  test('a limit of 0 isn’t "almost full"', async () => {
+    const screen = await render(en(<Billing usage={{ seats: { used: 0, limit: 0 }, storageGb: { used: 0, limit: 10 } }} />));
+    expect(screen.getByRole('meter', { name: 'Seats' }).element().getAttribute('aria-valuetext')).not.toContain('almost full');
+  });
+
+  test('a long unbroken plan and bank name wrap at 320 px', async () => {
+    await page.viewport(320, 720);
+    try {
+      await render(en(<Billing plan={{ name: 'EnterpriseSuperLongPlanNameWithoutSpaces2026', price: 99, currency: 'USD', interval: 'month', renews: '2026-12-01' }}
+        paymentMethod={{ kind: 'bank', bank: 'SuperLongUnbrokenBankInstitutionName2026', last4: '1234' }} />));
+      expect(document.documentElement.scrollWidth).toBeLessThanOrEqual(320);
+    } finally { await page.viewport(900, 700); }
+  });
+});

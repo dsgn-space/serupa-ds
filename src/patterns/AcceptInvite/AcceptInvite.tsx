@@ -137,9 +137,9 @@ export function AcceptInvite({ invite = demo, signedInAs = invite.email, now, on
               </>
             ) : (
               <>
-                <div className="flex items-center gap-3">
+                <div className="flex flex-wrap items-center gap-3">
                   <Avatar name={invite.from} size="lg" />
-                  <h1 className="m-0 min-w-0 text-2xl font-semibold">{invite.from} invited you to join {invite.workspace}</h1>
+                  <h1 className="m-0 min-w-0 text-2xl font-semibold wrap-anywhere">{invite.from} invited you to join {invite.workspace}</h1>
                 </div>
                 <DescriptionList>
                   <DescriptionItem term="Your role">{invite.role}: {invite.roleCan}</DescriptionItem>

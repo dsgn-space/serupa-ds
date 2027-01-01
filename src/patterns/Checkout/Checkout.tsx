@@ -165,7 +165,7 @@ function checkoutProblems(d: CheckoutDetails, methods: readonly PaymentMethod[])
     ['city', !d.city.trim(), 'Enter your town or city'],
     ['postcode', !d.postcode.trim(), 'Enter your postcode'],
     ['country', !d.country, 'Choose your country'],
-    ['email', !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(d.email.trim()), 'Enter an email address, like name@example.com'],
+    ['email', !/^[^\s@]+@[^\s@.]+(\.[^\s@.]+)+$/.test(d.email.trim()), 'Enter an email address, like name@example.com'],
     ['method', !m || !!m.unavailable, 'Choose how you’d like to pay'],
     ['savedCard', m?.kind === 'card' && !!m.savedCards?.length && !d.savedCard, 'Choose a saved card, or a new card'],
     ['savedCard', !!pickedCard && expired(pickedCard.expiry), 'This card has expired: choose another card, or a new card'],
@@ -485,7 +485,7 @@ function PromoCode({ applied, locked, onApply, onRemove }: {
     e.preventDefault();
     if (asking.current || locked) return;   // not while the order is being placed
     const c = code.trim();
-    if (!c) { setError('Enter a promo code'); return; }
+    if (!c) { setError('Enter a promo code'); field.current?.focus(); return; }   // focus reads the error out
     asking.current = true;
     setChecking(true);
     setError('');

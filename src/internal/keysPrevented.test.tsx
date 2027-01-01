@@ -1,12 +1,13 @@
 import { describe, expect, test } from 'vitest';
 import { render } from 'vitest-browser-react';
-import { stories } from '../../tools/test/vitest/stories';
+import { storiesToRun } from '../../tools/test/vitest/stories';
 
 /* A key a listener before the component prevented is left alone: the page (a shortcut of the app's, an editor around
    it) has taken it. In each of these components' stories every control in turn has the focus, and each key the
    component uses arrives already prevented: nothing may move, open, close or change. */
 
-const NAMES = ['Calendar', 'Chart', 'CommandPalette', 'DataGrid', 'DateField', 'EventCalendar', 'ImageCropper', 'Kanban', 'List', 'PeriodPicker', 'StatusTracker', 'Table', 'TagGroup'];
+// Every component's: a new one that takes a key the page already took fails here, before an audit finds it.
+const SKIP: string[] = [];
 // Escape isn't among them: it closes a tooltip whoever else heard it (WCAG 1.4.13), and each component's own tests
 // check the Escape it handles.
 const KEYS = ['ArrowDown', 'ArrowUp', 'ArrowLeft', 'ArrowRight', 'Home', 'End', 'PageDown', 'PageUp', 'Enter', ' ', 'Delete', '/', '-'];
@@ -18,7 +19,7 @@ const focusable = (root: Element) => [...root.querySelectorAll<HTMLElement>('but
   .filter((el) => el.tabIndex >= 0 && el.checkVisibility());
 
 describe('a key prevented before the component reaches it is left alone', () => {
-  test.each(stories.filter(([name]) => NAMES.includes(name)))('%s', async (name, list) => {
+  test.each(storiesToRun().filter(([name]) => !SKIP.includes(name)))('%s', async (name, list) => {
     const moved: string[] = [];
     for (const [story, element] of list.slice(0, 3)) {
       const screen = await render(element);

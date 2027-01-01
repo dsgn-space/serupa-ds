@@ -21,7 +21,8 @@ const { left } = templates(PROJECT);
 t('templates.json is this release\'s', data.version === version, data.version);
 t('every pattern and block is offered or named as left out, with why', folders('patterns').length + folders('blocks').length === data.templates.length + left.length && left.every((l) => l.why.length),
   `${data.templates.length} offered, ${left.length} left: ${left.map((l) => l.name).join(', ')}`);
-t('most of them are offered (at most 3 left out)', left.length <= 3, left.map((l) => `${l.name}: ${l.why[0]}`).join('; '));
+// The patterns page lists every one as ready to add: a site review found Checkout and Landing left out by an icon import.
+t('every one is offered: none takes from src/ what the package doesn\'t export', left.length === 0, left.map((l) => `${l.name}: ${l.why[0]}`).join('; '));
 t('each has what it\'s for, from its docs page', data.templates.every((x) => x.summary.length > 20), data.templates.filter((x) => x.summary.length <= 20).map((x) => x.name).join(', '));
 
 // The rewrite.

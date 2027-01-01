@@ -63,7 +63,7 @@ export interface SignUpProps {
 }
 
 const MIN = 12;
-const EMAIL = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+const EMAIL = /^[^\s@]+@[^\s@.]+(\.[^\s@.]+)+$/;
 /** The password's rules, each met or not for this password and email. */
 export function passwordRules(password: string, email: string) {
   const whole = email.trim().toLowerCase(), local = whole.split('@')[0] || '', pw = password.toLowerCase();

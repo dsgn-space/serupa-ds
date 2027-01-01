@@ -19,6 +19,7 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { run } from './lib/fileProblem.mjs';
 
 const HERE = path.dirname(fileURLToPath(import.meta.url));
 const EXT = ['.html', '.htm', '.js', '.jsx', '.ts', '.tsx', '.mjs', '.cjs', '.vue', '.svelte', '.astro', '.md', '.mdx', '.php', '.erb', '.hbs', '.njk', '.liquid', '.twig', '.py', '.json'];
@@ -212,4 +213,4 @@ function main(argv) {
   console.log(`${out}: ${(result.length / 1024).toFixed(1)} KB (from ${Math.round(full.replace(/\/\*[\s\S]*?\*\//g, '').length / 1024)} KB)`);
 }
 
-if (process.argv[1] && fs.realpathSync(process.argv[1]) === fileURLToPath(import.meta.url)) main(process.argv.slice(2));
+if (process.argv[1] && fs.realpathSync(process.argv[1]) === fileURLToPath(import.meta.url)) { const code = await run('serupa-purge', main, process.argv.slice(2)); if (code !== undefined) process.exitCode = code; }

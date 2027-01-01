@@ -1,7 +1,8 @@
 import * as React from 'react';
 import { describe, expect, test, vi } from 'vitest';
 import { render } from 'vitest-browser-react';
-import { userEvent } from 'vitest/browser';
+import { page, userEvent } from 'vitest/browser';
+import { SerupaProvider } from '../../internal/provider';
 import { Agenda, byStart, clashes, type Session } from './Agenda';
 
 const active = () => document.activeElement as HTMLElement;
@@ -92,5 +93,45 @@ describe('Patterns/Conference agenda', () => {
     await expect.element(screen.getByRole('heading', { level: 2, name: 'The agenda isn’t out yet' })).toBeVisible();
     expect(document.querySelector('main select, main [role="tablist"]')).toBeNull();
     expect(document.querySelector('main')!.textContent).not.toMatch(/\b0 sessions/);
+  });
+});
+
+describe('Agenda: the saved count, a vanished track, focus and long words (Gemini 31 Dec)', () => {
+  test('a saved id the sessions no longer have isn’t counted in "Your agenda"', async () => {
+    const screen = await render(<SerupaProvider locale="en-US"><Agenda defaultSaved={['k1', 'deleted-session']} /></SerupaProvider>);
+    const mine = screen.getByRole('tab').last();
+    await mine.click();
+    expect(panel().querySelectorAll('article').length).toBe(1);
+    expect(mine.element().textContent).toBe('Your agenda (1)');
+  });
+
+  test('when the sessions change and the chosen track is gone, every track shows', async () => {
+    const first: Session[] = [{ id: '1', day: '2026-05-14', start: '09:00', end: '10:00', title: 'Alpha', speakers: 'A', room: 'R1', track: 'OldTrack' }];
+    const second: Session[] = [{ id: '2', day: '2026-05-14', start: '09:00', end: '10:00', title: 'Beta', speakers: 'B', room: 'R2', track: 'NewTrack' }];
+    const screen = await render(<SerupaProvider locale="en-US"><Agenda sessions={first} /></SerupaProvider>);
+    await screen.getByRole('combobox', { name: 'Track' }).selectOptions('OldTrack');
+    await screen.rerender(<SerupaProvider locale="en-US"><Agenda sessions={second} /></SerupaProvider>);
+    expect(document.getElementById('agenda-count')!.textContent).toBe('1 session in all');
+  });
+
+  test('removing a session from your agenda moves focus to the next one, then to the heading', async () => {
+    const screen = await render(<Agenda defaultSaved={['k1', 'b1']} />);
+    await screen.getByRole('tab').last().click();
+    const buttons = () => [...panel().querySelectorAll<HTMLButtonElement>('button[aria-pressed]')];
+    const next = buttons()[1]!;
+    await userEvent.click(buttons()[0]!);
+    await expect.poll(() => document.activeElement).toBe(next);
+    await userEvent.click(next);
+    await expect.poll(() => document.activeElement?.tagName).toBe('H2');
+  });
+
+  test('long unbroken speakers and rooms wrap at 320 px', async () => {
+    await page.viewport(320, 720);
+    try {
+      const sessions: Session[] = [{ id: 's1', day: '2026-05-14', start: '09:00', end: '10:00', title: 'SuperLongUnbrokenSessionTitleWithoutAnySpacesOrBreaks2026',
+        speakers: 'VeryLongUnbrokenSpeakerNameWithoutSpaces2026', room: 'AuditoriumSuperLongUnbrokenRoomIdentifier2026', track: 'Accessibility' }];
+      await render(<Agenda sessions={sessions} defaultSaved={['s1']} />);
+      expect(document.documentElement.scrollWidth).toBeLessThanOrEqual(320);
+    } finally { await page.viewport(900, 700); }
   });
 });

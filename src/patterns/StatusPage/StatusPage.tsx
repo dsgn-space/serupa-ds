@@ -109,7 +109,7 @@ export function StatusPage({ services = demoServices, incidents = demoIncidents,
   const subscribe = (e: React.FormEvent) => {
     e.preventDefault();
     const v = email.trim();
-    const wrong = !v ? 'Enter your email address.' : /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v) ? '' : 'Enter an email address like name@example.com.';
+    const wrong = !v ? 'Enter your email address.' : /^[^\s@]+@[^\s@.]+(\.[^\s@.]+)+$/.test(v) ? '' : 'Enter an email address like name@example.com.';
     setProblem(wrong);
     setDone('');
     if (wrong) { document.getElementById('status-email')?.focus(); return; }

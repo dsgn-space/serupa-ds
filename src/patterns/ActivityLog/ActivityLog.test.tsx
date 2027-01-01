@@ -111,3 +111,19 @@ describe('Patterns/Activity log', () => {
     expect(bodyText()).toContain('١١ events');
   });
 });
+
+test('Load more with a search doesn’t search the whole log again (Gemini 31 Dec)', async () => {
+  const events: ActivityEvent[] = Array.from({ length: 1000 }, (_, i) => ({
+    id: `e-${i}`, time: new Date(Date.UTC(2026, 0, 1) - i * 60000).toISOString(),
+    actor: `User ${i % 50} Pratama`, action: `updated workspace document ${i}`, kind: (['projects', 'members', 'billing', 'security'] as const)[i % 4]!,
+  }));
+  const screen = await render(<SerupaProvider locale="en-US"><ActivityLog events={events} pageSize={20} online /></SerupaProvider>);
+  await userEvent.type(screen.getByRole('searchbox'), 'doc');
+  const lower = String.prototype.toLocaleLowerCase;
+  let calls = 0;
+  String.prototype.toLocaleLowerCase = function (this: string, ...a: []) { if (this.includes('workspace document')) calls++; return lower.apply(this, a); };
+  try {
+    await screen.getByRole('button', { name: /Load more/i }).click();
+    expect(calls).toBe(0);
+  } finally { String.prototype.toLocaleLowerCase = lower; }
+});

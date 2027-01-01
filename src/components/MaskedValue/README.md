@@ -34,7 +34,7 @@ Drawn from the `Revealable` story.
 
 ## How to use
 
-- Keep the least that lets the owner recognize it: the last four of a card or an id, the last three or four of a phone, the first letter of an email, a key's prefix. The Data formats page lists them.
+- Keep the least that lets the owner recognize it: the last four of a card or an id, the last three or four of a phone, the first letter of an email, a key's prefix. The [Data formats](?path=/docs/foundations-data-formats--docs) page lists them.
 - The bullets are always four, whatever the length, so they don't give away how long the value is. Asking to keep more than half keeps nothing.
 - `label` is what the value is, as a noun: "Card number", "Phone". Screen readers hear it with the end kept, and the Show button is named after it.
 - Offer `revealable` only to the person the value belongs to. It hides again when they switch tabs or put the app in the background.

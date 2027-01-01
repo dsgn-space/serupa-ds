@@ -3,6 +3,7 @@ import { describe, expect, test, vi } from 'vitest';
 import { render } from 'vitest-browser-react';
 import { userEvent } from 'vitest/browser';
 import { GiftCard, giftProblems } from './GiftCard';
+import { SerupaProvider } from '../../internal/provider';
 
 const active = () => document.activeElement as HTMLElement;
 const alertText = () => [...document.querySelectorAll('[role="alert"]')].map((e) => e.textContent).join(' ');
@@ -117,4 +118,14 @@ describe('GiftCard: a second press before the first send settles sends nothing',
     await new Promise((r) => setTimeout(r, 50));
     expect(onAdd).toHaveBeenCalledTimes(1);
   });
+});
+
+test('choosing a set amount after Another amount was wrong takes its link out of the summary (Gemini 31 Dec)', async () => {
+  const screen = await render(<SerupaProvider locale="en-US"><GiftCard today={today} /></SerupaProvider>);
+  await screen.getByRole('radio', { name: 'Another amount' }).click();
+  await screen.getByRole('button', { name: 'Add to bag' }).click();
+  await expect.poll(() => [...document.querySelectorAll('a[href="#gift-other"]')].length).toBe(1);
+  await screen.getByRole('radio').first().click();
+  await expect.poll(() => document.getElementById('gift-other')).toBeNull();
+  expect(document.querySelectorAll('a[href="#gift-other"]')).toHaveLength(0);
 });

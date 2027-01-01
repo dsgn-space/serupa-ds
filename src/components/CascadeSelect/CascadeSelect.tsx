@@ -1,5 +1,6 @@
 'use client';
 import * as React from 'react';
+import { ariaName } from '../../internal/ariaOn';
 import { useControlSize } from '../../internal/controlSize';
 import { cn, domId, isInvalid, omit, useMergedRef, useIsoLayoutEffect } from '../../internal/cn';
 import { named } from '../../internal/component';
@@ -188,7 +189,7 @@ function CascadeSelectRender({ ref, ...props }: CascadeSelectProps & React.RefAt
     was.current = open;
     if (!open) return;
     const b = button.current, label = b && b.labels && b.labels[0];
-    setDialogName(props['aria-label'] || (label && label.textContent) || (props.levels && props.levels[0]) || L.cascadePlaceholder);
+    setDialogName(ariaName(props['aria-label']) || (label && label.textContent) || (props.levels && props.levels[0]) || L.cascadePlaceholder);
     const start = value.slice(), c = Math.max(0, start.length - 1);
     setPath(start); setCol(c);
     if (opening) focusCol.current = c;
@@ -229,7 +230,7 @@ function CascadeSelectRender({ ref, ...props }: CascadeSelectProps & React.RefAt
   };
   const onKeyDown = (c: number, list: CascadeOption[]) => (e: React.KeyboardEvent<HTMLElement>) => {
     // With Alt, Ctrl or ⌘ the arrows, Home and End are the browser's or the system's (Alt+← goes back a page).
-    if (isComposing(e) || ((e.altKey || e.ctrlKey || e.metaKey) && e.key !== 'Escape' && e.key !== 'Tab')) return;
+    if (e.defaultPrevented || isComposing(e) || ((e.altKey || e.ctrlKey || e.metaKey) && e.key !== 'Escape' && e.key !== 'Tab')) return;
     const k = e.key, into = rtl() ? 'ArrowLeft' : 'ArrowRight', back = rtl() ? 'ArrowRight' : 'ArrowLeft';
     const enabled = list.map((o, i) => (o.disabled ? -1 : i)).filter((i) => i >= 0);
     const at = list.findIndex((o) => o.value === path[c]);
@@ -246,7 +247,7 @@ function CascadeSelectRender({ ref, ...props }: CascadeSelectProps & React.RefAt
       load(p); setPath(first ? p.concat(first.value) : p); setCol(c + 1); focusCol.current = c + 1;
     };
     if (k === 'ArrowDown') go(enabled.find((i) => i > here) ?? -1);
-    else if (k === 'ArrowUp') go([...enabled].reverse().find((i) => i < at) ?? (at < 0 ? enabled[enabled.length - 1] ?? -1 : -1));
+    else if (k === 'ArrowUp') go([...enabled].reverse().find((i) => i < here) ?? (here < 0 ? enabled[enabled.length - 1] ?? -1 : -1));
     else if (k === 'Home') go(enabled[0] ?? -1);
     else if (k === 'End') go(enabled[enabled.length - 1] ?? -1);
     else if (k === into) {
@@ -263,7 +264,7 @@ function CascadeSelectRender({ ref, ...props }: CascadeSelectProps & React.RefAt
     } else if (k === 'Escape') { e.stopPropagation(); close(true, 'escape'); }
     else if (k === 'Tab') return;
     else if (k.length === 1 && !e.ctrlKey && !e.metaKey && !e.altKey) {
-      go(typeahead(typed.current, k, list.map((o) => (o.disabled ? '' : o.label)), at));
+      go(typeahead(typed.current, k, list.map((o) => (o.disabled ? '' : o.label)), here));
     } else return;
     e.preventDefault();
   };
@@ -291,7 +292,7 @@ function CascadeSelectRender({ ref, ...props }: CascadeSelectProps & React.RefAt
           <div key={c} className="srp-cascade-select__column" data-active={c === Math.min(col, columns.length - 1) ? '' : undefined}>
             <div className="srp-cascade-select__level">
               {c > 0 ? <button type="button" className="srp-cascade-select__back" tabIndex={-1} aria-label={L.cascadeBack}
-                onKeyDown={(e) => { if (e.key === 'Escape' && !isComposing(e)) { e.preventDefault(); e.stopPropagation(); close(true, 'escape'); } }} onClick={() => { setPath(path.slice(0, c)); setCol(c - 1); focusCol.current = c - 1; }}><Icon icon={icons.ChevronLeft} /></button> : null}
+                onKeyDown={(e) => { if (e.key === 'Escape' && !e.defaultPrevented && !isComposing(e) && !e.altKey && !e.ctrlKey && !e.metaKey) { e.preventDefault(); e.stopPropagation(); close(true, 'escape'); } }} onClick={() => { setPath(path.slice(0, c)); setCol(c - 1); focusCol.current = c - 1; }}><Icon icon={icons.ChevronLeft} /></button> : null}
               {/* The level's text alone names the listbox: the Back button beside it isn't part of the name. */}
               <span id={base + '-level-' + c}>{labelFor(c)}</span>
             </div>

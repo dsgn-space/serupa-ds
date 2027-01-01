@@ -119,6 +119,12 @@ try {
   // A theme is its colors: the looks (--look) are gone in 16.0.0, and the option is an error rather than ignored.
   const look = cli('acme', '#0f766e', '--look', 'modern');
   t('--look is no longer an option', look.status === 2 && /unknown option --look/.test(look.stderr), look.stderr.slice(0, 300));
+  // -o onto a folder, or through a file: a sentence and exit 1, no stack trace.
+  fs.writeFileSync(path.join(dir, 'afile'), '');
+  for (const [label, out, word] of [['a folder', 'themes', 'is a folder'], ['a path through a file', 'afile/out.css', 'a file']]) {
+    const r = cli('acme', '#0f766e', '-o', out);
+    t(`-o onto ${label} stops with a sentence, not a stack trace`, r.status === 1 && String(r.stderr).startsWith('serupa-brand: ') && String(r.stderr).includes(word) && !/\n\s+at /.test(String(r.stderr)), `exit ${r.status}: ${String(r.stderr).slice(0, 300)}`);
+  }
   const piped = cli('acme', '#0f766e');
   t('without -o the CSS goes to the standard output', piped.status === 0 && piped.stdout.startsWith('/* acme') && piped.stderr.includes('acme-dark: accent'), piped.stderr.slice(0, 300));
 

@@ -155,7 +155,10 @@ export function Billing({ plan = demoPlan, usage = demoUsage, card = demoCard, p
   const confirm = () => { if (inFlight.current) return; inFlight.current = true; setBusy(true); void cancel().finally(() => { inFlight.current = false; setBusy(false); }); };
   const resume = () => { setCancelled(false); onResume?.(); toast({ title: `Resumed. ${plan.name} renews on ${date(plan.renews)}.`, tone: 'success' }); };
 
-  const full = (used: number, limit: number) => (used >= limit * 0.8 ? ', almost full' : '');
+  // A limit of 0 is no limit to be near: 0 of 0 isn't almost full.
+  const full = (used: number, limit: number) => (limit > 0 && used >= limit * 0.8 ? ', almost full' : '');
+  // Canceling swaps Cancel plan for Resume plan: the dialog gives focus back to Resume plan, not to <body>.
+  const resumeButton = React.useRef<HTMLButtonElement>(null);
 
   return (
     <div className="min-h-screen bg-bg-sunken text-fg">
@@ -185,15 +188,15 @@ export function Billing({ plan = demoPlan, usage = demoUsage, card = demoCard, p
             <section aria-labelledby="billing-plan" className="flex flex-col gap-4">
               <Heading level={2} size="lg" id="billing-plan">Plan</Heading>
               <Card className="flex flex-row flex-wrap items-start justify-between gap-4">
-                <div className="flex flex-col gap-1">
-                  <p className="m-0 text-lg font-semibold">{plan.name}{cancelled ? <Badge tone="warning" className="ms-2">Canceled</Badge> : null}</p>
+                <div className="flex min-w-0 flex-col gap-1">
+                  <p className="m-0 text-lg font-semibold wrap-anywhere">{plan.name}{cancelled ? <Badge tone="warning" className="ms-2">Canceled</Badge> : null}</p>
                   <p className="m-0">{price} a {plan.interval}</p>
                   <p className="m-0 text-fg-secondary">
                     {cancelled ? `Active until ${date(plan.renews)}, then it stops. Nothing is deleted.` : `Renews on ${date(plan.renews)} for ${price}.`}
                   </p>
                 </div>
                 <div className="flex flex-wrap gap-2">
-                  {cancelled ? <Button onClick={resume}>Resume plan</Button> : <>
+                  {cancelled ? <Button ref={resumeButton} onClick={resume}>Resume plan</Button> : <>
                     <Button href={changePlanHref} variant="outline">Change plan</Button>
                     <Button variant="ghost" onClick={() => ask(true)}>Cancel plan</Button>
                   </>}
@@ -214,8 +217,8 @@ export function Billing({ plan = demoPlan, usage = demoUsage, card = demoCard, p
             <section aria-labelledby="billing-card" className="flex flex-col gap-4">
               <Heading level={2} size="lg" id="billing-card">Payment method</Heading>
               <Card className="flex flex-row flex-wrap items-center justify-between gap-3">
-                <div className="flex flex-col gap-1">
-                  {method ? <p className="m-0">
+                <div className="flex min-w-0 flex-col gap-1">
+                  {method ? <p className="m-0 wrap-anywhere">
                     {methodText(method)}{method.kind === 'card' ? `, expires ${date(method.expires)}` : ''}
                     {runsOut ? <Badge tone="warning" className="ms-2">Expires soon</Badge> : null}
                   </p> : <p className="m-0">No payment method yet.</p>}
@@ -250,7 +253,7 @@ export function Billing({ plan = demoPlan, usage = demoUsage, card = demoCard, p
             </section>
           </>}
 
-          <Dialog alert open={asking} onOpenChange={ask} title={`Cancel ${plan.name}?`}
+          <Dialog alert open={asking} onOpenChange={ask} finalFocus={resumeButton} title={`Cancel ${plan.name}?`}
             description={`${plan.name} stays active until ${date(plan.renews)}, and you won’t be charged again. After that, the workspace moves to the Free plan. Nothing is deleted, and you can resume any time before then.`}>
             <div className="flex flex-col gap-4">
               {failed ? <Alert tone="danger">Couldn’t cancel {plan.name}. Try again.</Alert> : null}

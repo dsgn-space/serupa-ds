@@ -16,6 +16,7 @@
 // --json prints the same answer as JSON. A name it doesn't know prints the closest matches and exits 1.
 import fs from 'node:fs';
 import { fileURLToPath } from 'node:url';
+import { run } from './lib/fileProblem.mjs';
 
 const USAGE = 'usage: serupa-docs [<Component> [<section>] | <topic> | topics | search <words...>] [--json]';
 const lower = (s) => s.toLowerCase();
@@ -103,8 +104,9 @@ export function answer(data, argv) {
   if (!args.length) return out(index(data), data.components.map(({ guide: _, ...c }) => c));
   if (lower(args[0]) === 'topics') return out(data.topics.map((t) => `${t.name}\n`).join('') + '\nnpx serupa-docs <topic> prints one (its first word is enough).\n', data.topics.map((t) => t.name));
   if (lower(args[0]) === 'search') {
-    const hits = search(data, args.slice(1));
-    if (!args.slice(1).length) return { code: 2, stderr: `serupa-docs: search needs words\n${USAGE}\n` };
+    const words = args.slice(1).filter((w) => w.trim());   // "" and "   " are no words
+    const hits = search(data, words);
+    if (!words.length) return { code: 2, stderr: `serupa-docs: search needs words\n${USAGE}\n` };
     return out(hits.length ? hits.slice(0, 25).map((h) => `${h.kind.padEnd(9)} ${h.name}: ${h.about}`).join('\n') + '\n' : 'Nothing matches every word. Try fewer.\n', hits);
   }
   const { component, topic } = find(data, args[0]);
@@ -116,6 +118,7 @@ export function answer(data, argv) {
     const titles = sections(component.guide).map((s) => s.title);
     return { code: 1, stderr: `serupa-docs: ${component.name}'s guide has no section "${args.slice(1).join(' ')}". It has: ${titles.join(', ')}\n` };
   }
+  if (topic) return { code: 1, stderr: `serupa-docs: ${topic.name} is a topic, and a topic has no sections: npx serupa-docs ${args[0]} prints it whole.\n` };
   // A misspelt name first (Buton: Button), then what mentions the word.
   const typo = data.components.filter((c) => distance(lower(args[0]), lower(c.name)) <= 2).map((c) => c.name);
   const near = [...new Set([...typo, ...search(data, [args[0]]).map((h) => h.name)])].slice(0, 5);
@@ -124,14 +127,18 @@ export function answer(data, argv) {
 
 function main(argv) {
   if (argv.includes('-h') || argv.includes('--help')) { console.log(USAGE); return 0; }
-  const unknown = argv.find((a) => a.startsWith('-') && a !== '--json');
+  // After --, every word is a word; after search, so is one that starts with a dash (a token: --bg-sunken).
+  const end = argv.indexOf('--');
+  const head = end < 0 ? argv : argv.slice(0, end), words = end < 0 ? [] : argv.slice(end + 1);
+  const searching = (head.find((a) => a !== '--json') ?? '').toLowerCase() === 'search';
+  const unknown = searching ? undefined : head.find((a) => a.startsWith('-') && a !== '--json');
   if (unknown) { console.error(`serupa-docs: unknown option ${unknown}\n${USAGE}`); return 2; }
   const file = fileURLToPath(new URL('../dist/docs.json', import.meta.url));
   if (!fs.existsSync(file)) { console.error('serupa-docs: dist/docs.json is missing. Install a release (it comes built), or run npm run build in the repository.'); return 1; }
-  const r = answer(JSON.parse(fs.readFileSync(file, 'utf8')), argv);
+  const r = answer(JSON.parse(fs.readFileSync(file, 'utf8')), [...head, ...words]);
   if (r.stdout) process.stdout.write(r.stdout);
   if (r.stderr) process.stderr.write(r.stderr);
   return r.code;
 }
 
-if (process.argv[1] && fs.realpathSync(process.argv[1]) === fileURLToPath(import.meta.url)) process.exitCode = main(process.argv.slice(2));
+if (process.argv[1] && fs.realpathSync(process.argv[1]) === fileURLToPath(import.meta.url)) process.exitCode = await run('serupa-docs', main, process.argv.slice(2));

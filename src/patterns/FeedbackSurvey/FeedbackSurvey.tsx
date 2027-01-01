@@ -72,7 +72,7 @@ export function surveyProblems(a: SurveyAnswers): Partial<Record<'rating' | 'ema
   if (!a.rating) out.rating = 'Choose a rating from 1 to 5 stars.';
   if (a.contact) {
     if (!a.email.trim()) out.email = 'Enter your email address, or untick “You may write back to me”.';
-    else if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(a.email.trim())) out.email = 'Enter an email address like name@example.com.';
+    else if (!/^[^\s@]+@[^\s@.]+(\.[^\s@.]+)+$/.test(a.email.trim())) out.email = 'Enter an email address like name@example.com.';
   }
   return out;
 }

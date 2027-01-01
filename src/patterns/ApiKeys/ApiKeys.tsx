@@ -212,7 +212,7 @@ export function ApiKeys({ keys = demo, onCreate, onRevoke, loading = false, load
         <Stack gap={6}>
           <OfflineBanner online={online} placement="inline">These are the keys loaded before you went offline. Creating or revoking one needs a connection.</OfflineBanner>
           <PageHeader title="API keys" description="Keys let your scripts and tools use this workspace. Keep each one secret, like a password."
-            primary={loadFailed ? undefined : { label: 'Create key', onSelect: () => openCreate(true) }} />
+            primary={loading || loadFailed ? undefined : { label: 'Create key', onSelect: () => openCreate(true) }} />
 
           {loadFailed ? <EmptyLoadFailed title="Couldn’t load your API keys" onRetry={onRetry} headingLevel={2} /> : (
             <Card className="flex flex-col gap-4">

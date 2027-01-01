@@ -589,3 +589,12 @@ describe('Patterns/Checkout (hunt r3)', () => {
     expect([order.total, order.promo?.code]).toEqual([9000, 'WELCOME10']);
   });
 });
+
+test('Apply with no promo code moves focus to the code, which reads its error out (Gemini 31 Dec)', async () => {
+  const screen = await render(<SerupaProvider locale="en-US"><Checkout initial={filled} startAtReview /></SerupaProvider>);
+  await screen.getByRole('button', { name: 'Add promo code' }).click();
+  await screen.getByRole('button', { name: 'Apply' }).click();
+  const input = screen.getByRole('textbox', { name: 'Promo code' });
+  await expect.element(input).toHaveAttribute('aria-invalid', 'true');
+  expect(document.activeElement).toBe(input.element());
+});

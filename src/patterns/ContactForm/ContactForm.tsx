@@ -64,16 +64,19 @@ const blank: ContactMessage = { name: '', email: '', topic: '', order: '', messa
 const FIELDS = ['name', 'email', 'topic', 'order', 'message'] as const;
 type Problems = Partial<Record<(typeof FIELDS)[number], string>>;
 
+/** Characters as people see them, as the Textarea counts them: an emoji is one, not two. */
+const seen = (s: string) => [...new Intl.Segmenter().segment(s)].length;
+
 /** What's wrong with the message, by field, in the order of the form, or {} when it can be sent. */
 export function contactProblems(m: ContactMessage): Problems {
   const out: Problems = {};
   if (!m.name.trim()) out.name = 'Enter your name.';
   if (!m.email.trim()) out.email = 'Enter your email address, so we can reply.';
-  else if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(m.email.trim())) out.email = 'Enter an email address like name@example.com.';
+  else if (!/^[^\s@]+@[^\s@.]+(\.[^\s@.]+)+$/.test(m.email.trim())) out.email = 'Enter an email address like name@example.com.';
   if (!m.topic) out.topic = 'Choose what it’s about.';
   if (aboutOrder(m.topic) && m.order.trim() && !/^[A-Z]-?\d{4,}$/i.test(m.order.trim())) out.order = 'Enter the order number as it is on your receipt, like A-10432.';
-  if (m.message.trim().length < 10) out.message = m.message.trim() ? 'Tell us a little more: at least 10 characters.' : 'Enter your message.';
-  else if (m.message.length > LIMIT) out.message = `Shorten your message to ${LIMIT} characters.`;
+  if (seen(m.message.trim()) < 10) out.message = m.message.trim() ? 'Tell us a little more: at least 10 characters.' : 'Enter your message.';
+  else if (seen(m.message) > LIMIT) out.message = `Shorten your message to ${LIMIT} characters.`;
   return out;
 }
 
@@ -85,10 +88,11 @@ export function ContactForm({ onSend, replyTime = 'within 2 working days', onlin
   const [busy, setBusy] = React.useState(false);
   const inFlight = React.useRef(false);
   const [failed, setFailed] = React.useState(false);
-  const [sent, setSent] = React.useState<{ reference: string; email: string } | null>(null);
+  const [sent, setSent] = React.useState<{ reference: string; email: string; copy: boolean } | null>(null);
   const answer = React.useRef<HTMLHeadingElement>(null);
   const edit = (patch: Partial<ContactMessage>) => { setM((now) => ({ ...now, ...patch })); setFailed(false); };
-  const errors: ErrorSummaryItem[] = FIELDS.filter((f) => problems[f]).map((f) => ({ field: `contact-${f}`, message: problems[f] }));
+  // The order number's problem goes when the topic is no longer about an order, and its field with it.
+  const errors: ErrorSummaryItem[] = FIELDS.filter((f) => problems[f] && (f !== 'order' || aboutOrder(m.topic))).map((f) => ({ field: `contact-${f}`, message: problems[f] }));
 
   const send = (e: React.FormEvent) => {
     e.preventDefault();
@@ -101,7 +105,7 @@ export function ContactForm({ onSend, replyTime = 'within 2 working days', onlin
     if (inFlight.current) return;   // a second press before the button shows it's busy sends nothing
     inFlight.current = true;
     setBusy(true);
-    void Promise.resolve().then(() => onSend?.(out)).then((ref) => setSent({ reference: typeof ref === 'string' ? ref : '', email: out.email }), () => setFailed(true))
+    void Promise.resolve().then(() => onSend?.(out)).then((ref) => setSent({ reference: typeof ref === 'string' ? ref : '', email: out.email, copy: out.copy }), () => setFailed(true))
       .finally(() => { inFlight.current = false; setBusy(false); });
   };
   React.useEffect(() => { if (sent) answer.current?.focus(); }, [sent]);
@@ -121,8 +125,8 @@ export function ContactForm({ onSend, replyTime = 'within 2 working days', onlin
             {sent ? (
               <section aria-labelledby="sent" className="flex flex-col items-start gap-3">
                 <h2 id="sent" ref={answer} tabIndex={-1} className="m-0 text-2xl font-semibold outline-none">Message sent</h2>
-                <p className="m-0">We’ll reply to {sent.email} {replyTime}.{m.copy ? ' A copy of your message is on its way there too.' : ''}</p>
-                {sent.reference ? <p className="m-0">Your reference is <strong>{sent.reference}</strong>. Give it if you write again about this.</p> : null}
+                <p className="m-0 max-w-full wrap-anywhere">We’ll reply to {sent.email} {replyTime}.{sent.copy ? ' A copy of your message is on its way there too.' : ''}</p>
+                {sent.reference ? <p className="m-0 max-w-full wrap-anywhere">Your reference is <strong>{sent.reference}</strong>. Give it if you write again about this.</p> : null}
                 <Link href="#help">Back to the help center</Link>
               </section>
             ) : (

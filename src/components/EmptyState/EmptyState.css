@@ -5,7 +5,7 @@
    text-sm line of underlined link buttons under the description.
    --------------------------------------------------------------- */
 @layer srp.components {
-.srp-empty-state { box-sizing: border-box; display: flex; flex-direction: column; align-items: center; gap: var(--empty-state-gap, var(--spacing-4)); padding: var(--empty-state-padding, var(--spacing-12)); text-align: center; font-family: var(--font-sans); }
+.srp-empty-state { box-sizing: border-box; display: flex; flex-direction: column; align-items: center; gap: var(--empty-state-gap, var(--spacing-4)); padding: var(--empty-state-padding, var(--spacing-12)); padding-inline: min(var(--empty-state-padding, var(--spacing-12)), 8vw); text-align: center; font-family: var(--font-sans); }   /* at most 8% of the screen each side: zoomed 200% on a phone, 96px a side left 96px for the words */
 .srp-empty-state--sm { padding: var(--empty-state-padding-sm, var(--spacing-6)); }
 .srp-empty-state--dashed { border: var(--empty-state-border-width, var(--border-width-1)) dashed var(--empty-state-border, var(--separator)); border-radius: var(--empty-state-radius, var(--radius-surface)); }
 .srp-empty-state__icon { display: inline-flex; align-items: center; justify-content: center; flex-shrink: 0; width: var(--empty-state-icon-box, var(--spacing-12)); height: var(--empty-state-icon-box, var(--spacing-12)); border-radius: var(--rounded-full); background: var(--empty-state-icon-bg, var(--fill-secondary)); color: var(--empty-state-icon-color, var(--fg-tertiary)); }
@@ -18,7 +18,7 @@
 .srp-empty-state--sm .srp-empty-state__title { font-size: var(--text-sm); line-height: var(--text-sm--line-height); }
 .srp-empty-state__description { margin: var(--spacing-0); color: var(--empty-state-description-color, var(--fg-secondary)); font-size: var(--empty-state-description-size, var(--text-sm)); line-height: var(--text-sm--line-height); }
 .srp-empty-state__suggestions { display: flex; flex-wrap: wrap; justify-content: center; align-items: baseline; column-gap: var(--spacing-2); row-gap: var(--spacing-1); margin: var(--spacing-0); color: var(--empty-state-description-color, var(--fg-secondary)); font-size: var(--text-sm); line-height: var(--text-sm--line-height); }
-.srp-empty-state__suggestions .srp-empty-state__suggestion { min-inline-size: auto; white-space: normal; overflow-wrap: break-word; text-align: center; max-inline-size: var(--sizing-full); height: auto; min-height: var(--spacing-6); padding-block: var(--spacing-0); padding-inline: var(--spacing-0); font-size: inherit; line-height: inherit; text-decoration: underline; }
+.srp-empty-state__suggestions .srp-empty-state__suggestion { min-inline-size: var(--spacing-0); white-space: normal; overflow-wrap: anywhere; text-align: center; max-inline-size: var(--sizing-full); height: auto; min-height: var(--spacing-6); padding-block: var(--spacing-0); padding-inline: var(--spacing-0); font-size: inherit; line-height: inherit; text-decoration: underline; }
 strong.srp-empty-state__suggestion { color: var(--empty-state-title-color, var(--fg)); font-weight: var(--font-semibold); text-decoration: none; }
 .srp-empty-state__actions { display: flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: var(--spacing-2); max-inline-size: var(--sizing-full); }
 /* A long label wraps onto more lines rather than widening the whole state past a narrow screen (GR71): the

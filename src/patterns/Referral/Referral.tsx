@@ -68,7 +68,7 @@ const STATE: Record<ReferralState, { label: string; tone: BadgeTone }> = {
   joined: { label: 'Joined', tone: 'info' },
   rewarded: { label: 'Earned you', tone: 'success' },
 };
-const EMAIL = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+const EMAIL = /^[^\s@]+@[^\s@.]+(\.[^\s@.]+)+$/;
 
 /** The addresses in text, split at commas, semicolons, spaces and new lines, lowercased, once each. */
 export const addressesIn = (text: string): string[] => [...new Set(text.split(/[\s,;]+/).map((e) => e.trim().toLowerCase()).filter(Boolean))];
