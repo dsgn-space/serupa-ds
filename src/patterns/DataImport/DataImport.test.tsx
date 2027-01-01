@@ -252,8 +252,8 @@ describe('DataImport: another file, an unreadable one, a stale failure (Gemini 1
     await expect.poll(() => active().textContent).toBe('Match columns');
     await userEvent.click(page.getByRole('button', { name: 'Check rows' }));
     await expect.poll(() => active().textContent).toBe('Check rows');
-    const skipBox = page.getByRole('checkbox', { name: digits('Skip the 2 rows with problems') }).element() as HTMLInputElement;
-    expect(skipBox.checked).toBe(false);
+    // Waits for the new file's rows to be checked: .element() alone reads the page before they are.
+    await expect.element(page.getByRole('checkbox', { name: digits('Skip the 2 rows with problems') })).not.toBeChecked();
     await userEvent.click(page.getByRole('button', { name: digits('Import 1 customer') }));
     expect(onImport).not.toHaveBeenCalled();
   });
