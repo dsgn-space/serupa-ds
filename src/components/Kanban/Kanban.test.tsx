@@ -683,6 +683,39 @@ describe('Kanban: cards glide', () => {
     });
   });
 
+  test('let go of over its slot, it lands and no other card moves: none jumps up as it is let go of, or down as it lands', async () => {
+    await withMotion(async () => {
+      await render(<Board />);
+      const h = handle('Alpha').element().getBoundingClientRect(), b = li('b').getBoundingClientRect();
+      const x = h.x + 14, y = b.bottom - 2;
+      handle('Alpha').element().dispatchEvent(point('pointerdown', h.x + 4, h.y + 4));
+      window.dispatchEvent(point('pointermove', x, h.y + 4));
+      window.dispatchEvent(point('pointermove', x, y));
+      await expect.poll(() => names()[0]).toBe('To do: bac');
+      await settled();
+      const others = () => ['b', 'c'].map((k) => place(k)[1]), stood = others();
+      const glides = starts('translate');
+      window.dispatchEvent(point('pointerup', x, y));
+      await expect.poll(() => li('a').hasAttribute('data-flying')).toBe(true);
+      expect(others()).toEqual(stood);
+      await expect.poll(() => li('a').hasAttribute('data-lifted')).toBe(false);
+      expect(others()).toEqual(stood);
+      await settled();
+      glides.stop();
+      expect([glides.seen, others()]).toEqual([{}, stood]);
+
+      // Sent to another column from the keyboard, only the cards it makes room for move, once each.
+      const again: string[] = [], run = (e: TransitionEvent) => { if (e.propertyName === 'translate') again.push((e.target as HTMLElement).dataset.key!); };
+      document.addEventListener('transitionrun', run, true);
+      handle('Alpha').element().focus();
+      await userEvent.keyboard(' {ArrowRight}');
+      await expect.poll(() => [names()[1]!.includes('a'), li('a').hasAttribute('data-lifted')]).toEqual([true, false]);
+      await settled();
+      document.removeEventListener('transitionrun', run, true);
+      expect(again.length).toBe(new Set(again).size);
+    });
+  });
+
   test('sent on before it lands, it goes on from where it shows; Escape flies it back; with reduced motion nothing flies', async () => {
     await withMotion(async () => {
       await render(<Board />);

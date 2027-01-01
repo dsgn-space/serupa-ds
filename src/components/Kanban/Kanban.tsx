@@ -383,14 +383,6 @@ function KanbanRender({ ref, ...props }: KanbanProps<unknown> & React.RefAttribu
   // every render: a render moves the cards; outside a drag it only clears a transform left behind.
   useIsoLayoutEffect(() => { follow(); });
 
-  // The other cards of each column glide to their new places while a card moves, and as it lands.
-  const gliding = React.useRef(false);
-  // every render: nothing is read unless a card is moving, or has just been put down.
-  useIsoLayoutEffect(() => {
-    const on = !!drag || flying != null;
-    if (on || gliding.current) lists().forEach((l) => glide(l, drag && drag.pointer ? String(drag.key) : flying != null ? String(flying) : null));
-    gliding.current = on;
-  });
   // The flying card, from where it showed to its slot. The board draws it again only when it's there: the slot goes, and the card is
   // back in its column.
   const landed = React.useRef<HTMLElement | null>(null);
@@ -414,6 +406,16 @@ function KanbanRender({ ref, ...props }: KanbanProps<unknown> & React.RefAttribu
     // Over when its transition is (at once when it has none), unless it was sent on somewhere else meanwhile.
     const runs = li.getAnimations();
     void Promise.allSettled(runs.map((a) => a.finished)).then(() => { if (li.isConnected && landed.current === li && !li.getAnimations().some((a) => a.playState === 'running' && !runs.includes(a))) setFlying(null); });
+  });
+
+  // The other cards of each column glide to their new places while a card moves, and as it lands. After the flight, which
+  // takes the card out of its column: counted there beside its slot, it pushed every card below it a place down.
+  const gliding = React.useRef(false);
+  // every render: nothing is read unless a card is moving, or has just been put down.
+  useIsoLayoutEffect(() => {
+    const on = !!drag || flying != null;
+    if (on || gliding.current) lists().forEach((l) => glide(l, drag && drag.pointer ? String(drag.key) : flying != null ? String(flying) : null));
+    gliding.current = on;
   });
 
   const api = useLatest<KanbanCardApi>({
