@@ -1,0 +1,36 @@
+import { Meta, Canvas, Stories as Examples } from '@storybook/addon-docs/blocks';
+import * as Stories from './RepaymentSchedule.stories';
+
+<Meta of={Stories} />
+
+# Repayment schedule
+
+What's owed as a run of months that gets shorter, down to the day it's all paid.
+
+<Canvas of={Stories.Default} />
+
+## When to use it
+
+- People pay back a loan, several plans or a fixed bill.
+
+## When not to use it
+
+- Not for a payment that was missed: that's the [Late payment pattern](?path=/docs/patterns-late-payment--docs).
+- Not for a subscription that goes on: that's the [Billing pattern](?path=/docs/patterns-billing--docs).
+
+<Examples title="Examples" includePrimary={false} />
+
+## What each part is for
+
+- **The heading is the next payment**: how much, and which day.
+- **The bars are the months left**, each block one payment. Press one to see what it's made of. It's a button with the month and its total as its name (4.1.2, 1.4.1).
+- **The day it's done** is the heading above them, so there's an end in sight.
+- **Pay it off** says what it takes today and what paying early saves, before anything is pressed.
+- **Every payment is confirmed** with the amount and the bank account (3.3.4).
+- **After a payment** focus goes to the heading, which has the next one, and a message says what was paid (2.4.3, 4.1.3).
+
+## What stays your app's job
+
+- **Taking the money.** `onPay` gets the plan and the amount. Reject its promise when it fails, and the dialog says nothing was paid.
+- **The plans.** Pass `plans` from your own records, on a new `key` when they change.
+- **Your rules on paying early.** They're one function, `payOff`, in `payPlans.ts`.
