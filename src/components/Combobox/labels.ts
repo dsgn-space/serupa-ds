@@ -12,8 +12,6 @@ export interface ComboboxLabels {
   resultsCount: (count: number, formatted: string) => string;
   /** Combobox chevron button. */
   showOptions: string;
-  /** Combobox × button, with the field's label when it has one ("Clear Country"). */
-  clearValue: (label: string) => string;
   /** Combobox with onCreate: the row at the end of the list that adds the typed text as an option. */
   createOption: (text: string) => string;
   /** Combobox with limit: under the list when more options match than it shows. `formatted` as in resultsCount. */
@@ -29,7 +27,6 @@ export const en: ComboboxLabels = {
   noResults: 'No results. Try other words.',
   resultsCount: (count, formatted = String(count)) => formatted + (count === 1 ? ' result' : ' results'),
   showOptions: 'Show options',
-  clearValue: (label) => label ? 'Clear ' + label : 'Clear',
   createOption: (text) => 'Add \u201c' + text + '\u201d',
   moreResults: (count, formatted = String(count)) => '+' + formatted + ' more, keep typing',
   valueAdded: (label) => label + ' added',
@@ -41,7 +38,6 @@ export const id: ComboboxLabels = {
   noResults: 'Tidak ada hasil. Coba kata lain.',
   resultsCount: (count, formatted = String(count)) => formatted + ' hasil',
   showOptions: 'Tampilkan pilihan',
-  clearValue: (label) => label ? 'Hapus ' + label : 'Hapus',
   createOption: (text) => 'Tambahkan \u201c' + text + '\u201d',
   moreResults: (count, formatted = String(count)) => '+' + formatted + ' lagi, terus ketik',
   valueAdded: (label) => label + ' ditambahkan',

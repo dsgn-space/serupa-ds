@@ -50,6 +50,7 @@ Drawn from the `WithIcon` story.
 - Order options the way people expect: alphabetically, by frequency, or in their natural order (sizes, dates).
 - Pick a sensible default when there is one; use a placeholder only when no default makes sense.
 - Match its size to the inputs and buttons beside it.
+- Set `clearable` when no choice is a valid answer. Give it a `placeholder` that says what nothing means ("Any role"), since that's what it goes back to.
 
 ### States
 
@@ -90,7 +91,7 @@ Drawn from the `WithIcon` story.
 
 | Key | Does |
 | --- | --- |
-| Tab | To the select |
+| Tab | To the select, then to the × of a `clearable` one |
 | ↑ ↓ | The previous or next option (on macOS, and where the list is styled, opens the list; then moves through it) |
 | Alt+↓, Space | Opens the list |
 | Enter | In an open list, picks the option and closes it |
@@ -102,6 +103,7 @@ Drawn from the `WithIcon` story.
 | Prop | Type | Default | What it does |
 | --- | --- | --- | --- |
 | `id` | string | none | Goes to the native `<select>` (not the wrapper), so a `<label htmlFor>` or a Field can point at it. |
+| `clearable` | boolean | `false` | A × that goes back to the placeholder once an option is picked; `onChange` gets the value `""`. Not while it's disabled or read-only. |
 | `size` | `'sm'` \| `'md'` \| `'lg'` | a `SerupaProvider`'s, or `'md'` | 24px with `text-xs`, 32px with `text-sm`, 44px with `text-base`, like Input |
 | `options` | array | | Strings (value and label), `{ value, label, disabled }`, or groups `{ label, options, disabled }`. `<option>` and `<optgroup>` children come after them |
 | `placeholder` | string | | A first, empty option shown in the placeholder color until something is picked. It can't be picked back. An uncontrolled Select starts on it |

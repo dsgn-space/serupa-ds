@@ -112,6 +112,9 @@ export const LongValue: Story = {
 };
 
 // Do and don't, drawn on the guide's page beside each rule (the README's "### Do and don't").
+/** A field people can leave empty. The × clears it and puts focus back in the field. Empty, disabled and read-only fields have none. */
+export const Clearable: Story = { args: { 'aria-label': 'Nickname', clearable: true, defaultValue: 'Rani' } };
+
 /** Do: a width that fits what goes in, so the field says how much to type. */
 export const DoFitWidth: Story = {
   name: 'Do: a width that fits',

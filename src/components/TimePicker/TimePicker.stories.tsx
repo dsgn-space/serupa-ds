@@ -44,6 +44,9 @@ export const OverflowNarrow: Story = {
 };
 
 // Do and don't, drawn on the guide's page beside each rule (the README's "### Do and don't").
+/** A time people can leave empty. The × clears it and puts focus back in the field. Empty, disabled and read-only fields have none. */
+export const Clearable: Story = { args: { clearable: true, defaultValue: '10:00' } };
+
 /** Do: a label that says which time it is. */
 export const DoSayWhichTime: Story = { name: 'Do: say which time it is', render: () => <Field label="Start time"><TimePicker /></Field> };
 /** Don't: "Time", which doesn't say whether it's the start, the end or a reminder. */

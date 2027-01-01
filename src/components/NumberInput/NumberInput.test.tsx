@@ -761,3 +761,29 @@ describe('NumberInput: Gemini, 25 December, AUD-005', () => {
     } finally { add.mockRestore(); remove.mockRestore(); }
   });
 });
+
+describe('NumberInput: steppers="split"', () => {
+  test('− is before the number and + after it, the number is in the middle, and both step it', async () => {
+    await render(<div style={{ width: '160px' }}><NumberInput aria-label="Quantity" steppers="split" startIcon="add" min={1} max={3} defaultValue={2} /></div>);
+    const box = document.querySelector('.srp-number-input')!, [minus, plus] = [...box.querySelectorAll('button')] as [HTMLButtonElement, HTMLButtonElement];
+    const field = box.querySelector('input')!, b = box.getBoundingClientRect(), m = minus.getBoundingClientRect(), p = plus.getBoundingClientRect();
+    expect([minus.getAttribute('aria-label'), plus.getAttribute('aria-label')]).toEqual(['Decrease', 'Increase']);
+    expect(m.right).toBeLessThanOrEqual(box.querySelector('.srp-input__icon')!.getBoundingClientRect().left);
+    expect(p.left).toBeGreaterThanOrEqual(field.getBoundingClientRect().right);
+    expect(m.left - b.left).toBeCloseTo(b.right - p.right, 0);
+    expect(css(field).textAlign).toBe('center');
+    await userEvent.click(plus);
+    expect(field.value).toBe('3');
+    expect(plus.disabled).toBe(true);
+    await userEvent.click(minus);
+    await userEvent.click(minus);
+    expect(field.value).toBe('1');
+    expect(minus.disabled).toBe(true);
+  });
+
+  test('right to left, − is on the right', async () => {
+    await render(<div dir="rtl"><NumberInput aria-label="Quantity" steppers="split" defaultValue={2} /></div>);
+    const [minus, plus] = [...document.querySelectorAll('.srp-number-input button')];
+    expect(minus!.getBoundingClientRect().left).toBeGreaterThan(plus!.getBoundingClientRect().right);
+  });
+});

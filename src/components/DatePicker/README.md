@@ -41,6 +41,7 @@ Drawn from the `WithValue` story.
 - Use `name` in a plain form: it sends `yyyy-mm-dd`, whatever the display format.
 - Keep a day from an API or database as the plain `"yyyy-mm-dd"` string and pass it as is: `value="2026-10-24"`, and store `iso` from `onValueChange`. `new Date("2026-10-24")` is UTC midnight, which is 23 October anywhere west of Greenwich; DatePicker warns once in the console when it's given such a Date there.
 - Match the `size` of the other fields in the same form.
+- Set `clearable` when no date is a valid answer, such as an optional end date or a filter.
 
 ### Date and time
 
@@ -124,6 +125,7 @@ For "when" (a meeting, a scheduled post, a delivery slot), pair DatePicker with 
 | `weekStartsOn` | `0`–`6` | the locale's | |
 | `weekNumbers` | boolean | `false` | Week numbers before the days, as Calendar's `weekNumbers` |
 | `calendar` | as Calendar's | `'gregory'` | The calendar system the popup's months follow (`'persian'`, `'islamic-umalqura'`, `'buddhist'` and more, as in Calendar). The typed date stays Gregorian, so what people type reads back as the same day. |
+| `clearable` | `boolean` | `false` | A × that clears the date and puts focus in the field; `onValueChange` gets `null`. Not while it's disabled or read-only. |
 | `size` | `'sm' \| 'md' \| 'lg'` | a `SerupaProvider`'s, or `'md'` | Like Input. |
 | `invalid` | `boolean` | `false` | Like Input. |
 | `name` | `string` | | Adds a hidden input that sends `yyyy-mm-dd`. With `form`, the hidden input belongs to that form too. |

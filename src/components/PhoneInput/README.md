@@ -50,6 +50,7 @@ Drawn from the `ByArea` story.
 - A trunk prefix typed at the start (the `0` of `0812…`) is dropped, since the calling code replaces it. So is a calling code typed without `+` ("62 812…" with Indonesia picked), once the number is too long to be a national one.
 - A `+` code PhoneInput doesn't know warns once in the console; its digits are read as a number in the picked country.
 - A press on the box past the number field focuses the field with the caret at the end, as the text cursor over the box promises; a press on the country menu opens its list.
+- Set `clearable` when no number is a valid answer, such as an optional second phone.
 
 ### States
 
@@ -112,6 +113,7 @@ Every calling code in the world: 244 countries and territories, one row each in 
 | `countries` | `Array<string \| PhoneCountry>` | every country | The countries in the menu, as ISO codes or your own rows, sorted by name |
 | `countryLabel` | string | `"Country"` | The menu's name |
 | `name` | string | none | Submits the E.164 number in a hidden input. With `form`, the hidden input belongs to that form too |
+| `clearable` | boolean | `false` | A × that empties the number and puts focus in it; the country stays. Not while it's disabled or read-only. |
 | `size` | `'sm'` \| `'md'` \| `'lg'` | a `SerupaProvider`'s, or `'md'` | 24, 32 or 44px, like Input |
 | `invalid` | boolean | `false` | A danger border and `aria-invalid` |
 

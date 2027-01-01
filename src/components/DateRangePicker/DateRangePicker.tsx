@@ -25,6 +25,7 @@ import { PresetList, rangePresets, type PresetItem } from '../../internal/datePr
 import { useControllable } from '../../internal/controllable';
 import { useOpenState, type OpenChangeDetails, type OpenChangeReason } from '../../internal/openChange';
 import { latePart } from '../../internal/latePart';
+import { ClearButton } from '../../internal/clearButton';
 // This component's words and the ones it shares with DatePicker, Calendar (the presets' "Today" and their name) and
 // RangeCalendar ("Selected range").
 // The months show only in the popup, so RangeCalendar is a chunk of its own (ADR-0027): a form whose ranges are only
@@ -90,6 +91,8 @@ export interface DateRangePickerProps extends Omit<React.HTMLAttributes<HTMLSpan
   endName?: string | undefined;
   /** The id of a form to submit and reset with, when it isn't inside one, as the form attribute of an input. */
   form?: string | undefined;
+  /** Shows a × that empties the field (both ends) once a date is in it, and puts focus in the start. Not while it's disabled or read-only. Default: false. */
+  clearable?: boolean | undefined;
   /** The calendar button's name. Default: "Choose dates". */
   buttonLabel?: string | undefined;
   /** Months shown side by side in the popup: 1 or 2 (default). A screen under 640px shows one either way. */
@@ -114,7 +117,7 @@ function DateRangePickerRender({ ref, ...props }: DateRangePickerProps & React.R
   // ("Stay") goes on the group, as Rating's and TransferList's does, so it isn't lost.
   const fieldLabel = useFieldLabel(props.id);
   const sds = useSettings(words);
-  const { value: _v, defaultValue: _d, onValueChange, open: _o, defaultOpen: _do, onOpenChange, onInvalidInput, min: minIn, max: maxIn, isDateDisabled, locale: localeProp, calendar, weekStartsOn, weekNumbers, size: _s, invalid: _i, disabled, readOnly, required: requiredProp, id, startLabel, endLabel, startName, endName, form, buttonLabel, months: _m, presets: presetsProp, autoFocus, className, ...rest } = props;
+  const { value: _v, defaultValue: _d, onValueChange, open: _o, defaultOpen: _do, onOpenChange, onInvalidInput, min: minIn, max: maxIn, isDateDisabled, locale: localeProp, calendar, weekStartsOn, weekNumbers, size: _s, invalid: _i, disabled, readOnly, required: requiredProp, id, startLabel, endLabel, startName, endName, form, clearable, buttonLabel, months: _m, presets: presetsProp, autoFocus, className, ...rest } = props;
   // lang: the fields' dates are written in the locale prop's format, so read in its voice when it differs (F13), as
   // DatePicker's field is.
   const locale = useLocale(localeProp), lang = useOwnLang(localeProp);
@@ -203,6 +206,7 @@ function DateRangePickerRender({ ref, ...props }: DateRangePickerProps & React.R
     : Array.isArray(presetsProp) && presetsProp.length ? presetsProp.map((p) => { const r = norm(typeof p.value === 'function' ? p.value() : p.value); return { label: p.label, ...r }; }) : null;
   // A preset sets both ends and closes the popup, as picking the end day does and as DatePicker's presets do.
   const choose = (it: PresetItem) => { commit({ start: it.start, end: it.end }); close(true, 'select'); };
+  const clear = () => { commit({ start: null, end: null }); startField.current?.focus(); };
   const field = (which: 'start' | 'end') => (
     <input type="text" inputMode="numeric" autoComplete="off" lang={lang} className="srp-input__field srp-date-range-picker__field"
       ref={which === 'start' ? startField : undefined} id={which === 'start' ? id : undefined}
@@ -239,6 +243,7 @@ function DateRangePickerRender({ ref, ...props }: DateRangePickerProps & React.R
         {field('end')}
       </span>
       <span className="srp-input__actions srp-date-range-picker__actions">
+        {clearable && !off && (text.start !== '' || text.end !== '') ? <ClearButton field={box} onClear={clear} /> : null}
         <InputAction ref={button} className="srp-date-picker__button srp-date-range-picker__button" icon={icons.DateRange} label={buttonLabel || sds.labels.chooseDates} aria-haspopup="dialog" aria-expanded={open} aria-controls={open ? popId : undefined}
           disabled={off} onClick={() => { if (open) close(false, 'trigger'); else { read('start'); show(); } }} />
       </span>

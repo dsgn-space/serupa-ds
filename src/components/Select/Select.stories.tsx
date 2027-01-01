@@ -49,6 +49,9 @@ export const LongOptions: Story = {
 
 // Do and don't, drawn on the guide's page beside each rule (the README's "### Do and don't").
 const COUNTRIES = ['Brunei', 'Cambodia', 'Indonesia', 'Laos', 'Malaysia', 'Myanmar', 'Philippines', 'Singapore', 'Thailand', 'Vietnam'];
+/** A filter people can take off. The × clears it and puts focus back in the field. Empty, disabled and read-only fields have none. */
+export const Clearable: Story = { args: { clearable: true, placeholder: 'Any country', defaultValue: 'Indonesia' } };
+
 /** Do: a label above the field, which stays in view once a value is chosen. */
 export const DoLabelAbove: Story = {
   name: 'Do: a label above',

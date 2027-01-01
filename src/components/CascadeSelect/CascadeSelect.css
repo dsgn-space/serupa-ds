@@ -40,6 +40,12 @@
 .srp-cascade-select__value { flex: auto; min-inline-size: var(--spacing-0); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .srp-cascade-select__value:where([data-empty]) { color: var(--cascade-select-placeholder, var(--fg-tertiary)); }
 .srp-cascade-select__chevron { flex: none; color: var(--cascade-select-icon, var(--fg-tertiary)); font-size: var(--srp-cs-icon, var(--spacing-4)); }   /* 14, 16 or 20px by size, 8px inside the end edge, as Select's chevron */
+/* clearable: the × sits before the chevron, as far from it as Combobox's is, over the field, whose text stops before it. */
+.srp-cascade-select__clear {
+  --srp-input-icon: var(--srp-cs-icon, var(--spacing-4)); --srp-input-h: var(--srp-cs-h);
+  position: absolute; inset-block: var(--spacing-0); inset-inline-end: calc(var(--spacing-2) + var(--srp-cs-icon, var(--spacing-4)) + var(--spacing-2)); display: inline-flex; align-items: center;
+}
+.srp-cascade-select:where([data-clearable]) .srp-cascade-select__value { margin-inline-end: calc(var(--srp-cs-icon, var(--spacing-4)) + var(--spacing-3)); }
 
 .srp-cascade-select__panel {
   --srp-cs-nest: max(var(--spacing-0), calc(var(--cascade-select-panel-radius, var(--radius-surface)) - var(--spacing-1) - var(--border-width-1)));   /* a row's corners sit inside the panel's */

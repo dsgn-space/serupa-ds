@@ -11,6 +11,7 @@ import { named } from '../../internal/component';
 import { useFieldControl } from '../../internal/field';
 import * as icons from '../../material/builtin';
 import { NAME_HOW, useNameCheck } from '../../internal/nameCheck';
+import { ClearButton, emptyNative } from '../../internal/clearButton';
 
 export type SelectOption = string | number | { value: string | number; label?: React.ReactNode; disabled?: boolean };
 export interface SelectOptionGroup { label: string; options: SelectOption[]; disabled?: boolean }
@@ -21,8 +22,10 @@ export interface SelectProps extends Omit<React.SelectHTMLAttributes<HTMLSelectE
   invalid?: boolean | undefined;
   /** A decorative icon before the text: an icon name or an element. */
   startIcon?: IconSource | undefined;
-  /** A first, empty option shown in the placeholder color until something is picked (it can't be picked back). An uncontrolled Select starts on it. */
+  /** A first, empty option shown in the placeholder color until something is picked (it can't be picked back, but clearable goes back to it). An uncontrolled Select starts on it. */
   placeholder?: string | undefined;
+  /** Shows a × that goes back to the placeholder once an option is picked; onChange gets the value "". Not while it's disabled or read-only. Default: false. */
+  clearable?: boolean | undefined;
   /** The options: strings, { value, label, disabled }, or groups { label, options }. Or pass <option> and <optgroup> children (after these). */
   options?: Array<SelectOption | SelectOptionGroup> | undefined;
   /** Shows the value without letting it change: still focusable and read out (aria-readonly), and a form still sends it, unlike disabled. Keys, a press and the phone's picker don't change it, and onChange doesn't run. */
@@ -34,7 +37,7 @@ export interface SelectProps extends Omit<React.SelectHTMLAttributes<HTMLSelectE
    something is picked); options (strings, { value, label, disabled } or groups { label, options }) or your own
    <option> children. Renders <span class="srp-select"> around the <select>: className and style go to the box,
    every other prop (value, defaultValue, onChange, name, disabled, required, aria-*…) and ref to the <select>. */
-const OWN = { size: 1, invalid: 1, startIcon: 1, placeholder: 1, options: 1, children: 1, className: 1, style: 1, multiple: 1, readOnly: 1 } as const;
+const OWN = { size: 1, invalid: 1, startIcon: 1, placeholder: 1, options: 1, children: 1, className: 1, style: 1, multiple: 1, readOnly: 1, clearable: 1 } as const;
 
 function optionNodes(list: Array<SelectOption | SelectOptionGroup> | undefined): React.ReactNode[] {
   return (list || []).map(function (o, i) {
@@ -52,7 +55,8 @@ function SelectRender({ ref, ...props }: SelectProps & React.RefAttributes<HTMLS
   const size = oneOf(SIZES, useControlSize(props.size), 'md');
   const invalid = isInvalid(props.invalid, rest['aria-invalid']);
   if (invalid) rest['aria-invalid'] = true;
-  const hasPh = props.placeholder != null && props.placeholder !== '';
+  // A clearable Select has an empty option to go back to, with or without words for it.
+  const hasPh = (props.placeholder != null && props.placeholder !== '') || !!props.clearable;
   if (hasPh && rest.value === undefined && rest.defaultValue === undefined) rest.defaultValue = '';   // start on the placeholder
   const [cur, setPicked, controlled] = useControllable(rest.value, rest.defaultValue, 'Select', 'value');
   const { onChange, onKeyDown, onMouseDown } = rest;
@@ -89,15 +93,18 @@ function SelectRender({ ref, ...props }: SelectProps & React.RefAttributes<HTMLS
     onChange: (e: React.ChangeEvent<HTMLSelectElement>) => { e.target.value = shownRef.current; },
   } : { onChange: (e: React.ChangeEvent<HTMLSelectElement>) => { if (!controlled) setPicked(e.target.value); if (onChange) onChange(e); } };
   const empty = hasPh && (cur == null || cur === '');
+  const showClear = !!props.clearable && !empty && !props.disabled && !readOnly;
+  const clear = () => { const s = ownRef.current; if (s) { emptyNative(s); s.focus(); } };
   const left = asIcon(props.startIcon);
   return (
-    <span className={cn('srp-select', 'srp-select--size-' + size, invalid && 'srp-select--invalid', props.disabled && 'srp-select--disabled', readOnly && 'srp-select--readonly', empty && 'srp-select--empty', left != null && left !== false && 'srp-select--has-icon', props.className)} data-invalid={invalid ? '' : undefined} data-disabled={props.disabled ? '' : undefined} data-readonly={readOnly ? '' : undefined} data-empty={empty ? '' : undefined} style={props.style} data-component="select" data-size={size}>
+    <span className={cn('srp-select', 'srp-select--size-' + size, invalid && 'srp-select--invalid', props.disabled && 'srp-select--disabled', readOnly && 'srp-select--readonly', empty && 'srp-select--empty', left != null && left !== false && 'srp-select--has-icon', props.className)} data-invalid={invalid ? '' : undefined} data-disabled={props.disabled ? '' : undefined} data-readonly={readOnly ? '' : undefined} data-empty={empty ? '' : undefined} data-clearable={showClear ? '' : undefined} style={props.style} data-component="select" data-size={size}>
       {left == null || left === false ? null : <span className="srp-select__icon srp-select__icon--start" aria-hidden key="left">{left}</span>}
       <select {...rest} {...handlers} ref={setRefs} className="srp-select__field" key="field">
         {hasPh ? <option value="" disabled key="__placeholder" className="srp-select__placeholder">{props.placeholder}</option> : null}
         {optionNodes(props.options)}
         {props.children}
       </select>
+      {showClear ? <span className="srp-select__clear" key="clear"><ClearButton field={ownRef} tabStop onClear={clear} /></span> : null}
       <span className="srp-select__icon srp-select__icon--chevron" aria-hidden key="chevron"><Icon icon={icons.ExpandMore} /></span>
     </span>
   );

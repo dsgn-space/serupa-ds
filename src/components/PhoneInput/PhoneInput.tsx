@@ -19,6 +19,7 @@ import { latinDigits } from '../../internal/digits';
 import { PHONE_COUNTRIES, formatNational, isPhoneComplete, parsePhone, phoneCountry, phoneOnly, stripTrunk, toE164, type PhoneCountry } from './phone';
 import { en as words } from './labels';
 import { isComposing } from '../../internal/ime';
+import { ClearButton } from '../../internal/clearButton';
 import { fold } from '../../internal/fold';
 import { announce } from '../../internal/announce';
 import { announcePause } from '../../internal/timing';
@@ -56,10 +57,12 @@ export interface PhoneInputProps extends Omit<InputProps, 'type' | 'actions' | '
   countryLabel?: string | undefined;
   /** Submits the E.164 number under this name in a hidden input. */
   name?: string | undefined;
+  /** Shows a × that empties the number once something is typed, and puts focus in it; the country stays. Not while it's disabled or read-only. Default: false. */
+  clearable?: boolean | undefined;
 }
 
 const own = { size: 1, invalid: 1, className: 1, style: 1, value: 1, defaultValue: 1, onValueChange: 1, country: 1, defaultCountry: 1,
-  onCountryChange: 1, countries: 1, countryLabel: 1, name: 1, onKeyDown: 1 } as const;
+  onCountryChange: 1, countries: 1, countryLabel: 1, name: 1, clearable: 1, onKeyDown: 1 } as const;
 
 const regionOf = (locale: string): string | undefined => {
   try { return new Intl.Locale(locale).maximize().region; } catch { return undefined; }
@@ -279,6 +282,8 @@ function PhoneInputRender({ ref, ...props }: PhoneInputProps & React.RefAttribut
     return () => clearTimeout(t);
   }, [said]);
 
+  const clear = () => { commit('', country); input.current?.focus(); };
+
   const onTriggerKey = function (e: React.KeyboardEvent<HTMLButtonElement>) {
     if (locked || e.defaultPrevented || e.altKey || e.ctrlKey || e.metaKey) return;
     if (e.key === 'ArrowDown' || e.key === 'ArrowUp') { e.preventDefault(); show(''); }
@@ -318,6 +323,7 @@ function PhoneInputRender({ ref, ...props }: PhoneInputProps & React.RefAttribut
         <Icon icon={icons.ExpandMore} className="srp-phone-input__chevron" />
       </button>
       <input autoComplete="tel" {...rest} aria-invalid={invalid || rest['aria-invalid']} ref={setRef} type="tel" inputMode="tel" className="srp-input__field" value={text} onChange={onChange} onKeyDown={onKeyDown} />
+      {props.clearable && !locked && text !== '' ? <span className="srp-input__actions"><ClearButton field={input} onClear={clear} /></span> : null}
       {props.name ? <input type="hidden" name={props.name} form={props.form} value={toE164(shown, country)} disabled={rest.disabled} /> : null}
       <div ref={pop} className="srp-phone-input__popup" {...{ popover: 'manual' }} hidden={!open || undefined} inert={!open || undefined} data-instant={exit.instant ? '' : undefined} onMouseDown={(e) => e.stopPropagation()}>
         {open || exit.leaving ? (

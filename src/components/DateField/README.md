@@ -44,6 +44,7 @@ Drawn from the `Playground` story.
 - With `name`, a hidden input sends `YYYY-MM-DD` ("" while it isn't a date), and `form.reset()` goes back to `defaultValue`.
 - Controlled, `value=""` empties the boxes only when they held a date, so a part typed so far stays.
 - `autoComplete="bday"` for a date of birth lets the browser fill it.
+- Set `clearable` when no date is a valid answer, such as an optional expiry date.
 
 ### Do and don't
 
@@ -74,13 +75,14 @@ Tab moves through the three boxes. Focus never jumps by itself when a box is ful
 | `id` | `string` | | Goes to the root `<div role="group">`. A `<label htmlFor>` can't name a group; inside a Field, the Field's label names it through this id. |
 | `value` | `string` | | The date (controlled), `YYYY-MM-DD`, or `""`. |
 | `defaultValue` | `string` | | The date at first (uncontrolled), `YYYY-MM-DD`; `form.reset()` goes back to it. |
-| `onValueChange` | `(value: string, details: DateFieldChangeDetails) => void` | | On every change. `details`: `{ day, month, year, problem, parts, reason }`, `reason` being `"type"`, `"paste"` or `"reset"`. |
+| `onValueChange` | `(value: string, details: DateFieldChangeDetails) => void` | | On every change. `details`: `{ day, month, year, problem, parts, reason }`, `reason` being `"type"`, `"paste"`, `"clear"` or `"reset"`. |
 | `min` | `string` | | The earliest right date, `YYYY-MM-DD`; earlier ones say `"before-min"`. |
 | `max` | `string` | | The latest right date, `YYYY-MM-DD`; later ones say `"after-max"`. |
 | `order` | `"dmy" \| "mdy" \| "ymd"` | the locale's | The boxes' order. |
 | `autoComplete` | `"bday" \| "off"` | `"off"` | `"bday"` asks for `bday-day`, `bday-month` and `bday-year`. |
 | `name` | `string` | | Sends `YYYY-MM-DD` with a form in a hidden input. |
 | `form` | `string` | | The id of a form elsewhere on the page. |
+| `clearable` | `boolean` | `false` | A × after the boxes that empties all three and puts focus in the first; `reason` is `"clear"`. Not while it's disabled or read-only. |
 | `size` | `"sm" \| "md" \| "lg"` | `"md"` | The boxes' size, as Input's. |
 | `monthInput` | `"number" \| "select"` | `"number"` | The month as a number box, or a menu of the locale's month names. The value is the same either way. |
 | `disabled` | `boolean` | `false` | Turns the boxes off; nothing is sent. |
