@@ -61,6 +61,9 @@ A bug counts only when all of these hold:
 1. You know the expected behavior from its types, guide, an existing test, or the ARIA pattern it follows. Name the source.
 2. You reproduced it and cut it down to the smallest case.
 3. You wrote a test in the component's `.test.tsx` style: Vitest browser mode with `vitest-browser-react`, the helpers in `tools/test/vitest/helpers.ts`, finding things by role and name, and no fixed delays.
+   **Every test you write must pass in every language CI runs, and look like real use:**
+   - It must not expect English text or Latin digits from the browser's language. Find elements by role, and by names taken from the component's own labels (its `labels.ts`) or from a prop you pass. Where the finding is about English text, pin the language in the test, with a `lang` or `locale` prop. Run it once more with `SERUPA_LOCALE=ar-EG npx vitest run src/components/<Name>`, and once with `SERUPA_LOCALE=th`. It should fail for the same reason in both, not because of the language.
+   - Build what surrounds the component from Serupa's own components, as an app would: a `Button`, not a raw `<button>`; a `Form` and `Field`, not a bare `<form>` and `<label>`. A raw element is fine only when the finding is about what people pass in, such as `children` or a custom trigger.
 4. You ran it with `npx vitest run src/components/<Name>` (adding `SERUPA_BROWSER=…` if needed), and it failed for the reason you report. It should pass once the bug is fixed.
 5. No open PR or task already covers it.
 6. **Sweep for the same cause.** Once the cause is proven, grep `src/` for the same pattern (the same hook, handler shape or missing guard) and check each place you find with a quick test or a read. List every place in the one finding, under **Also affects**, marked `tested` or `read only`. One finding per cause, however many components share it.
