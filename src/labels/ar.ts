@@ -277,6 +277,7 @@ export const labels: SerupaLabels = {
   showPassword: 'إظهار كلمة المرور',
   capsLockOn: 'مفتاح Caps Lock مفعّل',
   country: 'البلد',
+  search: 'بحث',
   progressComplete: (name) => (name ? iso(name) + ': اكتمل' : 'اكتمل'),
   ratingStars: (value, formatted = n(value)) => (p6(value, { zero: 'لا نجوم', one: 'نجمة واحدة', two: 'نجمتان', few: '# نجوم', many: '# نجمة', other: '# نجمة' })).replace(n(value), formatted),
   ratingValue: (value, max, formatted = n(value), formattedMax = n(max)) => formatted + ' من ' + formattedMax,

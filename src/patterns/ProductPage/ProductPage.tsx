@@ -267,7 +267,7 @@ export function ProductPage({ product = demo, currency = 'USD', cartCount = 0, o
               </Field>
             ))}
             <Field label="Quantity" id={quantityId} hint={max != null && max <= 5 ? `Only ${formatNumber(max, locale)} left.` : undefined} className="max-w-40">
-              <NumberInput name="quantity" value={quantity} onValueChange={setQuantity} min={1} max={max} steppers />
+              <NumberInput name="quantity" value={quantity} onValueChange={setQuantity} min={1} max={max} steppers="split" />
             </Field>
             {failed ? <Alert tone="danger">Couldn’t add it to your cart. Try again.</Alert> : null}
             <div><Button type="submit" size="lg" startIcon="shopping_cart" loading={busy}>Add to cart</Button></div>

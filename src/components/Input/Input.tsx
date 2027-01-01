@@ -15,6 +15,7 @@ import { NAME_HOW, useNameCheck } from '../../internal/nameCheck';
 import { pressFocuses, useAffixes } from '../../internal/affix';
 import { applyMask, digitsOnly, isPlain, parseMask, unmask } from '../../internal/mask';
 import { isComposing } from '../../internal/ime';
+import { ClearButton, emptyNative } from '../../internal/clearButton';
 
 const PLAIN = { useGrouping: false } as const;
 // Fields whose text isn't words: the phone keyboard shouldn't capitalize, correct or underline it. A card number,
@@ -46,6 +47,8 @@ export interface InputProps extends Omit<React.InputHTMLAttributes<HTMLInputElem
   /** Buttons at the end of the field, inside its box: InputAction elements (copy, clear, show, "Apply" for a coupon).
       They come after the field in the Tab order, and are disabled with it. */
   actions?: React.ReactNode | undefined;
+  /** Shows a × that empties the field once something is typed, and puts focus in it; onChange gets the empty value. Not while it's disabled or read-only. Default: false. */
+  clearable?: boolean | undefined;
 }
 
 export interface InputActionProps extends Omit<React.ButtonHTMLAttributes<HTMLButtonElement>, 'children'> {
@@ -99,7 +102,7 @@ function useMask<P extends InputProps>(input: P, mask: string | undefined): P {
 function InputRender({ ref, ...props }: InputProps & React.RefAttributes<HTMLInputElement>) {
   const nameRef = useNameCheck('Input', NAME_HOW.field);   // warns when it has no accessible name
   props = useFieldControl(props);   // the props a surrounding Field hands it, at any depth
-  let rest = omit(props, { size: 1, invalid: 1, startIcon: 1, endIcon: 1, prefix: 1, suffix: 1, showCount: 1, mask: 1, actions: 1, className: 1, style: 1 } as const);
+  let rest = omit(props, { size: 1, invalid: 1, startIcon: 1, endIcon: 1, prefix: 1, suffix: 1, showCount: 1, mask: 1, actions: 1, clearable: 1, className: 1, style: 1 } as const);
   const size = oneOf(SIZES, useControlSize(props.size), 'md');
   const invalid = isInvalid(props.invalid, rest['aria-invalid']);
   if (invalid) rest['aria-invalid'] = true;
@@ -122,6 +125,9 @@ function InputRender({ ref, ...props }: InputProps & React.RefAttributes<HTMLInp
   });
   const affix = useAffixes(props.prefix, props.suffix, countId, own);
   if (affix.ids || props.showCount) rest = { ...rest, 'aria-describedby': cn(rest['aria-describedby'], affix.ids, props.showCount && countId) };
+  const clear = () => { const el = own.current; if (el) { emptyNative(el); el.focus(); } };
+  const showClear = !!props.clearable && length > 0 && !rest.disabled && !rest.readOnly;
+  const hasActions = props.actions != null && props.actions !== false;
   const icon = function (source: IconSource, side: string) {
     const node = asIcon(source);
     return node == null || node === false ? null : <span className={'srp-input__icon srp-input__icon--' + side} aria-hidden key={side}>{node}</span>;
@@ -134,7 +140,10 @@ function InputRender({ ref, ...props }: InputProps & React.RefAttributes<HTMLInp
       {affix.suffix}
       {props.showCount ? <span className={cn('srp-input__count', max != null && length >= max && 'srp-input__count--full')} id={countId} key="count">{max != null ? num(length) + ' / ' + num(max) : num(length)}</span> : null}
       {icon(props.endIcon, 'end')}
-      {props.actions != null && props.actions !== false ? <span className="srp-input__actions" key="actions"><InputBox.Provider value={{ disabled: !!rest.disabled }}>{props.actions}</InputBox.Provider></span> : null}
+      {showClear || hasActions ? <span className="srp-input__actions" key="actions">
+        {showClear ? <ClearButton field={own} onClear={clear} /> : null}
+        {hasActions ? <InputBox.Provider value={{ disabled: !!rest.disabled }}>{props.actions}</InputBox.Provider> : null}
+      </span> : null}
     </span>
   );
 }

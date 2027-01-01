@@ -273,6 +273,7 @@ export const labels: SerupaLabels = {
   showPassword: 'Näytä salasana',
   capsLockOn: 'Caps Lock on päällä',
   country: 'Maa',
+  search: 'Hae',
   progressComplete: (name) => (name ? name + ': valmis' : 'Valmis'),
   ratingStars: (value, formatted = n(value)) => formatted + (value === 1 ? ' tähti' : ' tähteä'),
   ratingValue: (value, max, formatted = n(value), formattedMax = n(max)) => formatted + ' / ' + formattedMax,

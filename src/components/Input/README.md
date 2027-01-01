@@ -60,6 +60,7 @@ Drawn from the `Icons` story.
 - Use `mask` for text with a structured shape, such as a card number (`"9999 9999 9999 9999 ?999"`, supporting 12–19 digits), a date (`"99/99/9999"`) or an IBAN (`"AA99 **** **** **** ?**** **** **** **** **"`, up to 34 characters). `9` takes a digit, `a` a letter, `A` a letter in capitals, `*` either, and `?` marks optional trailing slots for variable-length identifiers. `\` makes the next character plain, and everything else shows as it is. People type only the letters and digits; the spaces and slashes appear by themselves, a paste is laid into the pattern, and the caret stays where they were typing. Keep the format in the label or hint too ("Expiry date, MM/YY"), and check the value on the server: a mask shapes text, it doesn't validate it. For phone numbers with a country picker, use [PhoneInput](../PhoneInput/README.md).
 - Use `actions` for a button that works on what's in the field: Apply for a coupon, Copy for a link, Clear, or Show. Keep it to one or two. Give an icon action a `label` that names what it does to what ("Copy invite link", not "Copy"); a text action shows its label as its words. A button that sends the whole form belongs outside the field, as a Button.
 - Use `prefix` and `suffix` for fixed text people shouldn't type, such as "https://", "@" or "kg". Keep it short, and keep the unit in the label too ("Weight (kg)") when the field makes no sense without it.
+- Set `clearable` when no answer is as good as one and the text is long or often changed (a filter, a note); leave it out of a required field.
 
 ### States
 
@@ -110,6 +111,7 @@ Drawn from the `Icons` story.
 | Prop | Type | Default | What it does |
 | --- | --- | --- | --- |
 | `id` | string | none | Goes to the native `<input>` (not the wrapper), so a `<label htmlFor>` or a Field can point at it. |
+| `clearable` | boolean | `false` | A × that empties the field once something is typed and puts focus in it; `onChange` gets the empty value. Before `actions`. Not while it's disabled or read-only. |
 | `size` | `'sm'` \| `'md'` \| `'lg'` | a `SerupaProvider`'s, or `'md'` | 24px with `text-xs`, 32px with `text-sm`, 44px with `text-base` |
 | `invalid` | boolean | `false` | A danger border and focus ring, and `aria-invalid` |
 | `startIcon` | icon name or element | | A decorative icon before the text (14, 16 or 20px, in `fg-tertiary`) |
@@ -158,6 +160,7 @@ Each is an optional override: set it on the page, a container or one input. The 
 | `--input-focus-ring` | `fg-accent` | Border and ring while focused |
 | `--input-invalid` | `danger` | Border and ring when invalid |
 | `--input-action` | `fg-secondary` | An icon action's icon (3:1 on the field). |
+| `--input-clear` | `fg-tertiary` | The × of a clearable field at rest (3:1 on the field); a field that sets --input-action uses that. |
 | `--input-action-hover` | `fg` | An icon action's icon on hover. |
 | `--input-action-bg-hover` | `fill-secondary` | An icon action's background on hover. |
 | `--input-action-bg-pressed` | `fill` | An icon action's background while it's held down, one step past hover. |

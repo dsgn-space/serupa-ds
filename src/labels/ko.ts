@@ -273,6 +273,7 @@ export const labels: SerupaLabels = {
   showPassword: '비밀번호 보기',
   capsLockOn: 'Caps Lock이 켜져 있습니다',
   country: '국가',
+  search: '검색',
   progressComplete: (name) => (name ? name + ': 완료' : '완료'),
   ratingStars: (value, formatted = n(value)) => '별 ' + formatted + '개',
   ratingValue: (value, max, formatted = n(value), formattedMax = n(max)) => formattedMax + '점 중 ' + formatted + '점',

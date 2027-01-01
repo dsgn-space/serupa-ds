@@ -38,6 +38,7 @@ Drawn from the `TwentyFourHour` story.
 - Set `step` to the slots people usually pick, and `min` and `max` to the hours that are allowed.
 - Leave `hour12` and `locale` unset in most products so times follow the visitor's settings.
 - Use `name` in a plain form: it sends `"HH:mm"`, whatever the display format.
+- Set `clearable` when no time is a valid answer, such as an optional reminder.
 
 ### States
 
@@ -94,6 +95,7 @@ Drawn from the `TwentyFourHour` story.
 | `step` | `number` | `30` | **Minutes** between the times in the list, counted from `min` (or midnight). A step that rounds to less than 1 is 30. Typed times don't have to fall on a step. `<input type="time">` counts its `step` in seconds, so a native `step={900}` (15 minutes) becomes `step={15}` here; `step={900}` would list a time every 15 hours. |
 | `locale` | `string` | the nearest `SerupaProvider`'s, else the browser's (en-US until a server-rendered page hydrates) | How times are written. When it differs from the provider's, the field and the options carry `lang`, so screen readers read them in that language. |
 | `hour12` | `boolean` | the locale's | 12-hour (2:30 PM) or 24-hour (14:30). |
+| `clearable` | `boolean` | `false` | A × that clears the time and puts focus in the field; `onValueChange` gets `null`. Not while it's disabled or read-only. |
 | `size`, `invalid` | | `'md'`, `false` | Like Input. |
 | `name` | `string` | | Adds a hidden input that sends `"HH:mm"`. With `form`, the hidden input belongs to that form too. |
 | `placeholder` | `string` | the locale's format: `"hh:mm AM/PM"` (en-US), `"hh:mm"` (en-GB), "hh.mm" (id-ID) | |

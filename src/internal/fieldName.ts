@@ -3,7 +3,7 @@ import { byId } from './root';
 /* The name a field's own label gives it (aria-labelledby, aria-label or its <label>), for a button that acts on
    the field: "Clear Country". Text hidden from screen readers (Field's *) and Field's "(optional)" are left out.
    "" when the field has no label. */
-export function fieldName(el: HTMLInputElement | null): string {
+export function fieldName(el: (HTMLElement & { labels?: NodeListOf<HTMLLabelElement> | null }) | null): string {
   if (!el) return '';
   const read = (n: Element | null) => {
     if (!n) return '';

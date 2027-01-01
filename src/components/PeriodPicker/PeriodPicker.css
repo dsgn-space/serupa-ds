@@ -38,6 +38,12 @@
 .srp-period-picker__value { flex: auto; min-inline-size: var(--spacing-0); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-variant-numeric: tabular-nums; }
 .srp-period-picker__value:where([data-empty]) { color: var(--period-picker-placeholder, var(--fg-tertiary)); }
 .srp-period-picker__icon { flex: none; color: var(--period-picker-icon, var(--fg-tertiary)); font-size: var(--srp-pp-icon, var(--spacing-4)); }   /* 14, 16 or 20px by size, 8px inside the end edge, as Select's chevron */
+/* clearable: the × sits before the icon, as far from it as Combobox's is, over the field, whose text stops before it. */
+.srp-period-picker__clear {
+  --srp-input-icon: var(--srp-pp-icon, var(--spacing-4)); --srp-input-h: var(--srp-pp-h);
+  position: absolute; inset-block: var(--spacing-0); inset-inline-end: calc(var(--spacing-2) + var(--srp-pp-icon, var(--spacing-4)) + var(--spacing-2)); display: inline-flex; align-items: center;
+}
+.srp-period-picker:where([data-clearable]) .srp-period-picker__value { margin-inline-end: calc(var(--srp-pp-icon, var(--spacing-4)) + var(--spacing-3)); }
 
 .srp-period-picker__panel {
   box-sizing: border-box; position: fixed; inset: auto; z-index: var(--period-picker-z-index, var(--z-popover));

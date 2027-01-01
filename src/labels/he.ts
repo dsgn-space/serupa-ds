@@ -275,6 +275,7 @@ export const labels: SerupaLabels = {
   showPassword: 'הצגת הסיסמה',
   capsLockOn: 'Caps Lock פועל',
   country: 'מדינה',
+  search: 'חיפוש',
   progressComplete: (name) => (name ? iso(name) + ': הושלם' : 'הושלם'),
   ratingStars: (value, formatted = n(value)) => (value === 1 ? 'כוכב אחד' : formatted + ' כוכבים'),
   ratingValue: (value, max, formatted = n(value), formattedMax = n(max)) => formatted + ' מתוך ' + formattedMax,

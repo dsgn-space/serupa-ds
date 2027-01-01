@@ -24,6 +24,7 @@ import { windowBlur } from '../../internal/focus';
 import { warnOnce } from '../../internal/warn';
 import { holdDelay, holdRepeat } from '../../internal/timing';
 import { ownDigits } from '../../internal/digits';
+import { ClearButton } from '../../internal/clearButton';
 // This component's words and the ones it shares with DatePicker.
 const words = /* @__PURE__ */ Object.assign({}, NumberInputWords, DatePickerWords);
 
@@ -46,8 +47,11 @@ export interface NumberInputProps extends Omit<InputProps, 'type' | 'actions' | 
   step?: number | undefined;
   /** How many steps PageUp, PageDown and Shift with an arrow move. Default: 10. */
   largeStep?: number | undefined;
-  /** Shows the − and + buttons at the end. Default: true. */
-  steppers?: boolean | undefined;
+  /** Shows the − and + buttons: both at the end (true), or − at the start and + at the end with the number centered
+      between them ("split"), for a quantity. Default: true. */
+  steppers?: boolean | 'split' | undefined;
+  /** Shows a × that empties the field once something is in it, and puts focus in it; onValueChange gets null. Not while it's disabled or read-only. Default: false. */
+  clearable?: boolean | undefined;
   /** The buttons' names. Default: "Decrease" and "Increase". */
   decrementLabel?: string | undefined;
   /** The increase button's name. Default: "Increase". */
@@ -77,7 +81,7 @@ function NumberInputRender({ ref, ...props }: NumberInputProps & React.RefAttrib
   const sds = useSettings(words);
   // The callbacks read once: called through props, they could change props (and the options) for the compiler.
   const { onValueChange, onInvalidInput } = props;
-  const rest = omit(props, { size: 1, invalid: 1, startIcon: 1, prefix: 1, suffix: 1, className: 1, style: 1, value: 1, defaultValue: 1, onValueChange: 1, onInvalidInput: 1, min: 1, max: 1, step: 1, largeStep: 1, steppers: 1, decrementLabel: 1, incrementLabel: 1, locale: 1, formatOptions: 1, numberingSystem: 1, currency: 1, minorUnits: 1 } as const);
+  const rest = omit(props, { size: 1, invalid: 1, startIcon: 1, prefix: 1, suffix: 1, className: 1, style: 1, value: 1, defaultValue: 1, onValueChange: 1, onInvalidInput: 1, min: 1, max: 1, step: 1, largeStep: 1, steppers: 1, clearable: 1, decrementLabel: 1, incrementLabel: 1, locale: 1, formatOptions: 1, numberingSystem: 1, currency: 1, minorUnits: 1 } as const);
   const size = oneOf(SIZES, useControlSize(props.size), 'md');
   const invalid = isInvalid(props.invalid, rest['aria-invalid']);
   // Without a locale from the prop or a provider: en-US on the server and while hydrating, then the browser's.
@@ -312,10 +316,19 @@ function NumberInputRender({ ref, ...props }: NumberInputProps & React.RefAttrib
   const longTouch = (e: React.MouseEvent) => { if (hold.current && hold.current.timer) e.preventDefault(); };   // a long touch
   const clickStep = (by: number) => { if (hold.current) hold.current = null; else press(by); };
   const mergedRef = useMergedRef(ref, nameRef, el);
+  const split = props.steppers === 'split';
+  const clear = props.clearable && !locked && text !== '' ? <ClearButton field={el} onClear={() => { put(null); el.current?.focus(); }} /> : null;
+  const minus = (
+    <button type="button" tabIndex={-1} className="srp-number-input__step" aria-label={props.decrementLabel || sds.labels.decrease} aria-controls={rest.id}
+      disabled={atEnd(-1)} onPointerDown={(e) => holdDown(e, -1)} onPointerLeave={stop} onContextMenu={longTouch} onClick={() => clickStep(-1)}>
+      <Icon icon={icons.Remove} />
+    </button>
+  );
   return (
     <>
-    <span className={cn('srp-input srp-number-input', 'srp-input--size-' + size, invalid && 'srp-input--invalid', rest.disabled && 'srp-input--disabled', readOnly && 'srp-input--readonly', props.steppers !== false && 'srp-number-input--steppers', props.className)} data-invalid={invalid ? '' : undefined} data-disabled={rest.disabled ? '' : undefined} data-readonly={readOnly ? '' : undefined}
+    <span className={cn('srp-input srp-number-input', 'srp-input--size-' + size, invalid && 'srp-input--invalid', rest.disabled && 'srp-input--disabled', readOnly && 'srp-input--readonly', props.steppers !== false && 'srp-number-input--steppers', split && 'srp-number-input--split', props.className)} data-invalid={invalid ? '' : undefined} data-disabled={rest.disabled ? '' : undefined} data-readonly={readOnly ? '' : undefined}
       style={props.style} data-component="number-input" data-size={size} onMouseDown={(e) => pressFocuses(el)(e)}>
+      {split ? <span className="srp-number-input__steppers">{minus}</span> : null}
       {left != null && left !== false ? <span className="srp-input__icon srp-input__icon--start" aria-hidden>{left}</span> : null}
       {affix.prefix}
       <input {...rest} aria-invalid={invalid || rest['aria-invalid']} ref={mergedRef}
@@ -328,16 +341,14 @@ function NumberInputRender({ ref, ...props }: NumberInputProps & React.RefAttrib
       {name ? <input type="hidden" ref={raw} name={name} form={rest.form} disabled={rest.disabled} value={value == null ? '' : String(out(value))} /> : null}
       {props.steppers !== false ? (
         <span className="srp-number-input__steppers">
-          <button type="button" tabIndex={-1} className="srp-number-input__step" aria-label={props.decrementLabel || sds.labels.decrease} aria-controls={rest.id}
-            disabled={atEnd(-1)} onPointerDown={(e) => holdDown(e, -1)} onPointerLeave={stop} onContextMenu={longTouch} onClick={() => clickStep(-1)}>
-            <Icon icon={icons.Remove} />
-          </button>
+          {clear}
+          {split ? null : minus}
           <button type="button" tabIndex={-1} className="srp-number-input__step" aria-label={props.incrementLabel || sds.labels.increase} aria-controls={rest.id}
             disabled={atEnd(1)} onPointerDown={(e) => holdDown(e, 1)} onPointerLeave={stop} onContextMenu={longTouch} onClick={() => clickStep(1)}>
             <Icon icon={icons.Add} />
           </button>
         </span>
-      ) : null}
+      ) : clear ? <span className="srp-input__actions">{clear}</span> : null}
     </span>
     </>
   );

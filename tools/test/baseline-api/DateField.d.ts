@@ -16,7 +16,7 @@ interface DateFieldChangeDetails {
     year: string;
     problem: DateFieldProblem | null;
     parts: DatePart[];
-    reason: "paste" | "reset" | "type";
+    reason: "clear" | "paste" | "reset" | "type";
 }
 interface DateFieldProps extends Omit<React.HTMLAttributes<HTMLDivElement>, "defaultValue" | "onChange"> {
     value?: string | undefined;
@@ -32,6 +32,7 @@ interface DateFieldProps extends Omit<React.HTMLAttributes<HTMLDivElement>, "def
     disabled?: boolean | undefined;
     readOnly?: boolean | undefined;
     invalid?: boolean | undefined;
+    clearable?: boolean | undefined;
     size?: "lg" | "md" | "sm" | undefined;
     monthInput?: "number" | "select" | undefined;
 }

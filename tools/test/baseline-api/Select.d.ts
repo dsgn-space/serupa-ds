@@ -14,6 +14,7 @@ interface SelectProps extends Omit<React.SelectHTMLAttributes<HTMLSelectElement>
     invalid?: boolean | undefined;
     startIcon?: IconSource | undefined;
     placeholder?: string | undefined;
+    clearable?: boolean | undefined;
     options?: Array<SelectOption | SelectOptionGroup> | undefined;
     readOnly?: boolean | undefined;
 }

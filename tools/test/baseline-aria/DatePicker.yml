@@ -1,3 +1,10 @@
+# Clearable
+- textbox "End date":
+  - /placeholder: mm/dd/yyyy
+  - text: 11/22/2025
+- button "Clear End date"
+- button "Choose a date"
+
 # DateAndTime
 - group "Meeting starts":
   - text: Meeting starts Date

@@ -27,7 +27,7 @@ import { SegmentedControl } from "@diki-stwn/serupa-ds";
 ## When not to use
 
 - Switching panels of content: use [Tabs](../Tabs/README.md).
-- Tools that share one value, such as alignment (one on) or text styles (any number on): use a [ToggleGroup](../ToggleGroup/README.md). On/off buttons that each keep their own state: [ToggleButtons](../ToggleButton/README.md) in a [ButtonGroup](../ButtonGroup/README.md). A SegmentedControl picks a view or a value, and is one Tab stop with arrows, as [Choose a component](../../../docs/ChooseAComponent.mdx) explains.
+- Tools that share one value, such as alignment (one on) or text styles (any number on): use a [ToggleGroup](../ToggleGroup/README.md). On/off buttons that each keep their own state: [ToggleButtons](../ToggleButton/README.md) in a [ButtonGroup](../ButtonGroup/README.md). A SegmentedControl picks a view or a value, and is one Tab stop with arrows.
 - A question people can leave unanswered, or that can be wrong: use a [RadioGroup](../Radio/README.md), which can start with nothing picked and show an error. A SegmentedControl always has one segment on.
 - More than about five options: use [RadioGroup](../Radio/README.md) or [Select](../Select/README.md).
 

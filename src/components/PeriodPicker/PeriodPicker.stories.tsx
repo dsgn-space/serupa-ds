@@ -27,6 +27,9 @@ export const Quarters: Story = { args: { 'aria-label': 'Quarter', unit: 'quarter
 export const Years: Story = { args: { 'aria-label': 'Fiscal year', unit: 'year', defaultValue: '2023', defaultOpen: true } };
 /** Billing can't go further back than June 2024 or past this month: the periods outside are faded and struck through. */
 export const MinAndMax: Story = { name: 'Min and max', args: { min: '2024-06', max: '2025-03', defaultValue: '2025-01', defaultOpen: true } };
+/** A month people can leave empty. The × clears it and puts focus back in the field. Empty, disabled and read-only fields have none. */
+export const Clearable: Story = { args: { clearable: true, defaultValue: '2025-03' } };
+
 /** Do: keep it to the periods that have data, from the month the account opened to this one. */
 export const DoBoundToData: Story = { name: 'Do: only periods with data', args: { 'aria-label': 'Statement month', min: '2024-06', max: '2025-03', defaultValue: '2025-03', defaultOpen: true } };
 /** Don't: every month, including ones with no statement and ones still to come. */

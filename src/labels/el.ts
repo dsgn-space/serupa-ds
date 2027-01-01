@@ -272,6 +272,7 @@ export const labels: SerupaLabels = {
   showPassword: 'Εμφάνιση κωδικού πρόσβασης',
   capsLockOn: 'Το Caps Lock είναι ενεργό',
   country: 'Χώρα',
+  search: 'Αναζήτηση',
   progressComplete: (name) => (name ? name + ': ολοκληρώθηκε' : 'Ολοκληρώθηκε'),
   ratingStars: (value, formatted = n(value)) => formatted + (value === 1 ? ' αστέρι' : ' αστέρια'),
   ratingValue: (value, max, formatted = n(value), formattedMax = n(max)) => formatted + ' από ' + formattedMax,

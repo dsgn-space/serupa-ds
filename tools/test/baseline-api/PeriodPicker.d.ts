@@ -14,8 +14,9 @@ interface PeriodPickerProps extends Omit<React.ButtonHTMLAttributes<HTMLButtonEl
         range: {
             start: Date;
             end: Date;
-        };
+        } | null;
     }) => void) | undefined;
+    clearable?: boolean | undefined;
     min?: string | undefined;
     max?: string | undefined;
     locale?: string | undefined;

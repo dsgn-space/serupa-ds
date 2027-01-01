@@ -276,6 +276,7 @@ export const labels: SerupaLabels = {
   showPassword: 'Zobrazit heslo',
   capsLockOn: 'Caps Lock je zapnutý',
   country: 'Země',
+  search: 'Hledat',
   progressComplete: (name) => (name ? name + ': dokončeno' : 'Dokončeno'),
   ratingStars: (value, formatted = n(value)) => formatted + ' ' + plural('cs', value, { one: 'hvězdička', few: 'hvězdičky', many: 'hvězdičky', other: 'hvězdiček' }),
   ratingValue: (value, max, formatted = n(value), formattedMax = n(max)) => formatted + ' z ' + formattedMax,

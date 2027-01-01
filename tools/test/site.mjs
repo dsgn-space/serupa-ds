@@ -334,6 +334,7 @@ await inParallel(opened, workers, async (p, w) => {
     noTarget: [...new Set([...document.querySelectorAll('#article a[href^="#"]')].filter((a) => !a.closest('[data-site-demo]') && a.getAttribute('href').length > 1
       && !document.getElementById(decodeURIComponent(a.getAttribute('href').slice(1)))).map((a) => a.getAttribute('href')))],
     demos: document.querySelectorAll('.site-demo').length,
+    picks: [...document.querySelectorAll('.site-picker select')].filter((s) => !s.closest('[data-site-demo]')).map((s) => /** @type {HTMLSelectElement} */ (s).options.length),
     headings: [...document.querySelectorAll('#article h2')].filter((h) => !h.closest('[data-site-demo]')).map((h) => h.textContent.trim()),
     api: [...document.querySelectorAll('#article table')].some((x) => x.querySelector('th')?.textContent === 'Prop' && !!((document.getElementById('props')?.compareDocumentPosition(x) ?? 0) & Node.DOCUMENT_POSITION_FOLLOWING)),
     // What sits on top of the page: an open modal dialog, or an open menu or panel. A tooltip shown beside its button
@@ -439,6 +440,14 @@ await inParallel(opened, workers, async (p, w) => {
   const gone = seen.links.filter((h) => REPO.test(h) && !fs.existsSync(path.join(PROJECT, decodeURIComponent(/** @type {RegExpExecArray} */ (REPO.exec(h))[1]))));
   t(`${p.path}: every link to a file of the repository names one it has`, !gone.length, `no file for ${gone.join(', ')}`);
   t(`${p.path}: every link to a part of the page finds it`, !seen.noTarget.length, `nothing on the page has the id of ${seen.noTarget.slice(0, 8).join(', ')}`);
+  // A block's or pattern's page is one live example with a menu of all its stories, and the short basics: a frame for each
+  // story, over notes for whoever builds it, ran to 14 screens nobody read (1 January 2027).
+  if (p.part && p.stories) {
+    const stories = [...read(p.stories).matchAll(/^export const \w+: Story\b/gm)].length;
+    t(`${p.path} shows its ${stories} stories in one example, without the notes for its builder`,
+      seen.demos === 1 && (stories < 2 ? !seen.picks.length : seen.picks.join() === String(stories)) && !seen.headings.includes('What each part is for'),
+      `${seen.demos} examples, menus of ${seen.picks.join(', ') || 'none'}, headings: ${seen.headings.join(' · ')}`);
+  }
   if (p.stories && /<(Primary|Stories|Canvas)\b/.test(read(p.file))) t(`${p.path} shows its stories`, seen.demos > 0, 'the page has no example in a frame');
   if (p.part) {
     if (props[p.part]?.length) t(`${p.path} shows its props`, seen.api, 'the page has no Props table');
@@ -1372,8 +1381,8 @@ await inParallel(FRAME, workers, async (at, w) => {
       // White text on the bright fills (orange-600, amber-500, lime-500, green-600, emerald-500, teal-500, cyan-500, sky-500,
       // pink-500) is under 4.5:1, an accepted exception (Diki, 13 December 2026), held to BRIGHT_WHITE_FLOOR (1.9:1).
       const brightWhite = (d) => d.fgColor === '#ffffff' && ['#ea580c', '#f59e0b', '#84cc16', '#16a34a', '#10b981', '#14b8a6', '#06b6d4', '#0ea5e9', '#ec4899'].includes(d.bgColor) && d.contrastRatio >= 1.9;
-      // A calendar's days of another month and a placeholder step back in fg-tertiary, 3:1 or more (Diki, 23 and 24 December 2026).
-      const stepsBack = (n) => { const d = n.any?.[0]?.data; return !!d && d.contrastRatio >= 3 && !!document.querySelector(n.target.join(' '))?.matches('.srp-calendar__day--outside, .srp-event-calendar__day--outside .srp-event-calendar__date, .srp-select[data-empty] .srp-select__field, :is(.srp-cascade-select__value, .srp-period-picker__value)[data-empty], .srp-inline-edit__text--placeholder'); };
+      // A calendar's days of another month, a placeholder and a Stepper's steps not reached yet step back in fg-tertiary, 3:1 or more (Diki, 23 and 24 December 2026, 1 January 2027).
+      const stepsBack = (n) => { const d = n.any?.[0]?.data; return !!d && d.contrastRatio >= 3 && !!document.querySelector(n.target.join(' '))?.matches('.srp-calendar__day--outside, .srp-event-calendar__day--outside .srp-event-calendar__date, .srp-select[data-empty] .srp-select__field, :is(.srp-cascade-select__value, .srp-period-picker__value)[data-empty], .srp-inline-edit__text--placeholder, .srp-stepper__step[data-state="upcoming"] :is(.srp-stepper__indicator, .srp-stepper__title, .srp-stepper__description)'); };
       const planned = (n) => { const d = n.any?.[0]?.data; return !!d && ((d.fgColor === '#b45309' && d.contrastRatio >= 4.45) || brightWhite(d) || stepsBack(n)); };
       return r.violations.map((x) => ({ ...x, nodes: x.id === 'color-contrast' ? x.nodes.filter((n) => !planned(n)) : x.nodes }))
         .filter((x) => x.nodes.length).map((x) => `${x.id}: ${x.nodes.slice(0, 2).map((n) => n.target.join(' ')).join(', ')}`);

@@ -26,6 +26,7 @@ interface CascadeSelectProps extends Omit<React.ButtonHTMLAttributes<HTMLButtonE
     loadOptions?: ((path: CascadeOption[]) => Promise<CascadeOption[]>) | undefined;
     levels?: string[] | undefined;
     selectParents?: boolean | undefined;
+    clearable?: boolean | undefined;
     placeholder?: string | undefined;
     size?: "lg" | "md" | "sm" | undefined;
     invalid?: boolean | undefined;

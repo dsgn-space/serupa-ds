@@ -13,6 +13,7 @@ interface ValidityProblem {
 interface InputLabels {
     charactersLeft: (left: number) => string;
     invalidValue: (problem: ValidityProblem) => string;
+    clearValue: (label: string) => string;
 }
 interface InputProps extends Omit<React.InputHTMLAttributes<HTMLInputElement>, "children" | "prefix" | "size"> {
     size?: "lg" | "md" | "sm" | undefined;
@@ -24,6 +25,7 @@ interface InputProps extends Omit<React.InputHTMLAttributes<HTMLInputElement>, "
     showCount?: boolean | undefined;
     mask?: string | undefined;
     actions?: React.ReactNode | undefined;
+    clearable?: boolean | undefined;
 }
 interface InputActionProps extends Omit<React.ButtonHTMLAttributes<HTMLButtonElement>, "children"> {
     icon?: IconSource | undefined;

@@ -94,5 +94,8 @@ export const LongText: Story = {
 };
 
 // Do and don't, drawn on the guide's page beside each rule (the README's "### Do and don't").
+/** An area people can leave empty. The × clears it and puts focus back in the field. Empty, disabled and read-only fields have none. */
+export const Clearable: Story = { args: { clearable: true, defaultValue: ['jabar', 'bandung', 'coblong'] } };
+
 /** Don't: the same word on every column, which leaves people guessing what each one holds. */
 export const DontGenericLevels: Story = { tags: ['!visual'], name: "Don't: give every level the same name", args: { defaultValue: ['jabar', 'bandung', 'coblong'], defaultOpen: true, levels: ['Pilih', 'Pilih', 'Pilih'] } };

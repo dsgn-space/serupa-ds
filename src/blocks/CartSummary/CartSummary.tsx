@@ -229,7 +229,7 @@ export function CartSummary({ items, currency, onQuantityChange, onRemove, onApp
                 <span className="text-sm text-fg-secondary">{l.each(money(item.price))}</span>
               </div>
               <div className="flex items-center gap-2">
-                <NumberInput className="w-32" size="sm" aria-label={l.quantity(item.name)} value={item.quantity} min={1} max={item.max}
+                <NumberInput className="w-32" size="sm" steppers="split" aria-label={l.quantity(item.name)} value={item.quantity} min={1} max={item.max}
                   onValueChange={(v) => { if (v != null && v >= 1 && v !== item.quantity) onQuantityChange(item.id, v); }} />
                 <Button variant="ghost" size="sm" aria-label={`${l.remove} ${item.name}`} onClick={() => remove(item)}>{l.remove}</Button>
               </div>

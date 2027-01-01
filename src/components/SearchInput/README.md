@@ -80,7 +80,7 @@ Drawn from the `WithText` story.
 
 ## Props
 
-Every Input prop works (`size`, `invalid`, `value`, `defaultValue`, `onChange`, `placeholder`, `disabled`…), except `type`, `actions`, `showCount`, `prefix`, `suffix`, `startIcon` and `endIcon`.
+Every Input prop works (`size`, `invalid`, `value`, `defaultValue`, `onChange`, `placeholder`, `disabled`…), except `type`, `actions`, `clearable` (its × is always there), `showCount`, `prefix`, `suffix`, `startIcon` and `endIcon`.
 
 | Prop | Type | Default | Notes |
 | --- | --- | --- | --- |

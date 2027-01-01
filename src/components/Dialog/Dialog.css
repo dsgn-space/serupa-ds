@@ -88,8 +88,9 @@
 .srp-dialog__close { --srp-dialog-close-nudge: calc((var(--text-lg--line-height) - var(--control-height-sm)) / 2); flex-shrink: 0; margin-block-start: var(--srp-dialog-close-nudge); }
 /* Room for a focus ring on every side: the body scrolls, so it clips, and a control at its edge would lose part of
    its ring. Padding gives the room and an equal negative margin takes it back, so the content stays where it was;
+   CommandPalette sets --srp-dialog-bleed, the panel's padding, so a line in its body can reach the panel's edges.
    scroll-padding keeps the room when focus scrolls a control into view. */
-.srp-dialog__body { --srp-dialog-ring-room: calc(var(--focus-ring-width) + var(--focus-ring-offset)); min-height: var(--spacing-0); overflow-y: auto; overscroll-behavior: contain; padding: var(--srp-dialog-ring-room); margin: calc(var(--spacing-0) - var(--srp-dialog-ring-room)); scroll-padding: var(--srp-dialog-ring-room); }
+.srp-dialog__body { --srp-dialog-ring-room: calc(var(--focus-ring-width) + var(--focus-ring-offset)); min-height: var(--spacing-0); overflow-y: auto; overscroll-behavior: contain; padding: var(--srp-dialog-ring-room) var(--srp-dialog-bleed, var(--srp-dialog-ring-room)); margin: calc(var(--spacing-0) - var(--srp-dialog-ring-room)) calc(var(--spacing-0) - var(--srp-dialog-bleed, var(--srp-dialog-ring-room))); scroll-padding: var(--srp-dialog-ring-room); }
 .srp-dialog__body:focus-visible { outline: var(--focus-ring-width) solid var(--dialog-focus-ring, var(--srp-focus-ring, var(--fg-accent))); outline-offset: calc(var(--spacing-0) - var(--focus-ring-width)); }
 .srp-dialog__footer { display: flex; flex-wrap: wrap; align-items: center; justify-content: flex-end; gap: var(--spacing-2); max-inline-size: var(--sizing-full); }
 /* A long label wraps onto more lines instead of ending in an ellipsis (GR74): on a phone the footer is narrowest

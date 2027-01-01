@@ -1,6 +1,10 @@
 # Chosen
 - combobox "Wilayah": Jawa Barat › Kota Bandung › Coblong
 
+# Clearable
+- combobox "Wilayah": Jawa Barat › Kota Bandung › Coblong
+- button "Clear Wilayah"
+
 # ControlledValue
 - combobox "Wilayah": Jawa Timur › Kota Surabaya › Gubeng
 - status: jatim / surabaya / gubeng
