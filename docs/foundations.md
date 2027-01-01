@@ -1068,7 +1068,7 @@ Rules of thumb:
 
 ## Content and voice
 
-How the words in a product built with the system should read: buttons, labels, hints, errors, empty states, confirmations and the words the components say on their own. Write plainly, for someone who is busy and may be using a screen reader, a translation tool or a small screen. Each example has its Indonesian beside the English: the same rules hold in both, and In Indonesian, at the end, adds the ones only Indonesian needs.
+How the words in a product built with the system should read: buttons, labels, hints, errors, empty states, confirmations and the words the components say on their own. Write plainly, for someone who is busy and may be using a screen reader, a translation tool or a small screen.
 
 ### Voice
 
@@ -1085,27 +1085,27 @@ How the words in a product built with the system should read: buttons, labels, h
 
 The voice stays the same; the tone moves with what just happened to the person.
 
-| Moment | Tone | English | Indonesian |
-| --- | --- | --- | --- |
-| A routine thing worked | Brief, done | Changes saved | Perubahan disimpan |
-| Something is under way | What's happening, with … | Saving… | Menyimpan… |
-| A mistake the person can fix | Calm, says how | Enter a password with at least 12 characters | Masukkan kata sandi minimal 12 karakter |
-| A failure they can't fix | Honest, says what happens next | We couldn't reach the server. Your changes are kept and will be sent when you're back online. | Server tidak dapat dihubungi. Perubahan Anda tetap tersimpan dan akan dikirim saat Anda kembali online. |
-| Something that can't be undone | Plain, names what's lost | Delete 3 files? This can't be undone. | Hapus 3 file? Tindakan ini tidak dapat dibatalkan. |
-| A first visit, nothing here yet | Inviting, one next step | Add your first customer | Tambahkan pelanggan pertama Anda |
+| Moment | Tone | Example |
+| --- | --- | --- |
+| A routine thing worked | Brief, done | Changes saved |
+| Something is under way | What's happening, with … | Saving… |
+| A mistake the person can fix | Calm, says how | Enter a password with at least 12 characters |
+| A failure they can't fix | Honest, says what happens next | We couldn't reach the server. Your changes are kept and will be sent when you're back online. |
+| Something that can't be undone | Plain, names what's lost | Delete 3 files? This can't be undone. |
+| A first visit, nothing here yet | Inviting, one next step | Add your first customer |
 
 ### Words to use
 
-One word for one act, so a form reads in one voice and someone using voice control can say what they see. The components' own words follow this list, in both languages.
+One word for one act, so a form reads in one voice and someone using voice control can say what they see. The components' own words follow this list.
 
-| Use | Not | Indonesian | For |
-| --- | --- | --- | --- |
-| choose | pick, select | pilih | taking one or more options from a set: "Choose a date", "Pilih tanggal" |
-| select | click, tap, press | pilih (not "klik", "ketuk") | acting on a control whatever the input: "Select Save". Also for selecting items or text to act on them: "Select all rows", "Pilih semua baris" |
-| enter | type, input, fill in | masukkan (not "ketik", "isi") | putting a value in a field: "Enter your email", "Masukkan email Anda" |
-| sign in, sign out | log in, login, log out | masuk, keluar | starting and ending a session: "Sign in", "Masuk" |
-| remove | delete | hapus, keluarkan | taking something out of a list or a field, when the thing itself stays: a Badge's remove button, "Hapus Desain" |
-| delete | remove | hapus | destroying the thing itself, usually after a confirmation: "Delete project", "Hapus proyek" |
+| Use | Not | For |
+| --- | --- | --- |
+| choose | pick, select | taking one or more options from a set: "Choose a date" |
+| select | click, tap, press | acting on a control whatever the input: "Select Save". Also for selecting items or text to act on them: "Select all rows" |
+| enter | type, input, fill in | putting a value in a field: "Enter your email" |
+| sign in, sign out | log in, login, log out | starting and ending a session: "Sign in" |
+| remove | delete | taking something out of a list or a field, when the thing itself stays: a Badge's remove button |
+| delete | remove | destroying the thing itself, usually after a confirmation: "Delete project" |
 
 ### Capitalization and punctuation
 
@@ -1122,16 +1122,16 @@ One word for one act, so a form reads in one voice and someone using voice contr
 - A link says where it goes: "Billing settings", not "Learn more" on its own. If several links on a page would read the same, give each a distinct name.
 - Icon-only buttons need a name (`aria-label`) that is the same verb you'd write on a text button.
 
-| What it does | Write | Indonesian | Not |
-| --- | --- | --- | --- |
-| Keeps a form's changes | Save changes | Simpan perubahan | OK, Submit, Kirim formulir |
-| Sends something to someone | Send invite | Kirim undangan | Submit, Lanjutkan |
-| Destroys the thing | Delete project | Hapus proyek | Yes, Ya, Confirm, Konfirmasi |
-| Leaves without changing anything | Cancel | Batal | No, Tidak, Close |
-| Asks for more before it acts | Rename… | Ganti nama… | Rename (when a dialog follows) |
-| Tries a failed thing again | Try again | Coba lagi | Retry?, Ulangi? |
-| Brings a file in or out | Upload file, Download report | Unggah file, Unduh laporan | Upload, Download (alone, when it isn't clear what) |
-| Opens another page | Billing settings | Pengaturan tagihan | Learn more, Selengkapnya, Click here, Klik di sini |
+| What it does | Write | Not |
+| --- | --- | --- |
+| Keeps a form's changes | Save changes | OK, Submit |
+| Sends something to someone | Send invite | Submit |
+| Destroys the thing | Delete project | Yes, Confirm |
+| Leaves without changing anything | Cancel | No, Close |
+| Asks for more before it acts | Rename… | Rename (when a dialog follows) |
+| Tries a failed thing again | Try again | Retry? |
+| Brings a file in or out | Upload file, Download report | Upload, Download (alone, when it isn't clear what) |
+| Opens another page | Billing settings | Learn more, Click here |
 
 ### Labels and hints
 
@@ -1143,17 +1143,15 @@ One word for one act, so a form reads in one voice and someone using voice contr
 
 Say what happened and how to fix it, in that order, next to the thing that needs fixing.
 
-| Instead of | Write | Indonesian |
-| --- | --- | --- |
-| Invalid input | Enter a date after 1 Jan 2026 | Masukkan tanggal setelah 1 Jan 2026 |
-| Error 413 | report.pdf is larger than 10 MB | report.pdf lebih dari 10 MB |
-| This field is required | Enter your email | Masukkan email Anda |
-| Something went wrong | We couldn't save your changes. Try again. | Perubahan Anda tidak dapat disimpan. Coba lagi. |
-| photo.heic: this type of file isn’t accepted. | photo.heic isn’t a PNG or JPG. | photo.heic bukan PNG atau JPG. |
-| Passwords do not match | Enter the same password in both fields | Masukkan kata sandi yang sama di kedua kolom |
-| Username already exists | That username is taken. Try another. | Nama pengguna itu sudah dipakai. Coba yang lain. |
-
-In Indonesian, "Kolom ini wajib diisi" and "Terjadi kesalahan" are the same mistakes as "This field is required" and "Something went wrong": say what to enter or what failed.
+| Instead of | Write |
+| --- | --- |
+| Invalid input | Enter a date after 1 Jan 2026 |
+| Error 413 | report.pdf is larger than 10 MB |
+| This field is required | Enter your email |
+| Something went wrong | We couldn't save your changes. Try again. |
+| photo.heic: this type of file isn’t accepted. | photo.heic isn’t a PNG or JPG. |
+| Passwords do not match | Enter the same password in both fields |
+| Username already exists | That username is taken. Try another. |
 
 - Put a field's error in Field's `error`, so it's tied to the control and read with it.
 - If nothing the person does will fix it, say so and say what happens next: "We couldn't reach the server. Your changes are kept and will be sent when you're back online."
@@ -1164,18 +1162,18 @@ In Indonesian, "Kolom ini wajib diisi" and "Terjadi kesalahan" are the same mist
 - An empty state says what will be here and how to add the first one: "No projects yet" and a "Create project" button.
 - A confirmation names the thing and the consequence: "Delete Website redesign? Its 12 tasks are deleted too." Keep destructive confirmations for actions that can't be undone; for the rest, act and offer Undo in a Toast.
 
-| Where | English | Indonesian |
-| --- | --- | --- |
-| Empty list, first visit | No projects yet. Create project | Belum ada proyek. Buat proyek |
-| Empty search or filter | No results for "laporan". Clear filters | Tidak ada hasil untuk "laporan". Hapus filter |
-| Nothing left to do | No new notifications | Tidak ada notifikasi baru |
-| Confirm, title | Delete Website redesign? | Hapus Website redesign? |
-| Confirm, body | Its 12 tasks are deleted too. This can't be undone. | 12 tugas di dalamnya juga akan terhapus. Tindakan ini tidak dapat dibatalkan. |
-| Confirm, buttons | Delete, Cancel | Hapus, Batal |
-| Unsaved changes | Discard changes? Your edits to this page haven't been saved. Discard, Keep editing | Buang perubahan? Perubahan di halaman ini belum disimpan. Buang, Lanjut mengedit |
-| Undo instead of confirming | Project archived. Undo | Proyek diarsipkan. Urungkan |
+| Where | Write |
+| --- | --- |
+| Empty list, first visit | No projects yet. Create project |
+| Empty search or filter | No results for "report". Clear filters |
+| Nothing left to do | No new notifications |
+| Confirm, title | Delete Website redesign? |
+| Confirm, body | Its 12 tasks are deleted too. This can't be undone. |
+| Confirm, buttons | Delete, Cancel |
+| Unsaved changes | Discard changes? Your edits to this page haven't been saved. Discard, Keep editing |
+| Undo instead of confirming | Project archived. Undo |
 
-A confirmation's title asks with the verb on its button, in both languages: "Hapus Website redesign?" has a "Hapus" button, not "Ya" or "OK".
+A confirmation's title asks with the verb on its button: "Delete Website redesign?" has a "Delete" button, not "Yes" or "OK".
 
 ### Numbers, dates and units
 
@@ -1189,34 +1187,21 @@ A confirmation's title asks with the verb on its button, in both languages: "Hap
 
 ### The words the components say
 
-Close buttons, loading text, pagination and the other built-in words come from one set, below. `<SerupaProvider labels>` replaces any of them for a subtree, and each component's own prop (`closeLabel`, `dismissLabel`, `loadingLabel`, …) still wins for one instance. `idLabels` is the full Indonesian set. `labels` and `icons` can be written inline (`labels={{ close: "Tutup" }}`): a re-render with the same contents doesn't re-render the components under the provider.
+Close buttons, loading text, pagination and the other built-in words come from one set, below. `<SerupaProvider labels>` replaces any of them for a subtree, and each component's own prop (`closeLabel`, `dismissLabel`, `loadingLabel`, …) still wins for one instance. `idLabels` is the full Indonesian set. `labels` and `icons` can be written inline (`labels={{ close: "Done" }}`): a re-render with the same contents doesn't re-render the components under the provider.
 
 - Overlays close with "Close" (Dialog, Drawer); notices go away with "Dismiss" (Alert, Toast).
 - Loading is "Loading…" everywhere; give a specific one when you can: `loadingLabel="Saving…"`.
 - When you change one, keep the patterns above: a verb for a button, sentence case, no full stop.
 
-### In Indonesian
-
-`idLabels` and any Indonesian copy follow the rules above, and these as well.
-
-- **Anda, not kamu.** Address the person as "Anda", with a capital A wherever it falls in the sentence ("Zona waktu Anda"). A button or a hint needs neither: the plain verb says it ("Simpan", "Pilih file"). Don't switch to "kamu" for a casual product. A product with that voice changes the labels through `<SerupaProvider labels>`, every one of them, so the two never mix on one screen.
-- **Buttons are the base verb:** "Simpan", "Kirim", "Hapus", "Coba lagi". The me- form is for something under way, with the ellipsis: "Menyimpan…", "Memuat…". A done thing takes di-: "3 dihapus", "Disalin".
-- **No "silakan", "mohon" or "maaf"** in the words the components say, as no "please" or "sorry" in English.
-- **Loanwords.** Use the Indonesian word people already use on their phones and computers: "unduh", "unggah", "kata sandi", "salin", "pengaturan", "pencarian". Keep the loanword where it is the everyday word and the Indonesian one would make people stop: "file", "email", "online", "offline", "slide", "filter". Pick one word for each thing and use it everywhere: "file", not "file" in one place and "berkas" in another; "pilihan", not "pilihan" and "opsi". Loanwords aren't set in italics in an interface, and Indonesian affixes don't go on English words ("mengunggah", not "meng-upload").
-- **Plurals.** A number already says there's more than one, so the noun stays as it is: "3 file", "12 pesan baru", never "3 file-file". `plural()` takes the same form for one and many.
-- **Dates and times.** Day, month, year, with no comma: "24 Okt 2026" or "24 Oktober 2026". Times use a full stop, "14.30", as `Intl.DateTimeFormat` writes for `id-ID`. Let the locale write both.
-- **Numbers and money.** A full stop groups thousands and a comma marks decimals: "12.400", "2,5 MB". Rupiah goes before the amount, and whole rupiah need no ",00": "Rp 12.400" (`maximumFractionDigits: 0`). Let `Intl.NumberFormat` with `id-ID` write them; never build one by hand from the English form.
-- **Ranges.** In a sentence write "sampai" ("3 sampai 12"); in a short label use an en dash with no spaces ("1–5"), as in English.
-
 ## Data formats
 
-How values read on a screen: numbers, money, dates, values that are missing and values that are partly hidden. One app writes each kind one way everywhere, and the reader's locale decides the marks, so "Rp 1.200.000" and "IDR 1,200,000.00" never meet on the same page. [Content and voice](#content-and-voice) covers the words around them.
+How values read on a screen: numbers, money, dates, values that are missing and values that are partly hidden. One app writes each kind one way everywhere, and the reader's locale decides the marks, so "$1,200" and "USD 1,200.00" never meet on the same page. [Content and voice](#content-and-voice) covers the words around them.
 
 ### Numbers
 
 | Value | Write it | With |
 | --- | --- | --- |
-| A count or a measurement | Grouped digits, as the locale groups them: "12,400" in English, "12.400" in Indonesian | `FormattedNumber`, `formatNumber()` |
+| A count or a measurement | Grouped digits, as the locale groups them: "12,400" in English, "12.400" in German | `FormattedNumber`, `formatNumber()` |
 | A large count where the exact figure doesn't matter at a glance | Short, "1.2M", with the full number in its tooltip | `format="compact"` |
 | A share | A percentage, with as many decimals as the decision needs and no more: "46%", "12.3%" | `format="percent"` |
 | A change | Its sign, and its direction in words where color shows it too: "+3.1%", "Up 12%" | `options={{ signDisplay: "always" }}` |
@@ -1230,10 +1215,10 @@ How values read on a screen: numbers, money, dates, values that are missing and 
 
 ### Money
 
-- The amount and its currency always go together. With one currency in the app, the symbol is enough ("Rp 12.400", "$19.99"). When two or more can appear, write the code so "$" can't be read as the wrong dollar ("US$19.99", or "USD 19.99" with `options={{ currencyDisplay: "code" }}`).
-- The currency sets the decimals: two for dollars, none for rupiah or yen. `format="currency"` knows; don't add ",00" by hand.
-- A total is exact. Shorten ("Rp 1,2 jt") only on a chart axis or a summary tile, with the exact amount one step away.
-- Negative amounts take a minus sign, and say what they are in words: "Refund −Rp 50.000". Never color alone.
+- The amount and its currency always go together. With one currency in the app, the symbol is enough ("$19.99"). When two or more can appear, write the code so "$" can't be read as the wrong dollar ("US$19.99", or "USD 19.99" with `options={{ currencyDisplay: "code" }}`).
+- The currency sets the decimals: two for dollars, none for yen. `format="currency"` knows; don't add ",00" by hand.
+- A total is exact. Shorten ("$1.2M") only on a chart axis or a summary tile, with the exact amount one step away.
+- Negative amounts take a minus sign, and say what they are in words: "Refund −$50.00". Never color alone.
 
 ### Dates and times
 

@@ -248,7 +248,7 @@ export function ReadmeSections({ headings, reserve, fold, before, inStorybook = 
   }));
   const names = [...(fold === true ? headings : fold ?? []), ...inStorybook];
   const parted = (text: string) => foldsIn(text, names).filter((x) => !(onSite && typeof x !== 'string' && inStorybook.includes(x.title)));
-  const cut = before ? linked.search(new RegExp(`^#+ ${before.replace(/[?.()]/g, '\\$&')}$`, 'm')) : -1, above = cut < 0 ? [] : parted(linked.slice(0, cut));
+  const cut = [...linked.matchAll(/^#+ (.+)$/gm)].find((h) => h[1] === before)?.index ?? -1, above = cut < 0 ? [] : parted(linked.slice(0, cut));
   const drawn = [...above, ...parted(linked.slice(Math.max(cut, 0)))];
   const first = cut < 0 ? drawn.findIndex((x) => typeof x !== 'string') : above.length;
   const draw = (x: (typeof drawn)[number], i: number) => (typeof x === 'string'
