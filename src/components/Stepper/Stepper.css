@@ -97,6 +97,34 @@ button.srp-stepper__head:active .srp-stepper__indicator { background-image: line
 /* A long word wraps, here and in the titles, so a narrow stepper never makes the page scroll sideways (RF1). */
 .srp-stepper__summary { margin: var(--spacing-2) var(--spacing-0) var(--spacing-0); font-variant-numeric: tabular-nums; color: var(--stepper-description-color, var(--fg-secondary)); overflow-wrap: anywhere; }
 .srp-stepper__summary .srp-stepper__title { color: var(--stepper-title-color, var(--fg)); }
+/* A step that's loading: Loader's ring where its number or check was, in the same color, at the icons' size. */
+.srp-stepper .srp-loader { --srp-loader-size: var(--spacing-4); }
+.srp-stepper--size-sm .srp-loader { --srp-loader-size: var(--spacing-3\.5); }
+/* variant="bar": a bar over each title, every step as wide as the others. Done and current bars are filled; a done one also has a
+   check before its title, and the current title is in the text color, where the ones around it are muted. */
+.srp-stepper--bar .srp-stepper__list { display: grid; grid-auto-flow: column; grid-auto-columns: minmax(var(--spacing-0), 1fr); gap: var(--stepper-bar-spacing, var(--spacing-2)); }
+.srp-stepper--bar .srp-stepper__head { flex: auto; flex-direction: column; align-items: stretch; gap: var(--spacing-2); max-width: none; min-block-size: var(--spacing-6); }
+.srp-stepper__bar { flex: none; block-size: var(--stepper-bar-height, var(--spacing-1)); border-radius: var(--stepper-radius, var(--radius-pill)); background: var(--stepper-indicator-bg, var(--fill)); }
+.srp-stepper__step:where([data-state="current"], [data-state="complete"]) .srp-stepper__bar { background: var(--stepper-bg-active, var(--accent)); }
+.srp-stepper__step:where([data-state="error"]) .srp-stepper__bar { background: var(--stepper-bg-error, var(--danger)); }
+.srp-stepper__step:where([data-state="warning"]) .srp-stepper__bar { background: var(--stepper-warning-bg, var(--warning)); }
+button.srp-stepper__head:active .srp-stepper__bar { background-image: linear-gradient(var(--srp-step-held), var(--srp-step-held)); --srp-step-held: color-mix(in srgb, var(--stepper-wash-pressed, var(--fg)) calc(var(--stepper-layer-pressed, 0.1) * 100%), transparent); }
+.srp-stepper--bar .srp-stepper__text { padding-top: var(--spacing-0); }
+.srp-stepper--bar .srp-stepper__step:not([aria-current]) .srp-stepper__title { color: var(--stepper-description-color, var(--fg-secondary)); }
+.srp-stepper__mark { display: inline-flex; margin-inline-end: var(--spacing-1); vertical-align: text-bottom; }
+.srp-stepper__mark .srp-icon { font-size: var(--spacing-4); }
+.srp-stepper__step:where([data-state="complete"]) .srp-stepper__mark { color: var(--stepper-mark, var(--fg-accent)); }
+.srp-stepper__step:where([data-state="error"]) .srp-stepper__mark { color: var(--stepper-mark-error, var(--fg-danger)); }
+.srp-stepper__step:where([data-state="warning"]) .srp-stepper__mark { color: var(--stepper-mark-warning, var(--fg-warning)); }
+.srp-stepper--bar .srp-stepper__summary { margin-top: var(--spacing-0); }   /* the bars' press area is already the room above it */
+/* The titles fit while the longest word does, 80px a step at least; narrower, only the bars stay, with the one line under them. */
+.srp-stepper--bar.srp-stepper--measure .srp-stepper__list { width: min-content; grid-auto-columns: 1fr; }
+.srp-stepper--bar.srp-stepper--measure .srp-stepper__step { min-width: var(--spacing-20); }
+.srp-stepper--bar.srp-stepper--measure .srp-stepper__text { overflow-wrap: normal; }
+@media (forced-colors: active) {
+  .srp-stepper__bar { background: Canvas; border: var(--border-width-1) solid CanvasText; }
+  .srp-stepper__step:where([data-state="current"], [data-state="complete"]) .srp-stepper__bar { background: Highlight; border-color: Highlight; forced-color-adjust: none; }
+}
 @media (forced-colors: active) {
   .srp-stepper__indicator { border-color: CanvasText; }
   .srp-stepper__step:where([data-state="current"]) .srp-stepper__indicator, .srp-stepper__step:where([data-state="complete"]) .srp-stepper__indicator { background: Highlight; color: HighlightText; border-color: Highlight; forced-color-adjust: none; }

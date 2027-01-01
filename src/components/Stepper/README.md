@@ -41,7 +41,7 @@ Drawn from the `Playground` story.
 2. **Indicator** (`.srp-stepper__indicator`): its number, or a mark when it's done or has a problem.
 3. **Title** (`.srp-stepper__title`): the stage's name.
 4. **Description** (`.srp-stepper__description`): optional detail under the title.
-5. **Connector** (`.srp-stepper__connector`): the line to the next step, filled once this one is done.
+5. **Connector** (`.srp-stepper__connector`): the line to the next step, filled once this one is done. With `variant="bar"` there are no circles or lines, but a **bar** (`.srp-stepper__bar`) over each title.
 6. **Current step** (`.srp-stepper__step--current`): the stage you're on.
 
 ## How to use
@@ -50,11 +50,14 @@ Drawn from the `Playground` story.
 - Mark a step people can skip with `optional: true` rather than writing it in the title; it shows the "Optional" tag.
 - Set `status: 'error'` on a step with a problem, so people can find it from the stepper. Use `status: 'warning'` for a softer problem that doesn't stop people going on, such as photos still to add.
 - Pass `onStepClick` only when going back is safe: it makes completed steps buttons that go back to them.
+- Set `status: 'loading'` on a step while its work runs, such as checking a file: a spinner takes the place of its number or check, and it's read out as loading.
+- Use `variant="bar"` for a quiet stepper over a form or in a dialog: three to five steps with short titles. Keep the circles where the steps' numbers help ("go back to step 2"), for a vertical stepper, and for long descriptions.
 - For a form people can fill in any order, add `clickable="all"`: every step but the current one becomes a button, upcoming ones too.
 
 ### Behavior
 
 - Upcoming steps have a soft gray circle (`fill`) with their number, and a line in the same gray before them, in the digits of the locale from `SerupaProvider` (or the browser), as Calendar writes its days: ٣ in Egyptian Arabic. The current step is filled in `accent`. Completed steps are filled with a check, and the line after them turns `accent`. Error steps are filled in danger. Warning steps are filled in `warning`, with a white mark.
+- With `variant="bar"`, every step has a 4px bar in its state's color, all as wide as each other, with its title under it. Color isn't the only sign: a completed step has a check before its title, an error, a warning or a loading one its own mark, and the current title is in the full text color where the others are muted. When the titles don't fit (under about 80px a step, or a word that's longer), the bars stay with "Step 2 of 4: Profile" under them.
 - Horizontal lines stretch between steps, level with the middle of the circles.
 - When a horizontal Stepper is too narrow for its titles side by side (a phone, or 400% zoom), it keeps the circles and lines and shows one line under them: "Step 2 of 4: Profile". It switches back as soon as the titles fit, and the page never scrolls sideways. With many steps the lines shrink to 4px, and if the circles still don't fit they take the `sm` size, so eight steps fit a 320px screen. For descriptions people need to read on a phone, use `orientation="vertical"`.
 
@@ -82,13 +85,14 @@ Drawn from the `Playground` story.
 | Prop | Type | Default | Notes |
 | --- | --- | --- | --- |
 | `id` | string | none | Goes to the root `<nav>`. |
-| `steps` | `{ title, description?, optional?, status? }[]` | | `status: 'error'` marks a step with a problem, `'warning'` one with a softer problem. |
+| `steps` | `{ title, description?, optional?, status? }[]` | | `status: 'error'` marks a step with a problem, `'warning'` one with a softer problem, `'loading'` one whose work is running. |
 | `current` | `number` | | The current step's index, from 0. Steps before it are complete; `steps.length` marks them all complete. |
-| `orientation` | `'horizontal' \| 'vertical'` | `'horizontal'` | |
+| `variant` | `'circles' \| 'bar'` | `'circles'` | Numbered circles joined by lines, or a thin bar over each title with no numbers. |
+| `orientation` | `'horizontal' \| 'vertical'` | `'horizontal'` | Bars always stand side by side. |
 | `size` | `'sm' \| 'md'` | `'md'` | 24px circles with `text-xs`, or 32px with `text-sm`. |
 | `onStepClick` | `(index: number) => void` | | Makes completed steps buttons that go back to them. |
 | `clickable` | `'completed' \| 'all'` | `'completed'` | Which steps `onStepClick` makes buttons: the completed ones, or every step but the current one. |
-| `labels` | `{ completed?, error?, warning?, optional?, stepOf? }` | `'completed'`, `'has an error'`, `'needs attention'`, `'Optional'`, "Step 2 of 4" | Words read out after a step's title, the optional tag, and the line shown when it's too narrow for every title. |
+| `labels` | `{ completed?, error?, warning?, loading?, optional?, stepOf? }` | `'completed'`, `'has an error'`, `'needs attention'`, `'Loading…'`, `'Optional'`, "Step 2 of 4" | Words read out after a step's title, the optional tag, and the line shown when it's too narrow for every title. |
 
 It renders a `<nav>`; name it with `aria-label` (default `'Progress'`). `className`, `ref` and other props go to the `<nav>`.
 
@@ -158,6 +162,9 @@ Each is an optional override: set it on the page, a container or one stepper. Th
 | `--stepper-connector-complete` | `accent` | The line after a completed step. |
 | `--stepper-focus-ring` | `fg-accent` | A clickable step's keyboard focus ring. |
 | `--stepper-edge-active` | `accent` | The current and complete steps' edge and the complete connector's: the fill's own color |
+| `--stepper-mark` | `fg-accent` | variant="bar": the check before a completed step's title. |
+| `--stepper-mark-error` | `fg-danger` | variant="bar": the mark before the title of a step with an error. |
+| `--stepper-mark-warning` | `fg-warning` | variant="bar": the mark before the title of a step with a warning. |
 
 **Sizing**
 
@@ -165,6 +172,7 @@ Each is an optional override: set it on the page, a container or one stepper. Th
 | --- | --- | --- |
 | `--stepper-indicator-size-sm` | `spacing-6` | The circle, size="sm" (24px). |
 | `--stepper-indicator-size-md` | `spacing-8` | The circle, size="md", the default (32px). |
+| `--stepper-bar-height` | `spacing-1` | variant="bar": how thick the bars are (4px). |
 
 **Border**
 
@@ -179,6 +187,7 @@ Each is an optional override: set it on the page, a container or one stepper. Th
 | --- | --- | --- |
 | `--stepper-gap` | `spacing-3` | Space between a circle and its text (12px). |
 | `--stepper-connector-gap` | `spacing-2` | Space around a line (8px). |
+| `--stepper-bar-spacing` | `spacing-2` | variant="bar": the room between two bars. |
 
 **Type**
 
