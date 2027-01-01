@@ -198,6 +198,8 @@ function TableOfContentsRender({ ref, ...props }: TableOfContentsProps & React.R
     </ul>
   );
   const head = titled ? <p className="srp-toc__title" id={titleId}>{title}</p> : null;
+  // No sections given: no "On this page" landmark with nothing in it.
+  if (props.items && !props.items.length) return null;
   return (
     <nav {...rest} {...railHandlers} ref={setNav} className={cn('srp-toc', rail && 'srp-toc--rail', props.className)} data-component="table-of-contents"
       data-variant={rail ? 'rail' : undefined} data-open={rail && open ? '' : undefined} data-dismissed={rail && dismissed ? '' : undefined}

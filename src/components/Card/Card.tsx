@@ -1,5 +1,6 @@
 'use client';
 import * as React from 'react';
+import { ariaName } from '../../internal/ariaOn';
 import { cn, domId, oneOf, omit } from '../../internal/cn';
 import { config } from '../../internal/config';
 import { flattenChildren } from '../../internal/children';
@@ -57,7 +58,7 @@ function CardRender({ ref, ...props }: CardProps & React.RefAttributes<HTMLEleme
   const inLink = React.useContext(CardLinkContext) != null;
   if (!isLink) return <Tag {...rest} ref={ref as React.Ref<HTMLDivElement & HTMLLIElement>} className={cls} data-component="card" data-variant={variant}>
     {inLink ? <CardLinkContext.Provider value={null}>{props.children}</CardLinkContext.Provider> : props.children}</Tag>;
-  const link: CardLinkProps = { href: props.href!, target: props.target, rel: props.target === '_blank' && props.rel == null ? 'noopener noreferrer' : props.rel, 'aria-label': rest['aria-label'] };
+  const link: CardLinkProps = { href: props.href!, target: props.target, rel: props.target === '_blank' && props.rel == null ? 'noopener noreferrer' : props.rel, 'aria-label': ariaName(rest['aria-label']) };
   delete rest['aria-label'];
   // A direct CardHeader with a title takes the link; otherwise the card gets an empty one, named by its own text.
   const titled = flattenChildren(props.children).some((c) => React.isValidElement(c) && c.type === CardHeader && hasContent((c.props as CardHeaderProps).title));
@@ -103,7 +104,7 @@ function CardRender({ ref, ...props }: CardProps & React.RefAttributes<HTMLEleme
 /** A surface that groups related content and actions: CardHeader, CardBody and CardFooter inside. With href, the whole card is a link. */
 export const Card = /* @__PURE__ */ named('Card', CardRender);
 
-const hasContent = (n: React.ReactNode) => n != null && n !== false && n !== '';
+const hasContent = (n: React.ReactNode) => n != null && n !== false && !(typeof n === 'string' && !n.trim());   // a title of spaces names nothing
 
 export interface CardHeaderProps extends Omit<React.HTMLAttributes<HTMLDivElement>, 'title'> {
   /** The card's title, as a heading. */

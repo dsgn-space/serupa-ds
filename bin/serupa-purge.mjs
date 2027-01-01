@@ -19,6 +19,7 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { run } from './lib/fileProblem.mjs';
 
 const HERE = path.dirname(fileURLToPath(import.meta.url));
 const EXT = ['.html', '.htm', '.js', '.jsx', '.ts', '.tsx', '.mjs', '.cjs', '.vue', '.svelte', '.astro', '.md', '.mdx', '.php', '.erb', '.hbs', '.njk', '.liquid', '.twig', '.py', '.json'];
@@ -188,7 +189,7 @@ const stop = (message) => { console.error(`serupa-purge: ${message}\n${USAGE}`);
 function main(argv) {
   const sources = [], keep = [];
   let out = 'bundle.min.css', css = path.join(HERE, '..', 'dist', 'bundle.css'), mode = 'src', components = false;
-  const value = (i) => (argv[i] != null && !argv[i].startsWith('-') ? argv[i] : stop(`${argv[i - 1]} needs a file name`));
+  const value = (i) => (argv[i] && !argv[i].startsWith('-') ? argv[i] : stop(`${argv[i - 1]} needs a file name`));
   for (let i = 0; i < argv.length; i++) {
     const a = argv[i];
     if (a === '-h' || a === '--help') { console.log(fs.readFileSync(fileURLToPath(import.meta.url), 'utf8').split('\nimport ')[0].replace(/^#!.*\n/, '').replace(/^\/\/ ?/gm, '')); return; }
@@ -212,4 +213,7 @@ function main(argv) {
   console.log(`${out}: ${(result.length / 1024).toFixed(1)} KB (from ${Math.round(full.replace(/\/\*[\s\S]*?\*\//g, '').length / 1024)} KB)`);
 }
 
-if (process.argv[1] && fs.realpathSync(process.argv[1]) === fileURLToPath(import.meta.url)) main(process.argv.slice(2));
+if (process.argv[1] && fs.realpathSync(process.argv[1]) === fileURLToPath(import.meta.url)) {
+  // No top-level await here: the PostCSS plugin require()s this file, and require() refuses a module that awaits.
+  Promise.resolve(run('serupa-purge', main, process.argv.slice(2))).then((code) => { if (code !== undefined) process.exitCode = code; });
+}

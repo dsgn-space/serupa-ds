@@ -28,7 +28,7 @@
 .srp-command-palette__heading { padding: var(--spacing-1\.5) var(--spacing-2) var(--spacing-1); font-size: var(--text-xs); line-height: var(--text-xs--line-height); font-weight: var(--font-medium); color: var(--command-palette-heading, var(--fg-secondary)); }
 .srp-command-palette__option {
   --srp-bar: var(--highlight-indicator-width);
-  display: flex; align-items: center; gap: var(--spacing-2); min-height: var(--command-palette-option-height, var(--control-height-lg)); padding: var(--spacing-1) var(--spacing-2);
+  display: flex; flex-wrap: wrap; align-items: center; gap: var(--spacing-2); min-height: var(--command-palette-option-height, var(--control-height-lg)); padding: var(--spacing-1) var(--spacing-2);
   border-radius: var(--radius-control); cursor: var(--cursor-interactive); touch-action: manipulation; -webkit-user-select: none; user-select: none;
 }
 .srp-command-palette__option:dir(rtl) { --srp-bar: calc(var(--highlight-indicator-width) * -1); }
@@ -47,7 +47,7 @@
 .srp-command-palette__text { display: flex; flex: auto; flex-direction: column; min-width: var(--spacing-0); }
 .srp-command-palette__description { font-size: var(--text-xs); line-height: var(--text-xs--line-height); color: var(--command-palette-muted, var(--fg-secondary)); overflow-wrap: anywhere; }   /* wraps, as the label does: an ellipsis hid the rest with no way to read it */
 .srp-command-palette__option:where([data-active]) .srp-command-palette__description { color: inherit; }
-.srp-command-palette__keys { flex: none; margin-inline-start: auto; }
+.srp-command-palette__keys { flex: none; flex-wrap: wrap; max-inline-size: var(--sizing-full); margin-inline-start: auto; }   /* a shortcut wider than the row left beside the name (200% zoom) goes under it, as a Meter's value does */
 .srp-command-palette__empty { margin: var(--spacing-0); padding: var(--spacing-6) var(--spacing-2); text-align: center; color: var(--command-palette-muted, var(--fg-secondary)); }
 /* Loading: the ring beside its words, centred as the empty text is; under rows already listed it takes less room. */
 .srp-command-palette__loading { display: flex; align-items: center; justify-content: center; gap: var(--spacing-2); }

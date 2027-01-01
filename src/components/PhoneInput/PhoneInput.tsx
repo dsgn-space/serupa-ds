@@ -280,13 +280,13 @@ function PhoneInputRender({ ref, ...props }: PhoneInputProps & React.RefAttribut
   }, [said]);
 
   const onTriggerKey = function (e: React.KeyboardEvent<HTMLButtonElement>) {
-    if (locked || e.altKey || e.ctrlKey || e.metaKey) return;
+    if (locked || e.defaultPrevented || e.altKey || e.ctrlKey || e.metaKey) return;
     if (e.key === 'ArrowDown' || e.key === 'ArrowUp') { e.preventDefault(); show(''); }
     else if (e.key.length === 1 && e.key !== ' ' && !isComposing(e)) { e.preventDefault(); show(e.key); }   // typing on it starts the search
   };
   const onSearchKey = function (e: React.KeyboardEvent<HTMLInputElement>) {
     // With Alt, Ctrl or ⌘ the arrows are the browser's or the system's, as on the menu button.
-    if (isComposing(e) || ((e.key === 'ArrowDown' || e.key === 'ArrowUp') && (e.altKey || e.ctrlKey || e.metaKey))) return;
+    if (e.defaultPrevented || isComposing(e) || ((e.key === 'ArrowDown' || e.key === 'ArrowUp') && (e.altKey || e.ctrlKey || e.metaKey))) return;
     const n = shownList.length;
     if (e.key === 'ArrowDown' || e.key === 'ArrowUp') {
       e.preventDefault();

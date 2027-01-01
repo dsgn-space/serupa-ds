@@ -297,6 +297,14 @@ function ComboboxRender({ ref, ...given }: ComboboxProps & React.RefAttributes<H
   const [active, setActive] = React.useState(-1);    // index into opts
   const box = React.useRef<HTMLSpanElement | null>(null);
   const input = React.useRef<HTMLInputElement | null>(null);
+  // A closed Dialog or Drawer keeps its fields on the page, hidden: the field has gone, so its load is called off.
+  React.useEffect(() => {
+    const d = input.current?.closest('dialog');
+    if (!d) return;
+    const stop = () => { const l = loader.current; window.clearTimeout(l.timer); if (l.ctl) l.ctl.abort(); setBusy(false); };
+    d.addEventListener('close', stop);
+    return () => d.removeEventListener('close', stop);
+  }, []);
   const mergedRef = useMergedRef(ref, (n) => { input.current = n; nameRef(n); });
   const pop = React.useRef<HTMLDivElement | null>(null);
   const locked = !!rest.disabled || !!rest.readOnly;

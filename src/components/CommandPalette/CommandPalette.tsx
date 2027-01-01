@@ -1,5 +1,6 @@
 'use client';
 import { numberFormat } from '../../internal/intl';
+import { ariaName } from '../../internal/ariaOn';
 import * as React from 'react';
 import { useControllable } from '../../internal/controllable';
 import { cn, domId, omit, useLatest } from '../../internal/cn';
@@ -227,7 +228,7 @@ function CommandPaletteRender({ ref, onOpenChange, commands, limit, ...props }: 
   };
 
   return (
-    <Dialog {...rest} ref={ref} className={cn('srp-command-palette', props.className)} aria-label={rest['aria-label'] || labels.commandPalette}
+    <Dialog {...rest} ref={ref} className={cn('srp-command-palette', props.className)} aria-label={ariaName(rest['aria-label']) || (rest['aria-labelledby'] ? undefined : labels.commandPalette)}
       open={open} onOpenChange={change} closeButton={false} initialFocus={field} closeOnBackdrop={props.closeOnBackdrop} finalFocus={props.finalFocus}>
       <div className="srp-command-palette__search">
       <input ref={field} id={base + '-field'} className="srp-command-palette__field" type="text" role="combobox" aria-expanded="true" aria-controls={base + '-list'}
@@ -272,7 +273,7 @@ const Option = /* @__PURE__ */ React.memo(function Option({ r, id, on, query, ac
     <div id={id} role="option" tabIndex={-1} aria-selected={on} aria-disabled={r.c.disabled || undefined} aria-describedby={r.c.description ? `${id}-d` : undefined}
       className={cn('srp-command-palette__option', on && 'srp-command-palette__option--active', r.c.disabled && 'srp-command-palette__option--disabled')} data-active={on ? '' : undefined} data-disabled={r.c.disabled ? '' : undefined}
       onMouseDown={(e) => e.preventDefault()} onMouseMove={() => act.hover(r)} onClick={() => act.choose(r)}
-      onKeyDown={(e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); act.choose(r); } }}>
+      onKeyDown={(e) => { if ((e.key === 'Enter' || e.key === ' ') && !e.defaultPrevented && !isComposing(e) && !e.altKey && !e.ctrlKey && !e.metaKey) { e.preventDefault(); act.choose(r); } }}>
       {r.c.icon != null ? <span className="srp-command-palette__icon" aria-hidden>{asIcon(r.c.icon)}</span> : null}
       {r.c.description ? (
         <span className="srp-command-palette__text">

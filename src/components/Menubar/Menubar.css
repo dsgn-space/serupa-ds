@@ -14,7 +14,7 @@
 /* Focusable only from code (tabIndex -1, for the menubar role): a press between names draws no ring. */
 .srp-menubar:focus { outline: none; }
 .srp-menubar__item {
-  display: inline-flex; align-items: center;
+  display: inline-flex; align-items: center; min-inline-size: var(--spacing-0); max-inline-size: var(--sizing-full); overflow-wrap: anywhere;   /* a name longer than the bar wraps in it */
   min-height: var(--menubar-item-height, var(--control-height-sm));
   padding-block: 0; padding-inline: var(--menubar-item-padding-x, var(--spacing-3));   /* no UA padding above and below: WebKit's made a name 25px high, not 24 */
   border: none; border-radius: var(--menubar-item-radius, var(--radius-control));

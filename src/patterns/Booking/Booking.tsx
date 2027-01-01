@@ -93,7 +93,7 @@ export const nightsBetween = (start: string, end: string): number => Math.round(
 /** The booked nights a stay takes in, from the first night to the last (the day it ends is not a night of it). */
 export function takenIn(stay: { start: string; end: string }, taken: readonly string[]): string[] {
   const end = day(stay.end);
-  return [...taken].sort().filter((n) => n >= stay.start && day(n) < end);
+  return [...new Set(taken)].sort().filter((n) => n >= stay.start && day(n) < end);
 }
 
 /** Booked nights in runs, each written as the stay it is: the day it starts and the day after its last night. */

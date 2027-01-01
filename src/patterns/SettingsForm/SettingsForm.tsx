@@ -82,7 +82,7 @@ const id = (k: keyof Profile) => `profile-${k}`;
 export function profileProblems(p: Profile): ErrorSummaryItem[] {
   const rules: [keyof Profile, boolean, string][] = [
     ['name', !p.name.trim(), 'Enter your name, as your team should see it'],
-    ['email', !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(p.email.trim()), 'Enter an email address, like name@example.com'],
+    ['email', !/^[^\s@]+@[^\s@.]+(\.[^\s@.]+)+$/.test(p.email.trim()), 'Enter an email address, like name@example.com'],
     ['bio', p.bio.length > BIO_MAX, `Shorten your bio to ${BIO_MAX} characters or fewer`],
   ];
   return rules.filter(([, bad]) => bad).map(([k, , message]) => ({ field: id(k), message }));

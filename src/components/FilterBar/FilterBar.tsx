@@ -1,5 +1,6 @@
 'use client';
 import { numberFormat, dateFormat, listFormat } from '../../internal/intl';
+import { ariaName } from '../../internal/ariaOn';
 import { localDate } from '../../internal/dates';
 import * as React from 'react';
 import { isComposing } from '../../internal/ime';
@@ -201,12 +202,12 @@ function FilterBarRender({ ref, ...props }: FilterBarProps & React.RefAttributes
     }
     if (f.type === 'boolean') return <Switch checked={v === true} onCheckedChange={(on) => put(on)}>{f.label}</Switch>;
     return <Input aria-label={f.label} placeholder={f.placeholder} value={typeof v === 'string' ? v : ''} onChange={(e) => put(e.target.value)}
-      onKeyDown={(e) => { if (e.key === 'Enter' && !isComposing(e)) { e.preventDefault(); focusNext.current = f.id; closeEditor(f); } }} />;
+      onKeyDown={(e) => { if (e.key === 'Enter' && !e.defaultPrevented && !isComposing(e) && !e.altKey && !e.ctrlKey && !e.metaKey) { e.preventDefault(); focusNext.current = f.id; closeEditor(f); } }} />;
   };
 
   const mergedRef = useMergedRef(ref, (n) => { root.current = n; });
   return (
-    <div {...rest} ref={mergedRef} role="group" aria-label={props['aria-label'] || (props['aria-labelledby'] ? undefined : L.filterBar)}
+    <div {...rest} ref={mergedRef} role="group" aria-label={ariaName(props['aria-label']) || (props['aria-labelledby'] ? undefined : L.filterBar)}
       className={cn('srp-filter-bar', props.className)} data-component="filter-bar">
       <ul className="srp-filter-bar__chips" role="list">
         {active.map((f) => (

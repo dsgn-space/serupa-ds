@@ -14,6 +14,10 @@ const PUBLIC = {
   'internal/viewTransition': { from: PKG, names: ['withViewTransition'] },
   'internal/formatFileSize': { from: PKG, names: ['formatFileSize'] },
   'internal/fileKind': { from: PKG, names: ['attachmentKind'] },
+  'internal/currency': { from: PKG, names: ['minorDigits'] },
+  'material/types': { from: PKG, names: ['IconData'] },
+  // Every Material Symbol: serupa-ds/icons exports each by its name.
+  'material/icons': { from: `${PKG}/icons`, names: '*' },
 };
 const KINDS = { patterns: 'pattern', blocks: 'block' };
 
@@ -29,7 +33,7 @@ export function rewrite(code) {
     if ((m = /^\.\.\/\.\.\/((?:internal|material)\/\w+)$/.exec(from))) {
       const pub = PUBLIC[m[1]];
       const names = what.replace(/[{}]/g, '').split(',').map((n) => n.trim().replace(/^type\s+/, '').split(/\s+as\s+/)[0]).filter(Boolean);
-      const not = names.filter((n) => !pub || !pub.names.includes(n));
+      const not = names.filter((n) => !pub || (pub.names !== '*' && !pub.names.includes(n)));
       if (not.length) { missing.push(...not.map((n) => `${n} (${m[1]})`)); return line; }
       return `import ${type ?? ''}${what} from '${pub.from}';`;
     }

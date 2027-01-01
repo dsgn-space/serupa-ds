@@ -52,6 +52,12 @@ t('search with no words is a usage error', answer(data, ['search']).code === 2);
 const run = (...a) => spawnSync(process.execPath, [path.join(PROJECT, 'bin', 'serupa-docs.mjs'), ...a], { encoding: 'utf8' });
 const r = run('Toast', 'when not');
 t('npx serupa-docs Toast "when not" prints that section', r.status === 0 && r.stdout.startsWith('## When not to use'), r.stderr || r.stdout.slice(0, 80));
+const token = run('search', '--bg-sunken'), afterEnd = run('search', '--', '--bg-sunken'), notOption = run('--unknown');
+t('search finds a token by its name, dashes and all, with or without -- before it; another dash word is still unknown', token.status === 0 && token.stdout.includes('--bg-sunken')
+  && afterEnd.status === 0 && afterEnd.stdout.includes('--bg-sunken') && notOption.status === 2, token.stderr + afterEnd.stderr);
+t('search "" or "   " has no words: a usage error, not every indented line', answer(data, ['search', '']).code === 2 && answer(data, ['search', '   ']).code === 2);
+const topicPart = answer(data, ['Install', 'colors']);
+t('a word after a topic says a topic has no sections, not that the topic isn\'t there', topicPart.code === 1 && /is a topic/.test(topicPart.stderr) && !/no component or topic/.test(topicPart.stderr), topicPart.stderr);
 
 // llms.txt: the first thing an agent reads.
 const llms = fs.readFileSync(path.join(PROJECT, 'dist', 'llms.txt'), 'utf8');

@@ -94,7 +94,7 @@ export function ActivityLog({ events = demo, pageSize = 8, onExport, loading = f
   const [kind, setKind] = React.useState<ActivityKind | 'all'>('all');
   // Pages shown, not rows: a new pageSize takes effect at once.
   const [pages, setPages] = React.useState(1);
-  const found = matchEvents(events, query, kind);
+  const found = React.useMemo(() => matchEvents(events, query, kind), [events, query, kind]);   // not again for Load more
   const rows = found.slice(0, pages * pageSize);
   const search = React.useRef<HTMLInputElement>(null);
   const filtered = !!query.trim() || kind !== 'all';

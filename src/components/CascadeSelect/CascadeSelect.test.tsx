@@ -625,3 +625,24 @@ describe('CascadeSelect: Gemini, 26 December', () => {
     expect(reasons).toEqual(['blur', 'outside']);
   });
 });
+
+describe('CascadeSelect: a prevented key, a name of spaces (Gemini 31 Dec)', () => {
+  test('a key a listener before it prevented moves nothing in the list', async () => {
+    await render(<CascadeSelect aria-label="Wilayah" options={regions} />);
+    button().focus();
+    await userEvent.keyboard('{ArrowDown}');
+    await until(() => focused() === 'Jawa Barat');
+    const e = new KeyboardEvent('keydown', { key: 'ArrowDown', bubbles: true, cancelable: true });
+    e.preventDefault();
+    document.activeElement!.dispatchEvent(e);
+    await new Promise((r) => setTimeout(r, 50));
+    expect(focused()).toBe('Jawa Barat');
+  });
+
+  test('an aria-label of spaces leaves the popup named by its Field', async () => {
+    await render(<Field label="Region"><CascadeSelect aria-label="   " options={regions} /></Field>);
+    await userEvent.click(button());
+    await until(() => !!panel());
+    expect(panel().getAttribute('aria-label')).toBe('Region');
+  });
+});

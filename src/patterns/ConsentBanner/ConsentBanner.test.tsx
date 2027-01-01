@@ -115,3 +115,28 @@ describe('Patterns/Consent banner', () => {
     } finally { r.done(); localStorage.removeItem('consent-ssr'); }
   });
 });
+
+describe('ConsentBanner: one answer per press, and another saveKey (Gemini 31 Dec)', () => {
+  afterEach(() => { window.localStorage.removeItem(KEY); window.localStorage.removeItem(`${KEY}-other`); });
+  test('a double press of Accept, or of Save cookie settings, calls onChange once', async () => {
+    const onChange = vi.fn();
+    const screen = await render(<ConsentBanner saveKey={KEY} onChange={onChange} />);
+    const accept = screen.getByRole('button', { name: 'Accept analytics cookies' }).element() as HTMLElement;
+    accept.click(); accept.click();
+    await expect.poll(() => onChange.mock.calls.length).toBe(1);
+    await screen.getByRole('radio', { name: 'No, don’t use analytics cookies' }).click();
+    const save = screen.getByRole('button', { name: 'Save cookie settings' }).element() as HTMLElement;
+    save.click(); save.click();
+    await expect.poll(() => onChange.mock.calls.length).toBe(2);
+    expect(onChange.mock.calls.map((c: unknown[]) => c[0] as string)).toEqual(['accepted', 'rejected']);
+  });
+
+  test('another saveKey shows the answer saved under it', async () => {
+    window.localStorage.setItem(`${KEY}-other`, 'rejected');
+    const screen = await render(<ConsentBanner saveKey={KEY} />);
+    await screen.getByRole('button', { name: 'Accept analytics cookies' }).click();
+    await expect.poll(() => window.localStorage.getItem(KEY)).toBe('accepted');
+    await screen.rerender(<ConsentBanner saveKey={`${KEY}-other`} />);
+    await expect.element(screen.getByRole('radio', { name: 'No, don’t use analytics cookies' })).toBeChecked();
+  });
+});

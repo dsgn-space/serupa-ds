@@ -19,6 +19,7 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { run } from './lib/fileProblem.mjs';
 import { CLAUDE, withSection } from './serupa-agents.mjs';
 import { find, plan } from './serupa-add.mjs';
 
@@ -264,28 +265,38 @@ To update Serupa, change the tag of \`@diki-stwn/serupa-ds\` in \`package.json\`
   };
 }
 
+const templateList = () => JSON.parse(fs.readFileSync(fileURLToPath(new URL('../dist/templates.json', import.meta.url)), 'utf8')).templates;
+
 function main(argv) {
   const USAGE = 'usage: serupa-create <folder> [--brand <color>] [--template <page>]';
   if (argv.includes('-h') || argv.includes('--help')) { console.log(USAGE); return 0; }
-  const opt = (flag) => { const i = argv.indexOf(flag); if (i < 0) return undefined; const v = argv[i + 1]; argv.splice(i, 2); return v; };
-  const brand = opt('--brand') ?? 'blue';
-  let serupa = opt('--serupa');
+  // Read in order: each option takes the word after it, which can't be missing or another option.
+  const NEEDS = { '--brand': 'a color', '--serupa': 'a version or a source', '--template': "a page's name" };
+  const got = {}, rest = [];
+  for (let i = 0; i < argv.length; i++) {
+    const a = argv[i];
+    if (a in NEEDS) {
+      const v = argv[i + 1];
+      if (v === undefined && a === '--template' && argv.length === 1) { process.stdout.write(pageList(templateList())); return 0; }   // the pages to start on
+      if (v === undefined || v.startsWith('-')) { console.error(`serupa-create: ${a} needs ${NEEDS[a]}\n${USAGE}`); return 2; }
+      got[a] = v; i++;
+    } else if (a.startsWith('-')) { console.error(`serupa-create: unknown option ${a}\n${USAGE}`); return 2; }
+    else rest.push(a);
+  }
+  const brand = got['--brand'] ?? 'blue';
+  let serupa = got['--serupa'];
   let template;
-  if (argv.includes('--template')) {
-    const asked = opt('--template');
-    const list = JSON.parse(fs.readFileSync(fileURLToPath(new URL('../dist/templates.json', import.meta.url)), 'utf8')).templates;
-    if (asked === undefined) { process.stdout.write(pageList(list)); return 0; }
-    if (asked.startsWith('-')) { console.error(`serupa-create: --template needs a page's name\n${USAGE}`); return 2; }
+  if (got['--template'] !== undefined) {
+    const list = templateList(), asked = got['--template'];
     const page = find(pages(list), asked);
     if (!page) { console.error(`serupa-create: no page called "${asked}".\n\n${pageList(list)}`); return 2; }
     template = { name: page.name, files: plan(list, [page.name]).files };
   }
-  const unknown = argv.find((a) => a.startsWith('-'));
-  if (unknown) { console.error(`serupa-create: unknown option ${unknown}\n${USAGE}`); return 2; }
-  const [dir, extra] = argv;
+  const [dir, extra] = rest;
   if (!dir || extra !== undefined) { console.error(USAGE); return 2; }
   if (!BRANDS.includes(brand)) { console.error(`--brand is one of ${BRANDS.join(', ')}, not "${brand}"`); return 2; }
   const target = path.resolve(dir);
+  if (fs.existsSync(target) && !fs.statSync(target).isDirectory()) { console.error(`serupa-create: ${dir} is a file, not a folder: pick a new folder.`); return 1; }
   if (fs.existsSync(target) && fs.readdirSync(target).length) { console.error(`${dir} isn't empty: pick a new folder.`); return 1; }
   const name = path.basename(target).toLowerCase().replace(/[^a-z0-9-._~]+/g, '-').replace(/^[-._]+/, '') || 'app';
   if (!serupa) {
@@ -301,4 +312,4 @@ function main(argv) {
   return 0;
 }
 
-if (process.argv[1] && fs.realpathSync(process.argv[1]) === fileURLToPath(import.meta.url)) process.exitCode = main(process.argv.slice(2));
+if (process.argv[1] && fs.realpathSync(process.argv[1]) === fileURLToPath(import.meta.url)) process.exitCode = await run('serupa-create', main, process.argv.slice(2));

@@ -102,7 +102,7 @@ export function registrationProblems(r: Registration, left: number, locale?: str
   }
   if (!r.name.trim()) out.name = 'Enter your name, as it should be on the guest list.';
   if (!r.email.trim()) out.email = 'Enter your email address, for the tickets.';
-  else if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(r.email.trim())) out.email = 'Enter an email address like name@example.com.';
+  else if (!/^[^\s@]+@[^\s@.]+(\.[^\s@.]+)+$/.test(r.email.trim())) out.email = 'Enter an email address like name@example.com.';
   return out;
 }
 

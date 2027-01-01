@@ -71,6 +71,8 @@ t('text before a section\'s first "- " note stops it too', lead.status !== 0 && 
   fs.mkdirSync(path.join(dir, 'bin'));
   for (const f of ['size.mjs', 'lib.mjs']) fs.copyFileSync(path.join(PROJECT, 'tools', 'test', f), path.join(dir, 'tools', 'test', f));
   fs.copyFileSync(path.join(PROJECT, 'bin', 'serupa-purge.mjs'), path.join(dir, 'bin', 'serupa-purge.mjs'));
+  fs.mkdirSync(path.join(dir, 'bin', 'lib'));   // and serupa-purge's own import, as in the checkout
+  fs.copyFileSync(path.join(PROJECT, 'bin', 'lib', 'fileProblem.mjs'), path.join(dir, 'bin', 'lib', 'fileProblem.mjs'));
   fs.writeFileSync(path.join(base, 'Foo.json'), '{"alone":1,"share":1,"css":1}');
   fs.writeFileSync(path.join(base, 'Foo.claude-x.json'), '{"alone":2}');
   const env = { ...process.env };

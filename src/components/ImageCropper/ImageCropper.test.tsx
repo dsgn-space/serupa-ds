@@ -401,3 +401,16 @@ describe('bug hunt s5', () => {
     expect(document.activeElement === document.body).toBe(false);
   });
 });
+
+describe('ImageCropper: aria-disabled and a name of spaces (Gemini 31 Dec)', () => {
+  test('aria-disabled="true" passed in disables it as disabled does', async () => {
+    await render(<ImageCropper src={WIDE} aria-label="Photo" aria-disabled="true" />);
+    await expect.element(page.getByRole('button', { name: 'Zoom in' })).toBeDisabled();
+  });
+
+  test('an aria-label of spaces leaves it named by its Field', async () => {
+    await render(<Field label="Profile photo"><ImageCropper src={WIDE} aria-label="   " /></Field>);
+    const group = document.querySelector('[data-component=image-cropper]')!;
+    expect(document.getElementById(group.getAttribute('aria-labelledby') ?? '')?.textContent).toContain('Profile photo');
+  });
+});

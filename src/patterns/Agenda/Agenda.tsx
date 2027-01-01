@@ -80,17 +80,28 @@ export function Agenda({ sessions = demo, defaultSaved = [], onSavedChange, load
   const [track, setTrack] = React.useState('');
   const days = [...new Set(sessions.map((s) => s.day))].sort();
   const tracks = [...new Set(sessions.map((s) => s.track))];
-  const shown = sessions.filter((s) => !track || s.track === track);
+  // A track the sessions no longer have (they changed under it) shows every track, as the Select does.
+  const active = tracks.includes(track) ? track : '';
+  const shown = sessions.filter((s) => !active || s.track === active);
+  const mine = sessions.filter((s) => saved.includes(s.id));
   const clash = clashes(sessions, saved);
   const time = (day: string, t: string) => formatDate(new Date(`${day}T${t}`), locale, { options: { hour: 'numeric', minute: '2-digit' } });
   const dayName = (d: string) => formatDate(d, locale, { options: { weekday: 'long', day: 'numeric', month: 'long' } });
   const sessionsWords = (n: number) => `${num(n)} ${n === 1 ? 'session' : 'sessions'}`;
 
-  const toggle = (id: string, on: boolean) => {
+  // Saved ids the sessions don't have (a talk taken off the program) are kept, but not counted.
+  const savedCount = (ids: string[]) => sessions.filter((s) => ids.includes(s.id)).length;
+  const toggle = (id: string, on: boolean, scope: string) => {
     const next = on ? [...saved, id] : saved.filter((x) => x !== id);
     setSaved(next);
     onSavedChange?.(next);
-    announce(`${on ? 'Saved' : 'Removed'}. ${sessionsWords(next.length)} in your agenda.`);
+    announce(`${on ? 'Saved' : 'Removed'}. ${sessionsWords(savedCount(next))} in your agenda.`);
+    // Removing one from your agenda takes its card away: focus the next saved one's button, or the heading.
+    if (scope === 'mine' && !on) {
+      const order = days.flatMap((d) => byStart(mine.filter((s) => s.day === d)).flatMap((g) => g.sessions.map((s) => s.id)));
+      const at = order.indexOf(id), to = order[at + 1] ?? order[at - 1];
+      requestAnimationFrame(() => document.getElementById(to ? `mine-save-${to}` : 'agenda-mine')?.focus());
+    }
   };
 
   const list = (items: Session[], scope: string) => byStart(items).map((g) => (
@@ -104,12 +115,12 @@ export function Agenda({ sessions = demo, defaultSaved = [], onSavedChange, load
               <div className="flex flex-wrap items-start justify-between gap-3">
                 <div className="flex min-w-0 flex-col gap-1">
                   <h4 id={`${scope}-session-${s.id}`} className="m-0 text-base font-semibold wrap-break-word">{s.title}</h4>
-                  <p className="m-0 text-sm">{s.speakers}</p>
+                  <p className="m-0 text-sm wrap-anywhere">{s.speakers}</p>
                   <p className="m-0 flex flex-wrap items-center gap-2 text-sm text-fg-secondary">
-                    <span>{time(s.day, s.start)} to {time(s.day, s.end)} · {s.room}</span><Badge>{s.track}</Badge>
+                    <span className="min-w-0 wrap-anywhere">{time(s.day, s.start)} to {time(s.day, s.end)} · {s.room}</span><Badge>{s.track}</Badge>
                   </p>
                 </div>
-                <ToggleButton size="sm" pressed={on} onPressedChange={(v) => toggle(s.id, v)} aria-label={`Save: ${s.title}`}>Save</ToggleButton>
+                <ToggleButton id={`${scope}-save-${s.id}`} size="sm" pressed={on} onPressedChange={(v) => toggle(s.id, v, scope)} aria-label={`Save: ${s.title}`}>Save</ToggleButton>
               </div>
               {clash[s.id]?.length ? <Alert tone="warning">Clashes with {clash[s.id]!.join(' and ')}.</Alert> : null}
             </article>
@@ -119,7 +130,6 @@ export function Agenda({ sessions = demo, defaultSaved = [], onSavedChange, load
     </section>
   ));
 
-  const mine = sessions.filter((s) => saved.includes(s.id));
   return (
     <div className="min-h-screen bg-bg-sunken text-fg">
       <SkipLink />
@@ -137,14 +147,14 @@ export function Agenda({ sessions = demo, defaultSaved = [], onSavedChange, load
                 description="The sessions show here once the speakers are confirmed. Your ticket is all you need until then." /></div> : (<>
           <div className="flex flex-wrap items-end justify-between gap-3 pt-6">
             <Field label="Track">
-              <Select value={track} onChange={(e) => setTrack(e.target.value)} options={[{ value: '', label: 'Every track' }, ...tracks.map((t) => ({ value: t, label: t }))]} />
+              <Select value={active} onChange={(e) => setTrack(e.target.value)} options={[{ value: '', label: 'Every track' }, ...tracks.map((t) => ({ value: t, label: t }))]} />
             </Field>
-            <p role="status" id="agenda-count" className="m-0 text-sm text-fg-secondary">{track ? `${sessionsWords(shown.length)} in ${track}` : `${sessionsWords(shown.length)} in all`}</p>
+            <p role="status" id="agenda-count" className="m-0 text-sm text-fg-secondary">{active ? `${sessionsWords(shown.length)} in ${active}` : `${sessionsWords(shown.length)} in all`}</p>
           </div>
           <Tabs defaultValue={days[0]} className="pt-4">
             <TabList aria-label="Days">
               {days.map((d, i) => <Tab key={d} value={d}>Day {num(i + 1)}</Tab>)}
-              <Tab value="mine">Your agenda ({num(saved.length)})</Tab>
+              <Tab value="mine">Your agenda ({num(mine.length)})</Tab>
             </TabList>
             {days.map((d) => (
               <TabPanel key={d} value={d} className="flex flex-col gap-6 pt-4">
@@ -154,7 +164,7 @@ export function Agenda({ sessions = demo, defaultSaved = [], onSavedChange, load
               </TabPanel>
             ))}
             <TabPanel value="mine" className="flex flex-col gap-6 pt-4">
-              <h2 className="m-0 text-lg font-semibold">Your agenda</h2>
+              <h2 id="agenda-mine" tabIndex={-1} className="m-0 text-lg font-semibold outline-none">Your agenda</h2>
               {mine.length ? days.filter((d) => mine.some((s) => s.day === d)).map((d) => (
                 <div key={d} className="flex flex-col gap-4">
                   <p className="m-0 font-semibold">{dayName(d)}</p>

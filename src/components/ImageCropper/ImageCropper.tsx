@@ -1,5 +1,6 @@
 'use client';
 import * as React from 'react';
+import { ariaName, ariaOn } from '../../internal/ariaOn';
 import { cn, domId, omit, useIsoLayoutEffect, useMergedRef } from '../../internal/cn';
 import { named } from '../../internal/component';
 import { listenForInput, moveFocus } from '../../internal/lastInput';
@@ -17,6 +18,7 @@ import { announce } from '../../internal/announce';
 import { IconButton } from '../IconButton/IconButton';
 import { Slider } from '../Slider/Slider';
 import { en as words } from './labels';
+import { isComposing } from '../../internal/ime';
 
 /** The part of the picture to keep, in the picture's own pixels from its top left corner. */
 export interface CropArea {
@@ -121,7 +123,7 @@ function ImageCropperRender({ ref, ...given }: ImageCropperProps & React.RefAttr
   useIsoLayoutEffect(listenForInput, []);
   const root = React.useRef<HTMLDivElement | null>(null);
   const frame = React.useRef<HTMLDivElement | null>(null);
-  const disabled = useFieldsetDisabled(root) || !!props.disabled;
+  const disabled = useFieldsetDisabled(root) || !!props.disabled || ariaOn(props['aria-disabled']);
   const aspect = props.aspect && props.aspect > 0 && isFinite(props.aspect) ? props.aspect : 1;
   const maxZoom = Math.max(1, props.maxZoom || 4);
   const first = clamp(props.defaultZoom || 1, 1, maxZoom);
@@ -231,7 +233,7 @@ function ImageCropperRender({ ref, ...given }: ImageCropperProps & React.RefAttr
     if (!left) setDragging(null);
   };
   const onKey = (e: React.KeyboardEvent<HTMLDivElement>) => {
-    if (!live || !nat || !area || e.defaultPrevented || e.altKey || e.ctrlKey || e.metaKey) return;
+    if (!live || !nat || !area || e.defaultPrevented || isComposing(e) || e.altKey || e.ctrlKey || e.metaKey) return;
     const k = e.key, f = e.shiftKey ? 0.5 : 0.1;
     const dx = k === 'ArrowLeft' ? -1 : k === 'ArrowRight' ? 1 : 0, dy = k === 'ArrowUp' ? -1 : k === 'ArrowDown' ? 1 : 0;
     if (dx || dy) {
@@ -268,7 +270,7 @@ function ImageCropperRender({ ref, ...given }: ImageCropperProps & React.RefAttr
   const imgStyle: React.CSSProperties | undefined = nat && area ? {
     width: pct(nat[0] / area.width), height: pct(nat[1] / area.height), left: pct(-area.x / area.width), top: pct(-area.y / area.height),
   } : undefined;
-  const labelledBy = props['aria-labelledby'] || (props['aria-label'] ? undefined : fieldLabel);
+  const labelledBy = props['aria-labelledby'] || (ariaName(props['aria-label']) ? undefined : fieldLabel);
   // Under a strict CSP the server's style attributes (the frame's shape, the picture's place) are ignored until set again.
   const restyle = useServerStyles<HTMLDivElement>();
   const mergedRef = useMergedRef(ref, (n) => { root.current = n; delegateFocus(n, () => frame.current); nameRef(n); restyle(n); });

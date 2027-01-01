@@ -106,14 +106,15 @@ export function Approvals({ requests = demo, currency = 'USD', onDecide, loading
   const approve = (r: ApprovalRequest) => { const next = decide(r, { id: r.id, approved: true }); if (next !== undefined) setFocusTo({ id: next }); };
   const decline = () => {
     if (!declining) return;
-    if (!reason.trim()) { setReasonError(`Say why, so ${declining.who} knows what to change.`); return; }
+    if (!reason.trim()) { setReasonError(`Say why, so ${declining.who} knows what to change.`); document.getElementById('approval-reason')?.focus(); return; }
     const next = decide(declining, { id: declining.id, approved: false, reason: reason.trim() });
     if (next === undefined) return;
     after.current = heading(next);
     setDeclining(null);
   };
   React.useEffect(() => {
-    if (focusTo) (focusTo.id ? document.getElementById(`approval-${focusTo.id}`) : listHeading.current)?.focus();
+    // A request the list no longer has (its parent took it away) sends focus to the list's heading.
+    if (focusTo) ((focusTo.id && document.getElementById(`approval-${focusTo.id}`)) || listHeading.current)?.focus();
   }, [focusTo]);
 
   const details = (r: ApprovalRequest) => (
@@ -163,11 +164,11 @@ export function Approvals({ requests = demo, currency = 'USD', onDecide, loading
               done.length ? done.map(({ d, r }) => (
                 <Card key={r.id} as="article" padding="sm" aria-labelledby={`approval-${r.id}`} className="gap-3">
                   <div className="flex flex-wrap items-center justify-between gap-2">
-                    <h3 id={`approval-${r.id}`} tabIndex={-1} className="m-0 text-base font-semibold outline-none">{title(r)}</h3>
+                    <h3 id={`approval-${r.id}`} tabIndex={-1} className="m-0 min-w-0 text-base font-semibold outline-none wrap-anywhere">{title(r)}</h3>
                     <Badge tone={d.approved ? 'success' : 'danger'}>{d.approved ? 'Approved' : 'Declined'}</Badge>
                   </div>
                   {details(r)}
-                  {d.reason ? <p className="m-0 text-sm">Your reason: {d.reason}</p> : null}
+                  {d.reason ? <p className="m-0 text-sm wrap-anywhere">Your reason: {d.reason}</p> : null}
                 </Card>
               )) : <p className="m-0 text-fg-secondary">You haven’t decided anything yet.</p>
             )}

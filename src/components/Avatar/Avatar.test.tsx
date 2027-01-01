@@ -277,3 +277,15 @@ describe('Avatar: Gemini, 26 December', () => {
     expect([el('av-al').getAttribute('aria-label'), el('av-al').getAttribute('role'), el('av-alt').getAttribute('aria-hidden'), el('av-alt').hasAttribute('aria-label')]).toEqual(['Author photo of Ada', 'img', 'true', false]);
   });
 });
+
+test('initials read each word once, only up to its first letter (Gemini 31 Dec)', () => {
+  const segment = Intl.Segmenter.prototype.segment;
+  let calls = 0;
+  Intl.Segmenter.prototype.segment = function (this: Intl.Segmenter, input: string) { calls++; return segment.call(this, input); };
+  try {
+    expect(initials('Ada Byron Lovelace', 'en-US')).toBe('AL');
+    expect(calls).toBeLessThanOrEqual(4);
+  } finally { Intl.Segmenter.prototype.segment = segment; }
+  expect(initials('ßeta straße', 'de-DE')).toBe('SS');
+  expect(initials('“Dewi” 👩🏽 Lestari', 'en-US')).toBe('DL');
+});

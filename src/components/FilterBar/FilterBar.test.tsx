@@ -360,3 +360,16 @@ describe('FilterBar: the 18 December bug hunt, run 2', () => {
     expect(chip(/^Due/).element().textContent).toBe('Due is Nov 2 – 10, 2026');
   });
 });
+
+test('Ctrl+Enter or a prevented Enter in a text filter leaves the editor open (Gemini 31 Dec)', async () => {
+  await render(<SerupaProvider locale="en-US"><FilterBar fields={fields} /></SerupaProvider>);
+  await userEvent.click(page.getByRole('button', { name: 'Add filter' }));
+  await userEvent.click(page.getByRole('menuitem', { name: 'Title' }));
+  await userEvent.keyboard('bug{Control>}{Enter}{/Control}');
+  const e = new KeyboardEvent('keydown', { key: 'Enter', bubbles: true, cancelable: true });
+  e.preventDefault();
+  document.activeElement!.dispatchEvent(e);
+  await new Promise((r) => setTimeout(r, 50));
+  expect(document.activeElement?.tagName).toBe('INPUT');
+  await expect.element(page.getByRole('dialog')).toBeVisible();
+});

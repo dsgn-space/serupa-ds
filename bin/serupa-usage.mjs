@@ -12,6 +12,7 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { run } from './lib/fileProblem.mjs';
 
 const EXT = ['.js', '.jsx', '.ts', '.tsx', '.mjs', '.cjs', '.mts', '.cts', '.mdx'];
 const SKIP = ['node_modules', '.git', 'dist', 'build', '.next', 'coverage', 'storybook-static'];
@@ -32,6 +33,11 @@ function* sources(p) {
 }
 
 /** The local names that stand for Serupa exports in one source: { local: export } and the namespace names. */
+/** The code with its comments blanked to spaces, the same length: a tag or an import in a comment isn't one. A // in
+    a string (a URL) is left, being after a quote or a colon rather than at a line's start or after code. */
+export const blank = (code) => code.replace(/\/\*[\s\S]*?\*\//g, (c) => c.replace(/[^\n]/g, ' '))
+  .replace(/(^|[\s;{}(),])\/\/[^\n]*/g, (c, b) => b + ' '.repeat(c.length - b.length));
+
 export function bindings(code) {
   const named = new Map();
   const spaces = new Set();
@@ -42,6 +48,7 @@ export function bindings(code) {
     }
   };
   // What's imported never holds a quote or a ";", so without semicolons it stops at the import before it.
+  code = blank(code);   // an apostrophe in a comment (// it's the button) would end the match early
   for (const m of code.matchAll(/import\s+(?!type\b)([^;'"]*?)\s+from\s*["'](?:@diki-stwn\/)?serupa-ds["']/g)) {
     const spec = m[1].replace(/\/\*[\s\S]*?\*\//g, '').replace(/\/\/[^\n]*/g, '');   // a comment in the list names nothing
     const braces = spec.match(/\{([^}]*)\}/);
@@ -115,7 +122,7 @@ export function usage(files, components) {
     const jsx = /\.(jsx|tsx|mdx)$/.test(file) || /<[A-Za-z][\w.]*[\s/>]/.test(code);
     if (named.size || spaces.size) importing++;
     // Not a type argument: useRef<Alert | null>, Array<Tag> and Promise<Card> follow a name, a JSX tag never does.
-    for (const m of code.matchAll(/(?<![\w$)\].])<([A-Za-z_$][\w$]*(?:\.[A-Za-z_$][\w$]*)*)(?=[\s/>])/g)) {
+    for (const m of blank(code).matchAll(/(?<![\w$)\].'"`])<([A-Za-z_$][\w$]*(?:\.[A-Za-z_$][\w$]*)*)(?=[\s/>])/g)) {
       const tag = m[1];
       let name = null;
       if (named.has(tag)) name = named.get(tag);
@@ -177,10 +184,10 @@ function main(argv) {
   if (missing.length) { console.error(`Not found: ${missing.join(', ')}`); return 2; }
   const list = fs.readFileSync(fileURLToPath(new URL('../dist/components.json', import.meta.url)), 'utf8');
   const { components } = JSON.parse(list);
-  const files = paths.flatMap((p) => [...sources(p)]).map((file) => ({ file: path.relative(process.cwd(), file) || file, code: fs.readFileSync(file, 'utf8') }));
+  const files = [...new Set(paths.flatMap((p) => [...sources(p)]).map((f) => path.resolve(f)))].map((file) => ({ file: path.relative(process.cwd(), file) || file, code: fs.readFileSync(file, 'utf8') }));
   const r = usage(files, components);
   console.log(json ? JSON.stringify(r, null, 2) : print(r, Object.keys(components).length));
   return 0;
 }
 
-if (process.argv[1] && fs.realpathSync(process.argv[1]) === fileURLToPath(import.meta.url)) process.exitCode = main(process.argv.slice(2));
+if (process.argv[1] && fs.realpathSync(process.argv[1]) === fileURLToPath(import.meta.url)) process.exitCode = await run('serupa-usage', main, process.argv.slice(2));

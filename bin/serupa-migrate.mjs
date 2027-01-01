@@ -19,6 +19,7 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { run } from './lib/fileProblem.mjs';
 
 import { ALL, migrate, renamePackage, transformsAfter } from './migrate/transforms.mjs';
 
@@ -48,7 +49,7 @@ function* files(p) {
 }
 
 const USAGE = 'usage: serupa-migrate <source files or folders...> [--from <version>] [--write] [--list]';
-const major = (v) => Number(/^v?(\d+)/.exec(String(v))?.[1]);
+const major = (v) => Number(/^v?(\d+)(?:\.\d+){0,2}$/.exec(String(v))?.[1]);   // 12, v12, 12.0 or 12.0.0; not 12abc
 const stop = (message) => { console.error(`serupa-migrate: ${message}\n${USAGE}`); process.exit(2); };
 
 export function main(argv) {
@@ -78,7 +79,10 @@ export function main(argv) {
   for (const s of sources) if (!fs.existsSync(s)) stop(`no such file or folder: ${s}`);
   const total = {}, notes = [];
   let changed = 0;
+  const seen = new Set();   // a file named twice, or inside a folder also named, is read once
   for (const s of sources) for (const f of files(s)) {
+    if (seen.has(path.resolve(f))) continue;
+    seen.add(path.resolve(f));
     const src = fs.readFileSync(f, 'utf8');
     const r = migrate(src, f, transforms);
     const rel = path.relative(process.cwd(), f) || f;
@@ -97,4 +101,4 @@ export function main(argv) {
   return 0;
 }
 
-if (process.argv[1] && fs.realpathSync(process.argv[1]) === fileURLToPath(import.meta.url)) process.exitCode = main(process.argv.slice(2));
+if (process.argv[1] && fs.realpathSync(process.argv[1]) === fileURLToPath(import.meta.url)) process.exitCode = await run('serupa-migrate', main, process.argv.slice(2));

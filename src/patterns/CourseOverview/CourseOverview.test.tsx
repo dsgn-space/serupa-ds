@@ -1,7 +1,7 @@
 import * as React from 'react';
 import { describe, expect, test, vi } from 'vitest';
 import { render } from 'vitest-browser-react';
-import { userEvent } from 'vitest/browser';
+import { page, userEvent } from 'vitest/browser';
 import { CourseOverview, courseProgress } from './CourseOverview';
 import { SerupaProvider } from '../../internal/provider';
 import { formatDuration } from '../../components/Duration/Duration';
@@ -85,5 +85,37 @@ describe('Patterns/Course overview', () => {
     const screen = await render(<CourseOverview modules={[mods[1]!]} />);
     expect(latin(document.querySelector('main')!.textContent)).toContain('1 lesson ·');
     await screen.unmount();
+  });
+});
+
+describe('CourseOverview: no lessons, a module with none, long titles, modules that come later (Gemini 31 Dec)', () => {
+  const en = (ui: React.ReactNode) => <SerupaProvider locale="en-US">{ui}</SerupaProvider>;
+  test('a course with no lessons says so, with no progress, certificate or "0 of 100"', async () => {
+    await render(en(<CourseOverview modules={[]} defaultDone={[]} />));
+    expect(document.body.textContent).toContain('No lessons yet');
+    expect(document.body.textContent).not.toMatch(/of 100|finished every lesson|certificate/);
+  });
+
+  test('a module with no lessons isn’t "Done"', async () => {
+    await render(en(<CourseOverview modules={[{ id: 'a', title: 'First', lessons: [{ id: 'x', title: 'One', minutes: 5 }] }, { id: 'b', title: 'Coming soon', lessons: [] }]} defaultDone={[]} />));
+    const head = [...document.querySelectorAll('button[aria-expanded]')].find((b) => b.textContent?.includes('Coming soon'))!;
+    expect(head.textContent).toContain('No lessons yet');
+    expect(head.textContent).not.toContain('Done');
+  });
+
+  test('modules that arrive after a first render with none open the one with the next lesson', async () => {
+    const screen = await render(en(<CourseOverview modules={[]} defaultDone={[]} />));
+    await screen.rerender(en(<CourseOverview modules={[{ id: 'a', title: 'First module', lessons: [{ id: 'x', title: 'One', minutes: 5 }] }]} defaultDone={[]} />));
+    const head = [...document.querySelectorAll('button[aria-expanded]')].find((b) => b.textContent?.includes('First module'))!;
+    await expect.poll(() => head.getAttribute('aria-expanded')).toBe('true');
+  });
+
+  test('long unbroken titles wrap at 320 px', async () => {
+    await page.viewport(320, 720);
+    try {
+      const long = 'SuperLongUnbrokenTitleWithoutAnySpacesOrBreaks2026';
+      await render(en(<CourseOverview title={long} teacher={long} modules={[{ id: 'a', title: long, lessons: [{ id: 'x', title: long, minutes: 5 }] }]} defaultDone={[]} />));
+      expect(document.documentElement.scrollWidth).toBeLessThanOrEqual(320);
+    } finally { await page.viewport(900, 700); }
   });
 });

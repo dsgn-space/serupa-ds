@@ -289,3 +289,10 @@ describe('hunt r4 s5', () => {
     await expect.poll(() => onRevoke.mock.calls).toEqual([['k9']]);
   });
 });
+
+test('Create key is hidden while the keys load, so a new name can’t skip the duplicate check (Gemini 31 Dec)', async () => {
+  const screen = await render(<SerupaProvider locale="en-US"><ApiKeys loading keys={[]} onCreate={() => 'acme_1234'} /></SerupaProvider>);
+  expect(screen.getByRole('button', { name: 'Create key' }).elements()).toHaveLength(0);
+  await screen.rerender(<SerupaProvider locale="en-US"><ApiKeys keys={[]} onCreate={() => 'acme_1234'} /></SerupaProvider>);
+  await expect.element(screen.getByRole('button', { name: 'Create key' })).toBeVisible();
+});

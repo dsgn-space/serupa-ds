@@ -512,3 +512,17 @@ describe('CommandPalette: many commands in one group', () => {
     await expect.element(page.getByRole('option', { name: 'Command 99' })).toBeInTheDocument();
   });
 });
+
+test('on an option, Ctrl+Enter, Alt+Space or a prevented Enter chooses nothing (Gemini 31 Dec)', async () => {
+  const onSelect = vi.fn();
+  await render(<SerupaProvider locale="en-US"><CommandPalette defaultOpen commands={COMMANDS} onSelect={onSelect} /></SerupaProvider>);
+  const option = page.getByRole('option').first().element() as HTMLElement;
+  for (const init of [{ key: 'Enter', ctrlKey: true }, { key: ' ', altKey: true }, { key: 'Enter' }]) {
+    const e = new KeyboardEvent('keydown', { ...init, bubbles: true, cancelable: true });
+    if (!init.ctrlKey && !init.altKey) e.preventDefault();
+    option.dispatchEvent(e);
+  }
+  await new Promise((r) => setTimeout(r, 50));
+  expect(onSelect).not.toHaveBeenCalled();
+  expect(document.querySelector('dialog[open]')).not.toBeNull();
+});

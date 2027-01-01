@@ -110,7 +110,7 @@ export function mappingProblems(m: ImportMapping, headers: string[]): ErrorSumma
   return out;
 }
 
-const EMAIL = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+const EMAIL = /^[^\s@]+@[^\s@.]+(\.[^\s@.]+)+$/;
 /** Each data row as the app's fields, with its problems and whether it updates a customer the app has. lines are
     the file's line of each row (parseCsv gives them); left out, the rows are lines 2 on. */
 export function checkRows(data: string[][], m: ImportMapping, existing: string[], lines?: number[]): CheckedRow[] {

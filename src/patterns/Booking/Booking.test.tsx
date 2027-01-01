@@ -187,3 +187,8 @@ describe('HUNT4: Booking flows', () => {
     expect(active()).not.toBe(document.body);
   });
 });
+
+test('a night listed twice in taken is one night: "The night of", not "The nights of" (Gemini 31 Dec)', () => {
+  expect(takenIn({ start: '2026-11-10', end: '2026-11-15' }, ['2026-11-12', '2026-11-12'])).toEqual(['2026-11-12']);
+  expect(stayProblem({ start: '2026-11-10', end: '2026-11-15' }, { minNights: 2, taken: ['2026-11-12', '2026-11-12'] }, 'en-US')).toMatch(/^The night of .* is already booked/);
+});

@@ -81,7 +81,7 @@ export function giftProblems(d: Draft, today: string, min: number, max: number, 
   else if (d.amount === 'other' && (d.other === null || d.other < min || d.other > max)) out.other = `Enter an amount from ${money(min)} to ${money(max)}.`;
   if (!d.to.trim()) out.to = 'Enter who it’s for.';
   if (!d.email.trim()) out.email = 'Enter their email address: that’s where it’s sent.';
-  else if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(d.email.trim())) out.email = 'Enter an email address like name@example.com.';
+  else if (!/^[^\s@]+@[^\s@.]+(\.[^\s@.]+)+$/.test(d.email.trim())) out.email = 'Enter an email address like name@example.com.';
   if (d.message.length > MESSAGE) out.message = `Shorten the message to ${MESSAGE} characters.`;
   const yearOn = `${Number(today.slice(0, 4)) + 1}${today.slice(4)}`;
   if (!d.send) out.send = 'Enter the day to send it.';
@@ -107,7 +107,8 @@ export function GiftCard({ currency = 'USD', amounts = [25, 50, 100], min = 10, 
   const edit = (patch: Partial<Draft>) => { setD((now) => ({ ...now, ...patch })); setFailed(false); };
   const amount = d.amount === 'other' ? d.other : d.amount ? Number(d.amount) : null;
   const design = GIFT_DESIGNS.find((g) => g.id === d.design) ?? GIFT_DESIGNS[0]!;
-  const errors: ErrorSummaryItem[] = FIELDS.filter((f) => problems[f]).map((f) => ({ field: `gift-${f}`, message: problems[f] }));
+  // Your amount's problem goes when another amount is no longer chosen, and its field with it.
+  const errors: ErrorSummaryItem[] = FIELDS.filter((f) => problems[f] && (f !== 'other' || d.amount === 'other')).map((f) => ({ field: `gift-${f}`, message: problems[f] }));
 
   const add = (e: React.FormEvent) => {
     e.preventDefault();

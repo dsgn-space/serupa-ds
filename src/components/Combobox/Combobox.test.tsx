@@ -4,6 +4,7 @@ import { render } from 'vitest-browser-react';
 import { userEvent, page } from 'vitest/browser';
 import { THEMES, contrast, css, forcedColors, settle, withMotion, settled, color, press } from '../../../tools/test/vitest/helpers';
 import { Combobox, type ComboboxOption, type ComboboxOptionGroup } from './Combobox';
+import { Dialog } from '../Dialog/Dialog';
 import * as Stories from './Combobox.stories';
 import { Field } from '../Field/Field';
 import { Loader } from '../Loader/Loader';
@@ -1478,3 +1479,20 @@ describe("its Field's label", () => {
   });
 });
 
+
+test('a Dialog that closes while a load is out calls the load off: its field has gone (Gemini 31 Dec)', async () => {
+  let signal: AbortSignal | null = null;
+  const loadOptions = (_t: string, o: { signal: AbortSignal }) => { signal = o.signal; return new Promise<ComboboxOption[]>(() => {}); };
+  function Host() {
+    const [open, setOpen] = React.useState(true);
+    return <><button type="button" onClick={() => setOpen(false)}>Shut</button>
+      <Dialog open={open} onOpenChange={setOpen} title="Pick"><Combobox id="dl" aria-label="Country" debounce={0} loadOptions={loadOptions} /></Dialog></>;
+  }
+  await render(<SerupaProvider locale="en-US"><Host /></SerupaProvider>);
+  el('dl').focus();
+  await userEvent.keyboard('ca');
+  await expect.poll(() => signal).not.toBeNull();
+  await userEvent.keyboard('{Escape}{Escape}');
+  await expect.poll(() => document.querySelector('dialog[open]')).toBeNull();
+  await expect.poll(() => signal!.aborted).toBe(true);
+});

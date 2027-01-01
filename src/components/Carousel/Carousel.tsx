@@ -217,7 +217,7 @@ function CarouselRender({ ref, ...props }: CarouselProps & React.RefAttributes<H
 
   const onDotsKey = (e: React.KeyboardEvent) => {
     // With Alt, Ctrl or ⌘ the keys are the browser's or the system's (Alt+← goes back a page): leave them (L8E28).
-    if (e.altKey || e.ctrlKey || e.metaKey) return;
+    if (e.defaultPrevented || e.altKey || e.ctrlKey || e.metaKey) return;   // or a listener before it took the key
     const back = rtl() ? 'ArrowRight' : 'ArrowLeft', fwd = rtl() ? 'ArrowLeft' : 'ArrowRight';
     let to = -1;
     if (e.key === back) to = loop ? page - 1 : Math.max(0, page - 1);

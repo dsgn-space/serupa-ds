@@ -43,6 +43,8 @@ const tb = tricky.exports.find((e) => e.name === 'Button');
 // TypeScript's type arguments aren't tags: useRef<Alert | null>, Array<Tag> (hunt 4).
 const generic = usage([{ file: 'src/G.tsx', code: "import { Alert, Tag } from '@diki-stwn/serupa-ds';\nconst r = useRef<Alert | null>(null);\nconst list: Array<Tag> = [];\nexport const G = () => <Alert tone=\"info\" />;\n" }], components);
 
+// An apostrophe in a comment in the import list, and tags in a comment or a string (Gemini, 31 Dec).
+const said = usage([{ file: 'src/Q.tsx', code: "import {\n  Button, // it's the button\n} from '@diki-stwn/serupa-ds';\n// <Button>commented</Button>\nconst s = \"<button>str</button>\";\nexport const Q = () => <Button>Real</Button>;\n" }], components);
 const bin = path.join(PROJECT, 'bin', 'serupa-usage.mjs');
 const tmp = fs.mkdtempSync(path.join(os.tmpdir(), 'serupa-usage-'));
 fs.mkdirSync(path.join(tmp, 'src'));
@@ -51,6 +53,7 @@ fs.writeFileSync(path.join(tmp, 'src', 'App.tsx'), files[0].code);
 fs.writeFileSync(path.join(tmp, 'node_modules', 'x', 'index.jsx'), files[1].code);
 const text = spawnSync(process.execPath, [bin, 'src'], { cwd: tmp, encoding: 'utf8' });
 const json = spawnSync(process.execPath, [bin, 'src', '--json'], { cwd: tmp, encoding: 'utf8' });
+const twice = spawnSync(process.execPath, [bin, 'src', 'src/App.tsx', '--json'], { cwd: tmp, encoding: 'utf8' });
 const none = spawnSync(process.execPath, [bin], { cwd: tmp, encoding: 'utf8' });
 fs.rmSync(tmp, { recursive: true, force: true });
 let parsed = null;
@@ -66,5 +69,7 @@ done(report('Usage scanner', [
   { name: 'a type import, a local component of the same name, and a < comparison count for nothing', ok: r.importing === 3 && by('Button')?.uses === 3 },
   { name: 'plain elements that a component covers are counted, in JSX only', ok: JSON.stringify(r.native.map((n) => [n.element, n.uses, n.instead])) === JSON.stringify([['a', 1, 'Link'], ['button', 1, 'Button'], ['img', 1, 'Image']]), detail: JSON.stringify(r.native) },
   { name: 'every component not rendered is listed as unused', ok: r.unused.length === Object.keys(components).length - 5 && r.unused.includes('Dialog') && !r.unused.includes('Card'), detail: `${r.unused.length} unused` },
+  { name: 'an apostrophe in a comment hides no import, and a tag in a comment or a string is no tag', ok: JSON.stringify(said.exports.map((e) => [e.name, e.uses])) === JSON.stringify([['Button', 1]]) && said.native.length === 0, detail: JSON.stringify([said.exports, said.native]) },
+  { name: 'a file named twice, or in a folder also named, is read once', ok: (() => { try { const x = JSON.parse(twice.stdout); return x.files === 1 && x.importing === 1; } catch { return false; } })(), detail: twice.stdout.slice(0, 300) + twice.stderr },
   { name: 'the command reads a folder, skips node_modules, prints a table or JSON, and asks for a path', ok: text.status === 0 && /^1 source files, 1 of them use Serupa\./.test(text.stdout) && /Button\s+2\s+1\s+/.test(text.stdout) && parsed?.files === 1 && none.status === 2, detail: text.stdout + text.stderr + none.stderr },
 ]));

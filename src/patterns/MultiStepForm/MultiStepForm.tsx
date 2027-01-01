@@ -77,7 +77,7 @@ const TYPES: Record<BusinessType, string> = { sole: 'Sole trader', company: 'Lim
 const PAYMENTS = { few: 'Fewer than 50 a month', some: '50 to 500 a month', many: 'More than 500 a month' } as const;
 const STEPS = [{ title: 'Your business' }, { title: 'Contact person' }, { title: 'The account' }, { title: 'Check your answers' }];
 const REVIEW = STEPS.length - 1;
-const EMAIL = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+const EMAIL = /^[^\s@]+@[^\s@.]+(\.[^\s@.]+)+$/;
 
 const id = (k: keyof Application) => `apply-${k}`;
 const need = (a: Application, k: keyof Application, message: string, out: ErrorSummaryItem[]) => { if (!String(a[k]).trim()) out.push({ field: id(k), message }); };

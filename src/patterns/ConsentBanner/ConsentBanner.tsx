@@ -72,7 +72,17 @@ export function ConsentBanner({ initial, saveKey, onChange }: ConsentBannerProps
   const draft = edited ?? choice ?? 'rejected';
   const message = React.useRef<HTMLDivElement | null>(null);
 
-  const decide = (c: ConsentChoice) => { setBanner(banner); setChoice(c); setDraft(c); save(saveKey, c); onChange?.(c); };
+  // Another saveKey is another answer: what was picked for the last one isn't this one's.
+  const [key, setKey] = React.useState(saveKey);
+  if (key !== saveKey) { setKey(saveKey); setChoice(null); setDraft(null); setBanner(null); }
+  // An answer is given once: a second press before the banner has drawn again doesn't send it again.
+  const given = React.useRef<{ key: string | undefined; c: ConsentChoice } | null>(null);
+  const decide = (c: ConsentChoice) => {
+    setBanner(banner); setChoice(c); setDraft(c);
+    if (given.current && given.current.key === saveKey && given.current.c === c) return;
+    given.current = { key: saveKey, c };
+    save(saveKey, c); onChange?.(c);
+  };
   const answer = (c: ConsentChoice) => { decide(c); setBanner('told'); };
   React.useEffect(() => { if (banner === 'told') message.current?.focus(); }, [banner]);
   const hide = () => { setBanner('gone'); document.getElementById('main')?.focus(); };

@@ -54,6 +54,21 @@ function split(value: number, o: FormatDurationOptions): Array<[number, Unit]> {
   return out;
 }
 
+// module state: formatters by locale and options, the same for every request; making one costs far more than using it.
+const formats = new Map<string, Intl.NumberFormat | Intl.ListFormat>();
+const numberFormat = (l: string | undefined, o: Intl.NumberFormatOptions | undefined): Intl.NumberFormat => {
+  const key = `n${l}|${JSON.stringify(o)}`;
+  let f = formats.get(key) as Intl.NumberFormat | undefined;
+  if (!f) formats.set(key, f = new Intl.NumberFormat(l, o));
+  return f;
+};
+const listFormat = (l: string | undefined, style: Intl.ListFormatStyle): Intl.ListFormat => {
+  const key = `l${l}|${style}`;
+  let f = formats.get(key) as Intl.ListFormat | undefined;
+  if (!f) formats.set(key, f = new Intl.ListFormat(l, { type: 'unit', style }));
+  return f;
+};
+
 /** A duration in the locale's words or as a clock: formatDuration(5400) is "1 hr, 30 min", { display: 'long' }
  *  "1 hour, 30 minutes", { display: 'digital' } "1:30:00". Units that are 0 are left out of the words; a duration
  *  of 0 is "0" of the smallest unit. "" for a value that isn't a number.
@@ -64,13 +79,13 @@ export function formatDuration(value: number, locale?: string, options: FormatDu
   const parts = split(value, options);
   const display = oneOf(['long', 'short', 'narrow', 'digital'] as const, options.display, 'short');
   if (display === 'digital') {
-    const one = new Intl.NumberFormat(l, withDigits(l, { useGrouping: false })), two = new Intl.NumberFormat(l, withDigits(l, { minimumIntegerDigits: 2, useGrouping: false }));
+    const one = numberFormat(l, withDigits(l, { useGrouping: false })), two = numberFormat(l, withDigits(l, { minimumIntegerDigits: 2, useGrouping: false }));
     return parts.map(([n], i) => (i ? two : one).format(n)).join(':');
   }
-  const word = (n: number, u: Unit) => new Intl.NumberFormat(l, withDigits(l, { style: 'unit', unit: u, unitDisplay: display })).format(n);
+  const word = (n: number, u: Unit) => numberFormat(l, withDigits(l, { style: 'unit', unit: u, unitDisplay: display })).format(n);
   const said = parts.filter(([n]) => n > 0).map(([n, u]) => word(n, u));
   const last = parts[parts.length - 1]!;
-  return said.length ? new Intl.ListFormat(l, { type: 'unit', style: display }).format(said) : word(0, last[1]);
+  return said.length ? listFormat(l, display).format(said) : word(0, last[1]);
 }
 
 /** The same duration for machines: an ISO 8601 duration, "PT1H30M", "P2DT3H", "PT0S". */

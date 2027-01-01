@@ -56,7 +56,7 @@ export interface PasswordResetProps {
 }
 
 const MIN = 12;
-const EMAIL = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+const EMAIL = /^[^\s@]+@[^\s@.]+(\.[^\s@.]+)+$/;
 
 /** What's wrong with the email, in words, or null when a link can be sent to it. */
 export function resetEmailProblem(email: string): string | null {
