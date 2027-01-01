@@ -1,4 +1,4 @@
-import { Meta, Canvas } from '@storybook/addon-docs/blocks';
+import { Meta, Canvas, Stories as Examples } from '@storybook/addon-docs/blocks';
 import * as Stories from './Article.stories';
 
 <Meta of={Stories} />
@@ -18,6 +18,8 @@ One post of a blog, a changelog or a help article: where it sits, who wrote it a
 - Not for a list of posts: link the posts from a page of Cards, as "Read next" does.
 - Not for reference docs with many pages and their own navigation: give those a Sidebar, as the [Page shell pattern](?path=/docs/patterns-page-shell--docs) does.
 
+<Examples title="Examples" includePrimary={false} />
+
 ## What each part is for
 
 - **The breadcrumb** says where the page sits, and leads back to all posts (2.4.8).
@@ -27,8 +29,6 @@ One post of a blog, a changelog or a help article: where it sits, who wrote it a
 - **"Read next"** is a card per post, each a link named by the post's title with its summary under it (2.4.4). With nothing to suggest, the section isn't there.
 - **A post in another language than the page** says so with `lang`, so it's read in its own voice (3.1.2).
 - **A skip link** first, into main, and the [Footer block](?path=/docs/blocks-footer--docs) last.
-
-<Canvas of={Stories.NothingNext} />
 
 ## What stays your app's job
 

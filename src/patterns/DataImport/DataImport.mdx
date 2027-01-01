@@ -1,4 +1,4 @@
-import { Meta, Canvas } from '@storybook/addon-docs/blocks';
+import { Meta, Canvas, Stories as Examples } from '@storybook/addon-docs/blocks';
 import * as Stories from './DataImport.stories';
 
 <Meta of={Stories} />
@@ -7,7 +7,7 @@ import * as Stories from './DataImport.stories';
 
 Bringing records in from a spreadsheet: choose a CSV file, match its columns to the app's fields, check every row before anything is saved, then see what was added, updated and skipped.
 
-<Canvas of={Stories.CheckRows} />
+<Canvas of={Stories.Default} />
 
 ## When to use it
 
@@ -17,6 +17,8 @@ Bringing records in from a spreadsheet: choose a CSV file, match its columns to 
 ## When not to use it
 
 - Not for files the app reads without people checking them (a nightly feed): that needs a log and alerts, not a page.
+
+<Examples title="Examples" includePrimary={false} />
 
 ## What each part is for
 
@@ -28,8 +30,6 @@ Bringing records in from a spreadsheet: choose a CSV file, match its columns to 
 - **A failed import says so**, saves nothing, and the button becomes Try again, with the file and matches kept.
 - **What happened, in a list:** added, updated and skipped, with the skipped rows still in the person's file to fix, then a way on and a way to import another file.
 - **A skip link** first, into main, as on every page.
-
-<Canvas of={Stories.MatchColumns} />
 
 ## What stays your app's job
 

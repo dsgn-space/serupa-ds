@@ -1,4 +1,4 @@
-import { Meta, Canvas } from '@storybook/addon-docs/blocks';
+import { Meta, Canvas, Stories as Examples } from '@storybook/addon-docs/blocks';
 import * as Stories from './Donation.stories';
 
 <Meta of={Stories} />
@@ -18,6 +18,8 @@ Give once or every month, choose an amount that says what it pays for, cover the
 - Not for buying something: that's the [Checkout pattern](?path=/docs/patterns-checkout--docs).
 - Not for a tip or a pay-what-you-want price: that's one field in a checkout.
 
+<Examples title="Examples" includePrimary={false} />
+
 ## What each part is for
 
 - **How often and how much are groups of radios named by their question** (1.3.1). Each amount says what it pays for, as its description, so it's read with it.
@@ -28,8 +30,6 @@ Give once or every month, choose an amount that says what it pays for, cover the
 - **Give shows it's busy**; a gift that can't be taken says nothing was charged and keeps everything (3.3.4, 4.1.3).
 - **Once given, the thank-you's heading takes focus** (2.4.3), and says what was taken and how to stop a monthly gift.
 - **A skip link** first, into main, as on every page.
-
-<Canvas of={Stories.GiveFails} />
 
 ## What stays your app's job
 

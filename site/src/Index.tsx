@@ -103,10 +103,12 @@ export function Index({ section }: { section: NavSection }) {
     const group = document.getElementById(window.location.hash.slice(1));
     if (group) group.scrollIntoView(); else window.scrollTo(0, 0);
   }, [section]);
-  const total = pagesOf(section).length;
+  // The introduction is a page of the section, not one of its patterns or blocks.
+  const listed = (p: Page) => p.name !== 'Introduction';
+  const total = pagesOf(section).filter(listed).length;
   const q = query.trim().toLowerCase();
   const groups = section.groups.map((g) => ({ ...g, pages: g.pages.filter((p) => !q || `${p.name} ${p.summary} ${p.group} ${p.also.join(' ')}`.toLowerCase().includes(q)) })).filter((g) => g.pages.length);
-  const found = groups.reduce((n, g) => n + g.pages.length, 0);
+  const found = groups.reduce((n, g) => n + g.pages.filter(listed).length, 0);
   return <Shell>
     <div className="site-index">
       <header className="site-title">

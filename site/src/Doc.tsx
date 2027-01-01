@@ -9,13 +9,14 @@ import { DocsContext, PageHeading, type Docs } from './blocks';
 import { Guide } from './Guide';
 import { takingOver } from './drawn';
 import { elements } from './markdown';
-import { loadPage, loadProps, pagesOf, sectionOf, titleOf, type ComponentDoc, type Page } from './pages';
+import { loadBuiltWith, loadPage, loadProps, pagesOf, sectionOf, titleOf, type BuiltWith, type ComponentDoc, type Page } from './pages';
+import { PartDetails } from './Part';
 import { href, resolve } from './router';
 import { PageWords, Shell } from './Shell';
 import { storiesOf } from './stories';
 import { say } from './words';
 
-export type Loaded = { page: Page; Content: React.ComponentType<{ components?: Record<string, React.ElementType> }>; docs: ComponentDoc[] };
+export type Loaded = { page: Page; Content: React.ComponentType<{ components?: Record<string, React.ElementType> }>; docs: ComponentDoc[]; builtWith: BuiltWith | null };
 
 // The page's sections: its h2 and h3, without the headings inside a story or the docs' pictures.
 const HEADINGS = ['h2', 'h3'].map((h) => `${h}[id]:not([data-site-demo] *, .sb-anatomy *, .sb-dodont *, .sb-unstyled *)`).join(', ');
@@ -59,7 +60,7 @@ function PrevNext({ page }: { page: Page }) {
 
 /** A page's content and its props, loaded: what a page needs before it can be drawn. */
 export const loadDoc = (page: Page): Promise<Loaded> =>
-  Promise.all([loadPage(page), page.component ? loadProps(page.component) : Promise.resolve([])]).then(([mod, docs]) => ({ page, Content: mod.default, docs }));
+  Promise.all([loadPage(page), loadProps(page.component ?? page.part), loadBuiltWith(page.part)]).then(([mod, docs, builtWith]) => ({ page, Content: mod.default, docs, builtWith }));
 
 /** A docs page. With initial, it starts drawn: its HTML was drawn ahead of time (tools/site/prerender.mjs), or loaded
  *  before the page was taken over. */
@@ -118,6 +119,7 @@ export function Doc({ page, initial = null }: { page: Page; initial?: Loaded | n
       <article id="article" ref={article} className="site-doc" aria-busy={!ready || undefined} key={shown.page.path}>
         <ErrorBoundary className="site-broken" title="This page couldn’t be shown" resetKeys={[shown.page.path]}>
           <shown.Content components={{ ...elements, h1: PageHeading }} />
+          {shown.page.part && <PartDetails docs={shown.docs} builtWith={shown.builtWith} />}
         </ErrorBoundary>
       </article>
       <PageWords><PrevNext page={shown.page} /></PageWords>

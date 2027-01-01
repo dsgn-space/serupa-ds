@@ -15,7 +15,7 @@ type Story = StoryObj<typeof meta>;
 /** A product designer's job: the facts, then the form. */
 export const Default: Story = {};
 
-/** Sending fails: it says so next to the button, and every field and the CV stay. */
+/** Sending fails. Fill in the form and press Send application: it says so next to the button, and every field and the CV stay. */
 export const SendFails: Story = { tags: ['!visual'], args: { onApply: () => new Promise((_, no) => setTimeout(() => no(new Error('offline')), 600)) } };
 
 /** Offline: the page as it was loaded, with “You’re offline” at the top and what still works. */

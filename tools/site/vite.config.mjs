@@ -14,7 +14,7 @@ import { Features } from 'lightningcss';
 import postcss from 'postcss';
 import { buildUtilities } from '../utilities/build.mjs';
 import { buildRegistry, components } from '../build/registry.mjs';
-import { sitePages } from './pages.mjs';
+import { builtWith, parts, patternGroups, sitePages } from './pages.mjs';
 import { describe, DEFAULT_DESCRIPTION, LANGUAGES } from './head.mjs';
 import { componentProps } from './props.mjs';
 import { colorsOf, exampleCode } from './example-code.mjs';
@@ -115,21 +115,22 @@ function site() {
     async load(id) {
       // A page with no guide of its own (a pattern, a block, a foundation) shows on its index card what its <meta>
       // description says, so every card in a grid has its line.
-      if (id === '\0' + PAGES) return `export default ${js(sitePages(ROOT).map((p) => ({ ...p, summary: p.summary || (describe(p, ROOT) === DEFAULT_DESCRIPTION ? '' : describe(p, ROOT)) })))};`;
+      if (id === '\0' + PAGES) return `export default ${js(sitePages(ROOT).map((p) => ({ ...p, summary: p.summary || (describe(p, ROOT) === DEFAULT_DESCRIPTION ? '' : describe(p, ROOT)) })))};\nexport const patternJobs = ${js([...new Set(patternGroups(ROOT).values())])};`;
       if (id === '\0' + FACTS) return `export default ${js(siteFacts(ROOT))};`;
-      // One chunk per component, fetched with its page.
-      if (id === '\0' + PROPS) return `export default {${components(ROOT).map((n) => `${js(n)}: () => import(${js(`${PROPS}/${n}`)})`).join(', ')}};`;
+      // One chunk per component, block and pattern, fetched with its page.
+      if (id === '\0' + PROPS) return `export default {${[...components(ROOT), ...parts(ROOT)].map((n) => `${js(n)}: () => import(${js(`${PROPS}/${n}`)})`).join(', ')}};`;
       if (id.startsWith('\0' + PROPS + '/')) {
-        props ||= componentProps(components(ROOT), ROOT);
-        return `export default ${js((await props)[id.slice(PROPS.length + 2)] ?? [])};`;
+        props ||= componentProps([...components(ROOT), ...parts(ROOT)], ROOT);
+        const name = id.slice(PROPS.length + 2);
+        return `export default ${js((await props)[name] ?? [])};\nexport const builtWith = ${js(builtWith(name, ROOT))};`;
       }
       // The code of a stories file's examples, fetched when someone opens one's code.
       if (id === '\0' + CODE) return `export default {${storyFiles().map((f) => `${js(f)}: () => import(${js(`${CODE}/${f.replace(/\.tsx$/, '')}`)})`).join(', ')}};`;
       if (id.startsWith('\0' + CODE + '/')) {
         const file = id.slice(CODE.length + 2) + '.tsx';
         this.addWatchFile(path.join(ROOT, file));
-        props ||= componentProps(components(ROOT), ROOT);
-        const defaults = Object.fromEntries(Object.values(await props).flat().map((d) => [d.name, Object.fromEntries(d.props.filter((p) => p.default != null).map((p) => [p.name, p.default]))]));
+        props ||= componentProps([...components(ROOT), ...parts(ROOT)], ROOT);
+        const defaults = Object.fromEntries(Object.entries(await props).filter(([name]) => !parts(ROOT).includes(name)).flatMap(([, docs]) => docs).map((d) => [d.name, Object.fromEntries(d.props.filter((p) => p.default != null).map((p) => [p.name, p.default]))]));
         const found = await exampleCode(file, defaults, ROOT);
         return `export default ${js(Object.fromEntries(Object.entries(found).map(([name, code]) => [name, { code, colors: colorsOf(code) }])))};`;
       }
@@ -143,7 +144,8 @@ function site() {
       const rel = path.relative(ROOT, file).split(path.sep).join('/');
       // Each story's export name, the story, and the doc comment above it (what Storybook shows under its name).
       const list = [...code.matchAll(/^export const (\w+)\b/gm)].map((m) => {
-        const before = code.slice(0, m.index).trimEnd();
+        // A plain // line between the comment and the story is for whoever edits it.
+        const before = code.slice(0, m.index).trimEnd().replace(/(?:\n[ \t]*\/\/.*)+$/, '').trimEnd();
         // Only a doc comment (/** … */) right above it: a plain /* … */ there is no description.
         const last = before.endsWith('*/') ? before.slice(before.lastIndexOf('/*')) : '';
         const doc = last.startsWith('/**') ? last : '';
@@ -167,7 +169,7 @@ function site() {
       });
     },
     // The types changed: read the props again on the next request.
-    handleHotUpdate({ file }) { if (/src[\\/]components[\\/].*\.tsx?$/.test(file) && !/\.(stories|test)\.tsx$/.test(file)) props = null; },
+    handleHotUpdate({ file }) { if (/src[\\/](components|blocks|patterns)[\\/].*\.tsx?$/.test(file) && !/\.(stories|test)\.tsx$/.test(file)) props = null; },
     // theme.js runs in <head>, before the first paint, so a visitor with a dark system never sees a light page first.
     transformIndexHtml: (html) => html.replace('<!-- language.js -->', () => `<script>${openKeptLanguage(process.env.SERUPA_SITE_BASE || '/')}</script>`).replace('<!-- theme.js -->', () => `<script>${fs.readFileSync(path.join(ROOT, 'src', 'theme.js'), 'utf8').replaceAll('__VERSION__', version)}</script>`),
   };
