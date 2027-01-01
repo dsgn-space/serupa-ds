@@ -261,6 +261,13 @@ ol.site-list { list-style: decimal; }
 .site-showcase__state { color: var(--fg-secondary); font-weight: var(--font-normal); }
 .site-showcase__summary { max-inline-size: var(--container-2xl); margin-block-start: var(--spacing-1); color: var(--fg-secondary); line-height: var(--leading-relaxed); }
 
+/* ── Design principles ───────────────────────────────────────────────────────────────────────────────────────── */
+/* Side by side, two principles' names, lines and pictures start level, however many lines each text takes. */
+.sb-principles { display: grid; gap: 0 var(--spacing-8); }
+.sb-principles > section { display: grid; grid-row: span 3; grid-template-rows: subgrid; grid-template-columns: minmax(0, 1fr); }
+@media (min-width: 48rem) { .sb-principles { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+.site-doc .sb-principles { margin-block-start: 0; }
+
 /* ── About ───────────────────────────────────────────────────────────────────────────────────────────────────── */
 .site-facts { display: grid; padding: 0; list-style: none; }
 .site-facts { grid-template-columns: repeat(auto-fit, minmax(8rem, 1fr)); gap: var(--spacing-6); margin-block-start: var(--spacing-8); color: var(--fg-secondary); font-size: var(--text-sm); line-height: var(--text-sm--line-height); }

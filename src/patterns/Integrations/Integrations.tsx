@@ -138,7 +138,7 @@ export function Integrations({ apps = demo, onConnect, onDisconnect, loading = f
     return (
       <li key={a.id} className="flex">
         <Card className="flex w-full flex-col gap-3">
-          <div className="flex items-start gap-3">
+          <div className="flex flex-wrap items-start gap-3">
             <IconTile icon={a.icon} tone={connectedNow ? 'primary' : 'neutral'} />
             <div className="flex min-w-0 flex-1 flex-col gap-1">
               <Heading level={3} size="base">{a.name}</Heading>

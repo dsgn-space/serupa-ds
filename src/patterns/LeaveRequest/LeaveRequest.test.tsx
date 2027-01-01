@@ -1,7 +1,7 @@
 import * as React from 'react';
 import { describe, expect, test, vi } from 'vitest';
 import { render } from 'vitest-browser-react';
-import { userEvent } from 'vitest/browser';
+import { page as browser, userEvent } from 'vitest/browser';
 import { LeaveRequest, leaveProblem, workingDays, type LeaveHoliday, type LeaveRequestItem } from './LeaveRequest';
 
 const active = () => document.activeElement as HTMLElement;
@@ -188,5 +188,30 @@ describe('HUNT4: LeaveRequest flows', () => {
     finish();
     await expect.poll(() => toasted('Leave requested')).toBe(true);
     expect(day('2025-04-07').closest('td')!.getAttribute('aria-selected')).toBe('true');
+  });
+});
+
+// Counts the Intl.DateTimeFormat made while run() runs.
+async function formattersMade(run: () => Promise<unknown>): Promise<number> {
+  const Orig = Intl.DateTimeFormat;
+  let made = 0;
+  Intl.DateTimeFormat = function (...args: ConstructorParameters<typeof Intl.DateTimeFormat>) { made++; return new Orig(...args); } as unknown as typeof Intl.DateTimeFormat;
+  try { await run(); } finally { Intl.DateTimeFormat = Orig; }
+  return made;
+}
+
+describe('LeaveRequest: formatters and a long holiday name (Gemini 1 Jan)', () => {
+  test('a re-render with 20 requests makes no new date formatter', async () => {
+    const reqs: LeaveRequestItem[] = Array.from({ length: 20 }, (_, i) => ({ id: `r${i}`, kind: 'annual', start: '2025-04-01', end: '2025-04-03', days: 3, status: 'waiting' }));
+    const screen = await render(<LeaveRequest online requests={reqs} />);
+    expect(await formattersMade(() => screen.rerender(<LeaveRequest online balance={10} requests={reqs} />))).toBe(0);
+  });
+
+  test('a holiday name with no spaces wraps at 320px', async () => {
+    await browser.viewport(320, 640);
+    try {
+      await render(<LeaveRequest online holidays={[{ date: '2025-03-31', name: 'Donaudampfschifffahrtsgesellschaftskapitaensmuetzenfabrikationsabteilung' }]} />);
+      expect(document.documentElement.scrollWidth).toBeLessThanOrEqual(320);
+    } finally { await browser.viewport(900, 700); }
   });
 });

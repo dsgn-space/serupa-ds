@@ -1,6 +1,6 @@
 'use client';
 import * as React from 'react';
-import { cn, oneOf, useMergedRef } from '../../internal/cn';
+import { cn, hasContent, oneOf, useMergedRef } from '../../internal/cn';
 import { named } from '../../internal/component';
 import { useSettings } from '../../internal/provider';
 import { announce } from '../../internal/announce';
@@ -39,11 +39,11 @@ function SaveStatusRender({ ref, ...props }: SaveStatusProps & React.RefAttribut
   const before = React.useRef<SaveState>(status === 'error' ? 'idle' : status);
   const saidError = React.useRef<string | null>(null);
   // An empty errorText is no reason: the words are "Couldn't save", shown and said alike.
-  const reason = errorText != null && errorText !== false && errorText !== '' ? errorText : sds.labels.saveFailed;
+  const reason = hasContent(errorText) ? errorText : sds.labels.saveFailed;   // spaces are no reason either
   React.useEffect(() => {
     const was = before.current;
     before.current = status;
-    const words = text.current ? text.current.textContent || sds.labels.saveFailed : null;
+    const words = text.current ? text.current.textContent?.trim() || sds.labels.saveFailed : null;
     // Still failing, for another reason (offline, then the disk is full): the new reason is said too.
     if (was === status && !(status === 'error' && words != null && words !== saidError.current)) return;
     if (status === 'saved') announce(sds.labels.saved);

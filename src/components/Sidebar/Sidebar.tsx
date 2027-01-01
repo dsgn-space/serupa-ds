@@ -1,6 +1,7 @@
 'use client';
 import * as React from 'react';
 import { cn, domId, omit, useMergedRef, useIsoLayoutEffect, hasContent } from '../../internal/cn';
+import { ariaName } from '../../internal/ariaOn';
 import { useExit } from '../../internal/useExit';
 import { Icon, type IconSource } from '../Icon/Icon';
 import { asIcon } from '../Icon/asIcon';
@@ -134,7 +135,7 @@ function SidebarRender({ ref, ...props }: SidebarProps & React.RefAttributes<HTM
   const mergedRef = useMergedRef(ref, (n) => { nav.current = n; });
   return (
     <SidebarContext.Provider value={{ collapsed: shown, depth: 0 }}>
-      <nav {...rest} aria-label={props['aria-label'] || sds.labels.mainNavigation} ref={mergedRef} data-component="sidebar" data-collapsed={shown ? '' : undefined}
+      <nav {...rest} aria-label={ariaName(props['aria-label']) || sds.labels.mainNavigation} ref={mergedRef} data-component="sidebar" data-collapsed={shown ? '' : undefined}
         data-slide={slide || undefined} onTransitionEnd={(e) => { onEnd(e); if (props.onTransitionEnd) props.onTransitionEnd(e); }}
         className={cn('srp-sidebar', shown && 'srp-sidebar--collapsed', props.className)}>
         {props.header != null ? <div className="srp-sidebar__header">{props.header}</div> : null}
@@ -154,7 +155,7 @@ export const Sidebar = /* @__PURE__ */ named('Sidebar', SidebarRender);
 function SidebarSectionRender({ ref, ...props }: SidebarSectionProps & React.RefAttributes<HTMLDivElement>) {
   const rest = omit(props, { title: 1, className: 1, children: 1 });
   const id = domId('srp-sbs', React.useId());
-  const titled = props.title != null && props.title !== false && props.title !== '';
+  const titled = hasContent(props.title);
   return (
     <div {...rest} ref={ref} className={cn('srp-sidebar__section', props.className)}>
       {titled ? <div id={id} className="srp-sidebar__section-title">{props.title}</div> : null}
@@ -256,7 +257,7 @@ function SidebarItemBaseRender({ ref, ...props }: ItemProps & React.RefAttribute
     return (
       <li className="srp-sidebar__li">
         <Menu placement="right-start" onOpenChange={props.onOpenChange} trigger={
-          props.label != null && props.label !== false && props.label !== ''
+          hasContent(props.label)
             ? <Tooltip content={props.label} placement="right" role="label"><button type="button" {...btnProps} ref={ref as React.Ref<HTMLButtonElement>} className={cls} data-current={here} onClick={props.onClick}>{inner(false)}</button></Tooltip>
             : <button type="button" {...btnProps} ref={ref as React.Ref<HTMLButtonElement>} className={cls} data-current={here} onClick={props.onClick}>{inner(false)}</button>
         }>
@@ -279,7 +280,7 @@ function SidebarItemBaseRender({ ref, ...props }: ItemProps & React.RefAttribute
   const link = <Tag {...rest} ref={ref} className={cls} data-current={here} aria-current={props.current ? 'page' : undefined}>{inner(false)}</Tag>;
   return (
     <li className="srp-sidebar__li">
-      {rail && props.label != null && props.label !== false && props.label !== '' ? <Tooltip content={props.label} placement="right" role="label">{link}</Tooltip> : link}
+      {rail && hasContent(props.label) ? <Tooltip content={props.label} placement="right" role="label">{link}</Tooltip> : link}
     </li>
   );
 }

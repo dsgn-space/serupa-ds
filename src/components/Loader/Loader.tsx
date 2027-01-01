@@ -2,6 +2,7 @@
 import * as React from 'react';
 import { cn, oneOf, omit, SIZES } from '../../internal/cn';
 import { announce, ensureAnnouncer } from '../../internal/announce';
+import { loadingName } from '../../internal/ariaOn';
 import { named } from '../../internal/component';
 import { useSettings } from '../../internal/provider';
 import { useShowAfter } from '../../internal/showAfter';
@@ -44,11 +45,10 @@ function LoaderRender({ ref, ...props }: LoaderProps & React.RefAttributes<HTMLS
   const variant = oneOf(VARIANTS, props.variant, 'ring');
   const size = oneOf(SIZES, props.size, 'md');
   const tone = oneOf(TONES, props.tone, 'neutral');
-  // Its name: label (trimmed; "" or spaces make it decorative), else an aria-label of its own, else "Loading…". An
-  // aria-labelledby names it too, so then it's a progress bar with no aria-label over it.
-  const own = props.label == null ? null : String(props.label).trim();
-  const by = !!rest['aria-labelledby']?.trim();
-  const label = own != null ? own : rest['aria-label']?.trim() || (by ? '' : sds.labels.loading);
+  // Its name, by Skeleton's rule too: an aria-label you pass, else label (trimmed; "" or spaces make it decorative),
+  // else "Loading…". An aria-labelledby names it too, so then it's a progress bar with no aria-label over it.
+  const { label, by } = loadingName(rest['aria-label'], props.label, rest['aria-labelledby'], sds.labels.loading);
+  if (!by) delete rest['aria-labelledby'];
   const isText = variant === 'text';
   const words = label || sds.labels.loading;   // the text variant always shows words; label="" only makes it decorative
   const delay = props.delay == null ? spinnerDelay : Math.max(0, Number(props.delay) || 0);
@@ -66,8 +66,8 @@ function LoaderRender({ ref, ...props }: LoaderProps & React.RefAttributes<HTMLS
   rest['data-size'] = size;
   if (shown && (label || by)) {   // an indeterminate progress bar (no value), named by label or aria-labelledby
     rest.role = 'progressbar';
-    if (label) rest['aria-label'] = label;
-  } else rest['aria-hidden'] = true;
+    rest['aria-label'] = label || undefined;
+  } else { rest['aria-hidden'] = true; delete rest['aria-label']; }   // hidden: no name left on it
   const drawing = !shown || isText ? null : variant === 'dots'
     ? <svg width="1em" height="1em" viewBox="0 0 24 24" aria-hidden focusable="false">
         <circle className="srp-loader__dot" cx={4} cy={12} r={2.5} />

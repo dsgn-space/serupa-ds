@@ -159,3 +159,9 @@ test('an app connected here and then disconnected elsewhere shows as available o
   await screen.rerender(<Integrations apps={[{ ...apps[0]!, connected: false }]} onConnect={() => Promise.resolve()} />);
   await expect.element(screen.getByRole('button', { name: 'Connect Google Drive' })).toBeVisible();
 });
+
+test('a connected card\'s header wraps inside a 280px box (Gemini 1 Jan)', async () => {
+  const screen = await render(<SerupaProvider locale="en-US"><div data-box style={{ width: '280px', boxSizing: 'border-box' }}><Integrations online /></div></SerupaProvider>);
+  const box = screen.container.querySelector<HTMLElement>('[data-box]')!;
+  expect(box.scrollWidth).toBeLessThanOrEqual(box.clientWidth + 1);
+});

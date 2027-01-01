@@ -7,7 +7,7 @@ import path from 'node:path';
 import { animals, people } from './faces.mjs';
 import { beanie, checks, giftCard, headphones, kawung, pourOver, shirt, soup, tote } from './products.mjs';
 import { field, hills, panorama, portrait, sea, steps, tower } from './scenes.mjs';
-import { spots, text } from './spots.mjs';
+import { crowd, ownColors, principles, spots, text } from './spots.mjs';
 
 const ROOT = path.resolve(import.meta.dirname, '..', '..');
 const BANNER = '// Drawn by tools/pictures/build.mjs (npm run pictures): change the drawing there, not this file.\n';
@@ -49,8 +49,10 @@ const drawings = (set) => Object.entries(set).map(([k, f]) => `  ${quoted(k)}: '
 
 /** Every file this writes, by its path from the repository, with its text. */
 export function files() {
+  const own = ownColors(crowd());
   const out = {
     'src/components/Illustration/pictures.ts': `${BANNER}// Each drawing as rows of dots, which src/internal/dots.tsx reads.\nexport const PICTURES = {\n${drawings(spots)}} as const;\n`,
+    'docs/principlePictures.ts': `${BANNER}// One for each design principle, as rows of dots, which src/internal/dots.tsx reads.\nexport const PRINCIPLE_PICTURES: Record<string, string> = {\n${drawings(principles)}};\n// Inclusion's people, drawn over it in their own colors.\nexport const PEOPLE = {\n  colors: ['${own.colors.join("', '")}'],\n  rows: '${own.rows}',\n};\n`,
   };
   for (const [dir, set] of Object.entries(PICTURES))
     out[`${dir}/${path.basename(dir).replace(/^./, (c) => c.toLowerCase())}Pictures.ts`] = `${BANNER}// The demo's pictures, inside the code so it loads nothing from another server.\n` + Object.entries(set).map(([k, f]) => `export const ${k} = '${uri(f(), 8)}';\n`).join('');

@@ -63,7 +63,7 @@ function Key({ k, apple, say }: { k: string; apple: boolean; say: (name: string)
   // "page_up", "Page Up" and "page-up" all find pageup.
   // " " is the space bar, as KeyboardEvent.key gives it.
   const n = NAMED[k === ' ' ? 'space' : k.length > 1 ? k.toLowerCase().replace(/[\s_-]/g, '') : k.toLowerCase()];
-  if (!n) return <kbd className={keyClass(k)}>{k.length === 1 ? k.toUpperCase() : k}</kbd>;
+  if (!n) { const up = k.length === 1 ? k.toUpperCase() : k; return <kbd className={keyClass(up)}>{up}</kbd>; }   // ß shows as SS: two letters, not a square
   const shown = apple ? n[0] : n[2], name = say(apple ? n[1] : n[3]);
   return <kbd className={keyClass(shown)} title={shown === name ? undefined : name}>{shown === name ? shown : <><span aria-hidden>{shown}</span><VisuallyHidden>{name}</VisuallyHidden></>}</kbd>;
 }

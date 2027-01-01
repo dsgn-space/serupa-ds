@@ -142,3 +142,19 @@ test('in yen, Pay pays the whole-yen total the page shows (yen has no cents)', a
   await expect.poll(() => onPay.mock.calls.length).toBe(1);
   expect(onPay).toHaveBeenCalledWith(1370);
 });
+
+// Counts the Intl.DateTimeFormat made while run() runs.
+async function formattersMade(run: () => Promise<unknown>): Promise<number> {
+  const Orig = Intl.DateTimeFormat;
+  let made = 0;
+  Intl.DateTimeFormat = function (...args: ConstructorParameters<typeof Intl.DateTimeFormat>) { made++; return new Orig(...args); } as unknown as typeof Intl.DateTimeFormat;
+  try { await run(); } finally { Intl.DateTimeFormat = Orig; }
+  return made;
+}
+
+describe('Invoice: formatters (Gemini 1 Jan)', () => {
+  test('a re-render makes no new date formatter', async () => {
+    const screen = await render(<Invoice invoice={inv()} today="2025-03-20" />);
+    expect(await formattersMade(() => screen.rerender(<Invoice invoice={inv()} today="2025-03-21" />))).toBe(0);
+  });
+});

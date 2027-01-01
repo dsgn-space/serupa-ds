@@ -60,7 +60,7 @@ const config: StorybookConfig = {
   storySorts: [
     (a, b) => {
       const order = ['Introduction', 'Getting started', 'Foundations', 'Components', 'Versioning and tools', 'Changelog', 'Health'];
-      const foundations = ['Colors and themes', 'Typography', 'Layout and shape', 'Motion', 'Icons and illustration', 'Content and voice', 'Accessibility', 'Tokens and classes'];
+      const foundations = ['Design principles', 'Colors and themes', 'Typography', 'Layout and shape', 'Motion', 'Icons and illustration', 'Content and voice', 'Accessibility', 'Tokens and classes'];
       const guides = ['Choose a component', 'Build a page', 'Forms', 'Customizing components', 'Localization'];
       const at = (list, name) => { const i = list.indexOf(name); return i < 0 ? list.length : i; };
       const x = a.title.split('/'), y = b.title.split('/');

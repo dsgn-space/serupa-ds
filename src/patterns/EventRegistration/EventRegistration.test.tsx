@@ -140,3 +140,19 @@ test('in fa-IR, when the event is says the Gregorian day in Latin digits, as the
   const when = document.querySelector('time')!.textContent;
   expect([when.includes('2026'), /[\u06f0-\u06f9\u0660-\u0669]/.test(when)]).toEqual([true, false]);
 });
+
+// Counts the Intl.DateTimeFormat made while run() runs.
+async function formattersMade(run: () => Promise<unknown>): Promise<number> {
+  const Orig = Intl.DateTimeFormat;
+  let made = 0;
+  Intl.DateTimeFormat = function (...args: ConstructorParameters<typeof Intl.DateTimeFormat>) { made++; return new Orig(...args); } as unknown as typeof Intl.DateTimeFormat;
+  try { await run(); } finally { Intl.DateTimeFormat = Orig; }
+  return made;
+}
+
+describe('EventRegistration: formatters (Gemini 1 Jan)', () => {
+  test('a re-render makes no new date formatter', async () => {
+    const screen = await render(<SerupaProvider locale="en-US"><EventRegistration event={event} /></SerupaProvider>);
+    expect(await formattersMade(() => screen.rerender(<SerupaProvider locale="en-US"><EventRegistration event={{ ...event, taken: event.taken + 1 }} /></SerupaProvider>))).toBe(0);
+  });
+});

@@ -2,6 +2,7 @@
 import * as React from 'react';
 import { announce } from '../../internal/announce';
 import { useMergedRef, cn, domId, useIsoLayoutEffect } from '../../internal/cn';
+import { ariaName } from '../../internal/ariaOn';
 import { named } from '../../internal/component';
 import { listenForInput, moveFocus } from '../../internal/lastInput';
 import { useSettings } from '../../internal/provider';
@@ -233,7 +234,7 @@ function SplitterRender({ ref, ...props }: SplitterProps & React.RefAttributes<H
         onFocus={() => { focusedIn.current = true; }} onBlur={(e) => { const p = e.currentTarget; if (!p.contains(e.relatedTarget) && (e.relatedTarget || !(p.hidden || p.inert))) focusedIn.current = false; }}>{panes[0]}</div>
       <div ref={handle} role="separator" tabIndex={0} className="srp-splitter__handle" aria-orientation={direction === 'horizontal' ? 'vertical' : 'horizontal'}
         aria-valuenow={Math.round(size)} aria-valuemin={collapsible ? 0 : Math.round(min)} aria-valuemax={Math.round(max)} aria-controls={first}
-        aria-label={separatorLabel || sds.labels.resizePanes} data-state={collapsed ? 'collapsed' : undefined}
+        aria-label={ariaName(separatorLabel) || sds.labels.resizePanes} data-state={collapsed ? 'collapsed' : undefined}
         onKeyDown={onKeyDown} onPointerDown={onPointerDown} onPointerMove={onPointerMove} onPointerUp={onPointerUp} onPointerCancel={onPointerUp}
         onDoubleClick={toggle} onBlur={() => setPlacing(false)} />
       <div ref={setPaneB} tabIndex={scrollsB ? 0 : undefined} className="srp-splitter__pane srp-splitter__pane--second"

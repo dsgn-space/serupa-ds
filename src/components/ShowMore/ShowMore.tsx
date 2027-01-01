@@ -108,7 +108,11 @@ function ShowMoreRender({ ref, ...props }: ShowMoreProps & React.RefAttributes<H
       if (open) { n.classList.remove('srp-show-more__text--cut'); n.removeAttribute('data-lines'); }
       setCut(over);
       if (button.current) place(n, button.current, !open);
-      if (!open && !over && refocus.current) { n.tabIndex = -1; n.focus({ preventScroll: true }); }
+      if (!open && !over && refocus.current) {
+        // Focus stays on the text, not the page, and the text is focusable only while it holds it (as QRCode's).
+        if (!n.hasAttribute('tabindex')) { n.tabIndex = -1; n.addEventListener('blur', () => n.removeAttribute('tabindex'), { once: true }); }
+        n.focus({ preventScroll: true });
+      }
       refocus.current = false;
     };
     measure();

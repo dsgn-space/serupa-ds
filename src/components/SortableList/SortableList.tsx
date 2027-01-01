@@ -1,6 +1,7 @@
 'use client';
 import * as React from 'react';
 import { useMergedRef, cn, domId, omit, useIsoLayoutEffect, useLatest } from '../../internal/cn';
+import { ariaName } from '../../internal/ariaOn';
 import { named } from '../../internal/component';
 import { useAutoFocus } from '../../internal/focus';
 import { announce } from '../../internal/announce';
@@ -242,7 +243,7 @@ function SortableListRender({ ref, ...props }: SortableListProps<unknown> & Reac
   // every render: a render can move the row; outside a drag it only clears a transform left behind.
   useIsoLayoutEffect(() => { follow(); });
 
-  const name = props.reorderLabel || sds.labels.reorder;
+  const name = ariaName(props.reorderLabel) || sds.labels.reorder;
   // Stable handlers for the memoised rows, reading the latest through a ref: moving an item redraws the rows whose
   // place changes, not every row.
   const api = useLatest<RowApi>({

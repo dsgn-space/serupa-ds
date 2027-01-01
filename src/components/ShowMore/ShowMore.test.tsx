@@ -6,6 +6,7 @@ import { css, withClampLeftOut } from '../../../tools/test/vitest/helpers';
 import { idLabels } from '../../internal/labels';
 import { SerupaProvider } from '../../internal/provider';
 import { ShowMore } from './ShowMore';
+import { Button } from '../Button/Button';
 
 const LONG = 'A long review that runs over many lines in a narrow column, so only the first few show until the button is pressed. '.repeat(4);
 const el = (id: string) => document.getElementById(id) as HTMLElement;
@@ -184,5 +185,23 @@ describe('from the bug hunt of 19 December', () => {
     less.click();
     await expect.poll(() => less.isConnected).toBe(false);
     expect(document.activeElement).not.toBe(document.body);
+  });
+});
+
+describe('ShowMore: focus kept on the text after Show less (Gemini 1 Jan)', () => {
+  test('the text takes tabindex only while it holds focus', async () => {
+    function Box({ width }: { width: number }) {
+      return <SerupaProvider locale="en-US"><div style={{ width, fontSize: '14px', lineHeight: '20px' }}><ShowMore id="sm-blur" lines={2}>Fresh coffee, packed well and sent the same day.</ShowMore><Button id="sm-next">Next</Button></div></SerupaProvider>;
+    }
+    const r = await render(<Box width={100} />);
+    await userEvent.click(page.getByRole('button', { expanded: false }));
+    const less = page.getByRole('button', { expanded: true }).element() as HTMLElement;
+    await r.rerender(<Box width={600} />);
+    less.click();
+    await expect.poll(() => less.isConnected).toBe(false);
+    const text = el('sm-blur').querySelector('[id$="-text"]') as HTMLElement;
+    expect(document.activeElement).toBe(text);
+    el('sm-next').focus();
+    expect(text.hasAttribute('tabindex')).toBe(false);
   });
 });

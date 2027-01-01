@@ -95,6 +95,16 @@ const demo: InvoiceInfo = {
 };
 
 const DAY = 864e5;
+
+// Each formatter made once per locale and options, not on every render (Gemini, 1 Jan).
+// module state: a formatter for a locale and its options, the same for every request: it holds nothing of one.
+const formats = new Map<string, Intl.DateTimeFormat>();
+const dateFormat = (locale: string | undefined, opts: Intl.DateTimeFormatOptions): Intl.DateTimeFormat => {
+  const key = (locale ?? '') + JSON.stringify(opts);
+  let f = formats.get(key);
+  if (!f) formats.set(key, f = new Intl.DateTimeFormat(locale, opts));
+  return f;
+};
 const day = (s: string) => { const [y, m, d] = s.split('-').map(Number); return new Date(y!, m! - 1, d); };
 
 /** The invoice's sums, each in whole cents (or to `digits` decimals: 0 for yen, which has no cents): before tax, the
@@ -131,7 +141,7 @@ export function Invoice({ invoice: start = demo, currency = 'USD', today = '2025
   const [failed, setFailed] = React.useState(false);
   const heading = React.useRef<HTMLHeadingElement>(null);
   const money = (n: number) => <FormattedNumber value={n} format="currency" currency={currency} />;
-  const date = (s: string) => new Intl.DateTimeFormat(locale, { dateStyle: 'long', calendar: 'gregory', numberingSystem: 'latn' }).format(day(s));
+  const date = (s: string) => dateFormat(locale, { dateStyle: 'long', calendar: 'gregory', numberingSystem: 'latn' }).format(day(s));
   // In the decimals the amounts are shown in, so onPay gets the total the page shows.
   const sums = invoiceTotals(inv.lines, inv.taxRate, shownDigits(currency));
   const where = invoiceState(inv, today);

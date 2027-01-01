@@ -35,7 +35,7 @@ Drawn from the `Default` story.
 - Label the main button with the action itself ("Publish"), and the menu with what it holds ("More publish options").
 - Put the variations in the menu, not unrelated actions, and keep it short: three to five items.
 - Give both halves one variant (the `variant` prop does). Two primary halves stand a 1px cut apart (`--split-button-gap`); set `--split-button-divider` for a line in their text color instead.
-- Use `loading` while the main action runs: the main button shows a Loader and can't be pressed twice; the menu stays usable.
+- Use `loading` while the main action runs: the main button shows a [Loader](../Loader/README.md) and can't be pressed twice; the menu stays usable.
 
 ### Do and don't
 
