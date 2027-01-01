@@ -334,6 +334,7 @@ await inParallel(opened, workers, async (p, w) => {
     noTarget: [...new Set([...document.querySelectorAll('#article a[href^="#"]')].filter((a) => !a.closest('[data-site-demo]') && a.getAttribute('href').length > 1
       && !document.getElementById(decodeURIComponent(a.getAttribute('href').slice(1)))).map((a) => a.getAttribute('href')))],
     demos: document.querySelectorAll('.site-demo').length,
+    picks: [...document.querySelectorAll('.site-picker select')].filter((s) => !s.closest('[data-site-demo]')).map((s) => /** @type {HTMLSelectElement} */ (s).options.length),
     headings: [...document.querySelectorAll('#article h2')].filter((h) => !h.closest('[data-site-demo]')).map((h) => h.textContent.trim()),
     api: [...document.querySelectorAll('#article table')].some((x) => x.querySelector('th')?.textContent === 'Prop' && !!((document.getElementById('props')?.compareDocumentPosition(x) ?? 0) & Node.DOCUMENT_POSITION_FOLLOWING)),
     // What sits on top of the page: an open modal dialog, or an open menu or panel. A tooltip shown beside its button
@@ -439,6 +440,14 @@ await inParallel(opened, workers, async (p, w) => {
   const gone = seen.links.filter((h) => REPO.test(h) && !fs.existsSync(path.join(PROJECT, decodeURIComponent(/** @type {RegExpExecArray} */ (REPO.exec(h))[1]))));
   t(`${p.path}: every link to a file of the repository names one it has`, !gone.length, `no file for ${gone.join(', ')}`);
   t(`${p.path}: every link to a part of the page finds it`, !seen.noTarget.length, `nothing on the page has the id of ${seen.noTarget.slice(0, 8).join(', ')}`);
+  // A block's or pattern's page is one live example with a menu of all its stories, and the short basics: a frame for each
+  // story, over notes for whoever builds it, ran to 14 screens nobody read (1 January 2027).
+  if (p.part && p.stories) {
+    const stories = [...read(p.stories).matchAll(/^export const \w+: Story\b/gm)].length;
+    t(`${p.path} shows its ${stories} stories in one example, without the notes for its builder`,
+      seen.demos === 1 && (stories < 2 ? !seen.picks.length : seen.picks.join() === String(stories)) && !seen.headings.includes('What each part is for'),
+      `${seen.demos} examples, menus of ${seen.picks.join(', ') || 'none'}, headings: ${seen.headings.join(' · ')}`);
+  }
   if (p.stories && /<(Primary|Stories|Canvas)\b/.test(read(p.file))) t(`${p.path} shows its stories`, seen.demos > 0, 'the page has no example in a frame');
   if (p.part) {
     if (props[p.part]?.length) t(`${p.path} shows its props`, seen.api, 'the page has no Props table');

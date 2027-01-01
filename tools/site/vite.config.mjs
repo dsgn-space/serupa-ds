@@ -94,6 +94,21 @@ function utilities() {
   };
 }
 
+// What a block's or pattern's page says for whoever builds or copies it, in Storybook only: what each part does for
+// WCAG, and the lists the site's index pages already are. The site shows the screen and the short basics.
+const NOT_ON_SITE = new Set(['What each part is for', 'What each one holds', 'The blocks', 'The patterns']);
+/** Leaves those sections out of the pages under src/blocks and src/patterns, each up to the next h2. */
+function siteSectionsOnly() {
+  return (tree, file) => {
+    if (!/[\\/]src[\\/](blocks|patterns)[\\/]/.test(file.path ?? '')) return;
+    let out = false;
+    tree.children = tree.children.filter((node) => {
+      if (node.type === 'heading' && node.depth <= 2) out = NOT_ON_SITE.has(node.children.map((c) => c.value ?? '').join(''));
+      return !out;
+    });
+  };
+}
+
 /** The script that opens an address without a language in the one the visitor picked (site/src/words.ts openIn), before
  *  anything shows. Nobody is sent anywhere until they have picked one. A frame has no language of its own. */
 function openKeptLanguage(base) {
@@ -197,7 +212,7 @@ export default defineConfig({
   // The icons, the web manifest and the link-preview picture, copied as they are.
   publicDir: path.join(SITE, 'public'),
   // Only .mdx is a page: a README.md is read as text (?raw), as Storybook reads it.
-  plugins: [{ enforce: 'pre', ...mdx({ remarkPlugins: [remarkGfm], mdExtensions: [] }) }, utilities(), site(), host()],
+  plugins: [{ enforce: 'pre', ...mdx({ remarkPlugins: [remarkGfm, siteSectionsOnly], mdExtensions: [] }) }, utilities(), site(), host()],
   resolve: {
     alias: [
       // The pages import Storybook's doc blocks; here they get the site's, with the same names.

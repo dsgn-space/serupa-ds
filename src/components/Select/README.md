@@ -2,8 +2,6 @@
 
 A native `<select>` styled like Input: the same three heights (24, 32 and 44px), colors, focus ring and states, with a chevron and an optional start icon. It keeps everything the browser gives a select for free: the system picker on phones, type-to-find, and full keyboard and screen-reader support.
 
-Where the browser lets a page style the list (`appearance: base-select`, in Chromium-based browsers today), the open list is drawn like Combobox's: an overlay surface with the shared shadow and corners, rows at control height, the gray highlight fill on the option under the pointer or keyboard, and a tick on the chosen one. Everywhere else the browser draws its own list. Your code and the way it reads out are the same either way.
-
 **Also called:** dropdown, select input, picker.
 
 ```jsx
@@ -47,6 +45,7 @@ Drawn from the `WithIcon` story.
 
 ## How to use
 
+- Where the browser lets a page style the list (`appearance: base-select`, in Chromium-based browsers today), the open list is drawn like Combobox's: an overlay surface with the shared shadow and corners, rows at control height, the gray highlight fill on the option under the pointer or keyboard, and a tick on the chosen one. Everywhere else the browser draws its own list. Your code and the way it reads out are the same either way.
 - Order options the way people expect: alphabetically, by frequency, or in their natural order (sizes, dates).
 - Pick a sensible default when there is one; use a placeholder only when no default makes sense.
 - Match its size to the inputs and buttons beside it.
