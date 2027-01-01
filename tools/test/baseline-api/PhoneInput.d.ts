@@ -34,5 +34,6 @@ interface PhoneInputProps extends Omit<InputProps, "actions" | "defaultValue" | 
     countries?: Array<PhoneCountry | string> | undefined;
     countryLabel?: string | undefined;
     name?: string | undefined;
+    clearable?: boolean | undefined;
 }
 declare const PhoneInput: React.FC<PhoneInputProps & React.RefAttributes<HTMLInputElement>>;

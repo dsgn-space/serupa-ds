@@ -12,7 +12,8 @@ interface NumberInputProps extends Omit<InputProps, "actions" | "defaultValue" |
     max?: number | undefined;
     step?: number | undefined;
     largeStep?: number | undefined;
-    steppers?: boolean | undefined;
+    steppers?: "split" | boolean | undefined;
+    clearable?: boolean | undefined;
     decrementLabel?: string | undefined;
     incrementLabel?: string | undefined;
     locale?: string | undefined;
