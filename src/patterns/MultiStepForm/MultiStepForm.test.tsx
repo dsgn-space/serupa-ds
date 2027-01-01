@@ -143,7 +143,12 @@ describe('Patterns/Multi-step form', () => {
     };
     const kinds = ['pointerdown', 'mousedown', 'pointerup', 'click', 'submit'], before = note('capture'), after = note('bubble');
     kinds.forEach((k) => { document.addEventListener(k, before, true); window.addEventListener(k, after); });
-    await userEvent.click(page.getByRole('button', { name: 'Try sending again' }));
+    // On the screen first: WebKit has pressed where the button was before its scroll into view landed (the events
+    // came 100px below it, the press on the button and the release on the help under the form).
+    const again = page.getByRole('button', { name: 'Try sending again' });
+    again.element().scrollIntoView({ block: 'center' });
+    await new Promise(requestAnimationFrame); await new Promise(requestAnimationFrame);
+    await userEvent.click(again);
     // Waits as a poll does, then says what it met if the confirmation never came.
     await expect.poll(() => active().textContent).toBe('Application sent').catch(() => {});
     kinds.forEach((k) => { document.removeEventListener(k, before, true); window.removeEventListener(k, after); });
