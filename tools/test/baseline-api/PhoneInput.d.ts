@@ -1,6 +1,7 @@
 // exports: formatPhone, type ParsedPhone, parsePhone, type PhoneCountry, PhoneInput, type PhoneInputProps, type PhoneValueDetails
 interface PhoneInputLabels {
     country: string;
+    search: string;
 }
 interface PhoneCountry {
     code: string;
