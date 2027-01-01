@@ -15,8 +15,8 @@ t('every pictures file matches its drawing (npm run pictures)', !stale.length, s
 const heavy = Object.entries(PICTURES).flatMap(([dir, set]) => Object.entries(set).map(([k, f]) => [`${dir} ${k}`, f().png(8).length])).filter(([, n]) => n > 6 * 1024);
 t('each picture is at most 6 KB', !heavy.length, heavy.map(([k, n]) => `${k}: ${n}`).join(', '));
 const shelf = path.join(PROJECT, 'tools', 'pictures', 'photos'), shots = fs.readdirSync(shelf).filter((f) => f.endsWith('.avif'));
-const bulky = shots.map((f) => [f, fs.statSync(path.join(shelf, f)).size]).filter(([, n]) => n > 72 * 1024);
-t('each photo is at most 72 KB', !bulky.length, bulky.map(([k, n]) => `${k}: ${n}`).join(', '));
+const bulky = shots.map((f) => ({ f, n: fs.statSync(path.join(shelf, f)).size })).filter(({ n }) => n > 72 * 1024);
+t('each photo is at most 72 KB', !bulky.length, bulky.map(({ f, n }) => `${f}: ${n}`).join(', '));
 const credits = fs.readFileSync(path.join(shelf, 'README.md'), 'utf8'), uncredited = shots.filter((f) => !credits.includes(`| ${f} |`));
 t('each photo has its credit and license in tools/pictures/photos/README.md', !uncredited.length, uncredited.join(', '));
 const unused = shots.filter((f) => !Object.values(PHOTOS).some((names) => names.includes(f.slice(0, -5))));
