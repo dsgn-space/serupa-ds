@@ -136,7 +136,10 @@ describe('Patterns/Multi-step form', () => {
     const met: unknown[] = [];
     const note = (when: string) => (e: Event) => {
       const b = (e as SubmitEvent).submitter ?? (e.target as Element).closest?.('button');
-      met.push([when, e.type, (e.target as Element).tagName, (e as MouseEvent).detail, b?.textContent, b?.getAttribute('aria-disabled'), b?.getAttribute('aria-busy'), e.defaultPrevented]);
+      // Where the send button and the page are at each event: WebKit once met pointerup on the help below the form.
+      const at = document.querySelector('form button[type="submit"]')?.getBoundingClientRect();
+      met.push([when, e.type, (e.target as Element).tagName, (e as MouseEvent).detail, b?.textContent, b?.getAttribute('aria-disabled'), b?.getAttribute('aria-busy'), e.defaultPrevented,
+        (e as MouseEvent).clientY, at && [Math.round(at.top), Math.round(at.bottom)], Math.round(scrollY), document.documentElement.scrollHeight]);
     };
     const kinds = ['pointerdown', 'mousedown', 'pointerup', 'click', 'submit'], before = note('capture'), after = note('bubble');
     kinds.forEach((k) => { document.addEventListener(k, before, true); window.addEventListener(k, after); });
