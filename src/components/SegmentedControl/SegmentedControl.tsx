@@ -162,6 +162,9 @@ function SegmentedControlRender({ ref, ...props }: SegmentedControlProps & React
       // A new choice mid-slide (quick clicks): it goes on from where it is drawn now, part way, not from where the last
       // slide was going, which made it jump there first and seem to skip a move.
       if (was) was = { ...was, ...drawnAt(el) };
+      // The running slide is ended here, not at the next style change: Firefox otherwise starts the new width slide from
+      // the old one's start (Cross-browser, 31 December and 1 January).
+      el.getAnimations?.().forEach((a) => a.cancel());
       settle(el, box);
     }
     if (!el || !box || !was || was.v === value || !box.w || (was.x === box.x && was.w === box.w) || lastInputKeyboard()) return;
