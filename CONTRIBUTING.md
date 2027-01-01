@@ -205,6 +205,24 @@ A value named `default` in a prop's union means the prop's default: `tone="defau
 
 A component token names the part, then the property, then the state: `--<component>-<part>-<property>-<state>`, such as `--tabs-indicator-width`, `--button-bg-disabled` and `--checkbox-bg-checked-hover`. With the state last, a token's states sort together in its table and read as one family. A word that is a part, such as Field's error message in `--field-error-color`, isn't a state. `node tools/test/token-names.mjs` fails a state before the property. The tokens that still put it first are listed in its `GAPS` with their new names, and that list only shrinks. A renamed token keeps its old name as an inner fallback (`var(--button-bg-disabled, var(--button-disabled-bg, …))`) until the next major, as a renamed prop does.
 
+## Language packs
+
+To add one to the package, copy an existing pack in `src/labels/` to `src/labels/<language>.ts`, translate each word, and run `npm run build && node tools/test/label-packs.mjs`: it names any word missing, empty or still in English.
+
+`tools/test/label-packs.mjs` checks every pack on every build, and fails it when one:
+
+- **misses a word or has one English doesn't**, or gives a text where English gives a function;
+- **says nothing** for a case, or **leaves a word in English** (a loanword the language really uses, such as "Video", is listed as allowed);
+- **drops what the caller passes**: a name, a value or a count English shows must show in the translation, in the language's own digits if it has them;
+- **leaves a plural or format broken**: a `#`, `undefined`, `NaN` or `{name}` in the text;
+- **writes a large count the English way**: 1,240 must read 1.240, 1 240 or ১,২৪০ as the language groups it;
+- **has untidy text**: doubled or edge spaces, `...` for `…`, or `…` spaced two ways in one pack;
+- **changes how a text ends**: a sentence ends like a sentence (with Greek's `;` and Thai's missing full stop allowed), and a label doesn't gain one;
+- **risks overflow**: a short control word (16 characters or fewer in English) that grows past 24 characters and three times its English length;
+- **translates one term two ways**: the same English text gets the same words everywhere in a pack, unless it has its own sense there (a step that is "Done" beside a "Done" button).
+
+The words were also compared with the terms established design systems and operating systems use in each language. No pack has yet been read by a native speaker working with this package. The 11 added last (Bengali, Thai, Persian, Hebrew, Czech, Romanian, Greek, Hungarian, Danish, Finnish and Norwegian) are in beta until one has, so their words may still change in a minor release. That review matters most for the right-to-left Persian and Hebrew, then Bengali and Thai, whose scripts and counting words differ most from English. If you speak one of these languages, a correction is welcome as a pull request.
+
 ## Release cadence and support
 
 Breaking changes come together, on a schedule, so a project upgrades once rather than every few days (GR247).

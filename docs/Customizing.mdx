@@ -1,10 +1,10 @@
 import { Meta } from '@storybook/addon-docs/blocks';
-import { Fold } from './blocks';
+import { Fold, InStorybook } from './blocks';
 
 <Meta title="Guides/Customizing components" />
 
-{/* also: Hooks and helpers, Testing your app, override styles, CSS, hooks, useReducedMotion, announce, Playwright, Vitest, Testing Library, unit tests */}
-{/* description: Change a component with props, tokens and settings, from one instance to the whole app, and use the same hooks and testers it does. */}
+{/* also: override styles, CSS */}
+{/* description: Change a component with props, tokens and settings, from one instance to the whole app. */}
 
 # Customizing components
 
@@ -66,6 +66,8 @@ A modifier class is for a variant or a size, never a state. The state classes th
 Avoid the classes of a component's inner parts (`.srp-btn__label`, `.srp-card__header`) and selectors that depend on how its markup nests (`.srp-card > div`). They move when a component is fixed or improved: the Versioning rules let them change in any release. If you find yourself reaching for one, a component token or a prop is missing: add it to the component rather than styling the part.
 
 The debug overlay (`dist/debug.js`, then `?serupa-debug` on the page) shows, for whatever you point at, its component, variant, state and the component tokens set on it, and checks that the colors you changed still pass contrast. Its Theme panel tries the page in every theme setting.
+
+<InStorybook>
 
 ## In your code
 
@@ -260,3 +262,5 @@ test('checkout', async ({ page }) => {
 Pass `still: false` to keep transitions and animations running. Afterwards the page is as it was, even when a screenshot fails.
 
 </Fold>
+
+</InStorybook>

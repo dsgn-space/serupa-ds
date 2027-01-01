@@ -1,5 +1,5 @@
 import { Meta } from '@storybook/addon-docs/blocks';
-import { Fold, ReadmeSections, TokenTable } from '../blocks';
+import { Fold, InStorybook, ReadmeSections, TokenTable } from '../blocks';
 import { MotionGallery } from '../motionGallery';
 
 <Meta title="Foundations/Motion" />
@@ -8,7 +8,7 @@ import { MotionGallery } from '../motionGallery';
 
 # Motion
 
-<ReadmeSections headings={["Motion"]} reserve={["Motion"]} fold={["Motion roles", "Easing", "Building it", "Layout changes", "Waits", "Scales and classes", "Animation classes"]}>
+<ReadmeSections headings={["Motion"]} reserve={["Motion"]} before="Motion roles" inStorybook={["Scales and classes", "Animation classes"]}>
 
 ## In practice
 
@@ -16,12 +16,14 @@ Each of these is the real component. Try it, then turn on reduced motion in your
 
 <MotionGallery />
 
-## In detail
-
 </ReadmeSections>
+
+<InStorybook>
 
 <Fold title="Motion tokens">
 
 <TokenTable group="transitions" preview="duration" />
 
 </Fold>
+
+</InStorybook>

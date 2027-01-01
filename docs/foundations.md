@@ -922,7 +922,7 @@ Components use roles, not numbers. A role names what is moving and points at a s
 - Name the properties that move, never `transition: all`.
 - Use transitions for opening and closing, not keyframes: a transition turns around when it's interrupted.
 - Stagger only a group seen now and then, such as a first list of results: 50ms apart, 300ms at most. The `stagger` class on the parent does it.
-- A script's own motion, such as a smooth scroll, doesn't follow reduced motion by itself. Check `useReducedMotion()` first ([Hooks and helpers](?path=/docs/guides-customizing-components--docs#hooks-and-helpers)).
+- A script's own motion, such as a smooth scroll, doesn't follow reduced motion by itself. Check `useReducedMotion()` first.
 
 ### Layout changes
 

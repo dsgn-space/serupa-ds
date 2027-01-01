@@ -222,9 +222,11 @@ function demote(md: string): string {
 /** Sections of README.md and docs/foundations.md by their headings (## level), each with its subsections. */
 /** A section whose heading the page writes itself (reserve, such as its title) comes without that heading, so the page
  * doesn't say "Typography" twice, and its subsections step up a level under the title. */
-export function ReadmeSections({ headings, reserve, fold, children }: { headings: string[]; /** Headings the page writes itself, such as its title: theirs keep the plain id. */ reserve?: string[];
+export function ReadmeSections({ headings, reserve, fold, before, inStorybook = [], children }: { headings: string[]; /** Headings the page writes itself, such as its title: theirs keep the plain id. */ reserve?: string[];
   /** The subsections that start closed, by heading; true closes each whole section, one level down, for a list of them. */ fold?: string[] | true;
-  /** What the page shows after the open part, before the first one that starts closed. */ children?: React.ReactNode }) {
+  /** The subsection that children go above, by heading. Without it, they go above the first one that starts closed. */ before?: string;
+  /** Sections only Storybook shows, folded: the site leaves them out. */ inStorybook?: string[];
+  /** What the page shows among the sections. */ children?: React.ReactNode }) {
   const slugify = useSlugify(reserve);
   const parts = [ROOT, foundations].flatMap((md) => md.split(/\n(?=## )/));
   const md = headings.map((h) => {
@@ -244,7 +246,11 @@ export function ReadmeSections({ headings, reserve, fold, children }: { headings
     const page = SECTION_PAGE[id];
     return page && !headings.some((h) => slug(h) === id) ? `](?path=/docs/${page})` : link;
   }));
-  const drawn = foldsIn(linked, fold === true ? headings : fold ?? []), first = drawn.findIndex((x) => typeof x !== 'string');
+  const names = [...(fold === true ? headings : fold ?? []), ...inStorybook];
+  const parted = (text: string) => foldsIn(text, names).filter((x) => !(onSite && typeof x !== 'string' && inStorybook.includes(x.title)));
+  const cut = before ? linked.search(new RegExp(`^#+ ${before}$`, 'm')) : -1, above = cut < 0 ? [] : parted(linked.slice(0, cut));
+  const drawn = [...above, ...parted(linked.slice(Math.max(cut, 0)))];
+  const first = cut < 0 ? drawn.findIndex((x) => typeof x !== 'string') : above.length;
   const draw = (x: (typeof drawn)[number], i: number) => (typeof x === 'string'
     ? <DocMarkdown key={i} slugify={slugify}>{x}</DocMarkdown>
     : <Fold key={i} title={x.title} level={x.level} slugify={slugify}><DocMarkdown slugify={slugify}>{x.body}</DocMarkdown></Fold>);
@@ -272,15 +278,29 @@ function Wide({ label, children }: { label: string; children: React.ReactNode })
   return <div ref={ref} className={scrolls ? 'sb-wide sb-wide--scrolls' : 'sb-wide'} role={scrolls ? 'region' : undefined} aria-label={scrolls ? label : undefined} tabIndex={scrolls ? 0 : undefined}>{children}</div>;
 }
 
+type Column = string | { label: string; head?: React.ReactNode; style?: React.CSSProperties };
+type Row = { key: string; cells: React.ReactNode[] };
+/* eslint-disable jsx-a11y-x/no-interactive-element-to-noninteractive-role -- on a phone CSS draws this table as blocks (site.css), and a browser that then drops its table semantics gets them back from the roles */
+/** A list of the docs' own data, in the system's Table. On a phone each row stands as a block, its first cell as the
+ *  row's name (site.css), unless wide says the columns are to be compared: then it scrolls in its box. */
+function DataTable({ caption, showCaption, wide, columns, rows }: { caption: string; showCaption?: boolean; wide?: boolean; columns: Column[]; rows: Row[] }) {
+  const cols = columns.map((c) => (typeof c === 'string' ? { label: c } : c));
+  return <div className="sb-unstyled sb-data"><Table size="sm" caption={caption} hideCaption={!showCaption} className={wide ? undefined : 'sb-doc-table sb-doc-table--stack'} role="table">
+    <TableHead role="rowgroup"><TableRow role="row">{cols.map((c) => <TableHeaderCell key={c.label} role="columnheader" style={c.style}>{'head' in c && c.head ? c.head : c.label}</TableHeaderCell>)}</TableRow></TableHead>
+    <TableBody role="rowgroup">{rows.map((r) => <TableRow key={r.key} role="row">{r.cells.map((x, i) => (i
+      ? <TableCell key={i} role="cell" data-label={cols[i].label}>{x}</TableCell>
+      : <TableHeaderCell key={i} scope="row" role="rowheader">{x}</TableHeaderCell>))}</TableRow>)}</TableBody>
+  </Table></div>;
+}
+/* eslint-enable jsx-a11y-x/no-interactive-element-to-noninteractive-role */
+
 const code = (s?: string) => (s || '').split(/`([^`]+)`/).map((x, i) => (i % 2 ? <code key={i}>{x}</code> : x));
-const cell: React.CSSProperties = { padding: '6px 10px', borderBottom: '1px solid var(--separator)', verticalAlign: 'middle', textAlign: 'left' };
-// A row that runs to many lines (a token's value in 34 themes) starts each cell at its top, so its name isn't halfway down.
 // An alias's value reads as the CSS that resolves it (var(--spacing-1)), not the token file's {spacing-1} syntax.
 const val = (v: Token['value']) => { const s = typeof v === 'string' ? v : Object.values(v)[0]; return typeof s === 'string' ? s.replace(/\{([^}]+)\}/g, (_, n: string) => `var(--${n})`) : s; };
 
 // What a token is for keeps a readable measure when the table is wider than a phone (spacing-96's 384px preview):
 // the table scrolls in its box, and the words don't stand two to a line down a row as tall as a screen.
-const use: React.CSSProperties = { ...cell, minWidth: '12rem' };
+const USE: Column = { label: 'Use', style: { minWidth: '12rem' } };
 // A value that names another token breaks only before the name, never inside it: var(--outline-width-2) wraps as
 // "var(" over "--outline-width-2)", not "var(--" over "outline-" over "width-2)".
 const whole = (v: ReturnType<typeof val>) => typeof v !== 'string' ? v : v.split(/(--[\w.-]+)/).map((x, i) => (i % 2 ? <React.Fragment key={i}><wbr /><span style={{ whiteSpace: 'nowrap' }}>{x}</span></React.Fragment> : x));
@@ -299,14 +319,18 @@ export function TokenTable({ group, preview }: { group: string; preview?: 'space
     if (preview === 'duration' && /^(duration|delay)-/.test(t.name)) return <span className="srp-sb-pulse" style={{ display: 'inline-block', height: 12, width: 12, borderRadius: 6, background: 'var(--accent)', animationDuration: `calc(${v} * 2 + 200ms)` }} />;
     return null;
   };
-  return <div data-token-sheet={group}>
-    {g.note && <p>{code(g.note)}</p>}
-    <Wide label={`${group} tokens`}><table style={{ borderCollapse: 'collapse', width: '100%', fontSize: 14 }}>
-      <thead><tr><th style={cell}>Token</th><th style={cell}>Value</th>{preview && preview !== 'none' && <th style={cell}>Preview</th>}<th style={cell}>Use</th></tr></thead>
-      <tbody>{g.tokens.map((t) => <tr key={t.name}>
-        <td style={{ ...cell, whiteSpace: 'nowrap' }}><code>--{t.name}</code></td><td style={cell}><code>{whole(val(t.value))}</code></td>
-        {preview && preview !== 'none' && <td style={cell}>{show(t)}</td>}<td style={use}>{code(t.usage)}</td></tr>)}</tbody>
-    </table></Wide>
+  // A font size and the line height that goes with it are one decision, so they share a row.
+  const pair = '--line-height', sizes = group === 'fontSize';
+  const columns: Column[] = sizes ? ['Token', 'Size', 'Pixels', 'Line height'] : ['Token', 'Value', ...(preview && preview !== 'none' ? ['Preview'] : []), USE];
+  const rows: Row[] = g.tokens.filter((t) => !sizes || !t.name.endsWith(pair)).map((t) => ({ key: t.name, cells: [
+    <code key="name" style={{ whiteSpace: 'nowrap' }}>--{t.name}</code>, <code key="value">{whole(val(t.value))}</code>,
+    ...(sizes ? [/\((\d+px)\)/.exec(t.usage ?? '')?.[1], <code key="line">{val(g.tokens.find((x) => x.name === t.name + pair)?.value ?? '')}</code>]
+      : [...(preview && preview !== 'none' ? [show(t)] : []), code(t.usage)]),
+  ] }));
+  return <div data-token-sheet={group} style={{ display: 'grid', gridTemplateColumns: 'minmax(0, 1fr)', gap: 12, marginBlockEnd: 24 }}>
+    {g.note && <p style={{ margin: 0 }}>{code(g.note)}</p>}
+    {sizes && <p style={{ margin: 0 }}>{code('The line height is a token too, named after its size: `--text-sm--line-height`.')}</p>}
+    <DataTable caption={`${CATEGORY[group] ?? group} tokens`} wide={preview === 'space'} columns={columns} rows={rows} />
   </div>;
 }
 
@@ -330,14 +354,13 @@ export function Palette() {
 export function Aliases() {
   const themes = T.color.themes;
   const list = T.color.tokens.filter((t) => typeof t.value === 'object' && Object.keys(t.value).length > 1);
-  return <Wide label="Alias colors"><table data-token-sheet="aliases" style={{ borderCollapse: 'collapse', width: '100%', fontSize: 13 }}>
-    <thead><tr><th style={cell}>Alias</th><th style={cell}>Now</th>{themes.map((th) => <th key={th.id} style={cell}>{th.name}</th>)}<th style={cell}>Use</th></tr></thead>
-    <tbody>{list.map((t) => <tr key={t.name}>
-      <td style={cell}><code>--{t.name}</code></td>
-      <td style={cell}><div style={{ height: 24, width: 40, borderRadius: 4, background: `var(--${t.name})`, border: '1px solid var(--separator)' }} /></td>
-      {themes.map((th) => <td key={th.id} style={cell}><code>{String((t.value as Record<string, string>)[th.id]).replace(/[{}]/g, '')}</code></td>)}
-      <td style={cell}>{code(t.usage)}</td></tr>)}</tbody>
-  </table></Wide>;
+  return <div data-token-sheet="aliases"><DataTable caption="Alias colors" wide columns={['Alias', 'Now', ...themes.map((th) => th.name), USE]}
+    rows={list.map((t) => ({ key: t.name, cells: [
+      <code key="name">--{t.name}</code>,
+      <div key="now" style={{ height: 24, width: 40, borderRadius: 4, background: `var(--${t.name})`, border: '1px solid var(--separator)' }} />,
+      ...themes.map((th) => <code key={th.id}>{String((t.value as Record<string, string>)[th.id]).replace(/[{}]/g, '')}</code>),
+      code(t.usage),
+    ] }))} /></div>;
 }
 
 /** The chart colors (CH1) in the theme picked in the toolbar: the 8 series as touching bars with the gap between
@@ -389,15 +412,15 @@ export function IconGallery() {
   };
   const custom = customIcons.filter((n) => !term || n.includes(term));
   const material = (all ?? []).filter((d) => !term || d.name.includes(term));
-  const tile = { display: 'flex', flexDirection: 'column', alignItems: 'center', gap: 6, padding: '12px 4px', border: '1px solid var(--separator)', borderRadius: 8, background: 'var(--bg-raised)', color: 'var(--fg)', cursor: 'var(--cursor-interactive)', font: 'inherit' } as const;
+  const tile = { display: 'flex', flexDirection: 'column', alignItems: 'center', gap: 6 } as const;
   const grid = { display: 'grid', gridTemplateColumns: 'repeat(auto-fill, minmax(112px, 1fr))', gap: 8 } as const;
   const label = { fontSize: 12, color: 'var(--fg-secondary)', overflowWrap: 'anywhere', textAlign: 'center' } as const;
   const heading = { margin: '0 0 8px', fontSize: 16, fontWeight: 600 } as const;
-  const tileFor = (n: string, icon: React.ReactNode) => <button key={n} type="button" onClick={() => copy(n)} title={`<Icon name="${n}" />`} style={tile}>
+  const tileFor = (n: string, icon: React.ReactNode) => <Button key={n} variant="outline" wrap onClick={() => copy(n)} title={`<Icon name="${n}" />`} style={{ height: 'auto', padding: '12px 4px', '--button-icon-size-md': 'var(--spacing-6)' } as React.CSSProperties}><span style={tile}>
     {icon}
     {/* A long name wraps after an underscore (1x_mobiledata_ / badge), not inside a word. */}
     <span style={label}>{n.split('_').flatMap((part, i, all) => i < all.length - 1 ? [`${part}_`, <wbr key={i} />] : [part])}</span>
-  </button>;
+  </span></Button>;
   // sb-unstyled: keeps Storybook's docs styles off the buttons.
   return <div className="sb-unstyled" style={{ display: 'flex', flexDirection: 'column', gap: 24 }}>
     <div style={{ maxWidth: 320 }}><SearchInput aria-label="Find an icon" placeholder="Find an icon, such as arrow" value={q} onChange={(e) => setQ(e.target.value)} /></div>
@@ -426,13 +449,8 @@ export function OtherNames() {
   return <div className="sb-unstyled" style={{ display: 'flex', flexDirection: 'column', gap: 12 }}>
     <div style={{ maxWidth: 320 }}><SearchInput aria-label="Find a name" placeholder="Find a name, such as snackbar" value={q} onChange={(e) => setQ(e.target.value)} /></div>
     <p role="status" style={{ margin: 0, color: 'var(--fg-secondary)' }}>{rows.length ? `${rows.length} of ${otherNames.length} names` : 'No component goes by that name. Try the tables above, or the sidebar search.'}</p>
-    {rows.length ? <table style={{ borderCollapse: 'collapse', width: '100%', fontSize: 14 }}>
-      <thead><tr><th style={cell}>You may know it as</th><th style={cell}>In Serupa</th></tr></thead>
-      <tbody>{rows.map((r) => <tr key={`${r.other}-${r.name}`}>
-        <td style={cell}>{r.other}</td>
-        <td style={cell}><a href={`?path=/docs/${docsId[r.name] || `components-${r.name.toLowerCase()}`}--docs`} target="_top">{r.name}</a></td>
-      </tr>)}</tbody>
-    </table> : null}
+    {rows.length ? <DataTable caption="Other names" columns={['You may know it as', 'In Serupa']} rows={rows.map((r) => ({ key: `${r.other}-${r.name}`, cells: [
+      r.other, <a key="name" href={`?path=/docs/${docsId[r.name] || `components-${r.name.toLowerCase()}`}--docs`} target="_top">{r.name}</a>] }))} /> : null}
   </div>;
 }
 
@@ -460,20 +478,15 @@ const sharedLabelUse: Record<string, string> = {};
 // A function label is shown with a letter for each argument ("n of m"); one that takes a list (cascadePath), a key it
 // looks up (chartKind) or nothing it can show (invalidValue) can't be, so it says so (labelWord).
 const word = labelWord;
-/* eslint-disable jsx-a11y-x/no-redundant-roles, jsx-a11y-x/no-interactive-element-to-noninteractive-role -- on a phone CSS draws this table as blocks (site.css), and a browser that then drops its table semantics gets them back from the roles */
 /** Every word the components say on their own, in English and Indonesian, with where it's used. */
 export function LabelTable() {
   const facts = useLoaded(loadFacts);
   if (!facts) return null;
   // Each component's own words (src/components/<Name>/labels.ts), whose doc comments say where each is used too.
   const labelUse = { ...sharedLabelUse, ...facts.componentLabelUse };
-  return <table className="sb-doc-table sb-doc-table--stack" role="table" style={{ borderCollapse: 'collapse', width: '100%', fontSize: 14 }}>
-    <thead role="rowgroup"><tr role="row"><th style={cell} role="columnheader">Key</th><th style={cell} role="columnheader">English</th><th style={cell} role="columnheader">Indonesian (<code>idLabels</code>)</th><th style={cell} role="columnheader">Where</th></tr></thead>
-    <tbody role="rowgroup">{(Object.keys(DEFAULT_LABELS) as (keyof SerupaLabels)[]).map((k) => <tr key={k} role="row">
-      <td style={cell} role="cell"><code>{k}</code></td><td style={cell} role="cell" data-label="English">{word(DEFAULT_LABELS[k])}</td><td style={cell} role="cell" data-label="Indonesian (idLabels)">{word(idLabels[k])}</td><td style={cell} role="cell" data-label="Where">{labelUse[k]}</td></tr>)}</tbody>
-  </table>;
+  return <DataTable caption="Built-in words" columns={['Key', 'English', { label: 'Indonesian (idLabels)', head: <>Indonesian (<code>idLabels</code>)</> }, 'Where']}
+    rows={(Object.keys(DEFAULT_LABELS) as (keyof SerupaLabels)[]).map((k) => ({ key: k, cells: [<code key="key">{k}</code>, word(DEFAULT_LABELS[k]), word(idLabels[k]), labelUse[k]] }))} />;
 }
-/* eslint-enable jsx-a11y-x/no-redundant-roles, jsx-a11y-x/no-interactive-element-to-noninteractive-role */
 
 const LEVELS: [string, string, string, string][] = [
   ['-1 · Sunken', 'bg-sunken', 'transparent', 'none'], ['1 · Raised', 'bg-raised', 'separator', 'shadow-xs'], ['2 · Overlay, lifted', 'bg-raised', 'separator', 'shadow-md'],
@@ -620,7 +633,7 @@ export function UpgradeGuide() {
   if (changelog === null || facts === null) return null;
   const auto = transformsAfter(null) as Transform[];
   const next = upcomingMajor(pkg.version, facts.pendingChangesets, auto.map((t) => t.version));
-  const majors: Major[] = [...(next ? [next] : []), ...majorsIn(changelog)];
+  const majors: Major[] = [...(next ? [next] : []), ...majorsIn(changelog).slice(0, onSite ? 1 : undefined)];
   return <>{majors.map((m) => {
     const prev = Number(m.version.split('.')[0]) - 1;
     const mine = auto.filter((t) => t.version === m.version);
@@ -635,10 +648,23 @@ export function UpgradeGuide() {
     const body = m.entries.length ? m.entries.join('\n')
       : m.next ? `- Nothing is removed yet. The old names still work in ${prev}.x and warn in development, so you can switch now, before the release.`
       : '- No entry of this release is marked breaking; [the Changelog](?path=/docs/changelog--docs) has what changed.';
-    return <section key={m.version}>
-      <Markdown>{[`### ${m.version}${m.next ? ' (next)' : ''}`, intro, run, body].filter(Boolean).join('\n\n')}</Markdown>
-    </section>;
+    return <Fold key={m.version} title={`${m.version}${m.next ? ' (next)' : ''}`} level={3}><Markdown>{[intro, run, body].filter(Boolean).join('\n\n')}</Markdown></Fold>;
   })}</>;
+}
+
+/** The releases, newest first: the latest few as they are, the rest folded by major version. The site has the current
+ *  major alone; CHANGELOG.md, which ships in the package, has them all. */
+export function Releases({ open = 3 }: { /** How many are shown open. */ open?: number }) {
+  const changelog = useLoaded(loadChangelog);
+  const slugify = useSlugify();
+  if (changelog === null) return null;
+  const all = changelog.split(/\n(?=## \[?\d)/).slice(1).map((r) => r.replace(/^## \[([^\]]+)\] - (\S+)/, '## $1 ($2)')), latest = all.slice(0, open);
+  const majorOf = (release: string) => /^## \[?(\d+)/.exec(release)![1];
+  const now = majorOf(all[0]), older = Map.groupBy(all.slice(open).filter((r) => !onSite || majorOf(r) === now), majorOf);
+  return <>
+    {latest.map((r, i) => <DocMarkdown key={i} slugify={slugify}>{r}</DocMarkdown>)}
+    {[...older].map(([major, list]) => <Fold key={major} title={major === now ? `Earlier in version ${major}` : `Version ${major}`} slugify={slugify}><DocMarkdown slugify={slugify}>{demote(list.join('\n'))}</DocMarkdown></Fold>)}
+  </>;
 }
 type Criterion = { id: string; name: string; level: string; conformance: string; remarks: string };
 const ACR = acr as { standard: string; product: string; reviewed: { version: string; date: string }; criteria: Criterion[] };
@@ -659,17 +685,8 @@ export function ConformanceSummary() {
     {partial.length > 0 && <ul>{partial.map((x) => <li key={x.id}><strong>{x.name} ({x.id})</strong>: {PARTLY[x.id] ?? code(x.remarks)}</li>)}</ul>}
   </>;
 }
-/* eslint-disable jsx-a11y-x/no-redundant-roles, jsx-a11y-x/no-interactive-element-to-noninteractive-role -- on a phone CSS draws this table as blocks (site.css), and a browser that then drops its table semantics gets them back from the roles */
 /** The Accessibility Conformance Report (18): every WCAG criterion at A and AA, as VPAT 2.5's table has it. */
 export function ConformanceReport() {
-  return <table className="sb-doc-table sb-doc-table--stack" role="table" style={{ borderCollapse: 'collapse', width: '100%', fontSize: 14 }}>
-    <caption style={{ textAlign: 'start', fontWeight: 600, paddingBlock: 8 }}>{ACR.standard} Level A and AA: {ACR.product}, version {ACR.reviewed.version}</caption>
-    <thead role="rowgroup"><tr role="row"><th style={cell} scope="col" role="columnheader">Criteria</th><th style={cell} scope="col" role="columnheader">Conformance level</th><th style={cell} scope="col" role="columnheader">Remarks and explanations</th></tr></thead>
-    <tbody role="rowgroup">{ACR.criteria.map((x) => <tr key={x.id} role="row">
-      <th style={{ ...cell, fontWeight: 'normal' }} scope="row" role="rowheader">{x.id} {x.name} (Level {x.level})</th>
-      <td style={cell} role="cell" data-label="Conformance level">{x.conformance}</td>
-      <td style={cell} role="cell" data-label="Remarks and explanations">{code(x.remarks)}</td>
-    </tr>)}</tbody>
-  </table>;
+  return <DataTable showCaption caption={`${ACR.standard} Level A and AA: ${ACR.product}, version ${ACR.reviewed.version}`} columns={['Criteria', 'Conformance level', 'Remarks and explanations']}
+    rows={ACR.criteria.map((x) => ({ key: x.id, cells: [`${x.id} ${x.name} (Level ${x.level})`, x.conformance, code(x.remarks)] }))} />;
 }
-/* eslint-enable jsx-a11y-x/no-redundant-roles, jsx-a11y-x/no-interactive-element-to-noninteractive-role */
