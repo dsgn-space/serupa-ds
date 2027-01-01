@@ -102,3 +102,19 @@ describe('highlightRanges: a long text with no match', () => {
     expect(highlightRanges(text, 'LAZY')[0]).toEqual([35, 39]);
   });
 });
+
+describe('Highlight: kana voicing and flags (Gemini 1 Jan)', () => {
+  test('unvoiced か doesn\'t match inside voiced が, ガ or ｶﾞ; が still matches them', () => {
+    expect(highlightRanges('が', 'か')).toEqual([]);
+    expect(highlightRanges('ガ', 'カ')).toEqual([]);
+    expect(highlightRanges('ｶﾞ', 'か')).toEqual([]);
+    expect(highlightRanges('が', 'が')).toEqual([[0, 1]]);
+    expect(highlightRanges('ｶﾞ', 'が')).toEqual([[0, 2]]);
+  });
+
+  test('half a flag marks nothing; ß is still found by s', () => {
+    expect(highlightRanges('Go 🇺🇸 now', '🇺')).toEqual([]);
+    expect(highlightRanges('Go 🇺🇸 now', '🇺🇸')).toEqual([[3, 7]]);
+    expect(highlightRanges('Straße', 'strasse')).toEqual([[0, 6]]);
+  });
+});

@@ -6,10 +6,10 @@ export function cn(...names: unknown[]): string {
 }
 
 /** A React id made safe for HTML ids and CSS selectors, with a prefix: "srp-ta" + useId(). */
-/** Whether a title, label or other slot has anything to show: '' and false are none, as null and undefined are, so
- *  no empty heading is drawn and nothing is named by one. */
+/** Whether a title, label or other slot has anything to show: '', a string of only spaces and false are none, as null
+ *  and undefined are, so no empty heading is drawn and nothing is named by one. */
 export function hasContent(node: React.ReactNode): boolean {
-  return node != null && node !== false && node !== '';
+  return node != null && node !== false && !(typeof node === 'string' && !node.trim());
 }
 
 export function domId(prefix: string, reactId: string): string {

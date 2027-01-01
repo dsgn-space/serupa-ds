@@ -14,7 +14,7 @@ import { SkipLink } from "@diki-stwn/serupa-ds";
 
 ## When to use
 
-- Once on every page with a header or navigation before its main content: put it first in the `<body>`, before the Navbar.
+- Once on every page with a header or navigation before its main content: put it first in the `<body>`, before the [Navbar](../Navbar/README.md).
 
 ## When not to use
 

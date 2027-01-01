@@ -1,6 +1,6 @@
 'use client';
 import * as React from 'react';
-import { cn, omit } from '../../internal/cn';
+import { cn, hasContent, omit } from '../../internal/cn';
 import { named } from '../../internal/component';
 
 export interface QuoteProps extends React.HTMLAttributes<HTMLElement> {
@@ -25,8 +25,7 @@ const OWN = { children: 1, author: 1, source: 1, avatar: 1, cite: 1, size: 1, cl
 
 function QuoteRender({ ref, ...props }: QuoteProps & React.RefAttributes<HTMLElement>) {
   const { children, author, source, avatar, cite, size, className } = props;
-  const by = author != null && author !== false && author !== '';
-  const from = source != null && source !== false && source !== '';
+  const by = hasContent(author), from = hasContent(source);   // spaces are none: no empty caption
   return (
     <figure {...omit(props, OWN)} ref={ref} className={cn('srp-quote', size === 'lg' && 'srp-quote--lg', className)} data-component="quote">
       <blockquote className="srp-quote__text" cite={cite}>

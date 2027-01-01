@@ -105,7 +105,7 @@ export function mappingProblems(m: ImportMapping, headers: string[]): ErrorSumma
     const col = m[f.key];
     if (col < 0) { if (f.required) out.push({ field: `import-${f.key}`, message: `Choose the column that holds each customer’s ${f.label.toLowerCase()}` }); continue; }
     const first = FIELDS.find((g) => m[g.key] === col);
-    if (first && first.key !== f.key) out.push({ field: `import-${f.key}`, message: `Choose another column for ${f.label.toLowerCase()}: “${headers[col]}” is already used for ${first.label.toLowerCase()}` });
+    if (first && first.key !== f.key) out.push({ field: `import-${f.key}`, message: `Choose another column for ${f.label.toLowerCase()}: “${headers[col] || `Column ${col + 1}`}” is already used for ${first.label.toLowerCase()}` });
   }
   return out;
 }
@@ -162,7 +162,7 @@ export function DataImport({ start = 'upload', file: given, existing = DEMO_EXIS
   React.useEffect(() => { if (moved.current) heading.current?.focus(); }, [step]);
   // A step further on comes in from the end, one before from the start; starting a new import goes forward too.
   const go = (s: DataImportStep, way: 'forward' | 'back' = ORDER.indexOf(s) < ORDER.indexOf(step) ? 'back' : 'forward') =>
-    void withViewTransition(() => { moved.current = true; setErrors([]); setStep(s); }, { types: [way] });
+    void withViewTransition(() => { moved.current = true; setErrors([]); setFailed(false); setStep(s); }, { types: [way] });   // a failed import is said on its own step only
   const fail = (found: ErrorSummaryItem[]) => { setErrors(found); setTries((t) => t + 1); return found.length > 0; };
   const error = (field: string) => errors.find((e) => e.field === field)?.message;
 
@@ -170,15 +170,20 @@ export function DataImport({ start = 'upload', file: given, existing = DEMO_EXIS
   const bad = checked.filter((r) => r.problems.length), good = checked.filter((r) => !r.problems.length);
   const updates = good.filter((r) => r.update).length;
 
+  const reading = React.useRef(0);   // the read that's current: one the file was removed or changed under comes to nothing
   const read = async (e: React.FormEvent) => {
     e.preventDefault();
-    const chosen = files[0];
+    const chosen = files[0], run = ++reading.current;
     if (!chosen && !file) { fail([{ field: 'import-file', message: 'Choose a CSV file to import' }]); return; }
-    const next = chosen ? { name: chosen.name, text: await chosen.text() } : file!;
+    let text: string | undefined;
+    try { text = chosen ? await chosen.text() : undefined; }
+    catch { if (run === reading.current) fail([{ field: 'import-file', message: `${chosen!.name} couldn’t be read. Choose the file again, or save it again as CSV` }]); return; }
+    if (run !== reading.current) return;   // the file was removed or changed while it was read
+    const next = chosen ? { name: chosen.name, text: text! } : file!;
     const rows = parseCsv(next.text);
     if (rows.length < 2) { fail([{ field: 'import-file', message: `${next.name} has no rows under its headings. Choose a CSV file with a heading row and a row for each customer` }]); return; }
     // The same file again (Back, then Continue) keeps the columns as they were matched.
-    if (next.name !== file?.name || next.text !== file.text) { setFile(next); setMapping(guessMapping(rows[0] ?? [])); }
+    if (next.name !== file?.name || next.text !== file.text) { setFile(next); setMapping(guessMapping(rows[0] ?? [])); setSkip(false); }   // another file: its problem rows are asked about again
     go('match');
   };
   const match = (e: React.FormEvent) => {
@@ -222,7 +227,7 @@ export function DataImport({ start = 'upload', file: given, existing = DEMO_EXIS
                 <form noValidate onSubmit={(e) => { void read(e); }} className="flex flex-col gap-4">
                   <Field label="Customer file" error={error('import-file')}>
                     <FileUpload id="import-file" accept=".csv,text/csv" maxSize={5 * 1024 * 1024} hint="CSV, up to 5 MB" files={files}
-                      onFilesChange={(f) => { setFiles(f); if (!f.length) setFile(undefined); }} />
+                      onFilesChange={(f) => { reading.current++; setFiles(f); if (!f.length) { setFile(undefined); setSkip(false); } }} />
                   </Field>
                   <Button type="submit" className="self-start">Continue</Button>
                 </form>

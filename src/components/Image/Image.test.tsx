@@ -442,3 +442,25 @@ test('the × stays solid under the pointer and when held, so the picture never s
   expect(alpha()).toBe('1');
   expect(await press(x, alpha)).toBe('1');
 });
+
+describe('Image viewable: a failed load, and a new full-size source (Gemini 1 Jan)', () => {
+  const GOOD = 'data:image/svg+xml,' + encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" width="80" height="40"><rect width="80" height="40" fill="#336"/></svg>');
+  const BROKEN = 'data:image/png;base64,not-valid-png';
+  test('an image that fails is asked for once: onError fires once', async () => {
+    const onError = vi.fn();
+    await render(<Image src={BROKEN} alt="Broken photo" ratio="4:3" viewable onError={onError} />);
+    await expect.poll(() => document.querySelector('[data-component="image"]')?.getAttribute('data-state')).toBe('error');
+    await new Promise((r) => setTimeout(r, 150));
+    expect(onError).toHaveBeenCalledTimes(1);
+  });
+
+  test('the open viewer shows a new fullSrc that loads, after one that failed', async () => {
+    const screen = await render(<Image src={GOOD} fullSrc={BROKEN} alt="Gallery photo" ratio="4:3" viewable />);
+    await expect.poll(() => document.querySelector('[data-component="image"]')?.getAttribute('data-state')).toBe('loaded');
+    await userEvent.click(screen.getByRole('button', { name: /Gallery photo/ }));
+    const stage = () => screen.getByRole('dialog').query()?.querySelector('span[data-state]');
+    await expect.poll(() => stage()?.getAttribute('data-state')).toBe('error');
+    await screen.rerender(<Image src={GOOD} fullSrc={GOOD} alt="Gallery photo" ratio="4:3" viewable />);
+    await expect.poll(() => stage()?.getAttribute('data-state'), { timeout: 2000 }).toBe('loaded');
+  });
+});

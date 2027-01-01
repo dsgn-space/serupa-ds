@@ -786,3 +786,18 @@ describe('Slider: Gemini, 24 December', () => {
     });
   });
 });
+
+describe('Slider: a mark label with one word wider than the slider (Gemini 1 Jan)', () => {
+  const LONG = 'Donaudampfschifffahrtsgesellschaftskapitaensmuetzenfabrikationsabteilung';
+  const frames = () => new Promise((res) => requestAnimationFrame(() => requestAnimationFrame(res)));
+  test.each([
+    ['two marks', [{ value: 0, label: '0' }, { value: 100, label: LONG }]],
+    ['one mark', [{ value: 50, label: LONG }]],
+  ] as const)('%s: stays inside a 320px box', async (_, marks) => {
+    const screen = await render(<SerupaProvider locale="en-US"><div data-box style={{ inlineSize: 320, position: 'relative', overflow: 'auto' }}><Field label="Scale"><Slider defaultValue={50} marks={[...marks]} /></Field></div></SerupaProvider>);
+    await frames();
+    const box = screen.container.querySelector<HTMLElement>('[data-box]')!;
+    expect(box.scrollWidth).toBeLessThanOrEqual(box.clientWidth);
+    expect(screen.container.querySelector('[data-wrap]')).not.toBeNull();
+  });
+});

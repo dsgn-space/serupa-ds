@@ -73,6 +73,8 @@
 /* A label too long for its room between the marks wraps within it (the slider sets the width, and grows for the lines).
    column-gap above is the space kept between two labels; the label itself is one flex item, so it lays out nothing. */
 .srp-slider__mark-label > [data-wrap] { white-space: normal; text-wrap: balance; text-align: center; inline-size: max-content; min-inline-size: min-content; max-inline-size: var(--srp-slider-share); }
+/* Its longest word is wider than the slider: it breaks inside the word, so the page doesn't scroll sideways at 320px. */
+.srp-slider__mark-label > [data-wrap='break'] { overflow-wrap: anywhere; }
 .srp-slider__value {
   position: absolute; inset-block-end: calc(var(--sizing-full) + var(--spacing-1\.5)); inset-inline: var(--spacing-0);
   display: flex; justify-content: center; pointer-events: none; opacity: 0;

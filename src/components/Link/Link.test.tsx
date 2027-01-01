@@ -237,3 +237,20 @@ describe('Link surface', () => {
     style.remove();
   });
 });
+
+describe('Link external: emoji, an empty target, rel (Gemini 1 Jan)', () => {
+  test('keeps a flag, a skin tone and a family emoji whole beside the icon', async () => {
+    const samples = ['Go 🇺🇸', 'Wave 👋🏽', 'Team 👨\u200d👩\u200d👧\u200d👦'];
+    const screen = await render(<SerupaProvider locale="en-US">{samples.map((s, i) => <Link key={s} href={`https://example.com/${i}`} external>{s}</Link>)}</SerupaProvider>);
+    // The words kept on one line with the icon: the span that holds the icon.
+    const last = [...screen.container.querySelectorAll('a')].map((a) => [...a.querySelectorAll('span')].find((s) => s.querySelector('svg'))?.textContent?.replace(/\(.*\)$/, ''));
+    expect(last).toEqual(samples.map((s) => s.slice(s.indexOf(' ') + 1)));
+  });
+
+  test('target="" is this tab: no new-tab icon; a rel you pass is not doubled', async () => {
+    const screen = await render(<SerupaProvider locale="en-US"><Link href="https://example.com" external target="">Docs</Link><Link href="https://example.com/b" external rel="noopener noreferrer">More</Link></SerupaProvider>);
+    const [a, b] = [...screen.container.querySelectorAll('a')];
+    expect(a!.querySelector('svg')).toBeNull();
+    expect(b!.getAttribute('rel')).toBe('noopener noreferrer');
+  });
+});

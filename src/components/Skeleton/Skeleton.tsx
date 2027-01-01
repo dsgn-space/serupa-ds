@@ -2,6 +2,7 @@
 import * as React from 'react';
 import { cn, oneOf, omit, SIZES, useMergedRef } from '../../internal/cn';
 import { announce, ensureAnnouncer } from '../../internal/announce';
+import { loadingName } from '../../internal/ariaOn';
 import { named } from '../../internal/component';
 import { watchOffScreen } from '../../internal/offScreen';
 import { useSettings } from '../../internal/provider';
@@ -42,10 +43,10 @@ function SkeletonRender({ ref, ...props }: SkeletonProps & React.RefAttributes<H
   const shape = oneOf(SHAPES, props.shape, 'text');
   const size = oneOf(SIZES, props.size, 'md');
   const tone = oneOf(TONES, props.tone, 'neutral');
-  // Its name: an aria-label you pass, else label ("Loading…" by default, but none beside your aria-labelledby). One
-  // of only spaces is none, so it's hidden rather than a progress bar with a blank name.
-  const by = !!rest['aria-labelledby'];
-  const label = String(rest['aria-label'] ?? '').trim() || (props.label == null ? (by ? '' : sds.labels.loading) : String(props.label).trim());
+  // Its name, by Loader's rule too: an aria-label you pass, else label ("Loading…" by default, but none beside your
+  // aria-labelledby). One of only spaces is none, so it's hidden rather than a progress bar with a blank name.
+  const { label, by } = loadingName(rest['aria-label'], props.label, rest['aria-labelledby'], sds.labels.loading);
+  if (!by) delete rest['aria-labelledby'];
   const lines = Math.min(20, Math.max(1, Math.floor(Number(props.lines)) || 1));
   const delay = props.delay == null ? spinnerDelay : Math.max(0, Number(props.delay) || 0);
   const [wait] = React.useState(delay);   // the delay it mounted with: a later change doesn't restart the wait
