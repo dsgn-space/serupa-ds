@@ -1,4 +1,4 @@
-import { Meta, Canvas } from '@storybook/addon-docs/blocks';
+import { Meta, Canvas, Stories as Examples } from '@storybook/addon-docs/blocks';
 import * as Stories from './Pricing.stories';
 
 <Meta of={Stories} />
@@ -18,6 +18,8 @@ Plans side by side, billed monthly or yearly. Each plan says what it includes an
 - Not for one price: say it in a sentence beside the button that buys it.
 - Not for comparing many features across plans: add a Table under the plans.
 
+<Examples title="Examples" includePrimary={false} />
+
 ## What each part is for
 
 - **The plans are a list**, and each plan's name is a heading (1.3.1). A screen reader hears how many plans there are and can jump between them. Pick `headingLevel` so the names sit under your page's own heading: the default is 3, under an h2.
@@ -31,16 +33,8 @@ Plans side by side, billed monthly or yearly. Each plan says what it includes an
 - **Money is written the reader's way.** Prices follow the locale: "$12" in English, "Rp 150.000" in Indonesian.
 - **Another language**: every word is in `labels`, with English defaults. `yearly`, `billedYearly`, `included`, `choose` and `renews` are functions, so word order can follow the language.
 
-<Canvas of={Stories.Yearly} />
-
-<Canvas of={Stories.Indonesian} />
-
 ## What stays your app's job
 
 - The plans, their prices and the currency, and which plan the person is on.
 - What happens after a plan is chosen: a checkout, a confirmation, or a change of plan.
 - Taxes and refunds, which belong near the plans in words, and a billing settings page where canceling takes no more steps than choosing a plan did.
-
-## Copying it
-
-Copy `Pricing.tsx` and `Pricing.test.tsx`. Change the imports to `@diki-stwn/serupa-ds`. It's laid out for up to three plans in a row; more wrap onto the next row.

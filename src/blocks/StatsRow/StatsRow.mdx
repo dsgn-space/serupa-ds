@@ -1,4 +1,4 @@
-import { Meta, Canvas } from '@storybook/addon-docs/blocks';
+import { Meta, Canvas, Stories as Examples } from '@storybook/addon-docs/blocks';
 import * as Stories from './StatsRow.stories';
 
 <Meta of={Stories} />
@@ -17,6 +17,8 @@ A row of key numbers for the top of a dashboard. Each number shows how it change
 
 - Not for a full report: a Table, or a chart with axes, shows numbers someone needs to compare closely.
 
+<Examples title="Examples" includePrimary={false} />
+
 ## What each part is for
 
 - **A heading** over the row ("This month"), so the numbers have a context and a screen reader can jump to them. Pick `headingLevel` to fit the page's outline.
@@ -29,18 +31,8 @@ A row of key numbers for the top of a dashboard. Each number shows how it change
 - **On a phone**, the cards stack in one column (1.4.10).
 - **A failed load says so, with a way out** (4.1.3, 3.3.3). With `loadFailed`, "Couldn’t load" and Try again stand in for the cards, said once, and Try again calls `onRetry`.
 
-<Canvas of={Stories.Plain} />
-
-<Canvas of={Stories.Loading} />
-
-<Canvas of={Stories.LoadFailed} />
-
 ## What stays your app's job
 
 - Formatting the numbers in the person's language and currency (`Intl.NumberFormat`) before passing them in.
 - Deciding, for each number, whether up is good.
 - Linking a card to its full report, if there is one: wrap the value in a Link.
-
-## Copying it
-
-`npx serupa-add StatsRow` writes it with `EmptyStates.tsx`, the block its failed-to-load state comes from. By hand, copy `StatsRow.tsx`, `StatsRow.test.tsx` and `src/blocks/EmptyStates/EmptyStates.tsx`. Change the imports to `@diki-stwn/serupa-ds`, and pass your own numbers.

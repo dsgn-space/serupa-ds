@@ -1,4 +1,4 @@
-import { Meta, Canvas } from '@storybook/addon-docs/blocks';
+import { Meta, Canvas, Stories as Examples } from '@storybook/addon-docs/blocks';
 import * as Stories from './AddressBook.stories';
 
 <Meta of={Stories} />
@@ -17,6 +17,8 @@ The addresses you've saved for delivery, one of them the default, each edited, r
 
 - Not for entering an address during checkout: the [Checkout pattern](?path=/docs/patterns-checkout--docs) does that, and can offer these.
 
+<Examples title="Examples" includePrimary={false} />
+
 ## What each part is for
 
 - **The addresses are a list, each an `<address>`**; the default one says so in words in a badge (1.3.1).
@@ -27,8 +29,6 @@ The addresses you've saved for delivery, one of them the default, each edited, r
 - **Remove takes the address out at once, with Undo.** The default address has no Remove: it says to make another the default first (3.3.4).
 - **Making one the default is said** in a status that's read out (4.1.3).
 - **A skip link** first, into main, as on every page.
-
-<Canvas of={Stories.Empty} />
 
 ## What stays your app's job
 

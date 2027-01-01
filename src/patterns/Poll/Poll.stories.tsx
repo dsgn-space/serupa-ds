@@ -20,7 +20,7 @@ export const Voted: Story = { args: { defaultVote: 'boat' } };
 /** Closed: the results only. */
 export const Closed: Story = { args: { closed: true, counts: { beach: 12, boat: 19, garden: 6, escape: 3 } } };
 
-/** Sending fails: it says so, and the answer stays chosen. */
+/** Sending fails. Choose an answer and press Vote: it says so, and the answer stays chosen. */
 export const VoteFails: Story = { tags: ['!visual'], args: { onVote: () => new Promise((_, no) => setTimeout(() => no(new Error('offline')), 600)) } };
 
 /** A slow count: Vote shows it's busy. */

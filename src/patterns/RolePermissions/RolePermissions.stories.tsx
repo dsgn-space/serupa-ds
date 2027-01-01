@@ -14,7 +14,7 @@ type Story = StoryObj<typeof meta>;
 /** Four roles, the owner's locked. */
 export const Default: Story = {};
 
-/** Changes that can't be saved say so and stay. */
+/** Changes that can't be saved. Tick or clear a box and press Save: the page says so, and the changes stay. */
 export const SaveFails: Story = { tags: ['!visual'], args: { onSave: () => Promise.reject(new Error('offline')) } };
 
 /** While the roles load: one placeholder. */

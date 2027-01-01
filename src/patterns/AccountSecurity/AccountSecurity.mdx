@@ -1,4 +1,4 @@
-import { Meta, Canvas } from '@storybook/addon-docs/blocks';
+import { Meta, Canvas, Stories as Examples } from '@storybook/addon-docs/blocks';
 import * as Stories from './AccountSecurity.stories';
 
 <Meta of={Stories} />
@@ -18,6 +18,8 @@ Changing the password, turning two-step verification on and off, the devices sig
 - Not for signing in or creating an account: those are the [Sign in pattern](?path=/docs/patterns-sign-in--docs) and the [Sign-up pattern](?path=/docs/patterns-sign-up--docs). This page is reached once signed in.
 - Not for an admin managing other people's accounts: that's the [Team members pattern](?path=/docs/patterns-team-members--docs).
 
+<Examples title="Examples" includePrimary={false} />
+
 ## What each part is for
 
 - **The password fields say what they hold**, `current-password` and `new-password`, so a password manager fills the first and suggests the second, and paste works (3.3.8, 1.3.5). Show password is on each.
@@ -35,11 +37,7 @@ Changing the password, turning two-step verification on and off, the devices sig
 - **A delete that fails says so.** The dialog stays open with an alert, "Couldn’t delete your account. Try again." (3.3.1, 4.1.3). After the delete, the page says the account is gone, with its h1 focused (2.4.3).
 - **A skip link** first, into main, as on every page.
 
-<Canvas of={Stories.TwoStepOn} />
-
 A delete scheduled for later, on a paid plan:
-
-<Canvas of={Stories.DeletionScheduled} />
 
 ## What stays your app's job
 

@@ -14,7 +14,7 @@ type Story = StoryObj<typeof meta>;
 /** Before signing: the agreement to read, the box to tick and the signature box. */
 export const Default: Story = {};
 
-/** The signature couldn't be sent: it says so, and what was filled in stays. */
+/** The signature couldn't be sent. Tick the box, sign and press Sign the agreement: it says so, and what was filled in stays. */
 export const SignFails: Story = { args: { onSign: () => Promise.reject(new Error('offline')) } };
 
 /** Offline: the agreement can still be read, with “You’re offline” at the top and what still works. */

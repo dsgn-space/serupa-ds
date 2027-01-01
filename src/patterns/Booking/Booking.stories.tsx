@@ -16,7 +16,7 @@ type Story = StoryObj<typeof meta>;
 /** Pick the day you arrive, then the day you leave: the nights, the price and the total follow. Booked nights are struck through and listed. */
 export const Default: Story = {};
 
-/** The booking fails: the page says so next to Reserve, and the dates stay. */
+/** The booking fails. Pick your dates and press Reserve: the page says so next to Reserve, and the dates stay. */
 export const ReserveFails: Story = { tags: ['!visual'], args: { onReserve: () => new Promise((_, no) => setTimeout(() => no(new Error('taken')), 600)) } };
 
 /** The place is on its way from the server: its name stays, with a placeholder under it. */

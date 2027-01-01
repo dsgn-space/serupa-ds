@@ -1,4 +1,4 @@
-import { Meta, Canvas } from '@storybook/addon-docs/blocks';
+import { Meta, Canvas, Stories as Examples } from '@storybook/addon-docs/blocks';
 import * as Stories from './OrderStatus.stories';
 
 <Meta of={Stories} />
@@ -18,6 +18,8 @@ Where an order is after it's placed: its stage as a sentence, the steps it goes 
 - Not for placing the order: that's the [Checkout pattern](?path=/docs/patterns-checkout--docs), whose confirmation links here.
 - Not for a subscription's plan and invoices: that's the [Billing pattern](?path=/docs/patterns-billing--docs).
 
+<Examples title="Examples" includePrimary={false} />
+
 ## What each part is for
 
 - **The stage is a sentence first**: "On its way", then "The courier has it. Arriving Tuesday, March 4." Nobody has to read the answer off a row of dots (1.4.1). It's the page's first h2, so it's the first thing after the order's number.
@@ -35,12 +37,6 @@ Where an order is after it's placed: its stage as a sentence, the steps it goes 
 - **A skip link** first, into main, as on every page.
 
 An order that can still be canceled:
-
-<Canvas of={Stories.CanCancel} />
-
-<Canvas of={Stories.Delayed} />
-
-<Canvas of={Stories.Canceled} />
 
 ## What stays your app's job
 

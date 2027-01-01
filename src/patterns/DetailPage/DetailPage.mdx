@@ -1,4 +1,4 @@
-import { Meta, Canvas } from '@storybook/addon-docs/blocks';
+import { Meta, Canvas, Stories as Examples } from '@storybook/addon-docs/blocks';
 import * as Stories from './DetailPage.stories';
 
 <Meta of={Stories} />
@@ -17,6 +17,8 @@ One thing, here a project: where it sits, its name and details, its parts in tab
 
 - Not for a list of records: that's the [List with search and filters pattern](?path=/docs/patterns-list-with-search-and-filters--docs), with each row linking here.
 - Not for a long form filled in once: that's a settings or multi-step form.
+
+<Examples title="Examples" includePrimary={false} />
 
 ## What each part is for
 
@@ -37,11 +39,7 @@ One thing, here a project: where it sits, its name and details, its parts in tab
 
 A delete that fails, as `deleteFailed` starts it:
 
-<Canvas of={Stories.DeleteFails} />
-
 With a supporting pane, the project's activity:
-
-<Canvas of={Stories.WithActivity} />
 
 ## What stays your app's job
 

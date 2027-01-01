@@ -1,4 +1,4 @@
-import { Meta, Canvas } from '@storybook/addon-docs/blocks';
+import { Meta, Canvas, Stories as Examples } from '@storybook/addon-docs/blocks';
 import * as Stories from './SessionTimeout.stories';
 
 <Meta of={Stories} />
@@ -18,6 +18,8 @@ Warns well before a signed-in session ends, lets one action keep it going, and l
 - Not when the session can last without one: a time limit nobody needs is the best one to remove (2.2.1).
 - Not for a time limit that is part of the task, such as an auction or a timed test: say that limit up front instead.
 
+<Examples title="Examples" includePrimary={false} />
+
 ## What each part is for
 
 - **Typing or clicking counts.** Activity on the page keeps the session, through `onExtend`, at most once every `activityEvery` seconds (a minute by default). Someone writing a long message is never interrupted mid-sentence, and the server isn't asked on every key.
@@ -27,8 +29,6 @@ Warns well before a signed-in session ends, lets one action keep it going, and l
 - **Nothing typed is lost, and nothing is kept for long.** What's typed is kept as it's typed (2.2.6, 3.3.7), here in sessionStorage under `saveKey`, so it lasts for the tab and not for later visits from the same computer. If the session ends, signing in again in that tab brings it all back. The page says so before the warning, in the warning and after the sign-out. Signing out on purpose or sending the message (once `onSend` resolves) clears it, so the next person on the computer doesn't find it. Closing the tab doesn't: a browser that reopens a closed tab brings its sessionStorage back, which is why the page offers Sign out. While the message is sending, the button shows it and takes no more presses, so it's never sent twice. Only the subject and the message are kept: never keep a password, card number or ID number, even in a draft.
 - **Focus where it was.** When the warning closes, focus goes back to the field it was on (2.4.3). When the session ends, the "You’ve been signed out" heading takes focus, so the change is read.
 - **A skip link** first, as on every page.
-
-<Canvas of={Stories.Warning} />
 
 ## What stays your app's job
 

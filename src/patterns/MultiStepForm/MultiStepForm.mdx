@@ -1,4 +1,4 @@
-import { Meta, Canvas } from '@storybook/addon-docs/blocks';
+import { Meta, Canvas, Stories as Examples } from '@storybook/addon-docs/blocks';
 import * as Stories from './MultiStepForm.stories';
 
 <Meta of={Stories} />
@@ -17,6 +17,8 @@ A long form split into short steps: here an application for a business account, 
 ## When not to use it
 
 - Not for a short form: five fields on one page are quicker than two steps. Not for settings people change one at a time: use the [Settings form](?path=/docs/patterns-settings-form--docs), where each section saves alone.
+
+<Examples title="Examples" includePrimary={false} />
 
 ## What each part is for
 
@@ -41,10 +43,6 @@ A whole page for a result is the loudest feedback there is. Use one when a long 
 - **At most two next steps**, the likely one as the primary button ("Go to the dashboard") and one other ("Send another").
 - **A failure says what was kept and what to do**: nothing was sent, the answers are still here, try again or get help.
 - **Don't move on by itself.** If the page must go somewhere after a few seconds, say so with the time left, and give a button to stay (2.2.1). Without a reason to hurry, wait for the person.
-
-<Canvas of={Stories.CheckAnswers} />
-
-<Canvas of={Stories.SendFails} />
 
 ## What stays your app's job
 

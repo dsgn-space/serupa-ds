@@ -1,4 +1,4 @@
-import { Meta, Canvas } from '@storybook/addon-docs/blocks';
+import { Meta, Canvas, Stories as Examples } from '@storybook/addon-docs/blocks';
 import * as Stories from './Checkout.stories';
 
 <Meta of={Stories} />
@@ -20,6 +20,8 @@ The page where an order is paid for: a delivery address, a delivery speed, an op
 
 - Not for collecting card details to keep without a payment: say so on the page, and leave out the order summary.
 
+<Examples title="Examples" includePrimary={false} />
+
 ## What each part is for
 
 - **The autocomplete tokens** on every field about the person (`shipping name`, `shipping address-line1`, `shipping postal-code`, `shipping country`, `email`, `tel`, `cc-number`, `cc-name`, `cc-exp`, `cc-csc`). The browser and password managers fill them, so nobody types an address or a card number they've typed before (1.3.5).
@@ -40,25 +42,11 @@ The page where an order is paid for: a delivery address, a delivery speed, an op
 - **Focus on each new step's heading**, so a screen reader reads where it is (2.4.3). Placing the order is announced; a failure keeps the review and says nothing was charged.
 - **A skip link** first, into main, as on every page.
 
-<Canvas of={Stories.SavedCards} />
-
-<Canvas of={Stories.BankTransfer} />
-
-<Canvas of={Stories.Review} />
-
 When `onPlaceOrder` rejects, the review step stays with every answer, and says the order wasn't placed, that nothing was charged and what to try. `failed` starts it there, as this story does.
-
-<Canvas of={Stories.OrderFails} />
 
 Once the order is placed, the confirmation says where the receipt went and what happens next (`placed` starts it there).
 
-<Canvas of={Stories.Placed} />
-
 For a bank transfer, an e-wallet or a QR code, the order is placed first and paid after: resolve `onPlaceOrder` with what to show (`accountNumber`, `qrImage`, and `payBy` or `secondsLeft`), and the confirmation says how to pay and how long is left.
-
-<Canvas of={Stories.AwaitingBankTransfer} />
-
-<Canvas of={Stories.AwaitingQris} />
 
 ## What stays your app's job
 

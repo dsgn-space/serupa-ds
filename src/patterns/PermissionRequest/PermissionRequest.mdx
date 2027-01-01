@@ -1,4 +1,4 @@
-import { Meta, Canvas } from '@storybook/addon-docs/blocks';
+import { Meta, Canvas, Stories as Examples } from '@storybook/addon-docs/blocks';
 import * as Stories from './PermissionRequest.stories';
 
 <Meta of={Stories} />
@@ -18,6 +18,8 @@ Asks the browser for the camera (or the microphone, location, notifications, the
 - Not on page load, and not in onboarding before the feature is in sight: a question with no reason in view gets a no, and many browsers then stop asking for good.
 - Not for cookies: that's the [Consent banner](?path=/docs/patterns-consent-banner--docs).
 
+<Examples title="Examples" includePrimary={false} />
+
 ## What each part is for
 
 - **Asked at the moment of use.** The browser's question opens only after a press on "Turn on camera", next to the thing it's for. Until then the page works without it: "Join with audio only" is there from the start.
@@ -26,8 +28,6 @@ Asks the browser for the camera (or the microphone, location, notifications, the
 - **Each answer, said**: "Camera on", "Camera blocked by the browser", "This browser can't share a camera" (4.1.3). The button that asked goes away, so focus moves on to Join, the next step, rather than back to the top of the page (2.4.3).
 - **A no is not a dead end.** A warning says where to change it (the site settings by the address) with Try again, and the call still goes ahead with audio only. A browser with no camera at all gets an info message, not an error, since nothing went wrong.
 - **A skip link** first, into main, as on every page.
-
-<Canvas of={Stories.Denied} />
 
 ## What stays your app's job
 

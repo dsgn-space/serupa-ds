@@ -1,4 +1,4 @@
-import { Meta, Canvas } from '@storybook/addon-docs/blocks';
+import { Meta, Canvas, Stories as Examples } from '@storybook/addon-docs/blocks';
 import * as Stories from './RolePermissions.stories';
 
 <Meta of={Stories} />
@@ -17,6 +17,8 @@ What each role in a workspace can do, as a grid of checkboxes, where a permissio
 
 - Not for one person's role: pick it from a Select, as the [Team members pattern](?path=/docs/patterns-team-members--docs) does.
 
+<Examples title="Examples" includePrimary={false} />
+
 ## What each part is for
 
 - **The grid is a table** with a caption. Each permission heads its row, with what it allows; each role heads its column, so every checkbox is read with both. Each checkbox is also named "Role: Permission" (1.3.1, 4.1.2).
@@ -27,8 +29,6 @@ What each role in a workspace can do, as a grid of checkboxes, where a permissio
 - **The owner's column can't change**: its checkboxes are read-only, and the reason is said above the table (4.1.2).
 - **While the roles load**, set `loading`: one placeholder, named "Loading roles" (4.1.3). **A load that fails says so**: set `loadFailed` and pass `onRetry`, for its Try again.
 - **A skip link** first, into main, as on every page.
-
-<Canvas of={Stories.SaveFails} />
 
 ## What stays your app's job
 

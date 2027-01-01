@@ -1,4 +1,4 @@
-import { Meta, Canvas } from '@storybook/addon-docs/blocks';
+import { Meta, Canvas, Stories as Examples } from '@storybook/addon-docs/blocks';
 import * as Stories from './Dashboard.stories';
 
 <Meta of={Stories} />
@@ -25,6 +25,8 @@ The page an account lands on: the key numbers for the month, how much of the pla
 - **By role.** When roles see different things, give each the parts it acts on, not one page with half its parts empty or locked.
 - **A new account gets a start, not zeros**: the first-run state, with the one action that makes the page useful.
 
+<Examples title="Examples" includePrimary={false} />
+
 ## What each part is for
 
 - **The h1** greets the person, and **each part is a region named by its h2** (This month, Recent projects, Usage, Activity), so a screen reader can list the parts and jump to one (1.3.1).
@@ -37,12 +39,6 @@ The page an account lands on: the key numbers for the month, how much of the pla
 - **The first run**: before any project, the page says what a project is and offers the one button that starts one, instead of a row of zeros and empty boxes.
 - **A skip link** first, into main, as on every page.
 - **A failed load says so, with a way out** (4.1.3, 3.3.3). With `loadFailed`, "Couldn’t load" and Try again stand in for the numbers, said once, and Try again calls `onRetry`.
-
-<Canvas of={Stories.Loading} />
-
-<Canvas of={Stories.FirstRun} />
-
-<Canvas of={Stories.LoadFailed} />
 
 ## What stays your app's job
 

@@ -1,4 +1,4 @@
-import { Meta, Canvas } from '@storybook/addon-docs/blocks';
+import { Meta, Canvas, Stories as Examples } from '@storybook/addon-docs/blocks';
 import * as Stories from './CommentThread.stories';
 
 <Meta of={Stories} />
@@ -18,6 +18,8 @@ Comments with who wrote them and when, a reply box with a character count, and E
 - Not for live conversation: use Chat, which stays at the newest message.
 - Not for a log of what happened: use the [Activity feed block](?path=/docs/blocks-activity-feed--docs).
 
+<Examples title="Examples" includePrimary={false} />
+
 ## What each part is for
 
 - **A region named by its heading** (1.3.1), so screen reader users can jump to "Comments". Pick `headingLevel` to fit the page.
@@ -32,18 +34,8 @@ Comments with who wrote them and when, a reply box with a character count, and E
 - **Mentions, when you pass `people`.** The reply and edit boxes become MentionInputs: typing @ lists who can be mentioned, and the hint says so in words ("Type @ to mention someone", 3.3.2). A mention in a comment shows in bold, so it doesn't rest on color alone (1.4.1). `onReply` and `onEdit` get `{ mentions }`, the people the text mentions, in order, for you to notify.
 - **Another language**: every word is in `labels`, with English defaults. `replyHint` is a function of the limit.
 
-<Canvas of={Stories.Empty} />
-
-<Canvas of={Stories.Loading} />
-
-<Canvas of={Stories.LoadFailed} />
-
 ## What stays your app's job
 
 - Storing comments, and deciding who can edit or delete which (`mine`).
 - Knowing when the comments failed to load: set `loadFailed`, and load them again in `onRetry`.
 - Rendering a `Toaster` once in the app, for Delete's Undo.
-
-## Copying it
-
-`npx serupa-add CommentThread` writes it with `EmptyStates.tsx`, the block its failed-to-load state comes from. By hand, copy `CommentThread.tsx`, `CommentThread.test.tsx` and `src/blocks/EmptyStates/EmptyStates.tsx`, and change the imports to `@diki-stwn/serupa-ds`.

@@ -15,7 +15,7 @@ type Story = StoryObj<typeof meta>;
 /** Two expenses, one with its receipt. */
 export const Default: Story = {};
 
-/** A receipt missing: the row says so, and Send says which before sending. */
+/** A receipt missing: under the form, its row in the table says so, and Send says which before sending. */
 export const ReceiptMissing: Story = {
   args: {
     expenses: [

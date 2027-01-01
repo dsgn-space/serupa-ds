@@ -1,4 +1,4 @@
-import { Meta, Canvas } from '@storybook/addon-docs/blocks';
+import { Meta, Canvas, Stories as Examples } from '@storybook/addon-docs/blocks';
 import * as Stories from './TeamCalendar.stories';
 
 <Meta of={Stories} />
@@ -18,6 +18,8 @@ A team's events by month, week, day or as a list: add one from a form, open one 
 - Not for picking one day in a form: that's [Date picker](?path=/docs/components-forms-datepicker--docs).
 - Not for a list of dated things with no times to plan around: that's the [Activity log pattern](?path=/docs/patterns-activity-log--docs), or [Timeline](?path=/docs/components-data-display-timeline--docs).
 
+<Examples title="Examples" includePrimary={false} />
+
 ## What each part is for
 
 - **Nothing needs a drag.** [EventCalendar](?path=/docs/components-data-display-eventcalendar--docs) moves an event with Shift and the arrow keys as well as by dragging, and New event opens the same form a press on an empty day or hour does (2.5.7, 2.1.1).
@@ -32,10 +34,6 @@ A team's events by month, week, day or as a list: add one from a form, open one 
 - **A skip link** first, into main, as on every page.
 
 A move that can't be saved. Move any event to try it:
-
-<Canvas of={Stories.MoveFails} />
-
-<Canvas of={Stories.AddFails} />
 
 ## What stays your app's job
 
