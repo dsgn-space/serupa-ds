@@ -1,5 +1,5 @@
 import { Meta } from '@storybook/addon-docs/blocks';
-import { Fold, ReadmeSections, TokenExplorer, TokenTable } from '../blocks';
+import { Fold, InStorybook, ReadmeSections, TokenExplorer, TokenTable } from '../blocks';
 
 <Meta title="Foundations/Tokens and classes" />
 
@@ -14,6 +14,20 @@ Every decision in the system is a token: the shared ones, and each component's o
 
 Classes for the layout and text around the components, in `bundle.css`. Colors are the theme's roles and sizes are the shared scales, so a class follows the theme as a component does.
 
+| For | Such as |
+| --- | --- |
+| Text | `text-sm`, `font-medium`, `text-fg-secondary`, `truncate` |
+| Backgrounds | `bg-bg`, `bg-bg-sunken`, `bg-fill` |
+| Spacing | `p-4`, `px-6`, `mt-2`, `gap-3` |
+| Layout | `flex`, `grid`, `grid-cols-2`, `items-center`, `justify-between` |
+| Size | `w-full`, `max-w-md`, `h-8` |
+| Borders and corners | `border`, `border-border`, `rounded-md` |
+| Depth | `shadow-sm`, `z-sticky` |
+
+Put `sm:`, `md:` or `lg:` in front of a layout, spacing or text class for wider screens.
+
+<InStorybook>
+
 <ReadmeSections fold headings={["Text", "Backgrounds", "Padding and margin", "Borders and outlines", "Effects", "Layout", "Flexbox and grid", "Sizing", "Filters", "Tables", "Transforms", "SVG", "Interactivity", "Accessibility"]} />
 
 <Fold title="Sizing tokens" level={3}>
@@ -22,14 +36,26 @@ Classes for the layout and text around the components, in `bundle.css`. Colors a
 
 </Fold>
 
+</InStorybook>
+
 ## Token files
 
 The same tokens in other formats, made in the same build.
 
+| For | Folder | What it holds |
+| --- | --- | --- |
+| Design tools | `design-tokens/` | The W3C Design Tokens format, which Figma plugins such as Tokens Studio and Style Dictionary read. |
+| iOS and Android | `dist/native/` | Swift, Kotlin and Android resources: colors, spacing, type, motion and shadows. |
+| Email | `dist/email/` | Styles in hex and px, and a starting email in each brand. |
+
+<InStorybook>
+
 <ReadmeSections fold headings={["Design tokens for design tools", "Tokens for native apps", "Tokens for email"]} />
+
+</InStorybook>
 
 ## Token explorer
 
-Search by a token's name, its value, what it's for, or a component. Pick a brand or a mode to see one theme's values. "Used by" lists the components that read the token.
+Search by a token's name, its value, what it's for, or a component. It starts in one theme: pick another brand or mode to see its values. "Used by" lists the components that read the token.
 
 <TokenExplorer />

@@ -98,9 +98,9 @@ export interface NavSection {
   groups: NavGroup[];
 }
 
-// The Guides in the order to read them, as .storybook/main.ts has them.
-const GUIDES = ['Build a page', 'Forms', 'Customizing components', 'Localization'];
-const START = ['Getting started', 'Changelog'];
+// The Guides in the order to read them, as .storybook/main.ts has them, between Getting started and the Changelog,
+// which Storybook lists on their own.
+const GUIDES = ['Getting started', 'Build a page', 'Forms', 'Customizing components', 'Localization', 'Changelog'];
 const components = inSection('Components');
 // The sections' names, addresses and leads are in sections.json, which the build reads too for each index page's
 // description (tools/site/head.mjs).
@@ -109,12 +109,11 @@ export const COUNT = components.filter((p) => p.component).length;
 // The patterns by the job they are for, in the order src/patterns/Introduction.mdx gives the jobs (tools/site/pages.mjs).
 const patterns = inSection('Patterns');
 const GROUPS: Record<string, NavGroup[]> = {
-  start: [{ title: '', pages: ordered(pages.filter((p) => START.includes(p.title)), START) }],
   foundations: [{ title: '', pages: ordered(inSection('Foundations'), FOUNDATIONS) }],
   components: [...new Set(components.map((p) => p.group))].sort().map((g) => ({ title: g, pages: components.filter((p) => p.group === g).sort(az) })),
   patterns: ['', ...patternJobs].map((g) => ({ title: g, pages: patterns.filter((p) => p.group === g).sort(az) })),
   blocks: [{ title: '', pages: ordered(inSection('Blocks'), ['Introduction']) }],
-  guides: [{ title: '', pages: ordered(inSection('Guides'), GUIDES) }],
+  guides: [{ title: '', pages: ordered(pages.filter((p) => p.section === 'Guides' || p.title === 'Getting started' || p.title === 'Changelog'), GUIDES) }],
 };
 export const sections: NavSection[] = SECTIONS.map((s) => ({ id: s.id, label: s.label, path: s.path, lead: s.lead, groups: GROUPS[s.id] ?? [] }));
 /** A group's place on its section's index page (/components#forms). */

@@ -367,7 +367,11 @@ async function checkSheets(e, page) {
   await page.evaluate(async () => { await Promise.all([...document.fonts].map((f) => f.load().catch(() => {}))); await document.fonts.ready; });
   await page.waitForTimeout(150);
   // Some sheets are in a part of the page that starts closed (Fold in docs/blocks.tsx).
-  await page.evaluate(() => document.querySelectorAll('details.sb-fold').forEach((d) => d.setAttribute('open', '')));
+  // Main's own pages, drawn by this script too, may still have them as <details>.
+  await page.evaluate(() => {
+    document.querySelectorAll('details.sb-fold').forEach((d) => d.setAttribute('open', ''));
+    document.querySelectorAll('.sb-fold > * > * > button[aria-expanded="false"]').forEach((b) => b instanceof HTMLElement && b.click());
+  });
   // A page without token blocks (Accessibility, Icons) has nothing to shoot.
   for (const sheet of await page.locator('[data-token-sheet]').evaluateAll((ns) => ns.map((n) => n.dataset.tokenSheet))) {
     const name = `${pageName}-${sheet}`;

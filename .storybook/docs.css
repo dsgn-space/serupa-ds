@@ -119,20 +119,17 @@ html, body { background-color: var(--bg); }
 :is(.sbdocs-content .sb-wide, .sb-wide--scrolls):has(> table) { margin-block: 16px; }
 .sb-wide > table { margin-block: 0; }
 
-/* A part of a page that starts closed (Fold in docs/blocks.tsx): a row with its heading, and its content under it. */
-.sb-fold { border-block-end: 1px solid var(--separator); }
+/* A part of a page that starts closed (Fold in docs/blocks.tsx): an Accordion at the size of the page's text, with
+   Storybook's heading style off its heading. Its content is 4px wider on each side than the text in it, so the focus
+   ring of a control at its edge isn't cut. */
+.sb-fold { --accordion-title-size: var(--text-base); --accordion-content-size: var(--text-base); --accordion-content-color: var(--fg); }
 .sb-fold + .sb-fold { margin-block-start: 0 !important; }
-.sb-fold > summary { display: flex; align-items: center; gap: 8px; padding-block: 12px; cursor: pointer; list-style: none; }
-.sb-fold > summary::-webkit-details-marker { display: none; }
-.sb-fold > summary::before { content: ""; flex: none; inline-size: 8px; block-size: 8px; margin-inline: 4px; border: solid var(--fg-secondary); border-width: 0 2px 2px 0; transform: rotate(-45deg); }
-.sb-fold[open] > summary::before { transform: rotate(45deg); }
-.sb-fold > summary:focus-visible { outline: 2px solid var(--srp-focus-ring, var(--fg-accent)); outline-offset: 2px; border-radius: 4px; }
-.sb-fold > summary:hover :is(h2, h3, h4) { text-decoration: underline; text-underline-offset: 2px; text-decoration-thickness: 1px; }
-.sb-fold > summary :is(h2, h3, h4) { margin: 0 !important; padding: 0 !important; border: 0 !important; font: 600 16px/24px var(--font-sans) !important; letter-spacing: normal !important; }
-.sb-fold__body { padding-block-end: 24px; }
+.sb-fold > .srp-accordion__item > .srp-accordion__heading { margin: 0 !important; padding: 0 !important; border: 0 !important; font: inherit !important; letter-spacing: normal !important; }
+.sb-fold > .srp-accordion__item > .srp-accordion__panel { margin-inline: -4px; }
+.sb-fold__body { padding-inline: 4px; overflow-wrap: break-word; line-height: var(--text-base--line-height); }
 .sb-fold__body > :first-child, .sb-fold__body > :first-child > :first-child { margin-block-start: 0; }
-[dir="rtl"] .sb-fold > summary::before { border-width: 0 0 2px 2px; transform: rotate(45deg); }
-[dir="rtl"] .sb-fold[open] > summary::before { transform: rotate(-45deg); }
+/* A section of the site starts with a line: the part before it leaves out its own. */
+.sb-fold:has(+ .site-h2) > .srp-accordion__item { border-block-end: 0; }
 
 /* Reflow (WCAG 1.4.10 on the docs themselves): at 320px, which is a 1280px screen at 400% zoom, a page scrolls
    only up and down. On a narrow screen inline code wraps and breaks anywhere it must (token names, signatures and

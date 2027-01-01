@@ -1,10 +1,10 @@
 import { Meta } from '@storybook/addon-docs/blocks';
-import { Fold } from './blocks';
+import { InStorybook } from './blocks';
 
 <Meta title="Guides/Build a page" />
 
-{/* also: Messages and feedback, Loading and waiting, Destructive actions, Printing, AI features, Drag and drop, Rich text editors, layout templates, confirmation, toast or alert, undo, spinner, drop zone, Tiptap */}
-{/* description: What a page needs around the components, and how they work together for messages, loading, deleting, printing and dragging. */}
+{/* also: Messages and feedback, Loading and waiting, Destructive actions, layout templates, confirmation, toast or alert, undo, spinner */}
+{/* description: What a page needs around the components, and how they work together for messages, loading and deleting. */}
 
 # Build a page
 
@@ -36,7 +36,9 @@ The components bring their own roles, names, focus and keyboard. The page around
 </html>
 ```
 
-<Fold title="What the page sets">
+<InStorybook>
+
+## What the page sets
 
 - **`<!doctype html>` and `<meta charset="utf-8">`.** Without the doctype the browser lays the page out in quirks mode, and without the charset it may guess the encoding wrong for "Rp", "é" or Arabic text. Put the charset first in `<head>`.
 - **`<html lang>`, and `dir` for right-to-left languages.** Screen readers pick their voice from `lang`, and the browser picks hyphenation and quotes from it (WCAG 3.1.1). With `dir="rtl"` the components mirror. See [Localization](?path=/docs/guides-localization--docs), which also sets the components' locale to match.
@@ -49,9 +51,7 @@ The components bring their own roles, names, focus and keyboard. The page around
 - **The theme, before anything paints.** Load `theme.js` first in `<head>`, before the stylesheets, so the page never flashes the wrong theme. It also keeps `<meta name="theme-color">` on the page's surface, so a phone's status bar and address bar follow light and dark. And it keeps `<meta name="color-scheme">` on the mode shown, so a dark page's canvas, scrollbars and form controls are dark from the first paint, before the stylesheets arrive. A `theme-color` or `color-scheme` meta the page writes itself is left as it is ([Themes](?path=/docs/foundations-colors-and-themes--docs#themes)).
 - **Preload the font.** Inter comes split by script, and tokens.css gives each file its `unicode-range`, so a page downloads only the scripts its text uses. Each file is variable, with every weight, so one preload of the script your page is written in (`fonts/InterVariable-latin.woff2` for English and most of Western Europe, 103 KiB instead of 534 for every script) covers the regular, medium and semibold text at the top of the page. Also preload `-latin-ext`, `-cyrillic` or `-greek` when your page's language needs it. Text then appears in Inter on the first paint instead of swapping in. Keep `crossorigin` even on your own server: fonts are fetched that way, and a preload without it is downloaded twice. Preload the italic file only when italic text shows at the top of the page.
 
-</Fold>
-
-<Fold title="The page's background">
+## The page's background
 
 The page is `bg-bg` unless its content is built from Cards or panels. Then it's `bg-bg-sunken`, a step below, so each Card's edge and its `bg-raised` fill stand off the page. A dashboard, settings made of Card sections, a grid or list of Cards, a checkout made of Cards and a list beside its detail all take the muted page. A page you read or fill in keeps the plain `bg-bg`, even when one Card sits in it: a form or a flow of steps, sign-in, an article, a table or a list of rows, and an error page. So does a `Kanban` board: its columns are already `bg-sunken` wells, and a muted page would wash their edges out. The header, sidebar and footer around it stay `bg-bg-raised` either way.
 
@@ -59,7 +59,7 @@ The page is `bg-bg` unless its content is built from Cards or panels. Then it's 
 
 The patterns follow this rule: the ones built from Cards are `bg-bg-sunken`, and the reading and form screens are `bg-bg`.
 
-</Fold>
+</InStorybook>
 
 ## Page templates
 
@@ -79,11 +79,9 @@ The layouts follow the screen with the same widths everywhere: `sm` 640px, `md` 
 
 How the components work together for what most apps have to do.
 
-<Fold title="Messages and feedback" level={3}>
+### Messages and feedback
 
-Pick a message by two things: how soon people need to act, and how long the message stays true. A message that is too loud for what it says trains people to ignore the loud ones; one that is too quiet gets missed.
-
-#### Pick by urgency and how long it lasts
+Pick a message by two things: how soon people need to act, and how long the message stays true.
 
 | The message is… | Use |
 | --- | --- |
@@ -98,6 +96,8 @@ Pick a message by two things: how soon people need to act, and how long the mess
 | The end of a long task, with something to read or keep: a reference, what happens next | A page of its own, as the [Multi-step form](?path=/docs/patterns-multi-step-form--docs)'s confirmation |
 | A list or a search with nothing in it | An [EmptyState](?path=/docs/components-feedback-emptystate--docs) |
 
+<InStorybook>
+
 #### Tone
 
 Use the tone that matches what happened, and no louder: `success` for something done, `warning` for something to watch, `danger` for something that failed or will be lost, and `info` or neutral for the rest. Color is never the only sign: the info, success, warning and danger tones each have their own icon, and the words carry the meaning.
@@ -109,12 +109,16 @@ Use the tone that matches what happened, and no louder: `success` for something 
 - Name the action on its button ("Update card", "Try again"), not "OK".
 - An error never blames the person, and never shows a code alone. Put a code after the words, for support, if it helps.
 
+</InStorybook>
+
 #### How long it stays
 
 - A toast goes by itself after 5 seconds, so it never holds anything people must read. One that needs action, such as a failed upload with Retry, takes `autoDismiss: false` and stays until it's closed.
 - Never put an error about the page in a toast: it can go before people see it, and it isn't next to what failed. A failed save, a payment that didn't go through or a list that didn't load is an Alert beside it. A toast holds an error only for work people have already left, such as an upload that carried on in the background, and then it stays until it's closed.
 - An Alert stays until what it says is no longer true, or until people dismiss it, if it's dismissible.
 - An error on a field stays until the answer is right.
+
+<InStorybook>
 
 #### Asking for feedback or a rating
 
@@ -127,13 +131,11 @@ Asking "How are we doing?" is a message too, and the one people need least. Ask 
 - **Say thanks, and act on a bad rating at once** where you can: offer help or a way to report the problem. Never send only the happy answers on to a public review page.
 - A rating of one reply, article or result (Helpful and Not helpful under an assistant's reply, or "Was this article helpful?") is always there and never asked for, so none of this limits it.
 
-</Fold>
+</InStorybook>
 
-<Fold title="Loading and waiting" level={3}>
+### Loading and waiting
 
 People wait best when they can see that something is happening and, where you know it, how long it will take. Most waits are short, and the components are built so a short wait shows nothing at all.
-
-#### Pick by what you know about the wait
 
 | The wait is… | Use |
 | --- | --- |
@@ -152,6 +154,8 @@ People wait best when they can see that something is happening and, where you kn
 - **Past 10 seconds, show how far it has got.** People give up on a ring that turns for longer than about 10 seconds. Use [Progress](?path=/docs/components-feedback-progress--docs) with a value, count the items when the work goes one by one ("12 of 40 files"), give the time left when you can estimate it, and offer Cancel when stopping is safe.
 - **Keep the space.** A loader, a skeleton and a loading button keep the size of what they stand for, so nothing on the page jumps when the content arrives.
 
+<InStorybook>
+
 #### For screen readers
 
 - A Loader or Skeleton with a `label` is announced as busy ("Loading orders"). On a page with several skeletons, name one and leave the rest decorative (`label=""`), so the wait is said once.
@@ -167,17 +171,15 @@ Each data view has its loading and failed states worked out, so the rows keep th
 
 Each one's "Loading and failed" story (or "Loading, empty and failed") shows the states.
 
+</InStorybook>
+
 #### When the wait fails
 
 Don't leave a spinner turning forever. Put a message where the content would have been, saying what didn't load and offering Try again: an [Alert](?path=/docs/components-feedback-alert--docs) in place of a section, SaveStatus's error for a save, or an [ErrorBoundary](?path=/docs/components-feedback-errorboundary--docs) around a widget that can break. When the connection is gone, [OfflineBanner](?path=/docs/components-feedback-offlinebanner--docs) says so once for the whole app. When the content has loaded and there is nothing to show, that's an [EmptyState](?path=/docs/components-feedback-emptystate--docs), not an error.
 
-</Fold>
+### Destructive actions
 
-<Fold title="Destructive actions" level={3}>
-
-Match the protection to how hard the action is to reverse. "Are you sure?" on everything trains people to click through without reading, so the dialog that matters gets ignored too.
-
-#### Pick by how hard it is to undo
+Match the protection to how hard the action is to reverse. When everything asks "Are you sure?", people stop reading the question.
 
 | The action is… | Do this |
 | --- | --- |
@@ -198,216 +200,14 @@ Take the item out of the page at once, and hand the real work to `toast.undo` as
 - Focus starts on the safe button (`initialFocus`), so a quick Enter doesn't delete.
 - `alert` hides the ×, and a click on the backdrop doesn't close it, so the choice is made on purpose. Escape still cancels.
 
+<InStorybook>
+
 #### Destructive buttons elsewhere
 
 Use the [Button](?path=/docs/components-actions-button--docs)'s `destructive` only for actions that delete or can't be undone. Pick its variant by emphasis, as for any action: `outline` for "Delete" in a settings row, `ghost` for "Remove" on a list row, `link` for an inline "Revoke". Keep the solid one for the confirming step.
 
-</Fold>
-
-<Fold title="Drag and drop" level={3}>
-
-Dragging is quick for people who can do it, and impossible for some. Every drag in Serupa has a second way that needs no drag, and each step is shown and said. Use the component that fits; when you build your own, keep to the same rules.
-
-#### Pick the component
-
-| People want to | Use |
-| --- | --- |
-| Put a list in their own order | [SortableList](?path=/docs/components-content-sortablelist--docs) |
-| Order the rows of a form they add and remove | [FieldList](?path=/docs/components-forms-fieldlist--docs) with `reorderable` |
-| Move cards between columns | [Kanban](?path=/docs/components-content-kanban--docs) |
-| Pick a set out of many | [TransferList](?path=/docs/components-forms-transferlist--docs) |
-| Bring in files from their computer | [FileUpload](?path=/docs/components-forms-fileupload--docs) |
-| Give one pane more room | [Splitter](?path=/docs/components-layout-and-type-splitter--docs) |
-| Set a value along a track | [Slider](?path=/docs/components-forms-slider--docs) |
-
-#### The rules they all keep
-
-- **A way without dragging, always** (WCAG 2.5.7). A handle that works with Space and the arrow keys, a "Move to…" menu, a button that opens the file picker, a field for the exact value. Dragging is the shortcut, never the only way.
-- **A handle starts the drag**, not the whole row, so buttons and links in the row still work, text can still be selected, and a touch can still scroll the page.
-- **Show where it will land before it lands.** The others make room, or a line marks the place, and a target that can take the drop is outlined. A place that can't take it shows nothing, so people don't let go there.
-- **Say each step.** Picked up, moved to position 3 of 7, dropped, canceled: each goes to screen readers as it happens (4.1.3).
-- **Escape puts it back.** Nothing changes until the drop, and a canceled drag leaves everything where it was.
-- **Scroll at the edges**, so a long drag doesn't need a second hand.
-
-#### In your app
-
-- **Let people undo a drop.** A row dropped one place off, or a card in the wrong column, is the most common slip. Store the move, then offer Undo in a [Toast](?path=/docs/components-feedback-toast--docs) (`toast.undo`), rather than asking "Move this card?" first.
-- **Show progress when a drop starts work.** FileUpload shows each dropped file's upload from `fileStatus`, and removing the file cancels it. A drop that starts an import or a move on the server needs the same: a row or a placeholder where the content will be, with its state.
-- **Say why a drop was refused**, in words, next to where it was dropped: the wrong file type, a full column, a card that can't leave its stage. FileUpload does this for files.
-- **Moving many at once** takes selection first, then one action for the set ("Move 4 to…"), which also serves people who don't drag. If the set can be dragged, show how many are moving.
-- **Don't make drag the only sign.** A page that can take dropped files says so in words and has the button too. Nobody finds a drop area by trying.
-- **A very long list** needs "Move to top", "Move to bottom" or a position field beside the handle: a drag across 200 rows is slow, with the keyboard most of all.
-
-</Fold>
-
-<Fold title="AI features" level={3}>
-
-An assistant, a generated summary or a suggested reply is still part of your app: people should know when it's at work, stay in charge of what it does, and be able to undo or improve what it made. The [Chat](?path=/docs/components-content-chat--docs) parts cover a conversation, and the [AI chat](?path=/docs/blocks-ai-chat--docs) block puts them together; the rules below go for any feature that generates.
-
-#### Say where it's at work
-
-- Name what made a result where it shows ("Summary written by the assistant"), in words, not only by an icon or a color.
-- Say in a sentence what it can't do or may get wrong, where people decide to use it, not in a policy page.
-- Show confidence in plain words ("Likely", "Not sure") when it matters, never as a bare number.
-
-#### Keep people in charge
-
-- Ask before it acts on anything that leaves the page or costs something: a payment, a message sent, a file deleted. [ChatApproval](?path=/docs/components-content-chat--docs) puts what it will do in words, with Approve and Deny.
-- Let people stop it while it works (ChatComposer's `onStop`), and keep what was typed.
-- Show what it did on the way, step by step, with `steps` on a reply, so a wrong turn can be seen.
-
-#### Let people change results
-
-- Offer another version rather than one fixed answer: Regenerate in [ChatReplyActions](?path=/docs/components-content-chat--docs) asks again, and `branch`, `branches` and `onBranchChange` let people step between the earlier versions your app keeps.
-- Let people edit a result, or correct the assistant, and correct that correction again. Never lock a generated value.
-- Undo an action it took the same way as any other: [toast.undo](?path=/docs/guides-build-a-page--docs#destructive-actions) and Ctrl+Z.
-
-#### Ask for feedback, lightly
-
-- Helpful and Not helpful under a reply (`ChatReplyActions` `onFeedback`), always optional, one press each, and pressing again takes it back.
-- Act on it at once: after "Not helpful", offer Regenerate or a way to say more, rather than a form first.
-- Say it was heard ("Thanks, noted", which ChatReplyActions says) and don't ask again for the same reply.
-
-#### While it works
-
-- Say what it's doing, specifically: "Reading 3 files", not only "Thinking…". The reply's `thinking` says "Thinking…" until the first words come; `reasoning` and `steps` carry what it's doing.
-- Stream long answers as they come (`streaming` on the reply); screen readers wait for the whole answer.
-- For a wait with no visible text, follow [Loading and waiting](?path=/docs/guides-build-a-page--docs#loading-and-waiting).
-
-</Fold>
-
-<Fold title="Rich text editors" level={3}>
-
-Serupa has no rich text editor of its own: a good one is a large project, and the open source ones are better than one a design system could keep up. Use an editor built on ProseMirror (Tiptap) or Lexical, and give it Serupa's look: its content inside [Prose](?path=/docs/components-layout-and-type-prose--docs), its box drawn with the field tokens, and its buttons [ToggleButton](?path=/docs/components-actions-togglebutton--docs) components in a [Toolbar](?path=/docs/components-actions-toolbar--docs). Then it looks and behaves like a Textarea that formats.
-
-#### The parts
-
-| Part | Use | Why |
-| --- | --- | --- |
-| The editable area | The editor's own element, inside `Prose` | Headings, lists, quotes and code read as they will once published, in every theme |
-| Its box | Your own class, read from the field tokens | The same border, background, hover and focus ring as [Input](?path=/docs/components-forms-input--docs) and [Textarea](?path=/docs/components-forms-textarea--docs) |
-| Bold, italic, lists | `Toolbar` of `ToggleButton`s (`variant="ghost"`), in [ButtonGroup](?path=/docs/components-actions-buttongroup--docs) groups | One Tab stop, the arrow keys across, `aria-pressed` for what's on |
-| Less-used commands | A [Menu](?path=/docs/components-overlays-menu--docs) in the Toolbar, or a [Menubar](?path=/docs/components-overlays-menubar--docs) for a full editor | Insert table, export, page setup: out of the way, still one keyboard path |
-| Its label, hint and error | [Field](?path=/docs/components-forms-field--docs) | The hint and error describe the editable area, and an error marks it invalid |
-
-#### With Tiptap
-
-```tsx
-import { useEditor, EditorContent } from '@tiptap/react';
-import StarterKit from '@tiptap/starter-kit';
-import { ButtonGroup, Field, Prose, ToggleButton, Toolbar } from '@diki-stwn/serupa-ds';
-
-// Field hands its one child the control's id, aria-describedby (the hint and error) and invalid: pass them on to the
-// editable element, with the label's words as its name (a <label for> doesn't name a contenteditable).
-function Editor({ label, value, onChange, invalid = false, disabled = false, ...field }) {
-  const editor = useEditor({
-    extensions: [StarterKit],
-    content: value,
-    editable: !disabled,
-    shouldRerenderOnTransaction: true,   // so the buttons follow the cursor: Tiptap 3 leaves it off
-    editorProps: {
-      attributes: { ...field, role: 'textbox', 'aria-multiline': 'true', 'aria-label': label, 'aria-invalid': String(invalid) },
-    },
-    onUpdate: ({ editor }) => onChange(editor.getHTML()),
-  });
-  if (!editor) return null;
-  const mark = (name, label, icon, run) => (
-    <ToggleButton variant="ghost" icon={icon} aria-label={label} pressed={editor.isActive(name)} onPressedChange={run} />
-  );
-  return (
-    <div data-editor="">
-      <Toolbar aria-label="Text formatting">
-        <ButtonGroup aria-label="Style">
-          {mark('bold', 'Bold', 'format_bold', () => editor.chain().focus().toggleBold().run())}
-          {mark('italic', 'Italic', 'format_italic', () => editor.chain().focus().toggleItalic().run())}
-        </ButtonGroup>
-        <ButtonGroup aria-label="Lists">
-          {mark('bulletList', 'Bulleted list', 'format_list_bulleted', () => editor.chain().focus().toggleBulletList().run())}
-          {mark('orderedList', 'Numbered list', 'format_list_numbered', () => editor.chain().focus().toggleOrderedList().run())}
-        </ButtonGroup>
-      </Toolbar>
-      <Prose className="max-w-none">
-        <EditorContent editor={editor} />
-      </Prose>
-    </div>
-  );
-}
-
-<Field label="Notes" hint="Shown to the customer on the invoice.">
-  <Editor label="Notes" value={notes} onChange={setNotes} />
-</Field>
-```
-
-Lexical is the same shape: put its `ContentEditable` inside `Prose`, pass it what Field hands the editor and the label's words as `aria-label`, and run its commands from the ToggleButtons (`editor.dispatchCommand(FORMAT_TEXT_COMMAND, 'bold')`), reading what's on from the selection in an update listener.
-
-#### Its box
-
-Draw the box around the toolbar and the editable area with the field tokens, so it matches Input and Textarea in every theme, in forced colors, and when a theme changes them:
-
-```css
-[data-editor] {
-  border: var(--border-width-1) solid var(--border);
-  border-radius: var(--radius-control);
-  background: var(--fill-quaternary);
-  color: var(--fg);
-}
-@media (hover: hover) { [data-editor]:hover:not(:focus-within) { border-color: var(--border-strong); } }
-[data-editor]:focus-within { outline: var(--focus-ring-width) solid var(--fg-accent); outline-offset: var(--focus-ring-offset); }
-/* An error from Field (aria-invalid on the editable area) marks the box, hovered and focused too. */
-[data-editor]:has([aria-invalid="true"]) { border-color: var(--danger); }
-[data-editor]:has([aria-invalid="true"]):focus-within { outline-color: var(--danger); }
-[data-editor] .ProseMirror { min-height: var(--spacing-32); padding: var(--spacing-2) var(--spacing-3); outline: none; }
-[data-editor] .ProseMirror p.is-editor-empty:first-child::before { content: attr(data-placeholder); color: var(--fg-tertiary); float: inline-start; height: 0; pointer-events: none; }
-```
-
-The ring goes around the whole box while the focus is anywhere in it, toolbar included, so it's clear which field the buttons work on. The editable area draws no ring of its own.
-
-#### Accessibility
-
-- **Name and description:** the editable element is a `textbox` with `aria-multiline="true"`, named with the label's words and described by the field's hint and error. Without that, a screen reader says "edit text" and nothing else.
-- **Keyboard:** Tab goes from the toolbar to the text and on out of the field. Keep the editor's own shortcuts (Ctrl+B, Ctrl+I) and put them in each button's `aria-keyshortcuts` and a [Tooltip](?path=/docs/components-overlays-tooltip--docs). Don't take Tab for indenting outside a list, which traps keyboard users in the field; indent with toolbar buttons instead, or with Tab only while the cursor is in a list.
-- **State:** each ToggleButton's `pressed` follows the selection, so `aria-pressed` says what's on where the cursor is.
-- **Output:** sanitize the HTML before you show it anywhere else, and show it inside `Prose`, so what people wrote reads the same as it did while they wrote it.
-- **Read only:** for a field shown read only, show the HTML inside `Prose` with the box's read-only background (`var(--fill-secondary)`), not a disabled editor: people can still reach and read it.
-
-#### When not to use
-
-- Plain text, even long: use a [Textarea](?path=/docs/components-forms-textarea--docs). Formatting people don't need is more to learn and more to sanitize.
-- A comment with a link or two: a Textarea with Markdown, shown through Prose, is simpler for everyone.
-
-</Fold>
-
-<Fold title="Printing" level={3}>
-
-People still print invoices, reports, tickets and records, or save them as a PDF. Serupa's components already print sensibly; this page says what they do on paper and what the app adds.
-
-#### What prints, with nothing to set up
-
-With `base.css` and the components' own styles:
-
-| On paper | What happens |
-| --- | --- |
-| Colors | A page or section with `data-mode` prints its light colors, since printers drop backgrounds. Filled controls (Button, Badge, Progress, checked boxes, Alert, the current tab) keep their fill, so a state shown by a fill still shows. |
-| What's only for the screen | Toasts, tooltips, open menus, popovers and pickers, the [Fab](?path=/docs/components-actions-fab--docs) and the skip link are left out. |
-| Scrolling areas | [Table](?path=/docs/components-content-table--docs), [DataGrid](?path=/docs/components-content-datagrid--docs), [ScrollArea](?path=/docs/components-layout-and-type-scrollarea--docs), [Splitter](?path=/docs/components-layout-and-type-splitter--docs) panes, Chat and Kanban print all their content, not the part that was scrolled into view. |
-| Tables over several pages | The header row repeats on each page, and a row is never cut in two. |
-| Cut text | [ShowMore](?path=/docs/components-content-showmore--docs) prints the whole text without its toggle. A [CodeBlock](?path=/docs/components-content-codeblock--docs) wraps its long lines and leaves out Copy. A Textarea grows to show all it holds. |
-| Cards and charts | A [Card](?path=/docs/components-content-card--docs) and a [Chart](?path=/docs/components-data-display-chart--docs) stay whole on one page where they fit. A chart keeps its colors and drops its tooltip. |
-| What your page has only for the screen | Put `data-print="hide"` on it: actions such as Pay or Download, filters, an add form, a column of row actions, a table of contents, "Read next". It's left out of the printed page, whatever its own `display`. |
-| Links | Put `data-print-urls` on a container and each outside link prints its address after it, since paper can't be clicked. |
-
-#### What the app adds
-
-- **Offer Print where people look for it**: in the page's actions or its More menu, next to Export and Share, named "Print" (or "Print invoice"). It calls `window.print()`, which opens the browser's own dialog with its page range, copies and Save as PDF. Don't build those options again.
-- **Offer it only when there's something to print.** Leave it out of an empty list, and off pages that are only controls, such as settings.
-- **Hide the app's frame.** The sidebar, the top bar, filters and bulk-action bars mean nothing on paper. Put `data-print="hide"` on them (or hide them in your own `@media print` rule), and let the content take the full width. The patterns that people print (Invoice, ExpenseReport, Transactions, OrderStatus, Article) already mark their actions, filters and forms.
-- **Say what paper can't show.** A page printed from a filtered or paged list should state the filter and the range ("Invoices, March 2026, 1–50 of 212") near its title, and the date it was printed when the numbers go out of date.
-- **Print everything people expect, not one screenful.** A list that loads as people scroll (LoadMore, or List's `ListVirtualItems`) prints only the rows it has drawn. A Table with `TableVirtualBody` prints every row it has, up to 5,000, and says how many it left out past that. For a full report, load every row first, or offer a PDF or CSV export made on the server.
-- **Open what should be read.** An Accordion or Tabs print as they stand: closed sections and the other tabs' panels stay out. When the printed page is the record, such as terms or a full profile, open the sections before `window.print()`, or give the page a print view that shows them all.
-- **Check it.** Print preview in each theme and in dark mode, and look for cut tables, lone headings at the foot of a page, and text that relied on a background.
-
-</Fold>
-
 ## What stays the app's
 
 The components can't know these, so they're the app's to check on every page: the words in labels, links and errors; `alt` text for meaningful images; color carrying meaning only together with a second cue in your own content; captions for media; and a way to pause anything that moves for more than five seconds. Test each flow with the keyboard alone, a screen reader and 400% zoom.
+
+</InStorybook>

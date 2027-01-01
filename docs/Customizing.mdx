@@ -1,10 +1,10 @@
 import { Meta } from '@storybook/addon-docs/blocks';
-import { Fold } from './blocks';
+import { Fold, InStorybook } from './blocks';
 
 <Meta title="Guides/Customizing components" />
 
-{/* also: Hooks and helpers, Testing your app, override styles, CSS, hooks, useReducedMotion, announce, Playwright, Vitest, Testing Library, unit tests */}
-{/* description: Change a component with props, tokens and settings, from one instance to the whole app, and use the same hooks and testers it does. */}
+{/* also: override styles, CSS */}
+{/* description: Change a component with props, tokens and settings, from one instance to the whole app. */}
 
 # Customizing components
 
@@ -43,11 +43,11 @@ Point a token at another token, never at a raw value: `var(--spacing-3)`, not `1
 [Colors and themes](?path=/docs/foundations-colors-and-themes--docs#settings) lists the attributes, such as `data-density` and `data-radius`. They go on `<html>` or on any element, and reach everything inside.
 For the controls' size, `<SerupaProvider size="sm">` (or `"lg"`) sets the default `size` of every form control inside it; a control's own `size` still wins. Cursors come from four tokens: `--cursor-interactive` (`pointer`), `--cursor-disabled` (`not-allowed`), `--cursor-grab` and `--cursor-grabbing`. Set `--cursor-interactive: default` on `:root` for the desktop-app feel where only links show the hand.
 
-To try every setting on your own screens, load the debug overlay (below): its Theme panel switches brand, mode, contrast, density, radius, shadow and type scale live, and says when a color pair fails contrast in the theme you picked.
-
 ## Your CSS always wins
 
 Serupa's styles sit in cascade layers (`srp.tokens`, `srp.base`, `srp.components`, `srp.utilities`). Your own CSS, outside any layer, beats all of them whatever its specificity, so an override never needs `!important` or a longer selector. If your CSS is in layers of its own, declare them after Serupa's.
+
+<InStorybook>
 
 ## Selectors you can rely on
 
@@ -260,3 +260,5 @@ test('checkout', async ({ page }) => {
 Pass `still: false` to keep transitions and animations running. Afterwards the page is as it was, even when a screenshot fails.
 
 </Fold>
+
+</InStorybook>
