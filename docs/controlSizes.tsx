@@ -1,4 +1,4 @@
-// The Foundations/Control sizes page: the one-line controls side by side at each size, as
+// The control sizes on Foundations/Layout and shape: the one-line controls side by side at each size, as
 // src/internal/controlSizes.test.tsx holds them (one height, one corner radius and one text size per size), with the
 // compact density beside the default. data-token-sheet puts the sheet in the visual test, so a drift shows there too.
 import * as React from 'react';

@@ -143,7 +143,7 @@ These rules are for the words contributors write: READMEs, usage guides, doc com
    Before: "Card serves as a container and features an optional header." After: "Card is a container with an optional header."
 5. **Bold a list label only when the label carries information** the reader scans for (a prop, a key, a review step). A bullet that's just a sentence stays plain.
    Before: "- **Note:** the hint is read after the label." After: "- The hint is read after the label."
-6. **A README says how the component is now.** History goes in the changeset, which becomes CHANGELOG.md and, for a major, the Upgrading page.
+6. **A README says how the component is now.** History goes in the changeset, which becomes CHANGELOG.md and, for a major, the Changelog page's Upgrading part.
    Before: "In 9.0.0 a linked card is no longer one `<a>`…" in Card's README. After: that note in the 9.0.0 changelog entry only.
 7. **Text for people using the package names no work-queue id and doesn't tell how the work was done.**
    Before: "Fixed the Safari press bug (GR95) after a bisect." After: "Card: in Safari, pressing a linked card near its edge no longer makes it spring back."

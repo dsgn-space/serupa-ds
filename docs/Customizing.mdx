@@ -1,6 +1,10 @@
 import { Meta } from '@storybook/addon-docs/blocks';
+import { Fold } from './blocks';
 
 <Meta title="Guides/Customizing components" />
+
+{/* also: Hooks and helpers, Testing your app, override styles, CSS, hooks, useReducedMotion, announce, Playwright, Vitest, Testing Library, unit tests */}
+{/* description: Change a component with props, tokens and settings, from one instance to the whole app, and use the same hooks and testers it does. */}
 
 # Customizing components
 
@@ -15,11 +19,11 @@ Change a component's look through its props and tokens, from one instance up to 
 
 ## Props first
 
-The variants, sizes and tones are designed and checked together: each passes contrast in every theme, has every state, and lines up with its neighbors. A look the props can't give is often a sign that another component fits better; [Choose a component](?path=/docs/guides-choose-a-component--docs) helps.
+The variants, sizes and tones are designed and checked together: each has every state and lines up with its neighbors. A look the props can't give is often a sign that another component fits better; [Choose a component](?path=/docs/guides-choose-a-component--docs) helps.
 
 ## Component tokens, from one instance to the whole app
 
-Each component reads its own tokens (`--button-*`, `--input-*`, `--card-*`), listed with their defaults in the [Token explorer](?path=/docs/foundations-token-explorer--docs) and in its README in the package. Unset, a component token falls back to the shared alias token, so themes keep working. Set one wherever the change should reach, and everything inside follows:
+Each component reads its own tokens (`--button-*`, `--input-*`, `--card-*`), listed with their defaults in the [Token explorer](?path=/docs/foundations-tokens-and-classes--docs#token-explorer) and in its README in the package. Unset, a component token falls back to the shared alias token, so themes keep working. Set one wherever the change should reach, and everything inside follows:
 
 ```css
 /* one button */
@@ -36,19 +40,7 @@ Point a token at another token, never at a raw value: `var(--spacing-3)`, not `1
 
 ## Settings for a section or the page
 
-These attributes go on `<html>` or on any element, and reach everything inside:
-
-| Attribute | Values | Does |
-| --- | --- | --- |
-| `data-theme` | `blue-light`, `violet-dark` … | One of the 34 themes (a brand, light or dark), for that part of the page |
-| `data-brand`, `data-mode` | A brand; `auto`, `light`, `dark` | A brand (blue is in `tokens.css`; load `brands/<brand>.css` for another, or make your own with `serupa-brand`) and light, dark or the system's. They work without JavaScript; `theme.js` adds remembering a choice and switching it live |
-| `data-density` | `compact`, `comfortable` | Control heights for data-heavy screens ([Control sizes](?path=/docs/foundations-control-sizes--docs)) |
-| `data-radius` | `sharp`, `round`, `default` | How round every corner is, on any brand ([Corner radius](?path=/docs/foundations-corner-radius--docs)) |
-| `data-contrast` | `more`, `normal` | The more-contrast colors, as when the system asks for them; `normal` keeps the usual ones even then |
-| `data-shadow` | `brand`, `neutral` | Shadows tinted with the brand color, or the gray ones back for a section |
-| `data-type-scale` | `fluid`, `fixed` | Heading sizes that follow the window's width, or the fixed sizes back for a section |
-| `data-motion` | `reduce` | Less motion, as when the system asks for it, for an app's own "Reduce motion" setting |
-
+[Colors and themes](?path=/docs/foundations-colors-and-themes--docs#settings) lists the attributes, such as `data-density` and `data-radius`. They go on `<html>` or on any element, and reach everything inside.
 For the controls' size, `<SerupaProvider size="sm">` (or `"lg"`) sets the default `size` of every form control inside it; a control's own `size` still wins. Cursors come from four tokens: `--cursor-interactive` (`pointer`), `--cursor-disabled` (`not-allowed`), `--cursor-grab` and `--cursor-grabbing`. Set `--cursor-interactive: default` on `:root` for the desktop-app feel where only links show the hand.
 
 To try every setting on your own screens, load the debug overlay (below): its Theme panel switches brand, mode, contrast, density, radius, shadow and type scale live, and says when a color pair fails contrast in the theme you picked.
@@ -64,22 +56,207 @@ When a token can't do it, select on what's promised to stay the same between min
 | Rely on | For |
 | --- | --- |
 | `[data-component="button"]` | Every instance of a component, whatever its variant |
-| `[data-state="open"]`, `[data-state="active"]` … | Its state, from the one vocabulary every component shares ([ADR-0012](https://github.com/dsgn-space/serupa-ds/blob/main/docs/adr/0012-data-state.md)) |
-| `[data-disabled]`, `[data-invalid]`, `[data-readonly]`, `[data-selected]`, `[data-current]`, `[data-loading]` … | A state that can be on with others, present or absent on the element that changes ([ADR-0025](https://github.com/dsgn-space/serupa-ds/blob/main/docs/adr/0025-state-as-attributes.md)) |
+| `[data-state="open"]`, `[data-state="active"]` … | Its state, from the one vocabulary every component shares  |
+| `[data-disabled]`, `[data-invalid]`, `[data-readonly]`, `[data-selected]`, `[data-current]`, `[data-loading]` … | A state that can be on with others, present or absent on the element that changes  |
 | `[aria-expanded="true"]`, `[aria-invalid="true"]`, `:checked`, `:disabled` | States that native controls and ARIA already say |
 | `.srp-btn`, `.srp-btn--primary` | The component's own class and its variant and size modifiers |
 
 A modifier class is for a variant or a size, never a state. The state classes the components still write (`.srp-input--invalid`, `.srp-list__item--selected`, `.srp-navbar__link--active`) are deprecated and go in a coming major release: select `.srp-input[data-invalid]`, `.srp-list__item[data-selected]` and `.srp-navbar__link[data-current]` instead.
 
-Avoid the classes of a component's inner parts (`.srp-btn__label`, `.srp-card__header`) and selectors that depend on how its markup nests (`.srp-card > div`). They move when a component is fixed or improved: the Versioning rules let them change in any release. If you find yourself reaching for one, a component token or a prop is missing: add it to the component, as [Contributing](https://github.com/dsgn-space/serupa-ds/blob/main/CONTRIBUTING.md) describes, rather than styling the part.
+Avoid the classes of a component's inner parts (`.srp-btn__label`, `.srp-card__header`) and selectors that depend on how its markup nests (`.srp-card > div`). They move when a component is fixed or improved: the Versioning rules let them change in any release. If you find yourself reaching for one, a component token or a prop is missing: add it to the component rather than styling the part.
 
-The [debug overlay](https://github.com/dsgn-space/serupa-ds#whats-in-the-package) (`dist/debug.js`, then `?serupa-debug` on the page) shows, for whatever you point at, its component, variant, state and the component tokens set on it, and checks that the colors you changed still pass contrast. Its Theme panel tries the page in every theme setting.
+The debug overlay (`dist/debug.js`, then `?serupa-debug` on the page) shows, for whatever you point at, its component, variant, state and the component tokens set on it, and checks that the colors you changed still pass contrast. Its Theme panel tries the page in every theme setting.
 
-## Do and don't
+## In your code
 
-| Do | Don't |
-| --- | --- |
-| `.promo { --button-primary-bg: var(--emerald-700); }` | `.promo .srp-btn { background: #047857 !important; }` |
-| `data-density="compact"` on the table's section | Shrink each control's height and padding by hand |
-| Select `[data-component="dialog"][data-state="open"]` | Select `.srp-dialog__body > :first-child` |
-| A theme from your brand color with `serupa-brand` | Override the alias tokens one by one for a brand |
+<Fold title="Hooks and helpers" level={3}>
+
+The package exports what its own components use, so a component you build reads the same settings, speaks through the same live regions and moves the same way. Import each one from `@diki-stwn/serupa-ds`. All of them are safe in server-rendered HTML: on the server they do nothing, or return the value the page is hydrated with, so nothing mismatches.
+
+#### The provider's settings
+
+`useSerupa()` gives the nearest [`SerupaProvider`](?path=/docs/guides-localization--docs)'s settings: `locale`, `labels` (the built-in words), `icons` and `platform`. `useLocale(own?)` gives the locale the components use: `own` when given, else the provider's, else the browser's. In server HTML that's `en-US` until hydration unless the provider sets it, so set `<SerupaProvider locale>` from the request.
+
+```tsx
+import { useLocale } from "@diki-stwn/serupa-ds";
+
+function SavedAt({ at }: { at: Date }) {
+  const locale = useLocale();
+  return <span>{at.toLocaleTimeString(locale)}</span>;
+}
+```
+
+`useCollator(options?)` gives an `Intl.Collator` for that locale, so a list sorts the way its readers expect ("Ébène" next to "Ebony", not after "Zebra"). `plural(locale, count, forms)` picks the words for `count` by that language's plural rules, with `#` replaced by the count written the locale's way. Give `other`, and the forms the language uses.
+
+```tsx
+import { plural, useCollator, useLocale } from "@diki-stwn/serupa-ds";
+
+function People({ names }: { names: string[] }) {
+  const locale = useLocale();
+  const collator = useCollator();
+  const sorted = [...names].sort(collator.compare);
+  return <p>{plural(locale, sorted.length, { one: "# person", other: "# people" })}: {sorted.join(", ")}</p>;
+}
+```
+
+#### Telling screen readers what changed
+
+`announce(text, { assertive? })` says `text` through the components' live regions. They move into an open Dialog or Drawer, so it's heard there too. Keep `assertive` for errors: it interrupts whatever is being read. Say what happened in a few words, as [Messages and feedback](?path=/docs/guides-build-a-page--docs#messages-and-feedback) describes, and say it only when nothing on screen took focus to say it already.
+
+```tsx
+import { announce } from "@diki-stwn/serupa-ds";
+
+async function archive(id: string) {
+  await api.archive(id);
+  announce("Archived");
+}
+```
+
+`announcePage({ title?, focus? })` does what a full page load would after a client-side route change: it focuses the new page's main heading (the `h1` in `<main>`, made focusable with `tabindex="-1"`) and says the page's title (`document.title` by default) unless the focused heading already says it. `focus` takes an element or a selector, or `false` to leave focus where it is. Set the title, then call it in an effect once the new page has rendered. [Build a page](?path=/docs/guides-build-a-page--docs) lists what else the page sets.
+
+```tsx
+import { announcePage } from "@diki-stwn/serupa-ds";
+
+function useRouteChange(pathname: string, title: string) {
+  React.useEffect(() => {
+    document.title = `${title} · Acme`;
+    announcePage();
+  }, [pathname]);
+}
+```
+
+#### Motion
+
+`useReducedMotion()` is true when the visitor asked for less motion, or your app's own setting put `data-motion="reduce"` on `<html>`. CSS transitions already follow both through the [motion tokens](?path=/docs/foundations-motion--docs), so use it only for motion you run from JavaScript, such as a smooth scroll or a count going up.
+
+```tsx
+import { useReducedMotion } from "@diki-stwn/serupa-ds";
+
+function BackToTop() {
+  const reduce = useReducedMotion();
+  return <button onClick={() => window.scrollTo({ top: 0, behavior: reduce ? "auto" : "smooth" })}>Back to top</button>;
+}
+```
+
+`prefersReducedMotion(el?)` gives the same answer once, outside rendering (an event handler, an effect), for `el`'s section of the page.
+
+`withViewTransition(update, { types? })` runs a state change as a View Transition, so what it moves glides to its new place instead of jumping. Mark what should travel with `view-transition-name` or the `view-transition-match` class. It uses `motion-change-md` with `ease-move`, only crossfades under reduced motion, and applies the change at once where the browser has no View Transitions.
+
+```tsx
+import { withViewTransition } from "@diki-stwn/serupa-ds";
+
+<SegmentedControl aria-label="View" value={view} onValueChange={(v) => withViewTransition(() => setView(v))} options={views} />
+```
+
+`withoutTransitions(change, element?)` runs `change`, such as setting `data-theme` on a section, and finishes the color transitions it starts inside `element` (the whole page by default), so the new theme's colors arrive at once instead of fading control by control. Motion such as a menu fading out runs on. `theme.js` does this for the page's own theme switch, so use it for a section with a theme of its own.
+
+```tsx
+import { withoutTransitions } from "@diki-stwn/serupa-ds";
+
+withoutTransitions(() => { panel.dataset.theme = "dark"; }, panel);
+```
+
+#### Screen width and media queries
+
+Prefer CSS where it can do the job: a utility such as `md:grid-cols-2` switches without any script. Use a hook when the markup itself changes, such as a Drawer on a phone and a Sidebar on a laptop. `useBreakpoint(name)` is true when the screen is at least `'sm'` (640px), `'md'` (768px), `'lg'` (1024px), `'xl'` (1280px) or `'2xl'` (1536px) wide, the same widths as the `screen-*` tokens and the responsive utilities. `useMediaQuery(query)` answers any media query, such as `'(hover: hover)'`. Both follow the window as it changes. Server HTML and hydration use `serverValue` (default `false`), and the browser's answer follows right after, so pick the `serverValue` that most visitors have.
+
+```tsx
+import { useBreakpoint } from "@diki-stwn/serupa-ds";
+
+function Navigation() {
+  const wide = useBreakpoint("lg", { serverValue: true });
+  return wide ? <Sidebar>{items}</Sidebar> : <Navbar brand="Acme">{links}</Navbar>;
+}
+```
+
+#### Tokens in JavaScript
+
+Code that draws without CSS (a canvas, a map, a chart library) can't write `var(--accent)`. `useTokenValue(name, ref?)` gives a token's value as CSS resolves it now, and updates when the theme, mode, contrast, roundness or density changes, on the page or on a section around `ref`, or when the system switches to dark or more contrast. A color comes back as CSS computes it (`rgb(37, 99, 235)`), with light or dark already chosen. `tokenValue(name, element?)` reads it once, in an event handler. Both are `''` in server HTML.
+
+```tsx
+import { useTokenValue } from "@diki-stwn/serupa-ds";
+
+function SignupLine({ points }: { points: number[] }) {
+  const line = useTokenValue("fg-accent");
+  const ref = React.useRef<HTMLCanvasElement>(null);
+  React.useEffect(() => { if (ref.current && line) draw(ref.current, points, line); }, [points, line]);
+  return <canvas ref={ref} width={120} height={32} role="img" aria-label="Sign-ups, rising" />;
+}
+```
+
+Use CSS wherever the thing drawn can take it (an SVG's `stroke="var(--fg-accent)"`, a chart library's CSS colors): it follows the theme without a re-render.
+
+#### Copying
+
+`useCopyToClipboard({ copiedLabel?, announce?, timeout? })` is [CopyButton](?path=/docs/components-actions-copybutton--docs)'s copying for a control that isn't a CopyButton, such as a "Copy link" menu item. `copy(value)` resolves `true` once the value is on the clipboard and `false` when the browser refuses. `copied` stays true for `timeout` ms (2 seconds by default). It says "Copied", or why it couldn't copy, to screen readers unless `announce` is `false`. It works inside a modal Dialog, and where the clipboard API is refused.
+
+```tsx
+import { useCopyToClipboard } from "@diki-stwn/serupa-ds";
+
+function CopyLinkItem({ url }: { url: string }) {
+  // The menu closes as the item is chosen, so the hook's "Copied" to screen readers is what confirms it.
+  const { copy } = useCopyToClipboard();
+  return <MenuItem onSelect={() => copy(url)}>Copy link</MenuItem>;
+}
+```
+
+</Fold>
+
+<Fold title="Testing your app" level={3}>
+
+`@diki-stwn/serupa-ds/testing` drives Serupa's components in your own tests the way people use them, so a test of your checkout or your settings page doesn't have to know how a combobox's keyboard works or where its options are drawn. Serupa tests every component itself; these helpers are for testing what you build with them.
+
+#### Testers for the widgets that take more than a click
+
+A tester takes the widget's element and a `user`, and gives you what a person would do with it. Each finds the widget's parts by role, state and name, never by a `srp-` class, and waits for the widget to open, close or change before it returns, so a test written with one keeps passing when Serupa's markup changes.
+
+```tsx
+// not compiled: it needs your test runner, Testing Library and your app's own Checkout
+import { render, screen } from '@testing-library/react';
+import { userEvent } from '@testing-library/user-event';
+import { combobox, datePicker, menu, table, tabs } from '@diki-stwn/serupa-ds/testing';
+
+test('ships an order to Canada next week', async () => {
+  const user = userEvent.setup();
+  render(<Checkout />);
+  await combobox(screen.getByRole('combobox', { name: 'Country' }), { user }).choose('Canada');
+  await datePicker(screen.getByLabelText('Delivery date'), { user }).pick('2026-12-24');
+  await user.click(screen.getByRole('button', { name: 'Place order' }));
+  expect(await screen.findByText('Order placed')).toBeVisible();
+});
+```
+
+| Tester | Give it | What it does |
+| --- | --- | --- |
+| `combobox()` | The [Combobox](?path=/docs/components-forms-combobox--docs)'s field (`role="combobox"`), or an element holding it | `open()`, `choose(option)` by pointer or `{ by: 'keyboard' }`, `type(text)`, `close()`; reads `value()`, `options()`, `selected()`, `active()`. An option a long list hasn't drawn yet is found by typing its text. |
+| `menu()` | The button that opens the [Menu](?path=/docs/components-overlays-menu--docs) | `open()`, `choose(item)`, or a path into submenus: `choose(['Share', 'More apps', 'Chat'])`; `close()` (focus goes back to the button); reads `items()`. |
+| `tabs()` | The [Tabs](?path=/docs/components-navigation-tabs--docs)' tab list, or an element holding it | `select(tab)`; reads `tabs()`, `selected()` and the selected tab's `panel()`. |
+| `table()` | The [Table](?path=/docs/components-content-table--docs), or an element holding it | `sort(column, 'ascending' \| 'descending')`, `selectRow(row)`, `selectAll()` (both take `false` to clear); reads `rows()`, `columns()`, `row()`, `cell(row, column)`, `sortDirection()`, `selectedRows()`. A row is found by the text of any of its cells. |
+| `calendar()` | A [Calendar](?path=/docs/components-forms-calendar--docs) or RangeCalendar, or an element holding it | `pick(date)` moves to its month from the keyboard and presses the day; reads `days()` and `selected()` as `YYYY-MM-DD`. |
+| `datePicker()` | The [DatePicker](?path=/docs/components-forms-datepicker--docs)'s field, or the element holding it | `open()`, `pick(date)` (a `Date` or `YYYY-MM-DD`), `close()`; reads `value()`, the text in the field. |
+
+**Picking an option, item, tab, row or column.** Pass its name (`'Canada'`, exact), the text of one of its parts (an option's description), a `RegExp`, its index, or the element itself. When nothing matches, the error lists what's there.
+
+**The `user`.** Anything with user-event's `click(element)` and `keyboard(text)`: `userEvent.setup()` from `@testing-library/user-event` in jsdom or happy-dom, or `userEvent` from `vitest/browser` in Vitest's browser mode (what Serupa's own tests use). `combobox().type()` also needs `type(element, text)`, which both have. Pass `timeout` (ms, default 1000) to wait longer for a slow test machine.
+
+**What they don't do.** They act on one widget at a time and leave your app's own assertions to you. A native `Select` needs no tester: use `user.selectOptions()`. Dialogs, drawers and toasts are found with `getByRole('dialog')` and `getByRole('status')` like anything else.
+
+#### Screenshots in every theme
+
+`forEachTheme()` gives your own screens the check Serupa gives its components, in Playwright: it draws the page in each theme in turn, with transitions off and the color scheme to match, and calls you back to take the picture. By default that's all 34 [themes](?path=/docs/foundations-colors-and-themes--docs#themes) (17 brands, light and dark), so the page needs `brands/all.css`; pass the ones your app offers to take fewer pictures: `forEachTheme(page, fn, { themes: ['blue-light', 'blue-dark'] })`.
+
+```ts
+import { test, expect } from '@playwright/test';
+import { forEachTheme } from '@diki-stwn/serupa-ds/testing';
+
+test('checkout', async ({ page }) => {
+  await page.goto('/checkout');
+  await forEachTheme(page, async (theme) => {
+    await expect(page).toHaveScreenshot(`checkout-${theme}.png`);
+  });
+});
+```
+
+Pass `still: false` to keep transitions and animations running. Afterwards the page is as it was, even when a screenshot fails.
+
+</Fold>

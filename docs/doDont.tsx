@@ -57,14 +57,6 @@ function Figure({ kind, text, children }: { kind: 'do' | 'dont'; text: string; c
   </figure>;
 }
 
-/** One pair drawn from examples given in place, for a page with no stories of its own (the design principles). */
-export function DoDontExample(props: { doText: string; doExample: React.ReactNode; dontText: string; dontExample: React.ReactNode }) {
-  return <div className="sb-dodont sb-unstyled"><div className="sb-dodont__pair">
-    <Figure kind="do" text={props.doText}>{props.doExample}</Figure>
-    <Figure kind="dont" text={props.dontText}>{props.dontExample}</Figure>
-  </div></div>;
-}
-
 /** Each pair side by side (stacked on a narrow page): the Do, then the Don't. */
 export function DoDont({ pairs }: { pairs: DoDontPair[] }) {
   return <div className="sb-dodont sb-unstyled">

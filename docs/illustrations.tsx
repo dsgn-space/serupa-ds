@@ -1,5 +1,5 @@
-// What the Illustration page (docs/foundations/Illustration.mdx) and the Design principles page draw: the pictures
-// themselves, from the same files the components, patterns and stories take them from.
+// What the Icons and illustration page (docs/foundations/IconsAndIllustration.mdx) draws: the pictures themselves,
+// from the same files the components, patterns and stories take them from.
 import * as React from 'react';
 import { Illustration, type IllustrationName } from '../src/components/Illustration/Illustration';
 import { Dots } from '../src/internal/dots';
@@ -9,27 +9,9 @@ import { DUSK, NIGHT, NOON, SUNSET } from '../src/components/Carousel/carouselPi
 import { BATIK, FLANNEL, LINEN, POLO } from '../src/blocks/ProductGrid/productGridPictures';
 import { BEANIE, POUR_OVER, TOTE } from '../src/patterns/SavedItems/savedItemsPictures';
 import { STREET_ONE } from '../src/patterns/ProductCompare/productComparePictures';
-import { PEOPLE, PRINCIPLE_PICTURES } from './principlePictures';
-import { mixed, Squares } from './squares';
 
 const panel: React.CSSProperties = { display: 'grid', placeItems: 'center', padding: 'var(--spacing-6)', border: 'var(--border-width-1) solid var(--border-subtle)', borderRadius: 'var(--radius-container)', background: 'var(--bg-raised)' };
 const grid = (min: string): React.CSSProperties => ({ display: 'grid', gridTemplateColumns: `repeat(auto-fill, minmax(min(100%, ${min}), 1fr))`, gap: 'var(--spacing-4)' });
-
-// Each principle's field, and the seed its squares are laid out from. The drawing keeps blue for its accent, so it never
-// has the color of the field it stands on, whatever the theme.
-const FIELDS: Record<string, [field: string, seed: number]> = { purpose: ['var(--yellow-400)', 8], familiarity: ['var(--emerald-500)', 9], inclusion: ['var(--blue-600)', 12], craft: ['var(--violet-600)', 6] };
-/** A design principle's drawing on its field, by the principle's name; nothing for a name that has none. It's decorative:
- *  the words beside it say the same. */
-export function PrinciplePicture({ name }: { name: string }) {
-  const key = name.toLowerCase(), rows = PRINCIPLE_PICTURES[key], field = FIELDS[key];
-  if (!rows || !field) return null;
-  return <div className="sb-unstyled" style={{ position: 'relative', display: 'grid', placeItems: 'center', overflow: 'clip', marginBlock: 'var(--spacing-4)', paddingBlock: 'var(--spacing-8)', borderRadius: 'var(--radius-container)', background: field[0], ...{ '--illustration-accent': 'var(--blue-600)', '--illustration-shadow': mixed(field[0], 62, '#000') } }}>
-    <Squares color={field[0]} seed={field[1]} />
-    <svg viewBox="0 0 80 60" aria-hidden="true" focusable="false" className="srp-illustration" style={{ position: 'relative' }}>
-      <Dots rows={rows} />{key === 'inclusion' && <Dots {...PEOPLE} />}
-    </svg>
-  </div>;
-}
 
 const SPOTS: [IllustrationName, string][] = [['empty', 'Nothing here yet'], ['search', 'No results'], ['error', 'Something broke'], ['offline', 'No connection'], ['no-access', 'Not allowed in'], ['success', 'Done']];
 /** The Illustration component's six pictures, each with its name and what it says. */

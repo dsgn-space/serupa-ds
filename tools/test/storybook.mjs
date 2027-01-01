@@ -92,7 +92,7 @@ async function switchTo(w, run) {
 const [shard, shards] = (process.env.SERUPA_SHARD || '1/1').split('/').map(Number);
 // SERUPA_ONLY (run.mjs --since on a pull request): only the stories and docs pages of the components it touches.
 const only = onlyComponents();
-// ./src/components/<Name>/…, or a page of docs/ by its file (./docs/Upgrading.mdx is "docs/Upgrading.mdx").
+// ./src/components/<Name>/…, or a page of docs/ by its file (./docs/Changelog.mdx is "docs/Changelog.mdx").
 const mine = (e) => { const p = e.importPath.split('/'); return !only || only.has(p[1] === 'docs' ? `docs/${p[2]}` : p[3]); };
 const docs = Object.values(entries).filter((e) => e.type === 'docs' && mine(e)).filter((_, i) => i % shards === shard - 1);
 const stories = Object.values(entries).filter((e) => e.type === 'story' && mine(e)).filter((_, i) => i % shards === shard - 1);
@@ -122,6 +122,9 @@ async function docsAxe(w) {
 async function checkDocs(e, w) {
   const out = [];
   const notReady = await open(w, e, 'blue-light');
+  // What starts closed (Fold in docs/blocks.tsx) is checked too, here and in the dark theme below.
+  const unfold = () => w.page.evaluate(() => document.querySelectorAll('details.sb-fold').forEach((d) => d.setAttribute('open', '')));
+  await unfold();
   const ok = !notReady && await w.page.evaluate(() => !document.body.classList.contains('sb-show-errordisplay') && (document.querySelector('#storybook-docs')?.textContent || '').trim().length > 50);
   const missing = await w.page.evaluate(() => [...document.querySelectorAll('blockquote')].map((q) => q.textContent).filter((x) => /Missing README section/.test(x)));
   // A Markdown table the MDX compiler didn't understand prints as text ("| Block | Use it for |" then "| --- |").
@@ -147,6 +150,7 @@ async function checkDocs(e, w) {
   if (!notReady) { const v = await docsAxe(w); out.push(t(`docs · ${e.title} · axe (WCAG 2.2 AA), blue-light`, !v.length, v.slice(0, 3).join(' | '))); }
   // In a dark mode the whole docs page follows the theme, so dark components aren't shown on white.
   const darkNotReady = await open(w, e, 'blue-dark');
+  await unfold();
   const dark = await w.page.evaluate(() => {
     const bg = (s) => { const el = document.querySelector(s); return el ? getComputedStyle(el).backgroundColor : null; };
     const want = getComputedStyle(document.body).backgroundColor, text = getComputedStyle(document.querySelector('.sbdocs-content') || document.body).color;

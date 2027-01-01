@@ -14,12 +14,11 @@ import { Features } from 'lightningcss';
 import postcss from 'postcss';
 import { buildUtilities } from '../utilities/build.mjs';
 import { buildRegistry, components } from '../build/registry.mjs';
+import { writeLocalHealth } from '../health.mjs';
 import { builtWith, parts, patternGroups, sitePages } from './pages.mjs';
 import { describe, DEFAULT_DESCRIPTION, LANGUAGES } from './head.mjs';
 import { componentProps } from './props.mjs';
 import { colorsOf, exampleCode } from './example-code.mjs';
-import { siteFacts } from './facts.mjs';
-import { writeLocalHealth } from '../health.mjs';
 import { guidePages, writeHostFiles } from './host.mjs';
 import { drawPages } from './prerender.mjs';
 
@@ -42,7 +41,7 @@ writeLocalHealth(ROOT);
 // line written as escapes, so text from a page or a doc comment stays text whatever it holds.
 const js = (value) => JSON.stringify(value).replace(/[<>\u2028\u2029]/g, (c) => '\\u' + c.charCodeAt(0).toString(16).padStart(4, '0'));
 
-const PAGES = 'virtual:site-pages', PROPS = 'virtual:site-props', FACTS = 'virtual:site-facts', CODE = 'virtual:site-code';
+const PAGES = 'virtual:site-pages', PROPS = 'virtual:site-props', CODE = 'virtual:site-code';
 
 // The utility classes the site's pages use, out of the 25,000 utilities.css has (1.8 MB, most of the site's stylesheet):
 // a class is kept when its name is written anywhere the site draws from (the stories, the pages, the guides, the
@@ -111,12 +110,11 @@ function site() {
   let props = null;
   return {
     name: 'serupa-site',
-    resolveId: (id) => (id === PAGES || id === FACTS || id === PROPS || id === CODE || id.startsWith(PROPS + '/') || id.startsWith(CODE + '/') ? '\0' + id : null),
+    resolveId: (id) => (id === PAGES || id === PROPS || id === CODE || id.startsWith(PROPS + '/') || id.startsWith(CODE + '/') ? '\0' + id : null),
     async load(id) {
       // A page with no guide of its own (a pattern, a block, a foundation) shows on its index card what its <meta>
       // description says, so every card in a grid has its line.
       if (id === '\0' + PAGES) return `export default ${js(sitePages(ROOT).map((p) => ({ ...p, summary: p.summary || (describe(p, ROOT) === DEFAULT_DESCRIPTION ? '' : describe(p, ROOT)) })))};\nexport const patternJobs = ${js([...new Set(patternGroups(ROOT).values())])};`;
-      if (id === '\0' + FACTS) return `export default ${js(siteFacts(ROOT))};`;
       // One chunk per component, block and pattern, fetched with its page.
       if (id === '\0' + PROPS) return `export default {${[...components(ROOT), ...parts(ROOT)].map((n) => `${js(n)}: () => import(${js(`${PROPS}/${n}`)})`).join(', ')}};`;
       if (id.startsWith('\0' + PROPS + '/')) {

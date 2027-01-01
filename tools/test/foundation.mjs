@@ -238,7 +238,7 @@ const blend = (top, under) => {
   const al = parseInt(t.slice(6, 8), 16) / 255;
   return '#' + [0, 2, 4].map((i) => Math.round(parseInt(t.slice(i, i + 2), 16) * al + parseInt(u.slice(i, i + 2), 16) * (1 - al)).toString(16).padStart(2, '0')).join('');
 };
-// The pairs live in tools/tokens/contrast-pairs.mjs, which the Foundations/Contrast matrix page shows too.
+// The pairs live in tools/tokens/contrast-pairs.mjs.
 const known = (n) => ALIAS.has(n) || PAL.has(n);
 const low = [];
 for (const th of THEMES) for (const [fg, bg, listed, , over] of PAIRS) {

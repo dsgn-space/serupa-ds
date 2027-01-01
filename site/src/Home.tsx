@@ -57,7 +57,7 @@ export function Home() {
         <p>{say('{count} React components that any project can start from, whether it’s a shop, a booking site or a dashboard. The boxes below change this page, so you can see how far they go.', { count: COUNT })}</p>
         <div className="site-hero__actions">
           <span data-mode="light"><Button href="/components" size="lg" variant="secondary">{say('See the components')}</Button></span>
-          <RouterLink href="/about">{say('Read the story')}</RouterLink>
+          <RouterLink href="/about">{say('About Serupa')}</RouterLink>
         </div>
       </div>
       <div className="site-hero__art" dir="ltr">{PARTS.map(([name, own]) => <Art key={name} name={name} brand={own} />)}</div>

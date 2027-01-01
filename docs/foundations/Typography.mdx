@@ -1,23 +1,33 @@
 import { Meta } from '@storybook/addon-docs/blocks';
-
-import { ReadmeSections, TokenTable, TypeScale } from '../blocks';
+import { Fold, ReadmeSections, TokenTable, TypeScale } from '../blocks';
 
 <Meta title="Foundations/Typography" />
 
-{/* description: The type scale and the font families: sizes, weights, line heights and letter spacing, each named by its role. */}
+{/* also: fonts, type scale, text styles */}
+{/* description: Twelve type roles, from a page title to a caption, with the font families, weights and sizes behind them. */}
 
 # Typography
 
-<ReadmeSections headings={["Typography"]} reserve={["Typography"]} />
+<ReadmeSections headings={["Typography"]} reserve={["Typography"]} fold={["Size styles"]}>
 
-## Type styles
+## How they look
 
-<TypeScale />
+<TypeScale group="Type roles" />
 
-## Font sizes
+## In detail
+
+</ReadmeSections>
+
+<Fold title="The size scale">
+
+<TypeScale group="Type scale" />
+
+</Fold>
+
+<Fold title="Type tokens">
 
 <TokenTable group="fontSize" />
 
-## Weights, tracking and leading
-
 <TokenTable group="typography" />
+
+</Fold>

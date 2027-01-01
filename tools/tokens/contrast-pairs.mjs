@@ -1,6 +1,5 @@
 // The color pairs the system puts on screen, each with the WCAG 2.2 contrast it needs: 4.5:1 for text, 3:1 for
-// icons, borders and the focus ring (and large text). tools/test/foundation.mjs checks every pair in every theme,
-// and the Foundations/Contrast matrix page in Storybook shows each one's ratio, so the two can't disagree.
+// icons, borders and the focus ring (and large text). tools/test/foundation.mjs checks every pair in every theme.
 // Each entry is [foreground, background, needed ratio, what it is], and for a translucent background (the fills)
 // a fifth: the surface it is drawn over. A pair on a control fill is checked over each of CONTROL_SURFACES.
 /** @type {Array<[string, string, number, string]>} */

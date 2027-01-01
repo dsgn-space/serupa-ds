@@ -55,11 +55,13 @@ function useSlugify(reserve: readonly string[] = []): Slugify {
     return out;
   };
 }
+// Storybook's headings hold a link to themselves, which a <summary>, a control already, can't.
+const PLAIN_HEADINGS = { h2: 'h2', h3: 'h3', h4: 'h4' } as const;
 /** Markdown whose headings have ids no other heading on the page has (useSlugify). */
-export function DocMarkdown({ children, reserve, slugify }: { children: string; reserve?: readonly string[]; slugify?: Slugify }) {
+export function DocMarkdown({ children, reserve, slugify, plainHeadings }: { children: string; reserve?: readonly string[]; slugify?: Slugify; plainHeadings?: boolean }) {
   const own = useSlugify(reserve);
   // Storybook's own overrides are repeated: options.overrides replaces them rather than adding to them.
-  return <Markdown options={{ slugify: slugify || own, overrides: { code: CodeOrSourceMdx, a: AnchorMdx, ...HeadersMdx, table: WideTable } }}>{children}</Markdown>;
+  return <Markdown options={{ slugify: slugify || own, overrides: { code: CodeOrSourceMdx, a: AnchorMdx, ...HeadersMdx, ...(plainHeadings && PLAIN_HEADINGS), table: WideTable } }}>{children}</Markdown>;
 }
 
 /** A guide's table that is wider than the page (a long type in a props table) scrolls in its own box, a named region
@@ -144,32 +146,81 @@ const slug = (heading: string) => heading.toLowerCase().replace(/[^\w\s-]/g, '')
  * `#id`; on a page that doesn't have that section, the link goes to the page that does. A `###` subsection a link
  * names (listed after a "#") keeps its #id, so the link lands on it. */
 const SECTION_PAGE: Record<string, string> = Object.fromEntries(Object.entries({
-  'foundations-colors': ['Color families', 'Naming', 'Using the shades'],
-  'foundations-contrast-matrix': ['Contrast'],
-  'foundations-themes': ['Themes', 'Alias tokens'],
+  'foundations-colors-and-themes': ['Themes', 'Alias tokens'],
   'foundations-typography': ['Typography'],
-  'foundations-icons': ['Iconography'],
-  'foundations-spacing': ['Spacing', 'Sizing'],
-  'foundations-corner-radius': ['Corner radius'],
-  'foundations-effects-and-borders': ['Borders and outlines', 'Effects'],
-  'foundations-elevation-and-layers': ['Elevation and layers'],
-  'foundations-layout': ['Page layout', '#Spacing rhythm'],
+  'foundations-layout-and-shape': ['Page layout', '#Spacing rhythm', 'Spacing', 'Control sizes', 'Corner radius', 'Elevation and layers'],
   'foundations-motion': ['Motion'],
-  'foundations-content-and-voice': ['Content and voice'],
-  'foundations-data-formats': ['Data formats'],
-  'foundations-ethical-design': ['Ethical design'],
-  'foundations-accessibility': ['Accessibility standard', 'States'],
-  'foundations-utility-classes': ['Backgrounds', 'Layout', 'Flexbox and grid', 'Filters', 'Tables', 'Transforms', 'SVG', 'Interactivity'],
-}).flatMap(([page, sections]) => sections.map((s) => (s.startsWith('#') ? [slug(s.slice(1)), `${page}--docs#${slug(s.slice(1))}`] : [slug(s), `${page}--docs`]))));
+  'foundations-icons-and-illustration': ['Iconography', 'Illustration style'],
+  'foundations-content-and-voice': ['Content and voice', 'Data formats'],
+  'foundations-accessibility': ['Who does what', 'States'],
+  'foundations-tokens-and-classes': ['Text', 'Backgrounds', 'Padding and margin', 'Borders and outlines', 'Effects', 'Layout', 'Flexbox and grid', 'Sizing', 'Filters', 'Tables', 'Transforms', 'SVG', 'Interactivity'],
+}).flatMap(([page, sections]) => sections.map((s) => {
+  const id = slug(s.replace(/^#/, ''));
+  // A section its page is named after is the page; any other one is a place on it.
+  return [id, page === `foundations-${id}` ? `${page}--docs` : `${page}--docs#${id}`];
+})));
+
+/** A part of a page that starts closed, under its own heading: the details, for who needs them. A link to it, or to
+ *  something in it, opens it. */
+export function Fold({ title, level = 2, slugify, children }: { title: string; level?: number; slugify?: Slugify; children: React.ReactNode }) {
+  const ref = React.useRef<HTMLDetailsElement>(null);
+  React.useEffect(() => {
+    const open = () => {
+      const id = window.location.hash.slice(1), el = id ? document.getElementById(id) : null;
+      if (!el || !ref.current?.contains(el) || ref.current.open) return;
+      ref.current.open = true;
+      el.scrollIntoView();
+    };
+    open();
+    window.addEventListener('hashchange', open);
+    return () => window.removeEventListener('hashchange', open);
+  }, []);
+  return <details ref={ref} className="sb-fold">
+    <summary><DocMarkdown slugify={slugify} plainHeadings>{`${'#'.repeat(level)} ${title}`}</DocMarkdown></summary>
+    <div className="sb-fold__body">{children}</div>
+  </details>;
+}
+
+// Markdown in pieces: each section named in `names`, at whatever level, apart from the text around it.
+function foldsIn(md: string, names: string[]): (string | { title: string; level: number; body: string })[] {
+  const out: (string | { title: string; level: number; body: string })[] = [];
+  let text: string[] = [], fold: { title: string; level: number; lines: string[] } | null = null, code = false;
+  const close = () => {
+    if (fold) out.push({ title: fold.title, level: fold.level, body: fold.lines.join('\n') });
+    else if (text.join('').trim()) out.push(text.join('\n'));
+    fold = null; text = [];
+  };
+  for (const line of md.split('\n')) {
+    if (line.startsWith('```')) code = !code;
+    const [, marks, title] = (!code && /^(#+) (.*)$/.exec(line)) || [];
+    if (marks && title) {
+      if (names.includes(title)) { close(); fold = { title, level: marks.length, lines: [] }; continue; }
+      if (fold && marks.length <= (fold as { level: number }).level) close();
+    }
+    (fold ? (fold as { lines: string[] }).lines : text).push(line);
+  }
+  close();
+  return out;
+}
+
+// A section's headings, each a level down.
+function demote(md: string): string {
+  let code = false;
+  return md.split('\n').map((line) => { if (line.startsWith('```')) code = !code; return !code && /^##+ /.test(line) ? `#${line}` : line; }).join('\n');
+}
 
 /** Sections of README.md and docs/foundations.md by their headings (## level), each with its subsections. */
 /** A section whose heading the page writes itself (reserve, such as its title) comes without that heading, so the page
  * doesn't say "Typography" twice, and its subsections step up a level under the title. */
-export function ReadmeSections({ headings, reserve }: { headings: string[]; /** Headings the page writes itself, such as its title: theirs keep the plain id. */ reserve?: string[] }) {
+export function ReadmeSections({ headings, reserve, fold, children }: { headings: string[]; /** Headings the page writes itself, such as its title: theirs keep the plain id. */ reserve?: string[];
+  /** The subsections that start closed, by heading; true closes each whole section, one level down, for a list of them. */ fold?: string[] | true;
+  /** What the page shows after the open part, before the first one that starts closed. */ children?: React.ReactNode }) {
+  const slugify = useSlugify(reserve);
   const parts = [ROOT, foundations].flatMap((md) => md.split(/\n(?=## )/));
   const md = headings.map((h) => {
     const part = parts.find((p) => p.startsWith(`## ${h}\n`));
     if (!part) return `> Missing README section: ${h}`;
+    if (fold === true) return demote(part);
     if (!reserve?.includes(h)) return part;
     // Its heading is the page's own title now, so its subsections step up a level (### to ##), outside code: a page
     // never skips from its title to an h3.
@@ -179,10 +230,16 @@ export function ReadmeSections({ headings, reserve }: { headings: string[]; /** 
       return !code && /^###+ /.test(line) ? line.slice(1) : line;
     }).join('\n');
   }).join('\n\n');
-  return <DocMarkdown reserve={reserve}>{relink(md.replace(/\]\(#([\w-]+)\)/g, (link, id: string) => {
+  const linked = relink(md.replace(/\]\(#([\w-]+)\)/g, (link, id: string) => {
     const page = SECTION_PAGE[id];
     return page && !headings.some((h) => slug(h) === id) ? `](?path=/docs/${page})` : link;
-  }))}</DocMarkdown>;
+  }));
+  const drawn = foldsIn(linked, fold === true ? headings : fold ?? []), first = drawn.findIndex((x) => typeof x !== 'string');
+  const draw = (x: (typeof drawn)[number], i: number) => (typeof x === 'string'
+    ? <DocMarkdown key={i} slugify={slugify}>{x}</DocMarkdown>
+    : <Fold key={i} title={x.title} level={x.level} slugify={slugify}><DocMarkdown slugify={slugify}>{x.body}</DocMarkdown></Fold>);
+  const at = first < 0 ? drawn.length : first;
+  return <>{drawn.slice(0, at).map(draw)}{children}{drawn.slice(at).map((x, i) => draw(x, at + i))}</>;
 }
 
 
@@ -292,9 +349,8 @@ export function ChartColors() {
 }
 
 /** The type scale: each type-* style rendered in its own family, size, line height and weight. */
-export function TypeScale() {
-  return <div data-token-sheet="type-scale">{T.type.groups.map((g) => <div key={g.name} style={{ marginBottom: 24 }}>
-    <h3>{g.name}</h3>{g.note && <p>{code(g.note)}</p>}
+export function TypeScale({ group }: { /** One group alone. */ group: 'Type roles' | 'Type scale' }) {
+  return <div data-token-sheet={group.toLowerCase().replace(' ', '-')}>{T.type.groups.filter((g) => g.name === group).map((g) => <div key={g.name} style={{ marginBottom: 24 }}>
     {/* The name beside its sample, or above it on a phone, where a 128px sample has the whole width to wrap in. */}
     {g.styles.map((s) => <div key={s.name} style={{ display: 'flex', flexWrap: 'wrap', gap: 16, alignItems: 'baseline', padding: '8px 0', borderBottom: '1px solid var(--separator)' }}>
       <div style={{ flex: '0 0 180px', fontSize: 12 }}><code>{s.name}</code><br />{s.fontSize} / {s.lineHeight} · {s.fontWeight}</div>
@@ -312,11 +368,11 @@ const materialIcons = (): Promise<IconData[]> => import('../src/material/icons')
 export function IconGallery() {
   const [q, setQ] = React.useState('');
   const [copied, setCopied] = React.useState('');
-  const [limit, setLimit] = React.useState(240);
+  const [limit, setLimit] = React.useState(64);
   const [all, setAll] = React.useState<IconData[] | null>(null);
   React.useEffect(() => { let live = true; void materialIcons().then((list) => { if (live) setAll(list); }); return () => { live = false; }; }, []);
   const term = q.trim().toLowerCase().replace(/\s+/g, '_');
-  React.useEffect(() => setLimit(240), [term]);
+  React.useEffect(() => setLimit(64), [term]);
   const copy = (text: string) => {
     try { navigator.clipboard.writeText(text); } catch { /* no clipboard: the text still shows */ }
     setCopied(text);
@@ -561,7 +617,7 @@ export function UpgradeGuide() {
     const intro = m.next && !m.entries.length
       ? `Not released yet. These props are deprecated now and go in ${m.version}.`
       : m.next
-      ? `Not released yet: these changes are waiting for the next major, so they may still change. [RFCs](https://github.com/dsgn-space/serupa-ds/tree/main/docs/rfcs) has the proposal.`
+      ? `Not released yet: these changes are waiting for the next major, so they may still change.`
       : m.date ? `Released ${m.date}.` : '';
     const run = mine.length
       ? `**Made for you:** \`npx serupa-migrate src --from ${prev}\` (add \`--write\` to change the files) makes ${mine.length === 1 ? 'this change' : 'these changes'}:\n\n${mine.map((t) => `- ${t.title}`).join('\n')}`
@@ -570,21 +626,27 @@ export function UpgradeGuide() {
       : m.next ? `- Nothing is removed yet. The old names still work in ${prev}.x and warn in development, so you can switch now, before the release.`
       : '- No entry of this release is marked breaking; [the Changelog](?path=/docs/changelog--docs) has what changed.';
     return <section key={m.version}>
-      <Markdown>{[`## ${m.version}${m.next ? ' (next)' : ''}`, intro, run, body].filter(Boolean).join('\n\n')}</Markdown>
+      <Markdown>{[`### ${m.version}${m.next ? ' (next)' : ''}`, intro, run, body].filter(Boolean).join('\n\n')}</Markdown>
     </section>;
   })}</>;
 }
 type Criterion = { id: string; name: string; level: string; conformance: string; remarks: string };
 const ACR = acr as { standard: string; product: string; reviewed: { version: string; date: string }; criteria: Criterion[] };
+// The partly met criteria in a line each; the report has the whole story. One with no line here shows its remarks.
+const PARTLY: Record<string, string> = {
+  '1.4.3': 'The white label on a filled button is under 4.5:1 in the bright brands, such as orange and sky. More contrast fixes it.',
+  '1.4.11': 'A form field’s edge at rest, and a bright brand’s fill on white, are softer than 3:1. More contrast fixes it.',
+  '2.2.2': 'Loading indicators and the blinking caret have no pause of their own. They stop when the wait ends.',
+};
 /** How many criteria each conformance level covers, from docs/acr.json (162). */
 export function ConformanceSummary() {
   const count = (c: string) => ACR.criteria.filter((x) => x.conformance === c).length;
   const partial = ACR.criteria.filter((x) => x.conformance === 'Partially Supports');
   const stale = ACR.reviewed.version.split('.')[0] !== pkg.version.split('.')[0];
   return <>
-    <p>Of the {ACR.criteria.length} {ACR.standard} criteria at levels A and AA, the components support {count('Supports')}, partly support {count('Partially Supports')}{count('Does Not Support') ? `, don't support ${count('Does Not Support')}` : ''}, and {count('Not Applicable')} are the app's alone (page titles, media, navigation across pages). Reviewed for version {ACR.reviewed.version} on {ACR.reviewed.date}.</p>
+    <p style={{ marginBlockStart: 16 }}>Of the {ACR.criteria.length} {ACR.standard} criteria at levels A and AA, the components support {count('Supports')}, partly support {count('Partially Supports')}{count('Does Not Support') ? `, don't support ${count('Does Not Support')}` : ''}, and {count('Not Applicable')} are the app's alone (page titles, media, navigation across pages). Reviewed for version {ACR.reviewed.version} on {ACR.reviewed.date}.</p>
     {stale && <p role="note"><strong>This review is for {ACR.reviewed.version.split('.')[0]}.x; the current version is {pkg.version}.</strong> A new major is reviewed before its report is updated.</p>}
-    {partial.length > 0 && <ul>{partial.map((x) => <li key={x.id}><strong>{x.id} {x.name}</strong>: {code(x.remarks)}</li>)}</ul>}
+    {partial.length > 0 && <ul>{partial.map((x) => <li key={x.id}><strong>{x.name} ({x.id})</strong>: {PARTLY[x.id] ?? code(x.remarks)}</li>)}</ul>}
   </>;
 }
 /* eslint-disable jsx-a11y-x/no-redundant-roles, jsx-a11y-x/no-interactive-element-to-noninteractive-role -- on a phone CSS draws this table as blocks (site.css), and a browser that then drops its table semantics gets them back from the roles */
