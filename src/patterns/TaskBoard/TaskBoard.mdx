@@ -32,10 +32,6 @@ A team's tasks in columns, one per stage: cards move between them and are saved 
 - **While the tasks load**, set `loading`: each column keeps its title with placeholder cards, named once ("Loading tasks"), and New task waits. **A load that fails says so**: set `loadFailed` and pass `onRetry`.
 - **A skip link** first, into main, as on every page.
 
-A column over its limit:
-
-A move that can't be saved. Move any card to try it:
-
 ## What stays your app's job
 
 - **Saving each move.** `onMove` gets the card and where it came from and went to: return its promise, and reject it when saving fails. Send moves in order, since a second move of the same card can start before the first is saved.

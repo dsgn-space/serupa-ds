@@ -37,10 +37,6 @@ One thing, here a project: where it sits, its name and details, its parts in tab
 - **A supporting pane**, such as the project's activity or its people, goes in `aside` with a title. It sits beside the tabs from 1024px and drops below them on a narrower screen, in reading order, so nothing scrolls sideways (1.4.10). It's a complementary landmark named by its title (1.3.1). Keep what people need to do the task in the tabs: the pane is for context.
 - **A skip link** first, into main, as on every page.
 
-A delete that fails, as `deleteFailed` starts it:
-
-With a supporting pane, the project's activity:
-
 ## What stays your app's job
 
 - **Storing the changes.** `onRename` gets a saved name or description, `onRemoveTask` a task once its Undo has passed, and `onDelete` the delete: return its promise, and the button shows it's busy until it settles. If it rejects, the dialog says the delete failed; put the reason in your own logs.

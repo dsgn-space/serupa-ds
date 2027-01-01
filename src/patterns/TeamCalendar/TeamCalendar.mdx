@@ -33,8 +33,6 @@ A team's events by month, week, day or as a list: add one from a form, open one 
 - **While the events load**, set `loading`: one placeholder, named "Loading events", and New event waits. **A load that fails says so**: set `loadFailed` and pass `onRetry`.
 - **A skip link** first, into main, as on every page.
 
-A move that can't be saved. Move any event to try it:
-
 ## What stays your app's job
 
 - **Saving.** `onAdd` gets the form (the day as "yyyy-mm-dd", times as "HH:mm"): return the new event's id, or a promise of it. `onMove` gets the event and its new times: return its promise. Reject either when saving fails. `onDelete` is called once Undo has passed.

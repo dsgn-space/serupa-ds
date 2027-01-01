@@ -36,8 +36,6 @@ Where an order is after it's placed: its stage as a sentence, the steps it goes 
 - **While the order loads**, set `loading`: one placeholder, named "Loading order". **A load that fails says so**: set `loadFailed` and pass `onRetry`.
 - **A skip link** first, into main, as on every page.
 
-An order that can still be canceled:
-
 ## What stays your app's job
 
 - **Canceling.** `onCancel` is called once the shopper confirms: return its promise, and reject it when the order can't be canceled. Without `onCancel` there's no button.

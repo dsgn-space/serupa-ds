@@ -144,7 +144,8 @@ function site() {
       const rel = path.relative(ROOT, file).split(path.sep).join('/');
       // Each story's export name, the story, and the doc comment above it (what Storybook shows under its name).
       const list = [...code.matchAll(/^export const (\w+)\b/gm)].map((m) => {
-        const before = code.slice(0, m.index).trimEnd();
+        // A plain // line between the comment and the story is for whoever edits it.
+        const before = code.slice(0, m.index).trimEnd().replace(/(?:\n[ \t]*\/\/.*)+$/, '').trimEnd();
         // Only a doc comment (/** … */) right above it: a plain /* … */ there is no description.
         const last = before.endsWith('*/') ? before.slice(before.lastIndexOf('/*')) : '';
         const doc = last.startsWith('/**') ? last : '';

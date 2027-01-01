@@ -35,8 +35,6 @@ One folder's files as a list people pick from: move or delete several at once, w
 - **An empty folder says so**, with what to do and Upload files. **While the files load**, set `loading`: the list is busy with placeholder rows, named once ("Loading files"). **A load that fails says so**: set `loadFailed` and pass `onRetry`.
 - **A skip link** first, into main, as on every page.
 
-With files picked:
-
 ## What stays your app's job
 
 - **Storing the changes.** `onDelete` gets the files once their Undo has passed. `onMove` gets the files and the folder, and `onRename` the file and its new name: return their promises, and reject them when saving fails.

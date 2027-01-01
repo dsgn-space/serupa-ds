@@ -161,6 +161,8 @@ for (const group of ['patterns', 'blocks']) {
       `<Canvas>: ${shown.join(', ') || 'none'}; the first story: ${stories[0]}; put <Examples title="Examples" includePrimary={false} /> above "## What each part is for"`);
     const bare = stories.slice(1).filter((s) => !new RegExp(`\\*/\\s*(?://[^\\n]*\\n\\s*)*export const ${s}: Story\\b`).test(source));
     t(`${group}/${name}: each example says what it shows`, !bare.length, `no doc comment above ${bare.join(', ')}`);
+    const caption = /^(?![-#*|>\s]).+:\n\n+(?=## |[A-Z])/m.exec(fs.readFileSync(file, 'utf8'));
+    t(`${group}/${name}: no caption is left over an example that isn't there`, !caption, `${caption?.[0].trim()}`);
     const wrongPackage = /change the imports to (?!`@diki-stwn\/serupa-ds`)\S+/i.exec(text);
     t(`${group}/${name}: "change the imports to" names the package`, !wrongPackage, `${wrongPackage?.[0]}: write \`@diki-stwn/serupa-ds\``);
     // "that's the Billing pattern" is a link the first time, so it can't name a page there isn't: the link check above

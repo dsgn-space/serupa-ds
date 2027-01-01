@@ -31,8 +31,6 @@ One-to-one conversations: the list beside the open one, each row named by the pe
 - **No conversations** says so. **While they load**, set `loading`: one placeholder, named "Loading conversations". **A load that fails says so**: set `loadFailed` and pass `onRetry`.
 - **A skip link** first, into main, as on every page.
 
-A message that can't be sent:
-
 ## What stays your app's job
 
 - **Sending.** `onSend` gets the conversation and the text: return its promise, and reject it when the message can't be sent. The message shows from the moment it's sent; once `conversations` holds your copy of it (`own`, the same text), that's the one shown.

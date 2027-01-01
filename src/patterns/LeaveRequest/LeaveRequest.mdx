@@ -35,8 +35,6 @@ Time off, asked for on a calendar: the working days counted, weekends and holida
 - **While the balance loads**, set `loading`: one placeholder, named "Loading leave". **A load that fails says so**: set `loadFailed` and pass `onRetry`.
 - **A skip link** first, into main, as on every page.
 
-A Friday and Saturday weekend, with nothing asked for yet:
-
 ## What stays your app's job
 
 - **Sending.** `onSubmit` gets the kind, the first and last day as "yyyy-mm-dd", the working days and the note: return its promise, and reject it when the request can't be sent.

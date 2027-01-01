@@ -37,8 +37,6 @@ One product in a shop: its pictures, its price, the choices to make (a color, a 
 - **While the product loads**, set `loading`: placeholders named once ("Loading product"). **A load that fails says so**: set `loadFailed` and pass `onRetry`.
 - **A skip link** first, into main, as on every page.
 
-An add that fails. Pick a color and a size, then Add to cart:
-
 ## What stays your app's job
 
 - **The cart.** `onAddToCart` gets the choice for each option and the quantity: return its promise, and reject it when adding fails. Pass the cart's count as `cartCount`.

@@ -33,8 +33,6 @@ What other people see of you: a photo, your name, a short bio, where you are and
 - **While the profile loads**, set `loading`: one placeholder, named "Loading profile". **A load that fails says so**: set `loadFailed` and pass `onRetry`.
 - **A skip link** first, into main, as on every page.
 
-A new profile, with no photo yet:
-
 ## What stays your app's job
 
 - **Saving.** `onSave` gets the profile and the new photo's file, or null: return its promise, and reject it when it can't be saved. Upload the photo there, and send its new address back as `profile.photo` next time.

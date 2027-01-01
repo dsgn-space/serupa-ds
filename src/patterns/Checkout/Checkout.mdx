@@ -42,7 +42,7 @@ The page where an order is paid for: a delivery address, a delivery speed, an op
 - **Focus on each new step's heading**, so a screen reader reads where it is (2.4.3). Placing the order is announced; a failure keeps the review and says nothing was charged.
 - **A skip link** first, into main, as on every page.
 
-When `onPlaceOrder` rejects, the review step stays with every answer, and says the order wasn't placed, that nothing was charged and what to try. `failed` starts it there, as this story does.
+When `onPlaceOrder` rejects, the review step stays with every answer, and says the order wasn't placed, that nothing was charged and what to try. `failed` starts it there.
 
 Once the order is placed, the confirmation says where the receipt went and what happens next (`placed` starts it there).
 
