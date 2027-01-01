@@ -98,7 +98,7 @@ export function crowd() {
   return p;
 }
 
-/** One for each design principle (docs/foundations/DesignPrinciples.mdx), in the same tones. */
+/** One for each design principle (site/src/About.tsx), in the same tones. */
 export const principles = {
   // An arrow in the middle of a target: one goal, and everything points at it.
   purpose() {

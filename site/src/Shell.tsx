@@ -48,7 +48,7 @@ function SiteLanguageMenu({ path }: { path: string }) {
 }
 
 // The site's own pages, after the docs' sections.
-const EXTRA: Array<[string, string]> = [['/showcase', 'Showcase'], ['/themes', 'Theme gallery'], ['/about', 'About']];
+const EXTRA: Array<[string, string]> = [['/showcase', 'Showcase'], ['/about', 'About']];
 
 function SectionNav({ section, path }: { section: NavSection; path: string }) {
   const nav = React.useRef<HTMLElement>(null);
@@ -177,7 +177,6 @@ export function Shell({ children, aside, english = false }: { children: React.Re
       <PageWords><footer className="site-footer">
         <p>{say('Serupa {version}, designed and built by Diki.', { version: __VERSION__ })}</p>
         <p className="flex flex-wrap gap-4">
-          <Link href="/about" tone="neutral" underline="hover">{say('The story')}</Link>
           <Link href="/changelog" tone="neutral" underline="hover">{say('Changelog')}</Link>
           <Link href="/accessibility-statement" tone="neutral" underline="hover">{say('Accessibility')}</Link>
           <Link href="/versioning-and-tools" tone="neutral" underline="hover">{say('Versioning')}</Link>

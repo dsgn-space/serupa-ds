@@ -15,6 +15,7 @@ import { createRequire } from 'node:module';
 import { ENGINE, PROJECT, PAGES, FOLDERS, browser, done, fail, inParallel, onlyComponents, openUrl, sitePageKey, read, report, tokens } from './lib.mjs';
 import { sitePages, storyIdPart } from '../site/pages.mjs';
 import { LANGUAGES, siteRoutes, siteSections } from '../site/head.mjs';
+import { REDIRECTS } from '../site/host.mjs';
 import { componentProps } from '../site/props.mjs';
 import { usedUtilities } from '../site/vite.config.mjs';
 import { components } from '../build/registry.mjs';
@@ -119,10 +120,9 @@ const pages = sitePages(PROJECT);
 // and none it no longer says; the words it gives the search are for pages there are.
 {
   const said = new Set(siteSections(PROJECT).flatMap((s) => [s.label, s.lead]).concat(pages.flatMap((p) => [p.section, p.group]),
-    ['Phone', 'Tablet', 'Desktop', 'Alpha', 'Beta', 'Deprecated', 'Showcase', 'Theme gallery', 'About'],
-    ['Contrast', 'Normal', 'More contrast', 'Density', 'Default', 'Compact', 'Roundness', 'Sharp', 'Round'],
+    ['Phone', 'Tablet', 'Desktop', 'Alpha', 'Beta', 'Deprecated', 'Showcase', 'About'],
     tokens().color.themes.filter((x) => x.id.endsWith('-light')).map((x) => x.name.replace(/ Light$/, '')),
-    siteRoutes(PROJECT).filter((r) => r.language === 'en' && ['/', '/themes', '/showcase'].includes(r.path)).map((r) => r.description)).filter(Boolean));
+    siteRoutes(PROJECT).filter((r) => r.language === 'en' && ['/', '/showcase'].includes(r.path)).map((r) => r.description)).filter(Boolean));
   for (const f of /** @type {string[]} */ (fs.readdirSync(path.join(PROJECT, 'site', 'src'), { recursive: true })).filter((f) => /\.tsx?$/.test(f))) {
     // Each phrase in a call of say(): one, or the two of a condition. A comparison's own text isn't said.
     for (const [, call] of read(`site/src/${f}`).matchAll(/\bsay\(((?:[^()']|'[^']*')*)/g)) {
@@ -211,6 +211,7 @@ for (const line of (fs.existsSync(path.join(out, '_headers')) ? fs.readFileSync(
 }
 const rewrites = (fs.existsSync(path.join(out, '_redirects')) ? fs.readFileSync(path.join(out, '_redirects'), 'utf8') : '').split('\n')
   .map((l) => l.trim().split(/\s+/)).filter((l) => l[2] === '200').map(([from, to]) => ({ match: glob(from), to }));
+const moved = new Map((fs.existsSync(path.join(out, '_redirects')) ? fs.readFileSync(path.join(out, '_redirects'), 'utf8') : '').split('\n').map((l) => l.trim().split(/\s+/)).filter((l) => l[2] === '301').map(([from, to]) => [from, to]));
 const isFile = (f) => f.startsWith(out) && fs.existsSync(f) && fs.statSync(f).isFile();
 // While true, the built files answer 404, as an old version's do once a new one is live, until the browser asks for a
 // page again (which, on the host, would be the new version's, naming its own files).
@@ -224,6 +225,7 @@ const server = http.createServer(async (req, res) => {
     fs.createReadStream(path.join(out, '404.html')).pipe(res);
     return;
   }
+  if (moved.has(at)) { res.writeHead(301, { location: moved.get(at) }); res.end(); return; }
   const rewrite = rewrites.find((r) => r.match.test(at));
   const asked = rewrite ? rewrite.to : at;
   const f = [path.join(out, asked), path.join(out, asked + '.html'), path.join(out, asked, 'index.html')].find(isFile);
@@ -251,6 +253,14 @@ const jumpy = routes.filter((r) => {
 t('each page asks for its text font first, so its lines do not move as the font comes', !jumpy.length, `not asked for by ${jumpy.slice(0, 8).join(', ')}`);
 t(`each of the ${routes.length} addresses has a page with its own title, description, canonical address and preview picture`, !headless.length,
   `missing or not its own for ${headless.slice(0, 8).join(', ')}`);
+// A page that is gone leads to the one that took its place, in every language, and never hides a page there is.
+{
+  const there = new Set(routes.map((r) => r.path));
+  const astray = [...moved].filter(([from, to]) => there.has(from) || !there.has(to)).map(([from, to]) => `${from} → ${to}`);
+  t(`the addresses of the ${Object.keys(REDIRECTS).length} pages that are gone lead to a page there is, in every language`, moved.size === Object.keys(REDIRECTS).length * LANGUAGES.length && !astray.length, astray.slice(0, 8).join(', ') || `${moved.size} rules in _redirects`);
+  const res = await fetch(base + '/id/themes');
+  t('/id/themes opens the showcase in Indonesian', res.status === 200 && new URL(res.url).pathname === '/id/showcase', `${res.status} ${res.url}`);
+}
 const sitemap = fs.existsSync(path.join(out, 'sitemap.xml')) ? fs.readFileSync(path.join(out, 'sitemap.xml'), 'utf8') : '';
 // A page still in English in another language's part of the site is left out: the English address is the one to find.
 const unmapped = routes.filter((r) => sitemap.includes(`<loc>${SITE_URL}${r.path}</loc>`) !== r.translated).map((r) => r.path);
@@ -274,8 +284,8 @@ const said = (text) => {
   return /hydrat|didn't match/i.test(first) ? [first, ...rest.filter((l) => /^\s*[+-] /.test(l)).slice(0, 8).map((l) => l.trim())].join(' ') : first;
 };
 const b = await browser();
-// The site's own pages, which no .mdx gives it: the story, the themes side by side and the patterns as screens.
-const OWN = ['/about', '/themes', '/showcase'];
+// The site's own pages, which no .mdx gives it: what Serupa is, and the patterns as screens.
+const OWN = ['/about', '/showcase'];
 const known = new Set(['/', ...pages.map((p) => p.path), ...['foundations', 'components', 'patterns', 'blocks', 'guides'].map((s) => '/' + s), ...OWN]);
 const workers = await Promise.all(Array.from({ length: PAGES }, async () => {
   const context = await b.newContext({ viewport: { width: 1280, height: 800 }, reducedMotion: 'reduce' });
@@ -551,9 +561,6 @@ await inParallel(opened, workers, async (p, w) => {
   t('a Storybook link to a page the site does not have says so', (await p.locator('h1').first().textContent()) === 'Page not found', await p.locator('h1').first().textContent());
 }
 
-// The Health page's numbers are in its HTML: they once came after the page, which then jumped down by a screen.
-t('/health: the numbers are drawn with the page', !/Loading the health numbers/.test(pageHtml({ path: '/health' })) && /<dd/.test(pageHtml({ path: '/health' })));
-
 // A component's own focus ring stays its own on the page. The site's ring for its scrolling regions once took over
 // CodeBlock's: drawn outside the code, which the block clips, it showed as one line along the top.
 {
@@ -684,8 +691,8 @@ t('/health: the numbers are drawn with the page', !/Loading the health numbers/.
   const beside = await page.locator('.site-side').getByRole('link', { name: 'DataGrid', exact: true }).waitFor({ timeout: 5000 }).then(() => '', (e) => String(e.message).split('\n')[0]);
   t('widened, the page has its section\'s list beside it', !beside, beside);
   // The site's own pages load when someone goes to one.
-  const story = await page.locator('.site-footer').getByRole('link', { name: 'The story' }).click({ timeout: 5000 }).then(() => page.waitForFunction(() => /story/i.test(document.querySelector('main h1')?.textContent ?? ''), null, { timeout: 10000 })).then(() => '', (e) => String(e.message).split('\n')[0]);
-  t('a link from a docs page opens the story', !story && !errors.length, story || errors.join('; '));
+  const showcase = await page.locator('.srp-navbar').getByRole('link', { name: 'Showcase' }).click({ timeout: 5000 }).then(() => page.waitForFunction(() => /whole screens/i.test(document.querySelector('main h1')?.textContent ?? ''), null, { timeout: 10000 })).then(() => '', (e) => String(e.message).split('\n')[0]);
+  t('a link from a docs page opens the showcase', !showcase && !errors.length, showcase || errors.join('; '));
   await context.close();
 }
 
@@ -1031,7 +1038,7 @@ for (const [id, section, note, query, found] of [['id', 'Komponen', 'belum diter
   t(`/${id}/about: a large English title keeps English line spacing`, title < 1.2, `its lines are ${title} times its size apart`);
   t(`/${id}/components/datepicker: its links stay in the language`, !doc.out.length, [...new Set(doc.out)].slice(0, 6).join(', '));
   await page.setViewportSize({ width: 320, height: 640 });
-  for (const at of ['', '/components', '/showcase', '/themes', '/components/datepicker']) {
+  for (const at of ['', '/components', '/showcase', '/components/datepicker']) {
     await openUrl(page, `${base}/${id}${at}`); await ready(page, at.includes('datepicker'));
     await page.waitForTimeout(300);
     const wide = await page.evaluate(() => document.documentElement.scrollWidth - document.documentElement.clientWidth);
@@ -1083,8 +1090,8 @@ for (const [id, section, note, query, found] of [['id', 'Komponen', 'belum diter
   await openUrl(page, base + '/ja/components'); await ready(page, false);
   t('an address with a language stays in it', at() === '/ja/components', at());
   const english = await pick('English (US)', '/components');
-  await openUrl(page, base + '/themes'); await ready(page, false);
-  t('English picked again is kept too', !english && at() === '/themes', english || at());
+  await openUrl(page, base + '/showcase'); await ready(page, false);
+  t('English picked again is kept too', !english && at() === '/showcase', english || at());
   t("the top bar's links are in sight on a 1280px laptop", await page.locator('.srp-navbar__nav a').last().isVisible());
   await page.setViewportSize({ width: 320, height: 640 });
   for (const path of ['/', '/ar']) {
@@ -1133,11 +1140,26 @@ for (const [id, section, note, query, found] of [['id', 'Komponen', 'belum diter
     const lost = seen.links.filter((h) => h.startsWith('/') && !known.has(h.split('#')[0].replace(/\/$/, '') || '/'));
     t(`${at}: every link to another page of the site leads to one`, !lost.length, `no page for ${lost.slice(0, 8).join(', ')}`);
   }
-  // The themes page is the themes at once, whatever the site's own theme is.
-  await openUrl(w.page, base + '/themes'); await ready(w.page, false);
-  const shown = await w.page.evaluate(() => [...document.querySelectorAll('.site-theme')].map((x) => `${x.getAttribute('data-brand')}-${x.getAttribute('data-mode')}`));
-  const all = tokens().color.themes.map((x) => x.id);
-  t('/themes shows every theme in tokens.json', all.every((id) => shown.includes(id)) && shown.length === all.length, `it shows ${shown.join(', ') || 'none'}`);
+  // The showcase's theme settings are the front page's: one picked there is still on here, one picked here reaches the
+  // framed screen, and the attributes to copy say what is on.
+  {
+    const fresh = await b.newContext({ viewport: { width: 1280, height: 900 }, reducedMotion: 'reduce' });
+    const page = await fresh.newPage();
+    await openUrl(page, base + '/'); await ready(page, false);
+    await page.getByRole('group', { name: 'Density' }).getByRole('button', { name: 'Compact' }).click();
+    await openUrl(page, base + '/showcase'); await ready(page, false);
+    const choose = (group, name) => page.getByRole('radiogroup', { name: group }).getByText(name, { exact: true }).click();
+    await choose('Roundness', 'Round'); await choose('Contrast', 'High contrast'); await choose('Light and dark', 'Dark');
+    await page.getByLabel('Brand', { exact: true }).selectOption('violet');
+    const frame = page.locator('iframe.site-screen__page').contentFrame();
+    await frame.locator('[data-site-frame] > *').first().waitFor({ timeout: 30000 }).catch(() => {});
+    const want = { density: 'compact', radius: 'round', contrast: 'more', theme: 'violet-dark' };
+    const on = async () => JSON.stringify(await frame.locator('html').evaluate((e) => ({ density: e.dataset.density, radius: e.dataset.radius, contrast: e.dataset.contrast, theme: e.dataset.theme })));
+    let got = await on();
+    for (let n = 0; n < 20 && got !== JSON.stringify(want); n++) { await page.waitForTimeout(100); got = await on(); }
+    t("/showcase: the front page's density and the theme picked here reach the screen", got === JSON.stringify(want), got);
+    await fresh.close();
+  }
   // A story's own page that names no story says so, rather than staying blank.
   const none = await openUrl(w.page, base + '/frame/patterns-nothing--default') || await ready(w.page, false);
   t('/frame/… with no such story says there is none', !none, none);
@@ -1359,19 +1381,6 @@ for (const at of FRAME) {
   t(`${at} hydrates on a 320px phone with no error`, !w.errors.length, w.errors.slice(0, 3).join(' | '));
   const wide = await w.page.evaluate(() => document.documentElement.scrollWidth - document.documentElement.clientWidth);
   t(`${at} doesn't scroll sideways at 320px`, wide <= 0, `the page is ${wide}px wider than the screen: ${wide > 0 ? await w.page.evaluate(STICKS_OUT) : ''}`);
-}
-
-// The measured focus rings name a component's own rules: a plain Checkbox's row doesn't take the card variant's
-// (.srp-checkbox--card … { outline: none }) as its own.
-{
-  const at = '/foundations/measured';
-  const failed = await openUrl(w.page, base + at) || await ready(w.page, true);
-  const ring = failed ? '' : await w.page.waitForFunction(() => {
-    const row = [...document.querySelectorAll('tr')].find((r) => r.cells[0]?.textContent === 'Checkbox');
-    const text = row?.cells[6]?.textContent ?? '…';
-    return text !== '…' && text;
-  }, null, { timeout: 30000 }).then((h) => h.jsonValue(), (e) => String(e.message).split('\n')[0]);
-  t(`${at}: a Checkbox's focus ring is its own, not its card variant's`, !failed && /ring tokens/.test(ring) && !/none/.test(ring), failed || ring);
 }
 
 for (const x of workers) await x.context.close();

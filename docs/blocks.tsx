@@ -144,8 +144,7 @@ const slug = (heading: string) => heading.toLowerCase().replace(/[^\w\s-]/g, '')
  * `#id`; on a page that doesn't have that section, the link goes to the page that does. A `###` subsection a link
  * names (listed after a "#") keeps its #id, so the link lands on it. */
 const SECTION_PAGE: Record<string, string> = Object.fromEntries(Object.entries({
-  'foundations-colors': ['Color families', 'Naming', 'Using the shades'],
-  'foundations-contrast-matrix': ['Contrast'],
+  'foundations-colors': ['Color families', 'Naming', 'Using the shades', 'Contrast'],
   'foundations-themes': ['Themes', 'Alias tokens'],
   'foundations-typography': ['Typography'],
   'foundations-icons': ['Iconography'],
@@ -157,7 +156,6 @@ const SECTION_PAGE: Record<string, string> = Object.fromEntries(Object.entries({
   'foundations-motion': ['Motion'],
   'foundations-content-and-voice': ['Content and voice'],
   'foundations-data-formats': ['Data formats'],
-  'foundations-ethical-design': ['Ethical design'],
   'foundations-accessibility': ['Accessibility standard', 'States'],
   'foundations-utility-classes': ['Backgrounds', 'Layout', 'Flexbox and grid', 'Filters', 'Tables', 'Transforms', 'SVG', 'Interactivity'],
 }).flatMap(([page, sections]) => sections.map((s) => (s.startsWith('#') ? [slug(s.slice(1)), `${page}--docs#${slug(s.slice(1))}`] : [slug(s), `${page}--docs`]))));

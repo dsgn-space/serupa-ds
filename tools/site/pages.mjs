@@ -10,6 +10,9 @@ import path from 'node:path';
 
 const ROOT = path.resolve(import.meta.dirname, '..', '..');
 
+/** A page for working on Serupa, not with it, says so in an MDX comment and stays in Storybook: `{/* storybook only *\/}`. */
+const STORYBOOK_ONLY = /\{\/\*\s*storybook only\s*\*\/\}/;
+
 /** Storybook's id for a title or a story's export name: lowercase, with a hyphen for each run of anything else. */
 export const storybookId = (text) => text.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
 /** A story's id part from its export name, as Storybook makes it (AsLink → as-link). */
@@ -70,6 +73,7 @@ export function sitePages(root = ROOT) {
   for (const abs of files) {
     const file = path.relative(root, abs).split(path.sep).join('/');
     const mdx = fs.readFileSync(abs, 'utf8');
+    if (STORYBOOK_ONLY.test(mdx)) continue;
     const meta = /<Meta\s+([^>]*?)\s*\/>/.exec(mdx)?.[1];
     if (meta == null) throw new Error(`${file}: no <Meta … />, so it has no title`);
     let title = /title="([^"]+)"/.exec(meta)?.[1];

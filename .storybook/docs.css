@@ -107,7 +107,7 @@ html, body { background-color: var(--bg); }
    light-theme blue, 3.1:1 on a dark page. */
 [data-theme$="-dark"] a.sbdocs-a:not(.docs-story *) { color: var(--fg-accent) !important; }
 
-/* A docs block that scrolls sideways (the contrast matrix) is in the tab order so a keyboard can scroll it: show where focus is. */
+/* A docs block that scrolls sideways (the token explorer) is in the tab order so a keyboard can scroll it: show where focus is. */
 .sbdocs [role="region"][tabindex="0"]:not([class*="srp-"]):focus-visible { outline: 2px solid var(--srp-focus-ring, var(--fg-accent)); outline-offset: 2px; }
 /* A token table or swatch grid wider than the page scrolls in its own box (Wide in docs/blocks.tsx), not the page.
    The box always scrolls in CSS: when only the script turned it on, a page that hydrated late in WebKit was 282px
@@ -126,7 +126,7 @@ html, body { background-color: var(--bg); }
    less padding. A wide screen keeps the tables as they were: breaking anywhere would narrow their columns there too. */
 @media (max-width: 639.98px) {
   .sbdocs-content :not(pre) > code:not([role="region"] *) { white-space: normal; overflow-wrap: anywhere; }
-  /* Not a table that scrolls in its own frame (the contrast matrix, the token explorer): there a cell keeps its words. */
+  /* Not a table that scrolls in its own frame (the token explorer): there a cell keeps its words. */
   .sbdocs-content :is(td, th):not([role="region"] *) { overflow-wrap: anywhere; }
   .docblock-argstable :is(th, td):nth-child(4) { display: none; }
   .docblock-argstable :is(th, td) { padding-inline: 8px !important; }

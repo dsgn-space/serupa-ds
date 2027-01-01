@@ -43,8 +43,8 @@ export const pageAt = (path: string): Page | undefined => byPath.get(path);
 export const pageForStorybook = (id: string): Page | undefined => byId.get(id)
   // A link written without the component's group ("components-stepper") still finds it by name.
   ?? pages.find((p) => p.section === 'Components' && `components-${p.name.toLowerCase().replace(/[^a-z0-9]+/g, '')}` === id);
-// The site's own pages, whose names a docs page may share (Foundations' Themes and /themes).
-const OWN_NAMES = ['The story', 'Theme gallery', 'Showcase'];
+// The site's own pages, whose names a docs page may share.
+const OWN_NAMES = ['Showcase', 'About'];
 /** A docs page's title: with its section too when another page has its name, as tools/site/head.mjs pageTitle gives it. */
 export const titleOf = (page: Page): string => (page.section !== page.name && (OWN_NAMES.includes(page.name) || pages.some((q) => q !== page && q.name === page.name))
   ? `${page.name} · ${page.section} · Serupa` : `${page.name} · Serupa`);
@@ -68,8 +68,8 @@ export const loadProps = (component: string): Promise<ComponentDoc[]> => {
 const az = (a: Page, b: Page) => a.name.localeCompare(b.name, 'en', { sensitivity: 'base' });
 const inSection = (section: string) => pages.filter((p) => p.section === section);
 // The reading order Storybook's sidebar gives the Foundations pages (.storybook/preview.tsx); the rest follow A to Z.
-const FOUNDATIONS = ['Design principles', 'Colors', 'Themes', 'Theme playground', 'Typography', 'Spacing', 'Layout', 'Corner radius', 'Effects and borders', 'Elevation and layers', 'Motion',
-  'Content and voice', 'Data formats', 'Ethical design', 'Accessibility', 'Utility classes', 'Icons', 'Illustration'];
+const FOUNDATIONS = ['Colors', 'Themes', 'Typography', 'Spacing', 'Layout', 'Corner radius', 'Effects and borders', 'Elevation and layers', 'Motion',
+  'Content and voice', 'Data formats', 'Accessibility', 'Utility classes', 'Icons', 'Illustration'];
 const ordered = (list: Page[], order: string[]) => [...list].sort((a, b) => {
   const i = order.indexOf(a.name), j = order.indexOf(b.name);
   return (i < 0 ? order.length : i) - (j < 0 ? order.length : j) || az(a, b);
@@ -89,7 +89,7 @@ export interface NavSection {
 
 // The Guides that build an app come first, in the order to read them (.storybook/main.ts); the rest follow A to Z.
 const GUIDES = ['Choose a component', 'Build a page', 'Build a form', 'Forms', 'Customizing components'];
-const START = ['Introduction', 'Getting started', 'Versioning and tools', 'Upgrading', 'Changelog', 'Accessibility statement', 'Health'];
+const START = ['Introduction', 'Getting started', 'Versioning and tools', 'Upgrading', 'Changelog', 'Accessibility statement'];
 const components = inSection('Components');
 // The sections' names, addresses and leads are in sections.json, which the build reads too for each index page's
 // description (tools/site/head.mjs).

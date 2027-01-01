@@ -1,4 +1,4 @@
-// What the Illustration page (docs/foundations/Illustration.mdx) and the Design principles page draw: the pictures
+// What the Illustration page (docs/foundations/Illustration.mdx) and the site's About page draw: the pictures
 // themselves, from the same files the components, patterns and stories take them from.
 import * as React from 'react';
 import { Illustration, type IllustrationName } from '../src/components/Illustration/Illustration';
