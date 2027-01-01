@@ -136,7 +136,7 @@ Each is an optional override: set it on the page, a container or one combobox. T
 | `--combobox-listbox-bg` | `bg-raised` | The list's background. |
 | `--combobox-listbox-border` | `separator` | The list's outline. |
 | `--combobox-option-color` | `fg` | An option's label. |
-| `--combobox-option-bg-active` | `fill-secondary` | The highlighted option (hover or arrow keys). Its second line turns to `fg` on it. |
+| `--combobox-option-bg-active` | `fill-secondary` | The highlighted option (hover or arrow keys). |
 | `--combobox-option-bg-pressed` | `fill` | An option while it's held down, one step past option-bg-active, as a Menu item is. |
 | `--combobox-option-indicator` | `fg` | The 2px bar at the highlighted item's start: none by default (the gray fill marks it), `fg` with more contrast. |
 | `--combobox-description-color` | `fg-secondary` | An option's second line, the group headings, and the empty and loading messages. |

@@ -271,6 +271,7 @@ export const labels: SerupaLabels = {
   showPassword: 'Visa lösenord',
   capsLockOn: 'Caps Lock är på',
   country: 'Land',
+  search: 'Sök',
   progressComplete: (name) => (name ? name + ': klart' : 'Klart'),
   ratingStars: (value, formatted = n(value)) => formatted + (value === 1 ? ' stjärna' : ' stjärnor'),
   ratingValue: (value, max, formatted = n(value), formattedMax = n(max)) => formatted + ' av ' + formattedMax,

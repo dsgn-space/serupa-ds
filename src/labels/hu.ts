@@ -273,6 +273,7 @@ export const labels: SerupaLabels = {
   showPassword: 'Jelszó megjelenítése',
   capsLockOn: 'A Caps Lock be van kapcsolva',
   country: 'Ország',
+  search: 'Keresés',
   progressComplete: (name) => (name ? name + ': kész' : 'Kész'),
   ratingStars: (value, formatted = n(value)) => formatted + ' csillag',
   ratingValue: (value, max, formatted = n(value), formattedMax = n(max)) => formatted + '/' + formattedMax,

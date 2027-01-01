@@ -87,7 +87,7 @@ export function Home() {
       </div>
     </Box>
 
-    <Box name="language" title={say('Language')} text={say('Words, dates and reading direction change together. {count} languages are included.', { count: languages().length })} field={{ brand: 'rose', seed: 4 }}
+    <Box name="language" title={say('Language')} text={say('Words, dates and reading direction change together. {count} languages are included.', { count: languages().length })} field={{ brand: 'rose', seed: 4 }} controlFirst
       control={<Choices label={say('Language')} value={language} onChange={(id) => speak(id, settings)} options={siteLanguages.map(({ id, name }) => ({ value: id, lang: id, label: name }))} />}>
       <div className="site-world">
         <Hello language={language} brand={brand} />

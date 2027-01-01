@@ -75,7 +75,7 @@
       "option-bg-active": {
         "$type": "color",
         "$value": "{color.fill-secondary}",
-        "$description": "The highlighted option (hover or arrow keys). Its second line turns to `fg` on it.",
+        "$description": "The highlighted option (hover or arrow keys).",
         "$extensions": {
           "com.serupa": {
             "cssVar": "--combobox-option-bg-active"

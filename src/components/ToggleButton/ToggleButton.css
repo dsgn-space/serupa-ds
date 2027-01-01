@@ -1,6 +1,6 @@
 /* ---------------------------------------------------------------
    ToggleButton: an outline or ghost Button; pressed (aria-pressed="true"), it's primary-subtle with primary
-   text and, for outline, a primary border. Hover lays the tint on once more. On and disabled, it's drawn in
+   text and, for outline, a primary border. On, it looks the same under the pointer. On and disabled, it's drawn in
    neutrals: the gray fill every disabled control has, with muted text and, for outline, the control border. Off and
    disabled, it has no fill, so on and off still read apart.
    --------------------------------------------------------------- */
@@ -8,10 +8,11 @@
 @property --srp-hover { syntax: '<number>'; inherits: false; initial-value: 0; }
 /* A flip is instant: the fill, the words and the border change in one frame, so a click never fades between the two
    looks. Only the pointer's tint fades, and what fades is how much of it shows (--srp-hover, 0 to 1), not its color.
-   Held down, a toggle keeps the look it has, since a third color between on and off reads as a flicker. */
+   Held down, a toggle keeps the look it has, since a third color between on and off reads as a flicker.
+   On, it takes no tint either: the pointer is still over a toggle just clicked, and a darker fill there reads as held. */
 .srp-toggle-button { --srp-toggle-bg: var(--button-ghost-bg, transparent); --srp-toggle-tint: var(--button-ghost-bg-hover, var(--fill-secondary)); }
 .srp-toggle-button.srp-btn--outline { --srp-toggle-bg: var(--button-outline-bg, var(--fill-quaternary)); --srp-toggle-tint: var(--button-outline-bg-hover, var(--fill-secondary)); }
-.srp-toggle-button.srp-toggle-button.srp-toggle-button:where([aria-pressed="true"]) { --srp-toggle-bg: var(--toggle-button-bg-pressed, var(--accent-subtle)); --srp-toggle-tint: var(--toggle-button-bg-pressed, var(--accent-subtle)); color: var(--toggle-button-text-pressed, var(--fg-accent)); }
+.srp-toggle-button.srp-toggle-button.srp-toggle-button:where([aria-pressed="true"]) { --srp-toggle-bg: var(--toggle-button-bg-pressed, var(--accent-subtle)); --srp-toggle-tint: transparent; color: var(--toggle-button-text-pressed, var(--fg-accent)); }
 .srp-toggle-button.srp-toggle-button.srp-toggle-button:not(:disabled, [aria-disabled="true"]) {
   --srp-toggle-layer: color-mix(in srgb, var(--srp-toggle-tint) calc(var(--srp-hover) * 100%), transparent);
   background: linear-gradient(var(--srp-toggle-layer), var(--srp-toggle-layer)), var(--srp-toggle-bg);

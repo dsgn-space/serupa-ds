@@ -52,6 +52,16 @@
           }
         }
       },
+      "caret": {
+        "$type": "color",
+        "$value": "{color.fg-accent}",
+        "$description": "The caret line in the empty box that's next, the color of every field's caret.",
+        "$extensions": {
+          "com.serupa": {
+            "cssVar": "--pin-input-caret"
+          }
+        }
+      },
       "invalid": {
         "$type": "color",
         "$value": "{color.danger}",

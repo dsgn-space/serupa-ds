@@ -645,7 +645,7 @@ describe('Menu', () => {
     await expect.poll(() => document.activeElement).toBe(menuOf('eb'));
   });
 
-  test('MenuCheckboxItem: role menuitemcheckbox with aria-checked and a check before the label while on; choosing flips it, tells onCheckedChange and closes the menu; ↓ reaches it; the state is the parent\'s (checked), so one the parent doesn\'t change stays', async () => {
+  test('MenuCheckboxItem: role menuitemcheckbox with aria-checked and a check after the label while on; choosing flips it, tells onCheckedChange and closes the menu; ↓ reaches it; the state is the parent\'s (checked), so one the parent doesn\'t change stays', async () => {
     const asks: boolean[] = [];
     function View() {
       const [grid, setGrid] = React.useState(false), [rulers, setRulers] = React.useState(true);
@@ -1085,12 +1085,28 @@ describe('Menu inside a shadow root (GR60)', () => {
   });
 });
 
+describe('Menu: the check', () => {
+  test('a checkable item\'s check is at the end of the row in the brand color, after its shortcut; shortcuts line up with those of items without one', async () => {
+    await render(<Menu defaultOpen trigger={<Button>View</Button>}>
+      <MenuItem shortcut="⌘N">New</MenuItem>
+      <MenuCheckboxItem checked shortcut="⌘R">Rulers</MenuCheckboxItem>
+      <MenuCheckboxItem checked={false}>Grid</MenuCheckboxItem>
+    </Menu>);
+    const [plain, on, off] = [...openMenu()!.querySelectorAll<HTMLElement>('[role^="menuitem"]')], r = (e: Element) => e.getBoundingClientRect();
+    const check = on!.querySelector('[data-icon="check"]')!;
+    expect(getComputedStyle(check).color).toBe(color('var(--fg-accent)'));
+    expect([r(on!).right - r(check).right, r(off!).right - r(off!.querySelector('[data-icon="check"]')!).right].map(Math.round)).toEqual([8, 8]);
+    expect(r(on!.querySelector('kbd')!).right).toBeLessThan(r(check).left);
+    expect(Math.round(r(plain!.querySelector('kbd')!).right)).toBe(Math.round(r(on!.querySelector('kbd')!).right));
+  });
+});
+
 describe('Menu labels line up', () => {
   // where each label's text starts: the first letter of every item, and of each group's heading (found by the group's name)
   const textLeft = (l: Element) => { const w = document.createTreeWalker(l, NodeFilter.SHOW_TEXT, (n) => n.textContent!.trim() ? NodeFilter.FILTER_ACCEPT : NodeFilter.FILTER_SKIP).nextNode()!; const r = document.createRange(); r.selectNodeContents(w); return Math.round(r.getBoundingClientRect().left); };
   const lefts = (m: Element) => [...m.querySelectorAll<HTMLElement>(':scope > [role^="menuitem"], :scope > [role="group"], :scope > [role="group"] > [role^="menuitem"]')]
     .map((l) => textLeft(l.getAttribute('role') === 'group' ? document.getElementById(l.getAttribute('aria-labelledby')!)! : l));
-  test('items without an icon or a check keep their space, so every label (and group heading) starts in one column; a menu with neither keeps its plain inset; a submenu works out its own', async () => {
+  test('items without an icon keep its space, so every label (and group heading) starts in one column; a menu with neither keeps its plain inset; a submenu works out its own', async () => {
     await render(<div>
       <Menu defaultOpen trigger={<Button>Mixed</Button>}>
         <MenuItem icon="content_copy">Copy</MenuItem>
@@ -1102,8 +1118,8 @@ describe('Menu labels line up', () => {
     const m = openMenu()!;
     const all = lefts(m);
     expect(all).toEqual(Array(7).fill(all[0]));
-    // The label column is past both an icon and a check, each 16px with the 8px gap, after the 8px inset.
-    expect(all[0]! - Math.round(m.querySelector<HTMLElement>('[role="menuitem"]')!.getBoundingClientRect().left)).toBe(8 + 24 + 24);
+    // The label column is past an icon, 16px with the 8px gap, after the 8px inset. Checks are at the end, so they take no room there.
+    expect(all[0]! - Math.round(m.querySelector<HTMLElement>('[role="menuitem"]')!.getBoundingClientRect().left)).toBe(8 + 24);
     // The submenu has no icons or checks: its labels sit at the plain inset.
     await userEvent.keyboard('{End}{ArrowRight}');
     const sub = [...document.querySelectorAll<HTMLElement>('[role="menu"]')].find((x) => x !== m && !x.hidden)!;

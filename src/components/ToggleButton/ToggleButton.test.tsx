@@ -59,7 +59,8 @@ describe('ToggleButton', () => {
       el(id).removeAttribute('data-pressed');
       await userEvent.hover(el(id)); await settled();
       const hovered = fillOf(el(id));
-      expect(hovered, `${id} hovered`).not.toBe(rest);
+      // On, the pointer adds nothing: a toggle just clicked is still under it, and a darker fill there reads as held.
+      if (pressed(id) === 'true') expect(hovered, `${id} hovered`).toBe(rest); else expect(hovered, `${id} hovered`).not.toBe(rest);
       expect(await press(el(id), async () => { await settled(); return fillOf(el(id)); }), `${id} held`).toBe(hovered);
     }
   });

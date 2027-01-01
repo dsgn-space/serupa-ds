@@ -75,10 +75,20 @@
       "option-color": {
         "$type": "color",
         "$value": "{color.fg}",
-        "$description": "A country's name, the search text, and the calling code of the highlighted country.",
+        "$description": "A country's name and the search text.",
         "$extensions": {
           "com.serupa": {
             "cssVar": "--phone-input-option-color"
+          }
+        }
+      },
+      "check": {
+        "$type": "color",
+        "$value": "{color.fg-accent}",
+        "$description": "The chosen country's check (3:1 on the list).",
+        "$extensions": {
+          "com.serupa": {
+            "cssVar": "--phone-input-check"
           }
         }
       },

@@ -25,7 +25,7 @@
       "option-color": {
         "$type": "color",
         "$value": "{color.fg}",
-        "$description": "An option's label, and its second line while it's highlighted.",
+        "$description": "An option's label.",
         "$extensions": {
           "com.serupa": {
             "cssVar": "--mention-input-option-color"

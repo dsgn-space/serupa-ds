@@ -127,6 +127,8 @@ Every Input prop works but `type`, `actions`, `showCount`, `prefix`, `suffix`, `
 The box and the number use Input's tokens. These style the country part; each is an optional override. The list lives in `src/components/PhoneInput/phone-input.tokens.json` (also in `design-tokens/components/`).
 
 <!-- token-table:start (made from phone-input.tokens.json by npm run tokens: edit the descriptions there) -->
+**Colors**
+
 | Token | Default | Use |
 | --- | --- | --- |
 | `--phone-input-dial` | `fg` | The calling code (4.5:1 on the field). |
@@ -136,17 +138,43 @@ The box and the number use Input's tokens. These style the country part; each is
 | `--phone-input-bg-pressed` | `fill` | The country picker's background while it's held down, one step past hover. |
 | `--phone-input-listbox-bg` | `bg-raised` | The country list's background. |
 | `--phone-input-listbox-border` | `separator` | The country list's outline, and the line under its search field. |
-| `--phone-input-option-color` | `fg` | A country's name, the search text, and the calling code of the highlighted country. |
+| `--phone-input-option-color` | `fg` | A country's name and the search text. |
+| `--phone-input-check` | `fg-accent` | The chosen country's check (3:1 on the list). |
 | `--phone-input-option-bg-active` | `fill-secondary` | The highlighted country (hover or arrow keys). |
 | `--phone-input-option-bg-pressed` | `fill` | An option while it's held down, one step past option-bg-active, as a Combobox option is. |
 | `--phone-input-option-indicator` | `fg` | The 2px bar at the highlighted country's start: none by default (the gray fill marks it), `fg` with more contrast. |
 | `--phone-input-muted` | `fg-secondary` | A country's calling code in the list, the search icon and the no-match message. |
 | `--phone-input-focus-ring` | `fg-accent` | The box's focus ring while the country button has keyboard focus (the field's own is Input's). |
 | `--phone-input-option-bg-selected` | `accent-subtle` | The chosen option's background, beside its check. Highlighted, it's laid on once more, and held down twice more. |
+
+**Spacing**
+
+| Token | Default | Use |
+| --- | --- | --- |
 | `--phone-input-gap` | `spacing-1` | Space around the chevron (4px). |
 | `--phone-input-offset` | `spacing-1` | The gap between the box and the country list (4px). |
+
+**Shadow**
+
+| Token | Default | Use |
+| --- | --- | --- |
 | `--phone-input-listbox-shadow` | `elevation-overlay` | The country list's shadow. |
+
+**Radius**
+
+| Token | Default | Use |
+| --- | --- | --- |
 | `--phone-input-listbox-radius` | `radius-surface` | The country list's corners (8px). |
+
+**Sizing**
+
+| Token | Default | Use |
+| --- | --- | --- |
 | `--phone-input-listbox-max-height` | `spacing-80` | The country list's height, search field included, before it scrolls (320px). |
+
+**Layout**
+
+| Token | Default | Use |
+| --- | --- | --- |
 | `--phone-input-z-index` | `z-popover` | The country list's stacking order, where the top layer isn't available. |
 <!-- token-table:end -->

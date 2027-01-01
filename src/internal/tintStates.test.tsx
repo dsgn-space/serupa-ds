@@ -21,7 +21,6 @@ import { Table, TableBody, TableCell, TableRow } from '../components/Table/Table
 import { TagGroup } from '../components/TagGroup/TagGroup';
 import { TimePicker } from '../components/TimePicker/TimePicker';
 import { TimeZonePicker } from '../components/TimeZonePicker/TimeZonePicker';
-import { ToggleButton } from '../components/ToggleButton/ToggleButton';
 import { TreeView } from '../components/TreeView/TreeView';
 
 // Rounded alike: a color the page mixes is computed in color(srgb …), to more digits.
@@ -40,7 +39,6 @@ const CHOSEN: Record<string, { ui: React.ReactElement; at: string; on?: string; 
   'Calendar preset': { ui: <Calendar aria-label="Day" presets defaultValue={new Date()} />, at: '.srp-calendar__preset[aria-pressed="true"]', held: 2 },   // a held shortcut keeps the fill it has
   'Checkbox card': { ui: <CheckboxGroup name="c" variant="card" aria-label="Extras" defaultValue={['a']}><Checkbox value="a">Wrap</Checkbox></CheckboxGroup>, at: '.srp-checkbox--card' },
   'Radio card': { ui: <RadioGroup name="r" variant="card" aria-label="Plan" defaultValue="a"><Radio value="a">Basic</Radio></RadioGroup>, at: '.srp-radio--card' },
-  ToggleButton: { ui: <ToggleButton defaultPressed>Bold</ToggleButton>, at: '.srp-toggle-button', held: 2 },   // no held fill: it turns off at once
 };
 const LISTS: Record<string, { ui: React.ReactElement; field: string }> = {
   Combobox: { ui: <Combobox aria-label="City" options={['Bandung', 'Bogor']} defaultValue="Bogor" />, field: '[role=combobox]' },

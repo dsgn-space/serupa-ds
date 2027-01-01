@@ -274,6 +274,7 @@ export const labels: SerupaLabels = {
   showPassword: 'Mostrar contraseña',
   capsLockOn: 'Bloq Mayús está activado',
   country: 'País',
+  search: 'Buscar',
   progressComplete: (name) => (name ? name + ': completado' : 'Completado'),
   ratingStars: (value, formatted = n(value)) => (value === 1 ? formatted + ' estrella' : formatted + ' estrellas'),
   ratingValue: (value, max, formatted = n(value), formattedMax = n(max)) => formatted + ' de ' + formattedMax,

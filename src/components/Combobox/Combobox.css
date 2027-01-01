@@ -86,7 +86,6 @@
 .srp-combobox__group-label { padding: var(--spacing-1\.5) var(--combobox-option-padding-x, var(--spacing-2)) var(--spacing-1); color: var(--combobox-description-color, var(--fg-secondary)); font-size: var(--text-xs); line-height: var(--text-xs--line-height); font-weight: var(--font-medium); -webkit-user-select: none; user-select: none; }
 .srp-combobox__text { display: flex; flex-direction: column; flex: auto; min-width: var(--spacing-0); overflow-wrap: anywhere; }
 .srp-combobox__description { color: var(--combobox-description-color, var(--fg-secondary)); font-size: var(--text-xs); line-height: var(--text-xs--line-height); }
-.srp-combobox__option:where([data-active]) .srp-combobox__description { color: var(--combobox-option-color, var(--fg)); }   /* muted text is below 4.5:1 on highlight */
 .srp-combobox__check { flex-shrink: 0; color: var(--combobox-check, var(--fg-accent)); font-size: var(--spacing-4); }
 .srp-combobox__message { display: flex; align-items: center; gap: var(--spacing-2); padding: var(--spacing-1\.5) var(--combobox-option-padding-x, var(--spacing-2)); color: var(--combobox-description-color, var(--fg-secondary)); }
 /* multiple: the tags and the text wrap inside the box, which grows a row at a time; the buttons stay at the end. */

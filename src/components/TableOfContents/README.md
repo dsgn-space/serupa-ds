@@ -37,7 +37,7 @@ import { TableOfContents } from '@diki-stwn/serupa-ds';
 Drawn from the `Playground` story.
 
 1. **Title** (`.srp-toc__title`): "On this page"; it names the landmark.
-2. **Link** (`.srp-toc__link`): one section; deeper ones step in, and the current one is marked by its part of the line turning `fg-accent`.
+2. **Link** (`.srp-toc__link`): one section; deeper ones step in, and the current one is marked by its part of the line turning `fg-accent` and 2px wide.
 
 With `variant="rail"` (the `Rail` story), two more parts:
 

@@ -9,6 +9,7 @@
 .site-box__field > :not(.site-squares) { position: relative; }
 .site-box__field > .site-art { inline-size: min(100% - 1.5rem, 250px); }
 .site-box__text { display: flex; flex: 1; flex-direction: column; justify-content: space-between; gap: var(--space-content); padding: var(--site-pad); }
+.site-box__first { padding: var(--spacing-4) var(--site-pad); }
 .site-box__text > :first-child { display: grid; gap: var(--spacing-1); }
 .site-box__text > :nth-child(2) { align-content: center; min-block-size: var(--control-height-md); }
 .site-box__text :is(h2, b) { font-size: var(--text-lg); line-height: var(--text-lg--line-height); font-weight: var(--font-medium); letter-spacing: var(--tracking-tight); }

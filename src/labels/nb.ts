@@ -272,6 +272,7 @@ export const labels: SerupaLabels = {
   showPassword: 'Vis passord',
   capsLockOn: 'Caps Lock er på',
   country: 'Land',
+  search: 'Søk',
   progressComplete: (name) => (name ? name + ': fullført' : 'Fullført'),
   ratingStars: (value, formatted = n(value)) => formatted + (value === 1 ? ' stjerne' : ' stjerner'),
   ratingValue: (value, max, formatted = n(value), formattedMax = n(max)) => formatted + ' av ' + formattedMax,

@@ -324,7 +324,7 @@ function PhoneInputRender({ ref, ...props }: PhoneInputProps & React.RefAttribut
           <>
             <span className="srp-phone-input__search-box">
               <Icon icon={icons.Search} className="srp-phone-input__search-icon" />
-              <input ref={search} className="srp-phone-input__search" type="text" role="combobox" aria-label={label} aria-expanded aria-controls={listId}
+              <input ref={search} className="srp-phone-input__search" type="text" role="combobox" aria-label={label} placeholder={sds.labels.search} aria-expanded aria-controls={listId}
                 aria-autocomplete="list" aria-activedescendant={shownList[active] ? base + '-opt-' + active : undefined} autoComplete="off" spellCheck={false}
                 value={query} onChange={(e) => { setQuery(e.target.value); setActive(0); }} onKeyDown={onSearchKey} />
             </span>

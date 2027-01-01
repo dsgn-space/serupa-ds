@@ -271,6 +271,7 @@ export const labels: SerupaLabels = {
   showPassword: 'Şifreyi göster',
   capsLockOn: 'Caps Lock açık',
   country: 'Ülke',
+  search: 'Ara',
   progressComplete: (name) => (name ? name + ': tamamlandı' : 'Tamamlandı'),
   ratingStars: (value, formatted = n(value)) => formatted + ' yıldız',
   ratingValue: (value, max, formatted = n(value), formattedMax = n(max)) => formattedMax + ' üzerinden ' + formatted,

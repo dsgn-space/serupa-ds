@@ -203,20 +203,33 @@ describe('Stepper', () => {
     expect([rect(el('sm').querySelector(inStep(IND))!).width, lis('sm').every((li) => li.dataset.state === 'complete'), !!el('sm').querySelector('[aria-current]'), css(el('sm').querySelector(inStep(TITLE))).fontSize]).toEqual([24, true, false, '12px']);
   });
 
+  test('an upcoming step\'s number, title and line are fg-tertiary in both variants, and the title of one that can be clicked comes up to fg under the pointer; the current step and one that\'s loading keep theirs', async () => {
+    const steps: StepperStep[] = [{ title: 'Account' }, { title: 'Billing', description: 'Card or invoice' }, { title: 'Check', description: 'A minute', status: 'loading' }];
+    await render(<><Stepper id="up" steps={steps} current={0} clickable="all" onStepClick={() => {}} /><Stepper id="upbar" variant="bar" steps={steps} current={0} /></>);
+    const ink = (li: Element, s: string) => css(li.querySelector(s)).color, t = (n: string) => color(`var(--${n})`);
+    for (const id of ['up', 'upbar']) {
+      const [now, next, busy] = lis(id);
+      expect([ink(now!, TITLE), ink(next!, TITLE), ink(next!, DESC), ink(busy!, DESC)], id).toEqual([t('fg'), t('fg-tertiary'), t('fg-tertiary'), t('fg-secondary')]);
+    }
+    expect(ink(lis('up')[1]!, IND)).toBe(t('fg-tertiary'));
+    await userEvent.hover(lis('up')[1]!.querySelector('button')!);
+    expect(ink(lis('up')[1]!, TITLE)).toBe(t('fg'));
+  });
+
   test('right-to-left: steps run from the right', async () => {
     await setup();
     const li = lis('rtl');
     expect(rect(li[0]!).left).toBeGreaterThan(rect(li[1]!).left);
   });
 
-  test('contrast: numbers and text keep 4.5:1, circles and the error mark 3:1, in every theme', async () => {
+  test('contrast: numbers and text keep 4.5:1 (an upcoming step\'s are fg-tertiary, which Diki chose at 3:1), circles and the error mark 3:1, in every theme', async () => {
     await setup();
     const low: string[] = []; let n = 0;
     for (const th of THEMES) {
       document.documentElement.setAttribute('data-theme', th);
       const page = css(document.body).backgroundColor, li = lis('st'), err = lis('err')[1]!, c = (l: Element, s: string) => css(l.querySelector(s));
       const pairs: Array<[string, string, string, number]> = [
-        ['upcoming number', c(li[3]!, IND).color, c(li[3]!, IND).backgroundColor, 4.5],
+        ['upcoming number', c(li[3]!, IND).color, c(li[3]!, IND).backgroundColor, 3],
         ['current number', c(li[2]!, IND).color, c(li[2]!, IND).backgroundColor, 4.5],
         ['complete circle', seen(li[0]!.querySelector(IND)!), page, 3],
         ['error mark', c(err, IND).color, c(err, IND).backgroundColor, 3],
