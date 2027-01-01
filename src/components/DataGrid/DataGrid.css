@@ -47,6 +47,7 @@
 .srp-data-grid__cell:focus-visible, .srp-data-grid__cell--editing, .srp-data-grid:not(.srp-data-grid--sticky) .srp-data-grid__header:focus-visible { position: relative; z-index: var(--z-10); }
 .srp-data-grid__sizer { visibility: hidden; }
 .srp-data-grid__input {
+  z-index: calc(var(--z-0) - var(--z-10));   /* under the cell's ring, which it would cover on every side but the cell's borders */
   position: absolute; inset: var(--spacing-0); box-sizing: border-box; width: var(--sizing-full); height: var(--sizing-full); margin: var(--spacing-0); border: var(--spacing-0); outline: none;
   padding: var(--data-grid-padding-y, var(--space-item)) var(--data-grid-padding-x, var(--spacing-3)); font: inherit; text-align: inherit;
   background: var(--data-grid-input-bg, var(--fill-quaternary)); color: var(--data-grid-text, var(--fg));

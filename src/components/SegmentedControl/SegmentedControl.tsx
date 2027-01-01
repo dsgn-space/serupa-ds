@@ -9,7 +9,7 @@ import { named } from '../../internal/component';
 import { useFormReset } from '../../internal/useFormReset';
 import { lastInputKeyboard, listenForInput } from '../../internal/lastInput';
 import { useFieldLabel } from '../../internal/fieldLabel';
-import { useFieldControl } from '../../internal/field';
+import { FieldContext, useFieldControl } from '../../internal/field';
 import { delegateFocus, useAutoFocus } from '../../internal/focus';
 import { NAME_HOW, useNameCheck } from '../../internal/nameCheck';
 import { reflow } from '../../internal/reflow';
@@ -46,7 +46,7 @@ export interface SegmentedControlProps<V extends string = string> extends Omit<R
   name?: string | undefined;
   /** The id of a form to submit and reset with, when it isn't inside one, as the form attribute of an input. */
   form?: string | undefined;
-  /** A danger outline, and aria-invalid on the group. Say what's wrong in text next to it (Field's error does). */
+  /** @deprecated Removed in 22.0.0: one segment is always chosen, so there's no wrong answer to mark. For a question that can go unanswered, use RadioGroup. */
   invalid?: boolean | undefined;
   /** Sets aria-required on the group. */
   required?: boolean | undefined;
@@ -60,6 +60,8 @@ function SegmentedControlRender({ ref, ...props }: SegmentedControlProps & React
   const nameRef = useNameCheck('SegmentedControl', NAME_HOW.group);   // warns when it has no accessible name
   // A surrounding Field's id, hint, error, required and disabled, at any depth: one in a row with a note after it
   // (<div><SegmentedControl /><span>UTC</span></div>) was left unnamed, undescribed and enabled (L8E85).
+  // The red edge is for its own invalid only, going in 22.0.0: a Field's error (which hands it one) shows as its message.
+  const field = React.useContext(FieldContext), marked = !!props.invalid && !(field && field.invalid);
   props = useFieldControl(props);
   const rest = omit(props, OWN);
   const options = props.options || [];
@@ -224,7 +226,7 @@ function SegmentedControlRender({ ref, ...props }: SegmentedControlProps & React
       role="radiogroup" aria-disabled={disabled || undefined}
       aria-invalid={invalid || undefined} aria-required={required || undefined} aria-readonly={readOnly || undefined}
       aria-labelledby={props['aria-labelledby'] ?? (props['aria-label'] ? undefined : fieldLabel)}
-      className={cn('srp-segmented', 'srp-segmented--size-' + size, props.fullWidth && 'srp-segmented--full', props.fullWidth && tight && 'srp-segmented--fit', disabled && 'srp-segmented--disabled', invalid && 'srp-segmented--invalid', readOnly && 'srp-segmented--readonly', props.className)} data-disabled={disabled ? '' : undefined} data-invalid={invalid ? '' : undefined} data-readonly={readOnly ? '' : undefined}
+      className={cn('srp-segmented', 'srp-segmented--size-' + size, props.fullWidth && 'srp-segmented--full', props.fullWidth && tight && 'srp-segmented--fit', disabled && 'srp-segmented--disabled', marked && 'srp-segmented--invalid', readOnly && 'srp-segmented--readonly', props.className)} data-disabled={disabled ? '' : undefined} data-invalid={marked ? '' : undefined} data-readonly={readOnly ? '' : undefined}
       data-component="segmented-control" data-size={size} onKeyDown={undefined} onKeyDownCapture={onKeyDownCapture} onFocus={onFocus} onBlur={onBlur}>
       {box ? <span ref={indicator} className="srp-segmented__indicator" aria-hidden style={{ insetInlineStart: box.x, width: box.w }} /> : null}
       {options.map((o) => {

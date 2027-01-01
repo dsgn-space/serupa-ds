@@ -1,7 +1,7 @@
 /* ---------------------------------------------------------------
-   TableOfContents: a small muted title, then a list of links in text-sm, each 28px tall at least, with a 2px line
+   TableOfContents: a small muted title, then a list of links in text-sm, each 28px tall at least, with a 1px line
    along its start edge. Deeper entries step in 12px a level. The current section's link is in the text color with
-   its line in primary and twice as wide (an inset bar, so the text doesn't move), at the weight of the others so a
+   its line in primary, as wide as the rest of it, at the weight of the others so a
    long title wraps the same as it becomes current; the others are muted, darkening under the pointer.
    --------------------------------------------------------------- */
 @layer srp.components {
@@ -9,8 +9,8 @@
 .srp-toc__title { margin: var(--spacing-0) var(--spacing-0) var(--spacing-2); color: var(--table-of-contents-title, var(--fg)); font-size: var(--text-xs); line-height: var(--text-xs--line-height); font-weight: var(--font-semibold); }
 .srp-toc__list { margin: var(--spacing-0); padding: var(--spacing-0); list-style: none; }
 .srp-toc__link {
-  display: flex; align-items: center; min-block-size: var(--spacing-7); padding-block: var(--spacing-1); padding-inline: calc(var(--spacing-3) + var(--spacing-3) * var(--srp-toc-depth, 0)) var(--spacing-2);
-  border-inline-start: var(--border-width-2) solid var(--table-of-contents-line, var(--separator)); color: inherit; text-decoration: none; overflow-wrap: anywhere;
+  display: flex; align-items: center; min-block-size: var(--spacing-7); padding-block: var(--spacing-1); padding-inline: calc(var(--spacing-3) + var(--border-width-1) + var(--spacing-3) * var(--srp-toc-depth, 0)) var(--spacing-2);
+  border-inline-start: var(--border-width-1) solid var(--table-of-contents-line, var(--separator)); color: inherit; text-decoration: none; overflow-wrap: anywhere;
 }
 @media (hover: hover) { .srp-toc__link:hover { color: var(--table-of-contents-title, var(--fg)); } }
 .srp-toc__link:active { color: var(--table-of-contents-title, var(--fg)); }   /* held: on a touch screen, the only sign the press landed */
@@ -18,9 +18,7 @@
    first paint) moves changes at once, as Table's rows do (GR168). Reduced motion keeps it off. */
 @media (hover: hover) and (prefers-reduced-motion: no-preference) { .srp-toc__list:hover .srp-toc__link { transition: color var(--motion-hover) var(--ease-move); } }
 .srp-toc__link:focus-visible { outline: var(--focus-ring-width) solid var(--table-of-contents-focus-ring, var(--srp-focus-ring, var(--fg-accent))); outline-offset: calc(var(--spacing-0) - var(--focus-ring-width)); border-radius: var(--radius-inner); }
-.srp-toc__link { --srp-bar: var(--border-width-2); }
-.srp-toc__link:dir(rtl) { --srp-bar: calc(var(--border-width-2) * -1); }
-.srp-toc__link[aria-current="location"] { color: var(--table-of-contents-current, var(--fg)); box-shadow: inset var(--srp-bar) 0 0 var(--table-of-contents-line-current, var(--fg-accent)); border-inline-start-color: var(--table-of-contents-line-current, var(--fg-accent)); }
+.srp-toc__link[aria-current="location"] { color: var(--table-of-contents-current, var(--fg)); border-inline-start-color: var(--table-of-contents-line-current, var(--fg-accent)); }
 @media (forced-colors: active) {
   .srp-toc__link[aria-current="location"] { border-inline-start-color: CanvasText; outline: var(--outline-width-2) solid CanvasText; outline-offset: calc(var(--spacing-0) - var(--outline-width-2)); }
   /* Keyboard focus on the current link must still show: the focus color, outside the link rather than inside it. */

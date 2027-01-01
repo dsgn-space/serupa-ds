@@ -60,7 +60,7 @@ Drawn from the `Playground` story.
 
 - **Role and name:** interactive, it's a `role="radiogroup"` named by its Field label or `aria-label`, holding a native radio per choice, named by the `ratingStars` label ("1 star", "3.5 stars"; "3,5 bintang" in `idLabels`). `readOnly` is one `role="img"` named by the `ratingValue` label ("4.3 out of 5", after its own `aria-label`: "Average, 4.3 out of 5").
 - **Keyboard:** native radio group keys, below. The focused star gets the focus ring.
-- **Contrast:** the filled star color is 3:1 on the page in every theme, and the empty one 1.3:1 (`border`, soft by design; `danger`, 3:1, when `invalid`) (`Rating.test.tsx`). In forced colors, filled stars are the system's text color and empty ones an outline in it on `Canvas`; `GrayText` is kept for disabled.
+- **Contrast:** the filled stars are a bright yellow and the empty ones a soft gray (`fill`), both under 3:1 on a light page by design: a rating is said in words to screen readers, and the filled and empty stars differ clearly. Empty stars are `danger`, 3:1, when `invalid` (`Rating.test.tsx`). In forced colors, filled stars are the system's text color and empty ones an outline in it on `Canvas`; `GrayText` is kept for disabled.
 - **What's still yours:** say what the rating is for in the label, and show the count of reviews in text next to a read-only average.
 
 ### Keyboard
@@ -101,11 +101,11 @@ Each is an optional override: set it on the page, a container or one Rating. The
 <!-- token-table:start (made from rating.tokens.json by npm run tokens: edit the descriptions there) -->
 | Token | Default | Use |
 | --- | --- | --- |
-| `--rating-fill` | `warning` | A star's filled part (3:1 on the page). |
-| `--rating-empty` | `border` | A star's empty part: soft by design, under 3:1 (the filled stars carry the 3:1). |
+| `--rating-fill` | `yellow` | A star's filled part: a bright yellow, under 3:1 on a light page by design. The stars' shape against the empty ones, and the value in words, carry the rating. |
+| `--rating-empty` | `fill` | A star's empty part: a light gray fill, soft by design. |
 | `--rating-invalid` | `danger` | The empty stars' color when invalid (3:1 on the page), so the error shows on the stars as well as in the Field's message. |
 | `--rating-focus-ring` | `fg-accent` | The ring around the focused star. |
-| `--rating-border-disabled` | `border` | Disabled: the edge. |
+| `--rating-border-disabled` | `fill` | Disabled: the empty stars. |
 | `--rating-text-disabled` | `fg-tertiary` | Disabled: the text, icon or mark, in place of fading it (3:1 or more on its background, more with more contrast). |
 | `--rating-size-sm` | `spacing-5` | A star at size sm (20px). |
 | `--rating-size-md` | `spacing-6` | A star at size md (24px). |

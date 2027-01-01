@@ -28,6 +28,7 @@ import { SegmentedControl } from "@diki-stwn/serupa-ds";
 
 - Switching panels of content: use [Tabs](../Tabs/README.md).
 - Tools that share one value, such as alignment (one on) or text styles (any number on): use a [ToggleGroup](../ToggleGroup/README.md). On/off buttons that each keep their own state: [ToggleButtons](../ToggleButton/README.md) in a [ButtonGroup](../ButtonGroup/README.md). A SegmentedControl picks a view or a value, and is one Tab stop with arrows, as [Choose a component](../../../docs/ChooseAComponent.mdx) explains.
+- A question people can leave unanswered, or that can be wrong: use a [RadioGroup](../Radio/README.md), which can start with nothing picked and show an error. A SegmentedControl always has one segment on.
 - More than about five options: use [RadioGroup](../Radio/README.md) or [Select](../Select/README.md).
 
 ## Anatomy
@@ -61,7 +62,7 @@ Once the script runs, the raised surface under the selected item is the **indica
 - Every option takes a press over at least 24px of height (WCAG 2.5.8), also at `size="sm"`, where options are drawn 18px tall, without taking more room. On a touch screen it's 44px high, as Apple and Material ask (the width stays, so segments never overlap).
 - `role="radiogroup"` with `role="radio"` segments and `aria-checked`.
 - In a [Field](../Field/README.md), the label names the radiogroup through `aria-labelledby`, and the hint and error describe it. Its own `aria-label` or `aria-labelledby` wins.
-- The track has no border: it shows by its `fill-secondary` fill (as Slider's and Progress's) and its raised selection. An invalid control draws a danger edge inside the track, 3:1 on the page. Labels keep 4.5:1 in every theme (`SegmentedControl.test.tsx`). The selected segment changes three ways (a raised surface, an outline and a darker label), so it doesn't rely on one color. In forced colors (Windows high contrast) the selection is Highlight and its label HighlightText, exactly as set, so the browser's text backplate can't hide the label, and hovering the selected segment keeps it HighlightText.
+- The track has no border: it shows by its `fill-secondary` fill (as Slider's and Progress's) and its raised selection. Labels keep 4.5:1 in every theme (`SegmentedControl.test.tsx`). The selected segment changes three ways (a raised surface, an outline and a darker label), so it doesn't rely on one color. In forced colors (Windows high contrast) the selection is Highlight and its label HighlightText, exactly as set, so the browser's text backplate can't hide the label, and hovering the selected segment keeps it HighlightText.
 - `invalid` sets `aria-invalid` on the group and turns its outline danger (3:1 on the page in every theme); `required` sets `aria-required`. Put the reason in text next to it: inside a [Field](../Field/README.md), its `error` and `required` do all of this.
 - `readOnly` sets `aria-readonly`. Segments stay focusable and the arrow keys move focus between them, so people can hear every option, but neither a click nor a key changes the selection. With `name`, the value is still sent with the form, which `disabled` doesn't do.
 - The selection slides over 200ms, and jumps with `prefers-reduced-motion` or when an arrow key picks the segment.
@@ -89,7 +90,7 @@ Your `onKeyDown` runs before the control's own keys, so `e.preventDefault()` in 
 | `size` | `'sm' \| 'md' \| 'lg'` | a `SerupaProvider`'s, or `'md'` | 24, 32 or 44px tall, like the control heights, so it lines up with an Input, Select or Button of the same size. |
 | `fullWidth` | `boolean` | `false` | Fills its container with equal segments. When a label doesn't fit its equal share, the segments share the width by content instead, still filling it, so short labels give their spare room to long ones. |
 | `disabled` | `boolean` | `false` | |
-| `invalid` | `boolean` | `false` | A danger outline and `aria-invalid`. Field's `error` sets it. |
+| `invalid` | `boolean` | `false` | Deprecated, and removed in 22.0.0: a danger outline and `aria-invalid`. One segment is always on, so there's nothing left to answer. For a question people can leave unanswered, use a [RadioGroup](../Radio/README.md). |
 | `required` | `boolean` | `false` | `aria-required` on the group. Field's `required` sets it. |
 | `readOnly` | `boolean` | `false` | Focusable and read out, but the selection doesn't change; the value is still submitted. |
 | `name` | `string` | | Sends the value with a form, in a hidden input. |
@@ -116,7 +117,7 @@ Each is an optional override: set it on the page, a container or one control. Th
 | `--segmented-control-text-selected` | `fg` | The selected segment's label. |
 | `--segmented-control-text-hover` | `fg` | A segment's label on hover. |
 | `--segmented-control-focus-ring` | `fg-accent` | A segment's keyboard focus ring. |
-| `--segmented-control-invalid` | `danger` | The outline when invalid (3:1 on the surface). |
+| `--segmented-control-invalid` | `danger` | Removed in 22.0.0, with the `invalid` prop: the outline when invalid. |
 | `--segmented-control-border-disabled` | `border-subtle` | The selected segment's outline while the control is disabled: the same faint hairline as at rest. |
 | `--segmented-control-text-disabled` | `fg-tertiary` | Disabled: the text, icon or mark, in place of fading it (3:1 or more on its background, more with more contrast). |
 

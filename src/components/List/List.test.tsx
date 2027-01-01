@@ -2,7 +2,7 @@ import * as React from 'react';
 import { afterEach, describe, expect, test } from 'vitest';
 import { render } from 'vitest-browser-react';
 import { userEvent } from 'vitest/browser';
-import { THEMES, color, contrast, css, press, withMoreContrast, disabledLook } from '../../../tools/test/vitest/helpers';
+import { THEMES, color, contrast, css, press, withMoreContrast, disabledLook, plain } from '../../../tools/test/vitest/helpers';
 import { Avatar } from '../Avatar/Avatar';
 import { Badge } from '../Badge/Badge';
 import { Card as SurfaceCard } from '../Card/Card';
@@ -18,7 +18,7 @@ const q = <T extends HTMLElement = HTMLElement>(sel: string) => document.querySe
 // holding the title and the description.
 const main = <T extends HTMLElement = HTMLElement>(id: string) => q<T>(`#${id} > :first-child`);
 const titleOf = (id: string) => q(`#${id} > :first-child > span:last-child > span:first-child`);
-const bg = (v: string) => { const d = document.createElement('div'); d.style.background = v; document.body.appendChild(d); const c = getComputedStyle(d).backgroundColor; d.remove(); return c; };
+const bg = (v: string) => { const d = document.createElement('div'); d.style.background = v; document.body.appendChild(d); const c = plain(getComputedStyle(d).backgroundColor); d.remove(); return c; };
 const RouterLink = React.forwardRef<HTMLAnchorElement, { to: string } & React.AnchorHTMLAttributes<HTMLAnchorElement>>(function RouterLink({ to, ...p }, ref) {
   return <a {...p} ref={ref} href={'#router' + to} data-router="" />;
 });
@@ -109,12 +109,12 @@ describe('List', () => {
   test('link and button items shade on hover; static items don\'t', async () => {
     await render(<><People /><Card clicks={[]} /></>);
     const shade = bg('var(--fill-secondary)');
-    expect(css(el('ilink')).backgroundColor).toBe('rgba(0, 0, 0, 0)');
+    expect(plain(css(el('ilink')).backgroundColor)).toBe('rgba(0, 0, 0, 0)');
     await userEvent.hover(titleOf('ilink'));
-    await expect.poll(() => css(el('ilink')).backgroundColor).toBe(shade);
+    await expect.poll(() => plain(css(el('ilink')).backgroundColor)).toBe(shade);
     await userEvent.hover(el('iada'));
-    await expect.poll(() => css(el('ilink')).backgroundColor).toBe('rgba(0, 0, 0, 0)');
-    expect(css(el('iada')).backgroundColor).toBe('rgba(0, 0, 0, 0)');
+    await expect.poll(() => plain(css(el('ilink')).backgroundColor)).toBe('rgba(0, 0, 0, 0)');
+    expect(plain(css(el('iada')).backgroundColor)).toBe('rgba(0, 0, 0, 0)');
   });
 
   test('clicking the trailing action doesn\'t follow the link; clicking the row does', async () => {
@@ -179,7 +179,7 @@ describe('List', () => {
       <ListItem id="ap" title="Ada Lovelace" leading={<Avatar id="avp" name="Ada Lovelace" size="sm" />} />
       <ListItem id="as" href="#grace" title="Grace Hopper" selected leading={<Avatar id="avs" name="Grace Hopper" size="sm" />} />
     </List>);
-    const fill = (id: string) => css(el(id).firstElementChild).backgroundColor;   // the Avatar's frame
+    const fill = (id: string) => plain(css(el(id).firstElementChild).backgroundColor);   // the Avatar's frame
     expect([fill('avp'), fill('avs')]).toEqual([bg('var(--fill-secondary)'), bg('var(--fill-secondary)')]);
     await userEvent.hover(el('as'));
     expect(fill('avs')).toBe(bg('var(--fill-secondary)'));

@@ -35,7 +35,7 @@
       "indicator": {
         "$type": "color",
         "$value": "{color.fg-accent}",
-        "$description": "The line under the selected tab (3:1 on surface).",
+        "$description": "The line under the selected tab, in place of the list's own line there (3:1 on surface).",
         "$extensions": {
           "com.serupa": {
             "cssVar": "--tabs-indicator"
@@ -45,7 +45,7 @@
       "border": {
         "$type": "color",
         "$value": "{color.separator}",
-        "$description": "The line under the whole tab list (line).",
+        "$description": "The line under the whole tab list (line); the selected tab's line covers it.",
         "$extensions": {
           "com.serupa": {
             "cssVar": "--tabs-border"

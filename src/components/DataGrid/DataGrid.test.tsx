@@ -54,6 +54,24 @@ describe('DataGrid', () => {
     expect(focused()).toBe('G1');   // the grid keeps the cell it was on
   });
 
+  test('a cell being edited keeps its whole ring in sight on all four sides, and its text where it was', async () => {
+    for (const size of ['sm', 'md', 'lg'] as const) for (const name of ['Kopi', 'Teh', '1']) {
+      const r = await render(<DataGrid aria-label="Stock" size={size} columns={COLS} rows={ROWS} onRowsChange={() => {}} />);
+      const c = cell(name), text = document.createRange();
+      text.selectNodeContents(c);
+      const at = text.getBoundingClientRect(), rowTall = c.getBoundingClientRect().height;
+      await userEvent.dblClick(c);
+      const input = c.querySelector('input')!, i = input.getBoundingClientRect(), s = css(input);
+      // The field's text is centered in it, so its middle is the field's own, inside its padding.
+      const middle = i.top + parseFloat(s.paddingTop) + (i.height - parseFloat(s.paddingTop) - parseFloat(s.paddingBottom)) / 2;
+      expect([Math.abs(middle - (at.top + at.bottom) / 2) <= 0.5, c.getBoundingClientRect().height], `${size} ${name}`).toEqual([true, rowTall]);
+      // The field lies under the cell's own ring, and a press still reaches it.
+      expect([Number(s.zIndex) < 0, css(c).isolation === 'isolate' || css(c).zIndex !== 'auto', document.elementFromPoint(i.left + i.width / 2, i.top + i.height / 2) === input], `${size} ${name}`).toEqual([true, true, true]);
+      await userEvent.keyboard('{Escape}');
+      await r.unmount();
+    }
+  });
+
   test('an edit left by a click on a field outside the grid is saved, and focus stays on that field', async () => {
     const onChange = vi.fn();
     await render(<><Live onChange={onChange} /><input id="ext" aria-label="Elsewhere" /></>);

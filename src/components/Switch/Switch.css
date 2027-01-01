@@ -5,6 +5,10 @@
    (.srp-switch__label, .srp-switch__description). Every value goes through --switch-* tokens.
    --------------------------------------------------------------- */
 @layer srp.components {
+/* The hover layer over the track, typed so it fades with the track's own color: a plain custom property would jump, and
+   a flip under the pointer blinked for a frame. */
+/* stylelint-disable-next-line serupa/no-raw-value -- an initial-value must be a literal: @property takes no var() */
+@property --srp-switch-layer { syntax: '<color>'; inherits: false; initial-value: transparent; }
 .srp-switch {
   --srp-switch-w: var(--switch-width-md, var(--spacing-9));
   --srp-switch-h: var(--switch-height-md, var(--spacing-5));
@@ -30,13 +34,13 @@
   box-sizing: border-box; flex-shrink: 0; width: var(--srp-switch-w); height: var(--srp-switch-h); margin: var(--spacing-0);
   border: 0; border-radius: var(--rounded-full); background: linear-gradient(var(--srp-switch-layer) 0 0), var(--srp-switch-track);
   cursor: inherit;
-  transition: background-color var(--motion-press) var(--ease-move);
+  transition: background-color var(--motion-press) var(--ease-move), --srp-switch-layer var(--motion-press) var(--ease-move);
 }
 @media (hover: hover) {
   .srp-switch:not(.srp-switch--pending):hover .srp-switch__input:not(:disabled, [readonly]) { --srp-switch-on: color-mix(in srgb, var(--switch-track-checked, var(--accent)) calc(var(--switch-fill-hover, 0.88) * 100%), transparent); }
   .srp-switch:not(.srp-switch--pending):hover .srp-switch__input:not(:disabled, [readonly], :checked) { --srp-switch-layer: var(--switch-track-hover, var(--fill-secondary)); }
 }
-.srp-switch__input:checked { background: var(--srp-switch-on); }
+.srp-switch__input:checked { background-color: var(--srp-switch-on); }
 /* No edge on the track, on or off, in any state: the fill and the thumb's place say on or off. */
 .srp-switch__thumb {
   position: absolute; inset-block: var(--spacing-0); inset-inline-start: var(--srp-switch-pad);

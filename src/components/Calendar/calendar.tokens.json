@@ -25,7 +25,7 @@
       "preset-bg": {
         "$type": "color",
         "$value": "{color.fill-quaternary}",
-        "$description": "A shortcut at rest.",
+        "$description": "A shortcut at rest on a phone, where they're a row of buttons. Beside the days they're plain rows.",
         "$extensions": {
           "com.serupa": {
             "cssVar": "--calendar-preset-bg"
@@ -35,7 +35,7 @@
       "preset-border": {
         "$type": "color",
         "$value": "{color.border}",
-        "$description": "A shortcut's edge.",
+        "$description": "A shortcut's edge on a phone.",
         "$extensions": {
           "com.serupa": {
             "cssVar": "--calendar-preset-border"
@@ -55,7 +55,7 @@
       "preset-border-active": {
         "$type": "color",
         "$value": "{color.fg-accent}",
-        "$description": "Its edge.",
+        "$description": "Its edge on a phone.",
         "$extensions": {
           "com.serupa": {
             "cssVar": "--calendar-preset-border-active"
@@ -75,7 +75,7 @@
       "preset-border-disabled": {
         "$type": "color",
         "$value": "{color.border-subtle}",
-        "$description": "The edge of a shortcut that can't be picked.",
+        "$description": "The edge, on a phone, of a shortcut that can't be picked.",
         "$extensions": {
           "com.serupa": {
             "cssVar": "--calendar-preset-border-disabled"
@@ -145,8 +145,8 @@
       "day-bg-pressed": {
         "$type": "color",
         "$value": "{color.fill-secondary}",
-        "$description": "Removed in 22.0.0: a held day, month, heading or shortcut keeps its fill. While it lasts, a color set here still shows under a press.",
-        "$deprecated": "Removed in 22.0.0: a held day, month, heading or shortcut keeps its fill. While it lasts, a color set here still shows under a press.",
+        "$description": "Removed in 22.0.0: a held day, month or shortcut keeps its fill, and a held heading takes `fill`. While it lasts, a color set here still shows under a press.",
+        "$deprecated": "Removed in 22.0.0: a held day, month or shortcut keeps its fill, and a held heading takes `fill`. While it lasts, a color set here still shows under a press.",
         "$extensions": {
           "com.serupa": {
             "cssVar": "--calendar-day-bg-pressed"

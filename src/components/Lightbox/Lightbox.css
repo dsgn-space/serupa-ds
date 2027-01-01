@@ -1,17 +1,18 @@
 /* ---------------------------------------------------------------
-   Lightbox: a Dialog (size lg) with one picture at a time, as big as the screen lets it be, its caption under it, then
-   the arrows with "2 of 5" between them. While a picture loads, its stage is a muted fill with the picture's shape;
+   Lightbox: a Dialog (size lg) with one picture at a time, as big as the screen lets it be, its caption and
+   "2 of 5" under it, and the arrows over its sides, as Carousel's. While a picture loads, its stage is a muted fill with the picture's shape;
    if it fails, a broken-image icon. Every value reads one of its own tokens (lightbox.tokens.json), which fall back
    to the shared ones.
    --------------------------------------------------------------- */
 @layer srp.components {
-/* On a phone it stands on the bottom margin instead of the middle of the screen: the arrows are its last row, so they
-   stay under the finger from one picture to the next, whatever its shape, title or caption. */
-@media (max-width: 639.98px) { .srp-dialog.srp-lightbox { align-items: end; } }
-.srp-lightbox__body { display: grid; grid-template-columns: minmax(0, 1fr); justify-items: center; gap: var(--lightbox-gap, var(--spacing-3)); touch-action: pan-y pinch-zoom; }
-.srp-lightbox__figure { display: grid; justify-items: center; gap: var(--lightbox-gap, var(--spacing-3)); margin: var(--spacing-0); min-inline-size: var(--spacing-0); inline-size: var(--sizing-full); }
+/* Three rows: the picture, its caption, the count. The figure holds the first two and the arrows lie over the first, so
+   they stand at the picture's middle. The dialog is in the middle of the screen and, when any picture has a caption,
+   every one keeps a line for it: so the arrows stay under the pointer from one picture to the next, whatever its shape. */
+.srp-lightbox__body { display: grid; grid-template: "stage" auto "caption" auto "count" auto / minmax(0, 1fr); justify-items: center; touch-action: pan-y pinch-zoom; }
+.srp-lightbox__body[data-captioned] { grid-template-rows: auto minmax(calc(var(--lightbox-gap, var(--spacing-3)) + var(--text-sm--line-height)), auto) auto; }
+.srp-lightbox__figure { grid-column: stage; grid-row: stage-start / caption-end; display: grid; grid-template-rows: subgrid; justify-items: center; margin: var(--spacing-0); min-inline-size: var(--spacing-0); inline-size: var(--sizing-full); }
 /* The stage has the picture's shape (--srp-lightbox-ratio) at its own width (--srp-lightbox-w) at most, within the
-   dialog and the screen's height less the title, the arrows and a phone's notch and home bar. */
+   dialog and the screen's height less the title, the caption, the count and a phone's notch and home bar. */
 .srp-lightbox__stage {
   --srp-lightbox-max: calc(var(--sizing-dvh) - var(--lightbox-stage-max-height, var(--spacing-40)) - var(--spacing-20) - env(safe-area-inset-top) - env(safe-area-inset-bottom));
   position: relative; display: block; overflow: hidden; aspect-ratio: var(--srp-lightbox-ratio);
@@ -28,13 +29,13 @@
 }
 .srp-lightbox__fallback { position: absolute; inset: var(--spacing-0); display: grid; place-items: center; color: var(--lightbox-fallback-color, var(--fg-tertiary)); }
 .srp-lightbox__fallback .srp-icon { inline-size: var(--lightbox-fallback-icon, var(--spacing-6)); block-size: var(--lightbox-fallback-icon, var(--spacing-6)); }
-.srp-lightbox__caption { max-inline-size: var(--sizing-full); color: var(--lightbox-caption-color, var(--fg-secondary)); font-size: var(--text-sm); line-height: var(--text-sm--line-height); text-align: center; overflow-wrap: anywhere; }
-/* Room under the arrows for their focus ring: the dialog's body scrolls, so it clips whatever reaches past its end. */
-.srp-lightbox__nav { display: flex; max-inline-size: var(--sizing-full); align-items: center; gap: var(--lightbox-gap, var(--spacing-3)); padding-block-end: calc(var(--focus-ring-width) + var(--focus-ring-offset)); }
-/* As Carousel's arrows: with no picture that way the button goes, and its place stays, so the count doesn't move. */
-.srp-lightbox__nav > :disabled { visibility: hidden; }
-/* Narrower than its 64px only where the arrows beside it need the room: a small phone with large text. */
-.srp-lightbox__count { inline-size: var(--spacing-16); min-inline-size: min-content; white-space: nowrap; color: var(--lightbox-caption-color, var(--fg-secondary)); font-size: var(--text-sm); line-height: var(--text-sm--line-height); text-align: center; font-variant-numeric: tabular-nums; }
+.srp-lightbox__caption { max-inline-size: var(--sizing-full); color: var(--lightbox-caption-color, var(--fg-secondary)); font-size: var(--text-sm); line-height: var(--text-sm--line-height); text-align: center; overflow-wrap: anywhere; margin-block-start: var(--lightbox-gap, var(--spacing-3)); }
+/* The arrows, as Carousel's: raised circles over the picture's sides. Between them a press reaches the picture. With no
+   picture that way the button goes, and its place stays. */
+.srp-lightbox__nav { grid-area: stage; z-index: var(--z-10); box-sizing: border-box; inline-size: var(--sizing-full); padding-inline: var(--lightbox-arrow-offset, var(--spacing-2)); display: flex; align-items: center; justify-content: space-between; pointer-events: none; }
+.srp-lightbox__arrow { --button-outline-bg: var(--lightbox-arrow-bg, var(--bg-raised)); box-shadow: var(--lightbox-arrow-shadow, var(--elevation-part)); pointer-events: auto; }
+.srp-lightbox__arrow:disabled { visibility: hidden; }
+.srp-lightbox__count { min-inline-size: var(--spacing-16); grid-area: count; margin-block-start: var(--lightbox-gap, var(--spacing-3)); color: var(--lightbox-caption-color, var(--fg-secondary)); font-size: var(--text-sm); line-height: var(--text-sm--line-height); text-align: center; font-variant-numeric: tabular-nums; }
 @media (prefers-reduced-motion: reduce) { .srp-lightbox__stage[data-fades][data-state="loaded"] .srp-lightbox__img { transition: none; } }   /* the picture appears at once */
 @media (forced-colors: active) { .srp-lightbox__stage { border: var(--border-width-1) solid CanvasText; } .srp-lightbox__stage[data-state="loaded"]::after { display: none; } }
 }

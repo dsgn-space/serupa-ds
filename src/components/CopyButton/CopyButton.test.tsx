@@ -91,11 +91,16 @@ describe('CopyButton', () => {
       <CopyButton id="f1" value={() => 'v' + (++n)}>Copy link</CopyButton>
       <CopyButton id="f2" value={async () => 'later'} copiedLabel="Link copied" timeout={300} />
     </>);
+    // Written down as they change: on a busy machine f2's 300ms are over before the click's answer comes back.
+    const words: string[] = [], look = new MutationObserver(() => { const now = shown('f2'); if (now && words.at(-1) !== now) words.push(now); });
+    look.observe(el('f2'), { subtree: true, childList: true, attributes: true, characterData: true });
     await userEvent.click(el('f1'));
     await userEvent.click(el('f2'));
     await expect.poll(() => clip).toEqual(['v1', 'later']);
-    expect([shown('f1'), shown('f2')]).toEqual(['Copied', 'Link copied']);
+    expect(shown('f1')).toBe('Copied');
+    await expect.poll(() => words).toContain('Link copied');
     await expect.poll(() => el('f2').hasAttribute('data-copied'), { timeout: 1000 }).toBe(false);
+    look.disconnect();
     expect(el('f1').hasAttribute('data-copied')).toBe(true);
   });
 

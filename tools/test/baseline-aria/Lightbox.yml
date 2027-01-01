@@ -4,32 +4,32 @@
   - button "Close"
   - figure "Lombok"
   - button "Previous image"
-  - text: 2 of 4
   - button "Next image"
+  - text: 2 of 4
 
 # DoName
 - dialog "A hillside at dusk":
   - heading "A hillside at dusk" [level=2]
   - button "Close"
   - figure "Bromo, before sunrise"
-  - text: 1 of 4
   - button "Next image"
+  - text: 1 of 4
 
 # DontFileNames
 - dialog "IMG_final.jpg":
   - heading "IMG_final.jpg" [level=2]
   - button "Close"
   - figure "Bromo, before sunrise"
-  - text: 1 of 4
   - button "Next image"
+  - text: 1 of 4
 
 # Failed
 - dialog "A receipt from March":
   - heading "A receipt from March" [level=2]
   - button "Close"
   - figure "Couldn’t load this picture."
-  - text: 1 of 5
   - button "Next image"
+  - text: 1 of 5
 
 # FromAGallery
 - list:
@@ -51,8 +51,8 @@
   - heading "Donaudampfschifffahrtsgesellschaftskapitänswitwenrentenversicherung and a title long enough to wrap twice" [level=2]
   - button "Close"
   - figure "A caption long enough to wrap onto a second and a third line in a narrow dialog, with Donaudampfschifffahrtsgesellschaftskapitän in it"
-  - text: 1 of 5
   - button "Next image"
+  - text: 1 of 5
 
 # Loop
 - dialog "Sunflowers under a blue sky, with a red barn behind them":
@@ -60,16 +60,16 @@
   - button "Close"
   - figure "Sunflower fields near Lembang"
   - button "Previous image"
-  - text: 4 of 4
   - button "Next image"
+  - text: 4 of 4
 
 # Playground
 - dialog "A hillside at dusk":
   - heading "A hillside at dusk" [level=2]
   - button "Close"
   - figure "Bromo, before sunrise"
-  - text: 1 of 4
   - button "Next image"
+  - text: 1 of 4
 
 # Single
 - dialog "A hillside at dusk":
@@ -83,6 +83,6 @@
   - button "Close"
   - figure
   - button "Previous image"
-  - text: 3 of 4
   - button "Next image"
+  - text: 3 of 4
 

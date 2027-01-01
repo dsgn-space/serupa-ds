@@ -2,8 +2,8 @@
    StatusTracker: a row of bars, one a day, filling the width (each at least 2px, 2px apart), 32px tall, 2px corners.
    Every bar is a plain fill as tall as the strip: success for up, warning for degraded, danger for down, a light fill
    for no data. Where color can't tell them apart (forced colors) or more contrast is asked for, degraded is striped
-   and down half as tall, sitting on the base line. While a day is shown, by pointer or keyboard, the other bars fade; a day with no
-   data darkens instead (lightens in dark mode). The focused bar takes a 1px ring. Under it a caption line (the day in words, or nothing), the summary, and a legend with the same four bars.
+   and down half as tall, sitting on the base line. While a day is shown, by pointer or keyboard, the other bars fade, and a day
+   with no data also darkens (lightens in dark mode). The focused bar takes a 1px ring. Under it a caption line (the day in words, or nothing), the summary, and a legend with the same four bars.
    --------------------------------------------------------------- */
 @layer srp.components {
 .srp-status-tracker { --srp-st-h: var(--status-tracker-height, var(--spacing-8)); display: flex; flex-direction: column; gap: var(--spacing-1); min-inline-size: var(--spacing-0); font-family: var(--font-sans); font-size: var(--text-sm); line-height: var(--text-sm--line-height); color: var(--status-tracker-text, var(--fg)); }
@@ -13,8 +13,8 @@
 .srp-status-tracker__day, .srp-status-tracker__swatch { box-sizing: border-box; border-radius: var(--status-tracker-radius, var(--rounded-xs)); background: var(--srp-st-fill); }
 .srp-status-tracker__day { flex: auto; min-inline-size: var(--spacing-0\.5); block-size: var(--sizing-full); cursor: default; outline: none; }   /* no transition: the fade keeps up with a pointer run along the strip */
 .srp-status-tracker__day:focus-visible { position: relative; z-index: var(--z-10); outline: var(--srp-st-ring) solid var(--status-tracker-focus-ring, var(--srp-focus-ring, var(--fg-accent))); outline-offset: var(--spacing-0); }
-/* The day shown in the caption stands out by the rest fading, not by an edge of its own. One with no data is too light
-   to stand out that way, so it steps up its own fill and the others stay as they are. */
+/* The day shown in the caption stands out by the rest fading, not by an edge of its own. One with no data is as
+   light as the faded bars, so it steps up its own fill too. */
 .srp-status-tracker__days[data-fade] > .srp-status-tracker__day:not([data-shown]) { opacity: var(--status-tracker-fade, 0.3); }
 .srp-status-tracker [data-state="up"] { --srp-st-fill: var(--status-tracker-up, var(--success)); }
 .srp-status-tracker [data-state="degraded"] { --srp-st-fill: var(--status-tracker-degraded, var(--warning)); }

@@ -95,8 +95,7 @@ export interface DateRangePickerProps extends Omit<React.HTMLAttributes<HTMLSpan
   /** Months shown side by side in the popup: 1 or 2 (default). A screen under 640px shows one either way. */
   months?: 1 | 2 | undefined;
   /** Shortcuts beside the months in the popup: true for "Today", "Yesterday", "Last 7 days", "Last 30 days", "This
-      month" and "Last month", or your own. Picking one sets the range and shows it in the months; the popup stays open
-      so it can be checked, and closes as usual. One whose start or end can't be chosen is disabled. */
+      month" and "Last month", or your own. Picking one sets the range and closes the popup, as DatePicker's do. One whose start or end can't be chosen is disabled. */
   presets?: boolean | DateRangePreset[] | undefined;
   /** Whether the calendar popup shows (controlled). Use with onOpenChange. Opened this way, focus stays where it is. */
   open?: boolean | undefined;
@@ -202,8 +201,8 @@ function DateRangePickerRender({ ref, ...props }: DateRangePickerProps & React.R
   const off = !!disabled || !!readOnly;
   const presets: PresetItem[] | null = presetsProp === true ? rangePresets(sds.labels, max)
     : Array.isArray(presetsProp) && presetsProp.length ? presetsProp.map((p) => { const r = norm(typeof p.value === 'function' ? p.value() : p.value); return { label: p.label, ...r }; }) : null;
-  // A preset sets both ends and brings its start's month into view; the popup stays open to show it (RU11).
-  const choose = (it: PresetItem) => { commit({ start: it.start, end: it.end }); if (it.start) setBase(system.start(it.start)); };
+  // A preset sets both ends and closes the popup, as picking the end day does and as DatePicker's presets do.
+  const choose = (it: PresetItem) => { commit({ start: it.start, end: it.end }); close(true, 'select'); };
   const field = (which: 'start' | 'end') => (
     <input type="text" inputMode="numeric" autoComplete="off" lang={lang} className="srp-input__field srp-date-range-picker__field"
       ref={which === 'start' ? startField : undefined} id={which === 'start' ? id : undefined}
@@ -233,10 +232,12 @@ function DateRangePickerRender({ ref, ...props }: DateRangePickerProps & React.R
       className={cn('srp-input', 'srp-input--size-' + size, 'srp-date-range-picker', invalid && 'srp-input--invalid', disabled && 'srp-input--disabled', readOnly && !disabled && 'srp-input--readonly', className)} data-invalid={invalid ? '' : undefined} data-disabled={disabled ? '' : undefined} data-readonly={readOnly && !disabled ? '' : undefined}
       data-component="date-range-picker" data-state={open ? 'open' : 'closed'} data-size={size}
       onPointerEnter={(e) => { rangeCalendarPart.warm(); rest.onPointerEnter?.(e); }} onFocus={(e) => { rangeCalendarPart.warm(); rest.onFocus?.(e); }}>
-      {field('start')}
-      <span className="srp-date-range-picker__dash" aria-hidden>–</span>
-      <span id={popId + '-format'} hidden>{sds.labels.formatHint(datePattern(locale))}</span>
-      {field('end')}
+      <span className="srp-date-range-picker__dates">
+        {field('start')}
+        <span className="srp-date-range-picker__dash" aria-hidden>–</span>
+        <span id={popId + '-format'} hidden>{sds.labels.formatHint(datePattern(locale))}</span>
+        {field('end')}
+      </span>
       <span className="srp-input__actions srp-date-range-picker__actions">
         <InputAction ref={button} className="srp-date-picker__button srp-date-range-picker__button" icon={icons.DateRange} label={buttonLabel || sds.labels.chooseDates} aria-haspopup="dialog" aria-expanded={open} aria-controls={open ? popId : undefined}
           disabled={off} onClick={() => { if (open) close(false, 'trigger'); else { read('start'); show(); } }} />

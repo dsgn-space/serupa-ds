@@ -74,6 +74,13 @@ describe('PeriodPicker', () => {
     expect([periodValue(2026 * 12 + 10, 'month'), periodValue(2026 * 4 + 3, 'quarter'), periodValue(2026, 'year'), periodValue(99 * 12, 'month')]).toEqual(['2026-11', '2026-Q4', '2026', '0099-01']);
   });
 
+  test('this month has the weight of the others: its color marks it', async () => {
+    await render(<EnUS><PeriodPicker id="wt" aria-label="Report month" /></EnUS>);
+    await userEvent.click(document.getElementById('wt')!);
+    const now = document.querySelector('[role=dialog] [aria-current=date], [role=dialog] [aria-current=true]')!, other = [...document.querySelectorAll('[role=dialog] [role=grid] button')].find((b) => b !== now)!;
+    expect([css(now).fontWeight === css(other).fontWeight, css(now).color === css(other).color]).toEqual([true, false]);
+  });
+
   test('a click opens a dialog named "Choose a month": the year between its arrows, 12 months in rows of 3, focus on the chosen one; this month is aria-current', async () => {
     await render(<EnUS><PeriodPicker aria-label="Report month" defaultValue="2025-02" /></EnUS>);
     await userEvent.click(button());

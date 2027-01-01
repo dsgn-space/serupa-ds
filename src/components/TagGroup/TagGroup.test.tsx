@@ -2,7 +2,7 @@ import * as React from 'react';
 import { afterEach, beforeEach, describe, expect, test, vi, type MockInstance } from 'vitest';
 import { render } from 'vitest-browser-react';
 import { page, userEvent } from 'vitest/browser';
-import { THEMES, color, contrast, css, press, withMotion } from '../../../tools/test/vitest/helpers';
+import { THEMES, color, contrast, css, press, withMotion, plain } from '../../../tools/test/vitest/helpers';
 import { SerupaProvider } from '../../internal/provider';
 import { idLabels } from '../../internal/labels';
 import { TagGroup, type TagItem } from './TagGroup';
@@ -129,9 +129,9 @@ describe('TagGroup', () => {
     await render(<SerupaProvider locale="en-US"><TagGroup label="Kinds" items={tags} selectionMode="multiple" defaultSelected={['bug']} /></SerupaProvider>);
     const off = page.getByRole('row', { name: /^Design/ }).element(), on = page.getByRole('row', { name: /^Bug/ }).element();
     const tag = (r: Element) => r as HTMLElement;
-    expect(css(tag(off)).backgroundColor).toBe(color('var(--bg-raised)'));
+    expect(plain(css(tag(off)).backgroundColor)).toBe(plain(color('var(--bg-raised)')));
     await userEvent.hover(tag(off));
-    await expect.poll(() => css(tag(off)).backgroundColor).toBe(color('var(--fill-secondary)'));
+    await expect.poll(() => plain(css(tag(off)).backgroundColor)).toBe(plain(color('var(--fill-secondary)')));
     expect(await press(tag(off), () => css(tag(off)).backgroundColor)).toBe(color('var(--fill)'));
     const picked = css(tag(on)).backgroundColor;
     await userEvent.hover(tag(on));
@@ -139,15 +139,12 @@ describe('TagGroup', () => {
     expect(css(tag(on)).backgroundColor).toBe(picked);
   });
 
-  test('"Show more" is a link button as big as the group\'s label, plain until the pointer is on it', async () => {
+  test('"Show more" is a link button as big as the group\'s label, underlined as a link is', async () => {
     await render(<SerupaProvider locale="en-US"><TagGroup label="Labels" items={tags} max={2} /></SerupaProvider>);
     const m = page.getByRole('button', { name: /Show/ });
     const look = () => { const c = css(m.element()); return [c.color, c.fontSize, c.textDecorationLine]; };
     const size = css(page.getByText('Labels', { exact: true }).element()).fontSize;
-    expect(look()).toEqual([color('var(--fg-accent)'), size, 'none']);
-    await m.hover();
-    await expect.poll(look).toEqual([color('var(--fg-accent)'), size, 'underline']);
-    await userEvent.hover(document.body, { position: { x: 5, y: 600 } });
+    expect(look()).toEqual([color('var(--fg-accent)'), size, 'underline']);
   });
 
   test('one Tab stop: the arrow keys move between tags, Home and End to the ends, and Tab returns to the last tag focused', async () => {

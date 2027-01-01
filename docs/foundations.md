@@ -339,6 +339,7 @@ Text rules of thumb:
 - Headings: `text-balance`; paragraphs: `text-pretty`. Numbers in tables: `tabular-nums`.
 - Japanese: with `base.css`, a heading inside `lang="ja"` breaks between phrases (`word-break: auto-phrase`), so a word isn't split across lines. Chrome and Edge 119 and later do this; other browsers break as before.
 - Truncate single lines with `truncate`; clamp previews with `line-clamp-2` or `-3`, and make the full text reachable.
+- Every underline that says "this goes somewhere" is Link's: 1px, 2px under the text (`underline-offset-2`), at 40% of the text's color and full on hover, or shown on hover only where the place already says it's a link. A link-style Button, a breadcrumb and a title that's a link all use the same one (`src/internal/underline.test.tsx`).
 - Links in body text: `underline underline-offset-2`. Uppercase labels: `uppercase tracking-wide text-xs font-medium`.
 
 ## Iconography
@@ -897,6 +898,8 @@ Motion explains a change: where a menu came from, that a press registered, that 
 - **Confirms the hand was felt**: a press darkening the control's fill, a switch thumb stretching and travelling, a check popping in.
 - **Shows that something is still happening**: a spinner, a placeholder's pulse, an indeterminate bar.
 - **Joins two states that would otherwise jump**: a panel opening, an indicator sliding between segments, a fill arriving at its value.
+
+**A color that flips is instant.** When something turns on or off (a toggle button, a checkbox, a tag, a day in a calendar, a picked row), its colors change in the same frame, as the answer to the press. Fading them makes the control feel late, and passes through a muddy color that belongs to neither state. Two things still move: a part that travels, such as Switch's thumb and the SegmentedControl's selection, takes its short glide, with the track's color going along with it; and the tint under the pointer fades in and out at `motion-hover`, since it follows the hand and doesn't answer a press. In CSS, transition only the hover's own strength (a registered `--srp-hover` from 0 to 1, mixed into the background), never `background-color` on the control itself, or a click under the pointer fades from the hover color. `src/internal/instantFlips.test.tsx` checks it.
 
 If none fits, it doesn't move. How often someone sees it decides how much it may move:
 

@@ -52,8 +52,8 @@ function PrevNext({ page }: { page: Page }) {
   const prev = list[i - 1], next = list[i + 1];
   if (!prev && !next) return null;
   return <nav className="site-prevnext" aria-label={say('More pages')} data-print="hide">
-    {prev && <Button variant="outline" size="sm" href={prev.path} startIcon="arrow_back"><span className="sr-only">{say('Previous')}: </span>{prev.name}</Button>}
-    {next && <Button className="site-prevnext__next" variant="outline" size="sm" href={next.path} endIcon="arrow_forward"><span className="sr-only">{say('Next')}: </span>{next.name}</Button>}
+    {prev && <Button variant="outline" href={prev.path} startIcon="arrow_back"><span className="sr-only">{say('Previous')}: </span>{prev.name}</Button>}
+    {next && <Button className="site-prevnext__next" variant="outline" href={next.path} endIcon="arrow_forward"><span className="sr-only">{say('Next')}: </span>{next.name}</Button>}
   </nav>;
 }
 

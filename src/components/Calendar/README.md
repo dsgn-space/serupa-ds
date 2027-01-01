@@ -49,7 +49,7 @@ Drawn from the `Playground` story.
 - Always six weeks tall, so the layout doesn't jump between months. Days of the months before and after are muted and can be picked.
 - Today is in `fg-accent` (its month and year in the pickers too), with `aria-current="date"`, in the same weight as the other days. The selected day is filled in `accent`. The weeks are 4px apart (`--calendar-row-gap`).
 - In a range (RangeCalendar, DateRangePicker), the days between the ends are one square band per week, and each end is rounded only on its outer side, where it joins the band.
-- With `presets`, a group of shortcut buttons named "Shortcuts" comes before the days: at their start, or above them below 640px, where they wrap to the days' width. They look like outline toggles, and the one the value matches is pressed (`aria-pressed`): brand text and edge on the brand tint. They stay shortcuts, so pressing it again keeps the date, and one whose day can't be picked is disabled.
+- With `presets`, a group of shortcut buttons named "Shortcuts" comes before the days: at their start, or above them below 640px, in a row that scrolls sideways. They look like the options of a Select, and the one the value matches has a check at its end (`aria-pressed`). On a phone, where they're buttons in a row, it has brand text and edge on the brand tint. They stay shortcuts, so pressing it again keeps the date, and one whose day can't be picked is disabled.
 - The heading ("March 2025") is a button: it opens the year's months, three by four, and their heading ("2025") opens twelve years. Pick a year for its months, and a month for its days: a date of birth in 1990 is four clicks from today. The previous and next buttons turn a year, or twelve years, there. Focus keeps its day of the month (the 17th in August to the 17th in the month picked). The months and years keep the days' size, so the calendar doesn't jump. Not in DateRangePicker's two months side by side, which turn together.
 - Today follows the clock: a calendar left open past midnight moves today to the new day without needing a re-render.
 - Today is the visitor's day, not the server's. A server-rendered page marks it once it hydrates, since the server's date can differ (a UTC server and a visitor in Jakarta before 7am). Until then, the Tab stop is on the value or on the month's first day. With no value and no `defaultMonth`, the month shown at first is today's on each side. Around a month's turn that differs between the server and the visitor: the page hydrates on the month the server drew (the title carries it as `data-month`), and the visitor's month shows right after, with no mismatch; `onMonthChange` is called with it. A controlled `month` is left as it is.
@@ -120,19 +120,19 @@ Each is an optional override: set it on the page, a container or one calendar. T
 | --- | --- | --- |
 | `--calendar-title-color` | `fg` | The month and year. |
 | `--calendar-presets-border` | `separator` | The line between the days and the `presets` shortcuts. |
-| `--calendar-preset-bg` | `fill-quaternary` | A shortcut at rest. |
-| `--calendar-preset-border` | `border` | A shortcut's edge. |
+| `--calendar-preset-bg` | `fill-quaternary` | A shortcut at rest on a phone, where they're a row of buttons. Beside the days they're plain rows. |
+| `--calendar-preset-border` | `border` | A shortcut's edge on a phone. |
 | `--calendar-preset-bg-active` | `accent-subtle` | The shortcut the value matches. |
-| `--calendar-preset-border-active` | `fg-accent` | Its edge. |
+| `--calendar-preset-border-active` | `fg-accent` | Its edge on a phone. |
 | `--calendar-preset-text-active` | `fg-accent` | Its text. |
-| `--calendar-preset-border-disabled` | `border-subtle` | The edge of a shortcut that can't be picked. |
+| `--calendar-preset-border-disabled` | `border-subtle` | The edge, on a phone, of a shortcut that can't be picked. |
 | `--calendar-weekday-color` | `fg-secondary` | The weekday names (4.5:1 on surface). |
 | `--calendar-week-color` | `fg-secondary` | The week numbers, with weekNumbers (4.5:1 on surface). |
 | `--calendar-day-color` | `fg` | Days of the shown month. |
 | `--calendar-outside-color` | `fg-tertiary` | Days of the months before and after: 3:1 or more on surface, below 4.5:1 on purpose, so the month shown stands out. |
 | `--calendar-outside-color-hover` | `fg` | A day of the months before and after, under the pointer: full text, so it keeps 4.5:1 on the hover fill. |
 | `--calendar-day-bg-hover` | `fill-secondary` | A day or preset under the pointer, as Pagination's pages. |
-| `--calendar-day-bg-pressed` | `fill-secondary` | Removed in 22.0.0: a held day, month, heading or shortcut keeps its fill. While it lasts, a color set here still shows under a press. |
+| `--calendar-day-bg-pressed` | `fill-secondary` | Removed in 22.0.0: a held day, month or shortcut keeps its fill, and a held heading takes `fill`. While it lasts, a color set here still shows under a press. |
 | `--calendar-today-color` | `fg-accent` | Today's number (4.5:1 on surface). |
 | `--calendar-today-color-hover` | `fg` | Today's number under the pointer: full text, as fg-accent drops under 4.5:1 on the hover fill in dark. |
 | `--calendar-bg-selected` | `accent` | The selected day. |

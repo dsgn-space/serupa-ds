@@ -2,7 +2,7 @@ import * as React from 'react';
 import { afterEach, beforeEach, describe, expect, test } from 'vitest';
 import { render } from 'vitest-browser-react';
 import { page, userEvent } from 'vitest/browser';
-import { color, fillOf, placeholderColor, press, settled, tinted } from '../../tools/test/vitest/helpers';
+import { color, fillOf as readFill, placeholderColor, plain, press, settled, tinted as readTinted } from '../../tools/test/vitest/helpers';
 import { BottomNav, BottomNavLink } from '../components/BottomNav/BottomNav';
 import { Calendar } from '../components/Calendar/Calendar';
 import { CascadeSelect } from '../components/CascadeSelect/CascadeSelect';
@@ -23,6 +23,9 @@ import { TimePicker } from '../components/TimePicker/TimePicker';
 import { TimeZonePicker } from '../components/TimeZonePicker/TimeZonePicker';
 import { ToggleButton } from '../components/ToggleButton/ToggleButton';
 import { TreeView } from '../components/TreeView/TreeView';
+
+// Rounded alike: a color the page mixes is computed in color(srgb …), to more digits.
+const fillOf = (e: Element) => plain(readFill(e)), tinted = (times: 1 | 2 | 3) => plain(readTinted(times));
 
 // A chosen item is tinted (accent-subtle). Under the pointer the tint is laid once more, and held twice more: it gets
 // stronger in its own color and never turns gray (docs/foundations.md, the interaction states).

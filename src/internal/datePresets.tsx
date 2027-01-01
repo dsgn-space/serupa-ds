@@ -1,5 +1,7 @@
 import * as React from 'react';
 import { addDays, day, sameDay } from './dates';
+import { Icon } from '../components/Icon/Icon';
+import * as icons from '../material/builtin';
 
 // Preset shortcuts beside a calendar (RU11): "Today", "Last 7 days", "This month" or the app's own. Calendar and
 // DatePicker take single days, DateRangePicker ranges; both draw the same list here. A preset whose day (or either
@@ -40,13 +42,31 @@ export function PresetList(p: { label: string; items: PresetItem[]; allowed: (d:
   // today mark is (GR210), so the server HTML and the first render agree and the visitor's day wins (GR286).
   const hydrated = React.useSyncExternalStore(never, yes, no);
   const pressed = hydrated ? p.items.findIndex((it) => sameDay(it.start, p.current.start) && (it.end ? sameDay(it.end, p.current.end) : true)) : -1;
+  // On a narrow screen the row scrolls sideways: opened, it shows the chosen one. Sized once its popup shows, so it waits
+  // for that; only the row scrolls, never the page.
+  const row = React.useRef<HTMLDivElement>(null);
+  React.useEffect(() => {
+    const el = row.current;
+    if (!el || pressed < 0 || typeof ResizeObserver === 'undefined') return;
+    const seen = new ResizeObserver(() => {
+      const chosen = el.children[pressed];
+      if (!chosen || !el.clientWidth) return;
+      seen.disconnect();
+      if (el.scrollWidth <= el.clientWidth) return;
+      const r = el.getBoundingClientRect(), c = chosen.getBoundingClientRect();
+      el.scrollLeft += c.left + c.width / 2 - (r.left + r.width / 2);
+    });
+    seen.observe(el);
+    return () => seen.disconnect();
+  }, [pressed]);
   return (
-    <div role="group" aria-label={p.label} className="srp-calendar__presets">
+    <div ref={row} role="group" aria-label={p.label} className="srp-calendar__presets">
       {p.items.map((it, i) => {
         const off = !it.start || (hydrated && (!p.allowed(it.start) || (!!it.end && !p.allowed(it.end))));
         return (
           <button key={i} type="button" className="srp-calendar__preset" aria-pressed={i === pressed} aria-disabled={off || undefined} onClick={() => { if (!off) p.onPick(it); }}>
             {it.label}
+            <Icon className="srp-calendar__preset-check" icon={icons.Check} />
           </button>
         );
       })}

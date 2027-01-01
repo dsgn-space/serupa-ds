@@ -11,6 +11,7 @@ import { ContextualHelp } from '../../src/components/ContextualHelp/ContextualHe
 import { CopyButton } from '../../src/components/CopyButton/CopyButton';
 import { Heading } from '../../src/components/Heading/Heading';
 import { Field } from '../../src/components/Field/Field';
+import { Icon } from '../../src/components/Icon/Icon';
 import { Loader } from '../../src/components/Loader/Loader';
 import { Select } from '../../src/components/Select/Select';
 import { Table, TableBody, TableCell, TableHead, TableHeaderCell, TableRow } from '../../src/components/Table/Table';
@@ -23,7 +24,8 @@ import { ENGLISH, inLanguage, langProps, languageName, languages, ownName, pageL
 import { CopyPage } from './CopyPage';
 import { ExampleCodeBlock, codeOf, type Snippet } from './code';
 import translatedByAi from './translated-by-ai.json';
-import { PageWords } from './Shell';
+import { ExpandMore } from './icons';
+import { PageList, PageWords } from './Shell';
 import { englishProps, say } from './words';
 import { StoryView, entryOf, parameter, type StoryEntry } from './stories';
 
@@ -67,11 +69,16 @@ const STATUS = {
  *  that opens its own section (Getting started) has nothing above it. */
 function Trail({ page }: { page: Page }) {
   const section = sectionOf(page.path);
+  const list = React.useContext(PageList);
   if (!section || section.path === page.path) return null;
   return <PageWords><Breadcrumb className="site-trail" data-print="hide">
     <BreadcrumbItem href={section.path}>{say(section.label)}</BreadcrumbItem>
     {page.group && section.lead && <BreadcrumbItem href={`${section.path}#${groupId(page.group)}`}>{say(page.group)}</BreadcrumbItem>}
-    <BreadcrumbItem><span {...englishProps()}>{page.name}</span></BreadcrumbItem>
+    <BreadcrumbItem>
+      <span className={list ? 'site-trail__name' : undefined} {...englishProps()}>{page.name}</span>
+      {/* Where the section's list isn't beside the page (site.css), the page's name opens it. */}
+      {list && <button type="button" className="site-trail__pages" aria-haspopup="dialog" aria-expanded={list.open} onClick={list.show}><span {...englishProps()}>{page.name}</span><span className="sr-only">, {say(section.label)}</span><Icon icon={ExpandMore} /></button>}
+    </BreadcrumbItem>
   </Breadcrumb></PageWords>;
 }
 

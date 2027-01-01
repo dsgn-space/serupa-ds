@@ -37,11 +37,7 @@
   border-radius: var(--checkbox-radius, var(--radius-inner));
   cursor: inherit;
 }
-/* The fill and border ease only under the pointer or keyboard focus: the box being clicked or pressed. A box that
-   changes from elsewhere (select all ticking 1,000 rows) changes at once, as a native checkbox does, so the page
-   doesn't start 2,000 transitions in one frame (GR168). */
-.srp-checkbox__input:is(:focus-visible, [data-key-focus]) { transition: background-color var(--motion-press) var(--ease-move), border-color var(--motion-press) var(--ease-move); }
-@media (hover: hover) { .srp-checkbox:hover .srp-checkbox__input { transition: background-color var(--motion-press) var(--ease-move), border-color var(--motion-press) var(--ease-move); } }
+/* No transition: a tick is a flip of color, and those are instant (foundations.md, Motion), as a native checkbox's. */
 @media (hover: hover) { .srp-checkbox:hover .srp-checkbox__input:not(:disabled, [readonly]) { --srp-checkbox-bd: var(--checkbox-border-hover, var(--border-strong)); --srp-checkbox-fill: color-mix(in srgb, var(--checkbox-bg-checked, var(--accent)) calc(var(--checkbox-fill-hover, 0.88) * 100%), transparent); } }
 /* Held down, the colors step past hover only where there is hover: on a touch screen a tap shows no fill or edge
    change of its own (a grey flash then the tick read as a glitch, the box seeming to shrink), as a native one doesn't. */
@@ -83,7 +79,6 @@
   gap: var(--checkbox-card-gap, var(--spacing-3)); padding: var(--checkbox-card-padding, var(--spacing-4));
   border: var(--checkbox-border-width, var(--border-width-1)) solid var(--checkbox-card-border, var(--border)); border-radius: var(--checkbox-card-radius, var(--radius-surface));
   background: var(--checkbox-card-bg, var(--bg-raised));
-  transition: border-color var(--motion-press) var(--ease-move), background-color var(--motion-press) var(--ease-move);
 }
 .srp-checkbox--card .srp-checkbox__label { font-weight: var(--checkbox-card-label-weight, var(--font-medium)); }
 @media (hover: hover) { .srp-checkbox--card:hover:not([data-readonly], :has(.srp-checkbox__input:disabled), :has(.srp-checkbox__input:checked)) { border-color: var(--checkbox-card-border-hover, var(--border-strong)); } }
