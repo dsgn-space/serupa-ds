@@ -13,7 +13,7 @@ import path from 'node:path';
 import { spawnSync } from 'node:child_process';
 import { createRequire } from 'node:module';
 import { ENGINE, PROJECT, PAGES, FOLDERS, browser, done, fail, inParallel, onlyComponents, openUrl, sitePageKey, read, report, tokens } from './lib.mjs';
-import { sitePages, storyIdPart } from '../site/pages.mjs';
+import { parts, sitePages, storyIdPart } from '../site/pages.mjs';
 import { LANGUAGES, siteRoutes, siteSections } from '../site/head.mjs';
 import { REDIRECTS } from '../site/host.mjs';
 import { componentProps } from '../site/props.mjs';
@@ -148,7 +148,7 @@ const walk = (dir, out = []) => {
 const used = new Map();
 for (const f of [...walk(path.join(PROJECT, 'docs')), ...walk(path.join(PROJECT, 'src'))]) {
   for (const m of fs.readFileSync(f, 'utf8').matchAll(/import \{([^}]*)\} from '@storybook\/addon-docs\/blocks'/g)) {
-    for (const n of m[1].split(',').map((x) => x.trim()).filter(Boolean)) if (!used.has(n)) used.set(n, path.relative(PROJECT, f));
+    for (const n of m[1].split(',').map((x) => x.trim().split(/\s+as\s+/)[0]).filter(Boolean)) if (!used.has(n)) used.set(n, path.relative(PROJECT, f));
   }
 }
 const blocks = read('site/src/blocks.tsx');
@@ -163,7 +163,7 @@ const unpaged = folders.filter((f) => !paged.has(f));
 t(`each of the ${folders.length} component, block and pattern folders has a page on the site`, !unpaged.length,
   `no page for ${unpaged.join(', ')}: the folder needs its <Name>.mdx with a <Meta of={…} />`);
 
-const props = await componentProps(components(PROJECT), PROJECT);
+const props = await componentProps([...components(PROJECT), ...parts(PROJECT)], PROJECT);
 const propless = pages.filter((p) => p.component && read(p.file).includes('<Controls') && !props[p.component]?.length).map((p) => p.component);
 t('each component page with a props table has props the site can read from the types', !propless.length,
   `nothing read for ${propless.join(', ')}: tools/site/props.mjs found no exported component with props in its <Name>.tsx`);
@@ -334,6 +334,7 @@ await inParallel(opened, workers, async (p, w) => {
     noTarget: [...new Set([...document.querySelectorAll('#article a[href^="#"]')].filter((a) => !a.closest('[data-site-demo]') && a.getAttribute('href').length > 1
       && !document.getElementById(decodeURIComponent(a.getAttribute('href').slice(1)))).map((a) => a.getAttribute('href')))],
     demos: document.querySelectorAll('.site-demo').length,
+    headings: [...document.querySelectorAll('#article h2')].filter((h) => !h.closest('[data-site-demo]')).map((h) => h.textContent.trim()),
     api: [...document.querySelectorAll('#article table')].some((x) => x.querySelector('th')?.textContent === 'Prop' && !!((document.getElementById('props')?.compareDocumentPosition(x) ?? 0) & Node.DOCUMENT_POSITION_FOLLOWING)),
     // What sits on top of the page: an open modal dialog, or an open menu or panel. A tooltip shown beside its button
     // is left: it is a line of text that takes no focus.
@@ -439,6 +440,10 @@ await inParallel(opened, workers, async (p, w) => {
   t(`${p.path}: every link to a file of the repository names one it has`, !gone.length, `no file for ${gone.join(', ')}`);
   t(`${p.path}: every link to a part of the page finds it`, !seen.noTarget.length, `nothing on the page has the id of ${seen.noTarget.slice(0, 8).join(', ')}`);
   if (p.stories && /<(Primary|Stories|Canvas)\b/.test(read(p.file))) t(`${p.path} shows its stories`, seen.demos > 0, 'the page has no example in a frame');
+  if (p.part) {
+    if (props[p.part]?.length) t(`${p.path} shows its props`, seen.api, 'the page has no Props table');
+    t(`${p.path} says what it is built with, each a link`, seen.links.some((l) => l.startsWith(base + '/components/') || l.startsWith('/components/')) && seen.headings.includes('Built with'), `headings: ${seen.headings.join(' · ')}`);
+  }
   if (p.component && read(p.file).includes('<Controls')) t(`${p.path} shows its props`, seen.api, 'the page has no API table');
 });
 

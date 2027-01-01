@@ -1,4 +1,4 @@
-import { Meta, Canvas } from '@storybook/addon-docs/blocks';
+import { Meta, Canvas, Stories as Examples } from '@storybook/addon-docs/blocks';
 import * as Stories from './SavedItems.stories';
 
 <Meta of={Stories} />
@@ -18,6 +18,8 @@ Things kept for later, with what changed since they were saved, and a way to mov
 - Not for browsing a shop: that's the [Product grid block](?path=/docs/blocks-product-grid--docs).
 - Not for what's about to be bought: that's the [Cart summary block](?path=/docs/blocks-cart-summary--docs).
 
+<Examples title="Examples" includePrimary={false} />
+
 ## What each part is for
 
 - **Each item is a list item named by its heading**, a link to the product (1.3.1, 2.4.6).
@@ -27,8 +29,6 @@ Things kept for later, with what changed since they were saved, and a way to mov
 - **How many items, and the sort, are said in a status line** as they change (4.1.3).
 - **While the saved items load**, set `loading`: one placeholder, named "Loading saved items" (4.1.3). **A load that fails says so**: set `loadFailed` and pass `onRetry`, for its Try again.
 - **A skip link** first, into main, as on every page.
-
-<Canvas of={Stories.Empty} />
 
 ## What stays your app's job
 

@@ -1,4 +1,4 @@
-import { Meta, Canvas } from '@storybook/addon-docs/blocks';
+import { Meta, Canvas, Stories as Examples } from '@storybook/addon-docs/blocks';
 import * as Stories from './Footer.stories';
 
 <Meta of={Stories} />
@@ -17,6 +17,8 @@ The site's footer: link groups, a language picker, a theme picker and the legal 
 
 - Not for an app's main navigation: that belongs in the Navbar or a Sidebar, where people look first.
 
+<Examples title="Examples" includePrimary={false} />
+
 ## What each part is for
 
 - **A `<footer>`**, which is the page's contentinfo landmark when it sits outside `main`, so screen reader users can jump to it.
@@ -28,13 +30,7 @@ The site's footer: link groups, a language picker, a theme picker and the legal 
 - **The legal line** comes last, in your words, with links to terms and privacy if you have them.
 - **Another language**: the group titles, links and legal line are yours, and the pickers' words are in `labels`.
 
-<Canvas of={Stories.LinksOnly} />
-
 ## What stays your app's job
 
 - Changing the page's language (usually a new address) and its theme (setting `data-theme` on the page, and remembering the choice).
 - Keeping the links the same on every page, so people find them where they were.
-
-## Copying it
-
-Copy `Footer.tsx` and `Footer.test.tsx`, and change the imports to `@diki-stwn/serupa-ds`.

@@ -29,5 +29,5 @@ export const Done: Story = { args: { start: 'done' } };
 /** Offline: the page as it was loaded, with “You’re offline” at the top and what still works. */
 export const Offline: Story = { args: { online: false } };
 
-/** Sending the link fails: it stays on the step and says the link didn't go. */
+/** Sending the link fails. Type an email and press Send the link: it stays on the step and says the link didn't go. */
 export const RequestFails: Story = { tags: ['!visual'], args: { onRequest: () => new Promise((_, no) => setTimeout(() => no(new Error('offline')), 600)) } };

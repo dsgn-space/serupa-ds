@@ -15,7 +15,7 @@ type Story = StoryObj<typeof meta>;
 /** The form beside a preview of what others see; Discard changes shows once something has changed. */
 export const Default: Story = {};
 
-/** Saving fails: the status says so with Try again, and the changes stay. */
+/** Saving fails. Change something and press Save profile: the status says so with Try again, and the changes stay. */
 export const SaveFails: Story = { tags: ['!visual'], args: { onSave: () => new Promise((_, no) => setTimeout(() => no(new Error('offline')), 600)) } };
 
 /** A new profile: no photo yet, so the avatar shows initials, and nothing but a name. */

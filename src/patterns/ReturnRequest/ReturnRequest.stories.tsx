@@ -15,7 +15,8 @@ type Story = StoryObj<typeof meta>;
 /** Three items, one that can't go back; a reason is asked for each one chosen. */
 export const Default: Story = {};
 
-/** The return can't be made: it says so next to the button, and every choice stays. */
+/** The return can't be made. Choose an item and a reason, then press Start return: it says so next to the button, and every choice
+    stays. */
 export const SendFails: Story = { tags: ['!visual'], args: { onSend: () => new Promise((_, no) => setTimeout(() => no(new Error('offline')), 600)) } };
 
 /** Offline: the page as it was loaded, with “You’re offline” at the top and what still works. */

@@ -40,7 +40,7 @@ type Story = StoryObj<typeof meta>;
 /** Six products: two on sale, with the old price after "Was" and the saving in words; one sold out, saying so in place of its button. */
 export const Default: Story = {};
 
-/** Adding fails: the button is busy while it tries, then a toast says it couldn't add it and to try again. */
+/** Press Add to cart to see it fail: the button is busy while it tries, then a toast says it couldn't add it and to try again. */
 export const AddFails: Story = { tags: ['!visual'], args: { onAddToCart: fail } };
 
 /** The products are on their way: placeholder cards in the grid's place, named once ("Loading products"). */

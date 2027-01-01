@@ -33,5 +33,5 @@ export const Full: Story = { args: { event: { ...event, taken: 60 } } };
 /** Offline: the page as it was loaded, with “You’re offline” at the top and what still works. */
 export const Offline: Story = { args: { online: false } };
 
-/** Register fails: everything entered stays, and it says to try again. */
+/** Registering fails. Fill in the form and press Register: everything entered stays, and it says to try again. */
 export const RegisterFails: Story = { tags: ['!visual'], args: { onRegister: () => new Promise((_, no) => setTimeout(() => no(new Error('offline')), 600)) } };

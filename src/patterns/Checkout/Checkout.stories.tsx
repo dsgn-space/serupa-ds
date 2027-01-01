@@ -44,13 +44,13 @@ const saved: PaymentMethod[] = [
   { kind: 'qr', id: 'qris', label: 'QRIS', unavailable: 'Not for orders over $5,000' },
 ];
 
-/** Paying by bank transfer: pick the bank here, and the virtual account's number comes once the order is placed. */
+/** Paying by bank transfer, further down under Payment: pick the bank here, and the virtual account's number comes once the order is placed. */
 export const BankTransfer: Story = { args: { initial: { ...noCard, method: 'bank', bank: 'bca' } } };
 
 /** An e-wallet: which one, and the phone number its app asks to approve on. */
-export const EWallet: Story = { args: { initial: { ...noCard, method: 'ewallet', ewallet: 'ovo', walletPhone: '0812 3456 7890' } } };
+export const EWallet: Story = { name: 'E-wallet', args: { initial: { ...noCard, method: 'ewallet', ewallet: 'ovo', walletPhone: '0812 3456 7890' } } };
 
-/** A returning customer's saved cards come first, the expired one out of reach, with "A new card" after them. The
+/** A returning customer's saved cards come first under Payment, the expired one out of reach, with "A new card" after them. The
     methods are the app's list: here a card, Google Pay, and QRIS, which this order is too large for. */
 export const SavedCards: Story = { args: { initial: noCard, methods: saved } };
 
@@ -61,7 +61,7 @@ export const AwaitingBankTransfer: Story = {
 };
 
 /** After the order, for QRIS: the code to scan (from the payment provider; a stand-in here) and the time it works for. */
-export const AwaitingQris: Story = { args: { initial: { ...noCard, method: 'qris' }, placed: true, instructions: { secondsLeft: 900 } } };
+export const AwaitingQris: Story = { name: 'Awaiting QRIS', args: { initial: { ...noCard, method: 'qris' }, placed: true, instructions: { secondsLeft: 900 } } };
 
 /** A promo code applied: it shows in the summary with Remove, and a discount line comes before the total. Try
     WELCOME10 in the Details story. */

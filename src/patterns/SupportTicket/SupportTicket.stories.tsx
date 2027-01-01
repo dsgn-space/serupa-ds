@@ -31,5 +31,5 @@ export const Solved: Story = {
 /** Offline: the page as it was loaded, with “You’re offline” at the top and what still works. */
 export const Offline: Story = { args: { online: false } };
 
-/** Sending a reply fails: the words and files stay, and it says to try again. */
+/** Sending a reply fails. Write one and press Send reply: the words and files stay, and it says to try again. */
 export const ReplyFails: Story = { tags: ['!visual'], args: { onReply: () => new Promise((_, no) => setTimeout(() => no(new Error('offline')), 600)) } };

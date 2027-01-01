@@ -16,7 +16,7 @@ type Story = StoryObj<typeof meta>;
 /** Choose the kind of leave and the first and last day away: the working days are counted, and the holidays inside are named. */
 export const Default: Story = {};
 
-/** Sending fails: the page says so next to the button, and what was chosen stays. */
+/** Sending fails. Pick the days and press Send request: the page says so next to the button, and what was chosen stays. */
 export const SendFails: Story = { tags: ['!visual'], args: { onSubmit: () => new Promise((_, no) => setTimeout(() => no(new Error('offline')), 600)) } };
 
 /** Nothing asked for yet, and a Friday and Saturday weekend. */

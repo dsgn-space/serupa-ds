@@ -1,4 +1,4 @@
-import { Meta, Canvas } from '@storybook/addon-docs/blocks';
+import { Meta, Canvas, Stories as Examples } from '@storybook/addon-docs/blocks';
 import * as Stories from './Agenda.stories';
 
 <Meta of={Stories} />
@@ -18,6 +18,8 @@ The sessions of each day by time, filtered by track, saved to your own agenda, w
 - Not for booking a time with someone: that's the [Appointment pattern](?path=/docs/patterns-appointment--docs).
 - Not for a team's calendar: that's the [Team calendar pattern](?path=/docs/patterns-team-calendar--docs).
 
+<Examples title="Examples" includePrimary={false} />
+
 ## What each part is for
 
 - **Each day is a tab**, and your agenda is the last one, with how many you've saved (1.3.1).
@@ -27,8 +29,6 @@ The sessions of each day by time, filtered by track, saved to your own agenda, w
 - **The track filter says how many sessions it shows**, in a status (4.1.3).
 - **While the sessions load**, set `loading`: one placeholder, named "Loading the agenda" (4.1.3). **A load that fails says so**: set `loadFailed` and pass `onRetry`, for its Try again.
 - **A skip link** first, into main, as on every page.
-
-<Canvas of={Stories.Clash} />
 
 ## What stays your app's job
 

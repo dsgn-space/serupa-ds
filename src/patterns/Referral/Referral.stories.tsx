@@ -15,10 +15,10 @@ type Story = StoryObj<typeof meta>;
 /** Three friends invited: one earned you credit, one joined, one hasn't yet. */
 export const Default: Story = {};
 
-/** Nobody invited yet. */
+/** Nobody invited yet: under the form, the page says so in place of the table. */
 export const NoInvites: Story = { args: { referrals: [] } };
 
-/** Sending fails: it says so next to the button, and the addresses stay. */
+/** Sending fails. Type an email and press Send invites: it says so next to the button, and the addresses stay. */
 export const SendFails: Story = { tags: ['!visual'], args: { onInvite: () => new Promise((_, no) => setTimeout(() => no(new Error('offline')), 600)) } };
 
 /** Offline: the page as it was loaded, with “You’re offline” at the top and what still works. */

@@ -18,7 +18,7 @@ export const Default: Story = {};
 /** None saved yet. */
 export const Empty: Story = { args: { addresses: [] } };
 
-/** Saving fails: the dialog says so and keeps every field. */
+/** Saving fails. Press Edit on an address, then Save address: the dialog says so and keeps every field. */
 export const SaveFails: Story = { tags: ['!visual'], args: { onSave: () => new Promise((_, no) => setTimeout(() => no(new Error('offline')), 600)) } };
 
 /** On their way from the server. */

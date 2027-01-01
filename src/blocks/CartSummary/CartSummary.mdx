@@ -1,4 +1,4 @@
-import { Meta, Canvas } from '@storybook/addon-docs/blocks';
+import { Meta, Canvas, Stories as Examples } from '@storybook/addon-docs/blocks';
 import * as Stories from './CartSummary.stories';
 
 <Meta of={Stories} />
@@ -18,6 +18,8 @@ What's in the cart, with a quantity and Remove for each item, a coupon, and the 
 - Not for the order summary beside a checkout form: that one is read, not changed. The [Checkout pattern](?path=/docs/patterns-checkout--docs) has it.
 - Not for an order that's placed: that's the [Order status pattern](?path=/docs/patterns-order-status--docs).
 
+<Examples title="Examples" includePrimary={false} />
+
 ## What each part is for
 
 - **A region named by its heading** (1.3.1). The items are a list, and the sums a description list, each amount after its term, so a screen reader hears "Total, $121.00".
@@ -29,22 +31,9 @@ What's in the cart, with a quantity and Remove for each item, a coupon, and the 
 - **While the cart loads**, set `loading`: a placeholder sits under the heading, named once, "Loading your cart", and the region is busy (4.1.3). The total the cart arrives with isn't said as a change. **A load that fails says so**: set `loadFailed` and pass `onRetry` for "Couldn’t load your cart" with Try again.
 - **Money is the locale's.** Every amount is written the way the reader's locale writes it, and every word is in `labels`.
 
-<Canvas of={Stories.Empty} />
-
-<Canvas of={Stories.Loading} />
-
-<Canvas of={Stories.LoadFailed} />
-
-<Canvas of={Stories.Indonesian} />
-
-<Canvas of={Stories.LongText} />
-
 ## What stays your app's job
 
 - The items and their prices, saving the cart, and checking stock and the coupon on the server.
 - Tax and delivery: `taxRate` covers one rate on the whole cart. For anything else, work the amounts out on the server and add your own lines.
 - A cart count in the header that follows the items, and the checkout itself.
-
-## Copying it
-
-`npx serupa-add CartSummary` writes it with `EmptyStates.tsx`, the block its failed-to-load state comes from. By hand, copy `CartSummary.tsx`, `CartSummary.test.tsx` and `src/blocks/EmptyStates/EmptyStates.tsx`, and change the imports to `@diki-stwn/serupa-ds` (`announce` is exported there too). Keep a `<Toaster />` on the page for Remove's Undo.
+- A `<Toaster />` on the page, which shows Remove's Undo.

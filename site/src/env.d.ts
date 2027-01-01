@@ -11,11 +11,13 @@ declare module '*.mdx' {
 
 declare module 'virtual:site-pages' {
   const pages: import('./pages').Page[];
+  /** The jobs the patterns are grouped by, in the order their introduction gives them. */
+  export const patternJobs: string[];
   export default pages;
 }
 
 declare module 'virtual:site-props' {
-  const props: Record<string, () => Promise<{ default: import('./pages').ComponentDoc[] }>>;
+  const props: Record<string, () => Promise<{ default: import('./pages').ComponentDoc[]; builtWith: import('./pages').BuiltWith }>>;
   export default props;
 }
 

@@ -1,4 +1,4 @@
-import { Meta, Canvas } from '@storybook/addon-docs/blocks';
+import { Meta, Canvas, Stories as Examples } from '@storybook/addon-docs/blocks';
 import * as Stories from './WriteReview.stories';
 
 <Meta of={Stories} />
@@ -18,6 +18,8 @@ Stars, a few words and, if you like, photos, for something you bought; then a th
 - Not for a quick rating of a service: that's the [Feedback survey pattern](?path=/docs/patterns-feedback-survey--docs).
 - Not for showing reviews: that's the [Reviews pattern](?path=/docs/patterns-reviews--docs).
 
+<Examples title="Examples" includePrimary={false} />
+
 ## What each part is for
 
 - **What's being reviewed is named first**, with its picture and when it was bought (1.3.1).
@@ -27,8 +29,6 @@ Stars, a few words and, if you like, photos, for something you bought; then a th
 - **Send shows it's busy**; a review that can't be sent says so and keeps everything, the photos too (3.3.4, 4.1.3).
 - **Once sent, the thank-you's heading takes focus**, and says reviews are read before they show, and when (2.4.3).
 - **A skip link** first, into main, as on every page.
-
-<Canvas of={Stories.SendFails} />
 
 ## What stays your app's job
 

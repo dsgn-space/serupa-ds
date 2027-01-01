@@ -63,13 +63,51 @@ function statusOf(file, name) {
  *  or dates people see gets a line here. */
 const SPEAKS = JSON.parse(fs.readFileSync(path.join(import.meta.dirname, 'languages.json'), 'utf8'));
 
+/** The job each pattern is for ("Shopping and orders"), by its Storybook id: the heading its row is under in
+ *  src/patterns/Introduction.mdx, so the page that lists them and the site's groups can't differ. In the page's order. */
+export function patternGroups(root = ROOT) {
+  const file = path.join(root, 'src', 'patterns', 'Introduction.mdx');
+  const jobs = new Map();
+  let job = '';
+  for (const line of fs.existsSync(file) ? fs.readFileSync(file, 'utf8').split('\n') : []) {
+    job = /^### (.+?)\s*$/.exec(line)?.[1] ?? (/^## /.test(line) ? '' : job);
+    const id = /^\| \[[^\]]+\]\(\?path=\/docs\/(patterns-[\w-]+?)--docs\)/.exec(line)?.[1];
+    if (id && job) jobs.set(id, job);
+  }
+  return jobs;
+}
+
+/** The folders of the blocks and patterns: their names are unique, among the components' too. */
+export const parts = (root = ROOT) => ['blocks', 'patterns'].flatMap((kind) => fs.readdirSync(path.join(root, 'src', kind), { withFileTypes: true }).filter((e) => e.isDirectory()).map((e) => e.name));
+
+/** What a block or pattern is built with, from its own imports, and for a block the patterns built with it: the
+ *  addresses of their pages, each list A to Z. A component has neither. */
+export function builtWith(name, root = ROOT) {
+  const pages = sitePages(root), page = pages.find((p) => p.part === name);
+  /** @type {(p: { part: string | null, file: string, stories: string | null }) => Set<string>} */
+  const importsOf = (p) => {
+    const own = path.join(root, path.dirname(p.file), `${p.part}.tsx`);
+    // The page shell is a story to copy, with no file of its own.
+    const source = fs.readFileSync(fs.existsSync(own) ? own : path.join(root, /** @type {string} */ (p.stories)), 'utf8');
+    return new Set([...source.matchAll(/^(?:import|export)\b[^;]*?from '(?:\.\.\/)+(?:(?:components|blocks)\/)?([A-Z]\w*)\/\1'/gm)].map((m) => m[1]));
+  };
+  if (!page) return { blocks: [], components: [], patterns: [] };
+  const uses = importsOf(page), paths = (list) => list.sort((a, b) => a.name.localeCompare(b.name, 'en')).map((p) => p.path);
+  return {
+    blocks: paths(pages.filter((p) => p.part && p !== page && uses.has(p.part))),
+    components: paths(pages.filter((p) => p.component && uses.has(p.component))),
+    patterns: page.section === 'Blocks' ? paths(pages.filter((p) => p.part && p.section === 'Patterns' && importsOf(p).has(name))) : [],
+  };
+}
+
 /**
  * Every page, in no particular order.
- * @returns {{ file: string, title: string, id: string, path: string, section: string, group: string, name: string, summary: string, also: string[], status: string, stories: string | null, example: string | null, component: string | null, languages: string | null }[]}
+ * @returns {{ file: string, title: string, id: string, path: string, section: string, group: string, name: string, summary: string, also: string[], status: string, stories: string | null, example: string | null, component: string | null, part: string | null, adds: boolean, languages: string | null }[]}
  */
 export function sitePages(root = ROOT) {
   const files = [...walk(path.join(root, 'docs')), ...walk(path.join(root, 'src'))];
   const pages = [];
+  const jobs = patternGroups(root);
   for (const abs of files) {
     const file = path.relative(root, abs).split(path.sep).join('/');
     const mdx = fs.readFileSync(abs, 'utf8');
@@ -94,15 +132,19 @@ export function sitePages(root = ROOT) {
     }
     if (!title) throw new Error(`${file}: its <Meta /> gives no title`);
     const parts = title.split('/');
-    const name = parts.at(-1), section = parts[0], group = parts.length > 2 ? parts.slice(1, -1).join('/') : '';
+    const name = parts.at(-1), section = parts[0], group = parts.length > 2 ? parts.slice(1, -1).join('/') : jobs.get(storybookId(title)) ?? '';
     // The folder of a component, block or pattern: its guide's first sentence and its status.
     const folder = /^src\/(components|blocks|patterns)\/(\w+)\/\2\.mdx$/.exec(file);
     const readme = folder && path.join(path.dirname(abs), 'README.md');
     const guide = readme && fs.existsSync(readme) ? fs.readFileSync(readme, 'utf8') : '';
     const summary = guide ? summaryOf(guide) : '', also = guide ? alsoOf(guide) : alsoComment(mdx);
     const component = folder?.[1] === 'components' ? folder[2] : null;
+    const part = folder && folder[1] !== 'components' ? folder[2] : null;
+    if (folder?.[1] === 'patterns' && !group) throw new Error(`${file}: list it under a job in src/patterns/Introduction.mdx, which groups the patterns on the site`);
     pages.push({
-      file, title, id: storybookId(title), section, group, name, summary, also, stories, example, component, languages,
+      file, title, id: storybookId(title), section, group, name, summary, also, stories, example, component, part, languages,
+      // The page shell is a story to copy: serupa-add has no file of its own to write.
+      adds: !!part && fs.existsSync(path.join(path.dirname(abs), `${part}.tsx`)),
       path: '/' + (parts.length > 1 ? [section, name] : [name]).map(storybookId).join('/'),
       status: component ? statusOf(path.join(path.dirname(abs), `${component}.tsx`), component) : 'stable',
     });
