@@ -4,6 +4,7 @@ import { Avatar } from '../../components/Avatar/Avatar';
 import { Heading } from '../../components/Heading/Heading';
 import { Link } from '../../components/Link/Link';
 import { SkipLink } from '../../components/SkipLink/SkipLink';
+import { useName } from '../../../.storybook/content';
 import { AppHeader } from './AppHeader';
 
 /* App header: the product's mark and name at the top of a page, as a block an app copies. AppHeader.mdx says what
@@ -23,8 +24,9 @@ export const Default: Story = {};
 /** A link back to the page this one came from, at the other end. */
 export const WithLink: Story = { args: { product: 'Acme People', children: <Link underline="hover" href="#team">Your team</Link> } };
 
+const Me = () => <Avatar size="sm" name={useName('Ana Lima')} />;
 /** The person signed in, at the other end. */
-export const WithAvatar: Story = { args: { children: <Avatar size="sm" name="Ana Lima" /> } };
+export const WithAvatar: Story = { args: { children: <Me /> } };
 
 /** No mark: the name alone. */
 export const NameOnly: Story = { args: { mark: null } };

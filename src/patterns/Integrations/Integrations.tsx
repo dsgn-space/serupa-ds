@@ -141,10 +141,11 @@ export function Integrations({ apps = demo, onConnect, onDisconnect, loading = f
   // A logo sits on a plain tile, so the brand's own colors hold; a Serupa icon takes the tinted one.
   const row = (a: Integration) => {
     const connectedNow = isOn(a);
+    const logo = typeof a.icon !== 'string';
     return (
       <div className="flex w-full flex-col gap-3">
         <div className="flex flex-wrap items-center gap-x-4 gap-y-3">
-          <IconTile icon={a.icon} size="lg" className={typeof a.icon === 'string' ? undefined : 'border border-separator bg-bg-raised text-fg'} />
+          <IconTile icon={a.icon} size="lg" className={logo ? 'border border-separator bg-bg-raised text-fg' : undefined} />
           <div className="flex min-w-0 grow basis-40 flex-col gap-0.5">
             <div className="flex flex-wrap items-baseline gap-x-2">
               <Heading level={3} size="base">{a.name}</Heading>
