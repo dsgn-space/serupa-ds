@@ -24,15 +24,12 @@ import { announce } from '../../internal/announce';
 import { NAME_HOW, useNameCheck } from '../../internal/nameCheck';
 import { Badge } from '../Badge/Badge';
 import { Highlight } from '../Highlight/Highlight';
-import { en as ComboboxWords } from './labels';
-import { en as InputWords } from '../Input/labels';
+import { en as words } from './labels';
 import { en as checkboxWords } from '../Checkbox/labels';
 import { windowBlur } from '../../internal/focus';
 import { announcePause, typingPause } from '../../internal/timing';
 import { useVirtual } from '../../internal/virtual';
 import { useControllable } from '../../internal/controllable';
-// This component's words and the clear button's, which every clearable field shares.
-const words = /* @__PURE__ */ Object.assign({}, ComboboxWords, InputWords);
 
 /** V is the options' values, inferred from options or given, such as Combobox<"red" | "green">. */
 export type ComboboxOption<V extends string = string> = V | { value: V; label: string; description?: React.ReactNode; disabled?: boolean };

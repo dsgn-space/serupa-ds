@@ -5,6 +5,7 @@ interface ComboboxLabels {
     noResults: string;
     resultsCount: (count: number, formatted: string) => string;
     showOptions: string;
+    clearValue: (label: string) => string;
     createOption: (text: string) => string;
     moreResults: (count: number, formatted: string) => string;
     valueAdded: (label: string) => string;
