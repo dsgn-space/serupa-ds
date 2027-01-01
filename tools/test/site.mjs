@@ -533,7 +533,8 @@ await inParallel(opened, workers, async (p, w) => {
 {
   const w = workers[0];
   await openUrl(w.page, base + '/guides/localization'); await ready(w.page, true);
-  const stage = w.page.locator('#article .site-demo__stage').last();
+  // The last one in sight: a Fold that starts closed holds others.
+  const stage = w.page.locator('#article .site-demo__stage').filter({ visible: true }).last();
   await stage.scrollIntoViewIfNeeded();
   await w.page.waitForTimeout(300);
   const before = await w.page.evaluate(() => window.scrollY);

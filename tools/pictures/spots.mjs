@@ -2,7 +2,6 @@
 // a color: five tones of the accent (a0 ink to a4 highlight), paper, a floor shadow, and small touches of red, yellow
 // and green that are the same in every theme. Illustration.css says what each tone is.
 import { Picture, circle, rect } from './draw.mjs';
-import { SKIN, person } from './faces.mjs';
 
 export const TONES = ['a0', 'a1', 'a2', 'a3', 'a4', 'paper', 'shadow', 'red', 'red-dark', 'yellow', 'yellow-dark', 'green', 'green-dark'];
 const T = Object.fromEntries(TONES.map((t, i) => [t, [i, 0, 0]]));   // a stand-in color for each
@@ -77,68 +76,6 @@ export const spots = {
   },
 };
 
-/** A puzzle piece, s dots a side: each side is flat, or has a tab (1) or the hole for one (-1). */
-function piece(x, y, s, { top = 0, right = 0, bottom = 0, left = 0 }) {
-  const m = s / 2, k = 3.2, n = 5.4;   // half the tab's neck, and how far it reaches
-  const side = (dx, dy, ox, oy, at, v) => {   // along (dx, dy) from a corner, a tab out toward (ox, oy)
-    const P = (u, o) => `${(at[0] + dx * u + ox * o * v).toFixed(2)} ${(at[1] + dy * u + oy * o * v).toFixed(2)}`;
-    return v ? `L${P(m - k * 0.7, 0)} C${P(m - k * 2, n)} ${P(m - k, n * 1.35)} ${P(m, n * 1.1)} C${P(m + k, n * 1.35)} ${P(m + k * 2, n)} ${P(m + k * 0.7, 0)} L${P(s, 0)}` : `L${P(s, 0)}`;
-  };
-  return `M${x} ${y} ${side(1, 0, 0, -1, [x, y], top)} ${side(0, 1, 1, 0, [x + s, y], right)} ${side(-1, 0, 0, 1, [x + s, y + s], bottom)} ${side(0, -1, -1, 0, [x, y + s], left)} Z`;
-}
-/** The people of the Inclusion drawing: two behind, three in front. Their skin and hair keep their own colors. */
-export function crowd() {
-  const p = new Picture(80, 60);
-  const put = (x, y, look) => person(null, look).dots.forEach((c, n) => { if (c) p.set(c, [x + (n % 32), y + Math.floor(n / 32)]); });
-  put(12, 4, { skin: SKIN.tan, hair: ['#8b5cf6', '#5b21b6'], kind: 'scarf', top: 'violet' });
-  put(36, 4, { skin: SKIN.light, hair: ['#d4d4d8', '#a1a1aa'], kind: 'short', top: 'yellow', glasses: '#1e40af' });
-  put(0, 25, { skin: SKIN.brown, hair: ['#27272a', '#09090b'], kind: 'short', top: 'yellow' });
-  put(48, 25, { skin: SKIN.light, hair: ['#c2662d', '#7c3516'], kind: 'long', top: 'green' });
-  put(24, 25, { skin: SKIN.deep, hair: ['#3b1f14', '#1c0f0a'], kind: 'curly', top: 'red' });
-  return p;
-}
-
-/** One for each design principle (site/src/About.tsx), in the same tones. */
-export const principles = {
-  // An arrow in the middle of a target: one goal, and everything points at it.
-  purpose() {
-    const p = start('M20 53 H56 L70 57 H34 Z');
-    p.fill('M27 44 L20 58 M49 44 L56 58', DARK, { stroke: 4, base: 0.6 });
-    p.fill(circle(38, 29, 23), ACCENT, { base: 0.55, amp: 0.7 }); p.fill(circle(38, 29, 17), PAPER, { base: 0.62, amp: 0.45 });
-    p.fill(circle(38, 29, 11.4), ACCENT, { base: 0.55, amp: 0.7 }); p.fill(circle(38, 29, 5.6), YELLOW, { base: 0.6 });
-    p.line('M38 29 L62 11', T.a0, { width: 4 }); p.line('M38.5 28.6 L61 11.7', T.a4, { width: 1.6 });
-    p.fill('M58 14 L60 5 L68 1 L67 8 L74 9 L68 15 Z', RED, { base: 0.6 });
-    return p;
-  },
-  // Puzzle pieces: the last one goes where its shape says it does.
-  familiarity() {
-    const p = start('M10 53 H52 L64 58 H20 Z');
-    // Red reads against its neighbors in every brand, so the loose piece is yellow and the ones in place are the accent.
-    p.fill(piece(9, 34, 21, { top: -1, right: 1 }), ACCENT, { base: 0.5, amp: 0.7 });
-    p.fill(piece(30, 34, 21, { top: -1, left: -1 }), RED, { base: 0.62 });
-    p.fill(piece(9, 13, 21, { right: 1, bottom: 1 }), ACCENT, { base: 0.68, amp: 0.7 });
-    p.flat(piece(41, 9, 21, { left: -1, bottom: 1 }), T.shadow, { checker: true });
-    p.fill(piece(39, 4, 21, { left: -1, bottom: 1 }), YELLOW, { base: 0.62 }); p.line('M43 7.5 H56', T.paper, { width: 1.4 }); p.line('M13 16.5 H25', T.paper, { width: 1.4 });
-    return p;
-  },
-  // Five different people, side by side (crowd() draws them on top, in their own colors).
-  inclusion() {
-    return start('M8 56 H70 L76 59.5 H14 Z');
-  },
-  // A picture made one dot at a time, with a pencil at the last one.
-  craft() {
-    const p = start('M12 53 H56 L70 57 H24 Z');
-    const page = p.fill(rect(10, 9, 45, 45, 2), PAPER, { base: 0.66, amp: 0.35 });
-    for (let i = 15; i < 55; i += 5) p.line(`M${i} 10 V53 M11 ${i - 1}.5 H54`, T.a4, { inside: page });
-    ['.XX.XX.', 'XXXXXXX', 'XXXXXXX', '.XXXXX.', '..XXX..', '...X...'].forEach((row, y) => [...row].forEach((c, x) => {
-      if (c === 'X' && !(x === 5 && y === 3)) { const l = 16 + x * 5 - 1, t = 15 + y * 5 - 0; p.flat(rect(l, t, 5, 5), T.red); p.line(`M${l + 4.5} ${t} V${t + 4.5} H${l}`, T['red-dark']); if (x === 1 && y === 0) p.flat(rect(l + 1, t + 1, 2, 2), T.paper); }
-    }));
-    p.fill('M43 33 L45.5 24 L66 3.5 L73 10.5 L52.5 31 Z', YELLOW, { base: 0.6 }); p.fill('M43 33 L45.5 24 L52.5 31 Z', PAPER, { base: 0.6 }); p.flat('M42.6 33.4 L44 28.6 L47.4 32 Z', T.a0);
-    p.fill('M62 7.5 L66 3.5 L73 10.5 L69 14.5 Z', ACCENT, { base: 0.6 }); p.line('M49 24.5 L63 10.5', T.paper, { width: 1.2 });
-    return p;
-  },
-};
-
 /** A drawing as text, for src/internal/dots.tsx: a letter for each tone (its place in TONES) and how many dots of it
  *  ("c12"), a dot for an empty stretch (".5"), two letters for a checkerboard of both ("cD8", the second a capital or
  *  "_" for empty), and a slash between rows. */
@@ -157,19 +94,4 @@ export function text(p) {
     rows.push(out.replace(/\.\d*$/, ''));
   }
   return rows.join('/').replace(/\/+$/, '');
-}
-
-/** A drawing in its own colors as text: at most 26 of them (the closest pairs are merged), then its rows. */
-export function ownColors(p) {
-  const seen = new Map(); for (const c of p.dots) if (c) seen.set(c.join(), (seen.get(c.join()) ?? 0) + 1);
-  const list = [...seen].map(([k, n]) => ({ rgb: k.split(',').map(Number), n, was: [k] }));
-  while (list.length > 26) {
-    let best = [Infinity, 0, 1];
-    list.forEach((a, i) => list.forEach((b, j) => { if (j > i) { const d = Math.hypot(...a.rgb.map((v, k) => v - b.rgb[k])); if (d < best[0]) best = [d, i, j]; } }));
-    const [, i, j] = best, [keep, drop] = list[i].n >= list[j].n ? [i, j] : [j, i];
-    list[keep].was.push(...list[drop].was); list[keep].n += list[drop].n; list.splice(drop, 1);
-  }
-  const at = new Map(list.flatMap((c, i) => c.was.map((k) => [k, i])));
-  const q = new Picture(p.w, p.h); q.dots = p.dots.map((c) => (c ? [at.get(c.join()), 0, 0] : c));
-  return { colors: list.map((c) => '#' + c.rgb.map((v) => v.toString(16).padStart(2, '0')).join('')), rows: text(q) };
 }

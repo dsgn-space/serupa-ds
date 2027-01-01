@@ -1,13 +1,13 @@
 // Draws every picture the components, blocks, patterns and docs show, and writes each folder's into a <name>Pictures.ts
 // next to the code that uses it, so a pattern an app copies brings its own, under a name no other pattern has. Run `npm run pictures` after changing a drawing
 // or the lists below; tools/test/pictures.mjs fails while a file is out of step. How the pictures are drawn, and how
-// to draw another in the same style: docs/foundations/Illustration.mdx.
+// to draw another in the same style: docs/foundations/IconsAndIllustration.mdx.
 import fs from 'node:fs';
 import path from 'node:path';
 import { animals, people } from './faces.mjs';
 import { beanie, checks, giftCard, headphones, kawung, pourOver, shirt, soup, tote } from './products.mjs';
 import { field, hills, panorama, portrait, sea, steps, tower } from './scenes.mjs';
-import { crowd, ownColors, principles, spots, text } from './spots.mjs';
+import { spots, text } from './spots.mjs';
 
 const ROOT = path.resolve(import.meta.dirname, '..', '..');
 const BANNER = '// Drawn by tools/pictures/build.mjs (npm run pictures): change the drawing there, not this file.\n';
@@ -49,10 +49,8 @@ const drawings = (set) => Object.entries(set).map(([k, f]) => `  ${quoted(k)}: '
 
 /** Every file this writes, by its path from the repository, with its text. */
 export function files() {
-  const own = ownColors(crowd());
   const out = {
     'src/components/Illustration/pictures.ts': `${BANNER}// Each drawing as rows of dots, which src/internal/dots.tsx reads.\nexport const PICTURES = {\n${drawings(spots)}} as const;\n`,
-    'docs/principlePictures.ts': `${BANNER}// One for each design principle, as rows of dots, which src/internal/dots.tsx reads.\nexport const PRINCIPLE_PICTURES: Record<string, string> = {\n${drawings(principles)}};\n// Inclusion's people, drawn over it in their own colors.\nexport const PEOPLE = {\n  colors: ['${own.colors.join("', '")}'],\n  rows: '${own.rows}',\n};\n`,
   };
   for (const [dir, set] of Object.entries(PICTURES))
     out[`${dir}/${path.basename(dir).replace(/^./, (c) => c.toLowerCase())}Pictures.ts`] = `${BANNER}// The demo's pictures, inside the code so it loads nothing from another server.\n` + Object.entries(set).map(([k, f]) => `export const ${k} = '${uri(f(), 8)}';\n`).join('');

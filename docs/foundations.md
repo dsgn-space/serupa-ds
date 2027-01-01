@@ -301,7 +301,7 @@ Use an illustration where a picture helps: an empty or failed page, a finished f
 - **Faces:** simple and kind. Two dots for each eye, a short smile, a little pink on the cheeks. Skin and hair keep natural colors, and the shirt brings the bright one. No half-closed eyes, no teeth, no drawn lips.
 - **Subject:** one clear thing in a picture, large enough to read at its smallest size.
 
-**Drawing another.** The pictures are code, in `tools/pictures/`: `spots.mjs` (moments and principles), `faces.mjs`, `products.mjs` and `scenes.mjs`, on the drawing kit in `draw.mjs`, which does the tones, the checkerboards and the outlines. Add the drawing there, list it in `build.mjs`, and run `npm run pictures`.
+**Drawing another.** The pictures are code, in `tools/pictures/`: `spots.mjs` (moments), `faces.mjs`, `products.mjs` and `scenes.mjs`, on the drawing kit in `draw.mjs`, which does the tones, the checkerboards and the outlines. Add the drawing there, list it in `build.mjs`, and run `npm run pictures`.
 
 ## Text
 

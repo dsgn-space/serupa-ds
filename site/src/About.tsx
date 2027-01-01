@@ -1,7 +1,6 @@
-// The about page: Diki's introduction, in their own words (change it only when Diki asks), then what Serupa has and
-// the principles behind it. Its counts are read from the site's pages, so none is typed in.
+// The about page: Diki's introduction, in their own words (change it only when Diki asks), then what Serupa has
+// and where its accessibility stands. Its counts are read from the site's pages, so none is typed in.
 import * as React from 'react';
-import { PrinciplePicture } from '../../docs/illustrations';
 import { Button } from '../../src/components/Button/Button';
 import { Heading } from '../../src/components/Heading/Heading';
 import { Link } from '../../src/components/Link/Link';
@@ -12,13 +11,6 @@ import { BRANDS } from './theme';
 
 const count = (section: string) => pages.filter((p) => p.section === section && p.stories).length;
 const FACTS: Array<[number, string]> = [[COUNT, 'components'], [count('Patterns'), 'page patterns'], [count('Blocks'), 'blocks'], [BRANDS.length, 'brand colors'], [languages().length, 'languages']];
-
-const PRINCIPLES: Array<[name: string, line: string]> = [
-  ['Purpose', 'Everything on a screen serves what people came to do.'],
-  ['Familiarity', 'Use patterns people know, and solve the same problem the same way everywhere.'],
-  ['Inclusion', 'Work on any device, with any input, and for people with disabilities.'],
-  ['Craft', 'Finish the details: alignment, timing, wording and every state.'],
-];
 
 export function About() {
   React.useEffect(() => { document.title = 'About · Serupa'; window.scrollTo(0, 0); }, []);
@@ -39,13 +31,6 @@ export function About() {
 
       <Heading level={2} id="system" className="site-h site-h2">What’s in it</Heading>
       <ul className="site-facts" role="list">{FACTS.map(([n, what]) => <li key={what}><b>{n}</b> {what}</li>)}</ul>
-
-      <Heading level={2} id="principles" className="site-h site-h2">Principles</Heading>
-      <ul className="site-principles" role="list">{PRINCIPLES.map(([name, line]) => <li key={name}>
-        <PrinciplePicture name={name} />
-        <Heading level={3}>{name}</Heading>
-        <p>{line}</p>
-      </li>)}</ul>
 
       <Heading level={2} id="accessibility" className="site-h site-h2">Accessibility</Heading>
       <p className="site-p">The target is WCAG 2.2 AA in every theme, and a check measures the components’ color pairs in each one. One exception is deliberate: in the bright brands, such as orange and sky, the white label on a filled button is under 4.5:1. <Link href="/foundations/accessibility">See where it stands</Link></p>
