@@ -11,14 +11,18 @@
 //   and an agent that reads the page;
 // - _headers: hashed assets cached for a year, and the security headers, the Content-Security-Policy with the hash of
 //   each inline script (theme.js, which sets the theme before the first paint);
+// - _redirects: the address of each page that is gone leads to the one that took its place (redirects.json);
 // - sitemap.xml and robots.txt. The sitemap, the canonical addresses and the preview image need the site's own
 //   address: SERUPA_SITE_URL (https://serupa.example.com), set where the site is built for going live.
 import crypto from 'node:crypto';
 import fs from 'node:fs';
 import path from 'node:path';
 import { guideText } from '../../site/src/guideText.ts';
-import { LANGUAGES, siteRoutes } from './head.mjs';
+import { LANGUAGES, pathIn, siteRoutes } from './head.mjs';
 import { sitePages } from './pages.mjs';
+
+/** The addresses of pages that are gone, and the page that has their content now. */
+export const REDIRECTS = /** @type {Record<string, string>} */ (JSON.parse(fs.readFileSync(path.join(import.meta.dirname, 'redirects.json'), 'utf8')));
 
 const escape = (s) => s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
 
@@ -129,8 +133,9 @@ export async function writeHostFiles(outDir, { base = '/', siteUrl = '', root, d
     fs.writeFileSync(path.join(outDir, p.slice(1) + '.html'), page('Example · Serupa', 'One example from the Serupa docs, on a page of its own.', '', { noindex: true, body }));
   }
   if (root) for (const p of guidePages(root)) fs.writeFileSync(path.join(outDir, p.path.slice(1) + '.md'), p.markdown(url + base.replace(/\/$/, '')));
-  // No rewrite for them: Pages follows a _redirects rule even where a file matches, so one would hide these files.
-  fs.rmSync(path.join(outDir, '_redirects'), { force: true });
+  // Where each page that is gone sends its visitors, in every language. Only addresses with no page: Pages follows a rule
+  // even where a file matches, so one for a page there is would hide it.
+  fs.writeFileSync(path.join(outDir, '_redirects'), LANGUAGES.flatMap(({ id }) => Object.entries(REDIRECTS).map(([from, to]) => `${at(pathIn(from, id))} ${at(pathIn(to, id))} 301\n`)).join(''));
   fs.writeFileSync(path.join(outDir, '_headers'), [
     `${at('/assets/*')}`,
     '  Cache-Control: public, max-age=31536000, immutable',

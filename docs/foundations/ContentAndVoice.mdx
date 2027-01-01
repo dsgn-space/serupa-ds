@@ -1,10 +1,18 @@
 import { Meta } from '@storybook/addon-docs/blocks';
-import { ReadmeSections, LabelTable } from '../blocks';
+import { Fold, LabelTable, ReadmeSections } from '../blocks';
 
 <Meta title="Foundations/Content and voice" />
 
+{/* also: Data formats, writing, microcopy, UX writing, tone, dates, numbers, money, currency, masked values, labels */}
+
 # Content and voice
 
-<ReadmeSections headings={["Content and voice"]} reserve={["Content and voice"]} />
+<ReadmeSections headings={["Content and voice"]} reserve={["Content and voice"]} fold={["Capitalization and punctuation", "Labels and hints", "Empty states and confirmations", "Numbers, dates and units", "In Indonesian", "The words the components say"]} />
+
+<Fold title="Every built-in word">
 
 <LabelTable />
+
+</Fold>
+
+<ReadmeSections headings={["Data formats"]} fold={["Numbers", "Money", "Dates and times", "Missing values", "Hidden and partly hidden values"]} />

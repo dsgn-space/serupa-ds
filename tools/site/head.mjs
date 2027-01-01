@@ -79,7 +79,7 @@ export function siteSections(root = ROOT) {
 }
 
 // The site's own pages, whose names a docs page may share.
-const OWN_NAMES = ['The story', 'Theme gallery', 'Showcase'];
+const OWN_NAMES = ['Showcase', 'About'];
 /**
  * A docs page's title. A name two pages share ("Introduction" in Blocks and in Patterns, or a docs page named like one of
  * the site's own) takes its section too, so a tab or a search result tells them apart; the one whose section
@@ -106,11 +106,10 @@ function routesIn(language, root) {
   const say = wordsOf(language, root);
   const own = [
     { path: '/', title: HOME_TITLE, description: DEFAULT_DESCRIPTION },
-    { path: '/about', title: `The story · ${SITE_NAME}`, description: 'Why Serupa exists and how it is made: the story, and the principles it holds to.' },
-    { path: '/themes', title: `Theme gallery · ${SITE_NAME}`, description: 'One piece of product under every Serupa theme at once, each brand color in light and dark, with more contrast, density and roundness.' },
+    { path: '/about', title: `About · ${SITE_NAME}`, description: 'Diki, a senior product designer based in Indonesia, on why Serupa exists, what is in it and the principles behind it.' },
     { path: '/showcase', title: `Showcase · ${SITE_NAME}`, description: 'Every Serupa pattern as a whole screen, at a phone’s, a tablet’s or a laptop’s width, in its loading, empty and error states.' },
   ];
-  // The story is in English only, as the docs' pages are.
+  // The about page is in English only, as the docs' pages are.
   const mine = own.map((r) => (r.path === '/about' ? r : { ...r, title: r.path === '/' ? say(r.title) : r.title.replace(/^(.*) · /, (_, name) => `${say(name)} · `), description: say(r.description), translated: true }));
   const indexes = siteSections(root).filter((s) => s.lead).map((s) => ({ path: s.path, title: `${say(s.label)} · ${SITE_NAME}`, description: say(/** @type {string} */ (s.lead)).replace('{count}', String(s.count)), translated: true }));
   const all = sitePages(root);

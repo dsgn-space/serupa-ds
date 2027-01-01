@@ -127,11 +127,11 @@ ol.site-list { list-style: decimal; }
 @media (min-width: 40rem) { .site-table--props table { min-inline-size: 40rem; } }
 .site-table--props .site-code { overflow-wrap: break-word; }
 .site-more { margin-block-start: var(--spacing-3); }
-/* The docs' own blocks (a token table, the theme playground, a diagram) keep a step of space from the text above. */
+/* The docs' own blocks (a token table, a diagram) keep a step of space from the text above. */
 .site-doc > :where(div, figure, table, details):not([class*="site-"]) { margin-block-start: var(--spacing-6); }
 .site-doc [role="region"][tabindex="0"]:not([class*="srp-"]):focus-visible { outline: var(--focus-ring-width) solid var(--srp-focus-ring, var(--fg-accent)); outline-offset: var(--focus-ring-offset); }
 /* On a phone a written table's cells (and the labels' and conformance tables') may break anywhere, so it fits the column. Not the docs'
-   own wide tables (the contrast matrix, the token explorer): they scroll in their frame, and broken there a pair's name
+   own wide tables (the token explorer): they scroll in their frame, and broken there a pair's name
    stood one letter a line. */
 @media (max-width: 39.99rem) { :is(.site-table:not(.site-table--props), .sb-doc-table) :is(td, th) { overflow-wrap: anywhere; } }
 /* …except the first column, which names the row (a key, a prop, a token): it is as wide as its longest word, so
@@ -237,21 +237,6 @@ ol.site-list { list-style: decimal; }
 .site-card__stage :is(.srp-offline-banner--bottom, .srp-offline-banner--top) { position: static; }
 .site-card__count { margin-block-start: var(--spacing-3); color: var(--fg-secondary); font-size: var(--text-sm); line-height: var(--text-sm--line-height); }
 
-/* ── The principles ─────────────────────────────────────────────────────────────────────────────────────────── */
-.site-principles { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 15rem), 1fr)); gap: var(--spacing-8) var(--spacing-6); padding: 0; list-style: none; }
-.site-principles--two { grid-template-columns: repeat(auto-fill, minmax(min(100%, 18rem), 1fr)); margin-block-start: var(--spacing-8); }
-/* Side by side, two principles' names, lines and pictures start level, however many lines each text takes. */
-.site-principles--two > .site-principle { display: grid; grid-row: span 4; grid-template-rows: subgrid; row-gap: 0; }
-.sb-principles { display: grid; gap: 0 var(--spacing-8); }
-.sb-principles > section { display: grid; grid-row: span 3; grid-template-rows: subgrid; grid-template-columns: minmax(0, 1fr); }
-@media (min-width: 48rem) { .sb-principles { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
-.site-doc .sb-principles { margin-block-start: 0; }
-.site-principle { padding-block-start: var(--spacing-4); border-block-start: var(--border-width-2) solid var(--fg-accent); }
-.site-principle__n { display: block; color: var(--fg-secondary); font-family: var(--font-mono); font-size: var(--text-sm); line-height: var(--text-sm--line-height); font-variant-numeric: tabular-nums; }
-.site-principle__name { margin-block-start: var(--spacing-1); font-size: var(--text-xl); line-height: var(--text-xl--line-height); }
-.site-principle__line { margin-block-start: var(--spacing-2); color: var(--fg-secondary); line-height: var(--leading-relaxed); }
-
-
 /* ── A story as a screen ─────────────────────────────────────────────────────────────────────────────────────── */
 .site-screen { inline-size: 100%; margin-inline: auto; border: var(--border-width-1) solid var(--border); border-radius: var(--radius-container); background: var(--bg-raised); box-shadow: var(--shadow-xl); overflow: clip; }
 .site-screen__bar { display: flex; align-items: center; gap: var(--spacing-3); padding: var(--spacing-2) var(--spacing-3); border-block-end: var(--border-width-1) solid var(--separator); background: var(--bg-sunken); }
@@ -263,9 +248,10 @@ ol.site-list { list-style: decimal; }
 .site-screen__page:dir(rtl) { transform-origin: 100% 0; }
 .site-frame { min-block-size: 100dvh; background: var(--bg); color: var(--fg); }
 
-/* ── The showcase and the themes page ────────────────────────────────────────────────────────────────────────── */
-.site-showcase__bar, .site-themes__axes { display: flex; flex-wrap: wrap; align-items: end; gap: var(--spacing-4) var(--spacing-6); margin-block-end: var(--spacing-8); }
-.site-showcase__bar > * { min-inline-size: min(100%, 12rem); }
+/* ── The showcase ───────────────────────────────────────────────────────────────────────────────────────────── */
+.site-showcase__bar { display: flex; flex-wrap: wrap; align-items: end; gap: var(--spacing-4) var(--spacing-6); margin-block-end: var(--spacing-8); }
+.site-showcase__bar > * { flex: auto; min-inline-size: min(100%, 9rem); }
+@media (min-width: 40rem) { .site-showcase__bar > * { flex: none; min-inline-size: 12rem; } }
 .site-showcase__stage { padding: var(--spacing-4); border: var(--border-width-1) solid var(--separator); border-radius: var(--radius-container); background: var(--bg-sunken); }
 @media (min-width: 40rem) { .site-showcase__stage { padding: var(--spacing-8); } }
 .site-showcase__about { display: flex; flex-wrap: wrap; align-items: end; justify-content: space-between; gap: var(--spacing-4); margin-block-end: var(--spacing-6); }
@@ -273,11 +259,7 @@ ol.site-list { list-style: decimal; }
 .site-showcase__state { color: var(--fg-secondary); font-weight: var(--font-normal); }
 .site-showcase__summary { max-inline-size: var(--container-2xl); margin-block-start: var(--spacing-1); color: var(--fg-secondary); line-height: var(--leading-relaxed); }
 
-.site-themes { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 22rem), 1fr)); gap: var(--spacing-6); margin-block-end: var(--spacing-8); padding: 0; list-style: none; }
-/* The page color, not bg-sunken: the samples hold status tints, which the token plan keeps off bg-sunken. */
-.site-theme { block-size: 100%; padding: var(--spacing-6); border: var(--border-width-1) solid var(--separator); border-radius: var(--radius-container); background: var(--bg); color: var(--fg); }
-.site-theme__head { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--spacing-3); margin-block-end: var(--spacing-6); }
-.site-theme__name { font-size: var(--text-xl); line-height: var(--text-xl--line-height); }
-.site-sample { display: flex; flex-direction: column; gap: var(--spacing-4); }
-
-/* ── The story ───────────────────────────────────────────────────────────────────────────────────────────────── */
+/* ── About ───────────────────────────────────────────────────────────────────────────────────────────────────── */
+.site-facts { display: grid; padding: 0; list-style: none; }
+.site-facts { grid-template-columns: repeat(auto-fit, minmax(8rem, 1fr)); gap: var(--spacing-6); margin-block-start: var(--spacing-8); color: var(--fg-secondary); font-size: var(--text-sm); line-height: var(--text-sm--line-height); }
+.site-facts b { display: block; color: var(--fg); font-size: var(--text-3xl); line-height: var(--text-3xl--line-height); font-variant-numeric: tabular-nums; }

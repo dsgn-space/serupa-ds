@@ -1,14 +1,15 @@
 import { Meta } from '@storybook/addon-docs/blocks';
+import { Fold, ReadmeSections } from './blocks';
 
 <Meta title="Getting started" />
 
-{/* also: install, setup, Next.js, Vite, npm, TypeScript, CSP, Content Security Policy, ESLint, Stylelint, script tag, no bundler, IIFE, plain HTML */}
+{/* also: Introduction, browser support, autocomplete, coding agents, install, setup, Next.js, Vite, npm, TypeScript, CSP, Content Security Policy, ESLint, Stylelint, script tag, no bundler, IIFE, plain HTML */}
 
 {/* description: Install Serupa, use its components in a React app or on a plain page, pick a theme, and check your work before you ship. */}
 
 # Getting started
 
-Install the package, load its stylesheets, pick a theme, and check your work before you ship. For how Serupa is made, and cases the component guides don't cover, read the [Design principles](?path=/docs/foundations-design-principles--docs).
+Install the package, load its stylesheets, pick a theme, and check your work before you ship.
 
 ## 1. Install
 
@@ -41,7 +42,7 @@ Add `--brand violet`, or any other brand's name, to start on that brand, and `--
 
 ## 2. Use it in a React app
 
-Vite, Next.js, Remix or any bundler. React 19 is a peer dependency, so the components use your app's React. The package needs Node 22 or later (working on this repository needs Node 26).
+Vite, Next.js, Remix or any bundler. React 19 is a peer dependency, so the components use your app's React. The package needs Node 22 or later.
 
 ```js
 import '@diki-stwn/serupa-ds/tokens.css';
@@ -61,7 +62,7 @@ export function SignUp() {
 
 A bundler hashes and compresses the files for you, so the only advice in [Before you ship](#4-before-you-ship) that applies is trimming the CSS. For router links, set the link component once at startup: `configure({ link: Link })`. In the Next.js App Router, call it in `app/layout.tsx` and again in a file that starts with `'use client'`, because pages drawn on the server and components in the browser each keep their own setting. For another language, wrap the app in `<SerupaProvider locale="id-ID" labels={idLabels}>` (see [Localization](?path=/docs/guides-localization--docs)). The components render on the server too, and types ship with the package. TypeScript takes the `.css` imports from your bundler's types: a Vite app has them in `vite-env.d.ts` (`/// <reference types="vite/client" />`), and another setup needs `declare module '*.css';` in a `.d.ts` file of its own.
 
-### Or on a plain page
+<Fold title="Or on a plain page" level={3}>
 
 ```html
 <!doctype html>
@@ -92,11 +93,25 @@ A bundler hashes and compresses the files for you, so the only advice in [Before
 
 The stylesheet is `components.css` (about 590 KB), not `bundle.css`, because a plain page links it as is and the browser waits for it before drawing anything: `bundle.css` adds the utility classes, about 1.1 MB. If the page uses utility classes, link the output of `serupa-purge` instead (see [Before you ship](#4-before-you-ship)). `theme.js` stays in `<head>`, since it has to run before the first paint, and the other scripts go at the end of `<body>`. What else a page needs, its title, landmarks, skip link and focus after a route change, is in [Build a page](?path=/docs/guides-build-a-page--docs). Which component fits a job, among the ones that look alike, is in [Choose a component](?path=/docs/guides-choose-a-component--docs).
 
+</Fold>
+
 ## 3. Pick a theme
 
-`data-theme` on any element picks a theme: a brand color and a mode, such as `blue-light`, `violet-dark` or `emerald-light` ([Themes](?path=/docs/foundations-themes--docs) lists the brands). `tokens.css` has blue; every other brand is its own file, loaded after it: `import '@diki-stwn/serupa-ds/brands/violet.css'`, or `brands/all.css` for every brand. `theme.js` sets it on the page from `data-brand` and `data-mode`, follows the visitor's light or dark setting, and remembers a choice made with `Serupa.theme.set()`. Load it first in `<head>` so the page never flashes the wrong theme. It's a plain script, not a module your bundler takes in: with Vite, copy `node_modules/@diki-stwn/serupa-ds/dist/theme.js` into `public/` and put `<script src="/theme.js"></script>` first in `index.html`'s `<head>`. `serupa-create` sets this up for you, and keeps the copy in step with the package. In Next.js, add `suppressHydrationWarning` to `<html>` so React accepts the `data-theme` attribute `theme.js` sets before hydration. A switch changes every color at once, with no control fading on its own, while motion such as a menu fading out runs on (to switch a section yourself, use `withoutTransitions`). It also keeps `<meta name="theme-color">` on the page's surface, so a phone's status bar and address bar change with the mode; a `theme-color` meta the page writes itself is left as it is. See [Themes](?path=/docs/foundations-themes--docs).
+`data-theme` on any element picks a theme: a brand color and a mode, such as `blue-light`, `violet-dark` or `emerald-light` ([Themes](?path=/docs/foundations-colors-and-themes--docs#themes) lists the brands). `tokens.css` has blue; every other brand is its own file, loaded after it: `import '@diki-stwn/serupa-ds/brands/violet.css'`, or `brands/all.css` for every brand.
 
-## 4. Before you ship
+`theme.js` sets it on the page from `data-brand` and `data-mode`, follows the visitor's light or dark setting, and remembers a choice made with `Serupa.theme.set()`. Load it first in `<head>` so the page never flashes the wrong theme.
+
+<Fold title="Load theme.js in Vite and Next.js" level={3}>
+
+It's a plain script, not a module your bundler takes in: with Vite, copy `node_modules/@diki-stwn/serupa-ds/dist/theme.js` into `public/` and put `<script src="/theme.js"></script>` first in `index.html`'s `<head>`. `serupa-create` sets this up for you, and keeps the copy in step with the package.
+
+In Next.js, add `suppressHydrationWarning` to `<html>` so React accepts the `data-theme` attribute `theme.js` sets before hydration.
+
+A switch changes every color at once, with no control fading on its own, while motion such as a menu fading out runs on (to switch a section yourself, use `withoutTransitions`). It also keeps `<meta name="theme-color">` on the page's surface, so a phone's status bar and address bar change with the mode; a `theme-color` meta the page writes itself is left as it is.
+
+</Fold>
+
+<Fold title="4. Before you ship">
 
 - **Trim the CSS.** `bundle.css` carries the utility classes (about 1.1 MB). The package trims it to the component styles (about 590 KB) and only the utility classes your code uses. With Vite, add `serupaPurge()` from `@diki-stwn/serupa-ds/purge` to the plugins in `vite.config.js` and keep importing `bundle.css`. With Next.js, put `export default { plugins: ['@diki-stwn/serupa-ds/purge'] };` in `postcss.config.mjs`. With webpack, or a stylesheet that `@import`s `bundle.css`, add `serupaPurgePostcss()` from the same place to that file instead. Without a bundler, run `npx serupa-purge src -o public/bundle.min.css`. Add `components: true` (or `--components`) to keep only the styles of the components your code names.
 - **Compress and cache the files (plain page).** Serve them with Brotli or gzip: `bundle.css` goes from 1.1 MB to about 90 KB with Brotli, and `components.css` to about 58 KB. The file names in `dist/` and `fonts/` carry no hash, so serve them from a folder named for the version (`/serupa/<version>/`) and cache them for a year: an update is a new folder, never a changed file under an old name.
@@ -105,7 +120,11 @@ The stylesheet is `components.css` (about 590 KB), not `bundle.css`, because a p
 - **Console warnings are for development.** A component warns once in the console about a mistake it can see, such as an icon-only button with no label or a Tabs value that matches no tab. Your bundler's production build (`NODE_ENV=production`, the default for `vite build` and `next build`) drops the warnings and their text. On a plain page, `serupa.iife.js` keeps them.
 - **Accessibility comes with the components,** but labels are yours: give every field a `Field` label, every `IconButton` a `label`, and check each component's Accessibility notes.
 
-## Lint your JSX for accessibility
+</Fold>
+
+## Tools
+
+<Fold title="Lint your JSX for accessibility" level={3}>
 
 eslint-plugin-jsx-a11y-x, the maintained fork of eslint-plugin-jsx-a11y that runs on ESLint 9 and 10, checks a plain `<img>` for its `alt`, but it skips a component it doesn't know, so `<Image src="team.png" />` with no `alt` passes. `@diki-stwn/serupa-ds/eslint` tells it what each Serupa component renders (Image is an `img`, Link an `a`, IconButton a `button`), so the same rules check them. Install `eslint` and `eslint-plugin-jsx-a11y-x`, then add it after the plugin's config in `eslint.config.js`:
 
@@ -123,7 +142,9 @@ export default [
 
 It works with eslint-plugin-jsx-a11y too, which stops at ESLint 9: there the config is `jsxA11y.flatConfigs.recommended` and the rules start with `jsx-a11y/`. Oxlint reads the same `jsx-a11y` settings from `.oxlintrc.json`. Print them once with `node -e "import('@diki-stwn/serupa-ds/eslint').then((m) => console.log(JSON.stringify({ settings: m.default.settings }, null, 2)))"` and paste them in, then print them again after you update the package.
 
-## Lint your CSS for raw values
+</Fold>
+
+<Fold title="Lint your CSS for raw values" level={3}>
 
 A hex color in your own CSS doesn't change in dark mode, a `13px` gap sits off the spacing scale, and a hand-picked `0.3s ease` moves out of step with every component. `@diki-stwn/serupa-ds/stylelint` is a Stylelint config with five rules that flag those values and name the token to use instead. Install `stylelint`, then extend the config in `stylelint.config.js`:
 
@@ -141,13 +162,6 @@ export default {
 
 These values always pass: anything inside `var()` (including its fallback), `calc()` over tokens, `0`, `transparent` and `currentcolor`, and the values of custom properties, since that is where your own tokens go. When a line needs a raw value, say why in a comment: `/* stylelint-disable-next-line serupa/no-raw-color -- the logo's exact ink */`.
 
-## Working on the system
+</Fold>
 
-```sh
-npm install
-npm run storybook   # these pages, at http://localhost:6006, updating as you edit
-npm test            # builds the package and runs every test, including axe in every theme
-npx changeset       # describe your change and pick patch, minor or major
-```
-
-Each component lives in `src/components/<Name>/`: the component (`<Name>.tsx`), its styles (`<Name>.css`), its component tokens (`<name>.tokens.json`), its usage guide (`README.md`, shown on its page here), its stories (`<Name>.stories.tsx`), its page (`<Name>.mdx`) and a `preview.html` for the visual tests. Its tests are beside it (`<Name>.test.tsx`); the checks that cover every component are in `tools/test/`. Write the usage guide from [the template](https://github.com/dsgn-space/serupa-ds/blob/main/docs/usage-guide-template.md) (`docs/usage-guide-template.md`): when to use it, when not to, usage, accessibility, props and component tokens.
+<ReadmeSections fold headings={["Editor autocomplete", "For coding agents", "Browser support"]} />

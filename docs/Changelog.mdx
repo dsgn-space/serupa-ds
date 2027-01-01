@@ -1,11 +1,47 @@
 import { Meta } from '@storybook/addon-docs/blocks';
-import { DocMarkdown } from './blocks';
+import { DocMarkdown, Fold, UpgradeGuide } from './blocks';
 import changelog from '../CHANGELOG.md?raw';
 
 <Meta title="Changelog" />
 
-{/* also: release notes, releases, what's new */}
-{/* description: Every Serupa release, newest first: what was added, changed and fixed in each version. */}
+{/* also: Upgrading, Versioning, release notes, releases, what's new, migration, migrate, breaking changes, upgrade, update, codemod, semver */}
+{/* description: Every Serupa release, newest first, with how versions work and how to move up a major. */}
+
+# Changelog
+
+## Versioning
+
+Versions follow [Semantic Versioning](https://semver.org).
+
+- **A patch** fixes something and changes nothing that was right.
+- **A minor** adds something, and everything that worked keeps working.
+- **A major** removes or renames something, and says what to do instead. A name is marked deprecated at least four weeks before it goes.
+
+Components marked beta may still change in a minor release.
+
+<Fold title="Upgrading">
+
+A minor or a patch release never breaks a working project: update and carry on. A major release can, and this page lists what each one breaks and what to do instead, newest first. It's made from the changelog's entries, so it says what they say, before and after.
+
+To go up more than one major, read each one between your version and the new one, oldest first.
+
+### Let a script make the renames
+
+`serupa-migrate` comes with the package and makes the changes a script can make on its own: a prop with a new name, a renamed type or file. Run it on your source folders. Without `--write` it only says what it would change.
+
+```sh
+npx serupa-migrate src --from 12          # what would change, coming from 12.x
+npx serupa-migrate src --from 12 --write  # change the files
+npx serupa-migrate --list                 # every change it knows, by version
+```
+
+Commit first, so the change is one diff to review. What it can't decide on its own (a prop passed in an object, a removed token with nothing in its place) it lists at the end as file and line, to change by hand. It reads the text without running anything and leaves `node_modules` and build output alone.
+
+A theme file `serupa-brand` made is quicker to make again than to migrate: run `npx serupa-brand` with the same name and color after the upgrade, and it comes out in the new token names.
+
+<UpgradeGuide />
+
+</Fold>
 
 {/* Unreleased stays in the file for the release tool; on the page it's an empty heading until there's something in it. */}
-<DocMarkdown>{changelog.replace(/^## \[Unreleased\]\n+(?=## )/m, '')}</DocMarkdown>
+<DocMarkdown>{changelog.replace(/^# .*\n+/, '').replace(/^## \[Unreleased\]\n+(?=## )/m, '')}</DocMarkdown>

@@ -11,7 +11,7 @@
 // renamed on one component, a type or a file renamed. What a script can't decide (a removed token with nothing to
 // put instead, a prop passed in an object rather than written on the tag) is listed at the end as file:line to
 // check by hand, and a note-only change points at the lines a breaking entry touches when there is nothing to rename
-// (a class that moved to another stylesheet, a removed label). The upgrade guide (docs/Upgrading.mdx) lists every
+// (a class that moved to another stylesheet, a removed label). The upgrade guide (docs/Changelog.mdx) lists every
 // breaking entry, made here or not, and the command ends by saying so.
 //
 // It reads the text, without a parser, so it needs nothing installed: a tag is found from its name to the `>` that

@@ -18,8 +18,8 @@ import { say } from './words';
 
 export type Loaded = { page: Page; Content: React.ComponentType<{ components?: Record<string, React.ElementType> }>; docs: ComponentDoc[]; builtWith: BuiltWith | null };
 
-// The page's sections: its h2 and h3, without the headings inside a story or the docs' pictures.
-const HEADINGS = ['h2', 'h3'].map((h) => `${h}[id]:not([data-site-demo] *, .sb-anatomy *, .sb-dodont *, .sb-unstyled *)`).join(', ');
+// The page's sections: its h2 and h3, without the headings inside a story, the docs' pictures or a part that starts closed.
+const HEADINGS = ['h2', 'h3'].map((h) => `${h}[id]:not([data-site-demo] *, .sb-anatomy *, .sb-dodont *, .sb-unstyled *, .sb-fold__body *)`).join(', ');
 
 const slug = (text: string) => text.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '') || 'section';
 

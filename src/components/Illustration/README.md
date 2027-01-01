@@ -1,6 +1,6 @@
 # Illustration
 
-A small pixel drawing for an empty state, an error page or a finished flow. It's drawn in tones of the theme's accent, so it fits every theme and follows a brand's overrides without new artwork. The style is described in [Illustration](?path=/docs/foundations-illustration--docs) under Foundations.
+A small pixel drawing for an empty state, an error page or a finished flow. It's drawn in tones of the theme's accent, so it fits every theme and follows a brand's overrides without new artwork. The style is described in [Illustration](?path=/docs/foundations-icons-and-illustration--docs#illustration-style) under Foundations.
 
 **Also called:** spot illustration, artwork.
 

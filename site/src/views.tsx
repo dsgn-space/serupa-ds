@@ -1,4 +1,4 @@
-// The site's own pages (the front page, the story, the theme gallery, the showcase), each loaded when someone goes to
+// The site's own pages (the front page, the about page and the showcase), each loaded when someone goes to
 // it: with them in the first script, every docs page also brought their screens, samples and icons.
 import * as React from 'react';
 import { Loader } from '../../src/components/Loader/Loader';
@@ -9,7 +9,6 @@ import { say } from './words';
 export const VIEWS: Record<string, () => Promise<React.ComponentType>> = {
   '/': () => import('./Home').then((m) => m.Home),
   '/about': () => import('./About').then((m) => m.About),
-  '/themes': () => import('./Themes').then((m) => m.Themes),
   '/showcase': () => import('./Showcase').then((m) => m.Showcase),
 };
 const loaded = new Map<string, React.ComponentType>();

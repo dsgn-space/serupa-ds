@@ -1,33 +1,40 @@
-// The story page: why Serupa exists and how it is made (site/content/story.md, the one piece of the site written
-// for it alone), then the principles, read from their page.
+// The about page: Diki's introduction, in their own words (change it only when Diki asks), then what Serupa has
+// and where its accessibility stands. Its counts are read from the site's pages, so none is typed in.
 import * as React from 'react';
-import story from '../content/story.md?raw';
 import { Button } from '../../src/components/Button/Button';
 import { Heading } from '../../src/components/Heading/Heading';
-import { Principle, PRINCIPLES } from './principles';
-import { Markdown } from './markdown';
+import { Link } from '../../src/components/Link/Link';
+import { languages } from './language';
+import { COUNT, pages } from './pages';
 import { Shell } from './Shell';
+import { BRANDS } from './theme';
+
+const count = (section: string) => pages.filter((p) => p.section === section && p.stories).length;
+const FACTS: Array<[number, string]> = [[COUNT, 'components'], [count('Patterns'), 'page patterns'], [count('Blocks'), 'blocks'], [BRANDS.length, 'brand colors'], [languages().length, 'languages']];
 
 export function About() {
-  React.useEffect(() => { document.title = 'The story · Serupa'; window.scrollTo(0, 0); }, []);
+  React.useEffect(() => { document.title = 'About · Serupa'; window.scrollTo(0, 0); }, []);
   return <Shell english>
-    <article className="site-doc site-about">
+    <article className="site-doc">
       <header className="site-title">
-        <Heading level={1} className="site-h1">The story behind Serupa</Heading>
-        <p className="site-p">A design system by Diki: one set of tokens, themes and accessible components that every project starts from.</p>
+        <Heading level={1} className="site-h1">Hi, I’m Diki</Heading>
+        <p className="site-p">I’m a senior product designer based in Indonesia. This is Serupa, a design system I make for my own projects.</p>
       </header>
-      <Markdown>{story}</Markdown>
 
-      <Heading level={2} id="principles" className="site-h site-h2">The principles</Heading>
-      <p className="site-p">These principles guide how the components, the tokens and the docs are made. When two of them pull apart, accessibility comes first.</p>
-      <ol className="site-principles site-principles--two" role="list">
-        {PRINCIPLES.map((p, i) => <Principle key={p.name} name={p.name} line={p.line} n={i + 1} />)}
-      </ol>
-      <p className="site-more"><Button href="/foundations/design-principles" variant="outline" endIcon="arrow_forward">The design principles</Button></p>
+      <Heading level={2} id="why" className="site-h site-h2">Why a design system, now</Heading>
+      <p className="site-p">AI has made it easy to produce a screen. Keeping the tenth screen consistent with the first is still hard, because AI only knows what it’s been told.</p>
+      <p className="site-p">So I started writing things down: which blue, how much space, what an error should say. Serupa is the result. It gives AI, and me, the same answers every time.</p>
 
-      <Heading level={2} id="next" className="site-h site-h2">See it at work</Heading>
-      <p className="site-p">The showcase puts the patterns on a phone, a tablet and a laptop, and the themes page shows one piece of product under every theme.</p>
-      <p className="site-more flex flex-wrap gap-3"><Button href="/showcase" endIcon="arrow_forward">Open the showcase</Button><Button href="/themes" variant="outline">Compare the themes</Button></p>
+      <Heading level={2} id="name" className="site-h site-h2">About the name</Heading>
+      <p className="site-p">“Serupa” is Indonesian for “alike”. That’s all I wanted from it: things that look like they belong together.</p>
+      <p className="site-p">I made the design decisions, and AI helped me build it. It’s still a work in progress, and I learn something from every component.</p>
+
+      <Heading level={2} id="system" className="site-h site-h2">What’s in it</Heading>
+      <ul className="site-facts" role="list">{FACTS.map(([n, what]) => <li key={what}><b>{n}</b> {what}</li>)}</ul>
+
+      <Heading level={2} id="accessibility" className="site-h site-h2">Accessibility</Heading>
+      <p className="site-p">The target is WCAG 2.2 AA in every theme, and a check measures the components’ color pairs in each one. One exception is deliberate: in the bright brands, such as orange and sky, the white label on a filled button is under 4.5:1. <Link href="/foundations/accessibility">See where it stands</Link></p>
+      <p className="site-more"><Button href="/showcase" endIcon="arrow_forward">Open Showcase</Button></p>
     </article>
   </Shell>;
 }

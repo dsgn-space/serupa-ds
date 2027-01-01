@@ -1,4 +1,4 @@
-// Accessibility Conformance Report (18, 162): docs/acr.json, which the Accessibility statement page shows as VPAT
+// Accessibility Conformance Report (18, 162): docs/acr.json, which the Accessibility page shows as VPAT
 // 2.5's table, lists every WCAG 2.2 success criterion at levels A and AA once, with its own name and level, in
 // order, and one of VPAT's conformance terms; each has remarks, and a criterion the package doesn't fully support
 // says why. Its review can't be for a version newer than the package. The statement's page reads it too.

@@ -11,15 +11,15 @@ const raised = sizeBudgets([['Meter.json', { alone: 3.0, share: 0.5, css: 1.0 }]
 t('a size budget is the highest of the component\'s file and its raise files', JSON.stringify(raised) === '{"Meter":{"alone":3.2,"share":0.5,"css":1.2}}', JSON.stringify(raised));
 t('a raise file is named by its branch, and a detached checkout by "local"', raiseTag('claude/fix-x') === 'claude-fix-x' && raiseTag('HEAD') === 'local' && raiseTag('') === 'local', [raiseTag('claude/fix-x'), raiseTag('HEAD')].join(' '));
 t('a change to workflows and tools alone builds the same package', builtUnchanged(['.github/workflows/ci.yml', 'tools/runner-watch.mjs', 'tools/test/site.mjs', 'tools/README.md']));
-for (const f of ['src/components/Meter/Meter.tsx', 'tools/build/build.mjs', 'tools/utilities/template.mjs', 'tools/tokens/build.mjs', 'tools/typescript/api.mjs', 'tools/lint/a11y-components.mjs', '.github/actions/setup/action.yml', 'tools/test/tree-shake.mjs', 'tools/test/lib.mjs', 'tools/test/baseline-server/Meter.html', 'docs/Upgrading.mdx', 'package.json', '.changeset/x.md']) {
+for (const f of ['src/components/Meter/Meter.tsx', 'tools/build/build.mjs', 'tools/utilities/template.mjs', 'tools/tokens/build.mjs', 'tools/typescript/api.mjs', 'tools/lint/a11y-components.mjs', '.github/actions/setup/action.yml', 'tools/test/tree-shake.mjs', 'tools/test/lib.mjs', 'tools/test/baseline-server/Meter.html', 'docs/Changelog.mdx', 'package.json', '.changeset/x.md']) {
   t(`a change to ${f} runs the built package's checks`, !builtUnchanged(['.github/workflows/ci.yml', f]));
 }
 t('no change at all runs them', !builtUnchanged([]));
 t('a change to workflows and tools the docs site doesn\'t read builds the same site', siteUnchanged(['.github/workflows/ci.yml', 'tools/runner-watch.mjs', 'tools/test/size.mjs', 'tools/build/build.mjs']));
-for (const f of ['tools/test/site.mjs', 'tools/site/head.mjs', 'tools/health.mjs', 'tools/utilities/template.mjs', 'tools/build/registry.mjs', 'tools/test/lib.mjs', 'site/src/blocks.tsx', 'docs/Upgrading.mdx', 'src/components/Meter/Meter.mdx', '.github/actions/setup/action.yml']) {
+for (const f of ['tools/test/site.mjs', 'tools/site/head.mjs', 'tools/health.mjs', 'tools/utilities/template.mjs', 'tools/build/registry.mjs', 'tools/test/lib.mjs', 'site/src/blocks.tsx', 'docs/Changelog.mdx', 'src/components/Meter/Meter.mdx', '.github/actions/setup/action.yml']) {
   t(`a change to ${f} runs the site check`, !siteUnchanged(['.github/workflows/ci.yml', f]));
 }
-t('a site page answers to its folder\'s name, a docs page to its file', sitePageKey('src/patterns/StoreLocator/StoreLocator.mdx') === 'StoreLocator' && sitePageKey('docs/Upgrading.mdx') === 'docs/Upgrading.mdx', sitePageKey('src/patterns/StoreLocator/StoreLocator.mdx'));
+t('a site page answers to its folder\'s name, a docs page to its file', sitePageKey('src/patterns/StoreLocator/StoreLocator.mdx') === 'StoreLocator' && sitePageKey('docs/Changelog.mdx') === 'docs/Changelog.mdx', sitePageKey('src/patterns/StoreLocator/StoreLocator.mdx'));
 const wide = storyWideTests();
 t('a narrowed run brings every shared test that walks the covered stories (fieldKinds missed #2483\'s CommandPalette field)', ['fieldKinds', 'forcedColorStates', 'ariaStories', 'propFuzz'].every((f) => wide.includes(`src/internal/${f}.test.tsx`)), wide.join(' '));
 t('and every shared test that goes through the blocks\' and patterns\' stories, when it covers one', ['requiredMarks', 'sectionHeadings', 'appBar'].every((f) => partWideTests().includes(`src/internal/${f}.test.tsx`)), partWideTests().join(' '));
@@ -48,7 +48,7 @@ const none = ['CONTRIBUTING.md', '.github/pull_request_template.md', 'tools/test
   'tools/skill-eval/results/2026-11-06-agentic/with/sign-in.1/src/App.tsx', 'tools/ci.mjs', '.github/workflows/nightly.yml', '.github/workflows/screen-readers.yml', 'AGENTS.md', 'skills/serupa/references/forms.md'];
 t('the release scripts, the Node checks and the other workflows cover no component', affectedComponents(none)?.size === 0, list(affectedComponents(none)));
 for (const f of ['.github/workflows/ci.yml', 'tools/test/lib.mjs', 'tools/test/storybook.mjs', 'tools/test/vitest/setup.ts', 'CHANGELOG.md', 'README.md']) t(`a change to ${f} tests everything`, affectedComponents([f]) === null);
-const touched = touchedComponents(['src/components/Kanban/Kanban.tsx', 'tools/test/baseline-size/Sidebar.json', 'docs/LoadingAndWaiting.mdx', 'src/internal/labels.ts']);
+const touched = touchedComponents(['src/components/Kanban/Kanban.tsx', 'tools/test/baseline-size/Sidebar.json', 'docs/BuildAPage.mdx', 'src/internal/labels.ts']);
 t('for Visual, a change to CI alone draws Button only (main and the branch are drawn alike)', list(affectedComponents(visualScope(['.github/workflows/ci.yml', '.github/actions/setup/action.yml', '.nvmrc']))) === 'Button');
 t('for Visual, CI beside a component draws that component', list(affectedComponents(visualScope(['.github/workflows/ci.yml', 'src/components/Meter/Meter.css']))) === 'Meter');
 t('for Visual, CI beside shared code still draws everything', affectedComponents(visualScope(['.github/workflows/ci.yml', 'src/internal/provider.tsx'])) === null);
@@ -60,8 +60,8 @@ t('for Visual, shared code beside a component draws both', drawn(['src/internal/
 t('for Visual, a module Storybook\'s preview imports (the provider, the labels) still draws everything', drawn(['src/internal/provider.tsx']) === 'everything' && drawn(['src/internal/labels.ts']) === 'everything');
 t('for Visual, a shared story or a module no folder imports still draws everything', drawn(['src/internal/playground.stories.tsx']) === 'everything' && drawn(['src/internal/plural.ts']) === 'everything');
 t('the tests still test everything for shared code', affectedComponents(['src/internal/virtual.ts']) === null);
-t('a change that tests everything still names the components it edits itself (Kanban, and Sidebar by its size budget)', list(touched) === 'Kanban, Sidebar' && affectedComponents(['src/components/Kanban/Kanban.tsx', 'docs/LoadingAndWaiting.mdx']) === null, list(touched));
-t('a change to no component folder edits none', touchedComponents(['docs/LoadingAndWaiting.mdx', 'tokens.json']).size === 0);
+t('a change that tests everything still names the components it edits itself (Kanban, and Sidebar by its size budget)', list(touched) === 'Kanban, Sidebar' && affectedComponents(['src/components/Kanban/Kanban.tsx', 'docs/BuildAPage.mdx']) === null, list(touched));
+t('a change to no component folder edits none', touchedComponents(['docs/BuildAPage.mdx', 'tokens.json']).size === 0);
 const deps = withDependents(new Set(['Button']));
 t('a component brings the ones that use it (Button: ToggleButton, and Dialog through IconButton)', deps.has('Button') && deps.has('ToggleButton') && deps.has('Dialog') && !deps.has('Meter'), list(deps));
 t('a component its stories use counts too (Input: Field, whose stories show one)', withDependents(new Set(['Input'])).has('Field'), list(withDependents(new Set(['Input']))));

@@ -1,0 +1,48 @@
+import { Meta } from '@storybook/addon-docs/blocks';
+import { ElevationLevels, Fold, ReadmeSections, TokenTable } from '../blocks';
+import { ControlSizes } from '../controlSizes';
+
+<Meta title="Foundations/Layout and shape" />
+
+{/* also: Spacing, Corner radius, Elevation, responsive, breakpoints, media queries, control sizes, shadows, borders, z-index, stacking, layers */}
+{/* description: How a page is laid out, the spacing scale, the three control sizes, the corners and the levels of depth. */}
+
+# Layout and shape
+
+The space between things, how tall the controls are, how round the corners are and what sits above what. Each is a token with a name for its job, so a whole product changes from one place.
+
+<ReadmeSections headings={["Page layout"]} fold={["Navigation by width", "Containers", "A typical app page"]} />
+
+<ReadmeSections headings={["Spacing"]} />
+
+<Fold title="Spacing tokens" level={3}>
+
+<TokenTable group="spacing" preview="space" />
+
+</Fold>
+
+<ReadmeSections headings={["Control sizes"]} />
+
+<ControlSizes />
+
+<ReadmeSections headings={["Corner radius"]} fold={["Radius steps"]} />
+
+<Fold title="Radius tokens" level={3}>
+
+<TokenTable group="radius" preview="radius" />
+
+</Fold>
+
+<ReadmeSections headings={["Elevation and layers"]} fold={["The levels", "Light and dark", "Layers and z-index"]}>
+
+<ElevationLevels />
+
+</ReadmeSections>
+
+<Fold title="Shadow and border tokens" level={3}>
+
+<TokenTable group="shadow" preview="shadow" />
+
+<TokenTable group="borders" />
+
+</Fold>

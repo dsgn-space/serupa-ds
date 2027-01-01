@@ -58,11 +58,14 @@ export function usePath(): string {
 // The repository's files on GitHub, for a link the docs write relative to a file of it (CONTRIBUTING.md, LICENSE).
 const REPO = pkg.repository.url.replace(/^git\+/, '').replace(/\.git$/, '') + '/blob/main/';
 
+// Pages only Storybook has, and what the site has in their place.
+const ELSEWHERE: Record<string, string> = { introduction: '/getting-started', 'guides-choose-a-component': '/components', 'versioning-and-tools': '/changelog#versioning' };
+
 /** Where a link in the docs leads on the site: a Storybook link's page, a page's .mdx file's page, another file of the
  *  repository on GitHub, or the href as it is. */
 export function resolve(to: string): string {
   // A link written relative to its file, as GitHub follows it: on the site the browser would take it relative to the
-  // page's address, to a page there is none of (/versioning-and-tools linked /CONTRIBUTING.md).
+  // page's address, to a page there is none of (/changelog linked /CONTRIBUTING.md).
   // Only a file's name (README.md, LICENSE) or a folder's (docs/rfcs/): an example's own relative link stays as it is.
   const file = /^(?![/#?]|[a-z][a-z0-9+.-]*:)(?:\.{1,2}\/)*((?:[\w.-]+\/)*(?:[\w-]+\.[a-z]+|[A-Z][A-Z_]+|[\w.-]+\/))(#.*)?$/.exec(to);
   if (file) {
@@ -75,7 +78,7 @@ export function resolve(to: string): string {
   const story = /^\?path=\/(docs|story)\/([a-z0-9-]+?)(?:--([a-z0-9-]+))?(#[\w-]+)?$/.exec(to);
   if (!story) return to;
   const page = pageForStorybook(story[2]!);
-  if (!page) return to;
+  if (!page) return ELSEWHERE[story[2]!] ?? to;
   return page.path + (story[1] === 'story' && story[3] ? '#' + story[3] : story[4] ?? '');
 }
 
