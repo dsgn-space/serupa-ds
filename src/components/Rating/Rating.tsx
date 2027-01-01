@@ -13,6 +13,7 @@ import { FieldContext, useFieldControl } from '../../internal/field';
 import { delegateFocus, useAutoFocus } from '../../internal/focus';
 import { en as words } from './labels';
 import { isRtl } from '../../internal/position';
+import { useHandleDrag, type HandlePointer } from '../../internal/handleDrag';
 
 export interface RatingProps extends Omit<React.HTMLAttributes<HTMLDivElement>, 'onChange' | 'defaultValue'> {
   /** The rating (controlled), or null for none. Use with onValueChange. */
@@ -51,7 +52,7 @@ const round = (n: number, by: number) => Math.round(n / by) * by;
 function RatingRender({ ref, ...given }: RatingProps & React.RefAttributes<HTMLDivElement>) {
   const props = useFieldControl(given);   // a surrounding Field's id, hint, required, invalid and disabled
   const fieldLabel = React.useContext(FieldContext)?.labelId;   // a Field's <label for> can't name a group, so it's aria-labelledby
-  const { invalid, value: valueIn, defaultValue, onValueChange, max: maxIn, allowHalf, clearable, readOnly, disabled, name, form, required, size: sizeIn, className, onKeyDown, onPointerLeave, autoFocus, ...rest } = props;
+  const { invalid, value: valueIn, defaultValue, onValueChange, max: maxIn, allowHalf, clearable, readOnly, disabled, name, form, required, size: sizeIn, className, onKeyDown, onPointerLeave, onPointerDown, autoFocus, ...rest } = props;
   const nameRef = useNameCheck('Rating', NAME_HOW.group);
   const sds = useSettings(words), locale = useLocale();
   const size = oneOf(SIZES, sizeIn, 'md');
@@ -85,6 +86,37 @@ function RatingRender({ ref, ...given }: RatingProps & React.RefAttributes<HTMLD
     if (n === live.current) return;
     if (!controlled) { live.current = n; setOwn(n); }
     if (onValueChange) onValueChange(n);
+  };
+  // A finger (or the mouse, held down) slid across the stars lights them up to where it is, and letting go picks that
+  // rating, once. Before the first star it's the lowest one: a slide never clears. A tap or a click is the radios' own.
+  const { begin, pointerRef, cancel } = useHandleDrag();
+  React.useEffect(() => { if (off) cancel(); }, [off, cancel]);
+  const under = (p: HandlePointer) => {
+    const el = root.current, all = el ? [...el.querySelectorAll('.srp-rating__star')].map((s) => s.getBoundingClientRect()) : [];
+    const flip = !!el && isRtl(el);
+    let n = step;
+    all.forEach((b, i) => {
+      const along = flip ? b.right - p.x : p.x - b.left;
+      if (along >= 0) n = i + (allowHalf && along < b.width / 2 ? 0.5 : 1);
+    });
+    return n;
+  };
+  const slide = (e: React.PointerEvent<HTMLDivElement>) => {
+    const el = root.current;
+    if (!el || off || e.button !== 0 || !e.isPrimary) return;
+    begin('star', e, el, {
+      axis: 'x', scroll: () => false,
+      place: (p) => setHover(under(p)),
+      end: (p, dropped) => {
+        setHover(null);
+        if (dropped) return;
+        const n = under(p);
+        set(n);
+        // The arrow keys and Tab go on from the star picked, not from the one the slide started on.
+        const input = el.querySelector<HTMLElement>(`input[value="${n}"]`);
+        if (input) input.focus({ preventScroll: true });
+      },
+    });
   };
   // The choice the stars draw: a value between the choices (3.3, or 3.7 with halves) checks the radio of the star it shows (L8E61).
   const picked = value == null ? null : round(value, step);
@@ -140,7 +172,8 @@ function RatingRender({ ref, ...given }: RatingProps & React.RefAttributes<HTMLD
     <div {...rest} ref={ref2} role="radiogroup" aria-labelledby={rest['aria-labelledby'] || (rest['aria-label'] ? undefined : fieldLabel)}
       aria-invalid={invalid || undefined} aria-disabled={off || undefined} aria-required={required || rest['aria-required'] === true || rest['aria-required'] === 'true' || undefined} className={classes} data-disabled={off ? '' : undefined}
       data-component="rating" data-size={size}
-      onPointerLeave={(e) => { if (onPointerLeave) onPointerLeave(e); setHover(null); }}
+      onPointerDown={(e) => { if (onPointerDown) onPointerDown(e); if (!e.defaultPrevented) slide(e); }}
+      onPointerLeave={(e) => { if (onPointerLeave) onPointerLeave(e); if (!pointerRef.current?.moved) setHover(null); }}
       onChange={(e) => {
         const t = e.target as HTMLInputElement, i = Number(t.dataset.star);
         if (t.type !== 'radio' || !Number.isFinite(i)) return;
@@ -175,7 +208,7 @@ function RatingRender({ ref, ...given }: RatingProps & React.RefAttributes<HTMLD
 /* Rating: stars to pick a score, or to show one. In a Field, the label names the group (aria-labelledby). Interactive, it's a role="radiogroup" of native radios, one per
    star (two per star with allowHalf), each named by the ratingStars label ("3 stars") and laid over its star (or
    half), so the arrow keys, Tab, forms and screen readers work as for any radio group; the stars up to the
-   pointer light up while it hovers. With clearable, picking the current rating again, Backspace or Delete clears
+   pointer light up while it hovers, and a finger slid across them picks the one it's let go on. With clearable, picking the current rating again, Backspace or Delete clears
    it. readOnly draws the stars as one role="img" named by the ratingValue label ("4.5 out of 5"). */
 /** Stars to pick a rating (a radio group) or to show one (readOnly: an image named "4.5 out of 5"). */
 export const Rating = /* @__PURE__ */ named('Rating', RatingRender);

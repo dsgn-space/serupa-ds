@@ -8,6 +8,7 @@ import { en as words } from './labels';
 import { isRtl } from '../../internal/position';
 import { modified } from '../../internal/roving';
 import { isComposing } from '../../internal/ime';
+import { useHandleDrag, type HandlePointer } from '../../internal/handleDrag';
 
 /** A day's state: up, degraded (partly working), down, or none (no data). */
 export type StatusState = 'up' | 'degraded' | 'down' | 'none';
@@ -82,11 +83,11 @@ function StatusTrackerRender({ ref, ...props }: StatusTrackerProps & React.RefAt
   const summary = props.summary === undefined ? (days.length ? L.statusSummary(percent, days.length, incidents) : null) : props.summary;
 
   const current = Math.min(Math.max(at ?? days.length - 1, 0), days.length - 1);
-  const move = (i: number) => {
+  const move = (i: number, still = false) => {
     const n = Math.min(Math.max(i, 0), days.length - 1);
     setAt(n); setFocused(n);
     const el = list.current && list.current.children[n];
-    if (el instanceof HTMLElement) el.focus();
+    if (el instanceof HTMLElement) el.focus({ preventScroll: still });
   };
   const onKeyDown = (e: React.KeyboardEvent<HTMLOListElement>) => {
     if (e.defaultPrevented || isComposing(e) || modified(e)) return;   // a key prevented before it here is left alone
@@ -106,16 +107,50 @@ function StatusTrackerRender({ ref, ...props }: StatusTrackerProps & React.RefAt
   };
 
   const listEvents = {
-    onKeyDown,
+    onKeyDown, onPointerDown: (e: React.PointerEvent<HTMLOListElement>) => slide(e),
     onMouseLeave: () => setHovered(null),
     onBlur: (e: React.FocusEvent<HTMLOListElement>) => { if (!e.currentTarget.contains(e.relatedTarget)) setFocused(null); },
   };
   // Too many days for the width: the strip scrolls in its own box, starting at the latest day. Not for a pixel over,
   // which is only rounding (Chrome 129 measures 601 of 600) and would cut the first day's ring by that pixel.
+  const [scrolls, setScrolls] = React.useState(false);
   React.useEffect(() => {
     const el = list.current;
-    if (el && el.scrollWidth - el.clientWidth > 1) el.scrollLeft = isRtl(el) ? -el.scrollWidth : el.scrollWidth;
+    if (!el) return;
+    const wide = () => el.scrollWidth - el.clientWidth > 1;
+    if (wide()) el.scrollLeft = isRtl(el) ? -el.scrollWidth : el.scrollWidth;
+    const look = () => setScrolls(wide());
+    look();
+    const ro = new ResizeObserver(look);
+    ro.observe(el);
+    return () => ro.disconnect();
   }, [days.length]);
+  // A finger (or a pen) slid along the strip shows the day under it, as the mouse does; let go, that day keeps the
+  // caption and the tab stop. Up and down still scrolls the page (touch-action in the CSS). A strip that scrolls
+  // sideways itself keeps its swipe: there, a finger rests on it for a moment first.
+  const { begin, hold, keepStill } = useHandleDrag();
+  const under = (p: HandlePointer) => {
+    const el = list.current, bars = el ? [...el.children] : [];
+    let near = 0, best = Infinity;
+    bars.forEach((bar, i) => { const b = bar.getBoundingClientRect(), d = Math.abs(p.x - (b.left + b.width / 2)); if (d < best) { best = d; near = i; } });
+    return near;
+  };
+  const slide = (e: React.PointerEvent<HTMLOListElement>) => {
+    const el = list.current;
+    if (!el || e.pointerType === 'mouse' || e.button !== 0 || !e.isPrimary || !days.length) return;
+    const go = (from: { pointerId: number; pointerType?: string; clientX: number; clientY: number }, held: boolean) => begin('day', from, el, {
+      axis: 'x', scroll: () => false,
+      place: (p) => setHovered(under(p)),
+      end: (p, cancel) => { setHovered(null); if (!cancel) move(under(p), true); },
+    }, held);
+    if (scrolls) hold(e.nativeEvent, (from) => go(from, true)); else go(e, false);
+  };
+  React.useEffect(() => {
+    const el = list.current;
+    if (!el) return;
+    el.addEventListener('touchmove', keepStill, { passive: false });
+    return () => el.removeEventListener('touchmove', keepStill);
+  }, [keepStill]);
   // The bars read the latest setAt through this, so their props stay the same while only the pointed day changes.
   const live = useLatest(setAt);
   const on = React.useCallback((i: number, focus: boolean) => { if (focus) { live.current(i); setFocused(i); } else setHovered(i); }, [live]);
@@ -124,7 +159,7 @@ function StatusTrackerRender({ ref, ...props }: StatusTrackerProps & React.RefAt
     <div {...rest} ref={(n) => setRef(ref, n)} className={cn('srp-status-tracker', props.className)} data-component="status-tracker">
       {/* One tab stop for the days (roving tabindex, as Table's and CodeBlock's scroll areas spread theirs): the keys
           move focus between the list's own items, so the list takes them. */}
-      <ol className="srp-status-tracker__days" role="list" ref={list} aria-label={props.label} aria-describedby={props['aria-describedby']} data-fade={day ? '' : undefined} {...listEvents}>
+      <ol className="srp-status-tracker__days" role="list" ref={list} aria-label={props.label} aria-describedby={props['aria-describedby']} data-fade={day ? '' : undefined} data-scrolls={scrolls ? '' : undefined} {...listEvents}>
         <Bars days={days} current={current} shown={shown} say={say} on={on} />
       </ol>
       <div className="srp-status-tracker__caption" aria-hidden>{(day && say(day)) || ' '}</div>
@@ -141,7 +176,7 @@ function StatusTrackerRender({ ref, ...props }: StatusTrackerProps & React.RefAt
 /* StatusTracker: a strip of bars, one a day, for uptime or job history. Each state is a
    plain bar in its color, light for no data; in forced colors and with more contrast each has its own shape too. The
    strip is one tab stop: the arrow keys, Home and End move between days, and the caption under it says the focused or pointed day in words ("Nov 3,
-   2026: Degraded. API slow"), as each bar's name does for screen readers, while the other bars fade. A summary line and a legend follow. */
+   2026: Degraded. API slow"), as each bar's name does for screen readers, while the other bars fade. A finger slid along the strip shows each day it passes. A summary line and a legend follow. */
 /** A strip of day bars for uptime or job history, with each day in words and a summary.
  *  @beta New: its API may still change in a minor release. Take this tag off once it has shipped with its bug bash done (CONTRIBUTING.md). */
 export const StatusTracker = /* @__PURE__ */ named('StatusTracker', StatusTrackerRender);

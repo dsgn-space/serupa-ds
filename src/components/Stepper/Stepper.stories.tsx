@@ -9,6 +9,7 @@ const meta = {
   component: Stepper,
   args: { steps: STEPS, current: 1, orientation: 'horizontal', size: 'md' },
   argTypes: {
+    variant: { control: 'inline-radio', options: ['circles', 'bar'] },
     orientation: { control: 'inline-radio', options: ['horizontal', 'vertical'] },
     size: { control: 'inline-radio', options: ['sm', 'md'] },
     current: { control: { type: 'range', min: 0, max: 4 } },
@@ -45,6 +46,12 @@ export const Vertical: Story = { args: { orientation: 'vertical', current: 2 } }
 export const WithError: Story = { args: { current: 2, steps: [{ title: 'Upload' }, { title: 'Check', status: 'error', description: '3 rows need fixing' }, { title: 'Import' }] } };
 /** A step that needs a look, but doesn't stop people. */
 export const WithWarning: Story = { args: { current: 2, steps: [{ title: 'Details' }, { title: 'Photos', status: 'warning', description: 'Add at least one' }, { title: 'Publish' }] } };
+/** A step whose work is running shows a spinner in place of its number or check, and is read out as loading. */
+export const WithLoading: Story = { args: { current: 1, steps: [{ title: 'Upload' }, { title: 'Check', status: 'loading', description: 'Reading 240 rows' }, { title: 'Import' }] } };
+/** `variant="bar"`: a thin bar over each title, for a few steps with short titles. */
+export const Bar: Story = { args: { variant: 'bar', current: 2 } };
+/** The bars in every state: done, in need of a look, wrong, loading and to come. */
+export const BarStates: Story = { args: { variant: 'bar', current: 3, steps: [{ title: 'Details' }, { title: 'Photos', status: 'warning' }, { title: 'Price', status: 'error' }, { title: 'Review', status: 'loading' }, { title: 'Publish' }] } };
 /** A form people can fill in any order: `clickable="all"` makes every step but the current one a button. */
 export const NonLinear: Story = {
   name: 'In any order',

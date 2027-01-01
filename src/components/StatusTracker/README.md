@@ -42,6 +42,7 @@ Drawn from the `Playground` story.
 - Add a `note` to each bad day: what happened and for how long. It's said with the day.
 - The summary counts degraded and down days as incidents, and the share of days up among the days with data. Pass `summary` for your own measure (minutes of downtime, say), or `null` for none.
 - With more days than fit, the strip scrolls sideways in its own box, starting at the latest day.
+- By touch, a tap shows a day, and a finger slid along the strip shows each day it passes; the one it's let go on stays in the caption until a tap elsewhere or Escape. Up and down still scrolls the page. On a strip that scrolls sideways, a swipe scrolls it, and a finger held still for a moment slides along the days instead.
 
 ### Do and don't
 
