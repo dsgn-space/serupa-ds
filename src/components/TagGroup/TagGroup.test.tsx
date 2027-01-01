@@ -139,12 +139,14 @@ describe('TagGroup', () => {
     expect(css(tag(on)).backgroundColor).toBe(picked);
   });
 
-  test('"Show more" is a link button as big as the group\'s label, underlined as a link is', async () => {
+  test('"Show more" is a link button as big as the group\'s label, underlined under the pointer', async () => {
     await render(<SerupaProvider locale="en-US"><TagGroup label="Labels" items={tags} max={2} /></SerupaProvider>);
     const m = page.getByRole('button', { name: /Show/ });
     const look = () => { const c = css(m.element()); return [c.color, c.fontSize, c.textDecorationLine]; };
     const size = css(page.getByText('Labels', { exact: true }).element()).fontSize;
-    expect(look()).toEqual([color('var(--fg-accent)'), size, 'underline']);
+    expect(look()).toEqual([color('var(--fg-accent)'), size, 'none']);
+    await userEvent.hover(m);
+    await expect.poll(look).toEqual([color('var(--fg-accent)'), size, 'underline']);
   });
 
   test('one Tab stop: the arrow keys move between tags, Home and End to the ends, and Tab returns to the last tag focused', async () => {
