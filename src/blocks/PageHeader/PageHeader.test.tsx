@@ -82,6 +82,19 @@ describe('Blocks/Page header', () => {
     expect(ran).toBe(0);
   });
 
+  test('a disabled action with a reason stays reachable by keyboard and says why, and still does nothing', async () => {
+    await page.viewport(1024, 768);
+    let ran = 0;
+    const screen = await render(<PageHeader title="Inbox" primary={{ label: 'Mark all as read', disabled: true, disabledReason: 'Nothing is unread', onSelect: () => { ran++; } }} />);
+    const mark = screen.getByRole('button', { name: 'Mark all as read' });
+    await userEvent.tab();
+    await expect.element(mark).toHaveFocus();
+    await expect.element(mark).toHaveAttribute('aria-disabled', 'true');
+    await expect.element(mark).toHaveAccessibleDescription('Nothing is unread');
+    await userEvent.keyboard('{Enter}');
+    expect(ran).toBe(0);
+  });
+
   test('on a phone, a disabled secondary action is still listed but can\'t be chosen', async () => {
     await page.viewport(360, 720);
     const screen = await render(<PageHeader title="Inbox" secondary={[{ label: 'Export', icon: 'download', href: '/export', disabled: true }]} />);

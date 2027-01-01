@@ -28,6 +28,8 @@ export interface PageHeaderAction {
   icon?: React.ComponentProps<typeof Button>['startIcon'];
   /** Can't be used now (nothing to do): the button, or the menu item on a phone, says so. */
   disabled?: boolean;
+  /** Why it's off, with disabled: the button stays reachable by keyboard and says this (a menu item on a phone stays off). */
+  disabledReason?: string;
 }
 export interface PageHeaderSection {
   label: string;
@@ -60,7 +62,7 @@ export interface PageHeaderProps {
 // A link with onSelect calls it too, as its menu item does on a phone. Keys by place: two actions can share a label.
 const button = (a: PageHeaderAction, variant: 'primary' | 'secondary', i = 0) =>
   a.href && !a.disabled ? <Button key={i} href={a.href} variant={variant} startIcon={a.icon} onClick={a.onSelect}>{a.label}</Button>
-    : <Button key={i} variant={variant} startIcon={a.icon} disabled={a.disabled} onClick={a.onSelect}>{a.label}</Button>;
+    : <Button key={i} variant={variant} startIcon={a.icon} disabled={a.disabled} disabledReason={a.disabled ? a.disabledReason : undefined} onClick={a.onSelect}>{a.label}</Button>;
 
 /** The top of a page: where it is, what it's called, what it's for, and what you can do there. */
 export function PageHeader({ breadcrumb, title, description, primary, secondary = [], sections, sectionsLabel = 'Sections', moreLabel = 'More actions', headingRef }: PageHeaderProps) {

@@ -76,7 +76,7 @@ export const StoppedAndFailed: Story = {
 /** Every word is a label: here in Indonesian. */
 export const Indonesian: Story = {
   render: () => <Page><Live initial={[]} labels={{ title: 'Asisten', assistant: 'Asisten', intro: 'Ajukan pertanyaan, atau mulai dengan salah satu ini.', suggestions: 'Saran',
-    copy: 'Salin jawaban', regenerate: 'Buat ulang', stopped: 'Dihentikan', stoppedSaid: 'Jawaban dihentikan', tryAgain: 'Coba lagi' }} /></Page>,
+    copy: 'Salin jawaban', regenerate: 'Buat ulang', writing: 'Jawaban masih ditulis', stopped: 'Dihentikan', stoppedSaid: 'Jawaban dihentikan', tryAgain: 'Coba lagi' }} /></Page>,
 };
 
 /** A long question and a long reply wrap inside their bubbles; nothing is cut off. */
