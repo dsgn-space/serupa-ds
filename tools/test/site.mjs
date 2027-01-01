@@ -148,7 +148,7 @@ const walk = (dir, out = []) => {
 const used = new Map();
 for (const f of [...walk(path.join(PROJECT, 'docs')), ...walk(path.join(PROJECT, 'src'))]) {
   for (const m of fs.readFileSync(f, 'utf8').matchAll(/import \{([^}]*)\} from '@storybook\/addon-docs\/blocks'/g)) {
-    for (const n of m[1].split(',').map((x) => x.trim()).filter(Boolean)) if (!used.has(n)) used.set(n, path.relative(PROJECT, f));
+    for (const n of m[1].split(',').map((x) => x.trim().split(/\s+as\s+/)[0]).filter(Boolean)) if (!used.has(n)) used.set(n, path.relative(PROJECT, f));
   }
 }
 const blocks = read('site/src/blocks.tsx');
