@@ -11,16 +11,16 @@ A team's events by month, week, day or as a list: add one from a form, open one 
 
 ## When to use it
 
-- Events people plan around and share: meetings, launches, time off, an on-call rota.
+- Events people plan around and share: meetings, launches, time off, an on-call rotation.
 
 ## When not to use it
 
-- Not for picking one day in a form: that's Date picker.
-- Not for a list of dated things with no times to plan around: that's the [Activity log pattern](?path=/docs/patterns-activity-log--docs), or Timeline.
+- Not for picking one day in a form: that's [Date picker](?path=/docs/components-forms-datepicker--docs).
+- Not for a list of dated things with no times to plan around: that's the [Activity log pattern](?path=/docs/patterns-activity-log--docs), or [Timeline](?path=/docs/components-data-display-timeline--docs).
 
 ## What each part is for
 
-- **Nothing needs a drag.** EventCalendar moves an event with Shift and the arrow keys as well as by dragging, and New event opens the same form a press on an empty day or hour does (2.5.7, 2.1.1).
+- **Nothing needs a drag.** [EventCalendar](?path=/docs/components-data-display-eventcalendar--docs) moves an event with Shift and the arrow keys as well as by dragging, and New event opens the same form a press on an empty day or hour does (2.5.7, 2.1.1).
 - **A press on an empty day or hour opens the form there**, on that day, at that hour, or all day from the month. The form needs only a title.
 - **The form says what's missing next to the field**: "Enter a title for the event.", "Choose an end after the start.", and focus goes to the first (3.3.1, 3.3.2). All day hides the times, so there's nothing there to get wrong. An add that fails says so in the dialog, which stays open with what was typed.
 - **After an add**, focus goes back to where the form was opened from, and a toast says the event and when (2.4.3, 4.1.3).
@@ -43,4 +43,4 @@ A move that can't be saved. Move any event to try it:
 - **Repeating events.** Expand them into their occurrences, each marked `repeating`, and ask whether a change is for one or all before you save it.
 - **Time zones.** Times are the reader's local times. A team across time zones says which one the event was set in, in its title or its details.
 - **Other people's changes.** When someone else changes an event, pass new `events` on a new `key`, and say what changed in a toast.
-- Rendering a `Toaster` once in the app.
+- Rendering a [`Toaster`](?path=/docs/components-feedback-toast--docs) once in the app.

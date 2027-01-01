@@ -65,7 +65,7 @@ export interface MessagesProps {
   /** The conversations failed to load: a message with Try again, which calls onRetry. Default: false. */
   loadFailed?: boolean | undefined;
   /** Loads the conversations again, after a failed load. */
-  onRetry?: (() => void) | undefined;
+  onRetry?: (() => void | Promise<unknown>) | undefined;
   /** Whether the app can reach its server. Left out, it follows the browser; false shows “You’re offline” at the top of
       the page, with what still works. */
   online?: boolean | undefined;
@@ -211,7 +211,7 @@ export function Messages({ conversations: start = demo, defaultOpen, onOpen, onS
       <header className="flex flex-wrap items-center justify-between gap-3 border-b border-separator bg-bg-raised px-4 py-3">
         <p className="m-0 text-base font-semibold">Acme</p>
       </header>
-      <Container as="main" size="xl" className="py-8 outline-none" id="main">
+      <Container as="main" size="xl" className="py-8 outline-none" id="main" aria-busy={loading && !loadFailed ? true : undefined}>
         <Stack gap={0}>
           <OfflineBanner online={online} placement="inline" className="mb-6">These are the conversations loaded before you went offline. Sending needs a connection.</OfflineBanner>
           <PageHeader title="Messages" />

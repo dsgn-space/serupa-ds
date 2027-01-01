@@ -144,7 +144,7 @@ export function StatusPage({ services = demoServices, incidents = demoIncidents,
         <p className="m-0 text-base font-semibold">Acme status</p>
         <Link underline="hover" href="#support">Contact support</Link>
       </header>
-      <Container as="main" size="md" className="py-8 outline-none" id="main">
+      <Container as="main" size="md" className="py-8 outline-none" id="main" aria-busy={loading && !loadFailed ? true : undefined}>
         <Stack gap={0}>
           <OfflineBanner online={online} placement="inline" className="mb-6">This is the status from when the page loaded. It may have changed.</OfflineBanner>
           <PageHeader title="Acme status" description="How our services are doing now and over the last 90 days." />

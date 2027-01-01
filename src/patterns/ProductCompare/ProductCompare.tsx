@@ -142,7 +142,7 @@ export function ProductCompare({ products = demo, features = demoFeatures, curre
         <p className="m-0 text-base font-semibold">Acme</p>
         <Link underline="hover" href="#cart">Cart</Link>
       </header>
-      <Container as="main" size="lg" className="py-8 outline-none" id="main">
+      <Container as="main" size="lg" className="py-8 outline-none" id="main" aria-busy={loading && !loadFailed ? true : undefined}>
         <Stack gap={0}>
           <OfflineBanner online={online} placement="inline" className="mb-6">These prices are from when the page loaded. Adding to your bag needs a connection.</OfflineBanner>
           <PageHeader breadcrumb={[{ label: 'Headphones', href: '#shop' }, { label: 'Compare' }]} title="Compare headphones"

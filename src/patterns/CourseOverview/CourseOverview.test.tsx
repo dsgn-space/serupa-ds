@@ -119,3 +119,14 @@ describe('CourseOverview: no lessons, a module with none, long titles, modules t
     } finally { await page.viewport(900, 700); }
   });
 });
+
+test('a long course counts its done lessons by lookup, not by scanning the list for each (Gemini 1 Jan)', () => {
+  const lessons = Array.from({ length: 2000 }, (_, i) => ({ id: 'l' + i, title: 'Lesson ' + i, minutes: 5 }));
+  const done = lessons.slice(0, 1999).map((l) => l.id);
+  let scans = 0;
+  const watched = new Proxy(done, { get(t, k, r) { if (k === 'includes') scans++; return Reflect.get(t, k, r) as unknown; } });
+  const p = courseProgress([{ id: 'm1', title: 'All', lessons }], watched);
+  expect(p.done).toBe(1999);
+  expect(p.next?.id).toBe('l1999');
+  expect(scans).toBe(0);
+});

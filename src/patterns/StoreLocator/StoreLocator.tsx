@@ -138,7 +138,7 @@ export function StoreLocator({ stores = demo, now, locate = fromBrowser, loading
         <p className="m-0 text-base font-semibold">Acme</p>
         <Link underline="hover" href="#help">Help</Link>
       </header>
-      <Container as="main" size="md" className="py-8 outline-none" id="main">
+      <Container as="main" size="md" className="py-8 outline-none" id="main" aria-busy={loading && !loadFailed ? true : undefined}>
         <Stack gap={0}>
           <OfflineBanner online={online} placement="inline" className="mb-6">These stores and hours are from when the page loaded. Finding stores near you needs a connection.</OfflineBanner>
           <PageHeader title="Find a shop" description="Collect an order, return something, or try it on first." />

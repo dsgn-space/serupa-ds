@@ -357,11 +357,11 @@ export function AccountSecurity({ twoStep: on0 = false, setupKey = 'JBSW Y3DP EH
               <p className="m-0 text-sm text-fg-secondary">{scheduled ? 'You can still keep it.' : deleteAfter == null ? 'This can’t be undone.'
                 : `You have ${deleteAfter} ${deleteAfter === 1 ? 'day' : 'days'} to change your mind.`}</p>
             </div>
-            <div className="flex flex-col items-start gap-3 md:col-span-2">
+            <div className="flex min-w-0 max-w-full flex-col items-start gap-3 md:col-span-2">
               {scheduled
                 ? <p className="m-0 max-w-prose">Your account will be deleted on {when}. Keep it from the message at the top of this page.</p>
                 : <p className="m-0 max-w-prose">Deleting removes your projects, files and settings for good, and signs you out everywhere.{planGoes} Download your data first if you want to keep a copy.</p>}
-              <div className="flex flex-wrap gap-2">
+              <div className="flex min-w-0 max-w-full flex-wrap gap-2">
                 <Button href={dataHref} variant="outline">Download your data</Button>
                 {scheduled ? null : <Button variant="outline" destructive onClick={() => askDelete(true)}>Delete account</Button>}
               </div>

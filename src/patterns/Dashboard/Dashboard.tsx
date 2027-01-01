@@ -140,7 +140,7 @@ export function Dashboard({ data = demo, loading = false, loadFailed = false, on
       <header className="border-b border-separator bg-bg-raised px-4 py-3">
         <p className="m-0 text-base font-semibold">Acme</p>
       </header>
-      <Container as="main" size="xl" className="py-8 outline-none" id="main" aria-busy={loading || undefined}>
+      <Container as="main" size="xl" className="py-8 outline-none" id="main" aria-busy={loading && !loadFailed ? true : undefined}>
         <Stack gap={6}>
           <OfflineBanner online={online} placement="inline">These numbers are from when the page loaded. They update when you’re back.</OfflineBanner>
           <PageHeader title={`Good morning, ${name}`} primary={firstRun ? undefined : { label: 'New project', onSelect: () => onCreateProject?.() }} />
@@ -211,9 +211,9 @@ export function Dashboard({ data = demo, loading = false, loadFailed = false, on
                     {loading ? <Skeleton shape="text" lines={4} label="Loading: Usage" /> : (
                       <>
                         <Meter label="Storage" showValue value={used} max={limit} high={limit * 0.8} optimum={0}
-                          formatValue={(v, _, max) => `${gb(v, locale)} of ${gb(max, locale)}${v >= max * 0.8 ? ', almost full' : ''}`} />
+                          formatValue={(v, _, max) => `${gb(v, locale)} of ${gb(max, locale)}${max > 0 && v >= max * 0.8 ? ', almost full' : ''}`} />
                         <Progress label={data.goal.label} showValue value={data.goal.done} max={data.goal.total}
-                          formatValue={(v, max) => `${formatNumber(v, locale)} of ${formatNumber(max, locale)} done`} />
+                          formatValue={(v) => `${formatNumber(v, locale)} of ${formatNumber(data.goal.total, locale)} done`} />   {/* the goal's own total: Progress counts a 0 as 100 */}
                         <Link href="#billing">Change plan</Link>
                       </>
                     )}

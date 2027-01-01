@@ -106,7 +106,7 @@ export function DataExport({ parts = demoParts, exports = demoExports, today, on
   const [list, setList] = React.useState(exports);
   // What the app passes once loading ends replaces what was there, which was empty or the demo.
   const [wasLoading, setWasLoading] = React.useState(loading);
-  if (wasLoading !== loading) { setWasLoading(loading); if (!loading) { setList(exports); } }
+  if (wasLoading !== loading) { setWasLoading(loading); if (!loading) { setList(exports); if (!chosen.length) setChosen(parts.map((p) => p.id)); } }   // parts that came with the load start chosen, as on arrival
   const [asked, setAsked] = React.useState(0);
   const listHeading = React.useRef<HTMLHeadingElement>(null);
   const total = exportSize(parts, chosen);
@@ -144,7 +144,7 @@ export function DataExport({ parts = demoParts, exports = demoExports, today, on
         <p className="m-0 text-base font-semibold">Acme Projects</p>
         <Link underline="hover" href="#settings">Settings</Link>
       </header>
-      <Container as="main" size="prose" className="py-8 outline-none" id="main">
+      <Container as="main" size="prose" className="py-8 outline-none" id="main" aria-busy={loading && !loadFailed ? true : undefined}>
         <Stack gap={0}>
           <OfflineBanner online={online} placement="inline" className="mb-6">This is what was loaded before you went offline. Requesting an export needs a connection.</OfflineBanner>
           <PageHeader breadcrumb={[{ label: 'Settings', href: '#settings' }, { label: 'Download your data' }]} title="Download your data"

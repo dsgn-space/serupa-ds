@@ -15,7 +15,7 @@ function Article() {
     <ul><li>Install the package.</li><li>Import the styles once.<ul><li>Or link the CSS file from a plain page.</li></ul></li><li>Render a component.</li></ul>
     <h3 id={install}>Install</h3>
     <ol><li>Run the installer.</li><li>Restart the dev server.</li></ol>
-    <pre><code>{'npm install @diki-stwn/serupa-ds\nimport "@diki-stwn/serupa-ds/styles.css";'}</code></pre>
+    <pre><code>{'npm install @diki-stwn/serupa-ds\nimport "@diki-stwn/serupa-ds/bundle.css";'}</code></pre>
     <blockquote><p>Good defaults make the right thing the easy thing.</p></blockquote>
     <table><thead><tr><th>Plan</th><th align="right">Seats</th><th align="right">Price</th></tr></thead><tbody><tr><td>Free</td><td align="right">3</td><td align="right">$0</td></tr><tr><td>Team</td><td align="right">25</td><td align="right">$12 a seat</td></tr></tbody></table>
     <hr />

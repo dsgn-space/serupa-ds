@@ -611,3 +611,14 @@ test('opening on a group of radios focuses the checked one, as Tab does, not the
   await userEvent.click(el('tsort'));
   await expect.poll(() => (document.activeElement as HTMLInputElement).value).toBe('new');
 });
+
+describe('Popover: a closed titled popover (Gemini 1 Jan)', () => {
+  test('points at its title only while the title is there', async () => {
+    const screen = await render(<Popover title="Filters" trigger={<Button>Open</Button>}><p>Body</p></Popover>);
+    const panel = () => document.querySelector('[data-component=popover]')!;
+    expect(panel().hasAttribute('aria-labelledby')).toBe(false);
+    await userEvent.click(screen.container.querySelector('button')!);
+    await expect.poll(() => panel().getAttribute('aria-labelledby')).toBeTruthy();
+    expect(document.getElementById(panel().getAttribute('aria-labelledby')!)?.textContent).toBe('Filters');
+  });
+});

@@ -16,7 +16,7 @@ import { Prose } from "@diki-stwn/serupa-ds";
 
 ## When not to use
 
-- Around your app's own screens and components: they space themselves with Stack and the spacing utilities, and Prose would add space between them.
+- Around your app's own screens and components: they space themselves with [Stack](../Stack/README.md) and the spacing utilities, and Prose would add space between them.
 - For one line or paragraph of text: use [Text](../Text/README.md), and [Heading](../Heading/README.md) for a heading.
 
 ## How to use
@@ -25,7 +25,7 @@ import { Prose } from "@diki-stwn/serupa-ds";
 - Each block is spaced from the one before it, with more space before a heading and none before the first block, so nothing needs a margin of its own. Lists, quotes, details, cells and definitions are spaced the same way inside.
 - The column is capped at about 65 characters a line (`container-prose`), the comfortable reading width. Give it a `className` such as `max-w-none` to fill its container.
 - Lists get their bullets and numbers back (disc, then circle and square when nested), indented with logical properties, so they sit on the right in RTL.
-- Links are base.css's bare links: Link's colors, underline and focus ring, and a long URL wraps. A visited link keeps the same color unless you set `--prose-link-visited`, for an article where readers want to see what they've already read.
+- Links are base.css's bare links: [Link](../Link/README.md)'s colors, underline and focus ring, and a long URL wraps. A visited link keeps the same color unless you set `--prose-link-visited`, for an article where readers want to see what they've already read.
 - A wide table or code block scrolls in its own box instead of widening the page. Images and videos never overflow the column, and an image that fails to load shows its alt text in muted italics.
 
 ### Do and don't

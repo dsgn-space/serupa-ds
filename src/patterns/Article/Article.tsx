@@ -106,7 +106,7 @@ export function Article({ title = 'Projects now open on what’s due this week',
                 {summary ? <p className="m-0 text-lg text-fg-secondary">{summary}</p> : null}
                 <div className="flex items-center gap-3">
                   <Avatar name={author.name} src={author.avatar} alt="" />
-                  <div className="flex flex-col text-sm">
+                  <div className="flex min-w-0 flex-col text-sm wrap-anywhere">
                     <span className="font-medium">{author.href ? (
                       <HoverCard trigger={<Link href={author.href}>{author.name}</Link>}>
                         <div className="flex max-w-xs flex-col gap-2 text-sm">
