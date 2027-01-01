@@ -152,6 +152,13 @@ function SegmentedControlRender({ ref, ...props }: SegmentedControlProps & React
     const cs = getComputedStyle(el);
     return { x: to.current + (parseFloat(cs.translate) || 0) * (isRtl(el) ? -1 : 1), w: parseFloat(cs.width) };
   };
+  // Where it is drawn as the new choice comes in, before React puts the new segment's width on it: Firefox starts a
+  // new width slide from elsewhere the moment that width lands, so it can't be read after (Cross-browser, 1 January).
+  const drawnThen = React.useRef<{ x: number; w: number } | null>(null);
+  useIsoLayoutEffect(() => {
+    const el = indicator.current;
+    drawnThen.current = el?.hasAttribute('data-slide') ? drawnAt(el) : null;
+  }, [value]);
   const settle = (el: HTMLElement, at: { x: number; w: number }) => { el.removeAttribute('data-slide'); el.style.translate = ''; el.style.insetInlineStart = at.x + 'px'; el.style.width = at.w + 'px'; };
   useIsoLayoutEffect(() => {
     const el = indicator.current;
@@ -161,7 +168,7 @@ function SegmentedControlRender({ ref, ...props }: SegmentedControlProps & React
     if (el && box && el.hasAttribute('data-slide')) {
       // A new choice mid-slide (quick clicks): it goes on from where it is drawn now, part way, not from where the last
       // slide was going, which made it jump there first and seem to skip a move.
-      if (was) was = { ...was, ...drawnAt(el) };
+      if (was) was = { ...was, ...(drawnThen.current ?? drawnAt(el)) };
       settle(el, box);
     }
     if (!el || !box || !was || was.v === value || !box.w || (was.x === box.x && was.w === box.w) || lastInputKeyboard()) return;

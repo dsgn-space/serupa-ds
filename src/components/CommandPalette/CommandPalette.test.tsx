@@ -372,8 +372,9 @@ describe('CommandPalette', () => {
     await userEvent.keyboard('10');
     await expect.poll(() => status()).toBe('Searching…');
     expect([list().getAttribute('aria-busy'), document.querySelector('dialog')!.textContent.includes('No matching commands')]).toEqual(['true', false]);
+    // Polled together: on a slow runner "1" alone can answer with these same two before "0" is typed, and "10" is still searching.
     await expect.poll(() => labels()).toEqual(['Invoice 1042', 'Refund 1042']);   // as given: "Refund" doesn't start with "10" and still shows, in order
-    expect([status(), list().hasAttribute('aria-busy'), activeLabel()]).toEqual([null, false, 'Invoice 1042']);
+    await expect.poll(() => [status(), list().hasAttribute('aria-busy'), activeLabel(), labels()]).toEqual([null, false, 'Invoice 1042', ['Invoice 1042', 'Refund 1042']]);
     await userEvent.keyboard('9');
     await expect.poll(() => status()).toBe(null);
     await expect.poll(() => document.querySelector('dialog')!.textContent.includes('No matching commands')).toBe(true);
