@@ -81,7 +81,7 @@ How the components work together for what most apps have to do.
 
 ### Messages and feedback
 
-Pick a message by two things: how soon people need to act, and how long the message stays true. A message that is too loud for what it says trains people to ignore the loud ones; one that is too quiet gets missed.
+Pick a message by two things: how soon people need to act, and how long the message stays true.
 
 #### Pick by urgency and how long it lasts
 
@@ -98,6 +98,8 @@ Pick a message by two things: how soon people need to act, and how long the mess
 | The end of a long task, with something to read or keep: a reference, what happens next | A page of its own, as the [Multi-step form](?path=/docs/patterns-multi-step-form--docs)'s confirmation |
 | A list or a search with nothing in it | An [EmptyState](?path=/docs/components-feedback-emptystate--docs) |
 
+<InStorybook>
+
 #### Tone
 
 Use the tone that matches what happened, and no louder: `success` for something done, `warning` for something to watch, `danger` for something that failed or will be lost, and `info` or neutral for the rest. Color is never the only sign: the info, success, warning and danger tones each have their own icon, and the words carry the meaning.
@@ -109,12 +111,16 @@ Use the tone that matches what happened, and no louder: `success` for something 
 - Name the action on its button ("Update card", "Try again"), not "OK".
 - An error never blames the person, and never shows a code alone. Put a code after the words, for support, if it helps.
 
+</InStorybook>
+
 #### How long it stays
 
 - A toast goes by itself after 5 seconds, so it never holds anything people must read. One that needs action, such as a failed upload with Retry, takes `autoDismiss: false` and stays until it's closed.
 - Never put an error about the page in a toast: it can go before people see it, and it isn't next to what failed. A failed save, a payment that didn't go through or a list that didn't load is an Alert beside it. A toast holds an error only for work people have already left, such as an upload that carried on in the background, and then it stays until it's closed.
 - An Alert stays until what it says is no longer true, or until people dismiss it, if it's dismissible.
 - An error on a field stays until the answer is right.
+
+<InStorybook>
 
 #### Asking for feedback or a rating
 
@@ -126,6 +132,8 @@ Asking "How are we doing?" is a message too, and the one people need least. Ask 
 - **Don't pester.** Leave weeks between requests, ask again only after people have done more, and stop for good once they've answered. Keep the answer with the account, not only in the browser, so a second device doesn't ask again.
 - **Say thanks, and act on a bad rating at once** where you can: offer help or a way to report the problem. Never send only the happy answers on to a public review page.
 - A rating of one reply, article or result (Helpful and Not helpful under an assistant's reply, or "Was this article helpful?") is always there and never asked for, so none of this limits it.
+
+</InStorybook>
 
 ### Loading and waiting
 
@@ -150,6 +158,8 @@ People wait best when they can see that something is happening and, where you kn
 - **Past 10 seconds, show how far it has got.** People give up on a ring that turns for longer than about 10 seconds. Use [Progress](?path=/docs/components-feedback-progress--docs) with a value, count the items when the work goes one by one ("12 of 40 files"), give the time left when you can estimate it, and offer Cancel when stopping is safe.
 - **Keep the space.** A loader, a skeleton and a loading button keep the size of what they stand for, so nothing on the page jumps when the content arrives.
 
+<InStorybook>
+
 #### For screen readers
 
 - A Loader or Skeleton with a `label` is announced as busy ("Loading orders"). On a page with several skeletons, name one and leave the rest decorative (`label=""`), so the wait is said once.
@@ -165,13 +175,15 @@ Each data view has its loading and failed states worked out, so the rows keep th
 
 Each one's "Loading and failed" story (or "Loading, empty and failed") shows the states.
 
+</InStorybook>
+
 #### When the wait fails
 
 Don't leave a spinner turning forever. Put a message where the content would have been, saying what didn't load and offering Try again: an [Alert](?path=/docs/components-feedback-alert--docs) in place of a section, SaveStatus's error for a save, or an [ErrorBoundary](?path=/docs/components-feedback-errorboundary--docs) around a widget that can break. When the connection is gone, [OfflineBanner](?path=/docs/components-feedback-offlinebanner--docs) says so once for the whole app. When the content has loaded and there is nothing to show, that's an [EmptyState](?path=/docs/components-feedback-emptystate--docs), not an error.
 
 ### Destructive actions
 
-Match the protection to how hard the action is to reverse. "Are you sure?" on everything trains people to click through without reading, so the dialog that matters gets ignored too.
+Match the protection to how hard the action is to reverse. When everything asks "Are you sure?", people stop reading the question.
 
 #### Pick by how hard it is to undo
 
@@ -194,6 +206,8 @@ Take the item out of the page at once, and hand the real work to `toast.undo` as
 - Focus starts on the safe button (`initialFocus`), so a quick Enter doesn't delete.
 - `alert` hides the ×, and a click on the backdrop doesn't close it, so the choice is made on purpose. Escape still cancels.
 
+<InStorybook>
+
 #### Destructive buttons elsewhere
 
 Use the [Button](?path=/docs/components-actions-button--docs)'s `destructive` only for actions that delete or can't be undone. Pick its variant by emphasis, as for any action: `outline` for "Delete" in a settings row, `ghost` for "Remove" on a list row, `link` for an inline "Revoke". Keep the solid one for the confirming step.
@@ -201,3 +215,5 @@ Use the [Button](?path=/docs/components-actions-button--docs)'s `destructive` on
 ## What stays the app's
 
 The components can't know these, so they're the app's to check on every page: the words in labels, links and errors; `alt` text for meaningful images; color carrying meaning only together with a second cue in your own content; captions for media; and a way to pause anything that moves for more than five seconds. Test each flow with the keyboard alone, a screen reader and 400% zoom.
+
+</InStorybook>

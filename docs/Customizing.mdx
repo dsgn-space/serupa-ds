@@ -43,11 +43,11 @@ Point a token at another token, never at a raw value: `var(--spacing-3)`, not `1
 [Colors and themes](?path=/docs/foundations-colors-and-themes--docs#settings) lists the attributes, such as `data-density` and `data-radius`. They go on `<html>` or on any element, and reach everything inside.
 For the controls' size, `<SerupaProvider size="sm">` (or `"lg"`) sets the default `size` of every form control inside it; a control's own `size` still wins. Cursors come from four tokens: `--cursor-interactive` (`pointer`), `--cursor-disabled` (`not-allowed`), `--cursor-grab` and `--cursor-grabbing`. Set `--cursor-interactive: default` on `:root` for the desktop-app feel where only links show the hand.
 
-To try every setting on your own screens, load the debug overlay (below): its Theme panel switches brand, mode, contrast, density, radius, shadow and type scale live, and says when a color pair fails contrast in the theme you picked.
-
 ## Your CSS always wins
 
 Serupa's styles sit in cascade layers (`srp.tokens`, `srp.base`, `srp.components`, `srp.utilities`). Your own CSS, outside any layer, beats all of them whatever its specificity, so an override never needs `!important` or a longer selector. If your CSS is in layers of its own, declare them after Serupa's.
+
+<InStorybook>
 
 ## Selectors you can rely on
 
@@ -66,8 +66,6 @@ A modifier class is for a variant or a size, never a state. The state classes th
 Avoid the classes of a component's inner parts (`.srp-btn__label`, `.srp-card__header`) and selectors that depend on how its markup nests (`.srp-card > div`). They move when a component is fixed or improved: the Versioning rules let them change in any release. If you find yourself reaching for one, a component token or a prop is missing: add it to the component rather than styling the part.
 
 The debug overlay (`dist/debug.js`, then `?serupa-debug` on the page) shows, for whatever you point at, its component, variant, state and the component tokens set on it, and checks that the colors you changed still pass contrast. Its Theme panel tries the page in every theme setting.
-
-<InStorybook>
 
 ## In your code
 

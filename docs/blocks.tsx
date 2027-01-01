@@ -248,7 +248,7 @@ export function ReadmeSections({ headings, reserve, fold, before, inStorybook = 
   }));
   const names = [...(fold === true ? headings : fold ?? []), ...inStorybook];
   const parted = (text: string) => foldsIn(text, names).filter((x) => !(onSite && typeof x !== 'string' && inStorybook.includes(x.title)));
-  const cut = before ? linked.search(new RegExp(`^#+ ${before}$`, 'm')) : -1, above = cut < 0 ? [] : parted(linked.slice(0, cut));
+  const cut = before ? linked.search(new RegExp(`^#+ ${before.replace(/[?.()]/g, '\\$&')}$`, 'm')) : -1, above = cut < 0 ? [] : parted(linked.slice(0, cut));
   const drawn = [...above, ...parted(linked.slice(Math.max(cut, 0)))];
   const first = cut < 0 ? drawn.findIndex((x) => typeof x !== 'string') : above.length;
   const draw = (x: (typeof drawn)[number], i: number) => (typeof x === 'string'
@@ -561,18 +561,20 @@ const BRANDS = [...new Map(T.color.themes.map((th) => [themeParts(th.id).brand, 
 const MODES: [string, string][] = [['light', 'Light'], ['dark', 'Dark'], ['light-more', 'Light, more contrast'], ['dark-more', 'Dark, more contrast']];
 
 /* eslint-disable jsx-a11y-x/no-interactive-element-to-noninteractive-role -- on a phone CSS draws this table as blocks (site.css), and a browser that then drops its table semantics gets them back from the roles */
+// The explorer starts on one theme and a screenful of rows: a color in every theme is a row taller than the screen.
+const FIRST = themeParts(T.color.themes[0].id), ROWS = 20, USERS = 4;
 /** Every token, shared and component: search by name, value, use or component, narrow by brand, mode, category and
  * component, see its value in each theme left and which components read it, and copy it as var(--name). */
 export function TokenExplorer() {
   const facts = useLoaded(loadFacts);
   const [q, setQ] = React.useState('');
-  const [brand, setBrand] = React.useState('');
-  const [mode, setMode] = React.useState('');
+  const [brand, setBrand] = React.useState(FIRST.brand);
+  const [mode, setMode] = React.useState(FIRST.mode);
   const [category, setCategory] = React.useState('');
   const [component, setComponent] = React.useState('');
-  const [limit, setLimit] = React.useState(60);
+  const [limit, setLimit] = React.useState(ROWS);
   const term = q.trim().toLowerCase().replace(/^var\(|\)$/g, '');
-  React.useEffect(() => setLimit(60), [term, brand, mode, category, component]);
+  React.useEffect(() => setLimit(ROWS), [term, brand, mode, category, component]);
   if (!facts) return null;
   const all = tokenIndex(facts);
   const components = (COMPONENTS ??= [...new Set(all.flatMap((t) => t.usedBy))].sort());
@@ -580,8 +582,8 @@ export function TokenExplorer() {
   const themes = T.color.themes.filter((th) => { const p = themeParts(th.id); return (!brand || p.brand === brand) && (!mode || p.mode === mode.replace('-more', '')); });
   const one = themes.length === 1;
   const hits = all.filter((t) => (!term || t.text.includes(term)) && (!category || t.category === category) && (!component || t.usedBy.includes(component)));
-  const filtered = !!(term || brand || mode || category || component);
-  const clear = () => { setQ(''); setBrand(''); setMode(''); setCategory(''); setComponent(''); };
+  const filtered = !!(term || category || component) || brand !== FIRST.brand || mode !== FIRST.mode;
+  const clear = () => { setQ(''); setBrand(FIRST.brand); setMode(FIRST.mode); setCategory(''); setComponent(''); };
   const swatch = (v: string) => isColor(v) ? <span aria-hidden="true" style={{ display: 'inline-block', width: 14, height: 14, marginInlineEnd: 6, verticalAlign: 'middle', borderRadius: 3, border: '1px solid var(--separator)', background: v }} /> : null;
   const shown = (v: { ref?: string; value: string }) => <>{swatch(v.value)}{v.ref && v.ref !== v.value ? <><code>{v.ref}</code> </> : null}<code>{v.value}</code></>;
   const select = (label: string, value: string, set: (v: string) => void, any: string, options: [string, string][]) => <Field label={label}>
@@ -614,7 +616,7 @@ export function TokenExplorer() {
           ? one ? <div style={{ whiteSpace: 'nowrap' }}>{shown(themedValue(t.themed, themes[0].id, more))}</div>
           : themes.map((th) => <div key={th.id} style={{ whiteSpace: 'nowrap' }}><span style={{ color: 'var(--fg-secondary)' }}>{th.name}: </span>{shown(themedValue(t.themed!, th.id, more))}</div>)
           : <div style={{ overflowWrap: 'anywhere' }}>{shown({ value: t.value! })}</div>}</TableCell>
-        <TableCell role="cell" data-label="Used by" style={atTop}>{t.usedBy.length ? t.usedBy.map((n, i) => <React.Fragment key={n}>{i ? ', ' : ''}<a href={`?path=/docs/${docsId[n] || `components-${n.toLowerCase()}`}--docs`} target="_top">{n}</a></React.Fragment>) : <span style={{ color: 'var(--fg-secondary)' }}>No component</span>}</TableCell>
+        <TableCell role="cell" data-label="Used by" style={atTop}>{t.usedBy.length ? t.usedBy.slice(0, USERS).map((n, i) => <React.Fragment key={n}>{i ? ', ' : ''}<a href={`?path=/docs/${docsId[n] || `components-${n.toLowerCase()}`}--docs`} target="_top">{n}</a></React.Fragment>) : <span style={{ color: 'var(--fg-secondary)' }}>No component</span>}{t.usedBy.length > USERS ? ` and ${t.usedBy.length - USERS} more` : ''}</TableCell>
         <TableCell role="cell" data-label="Use" style={atTop}>{code(t.usage)}</TableCell>
       </TableRow>)}</TableBody>
     </Table> : <p style={{ margin: 0 }}>No token matches.</p>}
@@ -633,7 +635,7 @@ export function UpgradeGuide() {
   if (changelog === null || facts === null) return null;
   const auto = transformsAfter(null) as Transform[];
   const next = upcomingMajor(pkg.version, facts.pendingChangesets, auto.map((t) => t.version));
-  const majors: Major[] = [...(next ? [next] : []), ...majorsIn(changelog).slice(0, onSite ? 1 : undefined)];
+  const majors: Major[] = [...(next ? [next] : []), ...majorsIn(changelog)];
   return <>{majors.map((m) => {
     const prev = Number(m.version.split('.')[0]) - 1;
     const mine = auto.filter((t) => t.version === m.version);
@@ -652,15 +654,15 @@ export function UpgradeGuide() {
   })}</>;
 }
 
-/** The releases, newest first: the latest few as they are, the rest folded by major version. The site has the current
- *  major alone; CHANGELOG.md, which ships in the package, has them all. */
+/** The releases, newest first: the latest few as they are, the rest folded by major version. The site has the latest
+ *  alone; CHANGELOG.md, which ships in the package, has them all. */
 export function Releases({ open = 3 }: { /** How many are shown open. */ open?: number }) {
   const changelog = useLoaded(loadChangelog);
   const slugify = useSlugify();
   if (changelog === null) return null;
   const all = changelog.split(/\n(?=## \[?\d)/).slice(1).map((r) => r.replace(/^## \[([^\]]+)\] - (\S+)/, '## $1 ($2)')), latest = all.slice(0, open);
   const majorOf = (release: string) => /^## \[?(\d+)/.exec(release)![1];
-  const now = majorOf(all[0]), older = Map.groupBy(all.slice(open).filter((r) => !onSite || majorOf(r) === now), majorOf);
+  const now = majorOf(all[0]), older = Map.groupBy(onSite ? [] : all.slice(open), majorOf);
   return <>
     {latest.map((r, i) => <DocMarkdown key={i} slugify={slugify}>{r}</DocMarkdown>)}
     {[...older].map(([major, list]) => <Fold key={major} title={major === now ? `Earlier in version ${major}` : `Version ${major}`} slugify={slugify}><DocMarkdown slugify={slugify}>{demote(list.join('\n'))}</DocMarkdown></Fold>)}

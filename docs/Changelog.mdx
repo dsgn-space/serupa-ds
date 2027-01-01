@@ -1,16 +1,16 @@
 import { Meta } from '@storybook/addon-docs/blocks';
-import { Releases, UpgradeGuide } from './blocks';
+import { InStorybook, Releases, UpgradeGuide } from './blocks';
 
 <Meta title="Changelog" />
 
 {/* also: Upgrading, Versioning, release notes, releases, what's new, migration, migrate, breaking changes, upgrade, update, codemod, semver */}
-{/* description: What changed in the latest releases, how versions work and how to move up a major. */}
+{/* description: What changed in the latest releases, and how versions work. */}
 
 # Changelog
 
 <Releases />
 
-Every earlier release is in `CHANGELOG.md`, in the package.
+Every earlier release, with what each major breaks and what to do instead, is in `CHANGELOG.md`, in the package.
 
 ## Versioning
 
@@ -21,6 +21,8 @@ Versions follow [Semantic Versioning](https://semver.org).
 - **A major** removes or renames something, and says what to do instead. A name is marked deprecated at least four weeks before it goes.
 
 Components marked beta may still change in a minor release.
+
+<InStorybook>
 
 ## Upgrading
 
@@ -43,3 +45,5 @@ Commit first, so the change is one diff to review. What it can't decide on its o
 A theme file `serupa-brand` made is quicker to make again than to migrate: run `npx serupa-brand` with the same name and color after the upgrade, and it comes out in the new token names.
 
 <UpgradeGuide />
+
+</InStorybook>

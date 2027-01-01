@@ -20,7 +20,7 @@
   "/foundations/utility-classes": "/foundations/tokens-and-classes#utility-classes",
   "/accessibility-statement": "/foundations/accessibility",
   "/guides/build-a-form": "/guides/forms",
-  "/upgrading": "/changelog#upgrading",
+  "/upgrading": "/changelog",
   "/guides/messages-and-feedback": "/guides/build-a-page#messages-and-feedback",
   "/guides/loading-and-waiting": "/guides/build-a-page#loading-and-waiting",
   "/guides/destructive-actions": "/guides/build-a-page#destructive-actions",

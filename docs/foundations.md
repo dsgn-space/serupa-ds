@@ -236,7 +236,7 @@ For text with no role, a `text-*` class sets the size and line height, and a `ty
 
 Icons are **Material Symbols**, **Rounded** style, **Fill** on, weight 400, plus custom icons drawn to the same rules. Use no other icon set or style. Each icon is an inline SVG, so there's nothing to load and nothing flashes.
 
-Use the `Icon` component (`<Icon name="delete" />`) or pass a name to Button (`startIcon="add"`) or IconButton (`<IconButton icon="settings" label="Settings" />`). Every Material Symbol works by name; find one on the Foundations › Icons page of the docs, which searches all of them and copies the name. You can also pass an icon imported from `@diki-stwn/serupa-ds/icons` (`icon={RocketLaunch}`). Details are in the [Icon guidelines](../src/components/Icon/README.md).
+Use the `Icon` component (`<Icon name="delete" />`) or pass a name to Button (`startIcon="add"`) or IconButton (`<IconButton icon="settings" label="Settings" />`). Every Material Symbol works by name; find one in the gallery below. You can also pass an icon imported from `@diki-stwn/serupa-ds/icons` (`icon={RocketLaunch}`). Details are in the [Icon guidelines](../src/components/Icon/README.md).
 
 - **Sizes:** the `icon-size-*` tokens, `<Icon size="xs">` to `"xl"`: 14px (`sm` buttons, `text-xs`), 16px (`md` buttons, inline with `text-sm`), 20px (`lg` buttons, list rows, `text-base`), 24px (default, toolbars and navigation), 40px (empty states).
 - **Weight:** match the text beside the icon: weight 400 as drawn for regular and medium text, `weight="semibold"` or `weight="bold"` (the `icon-weight-*` tokens) next to semibold or bold text and headings.
@@ -283,7 +283,7 @@ For what Material Symbols doesn't have, draw your own on the same 24×24 grid, i
 
 ## Illustration style
 
-Illustrations are **pixel drawings**: friendly, bright and shaded, built from square dots. They all follow the same rules, so a shirt, a face and an empty box look drawn by one hand.
+Illustrations are **pixel drawings**: friendly, bright and shaded, built from square dots. They all follow the same rules, so a shirt, a face and an empty box look alike.
 
 Use an illustration where a picture helps: an empty or failed page, a finished flow, a stand-in for a photo. Use an [icon](?path=/docs/foundations-icons-and-illustration--docs#iconography) for an action, a status or a place in the navigation. Don't put two illustrations side by side to decorate, and don't mix this style with flat, outlined or 3D art.
 
@@ -301,7 +301,9 @@ Use an illustration where a picture helps: an empty or failed page, a finished f
 - **Faces:** simple and kind. Two dots for each eye, a short smile, a little pink on the cheeks. Skin and hair keep natural colors, and the shirt brings the bright one. No half-closed eyes, no teeth, no drawn lips.
 - **Subject:** one clear thing in a picture, large enough to read at its smallest size.
 
-**Drawing another.** The pictures are code, in `tools/pictures/`: `spots.mjs` (moments and principles), `faces.mjs`, `products.mjs` and `scenes.mjs`, on the drawing kit in `draw.mjs`, which does the tones, the checkerboards and the outlines. Add the drawing there, list it in `build.mjs`, and run `npm run pictures`.
+### Drawing another
+
+The pictures are code, in `tools/pictures/`: `spots.mjs` (moments and principles), `faces.mjs`, `products.mjs` and `scenes.mjs`, on the drawing kit in `draw.mjs`, which does the tones, the checkerboards and the outlines. Add the drawing there, list it in `build.mjs`, and run `npm run pictures`.
 
 ## Text
 
@@ -667,7 +669,7 @@ Wrap each band of the page (header, main content, footer) in a Container of the 
 
 Use spacing to show what belongs together: the closer two things are, the more related they look. Pick from a few steps of the spacing scale and use them the same way on every page.
 
-Pages come in two rhythms. An app screen (a dashboard, a list and its detail, settings, a form, a sign-in page) is dense: people work in it and scan it, so its page header, sections and cards all sit one step apart, `space-page` (24px). A long-form or marketing page (an article, a landing page, docs) is read top to bottom, so its sections and bands get room to breathe: `space-section` (32px) between sections and `space-band` (64px) between bands and after the page header. Inside a section the two rhythms are the same.
+Pages come in two rhythms. An app screen (a dashboard, a list and its detail, settings, a form, a sign-in page) is dense: people work in it and scan it, so its page header, sections and cards all sit one step apart, `space-page` (24px). A long-form or marketing page (an article, a landing page, docs) is read top to bottom, so its sections and bands get more space: `space-section` (32px) between sections and `space-band` (64px) between bands and after the page header. Inside a section the two rhythms are the same.
 
 | Between | Step | App screen | Long-form and marketing page |
 | --- | --- | --- | --- |
@@ -845,7 +847,7 @@ Rules of thumb:
 
 ## Motion
 
-Motion explains a change: where a menu came from, that a press registered, that something is still loading. It doesn't decorate, and nobody should have to wait for it. Most of it takes 100 to 300ms.
+Motion explains a change: where a menu came from, that a press registered, that something is still loading. Most of it takes 100 to 300ms.
 
 ### Should it move?
 
