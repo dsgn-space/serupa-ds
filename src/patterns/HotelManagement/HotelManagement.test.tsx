@@ -71,7 +71,7 @@ describe('Patterns/Hotel management', () => {
   test('a guest whose room isn’t ready moves to one that is, and can then be checked in', async () => {
     await render(<HotelManagement />);
     await expect.element(list('Arriving').getByText('Ana Putri hasn’t left yet')).toBeInTheDocument();
-    await button('Move Tom Becker to 104, which is ready').click();
+    await button('Move to 104, which is ready: Tom Becker').click();
     await expect.element(button('Check in Tom Becker')).toBeInTheDocument();
     await expect.element(list('Arriving').getByText(/Room 104 · 3 nights/)).toBeInTheDocument();
   });
@@ -87,18 +87,18 @@ describe('Patterns/Hotel management', () => {
     expect([dueOn(sent.stay!), sent.room]).toEqual([0, expect.objectContaining({ number: '101', status: 'dirty' })]);
     await go('Housekeeping');
     const needed = list('Needed today');
-    await expect.element(needed.getByRole('button', { name: 'Start cleaning 101' })).toBeInTheDocument();
+    await expect.element(needed.getByRole('button', { name: 'Start cleaning, room 101' })).toBeInTheDocument();
     // Tom Becker, due at two, is the first to need one.
     expect(needed.element().querySelector('li')?.getAttribute('data-room')).toBe('101');
   });
 
   test('a room cleaned in housekeeping can be given out at the desk', async () => {
     await render(<HotelManagement defaultScreen="housekeeping" />);
-    await button('Start cleaning 201').click();
-    await expect.element(button('Mark 201 ready')).toHaveFocus();
-    await button('Mark 201 ready').click();
+    await button('Start cleaning, room 201').click();
+    await expect.element(button('Mark ready, room 201')).toHaveFocus();
+    await button('Mark ready, room 201').click();
     await expect.element(list('Ready').getByRole('heading', { name: /201/ })).toBeInTheDocument();
-    await expect.poll(() => active().getAttribute('aria-label')).toBe('Mark 205 ready');
+    await expect.poll(() => active().getAttribute('aria-label')).toBe('Mark ready, room 205');
     await go('Today');
     await expect.element(button('Check in Priya Nair')).toBeInTheDocument();
   });

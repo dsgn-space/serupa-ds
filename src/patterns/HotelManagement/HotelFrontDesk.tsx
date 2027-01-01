@@ -61,7 +61,7 @@ export function HotelFrontDesk({ today, rooms, stays, roomsFailed, onOpen, onChe
                 badge={roomsFailed || !room ? null : <Badge dot tone={ready ? 'success' : 'warning'}>{ready ? 'Room ready' : waitingFor(room, stays)}</Badge>}
                 action={ready || roomsFailed
                   ? <Button aria-label={`Check in ${s.guest}`} onClick={() => onCheckIn(s)}>Check in</Button>
-                  : other ? <Button variant="secondary" aria-label={`Move ${s.guest} to ${other.number}, which is ready`} onClick={() => onMove(s, other)}>{`Move to ${other.number}`}</Button> : null} />
+                  : other ? <Button variant="secondary" aria-label={`Move to ${other.number}, which is ready: ${s.guest}`} onClick={() => onMove(s, other)}>{`Move to ${other.number}`}</Button> : null} />
             );
           })}
         </StayList>

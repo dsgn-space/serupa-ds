@@ -64,8 +64,8 @@ export function HotelHousekeeping({ today, rooms, stays, roomsFailed, onRetry, o
                     </div>
                     {why ? <p className="m-0 text-sm text-fg-secondary">{why}</p> : null}
                     {inside || isClosed(r) || r.status === 'ready' ? null : r.status === 'dirty'
-                      ? <Button key="next" size="lg" variant="secondary" className="mt-auto w-full" aria-label={`Start cleaning ${r.number}`} onClick={() => onStatus(r, 'cleaning')}>Start cleaning</Button>
-                      : <Button key="next" size="lg" className="mt-auto w-full" aria-label={`Mark ${r.number} ready`} onClick={() => onStatus(r, 'ready')}>Mark ready</Button>}
+                      ? <Button key="next" size="lg" variant="secondary" className="mt-auto w-full" aria-label={`Start cleaning, room ${r.number}`} onClick={() => onStatus(r, 'cleaning')}>Start cleaning</Button>
+                      : <Button key="next" size="lg" className="mt-auto w-full" aria-label={`Mark ready, room ${r.number}`} onClick={() => onStatus(r, 'ready')}>Mark ready</Button>}
                   </Card>
                 );
               })}
