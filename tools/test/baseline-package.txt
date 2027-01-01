@@ -2,6 +2,7 @@ CHANGELOG.md
 LICENSE
 README.md
 bin/brand/generate.mjs
+bin/lib/fileProblem.mjs
 bin/migrate/transforms.mjs
 bin/serupa-add.mjs
 bin/serupa-agents.mjs

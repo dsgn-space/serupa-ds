@@ -213,4 +213,7 @@ function main(argv) {
   console.log(`${out}: ${(result.length / 1024).toFixed(1)} KB (from ${Math.round(full.replace(/\/\*[\s\S]*?\*\//g, '').length / 1024)} KB)`);
 }
 
-if (process.argv[1] && fs.realpathSync(process.argv[1]) === fileURLToPath(import.meta.url)) { const code = await run('serupa-purge', main, process.argv.slice(2)); if (code !== undefined) process.exitCode = code; }
+if (process.argv[1] && fs.realpathSync(process.argv[1]) === fileURLToPath(import.meta.url)) {
+  // No top-level await here: the PostCSS plugin require()s this file, and require() refuses a module that awaits.
+  Promise.resolve(run('serupa-purge', main, process.argv.slice(2))).then((code) => { if (code !== undefined) process.exitCode = code; });
+}
