@@ -1,6 +1,6 @@
 {
   "name": "@diki-stwn/serupa-ds",
-  "version": "21.2.3",
+  "version": "21.3.0",
   "license": "UNLICENSED",
   "publishConfig": {
     "registry": "https://npm.pkg.github.com"
