@@ -192,3 +192,14 @@ test('a night listed twice in taken is one night: "The night of", not "The night
   expect(takenIn({ start: '2026-11-10', end: '2026-11-15' }, ['2026-11-12', '2026-11-12'])).toEqual(['2026-11-12']);
   expect(stayProblem({ start: '2026-11-10', end: '2026-11-15' }, { minNights: 2, taken: ['2026-11-12', '2026-11-12'] }, 'en-US')).toMatch(/^The night of .* is already booked/);
 });
+
+test('checking many stays in one locale makes its formatters once (Gemini 1 Jan)', () => {
+  const I = Intl as unknown as Record<'DateTimeFormat' | 'ListFormat', object>, DF = I.DateTimeFormat, LF = I.ListFormat;
+  let n = 0;
+  const count = (C: object) => new Proxy(C, { construct(t, a, nt) { n++; return Reflect.construct(t as typeof Intl.DateTimeFormat, a, nt) as object; } });
+  I.DateTimeFormat = count(DF); I.ListFormat = count(LF);
+  try {
+    for (let i = 0; i < 50; i++) stayProblem({ start: '2026-11-10', end: '2026-11-30' }, { taken: ['2026-11-12', '2026-11-26'], minNights: 1 }, 'en-GB');
+    expect(n).toBeLessThanOrEqual(2);
+  } finally { I.DateTimeFormat = DF; I.ListFormat = LF; }
+});

@@ -134,7 +134,7 @@ export function Approvals({ requests = demo, currency = 'USD', onDecide, loading
         <p className="m-0 text-base font-semibold">Acme People</p>
         <Link underline="hover" href="#team">Your team</Link>
       </header>
-      <Container as="main" size="md" className="py-8 outline-none" id="main">
+      <Container as="main" size="md" className="py-8 outline-none" id="main" aria-busy={loading && !loadFailed ? true : undefined}>
         <Stack gap={0}>
           <OfflineBanner online={online} placement="inline" className="mb-6">These are the requests loaded before you went offline. Approving or declining needs a connection.</OfflineBanner>
           <PageHeader title="Approvals" description={loading || loadFailed ? undefined : waiting.length ? `${formatNumber(waiting.length, locale)} ${waiting.length === 1 ? 'request is' : 'requests are'} waiting on you.` : 'Nothing is waiting on you.'} />

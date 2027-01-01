@@ -157,9 +157,12 @@ export function ExpenseReport({ title = 'Trip to Bandung, February', expenses = 
   };
   // Save as draft keeps the report as it is, sent nowhere yet; it's said once saved, or says it failed.
   const [draftFailed, setDraftFailed] = React.useState(false);
+  // A save that ends after the report has gone says nothing.
+  const here = React.useRef(true);
+  React.useEffect(() => { here.current = true; return () => { here.current = false; }; }, []);
   const saveDraft = () => {
     setDraftFailed(false);
-    void Promise.resolve().then(() => onSaveDraft?.(list)).then(() => announce('Draft saved'), () => setDraftFailed(true));
+    void Promise.resolve().then(() => onSaveDraft?.(list)).then(() => { if (here.current) announce('Draft saved'); }, () => { if (here.current) setDraftFailed(true); });
   };
   const send = () => {
     setFailed(false);
@@ -181,7 +184,7 @@ export function ExpenseReport({ title = 'Trip to Bandung, February', expenses = 
         <p className="m-0 text-base font-semibold">Acme expenses</p>
         <Link underline="hover" href="#reports">Your reports</Link>
       </header>
-      <Container as="main" size="lg" className="py-8 outline-none" id="main">
+      <Container as="main" size="lg" className="py-8 outline-none" id="main" aria-busy={loading && !loadFailed ? true : undefined}>
         <Stack gap={0}>
           <OfflineBanner online={online} placement="inline" className="mb-6">Your expenses stay here. Sending the report needs a connection.</OfflineBanner>
           <PageHeader breadcrumb={[{ label: 'Your reports', href: '#reports' }, { label: title }]} title={title}

@@ -63,7 +63,7 @@ export interface TaskBoardProps {
   /** The tasks failed to load: a message with Try again, which calls onRetry, in the board's place. Default: false. */
   loadFailed?: boolean | undefined;
   /** Loads the tasks again, after a failed load. */
-  onRetry?: (() => void) | undefined;
+  onRetry?: (() => void | Promise<unknown>) | undefined;
   /** Whether the app can reach its server. Left out, it follows the browser; false shows “You’re offline” at the top of
       the page, with what still works. */
   online?: boolean | undefined;

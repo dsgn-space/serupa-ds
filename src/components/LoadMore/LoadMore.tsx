@@ -5,6 +5,7 @@ import { named } from '../../internal/component';
 import { activeIn } from '../../internal/root';
 import { useLocale, useSettings } from '../../internal/provider';
 import { announce } from '../../internal/announce';
+import { useAlive } from '../../internal/once';
 import { Button } from '../Button/Button';
 import { en as words } from './labels';
 import { withDigits } from '../../internal/digits';
@@ -48,6 +49,7 @@ function LoadMoreRender({ ref, onLoadMore, hasMore: more, loading, count: countI
 
   // A second press before React shows the first as busy (two clicks in one frame) loads nothing more.
   const inFlight = React.useRef(false);
+  const alive = useAlive();
   const run = React.useCallback(() => {
     if (busy || inFlight.current) return;
     hadFocus.current = !!box.current && box.current.contains(activeIn(box.current));   // its own root's focus, in a shadow root too (GR90)
@@ -57,8 +59,8 @@ function LoadMoreRender({ ref, onLoadMore, hasMore: more, loading, count: countI
     inFlight.current = true;
     setPending(true);
     const done = () => { inFlight.current = false; setPending(false); };
-    out.then(() => { done(); if (count == null) announce(labels.moreLoaded); }, done);
-  }, [busy, onLoadMore, count, labels]);
+    out.then(() => { done(); if (count == null && alive.current) announce(labels.moreLoaded); }, done);   // nothing said for a button that's gone
+  }, [busy, onLoadMore, count, labels, alive]);
 
   // What a load added, said once count grows (with the labels and total of that render).
   const latest = React.useRef({ labels, total, locale });

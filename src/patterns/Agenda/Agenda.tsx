@@ -114,7 +114,7 @@ export function Agenda({ sessions = demo, defaultSaved = [], onSavedChange, load
             <article aria-labelledby={`${scope}-session-${s.id}`} className="flex flex-col gap-2">
               <div className="flex flex-wrap items-start justify-between gap-3">
                 <div className="flex min-w-0 flex-col gap-1">
-                  <h4 id={`${scope}-session-${s.id}`} className="m-0 text-base font-semibold wrap-break-word">{s.title}</h4>
+                  <h4 id={`${scope}-session-${s.id}`} className="m-0 text-base font-semibold wrap-anywhere">{s.title}</h4>
                   <p className="m-0 text-sm wrap-anywhere">{s.speakers}</p>
                   <p className="m-0 flex flex-wrap items-center gap-2 text-sm text-fg-secondary">
                     <span className="min-w-0 wrap-anywhere">{time(s.day, s.start)} to {time(s.day, s.end)} · {s.room}</span><Badge>{s.track}</Badge>
@@ -137,7 +137,7 @@ export function Agenda({ sessions = demo, defaultSaved = [], onSavedChange, load
         <p className="m-0 text-base font-semibold">Acme Design Days</p>
         <Link underline="hover" href="#tickets">Tickets</Link>
       </header>
-      <Container as="main" size="md" className="py-8 outline-none" id="main">
+      <Container as="main" size="md" className="py-8 outline-none" id="main" aria-busy={loading && !loadFailed ? true : undefined}>
         <Stack gap={0}>
           <OfflineBanner online={online} placement="inline" className="mb-6">This is the agenda as it was when the page loaded. Saving a session needs a connection.</OfflineBanner>
           <PageHeader title="Agenda" description="Two days of talks in Bandung. Save the sessions you want, and we’ll warn you about clashes." />

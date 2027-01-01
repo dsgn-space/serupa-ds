@@ -121,7 +121,7 @@ export function HelpCenter({ topics = demoTopics, questions = demoQuestions, ema
       <header className="border-b border-separator bg-bg-raised px-4 py-3">
         <p className="m-0 text-base font-semibold">Acme</p>
       </header>
-      <Container as="main" size="lg" className="py-8 outline-none" id="main">
+      <Container as="main" size="lg" className="py-8 outline-none" id="main" aria-busy={loading && !loadFailed ? true : undefined}>
         <Stack gap={6}>
           <OfflineBanner online={online} placement="inline">You can read the answers already loaded. Searching for more and sending a question need a connection.</OfflineBanner>
           <PageHeader title="Help" description={<>Find an answer, or <Link href="#contact">write to us</Link>. We answer {replyTime}.</>} />

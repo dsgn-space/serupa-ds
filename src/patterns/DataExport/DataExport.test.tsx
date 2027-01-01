@@ -127,3 +127,13 @@ describe('DataExport (audit, 24 December)', () => {
     });
   });
 });
+
+describe('DataExport: parts that come with the load (Gemini 1 Jan)', () => {
+  const parts = [{ id: 'p1', label: 'Profile', holds: 'Account details', bytes: 1000 }, { id: 'p2', label: 'Notes', holds: 'All notes', bytes: 2000 }];
+  test('parts that arrive as loading ends start chosen, as parts there from the start do', async () => {
+    const screen = await render(<DataExport loading parts={[]} exports={[]} />);
+    await screen.rerender(<DataExport loading={false} parts={parts} exports={[]} />);
+    await expect.element(screen.getByRole('checkbox', { name: 'Profile' })).toBeChecked();
+    await expect.element(screen.getByRole('checkbox', { name: 'Notes' })).toBeChecked();
+  });
+});

@@ -16,7 +16,7 @@ One folder's files as a list people pick from: move or delete several at once, w
 ## When not to use it
 
 - Not for records with columns to compare or sort: that's a Table with select cells, as in the [List with search and filters pattern](?path=/docs/patterns-list-with-search-and-filters--docs).
-- Not for adding files to a form: that's File upload on its own.
+- Not for adding files to a form: that's [File upload](?path=/docs/components-forms-fileupload--docs) on its own.
 
 ## What each part is for
 
@@ -46,6 +46,6 @@ With files picked:
 - **Storing the changes.** `onDelete` gets the files once their Undo has passed. `onMove` gets the files and the folder, and `onRename` the file and its new name: return their promises, and reject them when saving fails.
 - **Uploading.** `onUpload` gets Upload files: open your own dialog with File upload, then pass the new `files`.
 - **Opening a file or a folder.** Give each file an `href`: the row's name becomes a link, and only its checkbox picks it.
-- **Many files.** Load them a page at a time, or draw them with Virtual list, and say how many there are in all.
+- **Many files.** Load them a page at a time, or draw only the rows on screen with [List](?path=/docs/components-content-list--docs)'s `ListVirtualItems`, and say how many there are in all.
 - **Who may change what.** Leave Move, Delete and Rename out for people who can only read, and say so on the page.
 - Rendering a `Toaster` once in the app.

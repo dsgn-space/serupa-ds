@@ -195,3 +195,17 @@ describe('LoadMore after a keyboard load (GR2)', () => {
     expect(document.activeElement).toBe(button('gr2-lm'));
   });
 });
+
+describe('LoadMore: a load that ends after it has gone (Gemini 1 Jan)', () => {
+  test('says nothing once the button has left the page', async () => {
+    let finish!: () => void;
+    const onLoadMore = () => new Promise<void>((ok) => { finish = ok; });
+    await expect.poll(announcerIdle, { timeout: 3000 }).toBe(true);
+    const screen = await render(<SerupaProvider locale="en-US"><LoadMore onLoadMore={onLoadMore} /></SerupaProvider>);
+    await userEvent.click(screen.container.querySelector('button')!);
+    await screen.unmount();
+    finish();
+    await wait(800);
+    expect(region()?.textContent ?? '').not.toContain('More loaded');
+  });
+});

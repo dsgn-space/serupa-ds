@@ -175,7 +175,7 @@ export function Timesheet({ weekStart = '2026-02-09', projects = demoProjects, d
         <p className="m-0 text-base font-semibold">Acme</p>
         <Link underline="hover" href="#timesheets">Timesheets</Link>
       </header>
-      <Container as="main" size="xl" className="py-8 outline-none" id="main">
+      <Container as="main" size="xl" className="py-8 outline-none" id="main" aria-busy={loading && !loadFailed ? true : undefined}>
         <Stack gap={0}>
           <OfflineBanner online={online} placement="inline" className="mb-6">Your hours stay here. Sending the timesheet needs a connection.</OfflineBanner>
           <PageHeader breadcrumb={[{ label: 'Timesheets', href: '#timesheets' }, { label: range }]} title={`Week of ${range}`}

@@ -153,7 +153,7 @@ export function RolePermissions({ roles = demoRoles, permissions = demoPerms, gr
         <p className="m-0 text-base font-semibold">Acme Projects</p>
         <Link underline="hover" href="#workspace">Workspace settings</Link>
       </header>
-      <Container as="main" size="lg" className="py-8 outline-none" id="main">
+      <Container as="main" size="lg" className="py-8 outline-none" id="main" aria-busy={loading && !loadFailed ? true : undefined}>
         <Stack gap={0}>
           <OfflineBanner online={online} placement="inline" className="mb-6">Your changes stay here. Saving them needs a connection.</OfflineBanner>
           <PageHeader breadcrumb={[{ label: 'Workspace settings', href: '#workspace' }, { label: 'Roles' }]} title="Roles and permissions"

@@ -12,18 +12,20 @@
 .srp-kbd {
   --srp-kbd-h: var(--kbd-height-md, var(--spacing-5));
   display: inline-flex; align-items: center; gap: var(--kbd-gap, var(--spacing-1)); vertical-align: baseline; direction: ltr;
-  font-family: var(--font-sans); font-size: var(--text-xs); line-height: var(--text-xs--line-height); font-weight: var(--font-medium); white-space: nowrap;
+  font-family: var(--font-sans); font-size: var(--text-xs); line-height: var(--text-xs--line-height); font-weight: var(--font-medium); white-space: nowrap; flex-wrap: wrap; max-inline-size: var(--sizing-full);
 }
 .srp-kbd--size-sm {
   --srp-kbd-h: var(--kbd-height-sm, var(--spacing-4));
   gap: var(--kbd-gap-sm, var(--spacing-0\.5)); line-height: var(--leading-none);
 }
 .srp-kbd__key {
-  display: inline-flex; align-items: center; justify-content: center; box-sizing: border-box; min-width: var(--srp-kbd-h); height: var(--srp-kbd-h);
+  display: inline-flex; align-items: center; justify-content: center; box-sizing: border-box; min-width: var(--srp-kbd-h); min-height: var(--srp-kbd-h);
   padding: var(--spacing-0) var(--kbd-padding-x, var(--spacing-1\.5));
   border: var(--border-width-1) solid var(--kbd-border, var(--border)); border-bottom-width: var(--kbd-border-bottom-width, var(--border-width-2));
   border-radius: var(--kbd-radius, var(--radius-inner)); background: var(--kbd-bg, var(--fill-tertiary)); color: var(--kbd-text, var(--fg));
   font: inherit;
+  /* A key with a long label (an app's own name for it) wraps inside a narrow screen (1.4.10): one line at its height as before. */
+  max-inline-size: var(--sizing-full); white-space: normal; overflow-wrap: anywhere;
 }
 .srp-kbd__key--char { padding-inline: var(--spacing-0); }   /* square: the min-width is the height */
 .srp-kbd--size-sm .srp-kbd__key { padding-inline: var(--kbd-padding-x-sm, var(--spacing-1)); border-color: var(--kbd-border-sm, var(--separator)); border-bottom-width: var(--border-width-1); }
