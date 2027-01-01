@@ -218,14 +218,16 @@ function ImageRender({ ref, ...props }: ImageProps & React.RefAttributes<HTMLIma
     <span {...frameProps} ref={restyle} style={frameStyle}
       className={cn('srp-image', 'srp-image--ratio-' + (typeof ratio === 'number' ? 'custom' : ratio.replace(':', '-')), sized && 'srp-image--sized', fill && 'srp-image--fill', 'srp-image--' + fit, dim && 'srp-image--dim', rounded !== false && 'srp-image--rounded', 'srp-image--' + state, live && !priority && 'srp-image--fades', frameProps && frameProps.className)}
       data-component="image" data-state={state}>
-      {viewable && state !== 'error'
-        ? <button type="button" className="srp-image__view" aria-label={viewLabel || named(sds.labels.viewImage)} aria-haspopup="dialog" onClick={() => { const i = img.current; setViewing({ dark: shownDark(i, darkSrc), natural: i && i.naturalWidth > 0 ? [i.naturalWidth, i.naturalHeight] : null }); }}>{shown}</button>
+      {/* The button stays when the image fails, only out of reach, so the <img> isn't drawn again (and asked for again). */}
+      {viewable
+        ? state === 'error' ? <button type="button" className="srp-image__view" disabled tabIndex={-1} aria-hidden>{shown}</button>
+        : <button type="button" className="srp-image__view" aria-label={viewLabel || named(sds.labels.viewImage)} aria-haspopup="dialog" onClick={() => { const i = img.current; setViewing({ dark: shownDark(i, darkSrc), natural: i && i.naturalWidth > 0 ? [i.naturalWidth, i.naturalHeight] : null }); }}>{shown}</button>
         : shown}
       {failed}
       {onRemove ? <IconButton className="srp-image__remove" icon={icons.Close} label={removeLabel || named(sds.labels.removeImage)} size="sm" variant="outline" shape="circle" hideTitle onClick={(e) => removeAndRefocus(e, onRemove, '.srp-image', '.srp-image__remove')} /> : null}
       {viewable ? (
         <Dialog open={open} onOpenChange={(o) => { if (!o) setViewing(null); }} size="lg" title={alt || undefined} aria-label={alt ? undefined : viewLabel || sds.labels.image} className="srp-image__viewer">
-          {viewing ? <Full src={fullSrc || viewing.dark || largest(rest.srcSet) || src} alt={alt} fallback={fallback} shape={w > 0 && h > 0 ? [w, h] : viewing.natural} /> : null}
+          {viewing ? <Full key={fullSrc || viewing.dark || largest(rest.srcSet) || src} src={fullSrc || viewing.dark || largest(rest.srcSet) || src} alt={alt} fallback={fallback} shape={w > 0 && h > 0 ? [w, h] : viewing.natural} /> : null}
         </Dialog>
       ) : null}
     </span>

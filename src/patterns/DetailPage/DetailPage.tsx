@@ -90,16 +90,18 @@ export function DetailPage({ project = demo, onRename, onRemoveTask, onDelete, d
   const [description, setDescription] = React.useState(project.description);
   // A new name or description from the app (another project opened, or the saved one coming back) replaces the one
   // shown; one the app passes again unchanged keeps an edit it hasn't stored yet.
-  const [given, setGiven] = React.useState({ name: project.name, description: project.description });
-  if (given.name !== project.name || given.description !== project.description) {
-    setGiven({ name: project.name, description: project.description });
-    if (given.name !== project.name) setName(project.name);
-    if (given.description !== project.description) setDescription(project.description);
-  }
   const [hidden, setHidden] = React.useState<ReadonlySet<string>>(new Set());
   const [asking, setAsking] = React.useState(!!deleteFailed);
   const [deleted, setDeleted] = React.useState(false);
   const [failed, setFailed] = React.useState(!!deleteFailed);
+  const [given, setGiven] = React.useState({ name: project.name, description: project.description });
+  if (given.name !== project.name || given.description !== project.description) {
+    setGiven({ name: project.name, description: project.description });
+    // A name that isn't the one just saved here is another project: its tasks, its delete, none of the last one's.
+    if (given.name !== project.name && name !== project.name) { setHidden(new Set()); setAsking(false); setDeleted(false); setFailed(false); }
+    if (given.name !== project.name) setName(project.name);
+    if (given.description !== project.description) setDescription(project.description);
+  }
   const locale = useLocale();
   // The Undo toasts still open, and whether the project is gone: once it is, they close without removing anything,
   // since the delete took their tasks with it.
@@ -111,7 +113,10 @@ export function DetailPage({ project = demo, onRename, onRemoveTask, onDelete, d
   const later = (f: () => void) => requestAnimationFrame(f);
   const removeButton = (id: string) => () => document.getElementById(`task-${id}`)?.focus();
 
-  React.useEffect(() => { if (deleted) goneHeading.current?.focus(); }, [deleted]);
+  React.useEffect(() => { if (deleted) goneHeading.current?.focus(); else gone.current = false; }, [deleted]);   // another project isn't gone
+  // Whether the delete dialog is open now, for a delete that ends after it was closed.
+  const open = React.useRef(asking);
+  React.useEffect(() => { open.current = asking; }, [asking]);
 
   const remove = (t: ProjectTask) => {
     const at = tasks.indexOf(t), next = tasks[at + 1] || tasks[at - 1];
@@ -135,9 +140,9 @@ export function DetailPage({ project = demo, onRename, onRemoveTask, onDelete, d
       for (const id of [...pending.current]) toast.dismiss(id);
       setAsking(false);
       setDeleted(true);
-    }, () => setFailed(true));
+    }, () => { if (open.current) setFailed(true); });   // a failure after the dialog was closed isn't shown on the next one
   };
-  const ask = (open: boolean) => { setAsking(open); if (!open) setFailed(false); };
+  const ask = (on: boolean) => { setAsking(on); if (!on) setFailed(false); };
   // What the dialog says will be lost: the tasks still there, with the word that fits the number: the words are
   // English, so the rule is too; an app translating them passes its own locale.
   const lost = tasks.length

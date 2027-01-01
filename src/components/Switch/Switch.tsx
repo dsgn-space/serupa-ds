@@ -1,7 +1,8 @@
 'use client';
 import * as React from 'react';
 import { useControlSize } from '../../internal/controlSize';
-import { cn, domId, isInvalid, oneOf, omit, SIZES } from '../../internal/cn';
+import { cn, domId, hasContent, isInvalid, oneOf, omit, SIZES } from '../../internal/cn';
+import { ariaName } from '../../internal/ariaOn';
 import { named } from '../../internal/component';
 import { useFieldControl } from '../../internal/field';
 import { NAME_HOW, useNameCheck } from '../../internal/nameCheck';
@@ -68,10 +69,9 @@ function SwitchRender({ ref, ...props }: SwitchProps & React.RefAttributes<HTMLI
     rest.onClick = (e) => { if (onClick) onClick(e); e.preventDefault(); };
   }
   const base = domId('srp-sw', React.useId()), labelId = base + '-label', descId = base + '-desc';
-  const hasLabel = props.children != null && props.children !== false && props.children !== '';
-  const hasDesc = props.description != null && props.description !== false && props.description !== '';
+  const hasLabel = hasContent(props.children), hasDesc = hasContent(props.description);   // spaces are none
   if (hasDesc) rest['aria-describedby'] = cn(rest['aria-describedby'], descId);
-  if (hasDesc && hasLabel && rest['aria-label'] == null && rest['aria-labelledby'] == null) rest['aria-labelledby'] = labelId;   // the description stays out of the name
+  if (hasDesc && hasLabel && !ariaName(rest['aria-label']) && !ariaName(rest['aria-labelledby'])) rest['aria-labelledby'] = labelId;   // the description stays out of the name
   return (
     <label className={cn('srp-switch', 'srp-switch--size-' + size, props.labelPlacement === 'start' && 'srp-switch--label-start', invalid && 'srp-switch--invalid', rest.disabled && 'srp-switch--disabled', readOnly && 'srp-switch--readonly', pending && 'srp-switch--pending', !hasLabel && !hasDesc && 'srp-switch--bare', props.className)} data-invalid={invalid ? '' : undefined} data-readonly={readOnly ? '' : undefined} style={props.style} data-component="switch" data-size={size} data-pending={pending ? '' : undefined}>
       <span className="srp-switch__control" key="control">

@@ -225,3 +225,99 @@ describe('DataImport (bug hunt r4)', () => {
     await expect.poll(() => active().textContent).toMatch(/There is a problem/);
   });
 });
+
+describe('DataImport: another file, an unreadable one, a stale failure (Gemini 1 Jan)', () => {
+  test('skip checkbox does not carry over to a different file uploaded after going Back', async () => {
+    const onImport = vi.fn();
+    const FILE_A = { name: 'first.csv', text: 'Name,Email\nAni,ani@example.com\nBad,not-an-email\n' };
+    const FILE_B_TEXT = 'Name,Email\nBudi,budi@example.com\nBad1,bad1\nBad2,bad2\n';
+    await render(<SerupaProvider locale="en-US"><DataImport onImport={onImport} /></SerupaProvider>);
+    await userEvent.upload(document.getElementById('import-file') as HTMLInputElement, [
+      new File([FILE_A.text], FILE_A.name, { type: 'text/csv' }),
+    ]);
+    await userEvent.click(page.getByRole('button', { name: 'Continue' }));
+    await expect.poll(() => active().textContent).toBe('Match columns');
+    await userEvent.click(page.getByRole('button', { name: 'Check rows' }));
+    await expect.poll(() => active().textContent).toBe('Check rows');
+    await userEvent.click(page.getByRole('checkbox', { name: digits('Skip the 1 row with problems') }));
+    await userEvent.click(page.getByRole('button', { name: 'Back' }));
+    await expect.poll(() => active().textContent).toBe('Match columns');
+    await userEvent.click(page.getByRole('button', { name: 'Back' }));
+    await expect.poll(() => active().textContent).toBe('Choose a file');
+    await userEvent.click(page.getByRole('button', { name: `Remove ${FILE_A.name}` }));
+    await userEvent.upload(document.getElementById('import-file') as HTMLInputElement, [
+      new File([FILE_B_TEXT], 'second.csv', { type: 'text/csv' }),
+    ]);
+    await userEvent.click(page.getByRole('button', { name: 'Continue' }));
+    await expect.poll(() => active().textContent).toBe('Match columns');
+    await userEvent.click(page.getByRole('button', { name: 'Check rows' }));
+    await expect.poll(() => active().textContent).toBe('Check rows');
+    // Waits for the new file's rows to be checked: .element() alone reads the page before they are.
+    await expect.element(page.getByRole('checkbox', { name: digits('Skip the 2 rows with problems') })).not.toBeChecked();
+    await userEvent.click(page.getByRole('button', { name: digits('Import 1 customer') }));
+    expect(onImport).not.toHaveBeenCalled();
+  });
+
+  test('Continue on upload step handles unreadable file.text() without unhandled rejection', async () => {
+    const errors: unknown[] = [];
+    const onUnhandled = (e: PromiseRejectionEvent) => errors.push(e.reason);
+    window.addEventListener('unhandledrejection', onUnhandled);
+    try {
+      await render(<SerupaProvider locale="en-US"><DataImport /></SerupaProvider>);
+      const badFile = new File(['Name,Email\nAni,ani@example.com\n'], 'unreadable.csv', { type: 'text/csv' });
+      vi.spyOn(badFile, 'text').mockRejectedValue(new Error('Read failed'));
+      const input = document.getElementById('import-file') as HTMLInputElement;
+      const dt = new DataTransfer();
+      dt.items.add(badFile);
+      Object.defineProperty(input, 'files', { value: dt.files, configurable: true });
+      input.dispatchEvent(new Event('change', { bubbles: true }));
+      await expect.element(page.getByRole('button', { name: 'Remove unreadable.csv' })).toBeVisible();
+      await userEvent.click(page.getByRole('button', { name: 'Continue' }));
+      await new Promise((r) => setTimeout(r, 80));
+      expect(errors).toEqual([]);
+      await expect.poll(() => document.body.textContent).toContain('unreadable.csv couldn’t be read');
+    } finally {
+      window.removeEventListener('unhandledrejection', onUnhandled);
+    }
+  });
+
+  test('removing a file while file.text() is pending does not advance to Match columns', async () => {
+    let resolveText!: (v: string) => void;
+    await render(<SerupaProvider locale="en-US"><DataImport /></SerupaProvider>);
+    const slowFile = new File(['Name,Email\nAni,ani@example.com\n'], 'slow.csv', { type: 'text/csv' });
+    vi.spyOn(slowFile, 'text').mockImplementation(() => new Promise((r) => { resolveText = r; }));
+    const input = document.getElementById('import-file') as HTMLInputElement;
+    const dt = new DataTransfer();
+    dt.items.add(slowFile);
+    Object.defineProperty(input, 'files', { value: dt.files, configurable: true });
+    input.dispatchEvent(new Event('change', { bubbles: true }));
+    await expect.element(page.getByRole('button', { name: 'Remove slow.csv' })).toBeVisible();
+    const btn = page.getByRole('button', { name: 'Continue' }).element() as HTMLButtonElement;
+    btn.click();
+    btn.click();
+    await userEvent.click(page.getByRole('button', { name: 'Remove slow.csv' }));
+    resolveText('Name,Email\nAni,ani@example.com\n');
+    await new Promise((r) => setTimeout(r, 80));
+    expect(page.getByRole('heading', { name: 'Choose a file' }).elements()).toHaveLength(1);
+  });
+
+  test('failed import alert clears when going Back to Match columns and returning to Check rows', async () => {
+    const onImport = vi.fn(() => Promise.reject(new Error('503')));
+    await render(
+      <SerupaProvider locale="en-US">
+        <DataImport start="check" file={{ name: 'ok.csv', text: 'Name,Email\nAni,ani@example.com\n' }} onImport={onImport} />
+      </SerupaProvider>,
+    );
+    await userEvent.click(page.getByRole('button', { name: digits('Import 1 customer') }));
+    await expect.element(page.getByText('Nothing was saved. Check your connection and try again.')).toBeVisible();
+    await userEvent.click(page.getByRole('button', { name: 'Back' }));
+    await expect.poll(() => active().textContent).toBe('Match columns');
+    await userEvent.click(page.getByRole('button', { name: 'Check rows' }));
+    await expect.poll(() => active().textContent).toBe('Check rows');
+    expect(page.getByText('Nothing was saved. Check your connection and try again.').elements()).toHaveLength(0);
+  });
+
+  test('a blank column heading is named by its number', () => {
+    expect(mappingProblems({ name: 0, email: 0, phone: -1, city: -1 }, ['', 'Email'])[0]?.message).toContain('“Column 1”');
+  });
+});

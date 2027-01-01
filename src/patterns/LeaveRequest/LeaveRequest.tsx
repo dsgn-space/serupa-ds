@@ -124,8 +124,18 @@ export function leaveProblem(range: { start: string; end: string } | null, kind:
   return null;
 }
 
+// Each formatter made once per locale and options, not on every render (Gemini, 1 Jan).
+// module state: a formatter for a locale and its options, the same for every request: it holds nothing of one.
+const formats = new Map<string, Intl.DateTimeFormat>();
+const dateFormat = (locale: string | undefined, opts: Intl.DateTimeFormatOptions): Intl.DateTimeFormat => {
+  const key = (locale ?? '') + JSON.stringify(opts);
+  let f = formats.get(key);
+  if (!f) formats.set(key, f = new Intl.DateTimeFormat(locale, opts));
+  return f;
+};
+
 const dayWords = (locale: string | undefined, a: string, b?: string, weekday = false) => {
-  const f = new Intl.DateTimeFormat(locale, weekday ? { weekday: 'short', month: 'short', day: 'numeric', calendar: 'gregory', numberingSystem: 'latn' } : { dateStyle: 'medium', calendar: 'gregory', numberingSystem: 'latn' });
+  const f = dateFormat(locale, weekday ? { weekday: 'short', month: 'short', day: 'numeric', calendar: 'gregory', numberingSystem: 'latn' } : { dateStyle: 'medium', calendar: 'gregory', numberingSystem: 'latn' });
   return (b && b !== a ? f.formatRange(day(a), day(b)) : f.format(day(a))).replace(/[\u2009\u202f]/g, ' ');
 };
 
@@ -207,7 +217,7 @@ export function LeaveRequest({ balance = 12, holidays = demoHolidays, weekend = 
             {loadFailed ? <EmptyLoadFailed title="Couldn’t load your leave" onRetry={onRetry} headingLevel={2} />
               : loading ? <Card><Skeleton shape="text" lines={6} label="Loading leave" /></Card> : (
                 <div className="grid items-start gap-6 md:grid-cols-3">
-                  <div className="flex flex-col gap-8 md:col-span-2">
+                  <div className="flex min-w-0 flex-col gap-8 md:col-span-2">
                     <Field label="Kind of leave" group>
                       <RadioGroup name={kindName} value={kind} onValueChange={(v: LeaveKind) => { setKind(v); setFailed(false); }}>
                         {KINDS.map((k) => <Radio key={k.value} value={k.value} description={k.hint}>{k.label}</Radio>)}
@@ -229,7 +239,7 @@ export function LeaveRequest({ balance = 12, holidays = demoHolidays, weekend = 
                         <div className="flex flex-col gap-1">
                           <h3 id={ids.holidays} className="m-0 text-base font-semibold">Holidays</h3>
                           <ul aria-labelledby={ids.holidays} className="m-0 flex flex-col gap-1 ps-5">
-                            {inView.map((h) => <li key={h.date}><time dateTime={h.date}>{dayWords(locale, h.date, undefined, true)}</time>: {h.name}</li>)}
+                            {inView.map((h) => <li key={h.date} className="wrap-anywhere"><time dateTime={h.date}>{dayWords(locale, h.date, undefined, true)}</time>: {h.name}</li>)}
                           </ul>
                         </div>
                       ) : null}

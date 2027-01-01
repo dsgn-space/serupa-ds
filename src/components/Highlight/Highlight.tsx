@@ -17,6 +17,14 @@ export interface HighlightProps extends Omit<React.HTMLAttributes<HTMLSpanElemen
 // module state: a sticky pattern; its lastIndex is set before each use.
 const UNIT = /.\p{M}*/suy;
 
+// Each grapheme by where it starts, or null where the browser has no Intl.Segmenter.
+function graphemes(text: string): Map<number, string> | null {
+  if (typeof Intl.Segmenter !== 'function') return null;
+  const out = new Map<number, string>();
+  for (const g of new Intl.Segmenter(undefined, { granularity: 'grapheme' }).segment(text)) out.set(g.index, g.segment);
+  return out;
+}
+
 /** Where query matches text, as [start, end) offsets into text (UTF-16), in order and not overlapping. Matched as
     fold() matches: case, accents and width ignored. */
 export function highlightRanges(text: string, query: string | ReadonlyArray<string>, words?: boolean): Array<[number, number]> {
@@ -29,19 +37,27 @@ export function highlightRanges(text: string, query: string | ReadonlyArray<stri
   // in the folded text ("ss") maps back to the text people see ("ß").
   let folded = '';
   const from: number[] = [], to: number[] = [];
+  // Where a match may start or end in the folded text: at a character's edge, or inside a letter that folds to
+  // letters (ß to ss), never inside a flag, an emoji or kana with its voicing mark (Gemini, 1 Jan).
+  const edge = new Set<number>([0]);
+  const units = graphemes(text);
   for (let i = 0; i < text.length;) {
     // A letter with the marks after it, folded together: decomposed "и" + "̆" (as macOS writes file names) is й,
-    // not и (L8E14).
-    UNIT.lastIndex = i;
-    const ch = UNIT.exec(text)![0];
+    // not и (L8E14). A whole grapheme where the browser can say: ｶ with its ﾞ is ガ.
+    let ch: string;
+    if (units) ch = units.get(i)!;
+    else { UNIT.lastIndex = i; ch = UNIT.exec(text)![0]; }
     const f = fold(ch);
-    for (let k = 0; k < f.length; k++) { from.push(i); to.push(i + ch.length); }
+    const letters = f.length > 1 && /^\p{L}+$/u.test(f);
+    for (let k = 0; k < f.length; k++) { from.push(i); to.push(i + ch.length); if (letters) edge.add(folded.length + k); }
     folded += f;
+    edge.add(folded.length);
     i += ch.length;
   }
   const hits: Array<[number, number]> = [];
   for (const t of terms) {
     for (let at = folded.indexOf(t); at >= 0; at = folded.indexOf(t, at + t.length)) {
+      if (!edge.has(at) || !edge.has(at + t.length)) { at -= t.length - 1; continue; }   // half a flag, or か inside が: look on from the next character
       let end = to[at + t.length - 1] ?? text.length;
       // A combining accent after the last matched letter belongs to it: "e" + "́" is marked whole.
       while (end < text.length && /\p{M}/u.test(text.charAt(end))) end++;

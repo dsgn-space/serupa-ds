@@ -3,6 +3,7 @@ import * as React from 'react';
 import { useControllable } from '../../internal/controllable';
 import { useControlSize } from '../../internal/controlSize';
 import { cn, isInvalid, omit, useIsoLayoutEffect, useLatest } from '../../internal/cn';
+import { ariaName } from '../../internal/ariaOn';
 import { useServerStyles } from '../../internal/serverStyles';
 import { named } from '../../internal/component';
 import { useFormReset } from '../../internal/useFormReset';
@@ -106,20 +107,21 @@ function share(el: HTMLElement) {
   const labels = Array.from(el.querySelectorAll<HTMLElement>('.srp-slider__mark-label > span'));
   for (const p of labels) { p.removeAttribute('data-wrap'); p.style.removeProperty('--srp-slider-share'); }
   el.style.removeProperty('--srp-slider-labels-h');
-  if (labels.length < 2) return;
+  if (!labels.length) return;
   const box = el.getBoundingClientRect(), gap = parseFloat(getComputedStyle(labels[0]!.parentElement!).columnGap) || 0;
   const at = labels.map((p) => {
     const w = p.getBoundingClientRect().width;
     p.setAttribute('data-wrap', '');
     p.style.setProperty('--srp-slider-share', '0px');   // as narrow as it goes: its longest word
-    const least = p.getBoundingClientRect().width;
+    // A word wider than the whole slider (a part number, a long compound) breaks inside it: the slider is the least.
+    const word = p.getBoundingClientRect().width, least = Math.min(word, Math.floor(box.width));
     p.removeAttribute('data-wrap'); p.style.removeProperty('--srp-slider-share');
-    return { p, c: p.parentElement!.getBoundingClientRect().left, w, least, cap: w };
+    return { p, c: p.parentElement!.getBoundingClientRect().left, w, least, cap: w, long: least < word - 0.5 };
   }).sort((a, b) => a.c - b.c);
   const n = at.length;
   at.forEach((x, i) => {
     const left = i === 0 ? x.c - box.left : (x.c - at[i - 1]!.c) / 2, right = i === n - 1 ? box.right - x.c : (at[i + 1]!.c - x.c) / 2;
-    const room = i === 0 ? Math.min(left, right - gap / 2) + right - gap / 2 : i === n - 1 ? Math.min(right, left - gap / 2) + left - gap / 2 : 2 * Math.min(left, right) - gap;
+    const room = n === 1 ? box.width : i === 0 ? Math.min(left, right - gap / 2) + right - gap / 2 : i === n - 1 ? Math.min(right, left - gap / 2) + left - gap / 2 : 2 * Math.min(left, right) - gap;
     x.cap = Math.max(x.least, Math.min(x.w, room));
   });
   // Where it sits at a width: centered on its point, nudged inside the slider (as fit() does).
@@ -133,7 +135,7 @@ function share(el: HTMLElement) {
     x.cap = Math.max(x.least, x.cap - 1);
   }
   let wrapped = false;
-  for (const x of at) if (x.cap < x.w - 0.5) { x.p.setAttribute('data-wrap', ''); x.p.style.setProperty('--srp-slider-share', Math.ceil(x.cap) + 'px'); wrapped = true; }
+  for (const x of at) if (x.cap < x.w - 0.5) { x.p.setAttribute('data-wrap', x.long ? 'break' : ''); x.p.style.setProperty('--srp-slider-share', Math.ceil(x.cap) + 'px'); wrapped = true; }
   if (wrapped) el.style.setProperty('--srp-slider-labels-h', Math.max(...labels.map((p) => p.getBoundingClientRect().height)) + 'px');
 }
 
@@ -276,7 +278,7 @@ function SliderRender({ ref, ...props }: SliderProps & React.RefAttributes<HTMLD
   const names = props.thumbLabels || [sds.labels.sliderMinimum, sds.labels.sliderMaximum];
   // In a Field, its label names the slider (or a range's group) and its hint and error describe the thumb (or the group).
   const fieldLabel = useFieldLabel(props.id);
-  const labelledBy = props['aria-labelledby'] ?? (props['aria-label'] ? undefined : fieldLabel);
+  const labelledBy = ariaName(props['aria-labelledby']) ?? (ariaName(props['aria-label']) ? undefined : fieldLabel);
   // With origin, a single thumb's fill runs between the origin (kept inside min and max) and the thumb, either way.
   const originAt = !isRange && props.origin != null && isFinite(props.origin) ? pct(Math.min(max, Math.max(min, props.origin))) : null;
   const thumbAt = pct(at(vals, vals.length - 1));
@@ -294,7 +296,7 @@ function SliderRender({ ref, ...props }: SliderProps & React.RefAttributes<HTMLD
     for (const p of parts) p.style.removeProperty('--srp-slider-nudge');
     if (wrap) share(el);
     const box = el.getBoundingClientRect();
-    const by = parts.map((p) => { const r = p.getBoundingClientRect(); return r.width >= box.width ? 0 : Math.max(0, box.left - r.left) - Math.max(0, r.right - box.right); });
+    const by = parts.map((p) => { const r = p.getBoundingClientRect(); return r.width > box.width + 0.5 ? 0 : Math.max(0, box.left - r.left) - Math.max(0, r.right - box.right); });
     parts.forEach((p, i) => { if (by[i]) p.style.setProperty('--srp-slider-nudge', by[i] + 'px'); });
   }, []);
   // Fitted again when the slider resizes, and when a label or the chip does on its own: a web font that loads after

@@ -180,3 +180,10 @@ describe('Kbd', () => {
     expect(spoken('rtl')).toBe('Control + K');
   });
 });
+
+test('ß shows as SS, styled as a word key, not a one-letter square (Gemini 1 Jan)', async () => {
+  const screen = await render(<SerupaProvider locale="en-US"><Kbd>ß</Kbd></SerupaProvider>);
+  const key = screen.container.querySelector('kbd kbd')!;
+  expect(key.textContent).toBe('SS');
+  expect(key.className).not.toContain('--char');
+});

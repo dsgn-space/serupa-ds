@@ -1,6 +1,7 @@
 'use client';
 import * as React from 'react';
 import { cn, domId, isInvalid, omit, useMergedRef } from '../../internal/cn';
+import { ariaName } from '../../internal/ariaOn';
 import { named } from '../../internal/component';
 import { useSettings } from '../../internal/provider';
 import { useFormReset } from '../../internal/useFormReset';
@@ -278,7 +279,7 @@ function SignaturePadRender({ ref, ...given }: SignaturePadProps & React.RefAttr
   // The message that says why (a Field's error): the controls that carry aria-invalid point at it and are described
   // by it, as the group can't carry it and the message isn't live.
   const errorMessage = own ? props['aria-errormessage'] : undefined;
-  const labelledBy = props['aria-labelledby'] || (props['aria-label'] ? undefined : fieldLabel);
+  const labelledBy = ariaName(props['aria-labelledby']) || (ariaName(props['aria-label']) ? undefined : fieldLabel);
   const describedBy = cn(!readOnly && base + '-how', props['aria-describedby']) || undefined;
   const mergedRef = useMergedRef(ref, (n) => { root.current = n; delegateFocus(n, methodStop); nameRef(n); });
   return (

@@ -302,3 +302,59 @@ describe('Patterns/Detail page', () => {
     expect(bodyText()).toContain('Tasks (٤)');
   });
 });
+
+describe('DetailPage: another project, and a delete that fails after its dialog closed (Gemini 1 Jan)', () => {
+  const PROJECT_A: React.ComponentProps<typeof DetailPage>['project'] & object = { name: 'Alpha', description: 'First', owner: 'Ana', created: '2026-09-14', tasks: [{ id: 't1', title: 'Alpha task 1' }, { id: 't2', title: 'Alpha task 2' }] };
+  const PROJECT_B: React.ComponentProps<typeof DetailPage>['project'] & object = { name: 'Beta', description: 'Second', owner: 'Budi', created: '2026-10-01', tasks: [{ id: 't1', title: 'Beta task 1' }, { id: 't2', title: 'Beta task 2' }] };
+  test('switching to another project clears hidden task ids, deleted state, and open delete dialog', async () => {
+    const screen = await render(<SerupaProvider locale="en-US"><DetailPage project={PROJECT_A} /></SerupaProvider>);
+    await screen.getByRole('tab', { name: 'Tasks' }).click();
+    await screen.getByRole('button', { name: 'Remove Alpha task 1' }).click();
+    await expect.element(screen.getByRole('heading', { level: 2, name: digits('Tasks (1)') })).toBeVisible();
+    await screen.rerender(<SerupaProvider locale="en-US"><DetailPage project={PROJECT_B} /></SerupaProvider>);
+    expect(screen.getByRole('heading', { level: 2, name: digits('Tasks (2)') }).elements()).toHaveLength(1);
+    expect(screen.getByRole('button', { name: 'Remove Beta task 1' }).elements()).toHaveLength(1);
+  });
+  test('switching to another project after deleting the first shows the new project instead of "was deleted"', async () => {
+    const screen = await render(<SerupaProvider locale="en-US"><DetailPage project={PROJECT_A} onDelete={() => Promise.resolve()} /></SerupaProvider>);
+    await screen.getByRole('tab', { name: 'Settings' }).click();
+    await screen.getByRole('button', { name: 'Delete project' }).click();
+    const dialog = screen.getByRole('alertdialog', { name: 'Delete Alpha?' });
+    await dialog.getByRole('textbox').fill('Alpha');
+    await dialog.getByRole('button', { name: 'Delete this project' }).click();
+    await expect.poll(h1).toBe('Alpha was deleted');
+    await screen.rerender(<SerupaProvider locale="en-US"><DetailPage project={PROJECT_B} onDelete={() => Promise.resolve()} /></SerupaProvider>);
+    expect(h1()).toBe('Beta');
+  });
+  test('switching to another project while delete dialog is open closes the dialog', async () => {
+    const screen = await render(<SerupaProvider locale="en-US"><DetailPage project={PROJECT_A} onDelete={() => Promise.resolve()} /></SerupaProvider>);
+    await screen.getByRole('tab', { name: 'Settings' }).click();
+    await screen.getByRole('button', { name: 'Delete project' }).click();
+    await expect.element(screen.getByRole('alertdialog', { name: 'Delete Alpha?' })).toBeVisible();
+    await screen.rerender(<SerupaProvider locale="en-US"><DetailPage project={PROJECT_B} onDelete={() => Promise.resolve()} /></SerupaProvider>);
+    expect(screen.getByRole('alertdialog').elements()).toHaveLength(0);
+  });
+  test('closing delete dialog while slow delete rejects does not leave a stale error when reopened', async () => {
+    let rejectDelete!: (e: Error) => void;
+    const onDelete = vi.fn(() => new Promise<void>((_, r) => { rejectDelete = r; }));
+    const screen = await render(
+      <SerupaProvider locale="en-US">
+        <DetailPage project={{ name: 'Alpha', description: 'First', owner: 'Ana', created: '2026-09-14', tasks: [] }} onDelete={onDelete} />
+      </SerupaProvider>,
+    );
+    await screen.getByRole('tab', { name: 'Settings' }).click();
+    await screen.getByRole('button', { name: 'Delete project' }).click();
+    const dialog = screen.getByRole('alertdialog', { name: 'Delete Alpha?' });
+    await dialog.getByRole('textbox').fill('Alpha');
+    await dialog.getByRole('button', { name: 'Delete this project' }).click();
+    await expect.poll(() => onDelete.mock.calls.length).toBe(1);
+    await userEvent.keyboard('{Escape}');
+    await expect.poll(() => screen.getByRole('alertdialog').elements().length).toBe(0);
+    rejectDelete(new Error('500'));
+    await new Promise((r) => setTimeout(r, 50));
+    await screen.getByRole('button', { name: 'Delete project' }).click();
+    const reopened = screen.getByRole('alertdialog', { name: 'Delete Alpha?' });
+    await expect.element(reopened).toBeVisible();
+    expect(reopened.getByRole('alert').elements()).toHaveLength(0);
+  });
+});

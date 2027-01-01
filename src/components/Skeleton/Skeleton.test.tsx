@@ -206,3 +206,13 @@ describe('Skeleton', () => {
     }).toEqual({ a: 'Loading profile', b: ['progressbar', null], c: [null, 'true', null], d: ['progressbar', null] });
   });
 });
+
+describe('Skeleton: named by the same rule as Loader (Gemini 1 Jan)', () => {
+  test('an aria-labelledby of only spaces names nothing: it keeps its own name', async () => {
+    const screen = await render(<Skeleton delay={0} label="Loading orders" aria-labelledby="   " />);
+    await expect.poll(() => screen.container.querySelector('[data-component=skeleton]')?.getAttribute('role')).toBe('progressbar');
+    const s = screen.container.querySelector('[data-component=skeleton]')!;
+    expect(s.hasAttribute('aria-labelledby')).toBe(false);
+    expect(s.getAttribute('aria-label')).toBe('Loading orders');
+  });
+});

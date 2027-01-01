@@ -19,7 +19,7 @@ import { SidebarLayout, Card } from "@diki-stwn/serupa-ds";
 ## When to use
 
 - Filters beside a list of results, a page's sections beside its content, a summary beside a form, a list beside the detail of the item picked.
-- Two columns that should stack on a phone without a breakpoint of your own, including inside a Dialog, a Drawer or a Card.
+- Two columns that should stack on a phone without a breakpoint of your own, including inside a [Dialog](../Dialog/README.md), a [Drawer](../Drawer/README.md) or a [Card](../Card/README.md).
 
 ## When not to use
 

@@ -11,6 +11,8 @@ const ACCENTS = /[\u0300-\u036f]|[\u1ab0-\u1aff]|[\u1dc0-\u1dff]|[\u20d0-\u20ff]
 // Cyrillic letters that only look like a letter with an accent: й, ў and ї are letters of their own (Russian "мой" is
 // not "мои"), so their marks are put back before the accents go. ё still finds е, as people type it (GR41).
 const CYRILLIC = /[иИуУ]\u0306|[іІ]\u0308/g;
+// So is kana with its voicing mark: が is put back together, so "か" doesn't find it inside a word either (GR29).
+const KANA = /[\u3041-\u30ff][\u3099\u309a]/g;
 
 // Greek final sigma ς is σ at the end of a word (L8E14): lowercasing "ΑΣ" gives "ας" but "ΑΣΤΥ" gives "αστυ", so a
 // search typed in capitals found nothing, and "οδος" didn't find "ΟΔΟΣ" marked one letter at a time.
@@ -19,6 +21,6 @@ const CYRILLIC = /[иИуУ]\u0306|[іІ]\u0308/g;
 /** Lowercased, without accents or width differences, with ł→l, ø→o, æ→ae, ß→ss, ς→σ and the like. Vowel signs and tone
     marks (Hindi, Thai…) and Japanese voicing marks are kept: they make a different word. */
 export function fold(s: string): string {
-  return s.normalize('NFKD').replace(CYRILLIC, (m) => m.normalize('NFC')).replace(ACCENTS, '').toLowerCase().replace(/[łđðøæœßħıþŧŋĸς]/g, (c) => LETTERS[c] ?? c)
+  return s.normalize('NFKD').replace(CYRILLIC, (m) => m.normalize('NFC')).replace(KANA, (m) => m.normalize('NFC')).replace(ACCENTS, '').toLowerCase().replace(/[łđðøæœßħıþŧŋĸς]/g, (c) => LETTERS[c] ?? c)
     .replace(/[\u30a1-\u30f6]/g, (c) => String.fromCharCode(c.charCodeAt(0) - 0x60));
 }

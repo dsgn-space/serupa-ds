@@ -349,3 +349,12 @@ describe('Loader: Gemini, 26 December', () => {
     expect([look('l-al'), look('l-by'), look('l-ws')]).toEqual([['progressbar', 'Saving changes', false], ['progressbar', null, false], [null, null, true]]);
   });
 });
+
+describe('Loader: named by the same rule as Skeleton (Gemini 1 Jan)', () => {
+  test('an aria-label you pass wins over label, as on Skeleton; a decorative one keeps no name', async () => {
+    await render(<><Loader id="g-both" delay={0} label="From label" aria-label="From aria-label" /><Loader id="g-dec" delay={0} label="" aria-label="   " /></>);
+    await expect.poll(() => el('g-both').getAttribute('aria-label')).toBe('From aria-label');
+    expect(el('g-dec').getAttribute('aria-hidden')).toBe('true');
+    expect(el('g-dec').hasAttribute('aria-label')).toBe(false);
+  });
+});
