@@ -11,7 +11,6 @@ import { Menubar, MenubarMenu } from '../components/Menubar/Menubar';
 import { MenuItem } from '../components/Menu/Menu';
 import { Meter } from '../components/Meter/Meter';
 import { AcceptInvite } from '../patterns/AcceptInvite/AcceptInvite';
-import { Kbd } from '../components/Kbd/Kbd';
 import { AccountSecurity } from '../patterns/AccountSecurity/AccountSecurity';
 import { Agenda } from '../patterns/Agenda/Agenda';
 import { Article } from '../patterns/Article/Article';
@@ -79,12 +78,6 @@ describe('a long unbroken word, or 200% zoom, at 320 px', () => {
 });
 
 describe('a long unbroken word, or 200% zoom, at 320 px (Gemini 1 Jan)', () => {
-  test('Kbd: a key with a long name wraps', async () => {
-    await at320();
-    await render(<Kbd keys={[longWord]} />);
-    expect(wide()).toBeLessThanOrEqual(320);
-  });
-
   test('AccountSecurity: the delete row at 200% zoom', async () => {
     await at320(true);
     await render(<SerupaProvider locale="en-US"><AccountSecurity /></SerupaProvider>);

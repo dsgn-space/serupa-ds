@@ -103,6 +103,7 @@ export const freeDays = (slots: Readonly<Record<string, readonly AppointmentSlot
   Object.keys(slots).filter((d) => slots[d]!.some((s) => s.free)).sort();
 
 // Each formatter made once per locale: a day pick writes every slot's time and name (Gemini, 1 Jan).
+// module state: a formatter for a locale and its options, the same for every request: it holds nothing of one.
 const formats = new Map<string, Intl.DateTimeFormat>();
 const dayFormat = (locale: string | undefined, time: boolean): Intl.DateTimeFormat => {
   const key = (time ? 't ' : 'd ') + (locale ?? '');

@@ -109,6 +109,7 @@ export function bookedStays(taken: readonly string[]): { start: string; end: str
 }
 
 // Each formatter made once per locale: every change of dates checks the stay again (Gemini, 1 Jan).
+// module state: a formatter for a locale, the same for every request: it holds nothing of one.
 const dates = new Map<string, Intl.DateTimeFormat>(), lists = new Map<string, Intl.ListFormat>();
 const words = (locale: string | undefined, a: string, b?: string) => {
   let f = dates.get(locale ?? '');
