@@ -42,8 +42,18 @@ describe('Patterns/Profile', () => {
     const screen = await render(<Profile profile={me} onSave={onSave} />);
     await screen.getByRole('textbox', { name: /^Name/ }).fill('');
     await screen.getByRole('textbox', { name: /^Website/ }).fill('ana dot com');
+    // WebKit in Japanese has left focus on Save profile here: what the click and the submit met, and the summary's
+    // state, are said if the summary doesn't take focus, so the failure shows which step went missing.
+    const met: unknown[] = [];
+    const note = (e: Event) => { met.push([e.type, (e.target as Element).tagName, (e as MouseEvent).detail, e.defaultPrevented]); };
+    const kinds = ['pointerdown', 'mousedown', 'click', 'submit', 'focusin'];
+    kinds.forEach((k) => window.addEventListener(k, note));
     await screen.getByRole('button', { name: 'Save profile' }).click();
-    await expect.poll(() => active().textContent).toMatch(/^There are \S+ problems/);
+    // Waits as a poll does, then says what it met if the summary never took focus.
+    await expect.poll(() => active().textContent).toMatch(/^There are \S+ problems/).catch(() => {});
+    kinds.forEach((k) => window.removeEventListener(k, note));
+    const box = document.querySelector<HTMLElement>('[data-component="error-summary"]');
+    expect(active().textContent, JSON.stringify({ met, summary: box && [box.textContent?.slice(0, 40), box.checkVisibility?.(), box.getClientRects().length], alerts: alertText().slice(0, 120), active: active().outerHTML.slice(0, 120) })).toMatch(/^There are \S+ problems/);
     expect(screen.getByRole('link').elements().filter((e) => e.closest('[data-component="error-summary"]')).map((e) => e.getAttribute('href'))).toEqual(['#profile-name', '#profile-website']);
     await screen.getByRole('link', { name: /^Enter your name/ }).click();
     await expect.poll(() => active().id).toBe('profile-name');

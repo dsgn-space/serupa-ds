@@ -306,6 +306,8 @@ describe('Blocks/Comment thread', () => {
     await userEvent.keyboard('{Control>}{Enter}{/Control}');
     await expect.poll(() => page.getByRole('article').elements().length).toBe(4);
     await userEvent.click(mine().getByRole('button', { name: 'Edit' }));
+    // The edit box takes focus on the next frame, as a person would find it; typing before then goes nowhere.
+    await expect.element(page.getByRole('textbox', { name: 'Edit comment' })).toHaveFocus();
     await userEvent.keyboard('{End}!{Meta>}{Enter}{/Meta}');
     await expect.poll(said).toContain('Comment saved');
   });
