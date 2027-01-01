@@ -23,7 +23,9 @@ One-to-one conversations: the list beside the open one, each row named by the pe
 ## What each part is for
 
 - **The conversations are a list under an h2**, each row a link named by the person, then how many are unread in words, "Ana Lima 2 unread", then the last message, "You: …" when it was yours (1.3.1, 2.4.4). Unread is never only bold text or a dot (1.4.1).
-- **Nothing opens by itself.** A conversation is marked read only when someone opens it, so nothing is lost to a page that was left open.
+- **Nothing opens by itself**, unless the address names a conversation and you pass it as `defaultOpen`. A conversation is marked read only when someone opens it, so nothing is lost to a page that was left open.
+- **The open conversation says whether the person is there**, in words under their name ("Here now"), besides the dot on their photo (1.4.1). Pass `status` only when you know it.
+- **Messages are grouped by day**, and a run from one person shows their name and photo once, so a long conversation is quick to scan.
 - **Opening a conversation moves focus to its heading**, an h2 named by the person, so a screen reader hears whose messages follow (2.4.3, 2.4.6).
 - **The field is named "Message to Ana Lima"**, so it's clear who will read what's typed (3.3.2). Enter sends and Shift+Enter starts a new line.
 - **A message shows at once as "Sending…".** One that can't be sent says "Not sent" under it, with Try again, and keeps its text; the page says "Your message wasn’t sent. Try again." once, assertively (4.1.3, 3.3.1).

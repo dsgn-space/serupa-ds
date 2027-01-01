@@ -16,11 +16,13 @@ import { DescriptionList, DescriptionItem } from '../../components/DescriptionLi
 import { ErrorSummary, type ErrorSummaryItem } from '../../components/ErrorSummary/ErrorSummary';
 import { announce } from '../../internal/announce';
 import { minorDigits } from '../../internal/currency';
+import { AppHeader } from '../../blocks/AppHeader/AppHeader';
 import { PageHeader } from '../../blocks/PageHeader/PageHeader';
 import { Badge } from '../../components/Badge/Badge';
 import { OfflineBanner } from '../../components/OfflineBanner/OfflineBanner';
 import { Container } from '../../components/Container/Container';
 import { Stack } from '../../components/Stack/Stack';
+import { BEANIE, TOTE } from './checkoutPictures';
 import {
   demoMethods, expired, formatExpiry, methodOf, methodSummary, MethodDetails, MethodList, PayNext,
   type PaymentAnswers, type PaymentInstructions, type PaymentMethod,
@@ -56,6 +58,8 @@ export interface OrderLine {
   quantity: number;
   /** The price of one, in the currency's minor units (cents for USD, yen for JPY). */
   price: number;
+  /** Its picture. The name is beside it, so it's hidden from screen readers. */
+  picture?: string | undefined;
 }
 
 export interface CheckoutDetails {
@@ -136,8 +140,8 @@ export interface CheckoutProps {
 }
 
 const demoLines: OrderLine[] = [
-  { id: 'mug', name: 'Stoneware mug', quantity: 2, price: 1800 },
-  { id: 'beans', name: 'Coffee beans, 1 kg', quantity: 1, price: 2450 },
+  { id: 'tote', name: 'Canvas tote', quantity: 2, price: 1800, picture: TOTE },
+  { id: 'beanie', name: 'Wool beanie', quantity: 1, price: 2450, picture: BEANIE },
 ];
 const COUNTRIES = [
   { value: 'AU', label: 'Australia' }, { value: 'CA', label: 'Canada' }, { value: 'DE', label: 'Germany' },
@@ -297,11 +301,9 @@ export function Checkout({
   const country = COUNTRIES.find((c) => c.value === d.country)?.label;
 
   return (
-    <div className="min-h-screen bg-bg text-fg">
+    <div className="min-h-screen bg-bg-sunken text-fg">
       <SkipLink />
-      <header className="border-b border-separator bg-bg-raised px-4 py-3">
-        <p className="m-0 text-base font-semibold">Acme</p>
-      </header>
+      <AppHeader />
       <Container as="main" size="lg" className="py-8 outline-none" id="main">
         <Stack gap={6}>
           <OfflineBanner online={online} placement="inline">Your details stay here. Placing the order needs a connection.</OfflineBanner>
@@ -337,7 +339,7 @@ export function Checkout({
                   <Card className="flex flex-col gap-4">
                     <Heading level={3}>Delivery</Heading>
                     <Field label="Delivery speed" group>
-                      <RadioGroup name="delivery" value={d.delivery} onValueChange={(v) => setD({ ...d, delivery: v })}>
+                      <RadioGroup name="delivery" variant="card" value={d.delivery} onValueChange={(v) => setD({ ...d, delivery: v })}>
                         <Radio value="standard" description="3 to 5 working days">Standard: free</Radio>
                         <Radio value="express" description="Next working day, ordered before 2 pm">Express: {money(expressPrice)}</Radio>
                       </RadioGroup>
@@ -415,8 +417,9 @@ export function Checkout({
                 <Heading level={2} size="lg" id="checkout-summary">Order summary</Heading>
                 <ul role="list" className="m-0 flex list-none flex-col gap-2 p-0">
                   {lines.map((l) => (
-                    <li key={l.id} className="flex justify-between gap-3 text-sm">
-                      <span className="min-w-0 wrap-anywhere">{l.name} × {formatNumber(l.quantity, locale)}</span>{money(l.quantity * l.price)}
+                    <li key={l.id} className="flex items-center gap-3 text-sm">
+                      {l.picture ? <img src={l.picture} alt="" className="size-12 shrink-0 rounded-md border border-separator object-cover" /> : null}
+                      <span className="min-w-0 flex-1 wrap-anywhere">{l.name} × {formatNumber(l.quantity, locale)}</span>{money(l.quantity * l.price)}
                     </li>
                   ))}
                 </ul>

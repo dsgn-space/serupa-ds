@@ -23,14 +23,17 @@ import { OfflineBanner } from '../../components/OfflineBanner/OfflineBanner';
 import { Container } from '../../components/Container/Container';
 import { Stack } from '../../components/Stack/Stack';
 import { Heading } from '../../components/Heading/Heading';
-import type { IconSource } from '../../components/Icon/Icon';
+import { Icon } from '../../components/Icon/Icon';
 import { BEANIE, DENIM, FLANNEL, HEADPHONES, LINEN, OXFORD, POUR_OVER, TOTE } from './orderHistoryPictures';
 
 /* Order history: every order you've placed, newest first, found by what was in it or by where it's got to, each with a
    way to see it and buy it again. For an app to copy. What it carries (WCAG 2.2):
-   - 1.3.1: the orders are a list, each headed by its number, with its date, total and items said in words.
+   - 1.3.1, 2.4.6: the orders are a list, each headed by what people come to check ("Arriving Dec 23", "Delivered Nov
+     24") and, for a screen reader, its number, so no two headings are the same.
+   - 1.3.1: its number, date, total and items are said in words.
    - 1.1.1: the pictures of what was in it are for the eye: the items are named beside them, so they aren't read twice.
-   - 1.4.1: where an order has got to is a word in a badge ("On the way", "Delivered"), never a color alone.
+   - 1.4.1: where an order has got to is said in its heading and, while it's still going, a badge ("On the way"), never by
+     a color or an icon alone.
    - 2.4.4, 2.4.6: each link and button names its order ("View order A-10432", "Buy again: order A-10432").
    - 4.1.3: how many orders match is a status, read out as the search or the filter changes.
    - 3.3.1: no match says so with the words searched for, and a way to clear the search and the filter.
@@ -53,8 +56,10 @@ export interface PastOrder {
   items: string[];
   /** Pictures of them, in the same order: the first four show, so an order is known at a glance. */
   pictures?: string[] | undefined;
-  /** The day it should arrive, while it's on its way: "2025-03-09". */
+  /** The day it should arrive, while it's on its way: "2025-03-09". It leads the order, since it's what people come to check. */
   arrives?: string | undefined;
+  /** The day it was delivered: "2025-03-09". */
+  delivered?: string | undefined;
   href?: string | undefined;
   /** Where the parcel is, while it's on its way: Track takes the place of Buy again, since where it is comes first. */
   trackHref?: string | undefined;
@@ -79,13 +84,15 @@ export interface OrderHistoryProps {
   online?: boolean | undefined;
 }
 
-export const STATES: Record<OrderState, { label: string; tone: BadgeTone; icon: IconSource }> = {
+export const STATES: Record<OrderState, { label: string; tone: BadgeTone; icon: string }> = {
   processing: { label: 'Being packed', tone: 'neutral', icon: 'package_2' },
   shipped: { label: 'On the way', tone: 'info', icon: 'local_shipping' },
-  delivered: { label: 'Delivered', tone: 'success', icon: 'check' },
-  cancelled: { label: 'Canceled', tone: 'danger', icon: 'close' },
+  delivered: { label: 'Delivered', tone: 'success', icon: 'check_circle' },
+  cancelled: { label: 'Canceled', tone: 'danger', icon: 'cancel' },
   returned: { label: 'Returned', tone: 'warning', icon: 'undo' },
 };
+const GOING: readonly OrderState[] = ['processing', 'shipped'];
+const TONES: Partial<Record<BadgeTone, string>> = { success: 'text-fg-success', danger: 'text-fg-danger', warning: 'text-fg-warning', info: 'text-fg-info' };
 // What the demo shop sells, with its price and picture.
 const SHOP: [name: string, price: number, picture: string][] = [
   ['Linen shirt', 48, LINEN], ['Canvas tote', 18, TOTE], ['Calm 300 headphones', 129, HEADPHONES], ['Flannel shirt', 52, FLANNEL],
@@ -99,6 +106,7 @@ const demo: PastOrder[] = Array.from({ length: 12 }, (_, i) => {
     number: `A-${10432 - i * 37}`,
     placed: `2025-${String(12 - Math.floor(i / 2)).padStart(2, '0')}-${String(20 - (i % 2) * 9).padStart(2, '0')}`,
     arrives: ARRIVES[i],
+    delivered: `2025-${String(12 - Math.floor(i / 2)).padStart(2, '0')}-${String(24 - (i % 2) * 9).padStart(2, '0')}`,
     total: bought.reduce((sum, [, price]) => sum + price, 0),
     state: KINDS[i % KINDS.length]!,
     items: bought.map(([name]) => name),
@@ -119,6 +127,13 @@ export function matchOrders(orders: readonly PastOrder[], q: string, state: Orde
 export function itemWords(items: readonly string[], more: (n: number) => string = (n) => `${n} more`): string {
   if (items.length <= 2) return items.join(' and ');
   return `${items[0]}, ${items[1]} and ${more(items.length - 2)}`;
+}
+
+/** An order's heading: the day it arrives or arrived, or what became of it. */
+function headline(o: PastOrder): React.ReactNode {
+  if (o.arrives && GOING.includes(o.state)) return <>Arriving <FormattedDate value={o.arrives} options={{ weekday: 'long', month: 'short', day: 'numeric' }} /></>;
+  if (o.delivered && o.state === 'delivered') return <>Delivered <FormattedDate value={o.delivered} /></>;
+  return STATES[o.state].label;
 }
 
 /** The order history page: a skip link, a header, then main with the h1, the search and filter, and the orders. */
@@ -194,11 +209,12 @@ export function OrderHistory({ orders = demo, currency = 'USD', pageSize = 5, on
                           <div className="flex items-start justify-between gap-4">
                             <div className="flex min-w-0 flex-1 flex-col gap-1">
                               <div className="flex flex-wrap items-center gap-2">
-                                <Heading level={2} size="base" data-order-heading tabIndex={-1} className="outline-none">Order {o.number}</Heading>
-                                <Badge tone={STATES[o.state].tone} startIcon={STATES[o.state].icon}>{STATES[o.state].label}</Badge>
+                                {GOING.includes(o.state) ? null : <Icon name={STATES[o.state].icon} className={TONES[STATES[o.state].tone]} />}
+                                <Heading level={2} size="lg" data-order-heading tabIndex={-1} className="outline-none">{headline(o)}<span className="sr-only">, order {o.number}</span></Heading>
+                                {GOING.includes(o.state) && o.arrives ? <Badge tone={STATES[o.state].tone} startIcon={STATES[o.state].icon}>{STATES[o.state].label}</Badge> : null}
                               </div>
                               <p className="m-0 flex flex-wrap gap-x-3 text-sm text-fg-secondary">
-                                <span>Placed <FormattedDate value={o.placed} /></span>{o.arrives && (o.state === 'shipped' || o.state === 'processing') ? <span className="font-medium text-fg">Arrives <FormattedDate value={o.arrives} /></span> : null}
+                                <span>Order {o.number}</span><span>Placed <FormattedDate value={o.placed} /></span>
                               </p>
                             </div>
                             <p className="m-0 shrink-0 text-base font-semibold tabular-nums"><span className="sr-only">Total: </span><FormattedNumber value={o.total} format="currency" currency={currency} /></p>

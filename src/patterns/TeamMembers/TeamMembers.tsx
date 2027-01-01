@@ -13,6 +13,7 @@ import { Textarea } from '../../components/Textarea/Textarea';
 import { Alert } from '../../components/Alert/Alert';
 import { Toaster, toast } from '../../components/Toast/Toast';
 import { Skeleton } from '../../components/Skeleton/Skeleton';
+import { AppHeader } from '../../blocks/AppHeader/AppHeader';
 import { PageHeader } from '../../blocks/PageHeader/PageHeader';
 import { EmptyLoadFailed } from '../../blocks/EmptyStates/EmptyStates';
 import { formatNumber } from '../../components/FormattedNumber/formatNumber';
@@ -21,6 +22,9 @@ import { announce } from '../../internal/announce';
 import { OfflineBanner } from '../../components/OfflineBanner/OfflineBanner';
 import { Container } from '../../components/Container/Container';
 import { Stack } from '../../components/Stack/Stack';
+import { IconButton } from '../../components/IconButton/IconButton';
+import { IconTile } from '../../components/IconTile/IconTile';
+import { ANA, BUDI, CHEN, DEWI } from './teamMembersPictures';
 
 /* Team members: who is on the team, what each may do, inviting more people, and removing someone. For an app to copy.
    What it carries (WCAG 2.2):
@@ -70,10 +74,10 @@ export interface TeamMembersProps {
 }
 
 const demoMembers: TeamMember[] = [
-  { id: 'u1', name: 'Ana Lima', email: 'ana@example.com', role: 'owner', you: true },
-  { id: 'u2', name: 'Budi Santoso', email: 'budi@example.com', role: 'admin' },
-  { id: 'u3', name: 'Chen Wei', email: 'chen@example.com', role: 'member' },
-  { id: 'u4', name: 'Dewi Lestari', email: 'dewi@example.com', role: 'viewer' },
+  { id: 'u1', name: 'Ana Lima', email: 'ana@example.com', role: 'owner', you: true, avatar: ANA },
+  { id: 'u2', name: 'Budi Santoso', email: 'budi@example.com', role: 'admin', avatar: BUDI },
+  { id: 'u3', name: 'Chen Wei', email: 'chen@example.com', role: 'member', avatar: CHEN },
+  { id: 'u4', name: 'Dewi Lestari', email: 'dewi@example.com', role: 'viewer', avatar: DEWI },
 ];
 const demoInvites: TeamInvite[] = [{ email: 'eko@example.com', role: 'member' }];
 
@@ -201,14 +205,12 @@ export function TeamMembers({ members = demoMembers, invites = demoInvites, onIn
   return (
     <div className="min-h-screen bg-bg-sunken text-fg">
       <SkipLink />
-      <header className="border-b border-separator bg-bg-raised px-4 py-3">
-        <p className="m-0 text-base font-semibold">Acme</p>
-      </header>
+      <AppHeader />
       <Container as="main" size="lg" className="py-8 outline-none" id="main">
         <Stack gap={6}>
           <OfflineBanner online={online} placement="inline">These are the members loaded before you went offline. Inviting and changing roles need a connection.</OfflineBanner>
           <PageHeader title="Team" description="Who can see and change this workspace."
-            primary={{ label: 'Invite people', onSelect: () => ask(true) }} />
+            primary={{ label: 'Invite people', icon: 'person_add', onSelect: () => ask(true) }} />
 
           {loadFailed ? <EmptyLoadFailed title="Couldn’t load your team" onRetry={onRetry} headingLevel={2} /> : loading ? (
             <Card className="flex flex-col gap-4">
@@ -221,13 +223,14 @@ export function TeamMembers({ members = demoMembers, invites = demoInvites, onIn
           ) : <>
           <Card className="flex flex-col gap-4">
             <Heading level={2} size="lg" ref={membersHeading} tabIndex={-1} className="outline-none">Members ({formatNumber(shown.length, locale)})</Heading>
+            <p className="-mt-3 mb-0 text-sm text-fg-secondary">Admins can invite and remove people, members can edit projects, and viewers can only look.</p>
             <ul role="list" className="m-0 flex list-none flex-col divide-y divide-separator p-0">
               {shown.map((m) => {
                 const mine = roles[m.id];
                 const r = m.role === 'owner' ? 'owner' : mine && mine.from === m.role ? mine.to : m.role;
                 return (
                   <li key={m.id} className="flex flex-wrap items-center gap-3 py-3">
-                    <Avatar size="sm" name={m.name} src={m.avatar} alt="" />
+                    <Avatar size="md" name={m.name} src={m.avatar} alt="" />
                     <div className="flex min-w-0 grow basis-40 flex-col">
                       <span className="font-medium">{m.name}{m.you ? <Badge className="ms-2">You</Badge> : null}</span>
                       <span className="text-sm wrap-break-word text-fg-secondary">{m.email}</span>
@@ -238,7 +241,7 @@ export function TeamMembers({ members = demoMembers, invites = demoInvites, onIn
                       <div className="flex items-center gap-3">
                         <Select size="sm" aria-label={`Role for ${m.name}`} value={r} options={options}
                           onChange={(e) => change(m, e.target.value as TeamRole)} className="w-32" />
-                        <Button id={`remove-${m.id}`} size="sm" variant="ghost" aria-label={`Remove ${m.name}`} onClick={() => remove(m)}>Remove</Button>
+                        <IconButton id={`remove-${m.id}`} size="sm" variant="ghost" icon="person_remove" label={`Remove ${m.name}`} onClick={() => remove(m)} />
                       </div>
                     )}
                   </li>
@@ -254,12 +257,13 @@ export function TeamMembers({ members = demoMembers, invites = demoInvites, onIn
               <ul role="list" className="m-0 flex list-none flex-col divide-y divide-separator p-0">
                 {open.map((i) => (
                   <li key={i.email} className="flex flex-wrap items-center gap-3 py-3">
+                    <IconTile icon="mail" shape="circle" />
                     <div className="flex min-w-0 grow basis-40 flex-col">
-                      <span className="wrap-break-word">{i.email}</span>
+                      <span className="font-medium wrap-break-word">{i.email}</span>
                       <span className="text-sm text-fg-secondary">Invited as {roleName(i.role)}, not joined yet</span>
                     </div>
                     <div className="flex items-center gap-3">
-                      <Button size="sm" variant="outline" aria-label={`Resend the invite to ${i.email}`} onClick={() => resend(i)}>Resend</Button>
+                      <Button size="sm" variant="outline" startIcon="send" aria-label={`Resend the invite to ${i.email}`} onClick={() => resend(i)}>Resend</Button>
                       <Button id={`revoke-${i.email}`} size="sm" variant="ghost" aria-label={`Revoke the invite to ${i.email}`} onClick={() => revoke(i)}>Revoke</Button>
                     </div>
                   </li>

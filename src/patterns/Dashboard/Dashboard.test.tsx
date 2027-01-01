@@ -86,14 +86,23 @@ describe('Patterns/Dashboard', () => {
     expect(regions()).toEqual(['This month', 'Tasks each week', 'Recent projects', 'Usage', 'Activity']);
   });
 
-  test('the week chart: bars of tasks opened and done, named, with the numbers as a table one press away', async () => {
+  test('the week chart: bars of tasks done and opened, named, with the numbers as a table one press away', async () => {
     const screen = await render(<Dashboard />);
     const chart = screen.getByRole('figure', { name: 'Tasks each week' });
     await expect.element(chart).toBeVisible();
     await chart.getByRole('button', { name: /table/i }).click();
     const rows = [...chart.element().querySelectorAll('tbody tr')].map((r) => [...r.children].map((c) => latin(c.textContent ?? '')));
     // The counts follow the locale's digits; read them back as Latin to compare.
-    expect([rows.length, rows[5]]).toEqual([6, ['Nov 9', '38', '40']]);
+    expect([rows.length, rows[5]]).toEqual([6, ['Nov 9', '40', '38']]);
+  });
+
+  test('each recent project shows who works on it, named; with no people given there is no People column', async () => {
+    const screen = await render(<Dashboard />);
+    const table = screen.getByRole('table', { name: 'Recent projects' });
+    expect(table.getByRole('columnheader').elements().map((e) => e.textContent)).toEqual(['Name', 'Status', 'People', 'Updated']);
+    await expect.element(table.getByLabelText('People on Help center')).toBeInTheDocument();
+    await screen.rerender(<Dashboard data={{ stats: [], storage: { used: 1, limit: 10 }, goal: { label: 'Goal', done: 1, total: 2 }, activity: [], projects: [{ name: 'Solo', href: '#solo', status: 'Active', updated: '2026-11-06' }] }} />);
+    expect(table.getByRole('columnheader').elements().map((e) => e.textContent)).toEqual(['Name', 'Status', 'Updated']);
   });
 
   test('no weekly numbers: no chart, and the other parts as they were', async () => {

@@ -8,12 +8,13 @@ const latin = (t: string | null | undefined) => (t ?? '').replace(/[٠-٩]/g, (c
 
 const active = () => document.activeElement as HTMLElement;
 const toasted = (text: string) => [...document.querySelectorAll('li')].some((e) => e.textContent?.includes(text) && e.querySelector('button[aria-label="Dismiss"]'));
-const headings = () => [...document.querySelectorAll('main h2[data-order-heading]')].map((e) => e.textContent);
+const heads = () => [...document.querySelectorAll('main h2[data-order-heading]')].map((e) => e.textContent ?? '');
+const headings = () => heads().map((t) => t.replace(/^.*, order /, 'Order '));   // the number each ends with
 const count = () => document.getElementById('order-count')?.textContent ?? '';
 const o = (number: string, state: PastOrder['state'], items: string[]): PastOrder => ({ number, placed: '2025-03-04', total: 10, state, items });
 const few = [o('A-1', 'delivered', ['Linen shirt']), o('A-2', 'shipped', ['Clay mug', 'Tea towel']), o('A-3', 'cancelled', ['Linen shirt', 'Notebook', 'Desk lamp', 'Rain jacket'])];
 
-// Order history: orders as a list headed by number, their state in words, links and buttons named with the order,
+// Order history: orders as a list headed by their state in words and their number, links and buttons named with the order,
 // the count said as the search or filter changes, Show more that moves focus to the first new order.
 describe('Patterns/Order history', () => {
   test('finding orders, and their items in words', () => {
@@ -24,13 +25,13 @@ describe('Patterns/Order history', () => {
     expect([itemWords(['A']), itemWords(['A', 'B']), itemWords(['A', 'B', 'C', 'D'])]).toEqual(['A', 'A and B', 'A, B and 2 more']);
   });
 
-  test('one main and h1, the skip link first, orders headed by number, state in words, links named with the order', async () => {
+  test('one main and h1, the skip link first, orders headed by their state in words and their number, links named with the order', async () => {
     const screen = await render(<OrderHistory orders={few} />);
     await userEvent.tab();
     expect(active().getAttribute('href')).toBe('#main');
     expect([document.querySelectorAll('main').length, document.querySelector('h1')?.textContent]).toEqual([1, 'Orders']);
-    expect(headings()).toEqual(['Order A-1', 'Order A-2', 'Order A-3']);
-    expect(document.querySelectorAll('main ul > li')[1]?.textContent).toContain('On the way');
+    expect(heads()).toEqual(['Delivered, order A-1', 'On the way, order A-2', 'Canceled, order A-3']);
+    expect(document.querySelectorAll('main ul > li')[1]?.textContent).toContain('Order A-2');
     expect(document.body.textContent).toContain('Linen shirt, Notebook and');
     expect(screen.getByRole('link', { name: 'View order A-2' }).elements()).toHaveLength(1);
     expect(screen.getByRole('button', { name: /^Buy again/ }).elements().map((e) => e.getAttribute('aria-label'))).toEqual(['Buy again: order A-1', 'Buy again: order A-2']);
@@ -55,7 +56,7 @@ describe('Patterns/Order history', () => {
     const screen = await render(<OrderHistory orders={[{ number: 'B-1', placed: '2025-12-20', total: 10, state: 'shipped', items: ['Linen shirt'], pictures: ['data:,'], arrives: '2025-12-23', trackHref: '#track' }]} />);
     await expect.element(screen.getByRole('link', { name: 'Track order B-1' })).toHaveAttribute('href', '#track');
     expect(screen.getByRole('button', { name: /^Buy again/ }).elements()).toHaveLength(0);
-    expect(document.querySelector('main ul > li')!.textContent).toContain('Arrives');
+    expect(document.querySelector('main ul > li')!.textContent).toMatch(/^Arriving .*, order B-1On the way/);
     expect(document.querySelector('main ul > li img')!.closest('[aria-hidden="true"]')).not.toBeNull();
   });
 
@@ -72,7 +73,7 @@ describe('Patterns/Order history', () => {
     expect(headings()).toHaveLength(5);
     await screen.getByRole('button', { name: /Show more orders/ }).click();
     await expect.poll(() => headings().length).toBe(10);
-    await expect.poll(() => active().textContent).toBe(headings()[5]);
+    await expect.poll(() => active().textContent).toBe(heads()[5]);
   });
 
   test('two on one page: Show more focuses the first new order on its own page', async () => {

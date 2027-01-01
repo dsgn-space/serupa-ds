@@ -107,7 +107,7 @@ describe('Patterns/Messages', () => {
     expect(onRetry).toHaveBeenCalledTimes(1);
   });
 
-  test('on a phone the Back button\'s arrow lines up with the conversation\'s name under it', async () => {
+  test('on a phone the Back button\'s arrow lines up with the person under it', async () => {
     await page.viewport(380, 800);
     const screen = await render(<Messages conversations={talks()} />);
     await screen.getByRole('link', { name: /Budi Santoso/ }).click();
@@ -116,10 +116,22 @@ describe('Patterns/Messages', () => {
     await expect.element(screen.getByRole('heading', { level: 2, name: 'Budi Santoso' })).toBeVisible();
     const back = screen.getByRole('button', { name: 'Back to conversations' }).element() as HTMLElement;
     const icon = back.querySelector('svg, [aria-hidden="true"]')!;
-    const name = screen.getByRole('heading', { level: 2, name: 'Budi Santoso' }).element();
+    const name = screen.getByRole('heading', { level: 2, name: 'Budi Santoso' }).element().parentElement!.previousElementSibling!;   // their photo
     const rtl = getComputedStyle(back).direction === 'rtl';
     const a = icon.getBoundingClientRect(), b = name.getBoundingClientRect();
     expect(Math.abs(rtl ? a.right - b.right : a.left - b.left)).toBeLessThan(3);
+  });
+
+  test('messages are grouped by day, a run from one person names them once, and whether they are there is in words', async () => {
+    const at = (d: string, h: string) => `2025-03-0${d}T${h}:00`;
+    const screen = await render(<Messages defaultOpen="ana" conversations={[{ id: 'ana', name: 'Ana Lima', status: 'online', messages: [
+      { id: '1', text: 'One', at: at('3', '09:00') }, { id: '2', text: 'Two', at: at('4', '09:00') }, { id: '3', text: 'Three', at: at('4', '09:01') }, { id: '4', own: true, text: 'Four', at: at('4', '09:02') },
+    ] }]} />);
+    const thread = screen.getByRole('region', { name: 'Ana Lima' });
+    await expect.element(thread).toBeVisible();
+    expect(thread.element().textContent).toContain('Here now');
+    expect(thread.getByText(/Mar.*2025/).elements()).toHaveLength(2);   // a day above each group
+    expect(thread.element().querySelectorAll('.srp-avatar')).toHaveLength(3);   // the header's, and one for each run
   });
 
   test('the conversations the app passes once loading ends are shown', async () => {

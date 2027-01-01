@@ -22,15 +22,14 @@ describe('Patterns/Activity log', () => {
     expect(matchEvents(few, 'budi', 'security')).toEqual([]);
   });
 
-  test('one main and h1, a captioned table with When, Who and What, times in the reader\'s locale, the first page only', async () => {
+  test('one main and h1, a captioned table with What happened, Type and When, times in the reader\'s locale, the first page only', async () => {
     const screen = await render(<SerupaProvider locale="en-GB"><ActivityLog /></SerupaProvider>);
     expect([document.querySelectorAll('main').length, document.querySelector('h1')?.textContent]).toEqual([1, 'Activity log']);
-    expect(screen.getByRole('columnheader').elements().map((e) => e.textContent)).toEqual(['When', 'Who', 'What']);
+    expect(screen.getByRole('columnheader').elements().map((e) => e.textContent)).toEqual(['What happened', 'Type', 'When']);
     expect(rows()).toHaveLength(8);
     const first = rows()[0]!;
     expect(first.querySelector('time')?.getAttribute('dateTime')).toBe('2026-11-12T08:00:00.000Z');
-    expect(first.textContent).toContain('Ana Lima');
-    expect(first.textContent).toContain('changed Chen Wei’s role to AdminMembers');
+    expect([...first.children].slice(0, 2).map((c) => c.textContent)).toEqual(['Ana Lima changed Chen Wei’s role to Admin', 'Members']);
     expect(status()).toBe('11 events');
     await userEvent.tab();
     expect(active().getAttribute('href')).toBe('#main');

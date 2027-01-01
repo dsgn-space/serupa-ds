@@ -11,9 +11,10 @@ import { Button } from '../../components/Button/Button';
 import { DescriptionList, DescriptionItem } from '../../components/DescriptionList/DescriptionList';
 import { AccountBalance, AccountBalanceWallet, Contactless, CreditCard, QrCode2 } from '../../material/icons';
 import type { IconData } from '../../material/types';
+import { AMEX, APPLE_PAY, GOOGLE_PAY, MASTERCARD, VISA } from './checkoutLogos';
 
-/* The ways to pay in Checkout: the methods are data, so an app lists only the ones it takes. Generic icons, never a
-   brand's logo. The chosen method's own questions show under the list; methods paid after the order is placed (a
+/* The ways to pay in Checkout: the methods are data, so an app lists only the ones it takes. A wallet and
+   the cards taken show their own marks, which people look for before they read; the rest have a plain icon. The chosen method's own questions show under the list; methods paid after the order is placed (a
    bank transfer to a virtual account, an e-wallet, a QR code) show what to do next on the confirmation. */
 
 /** A card saved with the payment provider: only what's safe to show. */
@@ -39,6 +40,10 @@ interface MethodBase {
   label: string;
   /** A short second line: the cards taken, or how it's confirmed. */
   description?: string | undefined;
+  /** The brand's own mark, in place of the icon: an SVG, hidden from screen readers since the label names it. */
+  logo?: React.ReactNode;
+  /** The marks of the cards it takes, after the label. Say them in the description too. */
+  takes?: readonly React.ReactNode[] | undefined;
   /** A generic icon in place of the method's own. */
   icon?: IconData | undefined;
   /** Shown in place of the description, and the method can't be picked: "Not for orders over Rp 10.000.000". */
@@ -76,9 +81,9 @@ export const ICONS: Record<PaymentMethod['kind'], IconData> = {
 };
 
 export const demoMethods: readonly PaymentMethod[] = [
-  { kind: 'card', id: 'card', label: 'Card', description: 'Visa, Mastercard or American Express' },
-  { kind: 'wallet', id: 'apple-pay', label: 'Apple Pay', description: 'Confirm with Face ID or Touch ID' },
-  { kind: 'wallet', id: 'google-pay', label: 'Google Pay', description: 'Confirm on your phone' },
+  { kind: 'card', id: 'card', label: 'Card', description: 'Visa, Mastercard or American Express', takes: [VISA, MASTERCARD, AMEX] },
+  { kind: 'wallet', id: 'apple-pay', label: 'Apple Pay', logo: APPLE_PAY, description: 'Confirm with Face ID or Touch ID' },
+  { kind: 'wallet', id: 'google-pay', label: 'Google Pay', logo: GOOGLE_PAY, description: 'Confirm on your phone' },
   {
     kind: 'bank', id: 'bank', label: 'Bank transfer', description: 'To a virtual account, from any bank’s app',
     banks: [{ id: 'bca', name: 'BCA' }, { id: 'mandiri', name: 'Mandiri' }, { id: 'bni', name: 'BNI' }, { id: 'bri', name: 'BRI' }, { id: 'permata', name: 'Permata' }],
@@ -136,6 +141,10 @@ export function methodSummary(m: PaymentMethod | undefined, a: PaymentAnswers, c
   }
 }
 
+const TILE = 'inline-flex h-6 w-10 shrink-0 items-center justify-center rounded-sm border border-separator';
+// A brand's mark on white in every theme, as its colors are made for.
+const Mark = ({ children }: { children: React.ReactNode }) => <span aria-hidden="true" className={`${TILE} bg-white p-1`}>{children}</span>;
+
 /** The list of methods, as radio cards with an icon each. */
 export function MethodList({ methods, value, onChange, error }: {
   methods: readonly PaymentMethod[]; value: string; onChange: (id: string) => void; error?: React.ReactNode;
@@ -145,7 +154,11 @@ export function MethodList({ methods, value, onChange, error }: {
       <RadioGroup id="checkout-method" name="method" variant="card" value={value} onValueChange={(v) => onChange(String(v))}>
         {methods.map((m) => (
           <Radio key={m.id} value={m.id} disabled={!!m.unavailable} description={m.unavailable ?? m.description}>
-            <span className="inline-flex items-center gap-2"><Icon icon={m.icon ?? ICONS[m.kind]} size="sm" />{m.label}</span>
+            <span className="inline-flex flex-wrap items-center gap-2">
+              {m.logo ? <Mark>{m.logo}</Mark> : <span aria-hidden="true" className={`${TILE} bg-bg-sunken`}><Icon icon={m.icon ?? ICONS[m.kind]} size="sm" /></span>}
+              {m.label}
+              {m.takes?.length ? <span aria-hidden="true" className="inline-flex gap-1">{m.takes.map((x, i) => <Mark key={i}>{x}</Mark>)}</span> : null}
+            </span>
           </Radio>
         ))}
       </RadioGroup>
