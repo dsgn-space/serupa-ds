@@ -494,7 +494,10 @@ describe('SegmentedControl', () => {
       const drawn = () => { const i = ind.getBoundingClientRect(), r = el('qs').getBoundingClientRect(); return [i.left - r.left, i.right - r.left]; };
       const click = (t: HTMLElement) => t.dispatchEvent(new MouseEvent('click', { bubbles: true, cancelable: true, detail: 1 }));
       click(c!);
-      for (let i = 0; i < 20 && !slides().length; i++) await Promise.resolve();
+      // Both slides, translate and width: Firefox can start the width one a moment after the other, and a width
+      // left running then starts the next slide from wherever it had got to.
+      for (let i = 0; i < 20 && slides().length < 2; i++) await Promise.resolve();
+      for (let i = 0; i < 5 && slides().length < 2; i++) await new Promise(requestAnimationFrame);
       // Half way from Day to Month, held there, Week is clicked.
       slides().forEach((x) => { x.pause(); x.currentTime = Number(x.effect!.getComputedTiming().duration) / 2; });
       const mid = drawn();
