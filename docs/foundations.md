@@ -339,7 +339,7 @@ Text rules of thumb:
 - Headings: `text-balance`; paragraphs: `text-pretty`. Numbers in tables: `tabular-nums`.
 - Japanese: with `base.css`, a heading inside `lang="ja"` breaks between phrases (`word-break: auto-phrase`), so a word isn't split across lines. Chrome and Edge 119 and later do this; other browsers break as before.
 - Truncate single lines with `truncate`; clamp previews with `line-clamp-2` or `-3`, and make the full text reachable.
-- Every underline that says "this goes somewhere" is Link's: 1px, 2px under the text (`underline-offset-2`), at 40% of the text's color and full on hover, or shown on hover only where the place already says it's a link. A link-style Button, a breadcrumb and a title that's a link all use the same one (`src/internal/underline.test.tsx`).
+- Every underline that says "this goes somewhere" is Link's: 1px, 2px under the text (`underline-offset-2`), at 40% of the text's color and full on hover, or shown on hover only where the place already says it's a link. A link-style Button, a breadcrumb and a title that's a link show it on hover only (`src/internal/underline.test.tsx`).
 - Links in body text: `underline underline-offset-2`. Uppercase labels: `uppercase tracking-wide text-xs font-medium`.
 
 ## Iconography
