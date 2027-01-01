@@ -1,4 +1,5 @@
-// The about page: what Serupa is, the main design decisions and why, and the principles behind them. Its counts are read
+// The about page: Diki's introduction, in their own words (change it only when Diki asks), then what Serupa has, the main
+// design decisions and why, and the principles behind them. Its counts are read
 // from the site's pages, so none is typed in.
 import * as React from 'react';
 import { PrinciplePicture } from '../../docs/illustrations';
@@ -34,9 +35,19 @@ export function About() {
   return <Shell english>
     <article className="site-doc">
       <header className="site-title">
-        <Heading level={1} className="site-h1">About Serupa</Heading>
-        <p className="site-p">Serupa is Diki’s personal design system: the components, design tokens and page patterns their projects start from. The name is Indonesian for “alike”.</p>
+        <Heading level={1} className="site-h1">Hi, I’m Diki</Heading>
+        <p className="site-p">I’m a senior product designer based in Indonesia. This is Serupa, a design system I make for my own projects.</p>
       </header>
+
+      <Heading level={2} id="why" className="site-h site-h2">Why a design system, now</Heading>
+      <p className="site-p">AI has made it easy to produce a screen. Keeping the tenth screen consistent with the first is still hard, because AI only knows what it’s been told.</p>
+      <p className="site-p">So I started writing things down: which blue, how much space, what an error should say. Serupa is the result. It gives AI, and me, the same answers every time.</p>
+
+      <Heading level={2} id="name" className="site-h site-h2">About the name</Heading>
+      <p className="site-p">“Serupa” is Indonesian for “alike”. That’s all I wanted from it: things that look like they belong together.</p>
+      <p className="site-p">I made the design decisions, and AI helped me build it. It’s still a work in progress, and I learn something from every component.</p>
+
+      <Heading level={2} id="system" className="site-h site-h2">What’s in it</Heading>
       <ul className="site-facts" role="list">{FACTS.map(([n, what]) => <li key={what}><b>{n}</b> {what}</li>)}</ul>
 
       <Heading level={2} id="decisions" className="site-h site-h2">Design decisions</Heading>

@@ -106,7 +106,7 @@ function routesIn(language, root) {
   const say = wordsOf(language, root);
   const own = [
     { path: '/', title: HOME_TITLE, description: DEFAULT_DESCRIPTION },
-    { path: '/about', title: `About · ${SITE_NAME}`, description: 'What Serupa is, the main design decisions behind its themes, density, states and motion, and the principles it follows.' },
+    { path: '/about', title: `About · ${SITE_NAME}`, description: 'Diki, a senior product designer based in Indonesia, on why Serupa exists and the main design decisions behind it.' },
     { path: '/showcase', title: `Showcase · ${SITE_NAME}`, description: 'Every Serupa pattern as a whole screen, at a phone’s, a tablet’s or a laptop’s width, in its loading, empty and error states.' },
   ];
   // The about page is in English only, as the docs' pages are.
