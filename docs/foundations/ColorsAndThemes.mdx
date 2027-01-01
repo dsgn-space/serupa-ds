@@ -1,5 +1,5 @@
 import { Meta } from '@storybook/addon-docs/blocks';
-import { Aliases, ChartColors, Fold, Palette, ReadmeSections } from '../blocks';
+import { Aliases, ChartColors, Fold, InStorybook, Palette, ReadmeSections } from '../blocks';
 
 <Meta title="Foundations/Colors and themes" />
 
@@ -16,9 +16,11 @@ One palette, and 34 themes made from it. Change the brand or the mode at the top
 
 Steps 50 to 200 are for tints, 300 to 400 for lines, 500 to 600 for solid fills and 700 to 950 for text and dark surfaces.
 
-<ReadmeSections headings={["Themes"]} fold={["The brand shade", "A theme from your brand color", "Older browsers and printing"]} />
+<ReadmeSections headings={["Themes"]} inStorybook={["Let people switch", "The brand shade", "Older browsers and printing"]} />
 
-<ReadmeSections headings={["Alias tokens"]} fold={["Backgrounds", "Fills", "Brand", "Text", "Lines", "Status", "Contrast"]} />
+<ReadmeSections headings={["Alias tokens"]} fold={["Backgrounds", "Fills", "Brand", "Text", "Lines", "Status"]} inStorybook={["Contrast"]} />
+
+<InStorybook>
 
 <Fold title="Every alias in every theme" level={3}>
 
@@ -27,6 +29,8 @@ The swatch shows the theme picked at the top of the page.
 <Aliases />
 
 </Fold>
+
+</InStorybook>
 
 ## Chart colors
 

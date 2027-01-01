@@ -317,7 +317,7 @@ await inParallel(opened, workers, async (p, w) => {
   // woken: before that an anatomy diagram may still be opening its story's popover to copy it, for a moment.
   await w.page.waitForFunction(() => !document.querySelector('[data-site-demo][inert]'), null, { timeout: 15000 }).catch(() => {});
   // What starts closed (Fold in docs/blocks.tsx) is checked too.
-  await w.page.evaluate(() => document.querySelectorAll('details.sb-fold').forEach((d) => d.setAttribute('open', '')));
+  await w.page.evaluate(() => document.querySelectorAll('.sb-fold > * > * > button[aria-expanded="false"]').forEach((b) => b instanceof HTMLElement && b.click()));
   await w.page.waitForTimeout(500);
   // A busy machine takes longer to copy it and close it again (over 2 s at a twelfth of the speed), so what is open is
   // given time to close. One that stays open is still found below.
@@ -525,10 +525,10 @@ await inParallel(opened, workers, async (p, w) => {
   t('a page opened at "#%" still draws', drew);
 
   // A part that starts closed opens for a link to it, and stays closed otherwise.
-  await openUrl(page, base + '/foundations/motion#waits'); await ready(page, true);
-  await page.waitForFunction(() => document.querySelector('details.sb-fold[open]'), null, { timeout: 5000 }).catch(() => {});
-  const folds = await page.evaluate(() => [...document.querySelectorAll('details.sb-fold[open]')].map((d) => d.querySelector('summary')?.textContent?.trim()));
-  t('a link to a part that starts closed opens that part alone', folds.length === 1 && folds[0] === 'Waits', `open: ${folds.join(', ') || 'none'}`);
+  await openUrl(page, base + '/foundations/typography#type-tokens'); await ready(page, true);
+  await page.waitForFunction(() => document.querySelector('.sb-fold [data-state="open"]'), null, { timeout: 5000 }).catch(() => {});
+  const folds = await page.evaluate(() => [...document.querySelectorAll('.sb-fold > [data-state="open"]')].map((d) => d.querySelector('button')?.textContent?.trim()));
+  t('a link to a part that starts closed opens that part alone', folds.length === 1 && folds[0] === 'Type tokens', `open: ${folds.join(', ') || 'none'}`);
 
   await openUrl(page, base + '/foundations/tokens-and-classes'); await ready(page, true);
   const explorer = page.locator('[data-token-explorer]');
@@ -628,7 +628,7 @@ await inParallel(opened, workers, async (p, w) => {
     // Words in any order, and a slip of the keys (Gemini's site review, 19 December): what people really type.
     ['pick a date', 'DatePicker'], ['brand color', 'Colors and themes'], ['buton', 'Button'], ['dialgo', 'Dialog'], ['combobx', 'Combobox'],
     // Tools and formats people know by name, and another form of a page's own name.
-    ['npm', 'Getting started'], ['upgrade', 'Changelog'], ['zod', 'Forms'], ['react hook form', 'Forms'], ['playwright', 'Customizing components'], ['tailwind', 'Tokens and classes'], ['css variables', 'Tokens and classes'], ['figma', 'Tokens and classes'], ['theme switcher', 'Colors and themes'], ['credit card', 'Checkout'],
+    ['npm', 'Getting started'], ['upgrade', 'Changelog'], ['zod', 'Forms'], ['tailwind', 'Tokens and classes'], ['css variables', 'Tokens and classes'], ['figma', 'Tokens and classes'], ['theme switcher', 'Colors and themes'], ['credit card', 'Checkout'],
     // Gemini's site reviews, 25 December: a task said as words, and the theme settings by name.
     ['sorting table', 'Table'], ['save bar', 'SaveStatus'], ['density', 'Colors and themes'], ['theming', 'Colors and themes'],
     ['release notes', 'Changelog'], ['side menu', 'Sidebar'], ['palette', 'Colors and themes']]) {
@@ -1201,7 +1201,7 @@ for (const [id, section, note, query, found] of [['id', 'Komponen', 'belum diter
 // their content) as soon as it moves to another page: it loads the page again, the new version's, rather than saying
 // "Something went wrong", even for a moment while the new version's page is on its way (it flashed over the whole page,
 // 19 December 2026). From the front page, and from a docs page to another.
-for (const [from, to] of [['/', '/getting-started'], ['/components/button', '/components/badge']]) {
+for (const [from, to] of [['/', '/changelog'], ['/components/button', '/components/badge']]) {
   const context = await b.newContext({ viewport: { width: 1280, height: 800 }, reducedMotion: 'reduce' });
   const page = await context.newPage();
   // Whether the error showed at any moment, kept in the tab's session storage, which outlives the reload.

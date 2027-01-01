@@ -1,7 +1,6 @@
 // The frame every page sits in: a skip link, the top bar (sections, search, theme), the section's pages beside the
 // content, and the footer under the content. All of it is Serupa's own components.
 import * as React from 'react';
-import { Button } from '../../src/components/Button/Button';
 import { CommandPalette, type Command } from '../../src/components/CommandPalette/CommandPalette';
 import { Drawer } from '../../src/components/Drawer/Drawer';
 import { IconButton } from '../../src/components/IconButton/IconButton';
@@ -124,7 +123,7 @@ export function Shell({ children, aside, english = false }: { children: React.Re
   const path = usePath();
   const section = sectionOf(path);
   // A section's own index page lists its pages itself; the list beside the content is for the pages inside it.
-  const side = section && section.path !== path || section?.id === 'start' ? section : undefined;
+  const side = section && section.path !== path ? section : undefined;
   const [search, setSearch] = React.useState(false);
   const [query, setQuery] = useKeptQuery();
   const commands = React.useMemo(commandsNow, []);
@@ -164,8 +163,7 @@ export function Shell({ children, aside, english = false }: { children: React.Re
       {side && <PageWords><Side section={side} path={path} /></PageWords>}
       <main ref={main} id="main" className="site-main">
         {side && <PageWords><div className="site-browse" data-print="hide">
-          {/* A page with a breadcrumb opens the list from its own name there; the section's first page has none. */}
-          {side.path === path && <Button variant="outline" size="sm" startIcon="menu" aria-haspopup="dialog" aria-expanded={browse} onClick={() => setBrowse(true)}>{say(side.label)}</Button>}
+          {/* The page's name in its breadcrumb opens it. */}
           <Drawer className="site-pages" open={browse} onOpenChange={setBrowse} title={say(side.label)} placement="start">
             {(browse || browsed) && <SectionNav section={side} path={path} />}
           </Drawer>
