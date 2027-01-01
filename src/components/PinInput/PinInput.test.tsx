@@ -95,6 +95,17 @@ describe('PinInput', () => {
     expect(shown('p')).toBe('1234');
   });
 
+  test('the drawn caret blinks as the browser\'s does: fully on for half a second, then off, in the color of every field\'s caret', async () => { await withMotion(async () => {
+    await render(<PinInput id="blink" aria-label="Code" />);
+    el('blink').focus();
+    await expect.poll(() => root('blink').querySelector('[data-active]')).toBeTruthy();
+    const box = root('blink').querySelector('[data-active]')!;
+    expect(getComputedStyle(box, '::after').backgroundColor).toBe(resolve('--fg-accent'));
+    const blink = box.getAnimations({ subtree: true })[0]!;
+    blink.pause();
+    expect([0, 499, 500, 999, 1000].map((ms) => { blink.currentTime = ms; return getComputedStyle(box, '::after').opacity; })).toEqual(['1', '1', '0', '0', '1']);
+  }); });
+
   test('focused from code (the caret at the start), typing still adds to the end', async () => {
     await render(<PinInput id="p" aria-label="Code" length={4} defaultValue="12" />);
     el('p').focus();

@@ -52,7 +52,7 @@ Drawn from the `Alphanumeric` story.
 | --- | --- |
 | Rest | A row of `fill-quaternary` boxes with a 1px `border` and 6px corners |
 | Hover | every box's edge darkens to `border-strong`; invalid boxes keep their `danger` edge |
-| Focus | The box the caret is in takes the `fg-accent` color on its border and a ring hugging it (2px in all), and an empty one shows a caret line, steady under reduced motion; a visible outline in forced-colors mode |
+| Focus | The box the caret is in takes the `fg-accent` color on its border and a ring hugging it (2px in all), and an empty one shows a caret line that blinks as the browser's own does, in `fg-accent`, steady under reduced motion; a visible outline in forced-colors mode |
 | Invalid | `danger` borders, and a `danger` ring on the box with the caret |
 | Read-only | `fill-secondary` boxes, no hover change; still focusable |
 | Disabled | `fill-secondary` boxes, `border` edges and `fg-tertiary`, `not-allowed` cursor |
@@ -109,6 +109,7 @@ Each is an optional override: set it on the page, a container or one PinInput. T
 | `--pin-input-border` | `border` | A box's border: a soft line by design, under 3:1 as a field's border is. |
 | `--pin-input-border-hover` | `border-strong` | The border under the pointer: a step past border. An invalid field keeps its danger border. |
 | `--pin-input-focus-ring` | `fg-accent` | The border and ring of the box the caret is in. |
+| `--pin-input-caret` | `fg-accent` | The caret line in the empty box that's next, the color of every field's caret. |
 | `--pin-input-invalid` | `danger` | Every box's border when invalid (3:1 on the surface). |
 | `--pin-input-bg-readonly` | `fill-secondary` | The boxes' background when read-only or disabled. |
 | `--pin-input-border-disabled` | `border` | Disabled: the edge. |

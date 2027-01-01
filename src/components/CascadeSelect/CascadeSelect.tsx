@@ -23,6 +23,7 @@ import { TruncatedText } from '../TruncatedText/TruncatedText';
 import { useControllable } from '../../internal/controllable';
 import { useRequired } from '../../internal/required';
 import { isRtl } from '../../internal/position';
+import { ClearButton } from '../../internal/clearButton';
 
 /** One choice in a CascadeSelect, with the choices under it. */
 export interface CascadeOption {
@@ -45,7 +46,7 @@ export interface CascadeSelectProps extends Omit<React.ButtonHTMLAttributes<HTML
   value?: string[] | undefined;
   /** The path it starts with (uncontrolled). */
   defaultValue?: string[] | undefined;
-  /** Called with the new path and its options when a choice is made. */
+  /** Called with the new path and its options when a choice is made; with [] when a clearable one is cleared. */
   onValueChange?: ((value: string[], details: { options: CascadeOption[] }) => void) | undefined;
   /** Loads the children of the last option of path, when it has none yet: return them (a promise). */
   loadOptions?: ((path: CascadeOption[]) => Promise<CascadeOption[]>) | undefined;
@@ -53,6 +54,8 @@ export interface CascadeSelectProps extends Omit<React.ButtonHTMLAttributes<HTML
   levels?: string[] | undefined;
   /** Lets a choice that has children be chosen too (Enter on it), not only a last step. Default: false. */
   selectParents?: boolean | undefined;
+  /** Shows a × that goes back to the placeholder once a path is chosen. Not while it's disabled or read-only. Default: false. */
+  clearable?: boolean | undefined;
   /** Shown on the button with nothing chosen. Default: "Choose…". */
   placeholder?: string | undefined;
   /** 'sm', 'md' (default) or 'lg', at the control heights 24, 32 and 44px. */
@@ -81,7 +84,7 @@ const keyOf = (values: string[]) => JSON.stringify(values);
 function CascadeSelectRender({ ref, ...props }: CascadeSelectProps & React.RefAttributes<HTMLButtonElement>) {
   props = useFieldControl(props);
   const sds = useSettings(words), L = sds.labels, locale = useLocale();
-  const rest = omit(props, { options: 1, value: 1, defaultValue: 1, onValueChange: 1, loadOptions: 1, levels: 1, selectParents: 1, placeholder: 1, size: 1, invalid: 1, required: 1, name: 1, open: 1, defaultOpen: 1, onOpenChange: 1, className: 1, style: 1, form: 1, disabled: 1, readOnly: 1 } as const);
+  const rest = omit(props, { options: 1, value: 1, defaultValue: 1, onValueChange: 1, loadOptions: 1, levels: 1, selectParents: 1, placeholder: 1, size: 1, invalid: 1, required: 1, name: 1, open: 1, defaultOpen: 1, onOpenChange: 1, className: 1, style: 1, form: 1, disabled: 1, readOnly: 1, clearable: 1 } as const);
   const base = domId('srp-cs', React.useId());
   const sized = useControlSize(props.size);
   const size = (sized === 'sm' || sized === 'lg' ? sized : 'md');
@@ -174,6 +177,12 @@ function CascadeSelectRender({ ref, ...props }: CascadeSelectProps & React.RefAt
     if (!same && props.onValueChange) props.onValueChange(p, { options: opts });
     close(true, 'select');
   };
+  const clear = () => {
+    if (!controlled) setOwn([]);
+    if (props.onValueChange) props.onValueChange([], { options: [] });
+    button.current?.focus();
+  };
+  const showClear = !!props.clearable && value.length > 0 && !disabled && !readOnly;
   const focusBack = useFocusBack(open, openControlled, () => button.current, () => panel.current);
   const close = (focus: boolean, reason: Reason) => { setOpen(false, reason); focusBack(focus); };
   // The dialog is named as the field is: its aria-label, else its <label>'s text (a Field's), read when it opens.
@@ -278,11 +287,12 @@ function CascadeSelectRender({ ref, ...props }: CascadeSelectProps & React.RefAt
   const stop = (c: number, list: CascadeOption[]) => { const i = list.findIndex((o) => o.value === path[c]); return i < 0 ? list.findIndex((o) => !o.disabled) : i; };
   const mergedRef = useMergedRef(ref, (n) => { button.current = n; });
   return (
-    <div className={cn('srp-cascade-select', 'srp-cascade-select--size-' + size, (invalid || missing) && 'srp-cascade-select--invalid', disabled && 'srp-cascade-select--disabled', readOnly && 'srp-cascade-select--readonly', open && 'srp-cascade-select--open', props.className)} data-invalid={(invalid || missing) ? '' : undefined} data-disabled={disabled ? '' : undefined} data-readonly={readOnly ? '' : undefined} style={props.style} data-component="cascade-select" data-state={open ? 'open' : 'closed'}>
+    <div className={cn('srp-cascade-select', 'srp-cascade-select--size-' + size, (invalid || missing) && 'srp-cascade-select--invalid', disabled && 'srp-cascade-select--disabled', readOnly && 'srp-cascade-select--readonly', open && 'srp-cascade-select--open', props.className)} data-invalid={(invalid || missing) ? '' : undefined} data-disabled={disabled ? '' : undefined} data-readonly={readOnly ? '' : undefined} style={props.style} data-clearable={showClear ? '' : undefined} data-component="cascade-select" data-state={open ? 'open' : 'closed'}>
       <PickerButton {...rest} block="srp-cascade-select" buttonRef={mergedRef} open={open} panelId={base + '-panel'} invalid={invalid || missing} required={required} readOnly={readOnly} disabled={disabled} onOpen={show} onClose={() => close(false, 'trigger')}>
         <TruncatedText className={cn('srp-cascade-select__value', empty && 'srp-cascade-select__value--empty')} data-empty={empty ? '' : undefined} dir="auto">{empty ? props.placeholder ?? L.cascadePlaceholder : L.cascadePath(chosenLabels)}</TruncatedText>
         <Icon icon={icons.ExpandMore} className="srp-cascade-select__chevron" />
       </PickerButton>
+      {showClear ? <span className="srp-cascade-select__clear"><ClearButton field={button} tabStop onClear={clear} /></span> : null}
       {props.name ? <input ref={hidden} type="hidden" name={props.name} form={props.form} value={value[value.length - 1] || ''} disabled={disabled} /> : <input ref={hidden} type="hidden" disabled />}
       <PickerValidity block="srp-cascade-select" required={required} filled={value.length > 0} disabled={disabled || readOnly} form={props.form} onInvalid={onInvalid} />
       <span id={base + '-more'} hidden>{L.cascadeHasMore(open && openRtl)}</span>

@@ -39,9 +39,11 @@ Drawn from the `Controlled` story.
 
 - Label it with [Field](../Field/README.md) and put the unit in the label or hint ("Weight (kg)").
 - Set `min`, `max` and `step` to the real limits, so the field keeps values within them.
+- Use `steppers="split"` for a quantity people mostly change by one or two, such as items in a cart: the buttons sit apart, so a thumb doesn't hit the wrong one.
 - Match the `size` to the fields and buttons beside it.
 - For money, set `currency` to its ISO 4217 code. The symbol goes where the locale writes it, and the value keeps the currency's decimals however coarse `step` is, so `12.5` stays $12.50. A `value` or `defaultValue` with more decimals than that is taken as shown: `19.995` shows as $20.00, and the form gets 20. With `formatOptions`, it's the same for the decimals they show. A controlled parent that keeps 19.995 isn't told, because nothing was edited.
 - Store money as whole minor units with `minorUnits`: `value`, `defaultValue`, `onValueChange`, `min`, `max` and `step` are then cents (`1999` is $19.99, `step={5}` is five cents), which avoids floating-point sums such as `0.1 + 0.2`. The minor units come from ISO 4217: 2 for most currencies, including IDR, 0 for JPY and KRW, 3 for KWD.
+- Set `clearable` when no number is a valid answer, such as an optional limit.
 
 ### States
 
@@ -101,7 +103,8 @@ Every Input prop works (`size`, `invalid`, `startIcon`, `prefix`, `suffix`, `pla
 | `onInvalidInput` | `(text: string, reason: 'range' \| 'unreadable') => void` | | When typed text isn't kept as it is: a number brought back within `min`..`max`, or text that isn't a number. Neither shows a message on screen, so say why in your own words if it needs saying. |
 | `step` | `number` | `1` | How much the arrows and buttons change it. Its decimals set how many the value keeps. |
 | `largeStep` | `number` | `10` | Steps moved by PageUp, PageDown and Shift with an arrow. |
-| `steppers` | `boolean` | `true` | The − and + buttons. |
+| `clearable` | `boolean` | `false` | A × that empties the field and puts focus in it; `onValueChange` gets `null`. Not while it's disabled or read-only. |
+| `steppers` | `boolean \| "split"` | `true` | The − and + buttons: both at the end, or `"split"` with − at the start, + at the end and the number centered between them. |
 | `decrementLabel`, `incrementLabel` | `string` | `'Decrease'`, `'Increase'` | The buttons' names. |
 | `locale` | `string` | the nearest `SerupaProvider`'s, else the browser's | Whose decimal and group marks are read and written: `1.500,25` in `id-ID`, `1,500.25` in `en-US`. When it differs from the provider's, the field carries `lang`. |
 | `currency` | `string` | | An ISO 4217 code: shows the amount as money and keeps its decimals. Short for `formatOptions={{ style: 'currency', currency }}`; `formatOptions` still wins. |

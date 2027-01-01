@@ -273,6 +273,7 @@ export const labels: SerupaLabels = {
   showPassword: 'แสดงรหัสผ่าน',
   capsLockOn: 'Caps Lock เปิดอยู่',
   country: 'ประเทศ',
+  search: 'ค้นหา',
   progressComplete: (name) => (name ? name + ': เสร็จแล้ว' : 'เสร็จแล้ว'),
   ratingStars: (value, formatted = n(value)) => formatted + ' ดาว',
   ratingValue: (value, max, formatted = n(value), formattedMax = n(max)) => formatted + ' จาก ' + formattedMax,

@@ -89,6 +89,9 @@ export const DateAndTime: Story = {
 };
 
 // Do and don't, drawn on the guide's page beside each rule (the README's "### Do and don't").
+/** A date people can leave empty. The × clears it and puts focus back in the field. Empty, disabled and read-only fields have none. */
+export const Clearable: Story = { args: { 'aria-label': 'End date', clearable: true, defaultValue: new Date(2025, 10, 22) } };
+
 /** Do: a Field label, with the format in the hint for people who type. */
 export const DoLabelAndFormat: Story = {
   name: 'Do: label it and give the format',

@@ -278,6 +278,7 @@ export const labels: SerupaLabels = {
   showPassword: 'نمایش گذرواژه',
   capsLockOn: 'Caps Lock روشن است',
   country: 'کشور',
+  search: 'جست‌وجو',
   progressComplete: (name) => (name ? iso(name) + ': تمام شد' : 'تمام شد'),
   ratingStars: (value, formatted = n(value)) => formatted + ' ستاره',
   ratingValue: (value, max, formatted = n(value), formattedMax = n(max)) => formatted + ' از ' + formattedMax,

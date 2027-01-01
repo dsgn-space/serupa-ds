@@ -276,6 +276,7 @@ export const labels: SerupaLabels = {
   showPassword: 'Показати пароль',
   capsLockOn: 'Увімкнено Caps Lock',
   country: 'Країна',
+  search: 'Пошук',
   progressComplete: (name) => (name ? name + ': готово' : 'Готово'),
   ratingStars: (value, formatted = n(value)) => (p3(value, 'зірка', 'зірки', 'зірок', 'зірки')).replace(n(value), formatted),
   ratingValue: (value, max, formatted = n(value), formattedMax = n(max)) => formatted + ' з ' + formattedMax,

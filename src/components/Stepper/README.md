@@ -69,7 +69,7 @@ Drawn from the `Playground` story.
 ## Accessibility
 
 - An `<ol>` inside a `<nav>`. The current step has `aria-current="step"`, and completed, error or warning steps add ", completed", ", has an error" or ", needs attention" for screen readers, so the state isn't shown by color alone.
-- Numbers and text keep 4.5:1, and the focus ring and the current and completed steps' fills 3:1, in every theme (`Stepper.test.tsx`). An upcoming step's circle and line are soft on purpose: its number and title say it's there, and screen readers hear every state in words.
+- Numbers and text keep 4.5:1, except an upcoming step's, which is `fg-tertiary` on purpose (3:1 and up) so the steps to come stay back; set `--stepper-text-upcoming` and `--stepper-indicator-text` to `var(--fg-secondary)` for 4.5:1. The upcoming title comes up to `fg` under the pointer when it can be clicked. The focus ring and the focus ring and the current and completed steps' fills keep 3:1, in every theme (`Stepper.test.tsx`). An upcoming step's circle and line are soft on purpose: its number and title say it's there, and screen readers hear every state in words.
 - When it's too narrow and shows only the current step, the other titles stay in the list, clipped, so screen readers still read every step. The "Step 2 of 4" line is hidden from them, since the list already says it. This keeps it within reflow (WCAG 1.4.10) at 320px.
 - In forced colors (Windows high contrast) the current and completed circles are Highlight with HighlightText, exactly as set, so the browser's text backplate can't hide the number or check.
 
@@ -147,7 +147,8 @@ Each is an optional override: set it on the page, a container or one stepper. Th
 | --- | --- | --- |
 | `--stepper-indicator-bg` | `fill` | An upcoming step's circle: a soft gray fill, with no edge (its number carries the step). |
 | `--stepper-indicator-border` | `transparent` | An upcoming step's edge: none by default. |
-| `--stepper-indicator-text` | `fg-secondary` | An upcoming step's number. |
+| `--stepper-indicator-text` | `fg-tertiary` | An upcoming step's number. |
+| `--stepper-text-upcoming` | `fg-tertiary` | An upcoming step's title and the line under it. One that can be clicked turns to title-color on hover. |
 | `--stepper-wash-pressed` | `fg` | The color washed over a step's indicator while its head is held down, at layer-pressed strength. |
 | `--stepper-bg-active` | `accent` | The current and completed steps' circle. |
 | `--stepper-text-active` | `fg-on-accent` | The number or check on them. |

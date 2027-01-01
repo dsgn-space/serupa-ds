@@ -2,7 +2,7 @@ import * as React from 'react';
 import { describe, expect, test, vi } from 'vitest';
 import { render } from 'vitest-browser-react';
 import { page, userEvent } from 'vitest/browser';
-import { THEMES, color, contrast, css, forcedColors, press } from '../../../tools/test/vitest/helpers';
+import { THEMES, color, contrast, css, forcedColors, press, settled } from '../../../tools/test/vitest/helpers';
 import { SerupaProvider } from '../../internal/provider';
 import { idLabels } from '../../internal/labels';
 import { CommandPalette, type Command } from './CommandPalette';
@@ -54,6 +54,14 @@ describe('CommandPalette', () => {
     expect([atRest, typing, top()]).toEqual([16, 16, 16]);
     await page.viewport(1280, 800);
     expect(top()).toBe(96);
+  });
+
+  test('the line under the search field runs to the dialog\'s edges, and the field starts where the commands do', async () => {
+    await render(<CommandPalette open onOpenChange={() => {}} commands={[{ id: 'a', label: 'Open' }]} />);
+    const field = document.querySelector<HTMLElement>('dialog [role="combobox"]')!, line = field.parentElement!, panel = document.querySelector('dialog > div')!, r = (e: Element) => e.getBoundingClientRect();
+    await settled();
+    expect([r(line).left - r(panel).left, r(line).right - r(panel).right].map(Math.round)).toEqual([0, 0]);
+    expect(Math.round(r(field).left)).toBe(Math.round(r(document.querySelector('dialog [role="listbox"]')!).left));
   });
 
   test('an option held down fills one step past the highlight (pressed), as a Menu item does; a disabled one doesn\'t', async () => {

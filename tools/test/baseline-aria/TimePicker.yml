@@ -1,3 +1,8 @@
+# Clearable
+- combobox "Time": 10:00 AM
+- button "Clear Time"
+- button "Choose a time"
+
 # Disabled
 - combobox "Time" [disabled]: 10:00 AM
 - button "Choose a time" [disabled]

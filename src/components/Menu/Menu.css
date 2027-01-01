@@ -70,8 +70,8 @@
   -webkit-user-select: none;
   user-select: none;
 }
-/* Labels line up: in a menu where some of its own items have an icon (or a check, MenuCheckboxItem and MenuRadioItem),
-   the items without one keep that space, so every label starts in one column. Each menu works this out for its own
+/* Labels line up: in a menu where some of its own items have an icon, the items without one keep that space, so every
+   label starts in one column. Shortcuts line up too: beside items with a check, those without keep its space at the end. Each menu works this out for its own
    items: a submenu, which sits inside its parent's panel, starts from none. */
 .srp-menu { --srp-menu-icon-room: var(--spacing-0); --srp-menu-check-room: var(--spacing-0); }
 .srp-menu:has(> .srp-menu__item > .srp-menu__icon, > .srp-menu__group > .srp-menu__item > .srp-menu__icon) { --srp-menu-icon-room: calc(var(--spacing-4) + var(--menu-item-gap, var(--spacing-2))); }
@@ -80,11 +80,11 @@
    press past their edges without taking a neighbour's, so the row itself grows; with a mouse it stays compact. */
 @media (pointer: coarse) { .srp-menu__item { min-height: max(var(--menu-item-height, var(--control-height-md)), var(--spacing-11)); } }
 .srp-menu__item {
-  --srp-menu-add-icon: var(--srp-menu-icon-room); --srp-menu-add-check: var(--srp-menu-check-room);
-  padding-inline-start: calc(var(--menu-item-padding-x, var(--spacing-2)) + var(--srp-menu-add-icon) + var(--srp-menu-add-check));
+  --srp-menu-add-icon: var(--srp-menu-icon-room);
+  padding-inline-start: calc(var(--menu-item-padding-x, var(--spacing-2)) + var(--srp-menu-add-icon));
 }
 .srp-menu__item:has(> .srp-menu__icon) { --srp-menu-add-icon: var(--spacing-0); }
-.srp-menu__item:has(> .srp-menu__check) { --srp-menu-add-check: var(--spacing-0); }
+.srp-menu__item:has(> .srp-menu__shortcut):not(:has(> .srp-menu__check)) { padding-inline-end: calc(var(--menu-item-padding-x, var(--spacing-2)) + var(--srp-menu-check-room)); }
 .srp-menu__item:focus { outline: none; background: var(--menu-item-bg-active, var(--fill-secondary)); }
 /* From the keyboard, a 2px bar at the item's start too, so low-vision keyboard users keep their place. */
 .srp-menu__item { --srp-bar: var(--highlight-indicator-width); }   /* the bar sits at the start: right in rtl */
@@ -93,8 +93,10 @@
 .srp-menu__item:active:not([aria-disabled="true"], .srp-menu__item--destructive) { background: var(--menu-item-bg-pressed, var(--fill)); }
 @media (hover: none) { .srp-menu__item:active:not([aria-disabled="true"], .srp-menu__item--destructive) { transition: background-color var(--duration-0) var(--delay-200); } }   /* touch: the fill waits, so a finger that starts a scroll here doesn't flash it */
 .srp-menu__item:focus-visible { outline: var(--focus-ring-width) solid transparent; }   /* shows in forced colors */
-/* MenuCheckboxItem and MenuRadioItem: a check before the label, its space kept while unchecked so labels line up. */
-.srp-menu__check { display: inline-flex; flex-shrink: 0; color: var(--menu-item-text, var(--fg)); }
+/* MenuCheckboxItem and MenuRadioItem: a check at the end in the brand color, as Select's and Combobox's, its space kept while
+   unchecked so a menu doesn't change width. */
+.srp-menu__check { display: inline-flex; flex-shrink: 0; margin-inline-start: auto; color: var(--menu-check, var(--fg-accent)); }
+.srp-menu__shortcut + .srp-menu__check { margin-inline-start: var(--spacing-0); }
 .srp-menu__check .srp-icon { font-size: var(--spacing-4); }
 .srp-menu__item[aria-checked="false"] .srp-menu__check { visibility: hidden; }
 .srp-menu__icon { display: inline-flex; flex-shrink: 0; color: var(--menu-muted, var(--fg-secondary)); }
@@ -123,7 +125,7 @@
 .srp-menu__item:focus .srp-menu__chevron, .srp-menu__item--sub[aria-expanded="true"] .srp-menu__chevron { color: var(--menu-item-text, var(--fg)); }
 .srp-menu__item--sub[aria-expanded="true"]:not(:focus) { background: var(--menu-item-bg-active, var(--fill-secondary)); }
 .srp-menu__group, .srp-menu__group-label, .srp-menu__separator { display: block; }
-.srp-menu__group-label { padding: var(--spacing-1\.5) var(--menu-item-padding-x, var(--spacing-2)) var(--spacing-1); padding-inline-start: calc(var(--menu-item-padding-x, var(--spacing-2)) + var(--srp-menu-icon-room) + var(--srp-menu-check-room)); color: var(--menu-muted, var(--fg-secondary)); font-size: var(--text-xs); line-height: var(--text-xs--line-height); font-weight: var(--font-medium); }
+.srp-menu__group-label { padding: var(--spacing-1\.5) var(--menu-item-padding-x, var(--spacing-2)) var(--spacing-1); padding-inline-start: calc(var(--menu-item-padding-x, var(--spacing-2)) + var(--srp-menu-icon-room)); color: var(--menu-muted, var(--fg-secondary)); font-size: var(--text-xs); line-height: var(--text-xs--line-height); font-weight: var(--font-medium); }
 /* A border, not a background: forced colors drops backgrounds, and the separator with them. */
 .srp-menu__separator { height: var(--spacing-0); margin: var(--spacing-1) var(--spacing-0); border-block-start: var(--border-width-1) solid var(--menu-separator, var(--separator)); }
 @media (forced-colors: active) { .srp-menu__item:focus { outline-color: Highlight; } }

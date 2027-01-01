@@ -271,6 +271,7 @@ export const labels: SerupaLabels = {
   showPassword: 'Hiện mật khẩu',
   capsLockOn: 'Caps Lock đang bật',
   country: 'Quốc gia',
+  search: 'Tìm',
   progressComplete: (name) => (name ? name + ': hoàn tất' : 'Hoàn tất'),
   ratingStars: (value, formatted = n(value)) => formatted + ' sao',
   ratingValue: (value, max, formatted = n(value), formattedMax = n(max)) => formatted + ' trên ' + formattedMax,

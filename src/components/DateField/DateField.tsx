@@ -2,7 +2,8 @@
 import { dateFormat } from '../../internal/intl';
 import * as React from 'react';
 import { useControlledSwitch } from '../../internal/controllable';
-import { cn, domId, isInvalid, omit, setRef } from '../../internal/cn';
+import { cn, domId, isInvalid, omit, oneOf, setRef, SIZES } from '../../internal/cn';
+import { useControlSize } from '../../internal/controlSize';
 import { named } from '../../internal/component';
 import { useLocale, useSettings } from '../../internal/provider';
 import { useFormReset } from '../../internal/useFormReset';
@@ -18,6 +19,7 @@ import { Input } from '../Input/Input';
 import { Select } from '../Select/Select';
 import { Icon } from '../Icon/Icon';
 import * as icons from '../../material/builtin';
+import { ClearButton } from '../../internal/clearButton';
 import { en as words, type DateFieldMessage } from './labels';
 
 /** One of the three boxes. */
@@ -39,8 +41,8 @@ export interface DateFieldChangeDetails {
   problem: DateFieldProblem | null;
   /** The boxes the problem is in, for marking only those (all three for a date that's out of range). */
   parts: DatePart[];
-  /** What changed it: typing in a box, a whole date pasted into one, or the form's reset. */
-  reason: 'type' | 'paste' | 'reset';
+  /** What changed it: typing in a box, a whole date pasted into one, the × of a clearable one, or the form's reset. */
+  reason: 'type' | 'paste' | 'clear' | 'reset';
 }
 
 export interface DateFieldProps extends Omit<React.HTMLAttributes<HTMLDivElement>, 'onChange' | 'defaultValue'> {
@@ -76,6 +78,8 @@ export interface DateFieldProps extends Omit<React.HTMLAttributes<HTMLDivElement
    *  when it's about the whole date.
    *  Field sets it from its error. */
   invalid?: boolean | undefined;
+  /** Shows a × after the boxes that empties all three once something is typed, and puts focus in the first. Not while it's disabled or read-only. Default: false. */
+  clearable?: boolean | undefined;
   /** The boxes' size, as Input's. Default: "md". */
   size?: 'sm' | 'md' | 'lg' | undefined;
   /** The month as a number box ("number", the default) or a menu of the locale's month names ("select"), for people
@@ -83,7 +87,7 @@ export interface DateFieldProps extends Omit<React.HTMLAttributes<HTMLDivElement
   monthInput?: 'number' | 'select' | undefined;
 }
 
-const OWN = { value: 1, defaultValue: 1, onValueChange: 1, min: 1, max: 1, order: 1, autoComplete: 1, name: 1, form: 1, required: 1, disabled: 1, readOnly: 1, invalid: 1, size: 1, 'aria-invalid': 1, 'aria-required': 1, 'aria-errormessage': 1, autoFocus: 1, className: 1, monthInput: 1 } as const;
+const OWN = { value: 1, defaultValue: 1, onValueChange: 1, min: 1, max: 1, order: 1, autoComplete: 1, name: 1, form: 1, required: 1, disabled: 1, readOnly: 1, invalid: 1, size: 1, 'aria-invalid': 1, 'aria-required': 1, 'aria-errormessage': 1, autoFocus: 1, className: 1, monthInput: 1, clearable: 1 } as const;
 type Parts = Record<DatePart, string>;
 const NONE: Parts = { day: '', month: '', year: '' };
 const ORDERS = { dmy: ['day', 'month', 'year'], mdy: ['month', 'day', 'year'], ymd: ['year', 'month', 'day'] } as const;
@@ -128,6 +132,7 @@ function DateFieldRender({ ref, ...given }: DateFieldProps & React.RefAttributes
   const inDisabledFieldset = useFieldsetDisabled(root);
   const disabled = !!props.disabled || inDisabledFieldset;
   const invalid = isInvalid(props.invalid, props['aria-invalid']);
+  const size = oneOf(SIZES, useControlSize(props.size), 'md');
   const own = dateOrder(locale).filter((k): k is DatePart => k === 'day' || k === 'month' || k === 'year');
   const order: readonly DatePart[] = props.order && ORDERS[props.order] ? ORDERS[props.order] : own.length === 3 ? own : ORDERS.dmy;
   const controlled = props.value !== undefined;
@@ -187,6 +192,9 @@ function DateFieldRender({ ref, ...given }: DateFieldProps & React.RefAttributes
   const box = (k: DatePart) => root.current && root.current.querySelector<HTMLInputElement>(`#${base}-${k}`);
   const firstBox = () => box(order[0] ?? 'day');
   useAutoFocus(props.autoFocus, firstBox);
+
+  const clear = () => { change(NONE, 'clear'); setChecked(false); firstBox()?.focus(); };
+  const showClear = !!props.clearable && !disabled && !props.readOnly && !!(parts.day || parts.month || parts.year);
 
   const onKeyDown = (k: DatePart) => (e: React.KeyboardEvent<HTMLInputElement>) => {
     // Ctrl+- zooms out, Ctrl+Space and the like are the system's: only a plain separator moves on.
@@ -294,6 +302,7 @@ function DateFieldRender({ ref, ...given }: DateFieldProps & React.RefAttributes
                 }} onKeyDown={onKeyDown(k)} onPaste={onPaste} onBlur={() => pad(k)} />}
           </div>
         ))}
+        {showClear ? <div className={cn('srp-date-field__clear', 'srp-date-field__clear--' + size)}><ClearButton field={root} onClear={clear} /></div> : null}
       </FieldContext.Provider>
       {replaced ? null : <div className="srp-date-field__hint" id={hintId}>{hint}</div>}
       {said ? <div className="srp-date-field__error"><Icon icon={icons.Error} className="srp-date-field__error-icon" /><span id={errorId}>{said}</span></div> : null}

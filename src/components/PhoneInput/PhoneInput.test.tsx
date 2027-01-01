@@ -277,6 +277,18 @@ describe('PhoneInput', () => {
     expect([code('ca'), field('ca').value]).toEqual(['CA', '(416) 555-0199']);
   });
 
+  test('the list\'s look: "Search" in its field, the line under it from edge to edge, the chosen country\'s check in the brand color, and a calling code the same color highlighted or not', async () => {
+    await render(<Wrap><PhoneInput id="look" aria-label="Phone" defaultCountry="ID" /></Wrap>);
+    const opts = await options('look'), my = opts.find((o) => o.dataset.value === 'MY')!, dialCode = () => css(my.querySelector(':scope > span:nth-of-type(2)')).color;
+    expect(search().placeholder).toBe('Search');
+    const pop = search().closest<HTMLElement>('[popover]')!, line = search().parentElement!;
+    expect([line.offsetLeft, line.offsetWidth]).toEqual([0, pop.clientWidth]);
+    expect(css(opts.find((o) => o.dataset.value === 'ID')!.querySelector('[data-icon="check"]')).color).toBe(color('var(--fg-accent)'));
+    const rest = dialCode();
+    await userEvent.hover(my);
+    expect([my.hasAttribute('data-active'), dialCode()]).toEqual([true, rest]);
+  });
+
   test('the country list: a press opens and picks, the pointer highlights; a press outside, Tab or focus moving away closes it; no match says so and is announced; names, codes and the highlight read in every theme', async () => {
     await render(<Wrap><button id="cl-out">out</button><PhoneInput id="cl" aria-label="Phone" defaultCountry="ID" /></Wrap>);
     let opts = await options('cl');

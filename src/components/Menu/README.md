@@ -84,7 +84,7 @@ Drawn from the `BottomEnd` story, opened.
 
 - A `MenuSub` is a `menuitem` with `aria-haspopup="menu"` and `aria-expanded`; its submenu is a `menu` named by the item's label, next to the item at its end edge (on the right, or the left in rtl, flipping when there's no room).
 - `role="menu"` with `menuitem`s, `group`s and `separator`s; only the highlighted item takes focus.
-- A `MenuCheckboxItem` is a `menuitemcheckbox` and a `MenuRadioItem` a `menuitemradio`, with `aria-checked`. The check before the label is hidden from assistive tech, which reads `aria-checked` instead.
+- A `MenuCheckboxItem` is a `menuitemcheckbox` and a `MenuRadioItem` a `menuitemradio`, with `aria-checked`. The check at the end of the row, in the brand color, is hidden from assistive tech, which reads `aria-checked` instead.
 - A `shortcut` is given to assistive tech as `aria-keyshortcuts`, worked out from what's shown ("⌘⇧K" becomes `Meta+Shift+K`, "Ctrl+Shift+P" becomes `Control+Shift+P`; `mod` is `Meta` on a Mac and `Control` elsewhere), and the shown `<kbd>` is left out of the item's name, so it's read as "Edit" with its shortcut, not "Edit command E". Hyphens separate too ("Cmd-K" is `Meta+K`), a last `+` is the key ("Ctrl++" is `Control+Plus`), and "G then I" is two presses in a row (`G I`). Pass `aria-keyshortcuts` to set it yourself.
 - It fades and grows in out of its trigger over 150ms, and fades and shrinks back over 100ms when it closes. Its items arrive and leave with it, as one. With `prefers-reduced-motion` it only fades. The motion is a transition, so closing it while it opens turns back from where it is. Its items stay while it fades out, inert, and focus goes back at once; a submenu open when the menu closes closes and fades with it. A `ContextMenu` and a `MenuSub`'s submenu move the same way. One open on arrival (`defaultOpen`, or `open` on the first render) is there from the first frame. Firefox and Safari can't keep a closing menu in the top layer yet, so there it closes at once. From the keyboard there is no motion: opened by Enter, Space or an arrow (a submenu by ArrowRight) it is there at once, and Escape takes it away at once.
 - Labels, shortcuts and group headings keep 4.5:1 (also on the highlighted item) and icons 3:1, in every theme (`Menu.test.tsx`).
@@ -199,6 +199,7 @@ Each is an optional override: set it on the page, a container or one menu. The l
 | `--menu-item-indicator` | `fg` | The 2px bar at the highlighted item's start: none by default (the gray fill marks it), `fg` with more contrast. |
 | `--menu-item-bg-pressed` | `fill` | An item's background while it's pressed, one step past the highlight. A destructive item keeps its danger tint. |
 | `--menu-muted` | `fg-secondary` | Icons, shortcuts and group labels (4.5:1 on surface; the highlighted item's shortcut turns to item-color). |
+| `--menu-check` | `fg-accent` | The check of a MenuCheckboxItem or MenuRadioItem that's on (3:1 on the menu). |
 | `--menu-danger` | `fg-danger` | A destructive item's label and icon. |
 | `--menu-danger-bg-active` | `danger-subtle` | A highlighted destructive item's background. |
 | `--menu-separator` | `separator` | The line between groups. |

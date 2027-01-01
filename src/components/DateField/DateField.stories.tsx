@@ -125,6 +125,9 @@ export const LongText: Story = {
 };
 
 // Do and don't, drawn on the guide's page beside each rule (the README's "### Do and don't").
+/** A date people can leave empty. The × clears it and puts focus back in the field. Empty, disabled and read-only fields have none. */
+export const Clearable: Story = { args: { clearable: true, defaultValue: '2030-05-01' } };
+
 /** Do: the hint says where to find the date. */
 export const DoWhereHint: Story = { name: 'Do: say where to find the date', render: () => <Field label="Passport expiry date" hint="On the photo page, under your nationality"><DateField order="dmy" /></Field> };
 /** Don't: a hint that says the label again, in the place of the order and example. */

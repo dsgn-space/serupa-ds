@@ -461,7 +461,7 @@ function MenuItemBaseRender({ ref, ...props }: MenuItemBaseProps & React.RefAttr
   const shown = list ? shortcutShown(list, apple) : keys as string | undefined;
   if (shown && rest['aria-keyshortcuts'] == null) rest['aria-keyshortcuts'] = list ? list.map((k) => (k.toLowerCase() === 'mod' ? (apple ? 'Meta' : 'Control') : keyName(k))).join('+') : keyShortcuts(shown);
   if (isLink && rest.target === '_blank' && rest.rel == null) rest.rel = 'noopener noreferrer';
-  // MenuCheckboxItem and MenuRadioItem pass their role and aria-checked: a check slot goes before the label.
+  // MenuCheckboxItem and MenuRadioItem pass their role and aria-checked: a check slot goes at the end.
   const checkable = !isLink && (rest.role === 'menuitemcheckbox' || rest.role === 'menuitemradio');
   const Tag = (isLink ? props.as || config.link : Box);   // JSX, not createElement: see Menu's trigger
   return <Tag {...rest} ref={ref} {...{
@@ -469,11 +469,11 @@ function MenuItemBaseRender({ ref, ...props }: MenuItemBaseProps & React.RefAttr
     className: cn('srp-menu__item', props.destructive && 'srp-menu__item--destructive', props.className),
     onClick: onClick, onKeyDown: onKeyDown, onPointerMove: (e: React.PointerEvent<HTMLElement>) => { if (own.onPointerMove) own.onPointerMove(e); if (activeIn(e.currentTarget) !== e.currentTarget) e.currentTarget.focus(); },
   }}>
-    {checkable ? <span className="srp-menu__check" aria-hidden="true"><Icon icon={icons.Check} /></span> : null}
     {props.icon != null ? <span className="srp-menu__icon" aria-hidden="true">{asIcon(props.icon)}</span> : null}
     <span className="srp-menu__label">{props.children}</span>
     {/* Shown, but not part of the item's name ("Copy", not "Copy command K"): aria-keyshortcuts says it. */}
     {shown ? <kbd className="srp-menu__shortcut" aria-hidden="true">{shown}</kbd> : null}
+    {checkable ? <span className="srp-menu__check" aria-hidden="true"><Icon icon={icons.Check} /></span> : null}
   </Tag>;
 }
 
@@ -511,8 +511,8 @@ function MenuCheckboxItemRender({ ref, ...props }: MenuCheckboxItemProps & React
   return <MenuItem {...rest} ref={ref} icon={props.icon} shortcut={props.shortcut} {...{ role: 'menuitemcheckbox', 'aria-checked': !!props.checked }} onSelect={onSelect} />;
 }
 
-/* MenuCheckboxItem: an on/off setting in a Menu (role menuitemcheckbox, aria-checked), with a check before the
-   label while it's on. Choosing it asks for the other state and closes the menu, as MenuItem does, except with Space,
+/* MenuCheckboxItem: an on/off setting in a Menu (role menuitemcheckbox, aria-checked), with a check at the
+   end while it's on. Choosing it asks for the other state and closes the menu, as MenuItem does, except with Space,
    which keeps it open; call event.preventDefault() in onSelect to keep the menu open. */
 /** A setting in a Menu that's on or off, such as "Show grid". */
 export const MenuCheckboxItem = /* @__PURE__ */ named('MenuCheckboxItem', MenuCheckboxItemRender);

@@ -12,7 +12,7 @@ export interface ComboboxLabels {
   resultsCount: (count: number, formatted: string) => string;
   /** Combobox chevron button. */
   showOptions: string;
-  /** Combobox × button, with the field's label when it has one ("Clear Country"). */
+  /** Combobox × button, with the field's label when it has one ("Clear Country"). The same words as Input's clearValue. */
   clearValue: (label: string) => string;
   /** Combobox with onCreate: the row at the end of the list that adds the typed text as an option. */
   createOption: (text: string) => string;

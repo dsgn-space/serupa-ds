@@ -70,6 +70,9 @@ export const LongValue: Story = {
 };
 
 // Do and don't, drawn on the guide's page beside each rule (the README's "### Do and don't").
+/** A number people can leave empty. The × clears it and puts focus back in the field. Empty, disabled and read-only fields have none. */
+export const Clearable: Story = { args: { clearable: true, defaultValue: '+6281234567890' } };
+
 /** Do: a hint that says what the number is for. */
 export const DoSayWhy: Story = { name: 'Do: say what the number is for', render: () => <div className="max-w-xs"><Field label="Mobile number" hint="We'll text you a code"><PhoneInput defaultCountry="ID" /></Field></div> };
 /** Don't: no reason, so people wonder whether to give a real number. */

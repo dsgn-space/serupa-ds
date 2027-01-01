@@ -20,6 +20,7 @@ interface DatePickerProps extends Omit<React.InputHTMLAttributes<HTMLInputElemen
     weekNumbers?: boolean | undefined;
     size?: "lg" | "md" | "sm" | undefined;
     invalid?: boolean | undefined;
+    clearable?: boolean | undefined;
     buttonLabel?: string | undefined;
     presets?: boolean | DatePreset[] | undefined;
     open?: boolean | undefined;

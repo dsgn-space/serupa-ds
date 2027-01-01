@@ -52,6 +52,7 @@ Drawn from the `Open` story.
 - Only a last step can be chosen unless `selectParents` is set; then Enter, or a second click, on a parent chooses it.
 - With `loadOptions`, an option without `children` loads them when opened ("Loading…" meanwhile); a failure says so and how to try again: open that option again. Set `isLeaf` on options that have nothing under them, so they don't show a chevron or ask.
 - A `value` or `defaultValue` with loaded levels (a saved one in an edit form) has its levels loaded right away, one at a time, so the button reads it in words without being opened. Until they arrive, or if a load fails, it shows the values themselves.
+- Set `clearable` when no choice is a valid answer, such as a filter by area.
 
 ### States
 
@@ -83,6 +84,7 @@ Drawn from the `Open` story.
 
 | Key | Does |
 | --- | --- |
+| Tab | To the button, then to the × of a `clearable` one |
 | Enter, Space, ↓, ↑ (on the button) | Opens the panel |
 | ↓ ↑ | The next or previous option in the column, skipping disabled ones |
 | Home, End | The first or last option |
@@ -104,6 +106,7 @@ Drawn from the `Open` story.
 | `levels` | `string[]` | "Level 1", "Level 2"… | Each column's name |
 | `selectParents` | boolean | `false` | Lets an option with children be chosen too |
 | `placeholder` | string | "Choose…" | Shown with nothing chosen |
+| `clearable` | boolean | `false` | A × that goes back to the placeholder; `onValueChange` gets `[]`. Not while it's disabled or read-only. |
 | `size` | `'sm'` \| `'md'` \| `'lg'` | a `SerupaProvider`'s, or `'md'` | 24, 32 or 44px, like Select |
 | `invalid` | boolean | `false` | A danger border and `aria-invalid`; set for you in a Field with an error |
 | `required` | boolean | `false` | A path must be chosen: `aria-required` on the button, and the form isn't sent without one (the button is marked invalid and takes focus). A required Field sets only `aria-required`, as it does on an Input |

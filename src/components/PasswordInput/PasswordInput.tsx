@@ -17,7 +17,7 @@ import { useSettings } from '../../internal/provider';
 import * as icons from '../../material/builtin';
 import { en as words } from './labels';
 
-export interface PasswordInputProps extends Omit<InputProps, 'type' | 'actions' | 'showCount' | 'prefix' | 'suffix' | 'endIcon'> {
+export interface PasswordInputProps extends Omit<InputProps, 'type' | 'actions' | 'clearable' | 'showCount' | 'prefix' | 'suffix' | 'endIcon'> {
   /** Shows the password as text (controlled). Use with onRevealedChange. */
   revealed?: boolean | undefined;
   /** Shows it as text at first (uncontrolled). Default: false. */

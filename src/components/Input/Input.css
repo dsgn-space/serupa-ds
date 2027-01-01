@@ -86,6 +86,7 @@
 }
 .srp-input-action--text { margin-block: var(--input-actions-inset, var(--spacing-0\.5)); }
 .srp-input-action--icon { align-self: center; padding: var(--input-action-icon-padding, var(--spacing-1)); color: var(--input-action, var(--fg-secondary)); }
+.srp-input-action--clear { --fg-secondary: var(--input-clear, var(--fg-tertiary)); }   /* as quiet as the chevron or steppers beside it, and as SearchInput's × */
 .srp-input-action__icon { display: inline-flex; }
 .srp-input-action__icon .srp-icon { font-size: var(--srp-input-icon); }
 @media (hover: hover) {

@@ -270,6 +270,7 @@ export const labels: SerupaLabels = {
   showPassword: 'पासवर्ड दिखाएँ',
   capsLockOn: 'Caps Lock चालू है',
   country: 'देश',
+  search: 'खोजें',
   progressComplete: (name) => (name ? name + ': पूरा हुआ' : 'पूरा हुआ'),
   ratingStars: (value, formatted = n(value)) => formatted + ' स्टार',
   ratingValue: (value, max, formatted = n(value), formattedMax = n(max)) => formattedMax + ' में से ' + formatted,

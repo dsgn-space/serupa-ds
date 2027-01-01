@@ -1,6 +1,10 @@
 # Chosen
 - combobox "Report month": March 2025
 
+# Clearable
+- combobox "Report month": March 2025
+- button "Clear Report month"
+
 # Disabled
 - combobox "Report month" [disabled]: March 2025
 

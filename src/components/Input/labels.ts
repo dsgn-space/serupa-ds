@@ -26,10 +26,13 @@ export interface InputLabels {
       minLength, maxLength, min, max, step, pattern), in the provider's language rather than the browser's. ""
       keeps the browser's own message, which English does, since the browser already speaks its user's language. */
   invalidValue: (problem: ValidityProblem) => string;
+  /** The × of a clearable field (Input, Select, Combobox, the pickers), with the field's label when it has one ("Clear Country"). */
+  clearValue: (label: string) => string;
 }
 export const en: InputLabels = {
   charactersLeft: (left) => (left === 0 ? 'Character limit reached.' : left === 1 ? '1 character left.' : left + ' characters left.'),
   invalidValue: () => '',
+  clearValue: (label) => label ? 'Clear ' + label : 'Clear',
 };
 export const id: InputLabels = {
   charactersLeft: (left) => (left === 0 ? 'Batas karakter tercapai.' : 'Sisa ' + left + ' karakter.'),
@@ -47,4 +50,5 @@ export const id: InputLabels = {
       default: return '';
     }
   },
+  clearValue: (label) => label ? 'Hapus ' + label : 'Hapus',
 };
