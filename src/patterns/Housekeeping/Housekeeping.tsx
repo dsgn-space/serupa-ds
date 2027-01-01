@@ -60,8 +60,8 @@ export function Housekeeping({ rooms: startRooms = demoRooms, onChange, loading 
   const afterReport = React.useRef<HTMLElement | null>(null);
 
   const show = (r: CleanRoom) => setRooms((all) => all.map((x) => (x.number === r.number ? r : x)));
-  // A press counts once for each time the page is drawn, so a double one sends once.
   const drawn = React.useRef(true);
+  // every render: a press counts once for each time the page is drawn, so a double one sends once.
   React.useEffect(() => { drawn.current = true; });
   // Every change goes through here: shown at once, sent, and put back when it can't be saved.
   const save = (room: CleanRoom, before: CleanRoom, title: string, undo = false) => {

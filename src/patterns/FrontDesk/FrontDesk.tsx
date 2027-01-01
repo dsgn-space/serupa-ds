@@ -81,8 +81,8 @@ export function FrontDesk({ today = '2026-03-13', arrivals: startArrivals = demo
   if (bill && bill !== lastBill) setLastBill(bill);   // the dialog keeps its bill as it closes
 
   const show = (c: FrontDeskChange) => { setArrivals((l) => swap(l, c.arrival)); setDepartures((l) => swap(l, c.departure)); };
-  // A press counts once for each time the page is drawn, so a double one sends once.
   const drawn = React.useRef(true);
+  // every render: a press counts once for each time the page is drawn, so a double one sends once.
   React.useEffect(() => { drawn.current = true; });
   // Every change goes through here: shown at once, sent, and put back when it can't be saved.
   const save = (change: FrontDeskChange, before: Pick<FrontDeskChange, 'arrival' | 'departure'>, title: string, description?: string) => {
