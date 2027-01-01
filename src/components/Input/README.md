@@ -160,6 +160,7 @@ Each is an optional override: set it on the page, a container or one input. The 
 | `--input-focus-ring` | `fg-accent` | Border and ring while focused |
 | `--input-invalid` | `danger` | Border and ring when invalid |
 | `--input-action` | `fg-secondary` | An icon action's icon (3:1 on the field). |
+| `--input-clear` | `fg-tertiary` | The × of a clearable field at rest (3:1 on the field); a field that sets --input-action uses that. |
 | `--input-action-hover` | `fg` | An icon action's icon on hover. |
 | `--input-action-bg-hover` | `fill-secondary` | An icon action's background on hover. |
 | `--input-action-bg-pressed` | `fill` | An icon action's background while it's held down, one step past hover. |
