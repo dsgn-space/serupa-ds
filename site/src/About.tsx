@@ -1,6 +1,5 @@
-// The about page: Diki's introduction, in their own words (change it only when Diki asks), then what Serupa has, the main
-// design decisions and why, and the principles behind them. Its counts are read
-// from the site's pages, so none is typed in.
+// The about page: Diki's introduction, in their own words (change it only when Diki asks), then what Serupa has and
+// the principles behind it. Its counts are read from the site's pages, so none is typed in.
 import * as React from 'react';
 import { PrinciplePicture } from '../../docs/illustrations';
 import { Button } from '../../src/components/Button/Button';
@@ -13,15 +12,6 @@ import { BRANDS } from './theme';
 
 const count = (section: string) => pages.filter((p) => p.section === section && p.stories).length;
 const FACTS: Array<[number, string]> = [[COUNT, 'components'], [count('Patterns'), 'page patterns'], [count('Blocks'), 'blocks'], [BRANDS.length, 'brand colors'], [languages().length, 'languages']];
-
-/** Each decision, why it was made, and where to see it. */
-const DECISIONS: Array<{ name: string; why: string; href: string; see: string }> = [
-  { name: 'Change the look with settings', why: 'Brand, light or dark, contrast, density and roundness are each one attribute on the page. Components read design tokens that follow them, so a new brand needs no component changes.', href: '/showcase', see: 'Try the settings in Showcase' },
-  { name: 'Keep the brand the same in the dark', why: 'Dark themes often switch to a paler accent, and the product starts to look like two brands. Here a filled button keeps nearly the same color in both modes. Brand text on dark needs more contrast, so it has a lighter color of its own.', href: '/foundations/themes', see: 'How themes work' },
-  { name: 'Make compact tighter, not cramped', why: 'Compact density tightens rows, cards and controls together through shared spacing tokens. The space between sections of a page stays, and controls stay at least 24px high.', href: '/foundations/control-sizes', see: 'Control sizes' },
-  { name: 'Show every state', why: 'A pattern that loads data also shows its loading, empty, failed and offline states. A test fails when one is missing without a reason.', href: '/patterns', see: 'Browse the patterns' },
-  { name: 'Give motion a job', why: 'Each animation takes its timing from a named role, such as entering or pressing, so related things move alike. For people who ask for less motion, only fades remain.', href: '/foundations/motion', see: 'How motion works' },
-];
 
 const PRINCIPLES: Array<[name: string, line: string]> = [
   ['Purpose', 'Everything on a screen serves what people came to do.'],
@@ -49,13 +39,6 @@ export function About() {
 
       <Heading level={2} id="system" className="site-h site-h2">What’s in it</Heading>
       <ul className="site-facts" role="list">{FACTS.map(([n, what]) => <li key={what}><b>{n}</b> {what}</li>)}</ul>
-
-      <Heading level={2} id="decisions" className="site-h site-h2">Design decisions</Heading>
-      <ul className="site-decisions" role="list">{DECISIONS.map((d) => <li key={d.name}>
-        <Heading level={3}>{d.name}</Heading>
-        <p>{d.why}</p>
-        <Link href={d.href}>{d.see}</Link>
-      </li>)}</ul>
 
       <Heading level={2} id="principles" className="site-h site-h2">Principles</Heading>
       <ul className="site-principles" role="list">{PRINCIPLES.map(([name, line]) => <li key={name}>

@@ -260,9 +260,8 @@ ol.site-list { list-style: decimal; }
 .site-showcase__summary { max-inline-size: var(--container-2xl); margin-block-start: var(--spacing-1); color: var(--fg-secondary); line-height: var(--leading-relaxed); }
 
 /* ── About ───────────────────────────────────────────────────────────────────────────────────────────────────── */
-.site-facts, .site-decisions, .site-principles { display: grid; padding: 0; list-style: none; }
+.site-facts, .site-principles { display: grid; padding: 0; list-style: none; }
 .site-facts { grid-template-columns: repeat(auto-fit, minmax(8rem, 1fr)); gap: var(--spacing-6); margin-block-start: var(--spacing-8); color: var(--fg-secondary); font-size: var(--text-sm); line-height: var(--text-sm--line-height); }
 .site-facts b { display: block; color: var(--fg); font-size: var(--text-3xl); line-height: var(--text-3xl--line-height); font-variant-numeric: tabular-nums; }
-.site-decisions { gap: var(--spacing-8); margin-block-start: var(--spacing-6); }
-.site-decisions p, .site-principles p { max-inline-size: var(--container-2xl); margin-block: var(--spacing-1) var(--spacing-2); color: var(--fg-secondary); line-height: var(--leading-relaxed); }
+.site-principles p { max-inline-size: var(--container-2xl); margin-block: var(--spacing-1) var(--spacing-2); color: var(--fg-secondary); line-height: var(--leading-relaxed); }
 .site-principles { grid-template-columns: repeat(auto-fill, minmax(min(100%, 18rem), 1fr)); gap: var(--spacing-6); margin-block-start: var(--spacing-4); }
