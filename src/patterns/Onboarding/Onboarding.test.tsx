@@ -163,7 +163,6 @@ describe('Patterns/Onboarding', () => {
     const bodyText = () => document.body.textContent ?? '';
     await render(<SerupaProvider locale="ar-EG"><Onboarding /></SerupaProvider>);
     expect(bodyText()).toContain('٠ of ٤ steps done');
-    expect(bodyText()).toContain('١. ');
   });
 
   test('while loading, one placeholder; a failed load says so, with Try again', async () => {

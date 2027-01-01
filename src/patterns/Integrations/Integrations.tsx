@@ -14,11 +14,13 @@ import { Skeleton } from '../../components/Skeleton/Skeleton';
 import { Toaster, toast } from '../../components/Toast/Toast';
 import { formatNumber } from '../../components/FormattedNumber/formatNumber';
 import { useLocale } from '../../internal/provider';
+import { AppHeader } from '../../blocks/AppHeader/AppHeader';
 import { PageHeader } from '../../blocks/PageHeader/PageHeader';
 import { EmptyLoadFailed, EmptyNoResults } from '../../blocks/EmptyStates/EmptyStates';
 import { OfflineBanner } from '../../components/OfflineBanner/OfflineBanner';
 import { Container } from '../../components/Container/Container';
 import { Stack } from '../../components/Stack/Stack';
+import { GITHUB, GOOGLE_CALENDAR, GOOGLE_DRIVE, SLACK, STRIPE, ZAPIER } from './integrationLogos';
 
 /* Integrations: the other apps a workspace can connect, which are connected, connecting one and disconnecting one.
    For an app to copy. What it carries (WCAG 2.2):
@@ -26,6 +28,7 @@ import { Stack } from '../../components/Stack/Stack';
      a screen reader can list them and jump between them.
    - 2.4.6, 4.1.2: each button is named with its app ("Connect Slack", "Disconnect GitHub"), so a list of them isn't
      "Connect, Connect, Connect".
+   - 1.1.1: each logo is a picture beside the app's name, so it's hidden from screen readers.
    - 1.4.1: connected is said in words, not only by a color or a mark.
    - 4.1.3: how many apps match the search is a status, so it's said politely as people type.
    - 3.3.4: disconnecting stops what the app does at once, so it asks first and says what stops.
@@ -39,9 +42,11 @@ export interface Integration {
   name: string;
   /** What it does once connected, in a sentence. */
   description: string;
-  /** Its picture: a Serupa icon name or your own SVG. */
+  /** Its logo, as an SVG, on a plain tile so its own colors hold; or a Serupa icon name, on a tinted one. */
   icon: React.ComponentProps<typeof IconTile>['icon'];
   connected?: boolean | undefined;
+  /** Which account it's connected to, so people can tell two apart: "acme.slack.com". */
+  account?: string | undefined;
   /** What stops when it's disconnected, said before it is: "New issues stop showing on your projects." */
   stops?: string | undefined;
 }
@@ -65,12 +70,12 @@ export interface IntegrationsProps {
 }
 
 const demo: Integration[] = [
-  { id: 'slack', name: 'Slack', icon: 'forum', connected: true, description: 'Posts a message to a channel when a project changes.', stops: 'Messages stop going to your Slack channels.' },
-  { id: 'github', name: 'GitHub', icon: 'code', connected: true, description: 'Links pull requests and issues to projects.', stops: 'Pull requests and issues stop showing on your projects.' },
-  { id: 'calendar', name: 'Google Calendar', icon: 'calendar_month', description: 'Adds project due dates to a calendar.' },
-  { id: 'drive', name: 'Google Drive', icon: 'folder', description: 'Attaches files from Drive to projects.' },
-  { id: 'zapier', name: 'Zapier', icon: 'bolt', description: 'Connects to thousands of other apps without code.' },
-  { id: 'stripe', name: 'Stripe', icon: 'payments', description: 'Shows payments and invoices next to customers.' },
+  { id: 'slack', name: 'Slack', icon: SLACK, connected: true, account: 'acme.slack.com', description: 'Posts a message to a channel when a project changes.', stops: 'Messages stop going to your Slack channels.' },
+  { id: 'github', name: 'GitHub', icon: GITHUB, connected: true, account: 'acme-studio', description: 'Links pull requests and issues to projects.', stops: 'Pull requests and issues stop showing on your projects.' },
+  { id: 'calendar', name: 'Google Calendar', icon: GOOGLE_CALENDAR, description: 'Adds project due dates to a calendar.' },
+  { id: 'drive', name: 'Google Drive', icon: GOOGLE_DRIVE, description: 'Attaches files from Drive to projects.' },
+  { id: 'zapier', name: 'Zapier', icon: ZAPIER, description: 'Links thousands of other apps, without code.' },
+  { id: 'stripe', name: 'Stripe', icon: STRIPE, description: 'Shows payments next to customers.' },
 ];
 
 /** The apps whose name or description holds every word of the query. */
@@ -133,45 +138,47 @@ export function Integrations({ apps = demo, onConnect, onDisconnect, loading = f
     }, () => setDisconnectFailed(true)).finally(() => { inFlight.current.delete(a.id); done(a.id); });
   };
 
-  const card = (a: Integration) => {
+  // A logo sits on a plain tile, so the brand's own colors hold; a Serupa icon takes the tinted one.
+  const row = (a: Integration) => {
     const connectedNow = isOn(a);
     return (
-      <li key={a.id} className="flex">
-        <Card className="flex w-full flex-col gap-3">
-          <div className="flex flex-wrap items-start gap-3">
-            <IconTile icon={a.icon} tone={connectedNow ? 'primary' : 'neutral'} />
-            <div className="flex min-w-0 flex-1 flex-col gap-1">
+      <div className="flex w-full flex-col gap-3">
+        <div className="flex flex-wrap items-center gap-x-4 gap-y-3">
+          <IconTile icon={a.icon} size="lg" className={typeof a.icon === 'string' ? undefined : 'border border-separator bg-bg-raised text-fg'} />
+          <div className="flex min-w-0 grow basis-40 flex-col gap-0.5">
+            <div className="flex flex-wrap items-baseline gap-x-2">
               <Heading level={3} size="base">{a.name}</Heading>
-              <p className="m-0 text-sm text-fg-secondary">{a.description}</p>
+              {connectedNow && a.account ? <span className="text-sm text-fg-secondary wrap-anywhere">{a.account}</span> : null}
             </div>
-            {connectedNow ? <Badge tone="success">Connected</Badge> : null}
+            <p className="m-0 text-sm text-fg-secondary">{a.description}</p>
           </div>
-          {failed === a.id ? <Alert tone="danger">Couldn’t connect {a.name}. Check that you allowed it on {a.name}’s page, then try again.</Alert> : null}
-          <div className="mt-auto flex flex-wrap gap-2">
-            {connectedNow ? (
+          {connectedNow ? (
+            <div className="flex flex-wrap items-center gap-3">
+              <Badge tone="success" startIcon="check">Connected</Badge>
               <Button id={`disconnect-${a.id}`} size="sm" variant="outline" aria-label={`Disconnect ${a.name}`} onClick={() => ask(a)}>Disconnect</Button>
-            ) : (
-              <Button id={`connect-${a.id}`} size="sm" variant="outline" aria-label={`Connect ${a.name}`} loading={busy.has(a.id)} onClick={() => connect(a)}>Connect</Button>
-            )}
-          </div>
-        </Card>
-      </li>
+            </div>
+          ) : (
+            <Button id={`connect-${a.id}`} size="sm" variant="outline" aria-label={`Connect ${a.name}`} loading={busy.has(a.id)} onClick={() => connect(a)}>Connect</Button>
+          )}
+        </div>
+        {failed === a.id ? <Alert tone="danger">Couldn’t connect {a.name}. Check that you allowed it on {a.name}’s page, then try again.</Alert> : null}
+      </div>
     );
   };
-  const list = (title: string, items: Integration[], none: string) => (
+  // What's connected is one list to look after; what's available is a shelf to choose from.
+  const list = (title: string, items: Integration[], none: string, shelf = false) => (
     <section aria-labelledby={`integrations-${title.toLowerCase()}`} className="flex flex-col gap-4">
       <Heading level={2} size="lg" id={`integrations-${title.toLowerCase()}`}>{title} ({formatNumber(items.length, locale)})</Heading>
-      {items.length ? <ul role="list" className="m-0 grid list-none grid-cols-1 gap-6 p-0 md:grid-cols-2">{items.map(card)}</ul>
-        : <p className="m-0 text-fg-secondary">{none}</p>}
+      {!items.length ? <p className="m-0 text-fg-secondary">{none}</p>
+        : shelf ? <ul role="list" className="m-0 grid list-none grid-cols-1 gap-4 p-0 md:grid-cols-2">{items.map((a) => <li key={a.id} className="flex"><Card padding="none" className="w-full justify-center p-4">{row(a)}</Card></li>)}</ul>
+        : <Card padding="none"><ul role="list" className="m-0 flex list-none flex-col divide-y divide-separator p-0">{items.map((a) => <li key={a.id} className="p-4">{row(a)}</li>)}</ul></Card>}
     </section>
   );
 
   return (
     <div className="min-h-screen bg-bg-sunken text-fg">
       <SkipLink />
-      <header className="border-b border-separator bg-bg-raised px-4 py-3">
-        <p className="m-0 text-base font-semibold">Acme</p>
-      </header>
+      <AppHeader />
       <Container as="main" size="lg" className="py-8 outline-none" id="main">
         <Stack gap={6}>
           <OfflineBanner online={online} placement="inline">These are the apps loaded before you went offline. Connecting or disconnecting needs a connection.</OfflineBanner>
@@ -183,13 +190,15 @@ export function Integrations({ apps = demo, onConnect, onDisconnect, loading = f
               {[0, 1, 2, 3].map((i) => <li key={i}><Card><Skeleton shape="text" lines={3} label={i === 0 ? 'Loading integrations' : ''} /></Card></li>)}
             </ul>
           ) : <>
-            <Field label="Search integrations" className="max-w-md">
-              <SearchInput ref={search} value={query} onChange={(e) => setQuery(e.target.value)} onClear={() => setQuery('')} clearLabel="Clear the search" />
-            </Field>
-            <p role="status" className="m-0 text-sm text-fg-secondary">{`${formatNumber(found.length, locale)} ${found.length === 1 ? 'app' : 'apps'}`}</p>
+            <div className="flex flex-wrap items-end justify-between gap-3">
+              <Field label="Search integrations" className="w-full max-w-md">
+                <SearchInput ref={search} value={query} onChange={(e) => setQuery(e.target.value)} onClear={() => setQuery('')} clearLabel="Clear the search" />
+              </Field>
+              <p role="status" className="m-0 text-sm text-fg-secondary">{`${formatNumber(found.length, locale)} ${found.length === 1 ? 'app' : 'apps'}`}</p>
+            </div>
             {found.length ? <>
               {list('Connected', connected, 'None of these are connected.')}
-              {list('Available', available, 'Every one of these is connected.')}
+              {list('Available', available, 'Every one of these is connected.', true)}
             </> : (
               <EmptyNoResults query={query.trim()} headingLevel={2} title={(q) => `No apps match “${q}”`}
                 description="Try another name, or what you want it to do." onClearFilters={() => { setQuery(''); search.current?.focus(); }} />

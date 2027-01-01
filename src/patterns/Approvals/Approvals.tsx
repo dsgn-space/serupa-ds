@@ -4,7 +4,9 @@ import { SkipLink } from '../../components/SkipLink/SkipLink';
 import { Badge } from '../../components/Badge/Badge';
 import { Button } from '../../components/Button/Button';
 import { Card } from '../../components/Card/Card';
-import { DescriptionList, DescriptionItem } from '../../components/DescriptionList/DescriptionList';
+import { Avatar } from '../../components/Avatar/Avatar';
+import { Heading } from '../../components/Heading/Heading';
+import { Icon } from '../../components/Icon/Icon';
 import { Dialog } from '../../components/Dialog/Dialog';
 import { Field } from '../../components/Field/Field';
 import { Link } from '../../components/Link/Link';
@@ -16,15 +18,17 @@ import { useLocale } from '../../internal/provider';
 import { announce } from '../../internal/announce';
 import { EmptyLoadFailed } from '../../blocks/EmptyStates/EmptyStates';
 import { Skeleton } from '../../components/Skeleton/Skeleton';
+import { AppHeader } from '../../blocks/AppHeader/AppHeader';
 import { PageHeader } from '../../blocks/PageHeader/PageHeader';
 import { formatDate } from '../../components/FormattedDate/FormattedDate';
 import { OfflineBanner } from '../../components/OfflineBanner/OfflineBanner';
 import { Container } from '../../components/Container/Container';
 import { Stack } from '../../components/Stack/Stack';
+import { DEWI, KOFI, LENA } from './approvalsPictures';
 
 /* Approvals: the requests waiting on you (expenses, leave, purchases), each with what you need to decide, approved in
    one press with Undo, or declined with a reason the asker will read. For an app to copy. What it carries (WCAG 2.2):
-   - 1.3.1: each request is an article whose heading names who asked and for what; its details are a list of terms.
+   - 1.3.1: each request is an article whose heading names who asked and for what; the amount is said to be one.
    - 2.4.6, 4.1.2: Approve and Decline start with their visible words and go on to name the request.
    - 3.3.4: approving can be undone while its toast is up, and nothing is sent until it closes; declining asks for a
      reason first, in a dialog that says the asker will read it.
@@ -35,7 +39,23 @@ import { Stack } from '../../components/Stack/Stack';
    Sending the decision is the app's job: onDecide gets it once the Undo time is over. */
 
 export type RequestKind = 'expense' | 'leave' | 'purchase';
-export interface ApprovalRequest { id: string; who: string; kind: RequestKind; what: string; amount?: number | undefined; days?: number | undefined; asked: string; note?: string | undefined }
+export interface ApprovalRequest {
+  id: string;
+  who: string;
+  /** Their photo; their initials without one. */
+  photo?: string | undefined;
+  kind: RequestKind;
+  what: string;
+  amount?: number | undefined;
+  days?: number | undefined;
+  /** When they asked: "2026-11-14". */
+  asked: string;
+  note?: string | undefined;
+  /** What to weigh it against: the budget, or the days, that are left. */
+  context?: string | undefined;
+  /** What they attached: a receipt, a quote. */
+  file?: { name: string; href: string } | undefined;
+}
 export interface Decision { id: string; approved: boolean; reason?: string | undefined }
 
 export interface ApprovalsProps {
@@ -56,11 +76,12 @@ export interface ApprovalsProps {
 }
 
 const demo: ApprovalRequest[] = [
-  { id: 'r1', who: 'Dewi Lestari', kind: 'expense', what: 'Taxi to the Jakarta client visit', amount: 46.5, asked: '2026-11-14', note: 'Receipt attached. The train wasn’t running.' },
-  { id: 'r2', who: 'Kofi Mensah', kind: 'leave', what: 'Annual leave, 22 to 26 December', days: 5, asked: '2026-11-13' },
-  { id: 'r3', who: 'Lena Vogel', kind: 'purchase', what: 'A second monitor for design work', amount: 329, asked: '2026-11-12', note: 'The one on the approved list.' },
+  { id: 'r1', who: 'Dewi Lestari', photo: DEWI, kind: 'expense', what: 'Taxi to the Jakarta client visit', amount: 46.5, asked: '2026-11-14', note: 'The train wasn’t running.', context: '$1,240 left for travel', file: { name: 'taxi-receipt.pdf', href: '#taxi-receipt' } },
+  { id: 'r2', who: 'Kofi Mensah', photo: KOFI, kind: 'leave', what: 'Annual leave, 22 to 26 December', days: 5, asked: '2026-11-13', context: '12 days left this year' },
+  { id: 'r3', who: 'Lena Vogel', photo: LENA, kind: 'purchase', what: 'A second monitor for design work', amount: 329, asked: '2026-11-12', note: 'The one on the approved list.', context: 'Within the team’s budget' },
 ];
 const KIND: Record<RequestKind, string> = { expense: 'Expense', leave: 'Leave', purchase: 'Purchase' };
+const KIND_ICON: Record<RequestKind, string> = { expense: 'receipt_long', leave: 'event', purchase: 'shopping_bag' };
 
 /** The id whose heading takes focus once one is decided: the next waiting one, else the one before, else none. */
 export function nextAfter(ids: string[], id: string): string | null {
@@ -117,23 +138,38 @@ export function Approvals({ requests = demo, currency = 'USD', onDecide, loading
     if (focusTo) ((focusTo.id && document.getElementById(`approval-${focusTo.id}`)) || listHeading.current)?.focus();
   }, [focusTo]);
 
-  const details = (r: ApprovalRequest) => (
-    <DescriptionList className="text-sm">
-      <DescriptionItem term="Kind">{KIND[r.kind]}</DescriptionItem>
-      {r.amount !== undefined ? <DescriptionItem term="Amount">{money(r.amount)}</DescriptionItem> : null}
-      {r.days !== undefined ? <DescriptionItem term="Days">{`${formatNumber(r.days, locale)} ${r.days === 1 ? 'working day' : 'working days'}`}</DescriptionItem> : null}
-      <DescriptionItem term="Asked">{day(r.asked)}</DescriptionItem>
-      {r.note ? <DescriptionItem term="Note">{r.note}</DescriptionItem> : null}
-    </DescriptionList>
+  // Who and what at the start, how much at the end, so a stack of them is compared down one column.
+  const summary = (r: ApprovalRequest, below: React.ReactNode, decision?: React.ReactNode) => (
+    <div className="flex items-start gap-3">
+      <Avatar name={r.who} src={r.photo} alt="" />
+      <div className="flex min-w-0 flex-1 flex-col gap-2">
+        <div className="flex flex-wrap items-start justify-between gap-x-4 gap-y-1">
+          <div className="flex min-w-0 grow basis-40 flex-col gap-1">
+            <Heading level={3} size="base" id={`approval-${r.id}`} tabIndex={-1} aria-label={title(r)} className="outline-none wrap-anywhere">
+              <span className="block text-sm font-normal text-fg-secondary">{r.who}</span>{r.what}
+            </Heading>
+            <p className="m-0 flex items-center gap-1.5 text-sm text-fg-secondary"><Icon name={KIND_ICON[r.kind]} size="sm" className="shrink-0" /><span>{KIND[r.kind]} · Asked {day(r.asked)}</span></p>
+          </div>
+          <div className="flex flex-col gap-1 sm:items-end">
+            {r.amount !== undefined ? <p className="m-0 text-lg font-semibold tabular-nums"><span className="sr-only">Amount: </span>{money(r.amount)}</p> : null}
+            {r.days !== undefined ? <p className="m-0 text-lg font-semibold tabular-nums">{`${formatNumber(r.days, locale)} ${r.days === 1 ? 'working day' : 'working days'}`}</p> : null}
+            {r.context && !decision ? <p className="m-0 text-sm text-fg-secondary">{r.context}</p> : null}
+            {decision}
+          </div>
+        </div>
+        {r.note ? <blockquote className="m-0 border-0 border-s-2 border-solid border-separator ps-3 text-sm wrap-anywhere">{r.note}</blockquote> : null}
+        {r.file ? <Link href={r.file.href} className="inline-flex max-w-full items-center gap-1.5 self-start text-sm"><Icon name="attach_file" size="sm" className="shrink-0" /><span className="min-w-0 wrap-anywhere">{r.file.name}</span></Link> : null}
+        {below}
+      </div>
+    </div>
   );
 
   return (
     <div className="min-h-screen bg-bg-sunken text-fg">
       <SkipLink />
-      <header className="flex flex-wrap items-center justify-between gap-3 border-b border-separator bg-bg-raised px-4 py-3">
-        <p className="m-0 text-base font-semibold">Acme People</p>
+      <AppHeader product="Acme People">
         <Link underline="hover" href="#team">Your team</Link>
-      </header>
+      </AppHeader>
       <Container as="main" size="md" className="py-8 outline-none" id="main" aria-busy={loading && !loadFailed ? true : undefined}>
         <Stack gap={0}>
           <OfflineBanner online={online} placement="inline" className="mb-6">These are the requests loaded before you went offline. Approving or declining needs a connection.</OfflineBanner>
@@ -147,28 +183,23 @@ export function Approvals({ requests = demo, currency = 'USD', onDecide, loading
               {show === 'waiting' ? `${formatNumber(waiting.length, locale)} waiting` : `${formatNumber(done.length, locale)} decided`}
             </p>
           </div>
+          {/* The control above shows which list this is; its heading is for a screen reader to jump to. */}
           <section aria-labelledby="approvals-list" className="flex flex-col gap-4 pt-4">
-            <h2 id="approvals-list" ref={listHeading} tabIndex={-1} className="m-0 text-lg font-semibold outline-none">{show === 'waiting' ? 'Waiting' : 'Decided'}</h2>
+            <Heading level={2} size="lg" id="approvals-list" ref={listHeading} tabIndex={-1} className="sr-only">{show === 'waiting' ? 'Waiting' : 'Decided'}</Heading>
             {show === 'waiting' ? (
               waiting.length ? waiting.map((r) => (
-                <Card key={r.id} as="article" padding="sm" aria-labelledby={`approval-${r.id}`} className="gap-3">
-                  <h3 id={`approval-${r.id}`} tabIndex={-1} className="m-0 text-base font-semibold outline-none">{title(r)}</h3>
-                  {details(r)}
-                  <div className="flex flex-wrap gap-2">
-                    <Button size="sm" onClick={() => approve(r)} aria-label={`Approve ${title(r)}`}>Approve</Button>
-                    <Button size="sm" variant="outline" onClick={() => { after.current = null; setReason(''); setReasonError(''); setDeclining(r); }} aria-label={`Decline ${title(r)}`}>Decline</Button>
-                  </div>
+                <Card key={r.id} as="article" aria-labelledby={`approval-${r.id}`}>
+                  {summary(r, <div className="flex flex-wrap gap-2 pt-2">
+                    <Button size="sm" startIcon="check" onClick={() => approve(r)} aria-label={`Approve ${title(r)}`}>Approve</Button>
+                    <Button size="sm" variant="outline" startIcon="close" onClick={() => { after.current = null; setReason(''); setReasonError(''); setDeclining(r); }} aria-label={`Decline ${title(r)}`}>Decline</Button>
+                  </div>)}
                 </Card>
               )) : <p className="m-0 text-fg-secondary">You’re all caught up. New requests show here.</p>
             ) : (
               done.length ? done.map(({ d, r }) => (
-                <Card key={r.id} as="article" padding="sm" aria-labelledby={`approval-${r.id}`} className="gap-3">
-                  <div className="flex flex-wrap items-center justify-between gap-2">
-                    <h3 id={`approval-${r.id}`} tabIndex={-1} className="m-0 min-w-0 text-base font-semibold outline-none wrap-anywhere">{title(r)}</h3>
-                    <Badge tone={d.approved ? 'success' : 'danger'}>{d.approved ? 'Approved' : 'Declined'}</Badge>
-                  </div>
-                  {details(r)}
-                  {d.reason ? <p className="m-0 text-sm wrap-anywhere">Your reason: {d.reason}</p> : null}
+                <Card key={r.id} as="article" aria-labelledby={`approval-${r.id}`}>
+                  {summary(r, d.reason ? <p className="m-0 text-sm wrap-anywhere">Your reason: {d.reason}</p> : null,
+                    <Badge tone={d.approved ? 'success' : 'danger'} startIcon={d.approved ? 'check' : 'close'}>{d.approved ? 'Approved' : 'Declined'}</Badge>)}
                 </Card>
               )) : <p className="m-0 text-fg-secondary">You haven’t decided anything yet.</p>
             )}

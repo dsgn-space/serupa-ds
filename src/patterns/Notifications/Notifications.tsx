@@ -1,7 +1,10 @@
 'use client';
 import * as React from 'react';
 import { SkipLink } from '../../components/SkipLink/SkipLink';
+import { Avatar } from '../../components/Avatar/Avatar';
 import { Button } from '../../components/Button/Button';
+import { IconButton } from '../../components/IconButton/IconButton';
+import { IconTile } from '../../components/IconTile/IconTile';
 import { Badge } from '../../components/Badge/Badge';
 import { List, ListItem, ListVirtualItems } from '../../components/List/List';
 import { Navbar, NavbarLink } from '../../components/Navbar/Navbar';
@@ -13,16 +16,20 @@ import { Skeleton } from '../../components/Skeleton/Skeleton';
 import { EmptyLoadFailed } from '../../blocks/EmptyStates/EmptyStates';
 import { formatNumber } from '../../components/FormattedNumber/formatNumber';
 import { useLocale } from '../../internal/provider';
+import { Brand } from '../../blocks/AppHeader/AppHeader';
 import { PageHeader } from '../../blocks/PageHeader/PageHeader';
 import { OfflineBanner } from '../../components/OfflineBanner/OfflineBanner';
 import { Container } from '../../components/Container/Container';
 import { Stack } from '../../components/Stack/Stack';
+import { ANA, BUDI } from './notificationsPictures';
 
 /* Notifications: a bell in the Navbar that opens the recent ones in a drawer, and a full inbox page with a filter,
    mark as read and mark all as read. Both read the same list. For an app to copy. What it carries (WCAG 2.2):
    - 4.1.2, 1.3.1: the bell is named with its count ("Notifications, 3 unread"), so the number is heard, not only seen.
-   - 1.4.1: an unread notification says "Unread" in words, besides the dot before it and its bolder title, which
-     are what make it stand out at a glance (the same dot and weight as the drawer's).
+   - 1.4.1: an unread notification says "Unread" in words to a screen reader, besides the dot before it and its bolder
+     title, which are what make it stand out at a glance (the same dot and weight as the drawer's).
+   - 1.1.1: the face or icon at a row's start says at a glance who or what it's about; the title says it in words, so
+     it's a picture only.
    - 4.1.3, 3.3.3: a failed load says so once, in the list's place, with Try again (EmptyLoadFailed).
    - 4.1.3: while they load, the count says "Loading notifications" and the list is busy, with placeholder rows.
    - 4.1.3: the count above the list is a status, so marking one read or changing the filter is said politely.
@@ -33,9 +40,19 @@ import { Stack } from '../../components/Stack/Stack';
      too (the Ethical design rule: turning notifications off takes no more steps than turning them on).
    Storing what's read is the app's job: onMarkRead and onMarkAllRead hear it. */
 
+/** A notification, with what its row starts with: who did it, or an icon for what happened. */
+export interface InboxItem extends NotificationItem {
+  /** Who it's from: their photo, or their initials without one. */
+  person?: { name: string; photo?: string | undefined } | undefined;
+  /** An icon for what happened, when it's from nobody. Default: one for its tone. */
+  icon?: React.ComponentProps<typeof IconTile>['icon'] | undefined;
+  /** The one thing to do about it, when there is one: "Update card". */
+  action?: { label: string; href: string } | undefined;
+}
+
 export interface NotificationsProps {
   /** The notifications, newest first. Default: a demo account's. */
-  items?: readonly NotificationItem[] | undefined;
+  items?: readonly InboxItem[] | undefined;
   /** One was marked read. */
   onMarkRead?: ((id: string) => void) | undefined;
   /** All were marked read. */
@@ -56,18 +73,21 @@ export interface NotificationsProps {
 // Times are minutes before the page loaded, so they read the same whenever the page is drawn.
 const now = Date.now();
 const ago = (minutes: number) => now - minutes * 60_000;
-const demo: NotificationItem[] = [
-  { id: 'n1', title: 'Ana Lima mentioned you in Website redesign', description: '“Can you check the new pricing copy?”', tone: 'info', time: ago(5) },
-  { id: 'n2', title: 'Your export is ready', description: 'projects-october.csv, 2.4 MB', tone: 'success', time: ago(42) },
-  { id: 'n3', title: 'A payment failed', description: 'The card ending 4242 was declined. Update it to keep your plan.', tone: 'danger', time: ago(180) },
-  { id: 'n4', title: 'Budi Santoso joined the team', tone: 'info', time: ago(60 * 20), read: true },
-  { id: 'n5', title: 'Storage is almost full', description: '8.6 GB of 10 GB used.', tone: 'warning', time: ago(60 * 23), read: true },
+const demo: InboxItem[] = [
+  { id: 'n1', title: 'Ana Lima mentioned you in Website redesign', description: '“Can you check the new pricing copy?”', tone: 'info', time: ago(5), person: { name: 'Ana Lima', photo: ANA } },
+  { id: 'n2', title: 'Your export is ready', description: 'projects-october.csv, 2.4 MB', tone: 'success', time: ago(42), icon: 'file_download_done', action: { label: 'Download', href: '#export' } },
+  { id: 'n3', title: 'A payment failed', description: 'The card ending 4242 was declined. Update it to keep your plan.', tone: 'danger', time: ago(180), icon: 'credit_card_off', action: { label: 'Update card', href: '#billing' } },
+  { id: 'n4', title: 'Budi Santoso joined the team', tone: 'info', time: ago(60 * 20), read: true, person: { name: 'Budi Santoso', photo: BUDI } },
+  { id: 'n5', title: 'Storage is almost full', description: '8.6 GB of 10 GB used.', tone: 'warning', time: ago(60 * 23), read: true, icon: 'database' },
 ];
+
+const ICONS = { neutral: 'notifications', info: 'info', success: 'check_circle', warning: 'warning', danger: 'error' } as const;
 
 type Filter = 'all' | 'unread';
 
 /** The notifications page: a skip link, a Navbar with the bell, then main with the inbox. */
 const ROW = 72;   // a notification's height in px, about: for the rows not drawn yet
+const FEW = 30;   // up to this many, the page shows them all and scrolls itself
 
 export function Notifications({ items = demo, onMarkRead, onMarkAllRead, settingsHref = '#settings-notifications', loading = false, loadFailed = false, onRetry, online }: NotificationsProps) {
   const locale = useLocale();
@@ -117,12 +137,23 @@ export function Notifications({ items = demo, onMarkRead, onMarkAllRead, setting
     setRead(new Set(items.map((n) => n.id)));
     onMarkAllRead?.();
   };
+  const row = (n: InboxItem) => (
+    <ListItem key={n.id}
+      // The drawer's unread dot, then who or what it's about (and room for the dot on read ones, so they line up).
+      leading={<span className="flex items-center gap-2"><span className={'srp-notification-center__dot' + (n.read ? ' invisible' : '')} aria-hidden="true" />
+        {n.person ? <Avatar name={n.person.name} src={n.person.photo} alt="" /> : <IconTile shape="circle" tone={n.tone ?? 'neutral'} icon={n.icon ?? ICONS[n.tone ?? 'neutral']} />}</span>}
+      title={<span className={n.read ? undefined : 'font-semibold'}>{n.title}{n.read ? null : <span className="sr-only">. Unread</span>}</span>}
+      description={n.action ? <span className="flex flex-col items-start gap-2">{n.description}<Button size="sm" variant="outline" href={n.action.href}>{n.action.label}</Button></span> : n.description}
+      // The time in a column of its own, short, so the ages line up; room for the check on read ones.
+      trailing={<span className="flex flex-col items-end gap-1 sm:flex-row sm:items-center"><RelativeTime date={n.time ?? now} format="narrow" className="text-xs whitespace-nowrap text-fg-secondary" />
+        {n.read ? <span className="hidden size-6 sm:block" /> : <IconButton id={`read-${n.id}`} size="sm" icon="check" label={typeof n.title === 'string' ? `Mark as read: ${n.title}` : 'Mark as read'} onClick={() => markRead(n.id, true)} />}</span>} />
+  );
   const bellName = unread ? `Notifications, ${formatNumber(unread, locale)} unread` : 'Notifications';
 
   return (
     <div className="min-h-screen bg-bg-sunken text-fg">
       <SkipLink />
-      <Navbar brand="Acme" actions={
+      <Navbar brand={<Brand />} actions={
         <Button variant="ghost" startIcon="notifications" aria-label={bellName} onClick={() => setOpen(true)}>
           {unread ? <Badge count={unread} /> : null}
         </Button>
@@ -137,12 +168,14 @@ export function Notifications({ items = demo, onMarkRead, onMarkAllRead, setting
         <Stack gap={6}>
           <OfflineBanner online={online} placement="inline">These are the notifications loaded before you went offline. New ones show when you’re back.</OfflineBanner>
           <PageHeader title="Notifications" headingRef={heading}
-            primary={{ label: 'Mark all as read', disabled: loading || loadFailed || !unread, onSelect: () => markAll(true) }}
             secondary={[{ label: 'Notification settings', icon: 'settings', href: settingsHref }]} />
           <div className="flex flex-wrap items-center justify-between gap-3">
             <SegmentedControl aria-label="Show" value={filter} onValueChange={setFilter}
               options={[{ value: 'all', label: 'All' }, { value: 'unread', label: 'Unread' }]} />
+            <div className="flex flex-wrap items-center gap-3">
             <p role="status" className="m-0 text-sm text-fg-secondary">{loadFailed ? '' : loading ? 'Loading notifications' : unread ? `${formatNumber(unread, locale)} unread` : 'All caught up'}</p>
+            <Button size="sm" variant="outline" startIcon="done_all" disabled={loading || loadFailed || !unread} onClick={() => markAll(true)}>Mark all as read</Button>
+            </div>
           </div>
           {loadFailed ? (
             <EmptyLoadFailed title="Couldn’t load your notifications" onRetry={onRetry} headingLevel={2} />
@@ -156,18 +189,10 @@ export function Notifications({ items = demo, onMarkRead, onMarkAllRead, setting
               description="When someone mentions you, an export finishes or a payment needs you, it shows up here."
               actions={<Button variant="outline" startIcon="settings" href={settingsHref}>Choose what you hear about</Button>} />
           ) : shown.length ? (
-            // ListVirtualItems: a year of notifications draws only the rows in view, in a box that scrolls by keyboard,
-            // and each row still says where it is ("5 of 1,200").
+            // A few show whole. ListVirtualItems: a year of them draws only the rows in view, in a box that scrolls by
+            // keyboard, and each row still says where it is ("5 of 1,200").
             <List ref={list} variant="card" divided aria-label={filter === 'unread' ? 'Unread notifications' : 'All notifications'}>
-            <ListVirtualItems count={shown.length} itemKey={(i) => shown[i]!.id} estimatedItemHeight={ROW}
-              renderItem={(i) => { const n = shown[i]!; return (
-                <ListItem
-                  // The drawer's unread dot before the title (and room for it on read ones, so the titles line up); the
-                  // description starts under the title, not under the dot, as in the drawer.
-                  title={<span className="flex items-baseline gap-2"><span className={'srp-notification-center__dot self-center' + (n.read ? ' invisible' : '')} aria-hidden="true" /><span className={n.read ? undefined : 'font-semibold'}>{n.title}</span></span>}
-                  description={<span className="block ps-4">{n.description ? <>{n.description} · </> : null}<RelativeTime date={n.time ?? now} />{n.read ? null : <> · Unread</>}</span>}
-                  trailing={n.read ? null : <Button id={`read-${n.id}`} size="sm" variant="ghost" aria-label={typeof n.title === 'string' ? `Mark as read: ${n.title}` : undefined} onClick={() => markRead(n.id, true)}>Mark as read</Button>} />
-              ); }} />
+              {shown.length <= FEW ? shown.map(row) : <ListVirtualItems count={shown.length} itemKey={(i) => shown[i]!.id} estimatedItemHeight={ROW} renderItem={(i) => row(shown[i]!)} />}
             </List>
           ) : (
             <p className="m-0 rounded-lg border border-separator bg-bg-raised p-6 text-center text-fg-secondary">No unread notifications. You’re all caught up.</p>

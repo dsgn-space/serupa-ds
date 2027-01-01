@@ -12,6 +12,7 @@ import { Alert } from '../../components/Alert/Alert';
 import { Skeleton } from '../../components/Skeleton/Skeleton';
 import { Table, TableHead, TableBody, TableRow, TableHeaderCell, TableCell } from '../../components/Table/Table';
 import { Toaster, toast } from '../../components/Toast/Toast';
+import { AppHeader } from '../../blocks/AppHeader/AppHeader';
 import { PageHeader } from '../../blocks/PageHeader/PageHeader';
 import { EmptyLoadFailed } from '../../blocks/EmptyStates/EmptyStates';
 import { useLocale } from '../../internal/provider';
@@ -20,6 +21,8 @@ import { formatDate } from '../../components/FormattedDate/FormattedDate';
 import { OfflineBanner } from '../../components/OfflineBanner/OfflineBanner';
 import { Container } from '../../components/Container/Container';
 import { Stack } from '../../components/Stack/Stack';
+import { IconTile } from '../../components/IconTile/IconTile';
+import { CARD_LOGOS } from './billingLogos';
 
 /* Billing: the plan with what it costs and when it renews, how much of it is used, how it's paid (a card, a direct
    debit or an e-wallet), past invoices, and cancelling. For an app to copy. What it carries (WCAG 2.2, and the Ethical design rules):
@@ -130,6 +133,7 @@ export function Billing({ plan = demoPlan, usage = demoUsage, card = demoCard, p
   const price = money(plan.price, plan.currency, locale);
   const unpaid = invoices.find((i) => i.status === 'failed');
   const method = paymentMethod === undefined ? { kind: 'card' as const, ...card } : paymentMethod;
+  const mark = method?.kind === 'card' ? CARD_LOGOS[method.brand.toLowerCase()] : undefined;
   // The way to fix the method names what it is: a card is updated, anything else is changed, and nothing is added.
   const fix = !method ? 'Add payment method' : method.kind === 'card' ? 'Update card' : 'Change payment method';
   // A card that runs out before the next payment ("2026-11" before a renewal on "2026-12-01") fails on that day.
@@ -163,9 +167,7 @@ export function Billing({ plan = demoPlan, usage = demoUsage, card = demoCard, p
   return (
     <div className="min-h-screen bg-bg-sunken text-fg">
       <SkipLink />
-      <header className="border-b border-separator bg-bg-raised px-4 py-3">
-        <p className="m-0 text-base font-semibold">Acme</p>
-      </header>
+      <AppHeader />
       <Container as="main" size="lg" className="py-8 outline-none" id="main" aria-busy={loading && !loadFailed ? true : undefined}>
         <Stack gap={6}>
           <OfflineBanner online={online} placement="inline">This is your plan as it was when the page loaded. Changes and payments need a connection.</OfflineBanner>
@@ -185,47 +187,52 @@ export function Billing({ plan = demoPlan, usage = demoUsage, card = demoCard, p
               </Alert>
             ) : null}
 
+            <div className="grid grid-cols-1 gap-6 lg:grid-cols-2">
             <section aria-labelledby="billing-plan" className="flex flex-col gap-4">
               <Heading level={2} size="lg" id="billing-plan">Plan</Heading>
-              <Card className="flex flex-row flex-wrap items-start justify-between gap-4">
-                <div className="flex min-w-0 flex-col gap-1">
+              <Card className="flex flex-1 flex-col gap-4">
+                <div className="flex flex-wrap items-center justify-between gap-3">
                   <p className="m-0 text-lg font-semibold wrap-anywhere">{plan.name}{cancelled ? <Badge tone="warning" className="ms-2">Canceled</Badge> : null}</p>
-                  <p className="m-0">{price} a {plan.interval}</p>
-                  <p className="m-0 text-fg-secondary">
+                  <div className="flex flex-wrap gap-2">
+                    {cancelled ? <Button ref={resumeButton} size="sm" onClick={resume}>Resume plan</Button> : <>
+                      <Button size="sm" href={changePlanHref} variant="outline">Change plan</Button>
+                      <Button size="sm" variant="ghost" onClick={() => ask(true)}>Cancel plan</Button>
+                    </>}
+                  </div>
+                </div>
+                <div className="mt-auto flex flex-col gap-1">
+                  <p className="m-0 text-fg-secondary"><span className="text-3xl font-semibold tabular-nums text-fg">{price}</span> a {plan.interval}</p>
+                  <p className="m-0 text-sm text-fg-secondary">
                     {cancelled ? `Active until ${date(plan.renews)}, then it stops. Nothing is deleted.` : `Renews on ${date(plan.renews)} for ${price}.`}
                   </p>
-                </div>
-                <div className="flex flex-wrap gap-2">
-                  {cancelled ? <Button ref={resumeButton} onClick={resume}>Resume plan</Button> : <>
-                    <Button href={changePlanHref} variant="outline">Change plan</Button>
-                    <Button variant="ghost" onClick={() => ask(true)}>Cancel plan</Button>
-                  </>}
                 </div>
               </Card>
             </section>
 
             <section aria-labelledby="billing-usage" className="flex flex-col gap-4">
               <Heading level={2} size="lg" id="billing-usage">Usage</Heading>
-              <Card className="flex flex-col gap-4">
+              <Card className="flex flex-1 flex-col justify-center gap-6">
                 <Meter label="Seats" showValue value={usage.seats.used} max={usage.seats.limit} high={usage.seats.limit * 0.8} optimum={0}
                   formatValue={(v, _, max) => `${formatNumber(v, locale)} of ${formatNumber(max, locale)} ${max === 1 ? 'seat' : 'seats'}${full(v, max)}`} />
                 <Meter label="Storage" showValue value={usage.storageGb.used} max={usage.storageGb.limit} high={usage.storageGb.limit * 0.8} optimum={0}
                   formatValue={(v, _, max) => `${formatNumber(v, locale)} GB of ${formatNumber(max, locale)} GB${full(v, max)}`} />
               </Card>
             </section>
+            </div>
 
             <section aria-labelledby="billing-card" className="flex flex-col gap-4">
               <Heading level={2} size="lg" id="billing-card">Payment method</Heading>
-              <Card className="flex flex-row flex-wrap items-center justify-between gap-3">
-                <div className="flex min-w-0 flex-col gap-1">
-                  {method ? <p className="m-0 wrap-anywhere">
-                    {methodText(method)}{method.kind === 'card' ? `, expires ${date(method.expires)}` : ''}
-                    {runsOut ? <Badge tone="warning" className="ms-2">Expires soon</Badge> : null}
-                  </p> : <p className="m-0">No payment method yet.</p>}
-                  {runsOut ? <p className="m-0 text-fg-secondary">It runs out before the next payment on {date(plan.renews)}. Update it to keep {plan.name}.</p>
-                    : !method && !cancelled ? <p className="m-0 text-fg-secondary">Add one before {date(plan.renews)} to keep {plan.name}.</p> : null}
+              <Card className="flex flex-row flex-wrap items-center gap-4">
+                {/* A card shows its brand's mark, on white as on the card itself; anything else, what kind of thing it is. */}
+                {mark ? <span aria-hidden="true" className="inline-flex h-10 w-14 shrink-0 items-center justify-center rounded-md border border-separator bg-white p-2">{mark}</span>
+                  : <IconTile icon={method?.kind === 'bank' ? 'account_balance' : method?.kind === 'ewallet' ? 'account_balance_wallet' : 'credit_card'} />}
+                <div className="flex min-w-0 grow basis-40 flex-col gap-0.5">
+                  <p className="m-0 font-medium wrap-anywhere">{method ? methodText(method) : 'No payment method yet.'}{runsOut ? <Badge tone="warning" className="ms-2">Expires soon</Badge> : null}</p>
+                  {method?.kind === 'card' ? <p className="m-0 text-sm text-fg-secondary">Expires {date(method.expires)}</p> : null}
+                  {runsOut ? <p className="m-0 text-sm text-fg-secondary">It runs out before the next payment on {date(plan.renews)}. Update it to keep {plan.name}.</p>
+                    : !method && !cancelled ? <p className="m-0 text-sm text-fg-secondary">Add one before {date(plan.renews)} to keep {plan.name}.</p> : null}
                 </div>
-                <Link href={updateCardHref}>{fix}</Link>
+                <Button size="sm" variant="outline" href={updateCardHref}>{fix}</Button>
               </Card>
             </section>
 
@@ -245,7 +252,7 @@ export function Billing({ plan = demoPlan, usage = demoUsage, card = demoCard, p
                       <TableCell className="whitespace-nowrap"><time dateTime={i.date}>{formatDate(i.date, locale, { dateStyle: 'medium' }) || i.date}</time></TableCell>
                       <TableCell align="end">{money(i.amount, plan.currency, locale)}</TableCell>
                       <TableCell><Badge tone={STATUS[i.status][1]}>{STATUS[i.status][0]}</Badge></TableCell>
-                      <TableCell align="end" className="whitespace-nowrap"><Link href={i.href} aria-label={`Download the invoice of ${date(i.date)}`}>Download</Link></TableCell>
+                      <TableCell align="end" className="whitespace-nowrap"><Button size="sm" variant="ghost" startIcon="download" href={i.href} aria-label={`Download the invoice of ${date(i.date)}`}>Download</Button></TableCell>
                     </TableRow>
                   ))}</TableBody>
                 </Table>

@@ -21,7 +21,8 @@ The requests waiting on you, such as expenses, leave and purchases, each with wh
 
 ## What each part is for
 
-- **Each request is an article** whose heading names who asked and for what; its details are a list of terms (1.3.1).
+- **Each request is an article** whose heading names who asked and for what (1.3.1). How much sits at the end, large, so several are compared down one column.
+- **What you need to decide is there**: the asker's note, the `file` they attached, and `context`, what to weigh it against, such as the budget or the days that are left.
 - **Approve and Decline start with their visible words** and go on to name the request, so a list of buttons still says which is which (2.4.6, 2.5.3).
 - **Approving can be undone** while its toast is up, and nothing is sent until it closes (3.3.4).
 - **Declining asks for a reason first**, in a dialog that says the asker will read it. Declining without one says what's missing at the field (3.3.1).
@@ -34,4 +35,5 @@ The requests waiting on you, such as expenses, leave and purchases, each with wh
 ## What stays your app's job
 
 - **Sending the decision.** `onDecide` gets it once its Undo time is over, with the reason for a decline.
+- **The context.** Work out what's left in the budget or the leave balance, and say it in a few words.
 - **Who can decide what.** Show each person only the requests they may approve, and keep a record of who decided.

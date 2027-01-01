@@ -63,6 +63,9 @@ export const people = {
   grace: () => person('#ede9fe', { skin: DEEP, hair: ['#3b1f14', '#1c0f0a'], kind: 'curly', top: 'red' }),
   siti: () => person('#d1fae5', { skin: TAN, hair: SHIRTS.violet, kind: 'scarf', top: 'violet' }),
   ken: () => person('#fee2e2', { skin: LIGHT, hair: ['#c2662d', '#7c3516'], kind: 'short', top: 'green', beard: true }),
+  kofi: () => person('#fef3c7', { skin: DEEP, hair: ['#27272a', '#09090b'], kind: 'short', top: 'green', beard: true }),
+  lena: () => person('#d1fae5', { skin: LIGHT, hair: ['#eab308', '#a16207'], kind: 'bun', top: 'blue' }),
+  ana: () => person('#fee2e2', { skin: TAN, hair: ['#5b3016', '#33190a'], kind: 'curly', top: 'green' }),
   mei: () => person('#dbeafe', { skin: TAN, hair: ['#27272a', '#09090b'], kind: 'bun', top: 'red', glasses: '#1e40af' }),
 };
 export const animals = {

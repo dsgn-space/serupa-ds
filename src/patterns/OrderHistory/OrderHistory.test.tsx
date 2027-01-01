@@ -51,6 +51,14 @@ describe('Patterns/Order history', () => {
     expect(active()).toBe(document.querySelector('input[type="search"]'));   // not lost with the button
   });
 
+  test('an order on its way says when it arrives, and Track takes the place of Buy again; its items\u2019 pictures aren\u2019t read', async () => {
+    const screen = await render(<OrderHistory orders={[{ number: 'B-1', placed: '2025-12-20', total: 10, state: 'shipped', items: ['Linen shirt'], pictures: ['data:,'], arrives: '2025-12-23', trackHref: '#track' }]} />);
+    await expect.element(screen.getByRole('link', { name: 'Track order B-1' })).toHaveAttribute('href', '#track');
+    expect(screen.getByRole('button', { name: /^Buy again/ }).elements()).toHaveLength(0);
+    expect(document.querySelector('main ul > li')!.textContent).toContain('Arrives');
+    expect(document.querySelector('main ul > li img')!.closest('[aria-hidden="true"]')).not.toBeNull();
+  });
+
   test('a new pageSize shows that many at once', async () => {
     const many = Array.from({ length: 4 }, (_, i) => o(`B-${i}`, 'delivered', ['Linen shirt']));
     const screen = await render(<OrderHistory orders={many} pageSize={3} />);

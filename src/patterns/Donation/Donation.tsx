@@ -9,10 +9,14 @@ import { Field } from '../../components/Field/Field';
 import { Input } from '../../components/Input/Input';
 import { Link } from '../../components/Link/Link';
 import { NumberInput } from '../../components/NumberInput/NumberInput';
+import { Heading } from '../../components/Heading/Heading';
+import { IconTile } from '../../components/IconTile/IconTile';
 import { RadioGroup, Radio } from '../../components/Radio/Radio';
+import { SegmentedControl } from '../../components/SegmentedControl/SegmentedControl';
 import { ErrorSummary, type ErrorSummaryItem } from '../../components/ErrorSummary/ErrorSummary';
 import { formatNumber } from '../../components/FormattedNumber/formatNumber';
 import { useLocale } from '../../internal/provider';
+import { AppHeader } from '../../blocks/AppHeader/AppHeader';
 import { PageHeader } from '../../blocks/PageHeader/PageHeader';
 import { OfflineBanner } from '../../components/OfflineBanner/OfflineBanner';
 import { Container } from '../../components/Container/Container';
@@ -117,17 +121,17 @@ export function Donation({ currency = 'USD', amounts = demoAmounts, min = 2, fee
   return (
     <div className="min-h-screen bg-bg text-fg">
       <SkipLink />
-      <header className="flex flex-wrap items-center justify-between gap-3 border-b border-separator bg-bg-raised px-4 py-3">
-        <p className="m-0 text-base font-semibold">Acme Schools</p>
+      <AppHeader product="Acme Schools">
         <Link underline="hover" href="#about">About us</Link>
-      </header>
+      </AppHeader>
       <Container as="main" size="prose" className="py-8 outline-none" id="main">
         <Stack gap={0}>
           <OfflineBanner online={online} placement="inline" className="mb-6">Your choices stay here. Giving needs a connection.</OfflineBanner>
           <PageHeader title="Give to Acme Schools" description="Every gift goes to schools in the villages we work in. We’re a registered charity; your gift may be tax-deductible." />
           {given ? (
             <section aria-labelledby="donate-thanks" className="flex flex-col items-start gap-3 pt-6">
-              <h2 id="donate-thanks" ref={answer} tabIndex={-1} className="m-0 text-2xl font-semibold outline-none">Thank you, {given.name}</h2>
+              <IconTile icon="favorite" tone="primary" size="lg" shape="circle" />
+              <Heading level={2} size="2xl" id="donate-thanks" ref={answer} tabIndex={-1} className="outline-none">Thank you, {given.name}</Heading>
               <p className="m-0">
                 We’ve taken {money(given.amount + given.fee)}{given.monthly ? ', and will take it on this day each month' : ''}. Your receipt is on its way to {given.email}.
               </p>
@@ -135,19 +139,17 @@ export function Donation({ currency = 'USD', amounts = demoAmounts, min = 2, fee
               <Link href="#about">See what your gift does</Link>
             </section>
           ) : (
-            <form onSubmit={give} noValidate aria-label="Your gift" className="flex flex-col gap-4 pt-6">
+            <form onSubmit={give} noValidate aria-label="Your gift" className="flex flex-col gap-6 pt-6">
               <ErrorSummary key={tries} errors={errors} />
               <p className="m-0 text-fg-secondary">Fields marked * are required.</p>
-              <Field label="How often?" group>
-                <RadioGroup name="donate-often" orientation="horizontal" value={d.monthly} onValueChange={(v: string) => edit({ monthly: v })}>
-                  <Radio value="once">Once</Radio>
-                  <Radio value="monthly">Every month</Radio>
-                </RadioGroup>
+              <Field label="How often?">
+                <SegmentedControl name="donate-often" fullWidth value={d.monthly} onValueChange={(v) => edit({ monthly: v })}
+                  options={[{ value: 'once', label: 'Once' }, { value: 'monthly', label: 'Every month' }]} />
               </Field>
               <Field label="How much?" group error={problems.amount} required>
-                <RadioGroup id="donate-amount" name="donate-amount" value={d.amount} onValueChange={(v: string) => edit({ amount: v })}>
-                  {amounts.map((a) => <Radio key={a.amount} value={String(a.amount)} description={a.buys}>{money(a.amount)}{every}</Radio>)}
-                  <Radio value="other">Another amount</Radio>
+                <RadioGroup id="donate-amount" name="donate-amount" variant="card" className="grid grid-cols-1 sm:grid-cols-2" value={d.amount} onValueChange={(v: string) => edit({ amount: v })}>
+                  {amounts.map((a) => <Radio key={a.amount} value={String(a.amount)} description={a.buys}><span className="text-xl leading-5 font-semibold tabular-nums">{money(a.amount)}</span>{every}</Radio>)}
+                  <Radio value="other" className="sm:col-span-full">Another amount</Radio>
                 </RadioGroup>
               </Field>
               {d.amount === 'other' ? (
@@ -159,21 +161,21 @@ export function Donation({ currency = 'USD', amounts = demoAmounts, min = 2, fee
                 description={amount ? `Adds ${money(coverFee(amount, fee, digits))}${every}, so we get all of your gift.` : 'Adds a little, so we get all of your gift.'}>
                 Cover the card fee
               </Checkbox>
+              <div className="flex flex-col gap-4">
               <Field label="Your name" id="donate-name" error={problems.name} required>
                 <Input autoComplete="name" value={d.name} onChange={(e) => edit({ name: e.target.value })} />
               </Field>
               <Field label="Your email" id="donate-email" hint="For your receipt. We never share it." error={problems.email} required>
                 <Input type="email" autoComplete="email" value={d.email} onChange={(e) => edit({ email: e.target.value })} />
               </Field>
-              <Card padding="sm" variant="filled">
+              </div>
+              <Card variant="filled" className="flex flex-col gap-4">
                 <p className="m-0" aria-live="polite" id="donate-total">
                   {amount ? <>You’ll give <strong>{money(amount + added)}{every}</strong>{added ? `, ${money(added)} of it for the card fee` : ''}.</> : 'Choose an amount to see your total.'}
                 </p>
-              </Card>
-              <div className="flex flex-col items-start gap-3">
                 {failed ? <Alert tone="danger">Couldn’t take your gift, and nothing was charged. Try again; everything is still here.</Alert> : null}
-                <Button type="submit" loading={busy}>{amount ? `Give ${money(amount + added)}${every}` : 'Give'}</Button>
-              </div>
+                <Button type="submit" size="lg" startIcon="favorite" loading={busy}>{amount ? `Give ${money(amount + added)}${every}` : 'Give'}</Button>
+              </Card>
             </form>
           )}
         </Stack>

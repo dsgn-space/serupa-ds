@@ -106,7 +106,12 @@ describe('Patterns/Notifications', () => {
     expect(getComputedStyle(dot(rows[0]!)).backgroundColor).toBe(getComputedStyle(probe).color);
     probe.remove();
     expect([dot(rows[0]!).getAttribute('aria-hidden'), dot(rows[0]!).getBoundingClientRect().width, dot(rows[0]!).getBoundingClientRect().left]).toEqual(['true', 8, dot(rows[3]!).getBoundingClientRect().left]);
-    expect(getComputedStyle(dot(rows[0]!).nextElementSibling!).fontWeight).toBe('600');
+    expect([rows[0]!, rows[3]!].map((li) => getComputedStyle([...li.querySelectorAll('span')].find((s) => /^(Ana|Budi)/.test(s.textContent ?? '') && !s.querySelector('img, span:not(.sr-only)'))!).fontWeight)).toEqual(['600', '500']);
+  });
+
+  test('a notification that needs something done has the button for it in its row', async () => {
+    const screen = await render(<Notifications />);
+    await expect.element(screen.getByRole('link', { name: 'Update card' })).toHaveAttribute('href', '#billing');
   });
 
   test('"Notification settings" by the heading leads to settingsHref, so turning notifications off is one step away', async () => {

@@ -26,6 +26,8 @@ export interface PageHeaderAction {
   href?: string;
   /** An icon before the label: an icon name or any element. */
   icon?: React.ComponentProps<typeof Button>['startIcon'];
+  /** As the primary action: 'secondary' when the page's own main button is further down, so the two don't compete. Default: 'primary'. */
+  variant?: 'primary' | 'secondary';
   /** Can't be used now (nothing to do): the button, or the menu item on a phone, says so. */
   disabled?: boolean;
   /** Why it's off, with disabled: the button stays reachable by keyboard and says this (a menu item on a phone stays off). */
@@ -81,7 +83,7 @@ export function PageHeader({ breadcrumb, title, description, primary, secondary 
         </div>
         {primary || secondary.length ? (
           <div className="flex min-w-0 max-w-full flex-wrap items-center gap-2">
-            {primary ? button(primary, 'primary') : null}
+            {primary ? button(primary, primary.variant ?? 'primary') : null}
             {secondary.length ? (
               <>
                 <div className="hidden min-w-0 max-w-full flex-wrap gap-2 sm:flex">{secondary.map((a, i) => button(a, 'secondary', i))}</div>
