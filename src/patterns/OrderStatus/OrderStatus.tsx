@@ -193,7 +193,7 @@ export function OrderStatus({ order: start = demo, currency = 'USD', onCancel, l
                       <div className="flex flex-wrap items-start gap-4">
                         <IconTile icon={order.cancelled ? 'cancel' : STAGE_ICONS[order.stage]} tone={order.cancelled ? 'danger' : order.stage === 'delivered' ? 'success' : 'primary'} size="lg" />
                         <div className="flex min-w-0 grow basis-48 flex-col gap-1">
-                          <Heading level={2} size="xl" id="stage">{words.title}</Heading>
+                          <Heading level={2} size="2xl" id="stage">{words.title}</Heading>
                           <p className="m-0 text-fg-secondary">{words.detail}</p>
                         </div>
                       </div>

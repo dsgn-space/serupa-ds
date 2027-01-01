@@ -174,7 +174,8 @@ export function Notifications({ items = demo, onMarkRead, onMarkAllRead, setting
               options={[{ value: 'all', label: 'All' }, { value: 'unread', label: 'Unread' }]} />
             <div className="flex flex-wrap items-center gap-3">
             <p role="status" className="m-0 text-sm text-fg-secondary">{loadFailed ? '' : loading ? 'Loading notifications' : unread ? `${formatNumber(unread, locale)} unread` : 'All caught up'}</p>
-            <Button size="sm" variant="outline" startIcon="done_all" disabled={loading || loadFailed || !unread} onClick={() => markAll(true)}>Mark all as read</Button>
+            <Button size="sm" variant="outline" startIcon="done_all" disabled={loading || loadFailed || !unread}
+              disabledReason={loading || loadFailed ? 'Your notifications haven’t loaded' : 'Everything is read'} onClick={() => markAll(true)}>Mark all as read</Button>
             </div>
           </div>
           {loadFailed ? (
