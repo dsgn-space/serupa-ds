@@ -1,0 +1,35 @@
+import { Meta } from '@storybook/addon-docs/blocks';
+import { Fold, ReadmeSections, TokenExplorer, TokenTable } from '../blocks';
+
+<Meta title="Foundations/Tokens and classes" />
+
+{/* also: Token explorer, Utility classes, CSS variables, custom properties, design tokens, Tailwind, CSS classes, Figma, Style Dictionary, native apps, email */}
+{/* description: Search every design token, see the utility classes, and find the token files for design tools, native apps and email. */}
+
+# Tokens and classes
+
+Every decision in the system is a token: the shared ones, and each component's own. This page is made from the token files on each build, so it always matches the package. To look one up, go to the [token explorer](#token-explorer).
+
+## Utility classes
+
+Classes for the layout and text around the components, in `bundle.css`. Colors are the theme's roles and sizes are the shared scales, so a class follows the theme as a component does.
+
+<ReadmeSections fold headings={["Text", "Backgrounds", "Padding and margin", "Borders and outlines", "Effects", "Layout", "Flexbox and grid", "Sizing", "Filters", "Tables", "Transforms", "SVG", "Interactivity", "Accessibility"]} />
+
+<Fold title="Sizing tokens" level={3}>
+
+<TokenTable group="sizing" />
+
+</Fold>
+
+## Token files
+
+The same tokens in other formats, made in the same build.
+
+<ReadmeSections fold headings={["Design tokens for design tools", "Tokens for native apps", "Tokens for email"]} />
+
+## Token explorer
+
+Search by a token's name, its value, what it's for, or a component. Pick a brand or a mode to see one theme's values. "Used by" lists the components that read the token.
+
+<TokenExplorer />

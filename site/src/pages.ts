@@ -68,8 +68,7 @@ export const loadProps = (component: string): Promise<ComponentDoc[]> => {
 const az = (a: Page, b: Page) => a.name.localeCompare(b.name, 'en', { sensitivity: 'base' });
 const inSection = (section: string) => pages.filter((p) => p.section === section);
 // The reading order Storybook's sidebar gives the Foundations pages (.storybook/preview.tsx); the rest follow A to Z.
-const FOUNDATIONS = ['Colors', 'Themes', 'Typography', 'Spacing', 'Layout', 'Corner radius', 'Effects and borders', 'Elevation and layers', 'Motion',
-  'Content and voice', 'Data formats', 'Accessibility', 'Utility classes', 'Icons', 'Illustration'];
+const FOUNDATIONS = ['Colors and themes', 'Typography', 'Layout and shape', 'Motion', 'Icons and illustration', 'Content and voice', 'Accessibility', 'Tokens and classes'];
 const ordered = (list: Page[], order: string[]) => [...list].sort((a, b) => {
   const i = order.indexOf(a.name), j = order.indexOf(b.name);
   return (i < 0 ? order.length : i) - (j < 0 ? order.length : j) || az(a, b);
@@ -89,7 +88,7 @@ export interface NavSection {
 
 // The Guides that build an app come first, in the order to read them (.storybook/main.ts); the rest follow A to Z.
 const GUIDES = ['Choose a component', 'Build a page', 'Build a form', 'Forms', 'Customizing components'];
-const START = ['Introduction', 'Getting started', 'Versioning and tools', 'Upgrading', 'Changelog', 'Accessibility statement'];
+const START = ['Introduction', 'Getting started', 'Versioning and tools', 'Upgrading', 'Changelog'];
 const components = inSection('Components');
 // The sections' names, addresses and leads are in sections.json, which the build reads too for each index page's
 // description (tools/site/head.mjs).

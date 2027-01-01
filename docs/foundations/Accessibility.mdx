@@ -1,10 +1,57 @@
 import { Meta } from '@storybook/addon-docs/blocks';
-import { ReadmeSections } from '../blocks';
+import { ConformanceReport, ConformanceSummary, Fold, ReadmeSections } from '../blocks';
 
 <Meta title="Foundations/Accessibility" />
 
-{/* also: a11y */}
+{/* also: a11y, Accessibility statement, WCAG, VPAT, conformance, screen reader, keyboard */}
+{/* description: The WCAG 2.2 AA target, what the components meet today and where they fall short, how it is tested, and the app's share. */}
 
 # Accessibility
 
-<ReadmeSections headings={["Accessibility standard", "States"]} reserve={["Accessibility"]} />
+The target is **WCAG 2.2 level AA** in every theme, with a keyboard, a screen reader or a touch screen, at any zoom up to 400% and in forced colors.
+
+## Where it stands
+
+The components are **partially conformant**: most criteria are fully met, and the ones below are met in part.
+
+<ConformanceSummary />
+
+## How it's tested
+
+On every change to a component:
+
+- axe checks every story in six themes that stand for every brand, and with more contrast.
+- Every story is measured with text at 200%, with WCAG's text spacing and at 320px wide, for clipped text and sideways scrolling.
+- The contrast of every text, border and focus-ring pair is measured in every theme.
+- Component tests cover the keyboard, focus, names, states and announcements.
+
+Every night the component tests also run in Firefox and WebKit, and VoiceOver and NVDA read a set of components. Automated checks find only part of what people meet, so a real flow still needs a person to try it.
+
+<ReadmeSections headings={["Who does what"]} fold={["What the system guarantees", "What the app must do"]} />
+
+<ReadmeSections headings={["States"]} />
+
+<Fold title="Cognitive accessibility">
+
+Reviewed against the eight objectives of the W3C's [Making Content Usable for People with Cognitive and Learning Disabilities](https://www.w3.org/TR/coga-usable/). What the components do, and what's left to the app:
+
+| Objective | What the components do | What the app does |
+| --- | --- | --- |
+| 1. Help people understand what things are and how to use them | Controls look like what they are, with visible labels (Field) and the same look and words for the same thing everywhere. Icons in buttons come with words, or a name and a tooltip. | Use familiar words for actions and the same component for the same job. |
+| 2. Help people find what they need | Headings, landmarks (Navbar, Sidebar), Breadcrumb, CommandPalette and search fields with result counts. | Keep navigation in the same place and order on every page. |
+| 3. Use clear and understandable content | The built-in words follow Content and voice: short sentences, plain words, no jargon, in each language the package ships. | Write content the same way; say one thing per sentence. |
+| 4. Help people avoid mistakes and correct them | Field hints before input; errors in words next to the field and in ErrorSummary; confirmation dialogs, TypeToConfirm and Undo in toasts; a typed date it can't read keeps the previous value and says so. | Ask only what's needed, accept the formats people use, and let them review before anything final. |
+| 5. Help people focus | No autoplay, no flashing; motion follows reduced motion; toasts wait while hovered or focused; Dialog keeps focus on the task. | Keep pages calm: one main task per page, few interruptions. |
+| 6. Don't rely on memory | Passwords can be pasted and shown; one-time codes fill from a paste or the phone's suggestion; Stepper shows where people are in a process; SaveStatus says when work is saved. | Don't ask people to remember things from step to step; never make sign-in depend on a puzzle. |
+| 7. Provide help and support | Hints in fields, keyboard shortcuts listed in KeyboardShortcuts, empty states that say what to do next. | Put help and contact details in the same place on every page. |
+| 8. Support adaptation and personalization | Text zooms to 200% and beyond, more contrast, compact density, dark themes, reduced motion, right to left and the language packs all work together. | Keep those settings available and remember them. |
+
+</Fold>
+
+<Fold title="Conformance report">
+
+Every WCAG criterion at levels A and AA, in the shape of VPAT 2.5, reviewed for each major version. "Not Applicable" means the criterion is about something the package doesn't make, such as media or page titles, so it rests on the app.
+
+<ConformanceReport />
+
+</Fold>

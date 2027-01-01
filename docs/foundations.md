@@ -2,41 +2,54 @@
 
 The source of the Foundations pages in Storybook (`docs/foundations/*.mdx` show these sections by heading).
 
-## Color families
-
-| Group | Families | Character |
-| --- | --- | --- |
-| Neutrals | `zinc`, `slate` | `zinc` is the neutral every alias uses; `slate` is a cooler gray for your own CSS. |
-| Warm | `red`, `orange`, `amber`, `yellow` | Errors, warnings, highlights. |
-| Greens | `lime`, `green`, `emerald`, `teal` | Success, positive states. |
-| Blues | `cyan`, `sky`, `blue`, `indigo` | Links, primary actions, info. |
-| Purples & pinks | `violet`, `purple`, `fuchsia`, `pink`, `rose` | Accents, brand flavour. |
-
-## Naming
-
-A palette step is a token, not a class: `var(--blue-500)` in your own CSS. The color classes are the roles (`bg-accent`, `text-fg-secondary`, `border-border`), white and black, because a role follows the theme and a palette step doesn't.
-
-## Using the shades
-
-- **50–200**: tinted backgrounds, hover fills, subtle badges.
-- **300–400**: borders, dividers, decorative accents.
-- **500–600**: solid fills, primary buttons, icons.
-- **700–950**: text, dark surfaces, text on light tints.
-
-## Contrast
-
-Every token's usage note gives its contrast against white or black text. Rules of thumb:
-
-Text on white, and white text on a fill, both reach 4.5:1 at the same shade (the two are the same pair):
-
-- **500+**: the neutrals: `zinc` and `slate`.
-- **600+**: `red`, `blue`, `indigo`, `violet`, `purple`, `fuchsia`, `pink`, `rose`.
-- **700+**: `orange`, `amber`, `yellow`, `lime`, `green`, `emerald`, `teal`, `cyan`, `sky`.
-- On a `-50` / `-100` tint, set text in the same family at **700–900**.
-
 ## Themes
 
-Every theme shares **one set of foundations**: the same palette, type, spacing scale and components. A theme is a brand color and a mode, and nothing else: it only changes where the brand colors point, so every corner, shadow, border, surface, space, chart color and motion is the same in all of them. There is a theme for each accent color of the palette, light and dark, 34 in all. Blue is the default.
+A theme is a brand color and a mode, nothing else. There is one for each accent color in the palette, in light and dark: 34 in all, and blue is the default. Type, spacing, corners and components are the same in every one, so a screen built once works in all of them.
+
+Set the theme on any element, and everything inside follows:
+
+```html
+<link rel="stylesheet" href="node_modules/@diki-stwn/serupa-ds/brands/violet.css">   <!-- after tokens.css -->
+<html data-brand="violet" data-mode="auto">           <!-- follows the operating system from the first paint -->
+<section data-mode="dark">…</section>                 <!-- a dark section inside a light page -->
+<div data-brand="emerald">…</div>                     <!-- another brand for one part of the page -->
+```
+
+Blue is in `tokens.css`. Every other brand is its own small file, so a page loads only the brands it uses; `brands/all.css` holds them all.
+
+### Settings
+
+Each setting is an attribute. Put it on `<html>` for a whole app, or on one section.
+
+| Attribute | Values | What changes |
+| --- | --- | --- |
+| `data-brand` | `blue`, `violet`, `emerald` and 14 more | The brand color |
+| `data-mode` | `light`, `dark`, `auto` | Light or dark. `auto` follows the device |
+| `data-theme` | `violet-dark`, `blue-light`… | Brand and mode in one. It wins over the two above |
+| `data-contrast` | `more`, `normal` | 7:1 text, stronger edges and a 3px focus ring. It also turns on when the device asks for more contrast, unless the page says `normal` |
+| `data-density` | `compact`, `comfortable` | Shorter controls and tighter rows and cards, for dashboards. `sm` controls stay 24px |
+| `data-radius` | `sharp`, `round`, `default` | How round every corner is |
+| `data-shadow` | `brand`, `neutral` | Shadows tinted with the brand color |
+| `data-type-scale` | `fluid`, `fixed` | Headings that follow the width of the window, never under 20px |
+| `data-motion` | `reduce` | The same calm as the device's reduced motion setting |
+
+### Let people switch
+
+`theme.js` sets the theme before the first paint, follows the device while the mode is `auto`, and remembers what the person picks. Load it first in `<head>`:
+
+```js
+Serupa.theme.set({ mode: 'dark' });          // a theme switcher; remembered in this browser
+Serupa.theme.set({ brand: 'violet' });
+Serupa.theme.reset();                         // back to the page's data-brand / data-mode
+Serupa.theme.get();                           // { brand, mode, theme: 'violet-dark' }
+Serupa.theme.onChange(({ theme }) => { … });  // returns an unsubscribe function
+```
+
+Where the browser has View Transitions, a switch crossfades the whole page; with reduced motion it is at once. `get()` and `set()` give the new theme right away, while the attribute changes a frame later, so read the theme from them or from `onChange`.
+
+### The brand shade
+
+`accent` is the brand as a fill (a primary button, a checked box) and `fg-accent` is the brand as text, a line or an icon.
 
 | Brand | `accent` in light | `accent` in dark | `fg-accent` in dark |
 | --- | --- | --- | --- |
@@ -58,67 +71,33 @@ Every theme shares **one set of foundations**: the same palette, type, spacing s
 | `pink` | `pink-500`, under `white` text | `pink-500`, under `white` text | `pink-400` |
 | `rose` | `rose-600` | `rose-600` | `rose-400` |
 
-A theme's id is `<brand>-light` or `<brand>-dark`. Switch themes with the `data-theme` attribute on any element, e.g. `<html data-theme="violet-dark">`. Everything inside follows: components use aliases only, so they need no changes.
+- **One fill in both modes.** A primary button keeps its color in the dark, so the product still looks like the same brand. Blue, indigo, violet and purple are lifted slightly there, to stay 3:1 against a raised card.
+- **Text takes its own shade.** `fg-accent` is the first step that reaches 4.5:1 on the page in light themes, and step 400 in dark ones (300 on indigo).
+- **White on bright brands is an exception.** On orange, amber, lime, green, emerald, teal, cyan, sky and pink, the white label on a fill is 2:1 to 3.6:1, under WCAG's 4.5:1. It is a deliberate choice, to keep each brand's own color, and `data-contrast="more"` brings the label to 7:1.
+- **Bright fills on white are another.** In light themes amber, lime, emerald, teal, cyan, sky and yellow fills are 1.5:1 to 2.8:1 on a white page, under the 3:1 of WCAG 1.4.11. A checked box or a Switch still shows its state by its mark or its thumb's place.
+- **Status colors don't follow the brand.** In a red theme a primary button and a danger button are both red, so the danger one keeps its icon and its wording.
 
-### The brand shade
+### A theme from your brand color
 
-`accent` is a fill: a primary button, a checked box, the selected day. `fg-accent` is the brand as text, a line or an icon: links, ghost and outline buttons, the line under the selected tab. Each brand's `accent` is its own system color, the same palette step in light and dark: step 600 for `blue`, `indigo`, `violet`, `purple`, `red`, `orange`, `green`, `fuchsia` and `rose`, step 500 for `amber`, `lime`, `emerald`, `teal`, `cyan`, `sky` and `pink`, and step 400 for `yellow`. The text on it, `fg-on-accent`, is white, and `yellow-950` on yellow. On `orange`, `amber`, `lime`, `green`, `emerald`, `teal`, `cyan`, `sky` and `pink` white is under 4.5:1 (2:1 on lime to 3.6:1 on orange), an accepted exception, as on Apple's filled buttons; with more contrast the fill is darker and white passes. In light themes `fg-accent` is the first step of the brand ramp that reaches 4.5:1 on a white page and on the tints it sits on as text (its own `accent-subtle` under a selected tag or a primary Badge, and the status tints under a link in an Alert).
+`serupa-brand` comes with the package and makes a light and a dark theme from one color:
 
-**Bright fills under 3:1 on white.** In light themes the `amber`, `lime`, `emerald`, `teal`, `cyan`, `sky` and `yellow` fills are 1.5:1 to 2.8:1 on a white page, under the 3:1 a fill with no text on it needs (WCAG 1.4.11). They stay as they are, with no separate edge, as an accepted exception: a checked box or a Switch that's on still shows its state by its mark or its thumb's place.
-
-**Dark themes keep the light theme's fill.** The bright brands use the same step in both modes. The `blue`, `indigo`, `violet` and `purple` fills are lifted a touch in dark: the light theme's shade under the same white text, lightened as far as 3:1 on a raised dark card asks, and always a touch (0.02 of OKLCH lightness), as Apple's system colors are a touch brighter in dark: `blue-600` (#2563eb) becomes #2b6af2. So a primary button, a Switch that's on and a Progress bar are the same color in both modes, the way a danger button is `red-600` in both. Hover and held down are the fill at 88% and 76% opacity. Text can't do the same: `blue-600` on a dark card is 3.4:1, so `fg-accent` is step 400 in the dark themes (300 on `indigo`). `data-contrast="more"` steps each brand up within its own ramp, to 7:1; a dark theme's fill is then step 300 with its own 950 as the text on it.
-
-The neutral colors, the status colors and the chart colors don't follow the brand. A red theme's primary button and a danger button are both red; where the two meet, the danger one keeps its icon and its wording.
-
-**Brand and mode without JavaScript**: `data-brand` and `data-mode` work on their own, with no script. On `<html>`, or on any element:
-
-Blue is in `tokens.css`. Each other brand is its own file, `brands/<brand>.css`, loaded after `tokens.css`: a page loads only the brands it uses, about 0.6 KB gzipped each, and `brands/all.css` holds every one for a page where people switch brands.
-
-```html
-<link rel="stylesheet" href="node_modules/@diki-stwn/serupa-ds/brands/violet.css">   <!-- after tokens.css -->
-<html data-brand="violet" data-mode="auto">           <!-- follows the operating system from the first paint -->
-<section data-mode="dark">…</section>                 <!-- a dark section inside a light page -->
-<div data-brand="emerald">…</div>                     <!-- another brand for one part of the page -->
+```sh
+npx serupa-brand acme "#0f766e" -o src/acme-theme.css
 ```
 
-Each color that changes between themes is a `light-dark()` pair, and `data-mode` sets `color-scheme` (`auto` is `light dark`), so the light or dark value is chosen where the color is used. Server-rendered and React apps get dark mode with nothing to inject and no flash. With `base.css`, a section with its own `data-mode`, `data-brand` or `data-theme` also takes that theme's text color and its `bg` background, so its plain text switches with it (a class on the section still sets its background). When printing, a `data-mode` page or section prints its light colors, since printers drop backgrounds; a flat `*-dark` theme has no light values, so it prints with its backgrounds. A page with neither attribute stays light. An element with `data-theme` keeps that flat theme, so it still wins; inside such a page, give a section both `data-brand` and `data-mode` to switch it. Needs `light-dark()`: Chrome and Edge 123, Safari 17.5, Firefox 120. Older browsers lose the colors of a page or section themed only by `data-brand` and `data-mode`; one with `data-theme` (which `theme.js` sets on the page) keeps them, since the flat themes don't use `light-dark()`.
+A theme is its colors: corners are their own setting (`data-radius`), and motion its own tokens. Load the file after `tokens.css`, then set `data-theme="acme-light"` or `"acme-dark"`, or `data-brand="acme"` with `data-mode`. With theme.js, name the brand on the page too: `<html data-brands="acme" data-brand="acme" data-mode="auto">`.
 
-**More contrast**: `data-contrast="more"` gives 7:1 body text (muted text and placeholders included), stronger borders and field outlines, and a 3px focus ring instead of 2px, in every theme. Status text (`fg-success`, `fg-warning`, `fg-danger`, `fg-info`) reaches 7:1 too, on the page, on cards and on its own subtle fill, and the status icon colors step up with it. The brand color steps up within its own hue (step 700 to 900 in light themes, whichever reaches 7:1, and 300 in dark, so violet stays violet): links and secondary button labels reach 7:1 on the page and on the brand tint, so does the text on a primary fill, and the focus ring takes the same step as links. Subtle badge labels keep their normal 4.5:1 colors for now. It also applies on its own when the visitor's system asks for more contrast (`prefers-contrast: more`); a page can opt out with `data-contrast="normal"` on `<html>`.
+It makes the brand's eleven shades, 50 to 950, from the color's hue, with the color itself among them. Then each brand alias takes the shade that passes the same contrast as the shipped themes: white text on `accent` and `fg-accent` on the page at 4.5:1, the dark fill 3:1 on a raised card, the focus ring at 3:1, and 7:1 for more contrast. The color is `accent` when it passes. Everything else (neutrals, status colors, shadows, type) stays the system's own. A color no shade of which can pass says so, and makes no file.
 
-**Density**: `data-density="compact"` is for dashboards and data-heavy screens. It makes `md` controls 28px and `lg` 36px (from 32 and 44); `sm` stays 24px, the WCAG 2.2 minimum target. It also halves the padding of rows and tightens surfaces: table and list rows (`space-row`, 12px to 6px), small tables, data grid cells and sidebar items (`space-item`, 8px to 4px), cards (`space-card`, 20px to 12px), accordions and popovers (`space-content`, 16px to 12px), and dialogs, drawers and large cards (`space-surface`, 24px to 16px). Components read these tokens, so they need nothing else. `data-density="comfortable"` puts the defaults back for one section, such as a settings form inside a compact dashboard. Put it on `<html>` for a whole app, or on one region.
+### Older browsers and printing
 
-**Roundness**: `data-radius="sharp"` or `data-radius="round"` changes how round every corner is, on any brand, by pointing the radius roles at other steps (see [Corner radius](#corner-radius)). `data-radius="default"` puts the default corners back for one section, and `radius-pill` stays round in all three. A focus ring is an outline, which follows the corner it's drawn around.
-
-**Shadows**: `data-shadow="brand"` tints the box shadows (`shadow-2xs` to `shadow-2xl`): each one's black becomes a deep shade of the brand color, at the same opacity, so raised cards, menus and dialogs sit in the brand rather than in gray. The shade is worked out where the attribute is, so a section with its own `data-brand` needs its own `data-shadow="brand"` too. `data-shadow="neutral"` puts the black back for one section.
-
-**Fluid type**: `data-type-scale="fluid"` lets the heading sizes (`text-2xl` to `text-9xl`, and the `type-*` styles that use them, such as `type-display` and `type-title-1`) follow the width of the window: 70% of their size on a 320px phone, never under 20px, growing to their full size at 1280px and wider. Body sizes (`text-xl` and smaller) don't change. Each size is a `clamp()` with a `rem` part, so browser zoom still enlarges it. Zooming also narrows the window the sizes follow, so at 200% a heading is about 1.6 times its size and at 300% at least double, which meets WCAG 1.4.4 (body text doubles at 200% as usual). Their line heights follow at the same ratio, rounded up to the 4px grid, so a 21px heading on a phone sits on a 28px line rather than its desktop 36px. `data-type-scale="fixed"` puts the fixed sizes back for one section.
-
-**Automatic dark mode**: `theme.js` (standalone, no React, `dist/theme.js` in the package) sets `data-theme` for the page from a brand and a mode, follows the visitor's light/dark setting live when the mode is `auto`, and remembers a choice the visitor makes. Load it first in `<head>` so the page never flashes the wrong theme:
-
-```html
-<html data-brand="blue" data-mode="auto">   <!-- brand: blue, violet, emerald… any accent color; mode: auto | light | dark -->
-<script src="dist/theme.js"></script>
-```
-
-```js
-Serupa.theme.set({ mode: 'dark' });          // a theme switcher; remembered in this browser
-Serupa.theme.set({ brand: 'violet' });
-Serupa.theme.reset();                         // back to the page's data-brand / data-mode
-Serupa.theme.get();                           // { brand, mode, theme: 'violet-dark' }
-Serupa.theme.onChange(({ theme }) => { … });  // returns an unsubscribe function
-```
-
-After the first paint, where the browser has View Transitions, a switch crossfades the whole page in one View Transition (type `serupa-theme`, for `:active-view-transition-type(serupa-theme)`). Then the new `data-theme` is set, and `onChange` called, when the transition takes its "after" picture, a frame after `set()`; `set()` and `get()` return the new theme at once, so read it from them or from `onChange`, not from the attribute. Several switches in a row end on the last. With reduced motion, in a hidden tab, without View Transitions, and while the app runs a View Transition of its own (which a new one would cut short), a switch is at once.
+`data-brand` and `data-mode` need `light-dark()`: Chrome and Edge 123, Safari 17.5, Firefox 120. An older browser loses those colors; a page themed with `data-theme` keeps them, and `theme.js` sets that one. A `data-mode` page prints its light colors, since printers drop backgrounds.
 
 ## Alias tokens
 
-Alias tokens give a color a **job** instead of a hue. Each one points to a palette color rather than holding its own value, and that pointer can differ per theme: `accent` is `{blue-600}` in Blue Light and `{violet-600}`, a little lighter, in Violet Dark.
+An alias gives a color a job instead of a hue: `accent`, `fg-secondary`, `separator`. Each one points at a palette color, and a theme changes where it points. Build with aliases, and a screen follows every brand and mode by itself; a palette color such as `blue-600` stays the same in all of them.
 
-**Use aliases in your UI, the palette for the aliases.** Build screens with `accent`, `fg`, `separator`… and only reach for a palette color like `blue-600` directly when no alias fits; a palette color looks the same in every theme.
-
-Every name says its job: `bg-` for a surface, `fill` for a see-through fill laid over one, `fg-` for text and icons, `separator` for a divider, `border` for an edge. Then comes the variant (`raised`, `secondary`, `danger`). There are no state tokens: hover and held down are fill layers, a solid fill changes its opacity, and an edge steps up the ramp (`border-subtle`, `border`, `border-strong`). Use a token only for its job: an edge reads a `border` or `separator` (or a status color), never a text or fill one. The names from before 21.0.0 (`surface-raised`, `text-muted`, `control`) are gone; `npx serupa-migrate` renames them.
-
-`‹brand›` below is the theme's brand. Which step of its ramp `accent` is depends on the brand: see [The brand shade](#the-brand-shade).
+The name says the job: `bg-` for a surface, `fill` for a see-through fill over one, `fg-` for text and icons, `separator` and `border` for lines. There are no tokens for hover or pressed: those are fill layers over the item, so they add up on any surface.
 
 ### Backgrounds
 
@@ -180,7 +159,7 @@ Each status (`success`, `warning`, `danger`, `info`) has the same set. `danger` 
 | `danger-subtle` | `danger` at 8% | `danger` at 20% | The tint: Alert and badge backgrounds, the destructive secondary, outline and ghost buttons' hover. |
 | `fg-danger` | `red-700` | `red-300` | Status text and icons on `bg-raised`, `bg-sunken` and the tint (4.5:1+). Class `text-fg-danger`. |
 
-### Contrast, checked in every theme
+### Contrast
 
 - `fg-on-accent` on `accent`: 4.7:1 to 6.3:1 on `blue`, `red`, `indigo`, `violet`, `purple`, `fuchsia` and `rose`, and 9.5:1 on `yellow`. White on the other nine brands is the exception described in [The brand shade](#the-brand-shade): 2:1 on `lime` to 3.6:1 on `orange`. `fg-secondary` keeps 4.5:1 on every surface, `fg-tertiary` 3:1.
 - `fg-accent`, the focus ring, on `bg-raised`: 3:1 or more.
@@ -188,72 +167,11 @@ Each status (`success`, `warning`, `danger`, `info`) has the same set. `danger` 
 - **A deliberate exception: the form field border.** A field's resting edge (`border`) is translucent, `zinc-500` at 32% in light and 52% in dark, so it adapts to the surface it's on: 1.50:1 or more in light and 1.88:1 or more in dark, under the 3:1 WCAG 1.4.11 asks of a control's edge. It's a design choice for calmer forms. What still marks a field: its fill (`fill-quaternary`, white in light and a step above the surface in dark), its label, the darker edge on hover (`border-strong`), the focus ring at 3:1, and the danger edge when invalid at 3:1. More contrast (`data-contrast="more"`, or the system's own setting) brings back 3:1 with a stronger edge (`zinc-500` at 76% in light, 88% in dark). If your product must conform to 1.4.11 without that setting, set `--border` to `var(--zinc-500)` in both modes (4.83:1 on white, 3:1 or more on every dark surface). The checks hold the border to 1.3:1 on every surface so it never fades out entirely.
 - Dark themes fill with the light theme's `accent` under white text, a little lighter where 3:1 on a raised card asks it; brand text there is `fg-accent` (brand 400), since the fill's shade is 3.4:1 as text on a dark card.
 
-### Naming
-
-- `bg-`, `fill`, `fg-`, `separator`, `border`: the job. `bg-raised` and `fg` alone are the main surface and text.
-- `<job>-<variant>`: the same job, in a variant (`bg-raised`, `fill-secondary`, `fg-secondary`, `border`). `-subtle` is a light tint for backgrounds.
-- No state names: hover lays `fill-secondary` and held down `fill` over the item, or its own tint again over a tinted one. `fg-on-<fill>` is the text that goes **on top of** a fill (`fg-on-accent` on an `accent` button).
-
-### Adding an alias
-
-1. Name it after its job, not its color, job first (`fg-danger`, not `red-text`).
-2. Set its value to `{palette-token}`. The target must exist; an alias of a missing token, or of itself, is dropped.
-3. Check contrast: text aliases need 4.5:1 on the surface they sit on (3:1 for icons, borders and focus rings). The palette tokens' usage notes give the ratios.
-4. Only colors can be aliases: spacing, radius, shadow and type tokens hold their own values.
-
-### A theme from your brand color
-
-`serupa-brand` comes with the package and makes a light and a dark theme from one color:
-
-```sh
-npx serupa-brand acme "#0f766e" -o src/acme-theme.css
-```
-
-A theme is its colors: corners are their own setting (`data-radius`), and motion its own tokens. Load the file after `tokens.css`, then set `data-theme="acme-light"` or `"acme-dark"`, or `data-brand="acme"` with `data-mode`. With theme.js, name the brand on the page too: `<html data-brands="acme" data-brand="acme" data-mode="auto">`.
-
-It makes the brand's eleven shades, 50 to 950, from the color's hue, with the color itself among them. Then each brand alias takes the shade that passes the same contrast as the shipped themes: white text on `accent` and `fg-accent` on the page at 4.5:1, the dark fill 3:1 on a raised card, the focus ring at 3:1, and 7:1 for more contrast. The color is `accent` when it passes. Everything else (neutrals, status colors, shadows, type) stays the system's own. A color no shade of which can pass says so, and makes no file.
-
-### Adding a theme
-
-1. Pick a brand hue from the palette.
-2. Give each alias a target in the new theme: copy a Light or Dark column and swap the brand hue.
-3. Check `fg-on-accent` on `accent` (4.5:1), `fg-accent` on `bg-raised` (4.5:1) and the focus ring, `fg-accent`, on `bg-raised` (3:1). Step the brand one shade darker in light if one fails; `node tools/test/brand.mjs` says what the dark fills must be.
-4. Nothing else changes: palette, type, spacing, radius, shadows and components are shared.
-
 ## Typography
 
-The type scales and font families, named by role (`text-xl`, `font-semibold`, `tracking-tight`, `leading-relaxed`).
+Twelve roles cover the text in a product, from a page title to a caption. Each one sets the size, line height, weight and letter spacing together, so text with the same job looks the same everywhere.
 
-### Families
-
-| Token | Font | Use |
-| --- | --- | --- |
-| `font-sans` | Inter | Default for UI and body text. |
-| `font-heading` | Unset: headings use `font-sans` | Your own face for headings: the display and heading roles, Heading, and Dialog and Drawer titles read it. |
-| `font-serif` | Georgia | Editorial or long-form accents. |
-| `font-mono` | The system's monospace: SF Mono, Menlo, Consolas or Liberation Mono | Code, IDs, tabular figures. A bare `<kbd>` uses `font-sans`, like `<Kbd>`, except inside Prose, where it's monospace like `<code>`. |
-
-**Your own heading face.** Set `--font-heading` to the face, or faces, to try first: `:root { --font-heading: "Fraunces"; }`. Name faces only, not a generic family such as `serif`: the language's sans stack follows it, so a character the face doesn't have, such as Japanese or Arabic text, still finds its Noto font. Body text stays in `font-sans`.
-
-Fonts ship with the system in `fonts/` and are declared by `tokens.css`: Inter (upright and italic, variable 100–900). Icons are SVGs, not a font. Nothing loads from another server. Georgia, for `font-serif`, is pre-installed on most computers, and `font-mono` uses the system's own monospace.
-
-**Sizes**: each size carries its own line height. Both are tokens in the `fontSize` group (`var(--text-sm)`, `var(--text-sm--line-height)`) that the `text-*` classes and the components read. A `text-*` class sets only size and line height.
-
-**Type styles**: `type-xs` … `type-9xl` (generated into `tokens.css` from the Type scale) set the whole style at once: family, size, line height, weight and letter spacing. From `type-2xl` up they carry `tracking-tight`, and from `type-6xl` up `tracking-tighter`, so a large style reads as set as tightly as a Heading of that size. Use one for a block of plain text; combine `text-*`, `font-*` and `tracking-*` when you need to vary one property. The two sets never conflict, whatever order the stylesheets load in.
-
-| Class | Size | Line height |
-| --- | --- | --- |
-| `text-xs` | 12px | 16px |
-| `text-sm` | 14px | 20px |
-| `text-base` | 16px | 24px |
-| `text-lg` | 18px | 28px |
-| `text-xl` | 20px | 28px |
-| `text-2xl` | 24px | 32px |
-| `text-3xl` | 30px | 36px |
-| `text-4xl` | 36px | 40px |
-| `text-5xl` – `text-9xl` | 48, 60, 72, 96, 128px | 1 (as `leading-none`) |
-
-**Type roles**: styles named for what the text is for, built from the same sizes, weights and tracking. Prefer a role to a size style: it carries the weight and tracking the system uses for that job, so a page title set with a class matches a `<Heading level={1}>`.
+### Type roles
 
 | Class | Size / line height | Weight | Tracking | Use |
 | --- | --- | --- | --- | --- |
@@ -270,33 +188,122 @@ Fonts ship with the system in `fonts/` and are declared by `tokens.css`: Inter (
 | `type-overline` | 12px / 16px, uppercase | 600 | widest | An eyebrow above a title |
 | `type-code` | 14px / 20px, `font-mono` | 400 | normal | Inline code and code blocks |
 
-The ladder is 12, 14, 16, 18, 24, 30 and 36px, so no step jumps. Same-size pairs differ by weight on purpose, as Apple's Headline and Body do: `type-headline` and `type-body` at 14px, `type-title-4` and `type-body-large` at 16px. In reading text, headings above `type-body-large` use `type-title-3` or `type-title-2`, never `type-title-4`.
+- The sizes climb from 12 to 36px with no jump between them. Two roles of one size differ by weight: `type-headline` and `type-body` at 14px, `type-title-4` and `type-body-large` at 16px.
+- On an app screen, where the page title is already 30px, a section's `h2` is 18px: `<Heading level={2} size="lg">`. A long page, such as an article, keeps 24px.
+- Body text is 14px or larger, and nothing goes below 12px.
+- Each role is also a `font` value: `font: var(--text-type-label)`.
 
-**Section headings on app screens**: a page's own sections (a marketing page, a long document) take `type-title-2`, 24px. On an app screen, where the page title is already the 30px `h1` and its sections are forms, lists and panels, a section's `h2` is 18px: `<Heading level={2} size="lg">`, or `text-lg font-semibold` on a plain `h2`. Every pattern does this. The confirmation that replaces a form after it's sent ("Message sent") keeps 24px, since it's the screen's news.
+### Families
 
-Each role is also a `font` shorthand token (`var(--text-type-label)`) and a typography token in `design-tokens/`.
+| Token | Font | Use |
+| --- | --- | --- |
+| `font-sans` | Inter | Default for UI and body text. |
+| `font-heading` | Unset: headings use `font-sans` | Your own face for headings: the display and heading roles, Heading, and Dialog and Drawer titles read it. |
+| `font-serif` | Georgia | Editorial or long-form accents. |
+| `font-mono` | The system's monospace: SF Mono, Menlo, Consolas or Liberation Mono | Code, IDs, tabular figures. A bare `<kbd>` uses `font-sans`, like `<Kbd>`, except inside Prose, where it's monospace like `<code>`. |
 
-**Weights**: three defaults:
+**Your own heading face.** Set `--font-heading` to the face, or faces, to try first: `:root { --font-heading: "Fraunces"; }`. Name faces only, not a generic family such as `serif`: the language's sans stack follows it, so a character the face doesn't have, such as Japanese or Arabic text, still finds its Noto font. Body text stays in `font-sans`.
+
+The fonts ship with the package, so nothing loads from another server.
+
+### Weights
 
 | Token | Weight | Use |
 | --- | --- | --- |
-| `font-normal` | Regular (400) | Body text, long-form reading, inputs. |
-| `font-medium` | Medium (500) | Buttons, labels, tabs, table headers, emphasis inside body text. |
-| `font-semibold` | Semibold (600) | Headings and titles at every size. |
+| `font-normal` | 400 | Body text, inputs |
+| `font-medium` | 500 | Buttons, labels, tabs, table headers |
+| `font-semibold` | 600 | Headings and titles at every size |
 
-Reach for these first, and use only these in components. The other weights stay available for special cases such as marketing pages, display type or charts: `font-thin` (100), `font-extralight` (200), `font-light` (300), `font-bold` (700), `font-extrabold` (800) and `font-black` (900). The bundled Inter has every weight. If you load Inter from Google Fonts instead, ask for the full range (`family=Inter:wght@100..900`), or just `400;500;600` on pages that only use the defaults.
+The components use these three. The rest, 100 to 900, are there for display type and charts.
 
-**Tracking** `tracking-tighter` (-0.05em) to `tracking-widest` (0.1em); **leading** `leading-none` (1) to `leading-loose` (2), plus fixed `leading-3` to `leading-10` (12–40px).
+### Size styles
 
-Rules of thumb:
+For text with no role, a `text-*` class sets the size and line height, and a `type-*` class of the same size sets the weight and letter spacing too.
 
-- Body text: `text-base` in `font-sans`, `font-normal`; long-form reading: add `leading-relaxed`.
-- Headings: `font-semibold`, with `tracking-tight` from `text-2xl` up.
-- `text-5xl` and larger have a line height of 1: add `leading-tight` if a heading can wrap.
-- Don't go below `text-xs` (12px), and keep body text at `text-sm` or larger.
-- A hint or an error under a control is `text-xs` (12px), with a 14px icon centered on its first line, whatever the control's size: Field, FileUpload and InlineEdit draw it this way. `text-xs` is for details inside a compact part, such as a file's size in a list or the details and error inside an Attachment.
+| Class | Size | Line height |
+| --- | --- | --- |
+| `text-xs` | 12px | 16px |
+| `text-sm` | 14px | 20px |
+| `text-base` | 16px | 24px |
+| `text-lg` | 18px | 28px |
+| `text-xl` | 20px | 28px |
+| `text-2xl` | 24px | 32px |
+| `text-3xl` | 30px | 36px |
+| `text-4xl` | 36px | 40px |
+| `text-5xl` – `text-9xl` | 48, 60, 72, 96, 128px | 1 (as `leading-none`) |
 
-### Text utilities
+## Iconography
+
+Icons are **Material Symbols**, **Rounded** style, **Fill** on, weight 400, plus custom icons drawn to the same rules. Use no other icon set or style. Each icon is an inline SVG, so there's nothing to load and nothing flashes.
+
+Use the `Icon` component (`<Icon name="delete" />`) or pass a name to Button (`startIcon="add"`) or IconButton (`<IconButton icon="settings" label="Settings" />`). Every Material Symbol works by name; find one on the Foundations › Icons page of the docs, which searches all of them and copies the name. You can also pass an icon imported from `@diki-stwn/serupa-ds/icons` (`icon={RocketLaunch}`). Details are in the [Icon guidelines](../src/components/Icon/README.md).
+
+- **Sizes:** the `icon-size-*` tokens, `<Icon size="xs">` to `"xl"`: 14px (`sm` buttons, `text-xs`), 16px (`md` buttons, inline with `text-sm`), 20px (`lg` buttons, list rows, `text-base`), 24px (default, toolbars and navigation), 40px (empty states).
+- **Weight:** match the text beside the icon: weight 400 as drawn for regular and medium text, `weight="semibold"` or `weight="bold"` (the `icon-weight-*` tokens) next to semibold or bold text and headings.
+- **Color:** icons follow the text color. Use `fg`, `fg-secondary` or `fg-tertiary` for neutral icons and `fg-success`, `fg-warning`, `fg-danger` or `fg-info` for status.
+- **Meaning:** icons are decorative by default. Add an `aria-label` only when the icon carries meaning alone, and give icon-only buttons an `aria-label`.
+
+### One icon per meaning
+
+One icon for each meaning across the product, always `delete`, never `delete` in one place and `remove` in another. The components already use these, so an app that uses them too matches:
+
+| Meaning | Icon | Not |
+| --- | --- | --- |
+| Add, create | `add` | `add_circle`, `add_box` (except a large empty-state call to action) |
+| Edit | `edit` | `edit_note`, `create` |
+| Delete | `delete` | `delete_forever`, `remove`, `close` |
+| Close, dismiss, clear | `close` | `cancel`, `clear` |
+| Done, selected | `check` | `done` |
+| Search | `search` | `manage_search` |
+| Filter | `filter_list` | `filter_alt`, `tune` (keep `tune` for settings of a view) |
+| More actions on a row, an item or a card | `more_vert` | `more_horiz` |
+| More actions at the end of a bar (Toolbar, PageHeader) | `more_horiz` | `more_vert` |
+| Expand, open a list | `expand_more` | `keyboard_arrow_down`, `arrow_drop_down` |
+| Forward, next, drill in | `chevron_right` (`chevron_left` back), mirrored in right-to-left | `navigate_next`, `arrow_forward_ios` |
+| Opens elsewhere | `open_in_new` | `launch` |
+| Copy | `content_copy` | `file_copy` |
+| Download, upload | `download`, `upload` (`upload_file` in a drop zone) | `file_download`, `cloud_upload` |
+| Load again | `refresh` | `sync` (keep `sync` for syncing with another place) |
+| A date | `calendar_today` (`date_range` for a range) | `event` |
+| A calendar view | `calendar_month` | `calendar_today` |
+| A time, a schedule | `schedule` | `access_time` |
+| A person, an account | `person` | `account_circle` |
+| Settings | `settings` | `build`, `tune` |
+| A text document | `description` (`article` for a help or docs page) | `draft` |
+| Code | `code` | `draft` |
+| A file of another kind | `draft` | `insert_drive_file` |
+| A folder | `folder` (`folder_open` when open) | `topic` |
+| Error, warning, information, success | `error`, `warning`, `info`, `check_circle` | `report`, `warning_amber`, `info_outline`, `task_alt` |
+
+The one exception is inside a marker too small for its usual icon: Stepper's error step shows `priority_high` in its circle, because `error` is itself a circle.
+
+### Custom icons
+
+For what Material Symbols doesn't have, draw your own on the same 24×24 grid, in one color, and put the SVGs in `assets/Icons/` (`serupa-sparkle.svg`). `node tools/icons/build.mjs` cleans them and builds them into the components, so `<Icon name="serupa-sparkle" />` and `startIcon="serupa-sparkle"` work with the same sizes, colors and accessibility as Material Symbols. The build refuses anything unsafe or off-system with the reason. Drawing rules and details are in the [Icon guidelines](../src/components/Icon/README.md).
+
+## Illustration style
+
+Illustrations are **pixel drawings**: friendly, bright and shaded, built from square dots. They all follow the same rules, so a shirt, a face and an empty box look drawn by one hand.
+
+Use an illustration where a picture helps: an empty or failed page, a finished flow, a stand-in for a photo. Use an [icon](?path=/docs/foundations-icons-and-illustration--docs#iconography) for an action, a status or a place in the navigation. Don't put two illustrations side by side to decorate, and don't mix this style with flat, outlined or 3D art.
+
+**Accessibility.** The words beside a picture say what happened, so the picture is hidden from screen readers. When it says something the words don't, give it a name (`label`) or alternative text (`alt`). Never put words in a picture.
+
+### Drawing rules
+
+- **Dots:** every dot in a picture is the same size and sits on one grid. A moment is 80 by 60 dots, a face 32 by 32, a thing or a place about 100 across. Show a drawing at whole pixels a dot, as the Illustration component's sizes do.
+- **Light:** it comes from the top left. The highlight is there, and the shadow is at the bottom right.
+- **Shading:** five tones of one color, from outline to highlight, with a checkerboard where two meet. No gradients and no blur.
+- **Outline:** one dot wide, in the shape's own darkest tone. Never black.
+- **Shadow:** a checkerboard on the floor, a little to the right, so a thing stands on something.
+- **Color:** a drawing for a moment is made of the theme's accent, with white and small touches of red, yellow and green. Products, people and places keep their own natural colors on a light tint.
+- **Background:** a moment in a page has none. A drawing that opens a section or fills a card stands on a field: one bright brand color, with larger squares in lighter and darker tones of it gathered in two opposite corners. Give the drawing another color than its field.
+- **Faces:** simple and kind. Two dots for each eye, a short smile, a little pink on the cheeks. Skin and hair keep natural colors, and the shirt brings the bright one. No half-closed eyes, no teeth, no drawn lips.
+- **Subject:** one clear thing in a picture, large enough to read at its smallest size.
+
+**Drawing another.** The pictures are code, in `tools/pictures/`: `spots.mjs` (moments and principles), `faces.mjs`, `products.mjs` and `scenes.mjs`, on the drawing kit in `draw.mjs`, which does the tones, the checkerboards and the outlines. Add the drawing there, list it in `build.mjs`, and run `npm run pictures`.
+
+## Text
 
 Every typography property has classes in `bundle.css`. The values that form a scale are tokens in the `typography` group: weights, tracking, leading, font stretch, underline thickness and offset, and line clamp.
 
@@ -342,70 +349,6 @@ Text rules of thumb:
 - Every underline that says "this goes somewhere" is Link's: 1px, 2px under the text (`underline-offset-2`), at 40% of the text's color and full on hover, or shown on hover only where the place already says it's a link. A link-style Button, a breadcrumb and a title that's a link show it on hover only (`src/internal/underline.test.tsx`).
 - Links in body text: `underline underline-offset-2`. Uppercase labels: `uppercase tracking-wide text-xs font-medium`.
 
-## Iconography
-
-Icons are **Material Symbols**, **Rounded** style, **Fill** on, weight 400, plus custom icons drawn to the same rules. Use no other icon set or style. Each icon is an inline SVG, so there's nothing to load and nothing flashes.
-
-Use the `Icon` component (`<Icon name="delete" />`) or pass a name to Button (`startIcon="add"`) or IconButton (`<IconButton icon="settings" label="Settings" />`). Every Material Symbol works by name; find one on the Foundations › Icons page of the docs, which searches all of them and copies the name. You can also pass an icon imported from `@diki-stwn/serupa-ds/icons` (`icon={RocketLaunch}`). Details are in the [Icon guidelines](../src/components/Icon/README.md).
-
-- **Sizes:** the `icon-size-*` tokens, `<Icon size="xs">` to `"xl"`: 14px (`sm` buttons, `text-xs`), 16px (`md` buttons, inline with `text-sm`), 20px (`lg` buttons, list rows, `text-base`), 24px (default, toolbars and navigation), 40px (empty states).
-- **Weight:** match the text beside the icon: weight 400 as drawn for regular and medium text, `weight="semibold"` or `weight="bold"` (the `icon-weight-*` tokens) next to semibold or bold text and headings.
-- **Color:** icons follow the text color. Use `fg`, `fg-secondary` or `fg-tertiary` for neutral icons and `fg-success`, `fg-warning`, `fg-danger` or `fg-info` for status.
-- **Meaning:** icons are decorative by default. Add an `aria-label` only when the icon carries meaning alone, and give icon-only buttons an `aria-label`.
-- **Consistency:** one icon per meaning across the product (always `delete`, never `delete` in one place and `remove` in another). The components already use these, so an app that uses them too matches:
-
-  | Meaning | Icon | Not |
-  | --- | --- | --- |
-  | Add, create | `add` | `add_circle`, `add_box` (except a large empty-state call to action) |
-  | Edit | `edit` | `edit_note`, `create` |
-  | Delete | `delete` | `delete_forever`, `remove`, `close` |
-  | Close, dismiss, clear | `close` | `cancel`, `clear` |
-  | Done, selected | `check` | `done` |
-  | Search | `search` | `manage_search` |
-  | Filter | `filter_list` | `filter_alt`, `tune` (keep `tune` for settings of a view) |
-  | More actions on a row, an item or a card | `more_vert` | `more_horiz` |
-  | More actions at the end of a bar (Toolbar, PageHeader) | `more_horiz` | `more_vert` |
-  | Expand, open a list | `expand_more` | `keyboard_arrow_down`, `arrow_drop_down` |
-  | Forward, next, drill in | `chevron_right` (`chevron_left` back), mirrored in right-to-left | `navigate_next`, `arrow_forward_ios` |
-  | Opens elsewhere | `open_in_new` | `launch` |
-  | Copy | `content_copy` | `file_copy` |
-  | Download, upload | `download`, `upload` (`upload_file` in a drop zone) | `file_download`, `cloud_upload` |
-  | Load again | `refresh` | `sync` (keep `sync` for syncing with another place) |
-  | A date | `calendar_today` (`date_range` for a range) | `event` |
-  | A calendar view | `calendar_month` | `calendar_today` |
-  | A time, a schedule | `schedule` | `access_time` |
-  | A person, an account | `person` | `account_circle` |
-  | Settings | `settings` | `build`, `tune` |
-  | A text document | `description` (`article` for a help or docs page) | `draft` |
-  | Code | `code` | `draft` |
-  | A file of another kind | `draft` | `insert_drive_file` |
-  | A folder | `folder` (`folder_open` when open) | `topic` |
-  | Error, warning, information, success | `error`, `warning`, `info`, `check_circle` | `report`, `warning_amber`, `info_outline`, `task_alt` |
-
-  The one exception is inside a marker too small for its usual icon: Stepper's error step shows `priority_high` in its circle, because `error` is itself a circle.
-
-**Custom icons.** For what Material Symbols doesn't have, draw your own on the same 24×24 grid, in one color, and put the SVGs in `assets/Icons/` (`serupa-sparkle.svg`). `node tools/icons/build.mjs` cleans them and builds them into the components, so `<Icon name="serupa-sparkle" />` and `startIcon="serupa-sparkle"` work with the same sizes, colors and accessibility as Material Symbols. The build refuses anything unsafe or off-system with the reason. Drawing rules and details are in the [Icon guidelines](../src/components/Icon/README.md).
-
-## Illustration style
-
-Illustrations are **pixel drawings**: friendly, bright and shaded, built from square dots. They all follow the same rules, so a shirt, a face and an empty box look drawn by one hand.
-
-- **Dots:** every dot in a picture is the same size and sits on one grid. A moment is 80 by 60 dots, a face 32 by 32, a thing or a place about 100 across. Show a drawing at whole pixels a dot, as the Illustration component's sizes do.
-- **Light:** it comes from the top left. The highlight is there, and the shadow is at the bottom right.
-- **Shading:** five tones of one color, from outline to highlight, with a checkerboard where two meet. No gradients and no blur.
-- **Outline:** one dot wide, in the shape's own darkest tone. Never black.
-- **Shadow:** a checkerboard on the floor, a little to the right, so a thing stands on something.
-- **Color:** a drawing for a moment is made of the theme's accent, with white and small touches of red, yellow and green. Products, people and places keep their own natural colors on a light tint.
-- **Background:** a moment in a page has none. A drawing that opens a section or fills a card stands on a field: one bright brand color, with larger squares in lighter and darker tones of it gathered in two opposite corners. Give the drawing another color than its field.
-- **Faces:** simple and kind. Two dots for each eye, a short smile, a little pink on the cheeks. Skin and hair keep natural colors, and the shirt brings the bright one. No half-closed eyes, no teeth, no drawn lips.
-- **Subject:** one clear thing in a picture, large enough to read at its smallest size.
-
-Use an illustration where a picture helps: an empty or failed page, a finished flow, a stand-in for a photo. Use an [icon](?path=/docs/foundations-icons--docs) for an action, a status or a place in the navigation. Don't put two illustrations side by side to decorate, and don't mix this style with flat, outlined or 3D art.
-
-**Accessibility.** The words beside a picture say what happened, so the picture is hidden from screen readers. When it says something the words don't, give it a name (`label`) or alternative text (`alt`). Never put words in a picture.
-
-**Drawing another.** The pictures are code, in `tools/pictures/`: `spots.mjs` (moments and principles), `faces.mjs`, `products.mjs` and `scenes.mjs`, on the drawing kit in `draw.mjs`, which does the tones, the checkerboards and the outlines. Add the drawing there, list it in `build.mjs`, and run `npm run pictures`.
-
 ## Backgrounds
 
 Background utilities, as classes in `bundle.css`. Backgrounds have no scale of their own: the colors are the role tokens, so there are no new tokens.
@@ -439,11 +382,22 @@ The spacing scale, named `spacing-<step>`: 1 step = 4px (`spacing-4` = 16px = `p
 - Stay on the scale: `1` (4px), `2` (8px), `3` (12px), `4` (16px), `6` (24px), `8` (32px), `12` (48px) and `16` (64px) cover most layouts.
 - Spacing inside a group should be smaller than the spacing between groups.
 
-**Roles.** Ten steps have names for what they space, for layouts and your own components: `space-inline` (4px, an icon and its label), `space-related` (8px, the parts of one control, or items that belong together such as a label and its input), `space-content` (16px, the default padding and gap), `space-card` (20px, a card's padding), `space-row` (12px, the block padding of a table or list row), `space-item` (8px, the block padding of a denser row: a small table's, a data grid's cell, a sidebar item), `space-surface` (24px, the padding of a dialog, a drawer or a large card), `space-section` (32px, between the sections of a long-form page), `space-page` (24px, an app screen's page header, sections and cards) and `space-band` (64px, a long-form or marketing page's bands and its page header). The last three are the page rhythms in [Spacing rhythm](#spacing-rhythm).
+Ten steps have a name for what they space. Setting one on `:root`, or on part of a page, changes everything that reads it, and compact density does exactly that.
 
-Dialog, Drawer and Card `padding="lg"` read `space-surface` for their padding; Popover, HoverCard, Tour and Accordion read `space-content`; Card reads `space-card`; Table and List rows read `space-row`; and small tables, DataGrid cells and Sidebar items read `space-item`. So setting a role on `:root` (or on a part of the page) makes them denser or roomier with it, and the compact density does exactly that. A component's own token still wins: `--dialog-padding` changes only dialogs. `space-inline`, `space-related`, `space-section`, `space-page` and `space-band` are names for your own layouts; no component reads them yet.
+| Role | Default | Spaces |
+| --- | --- | --- |
+| `space-inline` | 4px | An icon and its label |
+| `space-related` | 8px | The parts of one control, a label and its input |
+| `space-item` | 8px | A dense row: a small table, a data grid, a sidebar item |
+| `space-row` | 12px | A table or list row |
+| `space-content` | 16px | The default padding and gap: popovers, accordions |
+| `space-card` | 20px | A card's padding |
+| `space-surface` | 24px | Dialogs, drawers and large cards |
+| `space-page` | 24px | The header, sections and cards of an app screen |
+| `space-section` | 32px | The sections of a long page |
+| `space-band` | 64px | The bands of a marketing page |
 
-### Padding and margin
+## Padding and margin
 
 Every spacing step works as padding and margin, as classes in `bundle.css`.
 
@@ -466,9 +420,42 @@ Rules of thumb:
 - Prefer the logical classes (`ps-`, `pe-`, `ms-`, `me-`) in components, so they work in right-to-left languages.
 - Center page content with `mx-auto` plus a max width.
 
+## Control sizes
+
+Every one-line control comes in `sm`, `md` (the default) and `lg`, and at each size they share one height, corner radius and text size. A Button beside an Input or a Select lines up with no adjusting.
+
+| Size | Height | In compact density | For |
+| --- | --- | --- | --- |
+| `sm` | 24px | 24px | Dense tools. The smallest target WCAG 2.2 AA allows |
+| `md` | 32px | 28px | Most screens |
+| `lg` | 44px | 36px | Touch screens and sign-in forms |
+
+`<SerupaProvider size="lg">` sets the size for a whole app or section, and a control's own `size` still wins. For markup of your own, use `h-control-md`, `min-h-control-md` or `size-control-md`.
+
 ## Corner radius
 
-The corner radius scale. `rounded-sm` is 4px; the 2px step is `rounded-xs`. The components take their corners from the roles below, not from these steps; the last column is where each step is used.
+A corner is named for what it belongs to, so changing five tokens reshapes the whole system. A part inside another is less round than its parent.
+
+| Role | Step | What it rounds |
+| --- | --- | --- |
+| `radius-inner` | `rounded-sm` (4px) | A small part inside or beside a control: a checkbox, a key, a clear or stepper button, a segmented control's indicator, the focus ring of a link in text, inline code |
+| `radius-control` | `rounded-md` (6px) | Buttons, inputs, selects, tabs, badges, tooltips, and the items of a menu, list box, sidebar or tree |
+| `radius-surface` | `rounded-lg` (8px) | Alerts, tables, lists, accordions, drop zones, and the floating surfaces: menus, popovers, list boxes, toasts |
+| `radius-container` | `rounded-xl` (12px) | Cards, dialogs, drawers and carousels |
+| `radius-pill` | `rounded-full` | Tracks and thumbs, steps, round buttons and swatches |
+
+`data-radius` changes the first four together, in every theme:
+
+| Role | `sharp` | Default | `round` |
+| --- | --- | --- | --- |
+| `radius-inner` | 2px | 4px | 6px |
+| `radius-control` | 2px | 6px | 12px |
+| `radius-surface` | 4px | 8px | 16px |
+| `radius-container` | 4px | 12px | 24px |
+
+### Radius steps
+
+The `rounded-*` classes, for surfaces of your own.
 
 | Token | Value | Use |
 | --- | --- | --- |
@@ -482,29 +469,6 @@ The corner radius scale. `rounded-sm` is 4px; the 2px step is `rounded-xs`. The 
 | `rounded-3xl` | 24px | Hero blocks |
 | `rounded-4xl` | 32px | Very large surfaces |
 | `rounded-full` | 9999px | Pills, avatars |
-
-A container nested inside another should have a smaller radius than its parent.
-
-**Roles.** The components don't name a step of the scale: they name what the corner belongs to. Use the roles for your own components too, so a brand that wants softer or sharper corners changes five tokens and every component follows.
-
-| Role | Step | What it rounds |
-| --- | --- | --- |
-| `radius-inner` | `rounded-sm` (4px) | A small part inside or beside a control: a checkbox, a key, a clear or stepper button, a segmented control's indicator, the focus ring of a link in text, inline code |
-| `radius-control` | `rounded-md` (6px) | Buttons, inputs, selects, tabs, badges, tooltips, and the items of a menu, list box, sidebar or tree |
-| `radius-surface` | `rounded-lg` (8px) | Alerts, tables, lists, accordions, drop zones, and the floating surfaces: menus, popovers, list boxes, toasts |
-| `radius-container` | `rounded-xl` (12px) | Cards, dialogs, drawers and carousels |
-| `radius-pill` | `rounded-full` | Tracks and thumbs, steps, round buttons and swatches |
-
-**Roundness.** `data-radius` on the page or a section reshapes the four roles at once, in every theme:
-
-| Role | `sharp` | Default | `round` |
-| --- | --- | --- | --- |
-| `radius-inner` | 2px | 4px | 6px |
-| `radius-control` | 2px | 6px | 12px |
-| `radius-surface` | 4px | 8px | 16px |
-| `radius-container` | 4px | 12px | 24px |
-
-Each component's own radius token (`--button-radius`, `--menu-radius`…) defaults to its role, so one component can still be set apart. The `serupa/radius-through-role` Stylelint rule holds the components to this: a corner that names `rounded-sm` up to `rounded-4xl` fails lint. `rounded-none`, `rounded-xs` (the hairline curve of a text mark, such as Highlight) and `rounded-full` pass.
 
 ## Borders and outlines
 
@@ -574,7 +538,7 @@ The levels are numbered from the page (0) and named for their surface token: sun
 - Keep to one lifted card per region. A card inside a card stays at level 1; give the inner one `filled` or no border instead of a second shadow.
 - Elevation means "this is above the page", not "this is important". Use color and type for emphasis.
 
-**Roles.** The components take their shadow from a role named for the level, not from a step of the shadow scale: `elevation-rest` (level 1, `shadow-xs`), `elevation-raised` (level 2 and the tooltip, `shadow-md`), `elevation-overlay` (level 3, `shadow-lg`) and `elevation-modal` (level 4, `shadow-xl`). The light is above the page, so a shadow falls toward what the surface sits over: `elevation-modal-up` for a panel against the bottom edge (a bottom sheet), and `elevation-modal-left` and `elevation-modal-right` for one against the right or left edge, cast toward the page. Drawer picks the one for its side. `elevation-part` (`shadow-sm`) lifts a part over the control it sits on: a slider thumb, a segmented control's indicator, carousel arrows, a table head once rows scroll under it. Give your own surfaces the same roles. They follow `data-shadow="brand"` like the shadows they name, in a section as well as on the page.
+**Roles.** A shadow is named for its level, not its size: `elevation-rest`, `elevation-raised`, `elevation-overlay` and `elevation-modal`, and `elevation-part` for a part over its control, such as a slider's thumb. A drawer's shadow falls toward the page, whichever edge it sits on.
 
 ### Light and dark
 
@@ -585,7 +549,7 @@ In forced-colors mode, backgrounds and shadows are replaced, so only the edge su
 ### Layers and z-index
 
 - The floating components (Menu, Popover, Tooltip, the Combobox, DatePicker, DateRangePicker and TimePicker lists) and the modal ones (Dialog, Drawer) open in the browser's **top layer** (`popover` and `showModal()`). The top layer is above every z-index on the page, so they can't be hidden by a parent's `overflow: hidden` or a high z-index, and you never need to raise them. Toasts move into an open Dialog or Drawer so they stay visible and clickable there.
-- Your own fixed and sticky elements use the named layers (`z-sticky`, `z-dropdown`, `z-overlay`, `z-modal`, `z-popover`, `z-toast`, `z-tooltip`, listed in [Layout](#layout) under Utility classes), so they stack in the same order as the components.
+- Your own fixed and sticky elements use the named layers (`z-sticky`, `z-dropdown`, `z-overlay`, `z-modal`, `z-popover`, `z-toast`, `z-tooltip`, listed in [Layout](#layout)), so they stack in the same order as the components.
 - Use the numbered steps (`z-10`, `z-20`) only inside one component, such as a badge over an avatar. Wrap that component in `isolate` so its z-indexes can't compete with the page's.
 - A new stacking context traps z-index: `transform`, `filter`, `opacity` below 1, `isolation: isolate` and `position: sticky` with a z-index all create one. If something won't come to the front, look for one of these on an ancestor before raising a number.
 
@@ -648,7 +612,7 @@ Rules of thumb:
 
 ## Page layout
 
-How to lay out a page: the breakpoints it adapts at, the containers that hold its content, and the spacing between its parts. The tokens and classes are in Layout under Utility classes; this is how to use them together.
+How to lay out a page: the breakpoints it adapts at, the containers that hold its content, and the spacing between its parts.
 
 ### Breakpoints
 
@@ -675,7 +639,7 @@ Give an app's main places the navigation that fits the window, and keep the same
 | --- | --- | --- |
 | Below `md` (under 768px) | BottomNav for three to five places, or Navbar's menu button for more | A thumb reaches the bottom of a phone, and the page keeps its whole width |
 | `md` to `lg` (768 to 1023px) | Sidebar with `collapsed`: a 64px icon rail | A tablet or a narrow window has room for icons, not for a column of names |
-| From `lg` (1024px) | The full Sidebar | The names fit, so people read where to go instead of recognising icons |
+| From `lg` (1024px) | The full Sidebar | The names fit, so people read where to go instead of recognizing icons |
 
 - Switch on the window's width, not the device: a narrow desktop window gets the rail too. BottomNav hides from `md` by itself (`hideFrom`); collapse the Sidebar below `lg` and hide it below `md`.
 - Let people still collapse the full Sidebar by hand, and keep their choice.
@@ -879,29 +843,20 @@ Rules of thumb:
 - Give flex and grid children that hold text `min-w-0`, so long words wrap instead of overflowing.
 - Pick `wrap-break-word` for text that sits in a table cell, a button or a row beside other text. `wrap-anywhere` lets the box shrink below its longest word, so there it breaks words mid-word ("Downlo/ad") while there is still room. Keep `wrap-anywhere` for a box that must fit a narrow column whatever it holds, such as a card with a long URL in a flex row: both break a word too long for a line of its own.
 
-
-**Control heights**: every control at one size is the same height, so buttons, inputs and selects line up in a row. Components read these tokens; in your own markup use `h-control-sm`, `min-h-control-md` or `size-control-lg` (a square, for icon buttons).
-
-| Token | Value | Use |
-| --- | --- | --- |
-| `control-height-sm` | 1.5rem (24px) | Small controls; the WCAG 2.2 AA minimum target |
-| `control-height-md` | 2rem (32px) | Default buttons, inputs and selects |
-| `control-height-lg` | 2.75rem (44px) | Large controls; the comfortable touch target (WCAG 2.5.5) |
-
 ## Motion
 
-Motion explains a change: where a menu came from, that a press registered, that something is still loading. It never decorates and never makes anyone wait. Most of it takes 100–300ms.
+Motion explains a change: where a menu came from, that a press registered, that something is still loading. It doesn't decorate, and nobody should have to wait for it. Most of it takes 100 to 300ms.
 
-**Should it animate?** Ask before choosing a duration. Motion earns its place by doing one of these, and only these:
+### Should it move?
 
-- **Shows where something came from or went**: a menu growing from its button, a drawer sliding from its edge, a row gliding to its new place.
-- **Confirms the hand was felt**: a press darkening the control's fill, a switch thumb stretching and travelling, a check popping in.
-- **Shows that something is still happening**: a spinner, a placeholder's pulse, an indeterminate bar.
-- **Joins two states that would otherwise jump**: a panel opening, an indicator sliding between segments, a fill arriving at its value.
+Something moves only when it does one of these:
 
-**A color that flips is instant.** When something turns on or off (a toggle button, a checkbox, a tag, a day in a calendar, a picked row), its colors change in the same frame, as the answer to the press. Fading them makes the control feel late, and passes through a muddy color that belongs to neither state. Two things still move: a part that travels, such as Switch's thumb and the SegmentedControl's selection, takes its short glide, with the track's color going along with it; and the tint under the pointer fades in and out at `motion-hover`, since it follows the hand and doesn't answer a press. In CSS, transition only the hover's own strength (a registered `--srp-hover` from 0 to 1, mixed into the background), never `background-color` on the control itself, or a click under the pointer fades from the hover color. `src/internal/instantFlips.test.tsx` checks it.
+- Shows where a thing came from or went: a menu growing from its button, a drawer sliding from its edge.
+- Confirms a press: a switch's thumb traveling, a check popping in.
+- Shows that something is still happening: a spinner, a placeholder's pulse.
+- Joins two states that would otherwise jump: a panel opening, an indicator sliding between tabs.
 
-If none fits, it doesn't move. How often someone sees it decides how much it may move:
+How often people see it decides how much it may move:
 
 | How often | Examples | Motion |
 | --- | --- | --- |
@@ -910,25 +865,20 @@ If none fits, it doesn't move. How often someone sees it decides how much it may
 | Now and then | A dialog, a drawer, a toast, a page's first list of results | The `-md` and `-lg` roles; a stagger is allowed here. |
 | Rarely | A first-run hint, a task finished, an upload done | The one place for `ease-celebrate`. |
 
-**Budget.** At most two or three things move at once on a screen, and only one of them is the one the eye should follow. A screen where a chart draws in, numbers change, a toast rises and a list staggers in all at the same moment says nothing, because nothing stands out. When a change sets off several, keep the one that explains what happened (the row that moved, the total that changed) and let the rest change at once. A loop (a spinner, a placeholder's pulse) counts toward the budget for as long as it runs, so a page of skeletons pulses as one group, never each card on its own beat. Check a full screen, not one component: open the Dashboard and Notifications patterns, do the most common action, and count what moves.
+### Rules
 
-**Direction.** Where something moves tells people where it came from, so pick the direction to match. A surface tied to a control grows from that control: a menu from its button, a popover from its trigger, a tooltip from what it describes. A surface that belongs to the whole app has a fixed place and arrives the same way each time, wherever it was opened from: toasts from their corner, a command palette from the top, a drawer from its edge. Moving forward (the next step, a page deeper) slides one way and going back slides the other, mirrored in right-to-left pages. An exit runs the entrance backwards, shorter and fading as it goes. It may also vanish at once: a tooltip, a hover card or a menu closed by a choice can go in the same frame, since no one watches them leave.
+- **One thing to follow.** At most two or three things move at once, and one of them explains what happened. The rest change in place.
+- **A choice is instant.** A checkbox, a toggle or a picked row changes color in the same frame. Only a part that travels, such as a switch's thumb, takes its short glide.
+- **Keys don't wait.** Focus and selection jump when an arrow key moves them. A menu opened or closed from the keyboard is there, or gone, in the same frame.
+- **Direction means something.** A menu grows from its button and a drawer comes from its edge. Forward slides one way and back the other, mirrored in right-to-left pages.
+- **Leaving is faster.** An exit takes about two thirds of its enter.
+- **Reduced motion is complete.** What slides or scales becomes a fade, or nothing, and spinners breathe instead of turning. `data-motion="reduce"` does the same for an app's own setting.
 
-**Keyboard.** An action someone repeats from the keyboard (arrow keys through a list, a calendar or a tab list; Tab through a form; a shortcut) should answer at once: focus and selection move in the same frame, with no slide or fade to wait for. What a key opens or closes answers at once too: a menu, popover, combobox list or date or time picker opened by Enter, Space or an arrow is there in the first frame, and one closed by Escape is gone in the same frame. A pointer or a tap keeps the enter and the exit, because there the motion shows where the surface came from. The same goes for the Tabs line or fill and the SegmentedControl selection: picked by an arrow they jump, and clicked they slide. Each reads the last input through `src/internal/lastInput.ts` (the layers through `useExit`) and puts `data-instant` on itself, and its CSS leaves out the starting style and the exit transition under it.
+Some popular effects are left out on purpose: menu items arriving one by one, cards that lift or tilt under the pointer, buttons that follow it, text that shimmers, and pages that fade in on every visit. They are seen many times a day, and they slow people down.
 
-**Turned down.** Examples of motion this system says no to, and why: a menu's items arriving one by one (people open menus all day, and the last item would be late every time); a hover lift on every card in a grid (the page shimmers as the pointer crosses it); a dialog that bounces as it opens (overshoot is for small things); a toast that wobbles (it would be the tenth one today); a delay before a dropdown opens on click (it reads as lag); a page fading in on every navigation (it slows what people do most). Effects popular in motion libraries, turned down for the same reasons: a button pulled toward the pointer, a card tilting under it, a custom cursor or a spotlight following it (pointer only: nothing for the keyboard or touch, and the target moves while someone aims at it); a highlight gliding behind each item as the pointer crosses a menu or list (seen hundreds of times a day; Tabs and SegmentedControl glide only when clicked); icons that grow as the pointer nears them, as in a dock (the one being aimed at moves); glows and light trails running round a border, and text that scrambles, waves or shimmers in place (decoration that pulls the eye and slows reading; Loader's text shine is a loading state, not decoration); and a row of logos or quotes scrolling without end (it moves for more than five seconds, so WCAG 2.2.2 asks for a pause, and people can't read what keeps leaving).
+### Motion roles
 
-**Reviewing motion.** A note on a pull request's motion says what it does now, what it should do, and which rule says so, so the change can be checked against the rule rather than a taste:
-
-| Before | After | Why |
-| --- | --- | --- |
-| Menu items arrive one by one over 250ms | They appear with the menu | Opened many times a session: no stagger |
-| The panel closes over `motion-enter-md` | It closes over `motion-exit-md` | An exit takes about two thirds of its enter |
-| ArrowDown slides the highlight to the next option | The highlight moves in the same frame | A key repeated from the keyboard answers at once |
-
-Transition and animation tokens are in one `transitions` group (`var(--duration-150)`, `var(--ease-enter)`, `var(--animate-spin)`), with matching utility classes in `bundle.css` (`.transition`, `.duration-200`, `.ease-enter`, `.animate-pulse`). Components use the **roles**. A duration role names what is moving rather than how long it takes, and points at a step of the scale, so one change to a role moves every component that uses it. Easing has no scale behind it: the easing roles are the only curves, each named for what it moves.
-
-### Roles
+Components use roles, not numbers. A role names what is moving and points at a step of the scale, so changing it once moves everything that uses it.
 
 | Role | Today | What moves |
 | --- | --- | --- |
@@ -941,7 +891,7 @@ Transition and animation tokens are in one `transitions` group (`var(--duration-
 | `motion-exit-sm` / `-md` / `-lg` | `duration-100` / `150` / `200` | The same surfaces leaving. |
 | `motion-change-sm` | `duration-150` | A small part changing in place: a chevron turning, a slider thumb growing, a row gliding to its place. |
 | `motion-change-md` | `duration-200` | A panel opening or collapsing in place, an indicator sliding: Accordion, Sidebar, SegmentedControl, Tabs. |
-| `motion-change-lg` | `duration-300` | Something travelling far: a progress or meter fill moving to its value, a carousel slide. |
+| `motion-change-lg` | `duration-300` | Something traveling far: a progress or meter fill moving to its value, a carousel slide. |
 | `motion-loop-spinner` | `duration-700` | One turn of a spinner, the one spinner speed: Loader's ring (and so Button, Badge and SearchInput), Switch and the circular Progress while they load. Under reduced motion they stand still and breathe over twice this. |
 | `motion-loop-placeholder` | `duration-1000` | One pass of a loading placeholder's pulse (Image while it loads). |
 | `motion-loop-blink` | `duration-1000` | One blink of a text caret (PinInput). |
@@ -958,11 +908,34 @@ Transition and animation tokens are in one `transitions` group (`var(--duration-
 | `ease-fling` | `cubic-bezier(0.33, 1, 0.68, 1)` | Something the hand let go of mid-motion carrying on to rest at the hand's speed: a drawer or carousel slide flicked. |
 | `ease-celebrate` | a spring, damping 0.3 | A small, rare moment worth celebrating: a success check landing, a count bumping, an item snapping into its slot after a drag. Wobbles, then settles. |
 
-`tools/test/motion-tokens.mjs` fails component CSS that writes its own duration, delay or easing (a `250ms`, a `cubic-bezier()`) instead of a token, and component CSS that takes the duration scale itself (`var(--duration-150)`) instead of a role; `duration-0` and `ease-linear` are allowed, and what hasn't moved to a role yet is listed in the check. It also checks that each duration role names a step of the scale, that the easing tokens are only the roles, and that every exit is shorter than its enter. In an app, `@diki-stwn/serupa-ds/stylelint`'s `serupa/no-raw-motion` does the same for your own CSS: it flags a `0.3s ease` or a `cubic-bezier()` in `transition` and `animation`, and `transition: all`, and names the role to use (see Getting started).
+### Easing
 
-**What to animate.** Move things with `opacity`, `translate`, `scale` and `rotate`: the browser runs them on the compositor, off the main thread, so they stay smooth while the page is busy. A small `filter: blur()` (`blur-xs`) is fine for a short swap. Don't animate `width`, `height`, `inset`, `margin` or `padding`: each frame lays out the page again, and what's around it moves too. Grow a panel with `grid-template-rows` from `0fr` to `1fr`, or clip it, as Accordion does. Don't loop `background-position`, `mask-position` or `box-shadow` (a shimmer, a glow): they repaint every frame; paint the gradient once and slide it with `translate` instead. Name the properties that move (`transition: opacity …, translate …`), never `all`, which also animates whatever else happens to change, a theme switch included.
+- Enter with `ease-enter`, leave with `ease-exit`, change in place with `ease-move` and arrive at a value with `ease-settle`. Loops turn at a constant speed, `ease-linear`.
+- **Exits ease out too.** People look at a surface the moment they close it, so most of it goes in the first frames.
+- **Overshoot is for small things.** `ease-pop` suits a check or a count, never a dialog. `ease-celebrate` wobbles, so keep it for a rare, good moment.
+- **Springs need time.** `ease-spring` and `ease-celebrate` settle within the duration you give them, so give about twice the motion they answer.
+- **A swipe keeps its speed.** A drawer or a slide let go mid-swipe carries on at the hand's speed with `ease-fling`.
 
-**Waits.** Some waits live in JavaScript, because CSS can't express them: how long before a spinner shows, or how long a tooltip waits for the pointer to rest. They are named once in `src/internal/timing.ts`, so two that must agree can't drift apart. For example, Button's busy wait is Loader's default delay. The `serupa/no-literal-delay` lint rule fails a number written into a `setTimeout` or `setInterval` in a component.
+### Building it
+
+- Move things with `opacity`, `translate`, `scale` and `rotate`, which stay smooth while the page is busy. Avoid animating sizes and margins; to open a panel, grow `grid-template-rows` from `0fr` to `1fr`.
+- Name the properties that move, never `transition: all`.
+- Use transitions for opening and closing, not keyframes: a transition turns around when it's interrupted.
+- Stagger only a group seen now and then, such as a first list of results: 50ms apart, 300ms at most. The `stagger` class on the parent does it.
+- A script's own motion, such as a smooth scroll, doesn't follow reduced motion by itself. Check `useReducedMotion()` first ([Hooks and helpers](?path=/docs/guides-hooks-and-helpers--docs)).
+
+### Layout changes
+
+When things move to a new place (a list reordered or filtered, a card expanded, a grid switched to a list), let them glide there instead of jumping: run the change inside `withViewTransition(() => …)` and mark what should travel with `view-transition-name`, or the `view-transition-match` class, which names each element after itself. The browser does the measuring (FLIP), off the main thread, over `motion-change-md` with `ease-move` (set for every View Transition in `base.css`). Under reduced motion nothing travels; the old and new states crossfade. Where View Transitions are missing the change just happens. `view-transition-none` keeps an element out of it.
+
+Two kinds of layout change get a direction:
+
+- **Open in place.** When a list item opens into its own view (a message, an order, a file), give the item's title and the new view's heading the same `view-transition-name`, only while that item is the open one, so the title is seen to travel to its place and back again on close. Return focus to the item on close. The ListDetail pattern does this on a phone.
+- **Steps.** When a flow moves between steps (an import, a checkout, a setup wizard), give the panel that changes a `view-transition-name` and `view-transition-class: step`, and run the change with `withViewTransition(update, { types: ['forward'] })`, or `['back']` for Back. The next step comes in from the end and the one before from the start, mirrored right to left, over `motion-enter-md` and `motion-exit-md` (the rules are in `base.css`). Starting over goes forward: it is a new run, not a return. The DataImport pattern does this.
+
+### Waits
+
+How long a component waits before it reacts. They are named once, in `src/internal/timing.ts`, so two that must agree can't drift apart.
 
 | Wait | Value | What it's for |
 |---|---|---|
@@ -984,41 +957,7 @@ Transition and animation tokens are in one `transitions` group (`var(--duration-
 | `repeatQuiet` | 1000ms | The same toast again within this long is a repeat, not a new toast. |
 | `relativeTick` | 15s | How often RelativeTime refreshes. |
 
-### Timing
-
-- Bigger surfaces take longer, because they travel further: a tooltip enters in 150ms, a dialog in 200ms, a drawer in 300ms.
-- An exit takes about two thirds of its enter. What was closed should get out of the way, and nobody waits to watch it go.
-- Feedback for an action (a press, a toggle, a check) starts within a frame and takes 100ms or less, so the control feels like it answered the hand.
-- Nothing over 300ms answers a click. `duration-500` and longer are for loops and large page-level changes only.
-
-**Easing.** Most of what makes motion feel smooth is its curve. Enter with `ease-enter`, leave with `ease-exit`, change in place with `ease-move`, and arrive at a new value with `ease-settle`. Pop small things into place with `ease-pop`, and let a press that shrank go with `ease-spring`. Spinners and progress bars turn at constant speed (`ease-linear`). Steps (`steps()`, `step-end`) are for ticking spinners.
-
-- **Exits ease out too.** A closed surface should be mostly gone in the first frames, because that is when the eye is on it. An ease-in spends those frames barely moving and saves its speed for the end, when nobody is watching any more. So `ease-exit` is the same strong ease-out as `ease-enter`, over the shorter exit duration. Something the hand sends off the screen, like a toast swiped away, carries on with `ease-fling`.
-- **Strength.** The ease-out roles differ in how much of their travel they do at the start: `ease-fling` is gentle, `ease-enter` firm and `ease-settle` hard. A stronger curve makes the same duration feel quicker and smoother, so surfaces enter with `ease-enter` and values arrive with `ease-settle`.
-- **Overshoot.** `ease-pop` passes the end by about 4% and comes back; keep it for small things (a check, a dot, a count), never a dialog or a page.
-- **Elastic.** `ease-celebrate` wobbles: it overshoots by about 37%, swings back and settles over a few bounces. It's delightful once and tiring the tenth time, so it has rules of its own. Use it for a small thing at a rare, good moment: a success check landing, a count bumping, an item dropped into its slot, a first-run hint arriving. Give it `motion-change-lg` or longer so the wobble reads. Never use it for surfaces (menus, popovers, dialogs, drawers), for page or layout moves, for hover or press, or for anything people do over and over. Animate `scale` or `translate`, not size. Under reduced motion it's off, like every overshoot.
-- **Springs.** `ease-spring` and `ease-celebrate` are damped springs written as CSS `linear()`, generated by `tools/tokens/spring.mjs` (damping ratio 0.6 and 0.3). A spring settles in the duration you give it, so give it about twice the motion it answers: a press that shrank over `motion-press` springs back over `motion-release`. Browsers without `linear()` (before Chrome 113, Safari 17.2, Firefox 112) use their default `ease`, which still arrives.
-- **Fling.** What the hand lets go of mid-motion (a drawer swiped, a carousel flicked) carries on at the hand's speed and slows to rest, instead of jumping to a speed of its own. The speed is the pointer's over its last 100ms, and the settle runs on `ease-fling` for 3 × distance ÷ speed, since that curve starts at three times its average speed (between 150 and 400ms).
-- **Interruptible.** Animate opening and closing with transitions, not keyframes. A transition turns around from where it is when the state flips half way (a menu closed while it opens), where a keyframe animation jumps to its start. The overlays enter from `@starting-style` for this reason.
-
-**Sequencing.** Animate one thing at a time where you can. When a group must arrive together, as with a page's first list of results or a loader's dots, stagger them by `motion-stagger` (50ms) and cap the wait at `motion-stagger-limit` (300ms), so items past the sixth arrive together. Stagger only a group seen now and then: never a menu's items or a stack of toasts, which people open over and over and would wait for every time. The `stagger` utility does this: put it on the parent, and each child gets `animation-delay` and `--srp-stagger-delay` (for a transition of your own) from its place, with `sibling-index()` where the browser has it. A surface's content appears with it, never after it. Hover and focus changes start at once (no delay). Tooltips wait 400ms before showing (their `delay` prop), so passing the pointer over a toolbar doesn't flash them.
-
-**Layout changes.** When things move to a new place (a list reordered or filtered, a card expanded, a grid switched to a list), let them glide there instead of jumping: run the change inside `withViewTransition(() => …)` and mark what should travel with `view-transition-name`, or the `view-transition-match` class, which names each element after itself. The browser does the measuring (FLIP), off the main thread, over `motion-change-md` with `ease-move` (set for every View Transition in `base.css`). Under reduced motion nothing travels; the old and new states crossfade. Where View Transitions are missing the change just happens. `view-transition-none` keeps an element out of it.
-
-Two kinds of layout change get a direction:
-
-- **Open in place.** When a list item opens into its own view (a message, an order, a file), give the item's title and the new view's heading the same `view-transition-name`, only while that item is the open one, so the title is seen to travel to its place and back again on close. Return focus to the item on close. The ListDetail pattern does this on a phone.
-- **Steps.** When a flow moves between steps (an import, a checkout, a setup wizard), give the panel that changes a `view-transition-name` and `view-transition-class: step`, and run the change with `withViewTransition(update, { types: ['forward'] })`, or `['back']` for Back. The next step comes in from the end and the one before from the start, mirrored right to left, over `motion-enter-md` and `motion-exit-md` (the rules are in `base.css`). Starting over goes forward: it is a new run, not a return. The DataImport pattern does this.
-
-**Motion you run from JavaScript.** CSS transitions and animations follow reduced motion through these tokens on their own. A smooth scroll, a count going up or anything else you move from a script doesn't, so check `useReducedMotion()` first and jump straight to the end when it's true ([Hooks and helpers](?path=/docs/guides-hooks-and-helpers--docs) has an example).
-
-**Performance.** Animate `opacity`, `transform`, `translate`, `scale` and `rotate`, which the compositor runs without laying the page out again. Animate colors only on small controls. Never animate `width`, `height`, `top`, `left`, margins or padding, and avoid `transition-all`, which animates them too. The one exception is a disclosure panel's height (Accordion), where a jump of everything below reads as a glitch: one panel, only while it moves, never under reduced motion.
-
-**Reduced motion.** When the viewer prefers reduced motion (`prefers-reduced-motion: reduce`), surfaces appear and leave with a fade or not at all, with no sliding or scaling. Loops stop moving: the components' spinners stand still and breathe (opacity) over twice `motion-loop-spinner`, so progress still shows, because a spinner that stops completely reads as stuck; the `animate-spin` utility turns three times slower (`animate-spin-reduced`). `bundle.css` stops `ping` and `pulse`, slows `spin`, turns `animate-enter` into a plain fade and drops the `stagger` delays. Every component's own animations do the same, and yours should too.
-
-**An app's own "Reduce motion" setting.** Put `data-motion="reduce"` on `<html>` and everything gets exactly what the system setting gives: the same fades, still spinners and instant moves, in the components, `base.css` and the utilities. Use it for a "Reduce motion" switch in your app's settings, for people who want less motion in your app without changing it for their whole device. On a section, it reduces motion inside that section. It only ever reduces: there is no attribute that brings motion back when the system asks for less. Save the choice with the rest of the person's settings and set the attribute before the first paint. In JavaScript, `useReducedMotion()` follows both, and `prefersReducedMotion(el)` answers once, for an event handler.
-
-**Scales.** These are what the duration roles point at, and what utility classes use.
+### Scales and classes
 
 - **Duration:** `duration-0`, `75`, `100`, `150`, `200`, `300`, `500`, `700`, `1000`, `1200` (ms).
 - **Easing:** no scale: the roles above (`ease-enter` to `ease-celebrate`) and `ease-linear` are every easing token and `ease-*` class. `serupa-migrate` moves a raw curve from an older version (`ease-in-out`, `ease-out-quart`) to the role with its curve.
@@ -1028,7 +967,7 @@ Two kinds of layout change get a direction:
 
 **Transition behavior**: `transition-normal`, `transition-discrete`. `transition-discrete` lets `display`, `visibility` and other discrete properties take part, for fading an element in from `hidden`.
 
-### Animations
+### Animation classes
 
 | Token | Value | Use |
 | --- | --- | --- |
@@ -1238,7 +1177,7 @@ A confirmation's title asks with the verb on its button, in both languages: "Hap
 
 ### Numbers, dates and units
 
-The [Data formats](#data-formats) page has the full rules, with money, missing values and masked values.
+[Data formats](#data-formats) has the full rules, with money, missing values and masked values.
 
 - Let the locale write them. `SerupaProvider`'s `locale` sets how the date and time components show and read dates; use `Intl.NumberFormat` and `Intl.DateTimeFormat` with the same locale for your own text.
 - In English, write dates with the month as a word, "24 Oct 2026", so they can't be read as day-month or month-day. Use relative dates ("2 hours ago", "Yesterday") only where the exact time doesn't matter, and give the exact one in a tooltip or title.
@@ -1377,9 +1316,9 @@ A product built with the system asks for people's time, money and data honestly.
 
 When a pattern breaks one of these, the fix is in the pattern, not in the words around it.
 
-## Accessibility standard
+## Who does what
 
-The target is **WCAG 2.2 level AA**, in every theme, at any zoom up to 400%, with a keyboard, a screen reader, a touch screen, and in forced-colors (high-contrast) mode. The components meet their share of it; a page meets the rest only if the app does its part. This is who does what.
+The components do their share, and a page meets WCAG only when the app does the rest.
 
 ### What the system guarantees
 

@@ -19,7 +19,7 @@ The variants, sizes and tones are designed and checked together: each passes con
 
 ## Component tokens, from one instance to the whole app
 
-Each component reads its own tokens (`--button-*`, `--input-*`, `--card-*`), listed with their defaults in the [Token explorer](?path=/docs/foundations-token-explorer--docs) and in its README in the package. Unset, a component token falls back to the shared alias token, so themes keep working. Set one wherever the change should reach, and everything inside follows:
+Each component reads its own tokens (`--button-*`, `--input-*`, `--card-*`), listed with their defaults in the [Token explorer](?path=/docs/foundations-tokens-and-classes--docs#token-explorer) and in its README in the package. Unset, a component token falls back to the shared alias token, so themes keep working. Set one wherever the change should reach, and everything inside follows:
 
 ```css
 /* one button */
@@ -42,8 +42,8 @@ These attributes go on `<html>` or on any element, and reach everything inside:
 | --- | --- | --- |
 | `data-theme` | `blue-light`, `violet-dark` … | One of the 34 themes (a brand, light or dark), for that part of the page |
 | `data-brand`, `data-mode` | A brand; `auto`, `light`, `dark` | A brand (blue is in `tokens.css`; load `brands/<brand>.css` for another, or make your own with `serupa-brand`) and light, dark or the system's. They work without JavaScript; `theme.js` adds remembering a choice and switching it live |
-| `data-density` | `compact`, `comfortable` | Control heights for data-heavy screens ([Control sizes](?path=/docs/foundations-control-sizes--docs)) |
-| `data-radius` | `sharp`, `round`, `default` | How round every corner is, on any brand ([Corner radius](?path=/docs/foundations-corner-radius--docs)) |
+| `data-density` | `compact`, `comfortable` | Control heights for data-heavy screens ([Control sizes](?path=/docs/foundations-layout-and-shape--docs#control-sizes)) |
+| `data-radius` | `sharp`, `round`, `default` | How round every corner is, on any brand ([Corner radius](?path=/docs/foundations-layout-and-shape--docs#corner-radius)) |
 | `data-contrast` | `more`, `normal` | The more-contrast colors, as when the system asks for them; `normal` keeps the usual ones even then |
 | `data-shadow` | `brand`, `neutral` | Shadows tinted with the brand color, or the gray ones back for a section |
 | `data-type-scale` | `fluid`, `fixed` | Heading sizes that follow the window's width, or the fixed sizes back for a section |

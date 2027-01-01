@@ -35,7 +35,7 @@ const STICKS_OUT = () => {
   const say = (list) => list.slice(0, 3).map((e) => `${[e.parentElement, e].filter((x) => x && x !== document.body).map(name).join(' > ')} (${Math.round(e.getBoundingClientRect().width)}px)`).join(', ');
   const outer = out.filter((e) => !out.includes(e.parentElement));
   if (outer.length) return say(outer);
-  // None is past the edge in the layout (WebKit's /foundations/colors on 29 Nov 2026 named nothing): name the widest
+  // None is past the edge in the layout (WebKit's /foundations/colors-and-themes on 29 Nov 2026 named nothing): name the widest
   // boxes instead, scrolled ones too, so the report still says where to look.
   const widest = [...document.querySelectorAll('body *')].filter((e) => e.scrollWidth > document.documentElement.clientWidth)
     .sort((a, b) => b.scrollWidth - a.scrollWidth).filter((e, i, all) => !all.slice(0, i).some((p) => p.contains(e) && p.scrollWidth === e.scrollWidth));
@@ -256,7 +256,7 @@ t(`each of the ${routes.length} addresses has a page with its own title, descrip
 // A page that is gone leads to the one that took its place, in every language, and never hides a page there is.
 {
   const there = new Set(routes.map((r) => r.path));
-  const astray = [...moved].filter(([from, to]) => there.has(from) || !there.has(to)).map(([from, to]) => `${from} → ${to}`);
+  const astray = [...moved].filter(([from, to]) => there.has(from) || !there.has(to.split('#')[0])).map(([from, to]) => `${from} → ${to}`);
   t(`the addresses of the ${Object.keys(REDIRECTS).length} pages that are gone lead to a page there is, in every language`, moved.size === Object.keys(REDIRECTS).length * LANGUAGES.length && !astray.length, astray.slice(0, 8).join(', ') || `${moved.size} rules in _redirects`);
   const res = await fetch(base + '/id/themes');
   t('/id/themes opens the showcase in Indonesian', res.status === 200 && new URL(res.url).pathname === '/id/showcase', `${res.status} ${res.url}`);
@@ -316,6 +316,8 @@ await inParallel(opened, workers, async (p, w) => {
   // there before the browser takes the page over (it is drawn ahead of time), so the wait starts once every stage has
   // woken: before that an anatomy diagram may still be opening its story's popover to copy it, for a moment.
   await w.page.waitForFunction(() => !document.querySelector('[data-site-demo][inert]'), null, { timeout: 15000 }).catch(() => {});
+  // What starts closed (Fold in docs/blocks.tsx) is checked too.
+  await w.page.evaluate(() => document.querySelectorAll('details.sb-fold').forEach((d) => d.setAttribute('open', '')));
   await w.page.waitForTimeout(500);
   // A busy machine takes longer to copy it and close it again (over 2 s at a twelfth of the speed), so what is open is
   // given time to close. One that stays open is still found below.
@@ -455,9 +457,9 @@ await inParallel(opened, workers, async (p, w) => {
 {
   const context = await b.newContext({ viewport: { width: 320, height: 800 }, javaScriptEnabled: false });
   const page = await context.newPage();
-  const failed = await openUrl(page, base + '/foundations/colors');
+  const failed = await openUrl(page, base + '/foundations/colors-and-themes');
   const wider = failed ? 0 : await page.evaluate(() => document.documentElement.scrollWidth - document.documentElement.clientWidth);
-  t('/foundations/colors scrolls only up and down at 320px with no script', !failed && wider <= 0, failed || `the page is ${wider}px wider than the screen`);
+  t('/foundations/colors-and-themes scrolls only up and down at 320px with no script', !failed && wider <= 0, failed || `the page is ${wider}px wider than the screen`);
   await context.close();
 }
 
@@ -508,7 +510,13 @@ await inParallel(opened, workers, async (p, w) => {
   const drew = await page.evaluate(() => !!document.querySelector('#article h1') && !document.body.textContent.includes('This page couldn’t be shown'));
   t('a page opened at "#%" still draws', drew);
 
-  await openUrl(page, base + '/foundations/token-explorer'); await ready(page, true);
+  // A part that starts closed opens for a link to it, and stays closed otherwise.
+  await openUrl(page, base + '/foundations/motion#waits'); await ready(page, true);
+  await page.waitForFunction(() => document.querySelector('details.sb-fold[open]'), null, { timeout: 5000 }).catch(() => {});
+  const folds = await page.evaluate(() => [...document.querySelectorAll('details.sb-fold[open]')].map((d) => d.querySelector('summary')?.textContent?.trim()));
+  t('a link to a part that starts closed opens that part alone', folds.length === 1 && folds[0] === 'Waits', `open: ${folds.join(', ') || 'none'}`);
+
+  await openUrl(page, base + '/foundations/tokens-and-classes'); await ready(page, true);
   const explorer = page.locator('[data-token-explorer]');
   await explorer.waitFor({ timeout: 30000 }).catch(() => {});
   await explorer.getByLabel('Brand', { exact: true }).selectOption('blue');
@@ -593,7 +601,7 @@ await inParallel(opened, workers, async (p, w) => {
 }
 
 // The search finds a page by the other names it gives (a guide's "**Also called:**", a page's {/* also: … */}): someone who types "modal"
-// or "snackbar" is looking for Dialog or Toast, and "dark mode" for Themes. It takes the words in any order and forgives a slip
+// or "snackbar" is looking for Dialog or Toast, and "dark mode" for Colors and themes. It takes the words in any order and forgives a slip
 // of the keys (site/src/search.ts).
 {
   const w = workers[0];
@@ -601,14 +609,14 @@ await inParallel(opened, workers, async (p, w) => {
   await openUrl(w.page, base + '/components/button'); await ready(w.page, true);
   await w.page.locator('.site-search').click();
   const missed = [];
-  for (const [query, page] of [['modal', 'Dialog'], ['snackbar', 'Toast'], ['spinner', 'Loader'], ['collapsible', 'Accordion'], ['facepile', 'AvatarGroup'], ['dark mode', 'Themes'], ['validation', 'Forms'], ['i18n', 'Localization'],
+  for (const [query, page] of [['modal', 'Dialog'], ['snackbar', 'Toast'], ['spinner', 'Loader'], ['collapsible', 'Accordion'], ['facepile', 'AvatarGroup'], ['dark mode', 'Colors and themes'], ['validation', 'Forms'], ['i18n', 'Localization'],
     // Words in any order, and a slip of the keys (Gemini's site review, 19 December): what people really type.
-    ['pick a date', 'DatePicker'], ['brand color', 'Themes'], ['buton', 'Button'], ['dialgo', 'Dialog'], ['combobx', 'Combobox'],
+    ['pick a date', 'DatePicker'], ['brand color', 'Colors and themes'], ['buton', 'Button'], ['dialgo', 'Dialog'], ['combobx', 'Combobox'],
     // Tools and formats people know by name, and another form of a page's own name.
-    ['npm', 'Getting started'], ['upgrade', 'Upgrading'], ['zod', 'Build a form'], ['react hook form', 'Forms'], ['playwright', 'Testing your app'], ['tailwind', 'Utility classes'], ['css variables', 'Token explorer'], ['figma', 'Versioning'], ['theme switcher', 'Themes'], ['credit card', 'Checkout'],
+    ['npm', 'Getting started'], ['upgrade', 'Upgrading'], ['zod', 'Build a form'], ['react hook form', 'Forms'], ['playwright', 'Testing your app'], ['tailwind', 'Tokens and classes'], ['css variables', 'Tokens and classes'], ['figma', 'Tokens and classes'], ['theme switcher', 'Colors and themes'], ['credit card', 'Checkout'],
     // Gemini's site reviews, 25 December: a task said as words, and the theme settings by name.
-    ['sorting table', 'Table'], ['save bar', 'SaveStatus'], ['density', 'Themes'], ['theming', 'Themes'],
-    ['release notes', 'Changelog'], ['side menu', 'Sidebar'], ['palette', 'Colors']]) {
+    ['sorting table', 'Table'], ['save bar', 'SaveStatus'], ['density', 'Colors and themes'], ['theming', 'Colors and themes'],
+    ['release notes', 'Changelog'], ['side menu', 'Sidebar'], ['palette', 'Colors and themes']]) {
     await w.page.keyboard.press('ControlOrMeta+A'); await w.page.keyboard.type(query); await w.page.waitForTimeout(150);
     const found = await w.page.evaluate(() => [...document.querySelectorAll('[role="option"]')].map((o) => o.firstChild?.textContent?.trim() || o.textContent.trim()));
     if (!found.some((f) => f.startsWith(page))) missed.push(`"${query}" lists ${found.slice(0, 3).join(', ') || 'nothing'}, not ${page}`);
@@ -1253,12 +1261,12 @@ for (const [from, to] of [['/', '/getting-started'], ['/components/button', '/co
   /** @type {Promise<string>[]} */
   const scripts = [];
   page.on('response', (r) => { if (r.url().endsWith('.js')) scripts.push(r.text().catch(() => '')); });
-  const failed = await openUrl(page, base + '/foundations/colors') || await ready(page, true);
+  const failed = await openUrl(page, base + '/foundations/colors-and-themes') || await ready(page, true);
   await page.waitForTimeout(1000);
   const loaded = await Promise.all(scripts);
   for (const [what, marker] of [['the changelog', changelog], ['every component\'s tokens', tokens]]) {
     const carried = loaded.some((js) => js.includes(marker));
-    t(`/foundations/colors doesn't download ${what}`, !failed && marker.length === 40 && !carried,
+    t(`/foundations/colors-and-themes doesn't download ${what}`, !failed && marker.length === 40 && !carried,
       failed || (marker.length < 40 ? `nothing of ${what} to look for` : `a script it loads carries ${what} ("${marker}")`));
   }
   await context.close();
@@ -1333,7 +1341,7 @@ for (const [from, to] of [['/', '/getting-started'], ['/components/button', '/co
 // The site's own frame: the front page, the site's own pages, an index and a page of each kind, in every theme and on
 // a phone.
 const axe = fs.readFileSync(createRequire(import.meta.url).resolve('axe-core/axe.min.js'), 'utf8');
-const FRAME = ['/', ...OWN, '/components', '/components/button', '/foundations/colors', '/getting-started'];
+const FRAME = ['/', ...OWN, '/components', '/components/button', '/foundations/colors-and-themes', '/getting-started'];
 const themes = tokens().color.themes.map((x) => x.id);
 // A page to each worker: one after the other, the eight pages in every theme took three of the check's six minutes (16 Nov).
 await inParallel(FRAME, workers, async (at, w) => {

@@ -48,7 +48,7 @@ export function About() {
       </li>)}</ul>
 
       <Heading level={2} id="accessibility" className="site-h site-h2">Accessibility</Heading>
-      <p className="site-p">The target is WCAG 2.2 AA in every theme, and a check measures the components’ color pairs in each one. One exception is deliberate: in the bright brands, such as orange and sky, the white label on a filled button is under 4.5:1. <Link href="/accessibility-statement">Read the accessibility statement</Link></p>
+      <p className="site-p">The target is WCAG 2.2 AA in every theme, and a check measures the components’ color pairs in each one. One exception is deliberate: in the bright brands, such as orange and sky, the white label on a filled button is under 4.5:1. <Link href="/foundations/accessibility">See where it stands</Link></p>
       <p className="site-more"><Button href="/showcase" endIcon="arrow_forward">Open Showcase</Button></p>
     </article>
   </Shell>;
