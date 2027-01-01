@@ -270,6 +270,7 @@ export const labels: SerupaLabels = {
   showPassword: 'パスワードを表示',
   capsLockOn: 'Caps Lockがオンです',
   country: '国',
+  search: '検索',
   progressComplete: (name) => (name ? name + ': 完了' : '完了'),
   ratingStars: (value, formatted = n(value)) => '星' + formatted + 'つ',
   ratingValue: (value, max, formatted = n(value), formattedMax = n(max)) => formattedMax + '中' + formatted,

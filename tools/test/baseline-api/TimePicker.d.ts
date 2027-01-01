@@ -14,6 +14,7 @@ interface TimePickerProps extends Omit<React.InputHTMLAttributes<HTMLInputElemen
     hour12?: boolean | undefined;
     size?: "lg" | "md" | "sm" | undefined;
     invalid?: boolean | undefined;
+    clearable?: boolean | undefined;
     listLabel?: string | undefined;
     open?: boolean | undefined;
     defaultOpen?: boolean | undefined;

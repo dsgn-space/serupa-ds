@@ -10,13 +10,14 @@ import { InputAction, type InputProps } from '../Input/Input';
 import { named } from '../../internal/component';
 import { useFieldControl } from '../../internal/field';
 import { isComposing } from '../../internal/ime';
+import { emptyNative } from '../../internal/clearButton';
 import { pressFocuses } from '../../internal/affix';
 import { useFormReset } from '../../internal/useFormReset';
 import { useSettings } from '../../internal/provider';
 import * as icons from '../../material/builtin';
 import { en as words } from './labels';
 
-export interface SearchInputProps extends Omit<InputProps, 'type' | 'actions' | 'showCount' | 'prefix' | 'suffix' | 'startIcon' | 'endIcon'> {
+export interface SearchInputProps extends Omit<InputProps, 'type' | 'actions' | 'clearable' | 'showCount' | 'prefix' | 'suffix' | 'startIcon' | 'endIcon'> {
   /** Called with the text when Enter is pressed. */
   onSearch?: ((value: string) => void) | undefined;
   /** Called after the field is cleared, by the × or Escape. The field's onChange also gets an empty value. */
@@ -47,9 +48,7 @@ function SearchInputRender({ ref, ...props }: SearchInputProps & React.RefAttrib
   const clear = () => {
     const i = el.current;
     if (!i) return;
-    const setValue = Object.getOwnPropertyDescriptor(HTMLInputElement.prototype, 'value');
-    if (setValue && setValue.set) setValue.set.call(i, ''); else i.value = '';
-    i.dispatchEvent(new Event('input', { bubbles: true }));
+    emptyNative(i);
     if (!controlled) setTyped('');
     i.focus();
     if (props.onClear) props.onClear();

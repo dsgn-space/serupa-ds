@@ -33,11 +33,21 @@
       },
       "indicator-text": {
         "$type": "color",
-        "$value": "{color.fg-secondary}",
+        "$value": "{color.fg-tertiary}",
         "$description": "An upcoming step's number.",
         "$extensions": {
           "com.serupa": {
             "cssVar": "--stepper-indicator-text"
+          }
+        }
+      },
+      "text-upcoming": {
+        "$type": "color",
+        "$value": "{color.fg-tertiary}",
+        "$description": "An upcoming step's title and the line under it. One that can be clicked turns to title-color on hover.",
+        "$extensions": {
+          "com.serupa": {
+            "cssVar": "--stepper-text-upcoming"
           }
         }
       },

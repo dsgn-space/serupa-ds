@@ -40,6 +40,7 @@ Drawn from the `WithValue` story.
 - Use `min`, `max` and `isDateDisabled` to block days rather than rejecting a range afterwards. Blocked days can't be an end but can sit inside a range, so check for them yourself if a range must not cross them.
 - In narrow places, such as a side panel, set `months={1}`. A screen under 640px shows one month anyway, the start's first, with arrows to turn it.
 - In a plain form, use `startName` and `endName`: each end is sent as `yyyy-mm-dd`.
+- Set `clearable` when no range is a valid answer, such as a filter that can show every date.
 
 ### States
 
@@ -95,6 +96,7 @@ Drawn from the `WithValue` story.
 | `months` | `1 \| 2` | `2` | Months side by side in the popup (one below 640px). |
 | `locale`, `weekStartsOn`, `weekNumbers` | | the browser's | As in DatePicker. The calendars and both fields carry `lang` when it differs from the provider's. |
 | `calendar` | as Calendar's | `'gregory'` | The calendar system the popup's months follow, as in DatePicker. The typed dates stay Gregorian. |
+| `clearable` | `boolean` | `false` | A × that clears both ends and puts focus in the start; `onValueChange` gets `null` for each. Not while it's disabled or read-only. |
 | `size`, `invalid`, `disabled`, `readOnly` | | | Like Input. |
 | `required` | `boolean` | `false` | Both fields are required (and `aria-required`), so a form won't submit until each end has a date. Field's `required` sets `aria-required` on both. |
 | `id` | `string` | | The start field's id, so Field or `<label htmlFor>` focuses it. |

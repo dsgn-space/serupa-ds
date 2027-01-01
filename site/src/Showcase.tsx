@@ -4,7 +4,6 @@
 // src/patterns/ shows up here.
 import * as React from 'react';
 import { Button } from '../../src/components/Button/Button';
-import { CopyButton } from '../../src/components/CopyButton/CopyButton';
 import { Field } from '../../src/components/Field/Field';
 import { Heading } from '../../src/components/Heading/Heading';
 import { Select } from '../../src/components/Select/Select';
@@ -28,20 +27,17 @@ function Picked(props: { label: string; value: string; onChange: (value: string)
   return <Field label={props.label}><Choices {...props} /></Field>;
 }
 
-/** The brand, light or dark, contrast, density and roundness, with the attributes that set them in an app. */
+/** The brand, light or dark, contrast, density and roundness. */
 function ThemeBar({ settings, pick }: ReturnType<typeof useSettings>) {
   const { brand, mode, set } = useTheme();
   const asked = useMedia('(prefers-contrast: more)');
   const contrast = settings.contrast ?? (asked ? 'more' : 'normal'), density = settings.density ?? 'comfortable', radius = settings.radius ?? 'default';
-  // What an app would write: a setting left at its default has no attribute.
-  const attributes = [`data-brand="${brand}"`, `data-mode="${mode}"`, settings.contrast === 'more' && 'data-contrast="more"', density === 'compact' && 'data-density="compact"', radius !== 'default' && `data-radius="${radius}"`].filter(Boolean).join(' ');
   return <div className="site-showcase__bar">
     <Field label={say('Brand')}><Select value={brand} onChange={(e: React.ChangeEvent<HTMLSelectElement>) => set({ brand: e.target.value })} options={BRANDS.map((b) => ({ value: b, label: brandName(b) }))} /></Field>
     <Picked label={say('Light and dark')} value={mode} onChange={(v: string) => set({ mode: v as typeof mode })} options={[{ value: 'auto', label: say('System') }, { value: 'light', label: say('Light') }, { value: 'dark', label: say('Dark') }]} />
     <Picked label={say('Contrast')} value={contrast} onChange={pick('contrast')} options={[{ value: 'normal', label: say('Default') }, { value: 'more', label: say('High contrast') }]} />
     <Picked label={say('Density')} value={density} onChange={pick('density')} options={[{ value: 'comfortable', label: say('Default') }, { value: 'compact', label: say('Compact') }]} />
     <Picked label={say('Roundness')} value={radius} onChange={pick('radius')} options={[{ value: 'sharp', label: say('Sharp') }, { value: 'default', label: say('Default') }, { value: 'round', label: say('Round') }]} />
-    <CopyButton size="md" value={attributes}>{say('Copy the attributes')}</CopyButton>
   </div>;
 }
 

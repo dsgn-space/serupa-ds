@@ -271,6 +271,7 @@ export const labels: SerupaLabels = {
   showPassword: 'Wachtwoord tonen',
   capsLockOn: 'Caps Lock staat aan',
   country: 'Land',
+  search: 'Zoeken',
   progressComplete: (name) => (name ? name + ': voltooid' : 'Voltooid'),
   ratingStars: (value, formatted = n(value)) => formatted + (value === 1 ? ' ster' : ' sterren'),
   ratingValue: (value, max, formatted = n(value), formattedMax = n(max)) => formatted + ' van ' + formattedMax,

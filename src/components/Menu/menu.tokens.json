@@ -72,6 +72,16 @@
           }
         }
       },
+      "check": {
+        "$type": "color",
+        "$value": "{color.fg-accent}",
+        "$description": "The check of a MenuCheckboxItem or MenuRadioItem that's on (3:1 on the menu).",
+        "$extensions": {
+          "com.serupa": {
+            "cssVar": "--menu-check"
+          }
+        }
+      },
       "danger": {
         "$type": "color",
         "$value": "{color.fg-danger}",

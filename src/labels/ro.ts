@@ -276,6 +276,7 @@ export const labels: SerupaLabels = {
   showPassword: 'Afișează parola',
   capsLockOn: 'Caps Lock este activat',
   country: 'Țara',
+  search: 'Caută',
   progressComplete: (name) => (name ? name + ': finalizat' : 'Finalizat'),
   ratingStars: (value, formatted = n(value)) => formatted + ' ' + plural('ro', value, { one: 'stea', few: 'stele', other: 'de stele' }),
   ratingValue: (value, max, formatted = n(value), formattedMax = n(max)) => formatted + ' din ' + formattedMax,

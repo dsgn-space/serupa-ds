@@ -70,6 +70,11 @@ export const States: Story = {
 };
 
 // Do and don't, drawn on the guide's page beside each rule (the README's "### Do and don't").
+/** For a quantity: − at the start, + at the end, and the number between them. */
+export const SplitSteppers: Story = { name: 'Split steppers', args: { 'aria-label': 'Quantity', steppers: 'split', min: 1, max: 10, defaultValue: 2 } };
+/** A limit people can leave empty. The × clears it and puts focus back in the field. Empty, disabled and read-only fields have none. */
+export const Clearable: Story = { args: { 'aria-label': 'Guest limit', clearable: true, defaultValue: 40, max: undefined } };
+
 /** Do: the unit in the label, and min, max and step set to the real limits. */
 export const DoUnitInLabel: Story = {
   name: 'Do: put the unit in the label',

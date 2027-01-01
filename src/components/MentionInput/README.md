@@ -97,7 +97,7 @@ Each is an optional override: set it on the page, a container or one MentionInpu
 | --- | --- | --- |
 | `--mention-input-listbox-bg` | `bg-raised` | The list's background. |
 | `--mention-input-listbox-border` | `separator` | The list's outline. |
-| `--mention-input-option-color` | `fg` | An option's label, and its second line while it's highlighted. |
+| `--mention-input-option-color` | `fg` | An option's label. |
 | `--mention-input-option-bg-active` | `fill-secondary` | The highlighted option (hover or arrow keys). |
 | `--mention-input-option-bg-pressed` | `fill` | An option while it's held down, one step past option-bg-active, as a Combobox option is. |
 | `--mention-input-option-indicator` | `fg` | The 2px bar at the highlighted item's start: none by default (the gray fill marks it), `fg` with more contrast. |

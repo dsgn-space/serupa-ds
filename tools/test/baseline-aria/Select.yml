@@ -1,3 +1,11 @@
+# Clearable
+- combobox "Country":
+  - option "Indonesia" [selected]
+  - option "Malaysia"
+  - option "Singapore"
+  - option "Thailand"
+- button "Clear Country"
+
 # DoLabelAbove
 - text: Country
 - combobox "Country":

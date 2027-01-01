@@ -44,6 +44,12 @@
    theirs, so the chevrons of a column of fields line up. */
 .srp-select__icon--chevron { inset-inline-end: var(--spacing-2); }
 .srp-select__icon .srp-icon { font-size: var(--srp-select-icon); }
+/* clearable: the × sits before the chevron, as far from it as Combobox's is, over the field, whose text stops before it. */
+.srp-select__clear {
+  --srp-input-icon: var(--srp-select-icon); --srp-input-h: var(--srp-select-h);
+  position: absolute; inset-block: var(--spacing-0); inset-inline-end: calc(var(--spacing-2) + var(--srp-select-icon) + var(--spacing-2)); display: inline-flex; align-items: center;
+}
+.srp-select:where([data-clearable]) .srp-select__field { padding-inline-end: calc(var(--spacing-2) + var(--srp-select-icon) + var(--spacing-4) + var(--srp-select-icon) + var(--select-gap, var(--spacing-2))); }
 @media (hover: hover) { .srp-select:hover:not([data-disabled], :has(.srp-select__field:disabled), [data-readonly], :focus-within) { --srp-select-bd: var(--select-border-hover, var(--border-strong)); } }
 /* Focus: like Input, the border and a ring hugging it take the focus color (2px in all), and a transparent outline
    that forced-colors mode draws. */

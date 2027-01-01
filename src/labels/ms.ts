@@ -271,6 +271,7 @@ export const labels: SerupaLabels = {
   showPassword: 'Tunjukkan kata laluan',
   capsLockOn: 'Caps Lock dihidupkan',
   country: 'Negara',
+  search: 'Cari',
   progressComplete: (name) => (name ? name + ': selesai' : 'Selesai'),
   ratingStars: (value, formatted = n(value)) => formatted + ' bintang',
   ratingValue: (value, max, formatted = n(value), formattedMax = n(max)) => formatted + ' daripada ' + formattedMax,

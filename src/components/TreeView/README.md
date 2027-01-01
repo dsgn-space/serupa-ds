@@ -90,8 +90,8 @@ The [WAI-ARIA tree pattern](https://www.w3.org/WAI/ARIA/apg/patterns/treeview/).
 | Key | Does |
 | --- | --- |
 | Down / Up arrow | Moves to the next or previous item in view |
-| Right arrow | Opens a closed item, or moves to an open item's first child (Left right to left) |
-| Left arrow | Closes an open item, or moves to its parent (Right right to left) |
+| Right arrow | Opens a closed item, or moves to an open item's first child (in a right-to-left language, the Left arrow does this) |
+| Left arrow | Closes an open item, or moves to its parent (in a right-to-left language, the Right arrow does this) |
 | Home / End | Moves to the first or last item in view |
 | Enter / Space | Picks the item (toggles it with `selectionMode="multiple"`), or opens and closes it with `"none"`. With `cascade`, checks or clears it and everything under it: a mixed folder checks everything |
 | * | Opens every sibling of the item |

@@ -25,13 +25,15 @@ export function Choices({ label, value, onChange, options, stack = 'not all', ..
   </ToggleGroup>;
 }
 
-/** The field takes a brand color of its own, and a seed for its squares; without them it is the child's to fill. */
-export function Box({ name, title, text, field, control, children }: { name: string; title: string; text: string; field?: { brand: string; seed: number }; control?: React.ReactNode; children: React.ReactNode }) {
+/** The field takes a brand color of its own, and a seed for its squares; without them it is the child's to fill.
+ *  controlFirst puts the choices over the field instead of under the words. */
+export function Box({ name, title, text, field, control, controlFirst, children }: { name: string; title: string; text: string; field?: { brand: string; seed: number }; control?: React.ReactNode; controlFirst?: boolean; children: React.ReactNode }) {
   return <section className={`site-box site-box--${name}`}>
+    {controlFirst && <div className="site-box__first">{control}</div>}
     <div className="site-box__field" data-brand={field?.brand}>{field && <Squares seed={field.seed} />}{children}</div>
     <div className="site-box__text">
       <div><Heading level={2}>{title}</Heading><p>{text}</p></div>
-      {control}
+      {!controlFirst && control}
     </div>
   </section>;
 }

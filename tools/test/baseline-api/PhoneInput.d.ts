@@ -1,6 +1,7 @@
 // exports: formatPhone, type ParsedPhone, parsePhone, type PhoneCountry, PhoneInput, type PhoneInputProps, type PhoneValueDetails
 interface PhoneInputLabels {
     country: string;
+    search: string;
 }
 interface PhoneCountry {
     code: string;
@@ -33,5 +34,6 @@ interface PhoneInputProps extends Omit<InputProps, "actions" | "defaultValue" | 
     countries?: Array<PhoneCountry | string> | undefined;
     countryLabel?: string | undefined;
     name?: string | undefined;
+    clearable?: boolean | undefined;
 }
 declare const PhoneInput: React.FC<PhoneInputProps & React.RefAttributes<HTMLInputElement>>;

@@ -22,6 +22,7 @@ import { windowBlur } from '../../internal/focus';
 import { useControllable } from '../../internal/controllable';
 import { useOpenState, type OpenChangeDetails, type OpenChangeReason } from '../../internal/openChange';
 import { latePart } from '../../internal/latePart';
+import { ClearButton } from '../../internal/clearButton';
 
 // The calendar shows only in the popup, so it's a chunk of its own (ADR-0027): a form with date fields that are only
 // typed in never carries it. It's fetched as soon as the pointer is over the field or focus is in it, and a press
@@ -59,6 +60,8 @@ export interface DatePickerProps extends Omit<React.InputHTMLAttributes<HTMLInpu
   size?: 'sm' | 'md' | 'lg' | undefined;
   /** A danger border and aria-invalid, like Input. */
   invalid?: boolean | undefined;
+  /** Shows a × that empties the field once a date is in it, and puts focus in it. Not while it's disabled or read-only. Default: false. */
+  clearable?: boolean | undefined;
   /** The calendar button's name. Default: "Choose a date". */
   buttonLabel?: string | undefined;
   /** Shortcuts beside the calendar in the popup: true for "Today", "Tomorrow" and "In a week", or your own, as on
@@ -76,7 +79,7 @@ function DatePickerRender({ ref, ...props }: DatePickerProps & React.RefAttribut
   const nameRef = useNameCheck('DatePicker', NAME_HOW.field);   // warns when it has no accessible name
   props = useFieldControl(props);   // the props a surrounding Field hands it, at any depth
   const sds = useSettings(words);
-  const { value: _v, defaultValue: _d, onValueChange, open: _o, defaultOpen: _do, onOpenChange, onInvalidInput, min: minIn, max: maxIn, isDateDisabled, locale: localeProp, calendar, weekStartsOn, weekNumbers, size: _s, invalid: _i, buttonLabel, presets, className, style, name, placeholder, disabled, readOnly, onBlur, onKeyDown, ...rest } = props;
+  const { value: _v, defaultValue: _d, onValueChange, open: _o, defaultOpen: _do, onOpenChange, onInvalidInput, min: minIn, max: maxIn, isDateDisabled, locale: localeProp, calendar, weekStartsOn, weekNumbers, size: _s, invalid: _i, clearable, buttonLabel, presets, className, style, name, placeholder, disabled, readOnly, onBlur, onKeyDown, ...rest } = props;
   const locale = useLocale(localeProp), lang = useOwnLang(localeProp);
   const size = oneOf(SIZES, useControlSize(props.size), 'md');
   const invalid = isInvalid(props.invalid, rest['aria-invalid']);
@@ -127,6 +130,7 @@ function DatePickerRender({ ref, ...props }: DatePickerProps & React.RefAttribut
     reject(text, d ? 'unavailable' : 'unreadable', onInvalidInput, sds.labels.inputNotAccepted);
     commit(value);
   };
+  const clear = () => { commit(null); field.current?.focus(); };
   const close = (focusField: boolean, reason: OpenChangeReason) => { setOpen(false, reason); setFocusIn(false); if (focusField && field.current) field.current.focus(); };
 
   // A press outside the calendar and its button, or focus moving past them (Tab), closes it.
@@ -155,6 +159,7 @@ function DatePickerRender({ ref, ...props }: DatePickerProps & React.RefAttribut
           else if (e.key === 'ArrowDown' && e.altKey && !off) { e.preventDefault(); read(); openByHand(); }
         }} />
       <span className="srp-input__actions">
+        {clearable && !off && text !== '' ? <ClearButton field={field} onClear={clear} /> : null}
         <InputAction ref={button} className="srp-date-picker__button" icon={icons.CalendarToday} label={buttonLabel || sds.labels.chooseDate} aria-haspopup="dialog" aria-expanded={open} aria-controls={open ? id : undefined}
           disabled={off} onClick={() => { if (open) close(false, 'trigger'); else { read(); openByHand(); } }} />
       </span>

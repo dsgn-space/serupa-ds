@@ -23,6 +23,7 @@ import { en as DatePickerWords } from '../DatePicker/labels';
 import { windowBlur } from '../../internal/focus';
 import { useControllable } from '../../internal/controllable';
 import { useOpenState, type OpenChangeDetails } from '../../internal/openChange';
+import { ClearButton } from '../../internal/clearButton';
 // This component's words and the ones it shares with DatePicker.
 const words = /* @__PURE__ */ Object.assign({}, TimePickerWords, DatePickerWords);
 
@@ -54,6 +55,8 @@ export interface TimePickerProps extends Omit<React.InputHTMLAttributes<HTMLInpu
   size?: 'sm' | 'md' | 'lg' | undefined;
   /** Marks the field invalid (aria-invalid and the error border), as on Input. */
   invalid?: boolean | undefined;
+  /** Shows a × that empties the field once a time is in it, and puts focus in it. Not while it's disabled or read-only. Default: false. */
+  clearable?: boolean | undefined;
   /** The list's name, and the button's. Default: "Choose a time". */
   listLabel?: string | undefined;
   /** Whether the list of times shows (controlled). Use with onOpenChange. */
@@ -71,7 +74,7 @@ function TimePickerRender({ ref, ...props }: TimePickerProps & React.RefAttribut
   const nameRef = useNameCheck('TimePicker', NAME_HOW.field);   // warns when it has no accessible name
   props = useFieldControl(props);   // the props a surrounding Field hands it, at any depth
   const sds = useSettings(words);
-  const { value: _v, defaultValue: _d, onValueChange, open: _o, defaultOpen: _do, onOpenChange, onInvalidInput, min, max, step: _st, locale: localeProp, hour12: _h, size: _s, invalid: _i, listLabel, className, style, name, placeholder, disabled, readOnly, onBlur, onKeyDown, ...rest } = props;
+  const { value: _v, defaultValue: _d, onValueChange, open: _o, defaultOpen: _do, onOpenChange, onInvalidInput, min, max, step: _st, locale: localeProp, hour12: _h, size: _s, invalid: _i, clearable, listLabel, className, style, name, placeholder, disabled, readOnly, onBlur, onKeyDown, ...rest } = props;
   const locale = useLocale(localeProp), lang = useOwnLang(localeProp);
   // A locale of its own brings its direction to the time, in the field and the list, so "3:45 PM" in a right-to-left
   // page keeps its order.
@@ -188,6 +191,7 @@ function TimePickerRender({ ref, ...props }: TimePickerProps & React.RefAttribut
       case 'Tab': setOpen(false, 'blur'); break;
     }
   };
+  const clear = () => { commit(null); field.current?.focus(); };
   const label = listLabel || sds.labels.chooseTime;
   const mergedRef = useMergedRef(ref, (n) => { field.current = n; nameRef(n); });
   return (
@@ -202,6 +206,7 @@ function TimePickerRender({ ref, ...props }: TimePickerProps & React.RefAttribut
           if (open) { typed.current = true; const n = parseTime(e.target.value, locale); if (n != null) setActive(nearest(n)); }   // the highlight follows what's typed
         }} onBlur={(e) => { if (!windowBlur(e)) read(); if (onBlur) onBlur(e); }} onKeyDown={keys} />
       <span className="srp-input__actions">
+        {clearable && !disabled && !readOnly && text !== '' ? <ClearButton field={field} onClear={clear} /> : null}
         <InputAction tabIndex={-1} className="srp-time-picker__button" icon={CLOCK} label={label} aria-controls={id} aria-expanded={open} disabled={!!disabled || !!readOnly}
           onMouseDown={(e) => e.preventDefault()} onClick={() => { if (open) setOpen(false, 'trigger'); else show(); if (field.current) field.current.focus(); }} />
       </span>

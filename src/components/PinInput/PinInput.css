@@ -2,7 +2,7 @@
    PinInput: a row of square boxes (24, 32 or 44px, 8px apart), each a field-colored box with a 1px field border
    and 6px corners, holding one character in tabular digits. The native field lies over the whole row, its text
    and caret transparent. The box the caret is in takes the focus color, border and ring, as Input does, and an
-   empty one shows a caret line (steady when motion is reduced). Invalid: danger borders. Read-only and disabled:
+   empty one shows a caret line in the brand color, blinking as the browser's does (steady when motion is reduced). Invalid: danger borders. Read-only and disabled:
    a muted background; disabled is faded too. Every value reads one of its own tokens (pin-input.tokens.json),
    which fall back to the shared ones.
    --------------------------------------------------------------- */
@@ -47,10 +47,10 @@
    outline that forced-colors mode draws, since box-shadow rings disappear there. */
 .srp-pin-input__box:where([data-active]) { transition-duration: var(--duration-0); --srp-pin-bd: var(--srp-pin-ring); box-shadow: 0 0 0 var(--pin-input-border-width, var(--border-width-1)) var(--srp-pin-ring); outline: var(--focus-ring-width) solid transparent; outline-offset: var(--spacing-0); }
 .srp-pin-input__box--caret::after {
-  content: ""; width: var(--border-width-1); height: var(--spacing-4); background: var(--pin-input-text, var(--fg));
-  animation: srp-pin-caret var(--motion-loop-blink) var(--ease-move) infinite alternate;
+  content: ""; width: var(--border-width-1); height: var(--spacing-4); background: var(--pin-input-caret, var(--fg-accent));
+  animation: srp-pin-caret var(--motion-loop-blink) step-end infinite;   /* half on, half off at once, as the browser's own caret */
 }
-@keyframes srp-pin-caret { to { opacity: 0; } }
+@keyframes srp-pin-caret { 50% { opacity: 0; } }
 @media (prefers-reduced-motion: reduce) { .srp-pin-input__box--caret::after { animation: none; } }
 .srp-pin-input:where([data-invalid]) { --srp-pin-bd: var(--pin-input-invalid, var(--danger)); --srp-pin-ring: var(--pin-input-invalid, var(--danger)); }
 .srp-pin-input:where([data-readonly]) .srp-pin-input__box { background: var(--pin-input-bg-readonly, var(--fill-secondary)); }

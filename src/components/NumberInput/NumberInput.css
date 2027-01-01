@@ -8,6 +8,9 @@
 /* The digits take the alignment of where the field sits: start in a form, end in an end-aligned table column, so the
    hours typed in a timesheet line up with the totals under them. */
 .srp-number-input .srp-input__field { font-variant-numeric: tabular-nums; text-align: inherit; }
+/* split: − at the start, + at the end, as far from their edges, and the number in the middle. */
+.srp-number-input--split { padding-inline-start: var(--number-input-stepper-padding, var(--spacing-1)); }
+.srp-number-input--split .srp-input__field { text-align: center; }
 .srp-number-input__steppers { display: inline-flex; align-items: center; gap: var(--number-input-stepper-gap, var(--spacing-0\.5)); flex-shrink: 0; }
 .srp-number-input__step {
   display: inline-flex; align-items: center; justify-content: center; padding: var(--number-input-stepper-padding, var(--spacing-1));

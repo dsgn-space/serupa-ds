@@ -61,8 +61,8 @@ describe('TableOfContents', () => {
   test('an h3 steps in from the h2s', async () => {
     await render(<Page />);
     await expect.poll(() => links().length).toBe(3);
-    const x = (i: number) => getComputedStyle(links()[i]!).paddingLeft;
-    expect(parseFloat(x(1))).toBeGreaterThan(parseFloat(x(0)));
+    const x = (i: number) => { const r = document.createRange(); r.selectNodeContents(links()[i]!); return r.getBoundingClientRect().left; };
+    expect(x(1)).toBeGreaterThan(x(0));
     expect(x(2)).toBe(x(0));
   });
 
@@ -149,14 +149,15 @@ describe('TableOfContents', () => {
     ])).toEqual([]);
   });
 
-  test('the current section keeps the weight of the others, so a long title wraps the same as it becomes current while the page scrolls; only the 1px line beside it changes, so no text moves (GR269)', async () => {
+  test('the current section keeps the weight of the others, so a long title wraps the same as it becomes current while the page scrolls; only the line beside it changes, to 2px from the same edge, so no text moves (GR269)', async () => {
     await render(<Page />);
     await expect.poll(current).toBe('Alpha');
     const [a, b] = links();
     expect(getComputedStyle(a!).fontWeight).toBe(getComputedStyle(b!).fontWeight);
     expect(getComputedStyle(a!).borderInlineStartColor).not.toBe(getComputedStyle(b!).borderInlineStartColor);
     const box = (e: Element) => { const s = getComputedStyle(e); return [s.borderInlineStartWidth, s.boxShadow, s.paddingInlineStart]; };
-    expect(box(a!).slice(0, 2)).toEqual(['1px', 'none']);
+    expect(box(a!).slice(0, 2)).toEqual(['2px', 'none']);
+    expect(getComputedStyle(b!).borderInlineStartWidth).toBe('1px');
     const at = () => links().map((l) => { const r = document.createRange(); r.selectNodeContents(l); return r.getBoundingClientRect().left; }), was = at();
     a!.removeAttribute('aria-current');
     expect(at()).toEqual(was);

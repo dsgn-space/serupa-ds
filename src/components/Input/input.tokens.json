@@ -142,6 +142,16 @@
           }
         }
       },
+      "clear": {
+        "$type": "color",
+        "$value": "{color.fg-tertiary}",
+        "$description": "The × of a clearable field at rest (3:1 on the field); a field that sets --input-action uses that.",
+        "$extensions": {
+          "com.serupa": {
+            "cssVar": "--input-clear"
+          }
+        }
+      },
       "action-hover": {
         "$type": "color",
         "$value": "{color.fg}",

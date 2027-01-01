@@ -51,6 +51,7 @@ interface DateRangePickerProps extends Omit<React.HTMLAttributes<HTMLSpanElement
     startName?: string | undefined;
     endName?: string | undefined;
     form?: string | undefined;
+    clearable?: boolean | undefined;
     buttonLabel?: string | undefined;
     months?: 1 | 2 | undefined;
     presets?: boolean | DateRangePreset[] | undefined;

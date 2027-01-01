@@ -45,6 +45,7 @@ Drawn from the `Months` story.
 - `onValueChange` gets the value and the period's first and last days (local midnight), ready for a query: `{ start: 1 Nov 2026, end: 30 Nov 2026 }`.
 - Months are named in the locale ("November 2026", "Dezember 2025", "Agustus 2025") and years in its digits. A quarter's short name comes from the labels: "Q4" in English, "K4" in Indonesian.
 - Years page twelve at a time, from a year that divides by 12 (2016 to 2027, 2028 to 2039), so the same year is always in the same place.
+- Set `clearable` when no period is a valid answer, such as a filter that can show every month.
 
 ### States
 
@@ -76,6 +77,7 @@ Drawn from the `Months` story.
 
 | Key | Does |
 | --- | --- |
+| Tab | To the button, then to the × of a `clearable` one |
 | Enter, Space, ↓, ↑ (on the button) | Opens the popup |
 | ← → | The period before or after, onto the page before or after past its ends |
 | ↑ ↓ | The same place a row up or down |
@@ -93,10 +95,11 @@ Keys stop at `min` and `max`.
 | `unit` | `'month'` \| `'quarter'` \| `'year'` | `'month'` | What is chosen |
 | `value` | string \| null | | The chosen period (controlled): `"2026-11"`, `"2026-Q4"` or `"2026"` |
 | `defaultValue` | string \| null | | The period it starts with (uncontrolled), written the same way |
-| `onValueChange` | `(value, details: { range: { start, end } }) => void` | | Called with the picked period, and details: `range` is its first and last days |
+| `onValueChange` | `(value, details: { range: { start, end } \| null }) => void` | | Called with the picked period, and details: `range` is its first and last days; with `""` and a `null` range when it's cleared |
 | `min`, `max` | string | | The earliest and latest periods that can be chosen, written as `value` is |
 | `locale` | string | the provider's, else the browser's | Month names and digits |
 | `placeholder` | string | "Choose a month" | Shown with nothing chosen |
+| `clearable` | boolean | `false` | A × that goes back to the placeholder; `onValueChange` gets `""` and a `null` range. Not while it's disabled or read-only. |
 | `size` | `'sm'` \| `'md'` \| `'lg'` | a `SerupaProvider`'s, or `'md'` | 24, 32 or 44px, like Select |
 | `invalid` | boolean | `false` | A danger border and `aria-invalid`; set for you in a Field with an error |
 | `required` | boolean | `false` | A period must be chosen: `aria-required` on the button, and the form isn't sent without one (the button is marked invalid and takes focus). A required Field sets only `aria-required`, as it does on an Input |

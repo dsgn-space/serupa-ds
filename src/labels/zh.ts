@@ -270,6 +270,7 @@ export const labels: SerupaLabels = {
   showPassword: '显示密码',
   capsLockOn: '大写锁定已开启',
   country: '国家/地区',
+  search: '搜索',
   progressComplete: (name) => (name ? name + '：已完成' : '已完成'),
   ratingStars: (value, formatted = n(value)) => formatted + ' 星',
   ratingValue: (value, max, formatted = n(value), formattedMax = n(max)) => formatted + ' / ' + formattedMax,

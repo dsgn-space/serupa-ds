@@ -22,6 +22,7 @@ import { useRequired } from '../../internal/required';
 import { useOpenState, type OpenChangeDetails, type OpenChangeReason } from '../../internal/openChange';
 import { gridKey, periodCell } from '../../internal/gridKeys';
 import { withDigits } from '../../internal/digits';
+import { ClearButton } from '../../internal/clearButton';
 
 /** What a PeriodPicker chooses: a month, a quarter or a year. */
 export type PeriodUnit = 'month' | 'quarter' | 'year';
@@ -33,8 +34,11 @@ export interface PeriodPickerProps extends Omit<React.ButtonHTMLAttributes<HTMLB
   value?: string | null | undefined;
   /** The chosen period at first (uncontrolled), written as value is. */
   defaultValue?: string | null | undefined;
-  /** Called with the period people pick, and details (range: its first and last days, local midnight). */
-  onValueChange?: ((value: string, details: { range: { start: Date; end: Date } }) => void) | undefined;
+  /** Called with the period people pick, and details (range: its first and last days, local midnight); with "" and a
+   *  null range when a clearable one is cleared. */
+  onValueChange?: ((value: string, details: { range: { start: Date; end: Date } | null }) => void) | undefined;
+  /** Shows a × that goes back to the placeholder once a period is chosen. Not while it's disabled or read-only. Default: false. */
+  clearable?: boolean | undefined;
   /** The earliest period that can be chosen, written as value is. */
   min?: string | undefined;
   /** The latest period that can be chosen, written as value is. */
@@ -102,7 +106,7 @@ const never = () => () => {}, yes = () => true, no = () => false;
 function PeriodPickerRender({ ref, ...props }: PeriodPickerProps & React.RefAttributes<HTMLButtonElement>) {
   props = useFieldControl(props);
   const sds = useSettings(words), L = sds.labels;
-  const rest = omit(props, { unit: 1, value: 1, defaultValue: 1, onValueChange: 1, min: 1, max: 1, locale: 1, placeholder: 1, size: 1, invalid: 1, required: 1, readOnly: 1, name: 1, open: 1, defaultOpen: 1, onOpenChange: 1, className: 1, style: 1, form: 1, disabled: 1 } as const);
+  const rest = omit(props, { unit: 1, value: 1, defaultValue: 1, onValueChange: 1, min: 1, max: 1, locale: 1, placeholder: 1, size: 1, invalid: 1, required: 1, readOnly: 1, clearable: 1, name: 1, open: 1, defaultOpen: 1, onOpenChange: 1, className: 1, style: 1, form: 1, disabled: 1 } as const);
   const unit: PeriodUnit = props.unit === 'quarter' || props.unit === 'year' ? props.unit : 'month';
   const locale = useLocale(props.locale), lang = useOwnLang(props.locale);
   const base = domId('srp-pp', React.useId());
@@ -180,6 +184,12 @@ function PeriodPickerRender({ ref, ...props }: PeriodPickerProps & React.RefAttr
     if (n !== value && props.onValueChange) props.onValueChange(periodValue(n, unit), { range: rangeOf(n, unit) });
     close(true, 'select');
   };
+  const clear = () => {
+    if (!controlled) setOwn(null);
+    if (props.onValueChange) props.onValueChange('', { range: null });
+    button.current?.focus();
+  };
+  const showClear = !!props.clearable && value != null && !disabled && !readOnly;
   const move = (n: number) => { setFocus(clamp(n)); wantFocus.current = true; };
   // Escape anywhere in the popup closes it without a change, and focus goes back to the button.
   // A key a listener before this one prevented is left alone, here and in the grid.
@@ -213,11 +223,12 @@ function PeriodPickerRender({ ref, ...props }: PeriodPickerProps & React.RefAttr
   for (let i = 0; i < cells.length; i += cols) rows.push(cells.slice(i, i + cols));
   const mergedRef = useMergedRef(ref, (n) => { button.current = n; });
   return (
-    <div className={cn('srp-period-picker', 'srp-period-picker--size-' + size, (invalid || missing) && 'srp-period-picker--invalid', disabled && 'srp-period-picker--disabled', readOnly && 'srp-period-picker--readonly', props.className)} data-invalid={(invalid || missing) ? '' : undefined} data-disabled={disabled ? '' : undefined} data-readonly={readOnly ? '' : undefined} style={props.style} data-component="period-picker" data-state={open ? 'open' : 'closed'} data-unit={unit}>
+    <div className={cn('srp-period-picker', 'srp-period-picker--size-' + size, (invalid || missing) && 'srp-period-picker--invalid', disabled && 'srp-period-picker--disabled', readOnly && 'srp-period-picker--readonly', props.className)} data-invalid={(invalid || missing) ? '' : undefined} data-disabled={disabled ? '' : undefined} data-readonly={readOnly ? '' : undefined} style={props.style} data-component="period-picker" data-state={open ? 'open' : 'closed'} data-unit={unit} data-clearable={showClear ? '' : undefined}>
       <PickerButton {...rest} block="srp-period-picker" buttonRef={mergedRef} lang={rest.lang ?? lang} open={open} panelId={base + '-panel'} invalid={invalid || missing} required={required} readOnly={readOnly} disabled={disabled} onOpen={show} onClose={() => close(false, 'trigger')}>
         <TruncatedText className={cn('srp-period-picker__value', value == null && 'srp-period-picker__value--empty')} data-empty={(value == null) ? '' : undefined}>{value == null ? placeholder : name(value)}</TruncatedText>
         <Icon icon={icons.CalendarToday} className="srp-period-picker__icon" />
       </PickerButton>
+      {showClear ? <span className="srp-period-picker__clear"><ClearButton field={button} tabStop onClear={clear} /></span> : null}
       <input ref={hidden} type="hidden" name={props.name} form={props.form} value={value == null ? '' : periodValue(value, unit)} disabled={disabled || !props.name} />
       <PickerValidity block="srp-period-picker" required={required} filled={value != null} disabled={disabled || readOnly} form={props.form} onInvalid={onInvalid} />
       <div ref={panel} id={base + '-panel'} role="dialog" aria-label={L.periodPlaceholder(unit)} lang={lang}

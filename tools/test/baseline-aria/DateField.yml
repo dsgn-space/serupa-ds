@@ -11,6 +11,20 @@
 - button "Continue"
 - paragraph: "Value: (none yet)"
 
+# Clearable
+- group "Date of birth":
+  - textbox "Month":
+    - /placeholder: MM
+    - text: "05"
+  - textbox "Day":
+    - /placeholder: DD
+    - text: "01"
+  - textbox "Year":
+    - /placeholder: YYYY
+    - text: "2030"
+  - button "Clear Date of birth"
+  - text: Month, day, year. For example, 03 27 2007
+
 # Disabled
 - group "Date of birth":
   - textbox "Month" [disabled]:

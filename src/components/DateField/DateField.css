@@ -12,6 +12,10 @@
 .srp-date-field__part--day, .srp-date-field__part--month { width: var(--date-field-short-width, var(--spacing-16)); }
 .srp-date-field__part--year { width: var(--date-field-year-width, var(--spacing-24)); }
 .srp-date-field__input { width: var(--sizing-full); font-variant-numeric: tabular-nums; }
+/* clearable: the × after the boxes, as tall a row as they are, its icon the size of theirs. */
+.srp-date-field__clear { --srp-input-icon: var(--input-icon-size-md, var(--spacing-4)); --srp-input-h: var(--input-height-md, var(--control-height-md)); display: flex; align-items: center; height: var(--srp-input-h); }
+.srp-date-field__clear--sm { --srp-input-icon: var(--input-icon-size-sm, var(--spacing-3\.5)); --srp-input-h: var(--input-height-sm, var(--control-height-sm)); }
+.srp-date-field__clear--lg { --srp-input-icon: var(--input-icon-size-lg, var(--spacing-5)); --srp-input-h: var(--input-height-lg, var(--control-height-lg)); }
 /* The order and an example, or what's wrong in its place, on a line under the boxes, as a Field's hint and error are drawn. */
 .srp-date-field__hint, .srp-date-field__error { flex-basis: var(--sizing-full); margin-block-start: calc(var(--spacing-1\.5) - var(--date-field-gap, var(--spacing-2))); font-size: var(--text-xs); line-height: var(--text-xs--line-height); overflow-wrap: anywhere; }
 .srp-date-field__hint { color: var(--date-field-hint, var(--fg-secondary)); }
