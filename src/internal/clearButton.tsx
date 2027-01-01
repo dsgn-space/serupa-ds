@@ -22,7 +22,7 @@ export function ClearButton({ field, className, tabStop, onClear }: {
   // The field's label is the page's, so it's read from there: once the field is drawn, and at each render after.
   const name = React.useSyncExternalStore(never, () => fieldName(field.current), () => '');
   return (
-    <button type="button" tabIndex={tabStop ? undefined : -1} className={cn('srp-input-action srp-input-action--icon', className)} aria-label={sds.labels.clearValue(name)}
+    <button type="button" tabIndex={tabStop ? undefined : -1} className={cn('srp-input-action srp-input-action--icon srp-input-action--clear', className)} aria-label={sds.labels.clearValue(name)}
       onMouseDown={(e) => e.preventDefault()} onClick={onClear}>
       <span className="srp-input-action__icon" aria-hidden><Icon icon={icons.Close} /></span>
     </button>

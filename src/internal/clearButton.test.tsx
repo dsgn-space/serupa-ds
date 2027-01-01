@@ -136,4 +136,17 @@ describe('clearable', () => {
     const s = document.querySelector('select')!;
     expect(s.getBoundingClientRect().right - parseFloat(css(s).paddingRight)).toBeLessThanOrEqual(clearer(s.parentElement!)!.getBoundingClientRect().left);
   });
+
+  test('right to left, the × stays clear of a path in Latin letters', async () => {
+    const screen = await render(<div dir="rtl" style={{ width: 200 }}><CascadeSelect aria-label="Area" clearable options={[{ value: 'a', label: 'A long area name', children: [{ value: 'a1', label: 'A long town name' }] }]} defaultValue={['a', 'a1']} /></div>);
+    const text = screen.getByText(/A long area name/).first().element().getBoundingClientRect();
+    expect(text.left).toBeGreaterThanOrEqual(clearer()!.getBoundingClientRect().right - 4);
+  });
+
+  test('the × is the same quiet gray in every field', async () => {
+    await render(<>{FIELDS.map(([name, make]) => <Field key={name} label={name}>{make({ clearable: true })}</Field>)}</>);
+    const all = [...document.querySelectorAll('button[aria-label^="Clear"]')];
+    expect(all).toHaveLength(FIELDS.length);
+    expect(new Set(all.map((b) => getComputedStyle(b).color)).size).toBe(1);
+  });
 });
