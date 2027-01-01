@@ -43,15 +43,23 @@ export function typeText(t) {
   return wrapped(text) ? text.slice(1, -1) : text;
 }
 
+/** A prop's default and its description. A block's or pattern's comments say the default in words too, for whoever reads
+ *  the copied code: the table has a column for it. Its demo data is left to those words ("Default: a demo account"). */
+function defaultOf(p, part) {
+  const value = p.defaultValue?.value != null ? String(p.defaultValue.value) : null;
+  if (!part || value == null) return { default: value, description: p.description };
+  return /^[[{(]/.test(value) && value.length > 40 ? { default: null, description: p.description } : { default: value, description: p.description.replace(/\s+Default: [^.]*\.$/, '') };
+}
+
 /**
  * Each component's props, by folder name: the components its <Name>.tsx exports, the one the folder is named for
- * first, each with its props (required first, then as declared).
- * @param {string[]} names the component folders to read
+ * first, each with its props (required first, then as declared). A block or pattern is read the same way.
+ * @param {string[]} names the component, block and pattern folders to read
  * @returns {Promise<Record<string, { name: string, description: string, props: { name: string, type: string, required: boolean, default: string | null, description: string, deprecated: string | null }[] }[]>>}
  */
 export async function componentProps(names, root = ROOT) {
   const { withCustomConfig } = await import('react-docgen-typescript');
-  const files = names.map((n) => path.join(root, 'src', 'components', n, `${n}.tsx`)).filter((f) => fs.existsSync(f));
+  const files = names.flatMap((n) => ['components', 'blocks', 'patterns'].map((kind) => path.join(root, 'src', kind, n, `${n}.tsx`))).filter((f) => fs.existsSync(f));
   const parser = withCustomConfig(path.join(root, 'tsconfig.json'), docgenOptions);
   // One program for every file: a program per file would read React's types 120 times.
   const config = ts.getParsedCommandLineOfConfigFile(path.join(root, 'tsconfig.json'), {}, { ...ts.sys, onUnRecoverableConfigFileDiagnostic: () => {} });
@@ -61,18 +69,17 @@ export async function componentProps(names, root = ROOT) {
     const name = path.basename(file, '.tsx');
     const docs = parser.parseWithProgramProvider(file, () => program);
     // The components the folder's index.ts exports: a helper beside them (buttonClass) or a part kept inside isn't one.
-    const index = fs.readFileSync(path.join(path.dirname(file), 'index.ts'), 'utf8');
-    const exported = new Set([...index.matchAll(/^export \{([^}]*)\}/gm)].flatMap((m) => m[1].split(',').map((v) => v.trim().split(/\s+as\s+/).pop())));
+    // A block or pattern has no index.ts: everything it exports is for the app that copies it.
+    const index = [path.join(path.dirname(file), 'index.ts')].filter((f) => fs.existsSync(f)).map((f) => fs.readFileSync(f, 'utf8'))[0];
+    const exported = new Set([...(index ?? '').matchAll(/^export \{([^}]*)\}/gm)].flatMap((m) => m[1].split(',').map((v) => v.trim().split(/\s+as\s+/).pop())));
     out[name] = docs
-      .filter((d) => /^[A-Z]/.test(d.displayName) && exported.has(d.displayName))
+      .filter((d) => /^[A-Z]/.test(d.displayName) && (index == null || exported.has(d.displayName)))
       .map((d) => ({
         name: d.displayName,
         description: d.description,
         props: Object.values(d.props)
           .map((p) => ({
-            name: p.name, type: typeText(p.type), required: p.required,
-            default: p.defaultValue?.value != null ? String(p.defaultValue.value) : null,
-            description: p.description, deprecated: /** @type {Record<string, string> | undefined} */ (p.tags)?.deprecated ?? null,
+            name: p.name, type: typeText(p.type), required: p.required, ...defaultOf(p, index == null), deprecated: /** @type {Record<string, string> | undefined} */ (p.tags)?.deprecated ?? null,
           }))
           .sort((a, b) => Number(b.required) - Number(a.required)),
       }))

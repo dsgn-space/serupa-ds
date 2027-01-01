@@ -1,4 +1,4 @@
-import { Meta, Canvas } from '@storybook/addon-docs/blocks';
+import { Meta, Canvas, Stories as Examples } from '@storybook/addon-docs/blocks';
 import * as Stories from './Appointment.stories';
 
 <Meta of={Stories} />
@@ -18,6 +18,8 @@ A time with someone, picked by day and then by time, with your details and a con
 - Not for a stay over several nights: that's the [Booking pattern](?path=/docs/patterns-booking--docs).
 - Not for a team's own events: that's the [Team calendar pattern](?path=/docs/patterns-team-calendar--docs).
 
+<Examples title="Examples" includePrimary={false} />
+
 ## What each part is for
 
 - **The day comes first, on a calendar.** Days with no free time are struck through and can't be picked, and the line under the calendar says so (1.4.1).
@@ -31,8 +33,6 @@ A time with someone, picked by day and then by time, with your details and a con
 - **Once booked, the form gives way to a confirmation** whose heading takes focus and says when. "Book another time" brings the form back, with focus on its first heading (2.4.3, 4.1.3).
 - **While the times load**, set `loading`: one placeholder, named "Loading times". **A load that fails says so**: set `loadFailed` and pass `onRetry`.
 - **A skip link** first, into main, as on every page.
-
-<Canvas of={Stories.BookFails} />
 
 ## What stays your app's job
 

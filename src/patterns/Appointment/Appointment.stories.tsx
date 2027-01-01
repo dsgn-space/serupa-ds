@@ -15,7 +15,7 @@ type Story = StoryObj<typeof meta>;
 /** Pick a day (days with no free time are struck through), then a time; taken times stay listed, disabled. */
 export const Default: Story = {};
 
-/** The time was taken meanwhile: the page says so next to Book and keeps everything. */
+/** The time was taken meanwhile. Pick a time, fill in your details and press Book: the page says so next to Book and keeps everything. */
 export const BookFails: Story = { tags: ['!visual'], args: { onBook: () => new Promise((_, no) => setTimeout(() => no(new Error('taken')), 600)) } };
 
 /** The times are on their way from the server: the h1 stays, with a placeholder under it. */

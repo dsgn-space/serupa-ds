@@ -1,4 +1,4 @@
-import { Meta, Canvas } from '@storybook/addon-docs/blocks';
+import { Meta, Canvas, Stories as Examples } from '@storybook/addon-docs/blocks';
 import * as Stories from './SendMoney.stories';
 
 <Meta of={Stories} />
@@ -18,6 +18,8 @@ Choose who, say how much, see what they'll get, check it all on a review step, t
 - Not for paying a bill or a shop: that's the [Checkout pattern](?path=/docs/patterns-checkout--docs).
 - Not for adding someone new: that's its own form, with their bank details checked first.
 
+<Examples title="Examples" includePrimary={false} />
+
 ## What each part is for
 
 - **Who it's to is a group of radios named by the question**, each with their bank as its description (1.3.1).
@@ -27,8 +29,6 @@ Choose who, say how much, see what they'll get, check it all on a review step, t
 - **Each step's heading takes focus**: the review, the form again on Change, and the answer once sent (2.4.3).
 - **Send names the total and shows it's busy**; a transfer that can't be sent says nothing moved and stays on the review (3.3.4, 4.1.3).
 - **A skip link** first, into main, as on every page.
-
-<Canvas of={Stories.SendFails} />
 
 ## What stays your app's job
 

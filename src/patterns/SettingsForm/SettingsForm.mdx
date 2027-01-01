@@ -1,4 +1,4 @@
-import { Meta, Canvas } from '@storybook/addon-docs/blocks';
+import { Meta, Canvas, Stories as Examples } from '@storybook/addon-docs/blocks';
 import * as Stories from './SettingsForm.stories';
 
 <Meta of={Stories} />
@@ -24,6 +24,8 @@ A settings page made of sections, each with its own Save, its own errors and its
 - **Group by how many there are.** Under about 7 settings, one list with no sections. From 7 to 15, sections with headings, as here. More than 15, a page per group behind vertical [Tabs](?path=/docs/components-navigation-tabs--docs) or a [Sidebar](?path=/docs/components-navigation-sidebar--docs), so no page scrolls past two screens.
 - **Order by use.** The settings people change most come first; the ones that can't be undone (delete the workspace, leave the team) come last, in their own section.
 
+<Examples title="Examples" includePrimary={false} />
+
 ## What each part is for
 
 - **A [Settings section block](?path=/docs/blocks-settings-section--docs) per group**: a region named by its heading, a sentence on what it's for, the fields, and its own Save with [SaveStatus](?path=/docs/components-feedback-savestatus--docs) beside it. A change in one section never saves another (3.2.2). Each Save names its section ("Save profile"), so a screen reader's list of buttons tells them apart.
@@ -34,12 +36,6 @@ A settings page made of sections, each with its own Save, its own errors and its
 - **While the settings load** (`loading`), the page and its section headings are there with placeholder fields, busy, named once ("Loading settings"). The form starts from `initial` once they're in.
 - **A load that fails says so** (3.3.1). With `loadFailed` and `onRetry`, the page keeps its h1 and says "Couldn’t load your settings" with Try again in the sections' place, so nobody edits settings that aren't theirs.
 - **A skip link** first, into main, as on every page.
-
-<Canvas of={Stories.SaveFails} />
-
-<Canvas of={Stories.Loading} />
-
-<Canvas of={Stories.LoadFailed} />
 
 ## What stays your app's job
 

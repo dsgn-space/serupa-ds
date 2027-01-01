@@ -1,4 +1,4 @@
-import { Meta, Canvas } from '@storybook/addon-docs/blocks';
+import { Meta, Canvas, Stories as Examples } from '@storybook/addon-docs/blocks';
 import * as Stories from './FileBrowser.stories';
 
 <Meta of={Stories} />
@@ -18,6 +18,8 @@ One folder's files as a list people pick from: move or delete several at once, w
 - Not for records with columns to compare or sort: that's a Table with select cells, as in the [List with search and filters pattern](?path=/docs/patterns-list-with-search-and-filters--docs).
 - Not for adding files to a form: that's [File upload](?path=/docs/components-forms-fileupload--docs) on its own.
 
+<Examples title="Examples" includePrimary={false} />
+
 ## What each part is for
 
 - **The files are a list with rows to pick.** List with `selectionMode="multiple"` is a grid with one Tab stop: Up and Down move between rows, Space picks the focused one, Shift with the arrows picks a run, and Ctrl or Cmd+A picks every file. Each row is named by its file and says whether it's picked (1.3.1, 2.1.1, 4.1.2). The checkboxes are there for the pointer.
@@ -32,14 +34,6 @@ One folder's files as a list people pick from: move or delete several at once, w
 - **The h1 is the folder's name**, with the breadcrumb above it and how many files under it (2.4.8).
 - **An empty folder says so**, with what to do and Upload files. **While the files load**, set `loading`: the list is busy with placeholder rows, named once ("Loading files"). **A load that fails says so**: set `loadFailed` and pass `onRetry`.
 - **A skip link** first, into main, as on every page.
-
-With files picked:
-
-<Canvas of={Stories.Selected} />
-
-<Canvas of={Stories.Empty} />
-
-<Canvas of={Stories.Loading} />
 
 ## What stays your app's job
 

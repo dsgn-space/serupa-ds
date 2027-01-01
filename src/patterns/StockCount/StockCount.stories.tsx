@@ -22,7 +22,7 @@ export const Partial: Story = { args: { items: [
   { id: 'c', sku: 'TH-010', name: 'Jasmine tea, 100 g', location: 'Aisle 1, shelf B', expected: 120, counted: null },
 ] } };
 
-/** Saving fails: it says so where Save is, and every count stays. */
+/** Saving fails. Press Save counts: it says so where Save is, and every count stays. */
 export const SaveFails: Story = { tags: ['!visual'], args: { onSave: () => new Promise((_, no) => setTimeout(() => no(new Error('offline')), 600)) } };
 
 /** While the stock loads: placeholder rows in the grid. */

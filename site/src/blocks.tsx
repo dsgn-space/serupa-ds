@@ -104,9 +104,8 @@ const PACKAGE = '@diki-stwn/serupa-ds';
 /** How to bring in a block or pattern, a press away: the command that writes it into the app, with a prompt that has a
  *  coding agent add it the Serupa way. Other pages have neither. */
 function getIt(page: Page): { line: string; prompt: string } | null {
-  const kind = /^src\/(blocks|patterns)\/(\w+)\//.exec(page.file);
-  if (!kind?.[2]) return null;
-  const name = kind[2], what = kind[1] === 'blocks' ? 'block' : 'pattern';
+  if (!page.part || !page.adds) return null;
+  const name = page.part, what = page.section === 'Blocks' ? 'block' : 'pattern';
   const line = `npx serupa-add ${name}`;
   return { line, prompt: `Add the ${name} ${what} from the Serupa design system (${PACKAGE}): run \`${line}\`, which writes src/serupa/${name}.tsx as source this app owns. Before changing it, read node_modules/${PACKAGE}/skills/serupa/SKILL.md and follow it, and look up each component it uses with \`npx serupa-docs <Component>\`. Keep Serupa's components and tokens rather than writing your own, and keep it WCAG 2.2 AA in every theme.` };
 }
@@ -329,8 +328,9 @@ const VERDICT = /^(Do|Don['’]t):\s*/;
 const lead = (entry: { name: string; description: string }) => {
   const said = VERDICT.exec(entry.description), named = VERDICT.exec(entry.name);
   const word = (m: RegExpExecArray) => (m[1] ?? '').replace('’', "'");
-  if (!said || !named || word(named) !== word(said)) return entry.description;
-  const rest = entry.description.slice(said[0].length);
+  // So does one that opens with the example's own name ("Offline: the page as it was loaded").
+  const opening = said && named && word(named) === word(said) ? said[0] : entry.description.startsWith(`${entry.name}: `) ? `${entry.name}: ` : '';
+  const rest = entry.description.slice(opening.length);
   return rest.charAt(0).toUpperCase() + rest.slice(1);
 };
 
