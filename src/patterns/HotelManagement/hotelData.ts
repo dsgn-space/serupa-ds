@@ -81,10 +81,9 @@ export const demoRooms: HotelRoom[] = [
   room('301', 'Suite', SUITE, 'ready'), room('302', 'Suite', SUITE, 'ready'), room('303', 'Suite', SUITE, 'dirty'),
 ];
 const breakfast = (n: number) => ({ label: `Breakfast, ${n}`, amount: n * 85_000 });
-let made = 0;
 const stay = (number: string, guest: string, from: number, to: number, state: HotelStay['state'], more: Partial<HotelStay> = {}): HotelStay => {
   const rate = demoRooms.find((r) => r.number === number)?.rate ?? 0;
-  const s: HotelStay = { id: `stay-${++made}`, guest, people: 2, room: number, arrive: on(from), leave: on(to), rate, extras: [], paid: 0, state, ...more };
+  const s: HotelStay = { id: `stay-${number}-${from}`, guest, people: 2, room: number, arrive: on(from), leave: on(to), rate, extras: [], paid: 0, state, ...more };
   return { ...s, paid: more.paid ?? (state === 'out' ? dueOn(s) : 0) };
 };
 export const demoStays: HotelStay[] = [

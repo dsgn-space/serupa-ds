@@ -90,6 +90,11 @@ const demo: HotelRoomType[] = [
 const plural = (n: number, one: string) => `${n} ${one}${n === 1 ? '' : 's'}`;
 type Problem = 'name' | 'email';
 
+// The sun coming up over the water: put your own mark here.
+function HotelBrand({ name }: { name: string }) {
+  return <span className="inline-flex items-center gap-2 text-lg font-semibold"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" aria-hidden="true" className="shrink-0 text-accent"><path d="M5.5 12a6.5 6.5 0 0 1 13 0z" fill="currentColor" stroke="none" /><path d="M3 15.5h18M7 20h10" /></svg>{name}</span>;
+}
+
 /** The hotel's website: its rooms for your dates, then your details, then a booked room. */
 export function HotelBooking({ hotel = 'Tirta Pagi Hotel', rooms = demo, today = '2026-03-11', defaultDates, currency = 'IDR', prepaidDiscount = 10, cancelDays = 2, onBook, loading = false, loadFailed = false, onRetry, online }: HotelBookingProps) {
   const locale = useLocale(), ids = React.useId();
@@ -307,7 +312,7 @@ export function HotelBooking({ hotel = 'Tirta Pagi Hotel', rooms = demo, today =
   return (
     <div className="min-h-screen bg-bg text-fg">
       <SkipLink />
-      <Navbar brand={<span className="text-base font-semibold">{hotel}</span>}>
+      <Navbar brand={<HotelBrand name={hotel} />}>
         {!room || !dates ? <><NavbarLink href="#rooms">Rooms</NavbarLink><NavbarLink href="#good-to-know">Good to know</NavbarLink></> : null}
       </Navbar>
       <main id="main" className="outline-none" aria-busy={loading && !loadFailed ? true : undefined}>

@@ -89,6 +89,11 @@ const put = (h: Hotel, stay?: HotelStay, room?: HotelRoom): Hotel => ({
   stays: !stay ? h.stays : h.stays.some((s) => s.id === stay.id) ? h.stays.map((s) => (s.id === stay.id ? stay : s)) : [...h.stays, stay],
 });
 
+// The sun coming up over the water: put your own mark here.
+function HotelBrand({ name }: { name: string }) {
+  return <span className="inline-flex items-center gap-2 text-lg font-semibold"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" aria-hidden="true" className="shrink-0 text-accent"><path d="M5.5 12a6.5 6.5 0 0 1 13 0z" fill="currentColor" stroke="none" /><path d="M3 15.5h18M7 20h10" /></svg>{name}</span>;
+}
+
 /** The hotel's app: a bar with search, its screens beside main (under it on a phone), and a panel for each stay. */
 export function HotelManagement({ hotel: name = 'Tirta Pagi Hotel', today = DEMO_TODAY, rooms: startRooms = demoRooms, stays: startStays = demoStays, defaultScreen = 'today', defaultStay, onChange, loading = false, loadFailed = false, roomsFailed = false, onRetry, online }: HotelManagementProps) {
   const locale = useLocale();
@@ -192,7 +197,7 @@ export function HotelManagement({ hotel: name = 'Tirta Pagi Hotel', today = DEMO
   return (
     <AppShell background="muted" sidebarFrom="md"
       header={<Navbar sticky size="full"
-        brand={<span className="text-base font-semibold">{name}</span>}
+        brand={<HotelBrand name={name} />}
         actions={<><Button variant="ghost" startIcon="search" aria-keyshortcuts="Control+K Meta+K" disabled={waiting} onClick={() => setSearching(true)}>Find a guest</Button><Avatar name="Wayan Adi" size="sm" /></>} />}
       sidebar={<Sidebar aria-label="Hotel"><SidebarSection>
         {SCREENS.map((s) => <SidebarItem key={s.id} icon={s.icon} label={s.label} badge={s.id === 'housekeeping' ? clean : undefined} {...link(s.id)} />)}

@@ -21,7 +21,7 @@ export const RoomCalendar: Story = { args: { defaultScreen: 'calendar' } };
 export const Housekeeping: Story = { args: { defaultScreen: 'housekeeping' } };
 
 /** A guest whose room isn't ready: why, and a room that is, one press away. */
-export const RoomNotReady: Story = { args: { defaultStay: 'stay-2' } };
+export const RoomNotReady: Story = { args: { defaultStay: 'stay-101-0' } };
 
 /** The day is on its way: one placeholder, named once. */
 export const Loading: Story = { args: { loading: true } };
