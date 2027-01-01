@@ -13,8 +13,8 @@ const SKIP: string[] = [];
 const KEYS = ['ArrowDown', 'ArrowUp', 'ArrowLeft', 'ArrowRight', 'Home', 'End', 'PageDown', 'PageUp', 'Enter', ' ', 'Delete', '/', '-'];
 const frame = () => new Promise((done) => requestAnimationFrame(() => setTimeout(done, 0)));
 // The page's markup without what changes by itself: a button's pressed look (it shows a key going down, whoever takes
-// it) and icons drawn as they load.
-const html = (root: Element) => root.innerHTML.replace(/ data-pressed=""/g, '').replace(/<svg[\s\S]*?<\/svg>/g, '');
+// it), the keyboard-focus mark any key sets, and icons drawn as they load.
+const html = (root: Element) => root.innerHTML.replace(/ data-pressed=""| data-key-focus=""/g, '').replace(/<svg[\s\S]*?<\/svg>/g, '');
 const focusable = (root: Element) => [...root.querySelectorAll<HTMLElement>('button, input, [tabindex], a[href], [role="separator"]')]
   .filter((el) => el.tabIndex >= 0 && el.checkVisibility());
 

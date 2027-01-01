@@ -70,7 +70,7 @@ export interface BookingProps {
   /** The place failed to load: a message with Try again, which calls onRetry. Default: false. */
   loadFailed?: boolean | undefined;
   /** Loads the place again, after a failed load. */
-  onRetry?: (() => void) | undefined;
+  onRetry?: (() => void | Promise<unknown>) | undefined;
   /** Whether the app can reach its server. Left out, it follows the browser; false shows “You’re offline” at the top of
       the page, with what still works. */
   online?: boolean | undefined;
@@ -108,9 +108,19 @@ export function bookedStays(taken: readonly string[]): { start: string; end: str
   return out;
 }
 
+// Each formatter made once per locale: every change of dates checks the stay again (Gemini, 1 Jan).
+// module state: a formatter for a locale, the same for every request: it holds nothing of one.
+const dates = new Map<string, Intl.DateTimeFormat>(), lists = new Map<string, Intl.ListFormat>();
 const words = (locale: string | undefined, a: string, b?: string) => {
-  const f = new Intl.DateTimeFormat(locale, { dateStyle: 'medium', calendar: 'gregory', numberingSystem: 'latn' });
+  let f = dates.get(locale ?? '');
+  if (!f) dates.set(locale ?? '', f = new Intl.DateTimeFormat(locale, { dateStyle: 'medium', calendar: 'gregory', numberingSystem: 'latn' }));
   return (b && b !== a ? f.formatRange(day(a), day(b)) : f.format(day(a))).replace(/[\u2009\u202f]/g, ' ');
+};
+
+const and = (locale: string | undefined): Intl.ListFormat => {
+  let f = lists.get(locale ?? '');
+  if (!f) lists.set(locale ?? '', f = new Intl.ListFormat(locale, { type: 'conjunction' }));
+  return f;
 };
 
 /** What's wrong with the dates, as a sentence, or null when they can be booked. */
@@ -119,7 +129,7 @@ export function stayProblem(stay: { start: string; end: string } | null, place: 
   const hit = takenIn(stay, place.taken);
   // Each run of booked nights on its own ("Nov 12 and Nov 26"), so the open nights between two runs aren't named.
   const runs = bookedStays(hit).map((r) => words(locale, r.start, iso(shift(day(r.end), -1))));
-  if (hit.length) return `${hit.length === 1 ? 'The night of' : 'The nights of'} ${new Intl.ListFormat(locale, { type: 'conjunction' }).format(runs)} ${hit.length === 1 ? 'is' : 'are'} already booked. Choose other dates.`;
+  if (hit.length) return `${hit.length === 1 ? 'The night of' : 'The nights of'} ${and(locale).format(runs)} ${hit.length === 1 ? 'is' : 'are'} already booked. Choose other dates.`;
   if (nightsBetween(stay.start, stay.end) < place.minNights) return `Stay at least ${formatNumber(place.minNights, locale)} ${place.minNights === 1 ? 'night' : 'nights'}.`;
   return null;
 }
@@ -178,7 +188,7 @@ export function Booking({ place = demo, currency = 'USD', today = '2026-11-05', 
       <header className="flex flex-wrap items-center justify-between gap-3 border-b border-separator bg-bg-raised px-4 py-3">
         <p className="m-0 text-base font-semibold">Acme Stays</p>
       </header>
-      <Container as="main" size="lg" className="py-8 outline-none" id="main">
+      <Container as="main" size="lg" className="py-8 outline-none" id="main" aria-busy={loading && !loadFailed ? true : undefined}>
         <Stack gap={0}>
           <OfflineBanner online={online} placement="inline" className="mb-6">These dates are from when the page loaded and may have gone. Reserving needs a connection.</OfflineBanner>
           <PageHeader breadcrumb={[{ label: 'Stays', href: '#stays' }, { label: place.name }]} title={place.name}

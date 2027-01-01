@@ -110,7 +110,7 @@ export function Reviews({ product = 'Featherlight jacket', reviews = demo, pageS
         <p className="m-0 text-base font-semibold">Acme Outdoors</p>
         <Link underline="hover" href="#bag">Bag</Link>
       </header>
-      <Container as="main" size="lg" className="py-8 outline-none" id="main">
+      <Container as="main" size="lg" className="py-8 outline-none" id="main" aria-busy={loading && !loadFailed ? true : undefined}>
         <Stack gap={0}>
           <OfflineBanner online={online} placement="inline" className="mb-6">These are the reviews loaded before you went offline. Marking one helpful needs a connection.</OfflineBanner>
           <PageHeader breadcrumb={[{ label: product, href: '#product' }, { label: 'Reviews' }]} title={`Reviews of the ${product}`} />

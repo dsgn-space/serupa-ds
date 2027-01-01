@@ -212,3 +212,13 @@ describe('Appointment: the heading’s article and a long email (Gemini 31 Dec)'
     } finally { await browser.viewport(900, 700); }
   });
 });
+
+test('many slots in one locale make their date formatters once (Gemini 1 Jan)', () => {
+  const I = Intl as unknown as Record<'DateTimeFormat', object>, DF = I.DateTimeFormat;
+  let n = 0;
+  I.DateTimeFormat = new Proxy(DF, { construct(t, a, nt) { n++; return Reflect.construct(t as typeof Intl.DateTimeFormat, a, nt) as object; } });
+  try {
+    for (let i = 0; i < 200; i++) { slotWords('2026-03-04', '10:30', 'en-GB'); timeWords('09:15', 'en-GB'); }
+    expect(n).toBeLessThanOrEqual(2);
+  } finally { I.DateTimeFormat = DF; }
+});

@@ -18,13 +18,14 @@ function DividerRender({ ref, ...props }: DividerProps & React.RefAttributes<HTM
   const rest = omit(props, { orientation: 1, label: 1, decorative: 1, surface: 1, className: 1 });
   const vertical = props.orientation === 'vertical';
   const surface = props.surface;
-  const label = props.label != null && props.label !== false && props.label !== '' && !vertical ? props.label : null;
+  const label = props.label != null && props.label !== false && (typeof props.label !== 'string' || props.label.trim() !== '') && !vertical ? props.label : null;
   const cls = cn('srp-divider', vertical && 'srp-divider--vertical', label != null && 'srp-divider--label', (surface === 'dark' || surface === 'light') && 'srp-divider--on-' + surface, props.className);
   const a11y: React.AriaAttributes & { role?: React.AriaRole; 'aria-label'?: string } = props.decorative ? { role: 'none', 'aria-hidden': true } : { role: 'separator', 'aria-orientation': vertical ? 'vertical' : undefined };
   // A separator's children are presentational, so screen readers skip a label inside one. A text label names the
   // separator instead; any other label stays plain text between two lines that are only drawn.
   if (label != null && !props.decorative) {
-    if (typeof label === 'string' || typeof label === 'number') { if (rest['aria-label'] == null) a11y['aria-label'] = String(label); }
+    // The caller's aria-label or aria-labelledby stands alone.
+    if (typeof label === 'string' || typeof label === 'number') { if (rest['aria-label'] == null && rest['aria-labelledby'] == null) a11y['aria-label'] = String(label); }
     else { delete a11y.role; }
   }
   if (label == null && !vertical) return <hr {...rest} {...a11y} ref={ref as React.Ref<HTMLHRElement>} className={cls} data-component="divider" role={props.decorative ? 'none' : undefined} />;

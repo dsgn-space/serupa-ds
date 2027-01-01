@@ -219,3 +219,22 @@ describe('Dashboard: Gemini, 26 December', () => {
     } finally { document.body.style.margin = was[0]; root.style.fontSize = was[1]; await page.viewport(900, 700); }
   });
 });
+
+describe('Dashboard: a goal or a plan of 0 (Gemini 1 Jan)', () => {
+  const some: DashboardData = { ...empty, stats: [{ label: 'Active', value: '1' }], projects: [{ name: 'Alpha', href: '#alpha', status: 'Active', updated: '2026-11-06' }] };
+  test('a goal of 0 says 0 of 0, not of 100; storage of 0 of 0 is not almost full', async () => {
+    const screen = await render(<SerupaProvider locale="en-US"><Dashboard data={{ ...some, storage: { used: 0, limit: 0 }, goal: { label: 'Launch checklist', done: 0, total: 0 } }} /></SerupaProvider>);
+    await expect.element(screen.getByRole('progressbar', { name: 'Launch checklist' })).toHaveAttribute('aria-valuetext', '0 of 0 done');
+    await expect.element(screen.getByRole('meter', { name: 'Storage' })).toHaveAttribute('aria-valuetext', '0 GB of 0 GB');
+  });
+
+  test('a real goal and a nearly full plan still say so', async () => {
+    const screen = await render(<SerupaProvider locale="en-US"><Dashboard data={{ ...some, storage: { used: 9, limit: 10 }, goal: { label: 'Launch checklist', done: 2, total: 5 } }} /></SerupaProvider>);
+    await expect.element(screen.getByRole('progressbar', { name: 'Launch checklist' })).toHaveAttribute('aria-valuetext', '2 of 5 done');
+    await expect.element(screen.getByRole('meter', { name: 'Storage' })).toHaveAttribute('aria-valuetext', expect.stringMatching(/almost full$/));
+  });
+  test('a load that failed while loading is still set is not busy', async () => {
+    await render(<SerupaProvider locale="en-US"><Dashboard loading loadFailed /></SerupaProvider>);
+    expect(document.querySelector('main')!.hasAttribute('aria-busy')).toBe(false);
+  });
+});

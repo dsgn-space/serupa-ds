@@ -113,7 +113,7 @@ export function Transactions({ transactions = demo, currency = 'USD', account = 
         <p className="m-0 text-base font-semibold">Acme Bank</p>
         <Link underline="hover" href="#accounts">Accounts</Link>
       </header>
-      <Container as="main" size="lg" className="py-8 outline-none" id="main">
+      <Container as="main" size="lg" className="py-8 outline-none" id="main" aria-busy={loading && !loadFailed ? true : undefined}>
         <Stack gap={0}>
           <OfflineBanner online={online} placement="inline" className="mb-6">These are the transactions loaded before you went offline. New ones show when you’re back.</OfflineBanner>
           <PageHeader breadcrumb={[{ label: 'Accounts', href: '#accounts' }, { label: account }]} title={`${account}: transactions`} />

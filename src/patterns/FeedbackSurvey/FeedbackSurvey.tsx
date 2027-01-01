@@ -22,7 +22,7 @@ import { Stack } from '../../components/Stack/Stack';
    - 1.3.1: the choices are named groups, radios for one answer and checkboxes for several.
    - 3.3.1: a missing rating, or an email asked for and not given, is said next to its question when you send, and
      focus goes to the first; the email field shows only once you've said we may write back.
-   - 1.3.5: the email field says what it's for autofill.
+   - 1.3.5: the email field tells autofill what it's for.
    - 3.3.4, 4.1.3: Send shows it's busy and thanks you only once the server says so; one that fails says so next to the
      button and keeps every answer.
    - 2.4.3, 4.1.3: once sent, the questions give way to a thank-you whose heading takes focus.

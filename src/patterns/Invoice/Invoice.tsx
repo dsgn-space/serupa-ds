@@ -76,7 +76,7 @@ export interface InvoiceProps {
   /** The invoice failed to load: a message with Try again, which calls onRetry. Default: false. */
   loadFailed?: boolean | undefined;
   /** Loads the invoice again, after a failed load. */
-  onRetry?: (() => void) | undefined;
+  onRetry?: (() => void | Promise<unknown>) | undefined;
   /** Whether the app can reach its server. Left out, it follows the browser; false shows “You’re offline” at the top of
       the page, with what still works. */
   online?: boolean | undefined;
@@ -161,7 +161,7 @@ export function Invoice({ invoice: start = demo, currency = 'USD', today = '2025
       <header className="flex flex-wrap items-center justify-between gap-3 border-b border-separator bg-bg-raised px-4 py-3">
         <p className="m-0 text-base font-semibold">Acme</p>
       </header>
-      <Container as="main" size="lg" className="py-8 outline-none" id="main">
+      <Container as="main" size="lg" className="py-8 outline-none" id="main" aria-busy={loading && !loadFailed ? true : undefined}>
         <Stack gap={0}>
           <OfflineBanner online={online} placement="inline" className="mb-6">This is the invoice as it was when the page loaded. Paying needs a connection.</OfflineBanner>
           <PageHeader breadcrumb={[{ label: 'Invoices', href: '#invoices' }, { label: inv.number }]} title={name} headingRef={heading} />

@@ -75,9 +75,9 @@ const demoModules: CourseModule[] = [
 
 /** How many lessons are done of how many, and the first one not done (null when every one is). */
 export function courseProgress(modules: CourseModule[], done: string[]) {
-  const all = modules.flatMap((m) => m.lessons);
-  const next = all.find((l) => !done.includes(l.id)) ?? null;
-  return { done: all.filter((l) => done.includes(l.id)).length, total: all.length, next, nextModule: modules.find((m) => m.lessons.includes(next!))?.id ?? null };
+  const all = modules.flatMap((m) => m.lessons), isDone = new Set(done);   // one lookup a lesson, not a scan
+  const next = all.find((l) => !isDone.has(l.id)) ?? null;
+  return { done: all.filter((l) => isDone.has(l.id)).length, total: all.length, next, nextModule: modules.find((m) => m.lessons.includes(next!))?.id ?? null };
 }
 
 /** The course page: a skip link, a header, then main with the h1, progress, Continue, and the modules. */
@@ -86,7 +86,7 @@ export function CourseOverview({ title = 'Typography for the screen', descriptio
   const locale = useLocale();
   const num = (n: number) => formatNumber(n, locale);
   const [done, setDone] = React.useState(defaultDone);
-  const p = courseProgress(modules, done);
+  const p = courseProgress(modules, done), isDone = new Set(done);
   const [open, setOpen] = React.useState<string[]>(p.nextModule ? [p.nextModule] : []);
   // Modules that arrive after a first render with none (loaded later) open the one with the next lesson, once.
   const [seeded, setSeeded] = React.useState(!!p.nextModule);
@@ -109,7 +109,7 @@ export function CourseOverview({ title = 'Typography for the screen', descriptio
         <p className="m-0 text-base font-semibold">Acme</p>
         <Link underline="hover" href="#courses">Your courses</Link>
       </header>
-      <Container as="main" size="md" className="py-8 outline-none wrap-anywhere" id="main">
+      <Container as="main" size="md" className="py-8 outline-none wrap-anywhere" id="main" aria-busy={loading && !loadFailed ? true : undefined}>
         <Stack gap={0}>
           <OfflineBanner online={online} placement="inline" className="mb-6">This is your progress as it was when the page loaded. Lessons need a connection.</OfflineBanner>
           <PageHeader breadcrumb={[{ label: 'Your courses', href: '#courses' }, { label: title }]} title={title} description={description} />
@@ -120,7 +120,7 @@ export function CourseOverview({ title = 'Typography for the screen', descriptio
           <div className="flex flex-col gap-6 pt-6">
             <p className="m-0 flex flex-wrap items-center gap-2 text-fg-secondary">
               <Avatar name={teacher} alt="" size="sm" />
-              <span>With {teacher} · {num(p.total)} {p.total === 1 ? 'lesson' : 'lessons'} · {total} in all</span>
+              <span className="min-w-0 wrap-anywhere">With {teacher} · {num(p.total)} {p.total === 1 ? 'lesson' : 'lessons'} · {total} in all</span>
             </p>
             <Card className="flex flex-col gap-4">
               <Progress label="Course progress" value={p.done} max={p.total} showValue tone={p.next ? 'primary' : 'success'}
@@ -139,7 +139,7 @@ export function CourseOverview({ title = 'Typography for the screen', descriptio
             </Card>
             <Accordion selectionMode="multiple" value={open} onValueChange={setOpen} headingLevel={2} variant="card">
               {modules.map((m, mi) => {
-                const d = m.lessons.filter((l) => done.includes(l.id)).length;
+                const d = m.lessons.filter((l) => isDone.has(l.id)).length;
                 return (
                   <AccordionItem key={m.id} value={m.id} title={<span className="flex flex-wrap items-baseline gap-x-3">
                     <span>{num(mi + 1)}. {m.title}</span>
@@ -152,7 +152,7 @@ export function CourseOverview({ title = 'Typography for the screen', descriptio
                             <Link href={`#lesson-${l.id}`}>{l.title}</Link>
                             <span className="block text-sm text-fg-secondary"><Duration value={l.minutes} unit="minute" />{l.id === p.next?.id ? ' · Up next' : ''}</span>
                           </span>
-                          <Checkbox aria-label={`Done: ${l.title}`} checked={done.includes(l.id)} onCheckedChange={(on) => mark(l.id, on)}>Done</Checkbox>
+                          <Checkbox aria-label={`Done: ${l.title}`} checked={isDone.has(l.id)} onCheckedChange={(on) => mark(l.id, on)}>Done</Checkbox>
                         </li>
                       ))}
                     </ol>

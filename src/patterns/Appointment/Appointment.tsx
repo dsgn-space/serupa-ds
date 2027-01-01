@@ -76,7 +76,7 @@ export interface AppointmentProps {
   /** The times failed to load: a message with Try again, which calls onRetry. Default: false. */
   loadFailed?: boolean | undefined;
   /** Loads the times again, after a failed load. */
-  onRetry?: (() => void) | undefined;
+  onRetry?: (() => void | Promise<unknown>) | undefined;
   /** Whether the app can reach its server. Left out, it follows the browser; false shows “You’re offline” at the top of
       the page, with what still works. */
   online?: boolean | undefined;
@@ -102,18 +102,29 @@ const iso = (d: Date) => `${d.getFullYear()}-${String(d.getMonth() + 1).padStart
 export const freeDays = (slots: Readonly<Record<string, readonly AppointmentSlot[]>>): string[] =>
   Object.keys(slots).filter((d) => slots[d]!.some((s) => s.free)).sort();
 
+// Each formatter made once per locale: a day pick writes every slot's time and name (Gemini, 1 Jan).
+// module state: a formatter for a locale and its options, the same for every request: it holds nothing of one.
+const formats = new Map<string, Intl.DateTimeFormat>();
+const dayFormat = (locale: string | undefined, time: boolean): Intl.DateTimeFormat => {
+  const key = (time ? 't ' : 'd ') + (locale ?? '');
+  let f = formats.get(key);
+  if (!f) formats.set(key, f = new Intl.DateTimeFormat(locale, time ? { hour: 'numeric', minute: '2-digit', numberingSystem: 'latn' }
+    : { weekday: 'long', month: 'long', day: 'numeric', calendar: 'gregory', numberingSystem: 'latn' }));
+  return f;
+};
+
 /** A day and a time in words: "Tuesday, March 4 at 10:30 AM". */
 export function slotWords(dayIso: string, time: string, locale?: string): string {
   const [h, m] = time.split(':').map(Number);
   const d = day(dayIso);
   d.setHours(h!, m);
-  const date = new Intl.DateTimeFormat(locale, { weekday: 'long', month: 'long', day: 'numeric', calendar: 'gregory', numberingSystem: 'latn' }).format(d);
+  const date = dayFormat(locale, false).format(d);
   return `${date} at ${timeWords(time, locale)}`;
 }
 /** A time as the locale writes it: "10:30 AM", "10.30". */
 export function timeWords(time: string, locale?: string): string {
   const [h, m] = time.split(':').map(Number);
-  return new Intl.DateTimeFormat(locale, { hour: 'numeric', minute: '2-digit', numberingSystem: 'latn' }).format(new Date(2000, 0, 1, h, m)).replace(/[\u2009\u202f]/g, ' ');
+  return dayFormat(locale, true).format(new Date(2000, 0, 1, h, m)).replace(/[\u2009\u202f]/g, ' ');
 }
 
 /** What's wrong with the details, by field, or {} when they can be sent. */
@@ -150,7 +161,7 @@ export function Appointment({ service = demoService, slots = demoSlots, today = 
   const freeCount = daySlots.filter((s) => s.free).length;
   // The time chosen, while it's still free: one taken meanwhile (the app loaded the times again) is no longer chosen.
   const time = daySlots.some((s) => s.free && s.time === chosenTime) ? chosenTime : null;
-  const dayName = (d: string) => new Intl.DateTimeFormat(locale, { weekday: 'long', month: 'long', day: 'numeric', calendar: 'gregory', numberingSystem: 'latn' }).format(day(d));
+  const dayName = (d: string) => dayFormat(locale, false).format(day(d));
 
   const freeWords = (n: number, d: string) => `${formatNumber(n, locale)} ${n === 1 ? 'time free' : 'times free'} on ${dayName(d)}.`;
   // Said on every pick through the announcer: a status line drawn only once a day is picked isn't said by every reader.
@@ -192,7 +203,7 @@ export function Appointment({ service = demoService, slots = demoSlots, today = 
       <header className="flex flex-wrap items-center justify-between gap-3 border-b border-separator bg-bg-raised px-4 py-3">
         <p className="m-0 text-base font-semibold">Acme Clinic</p>
       </header>
-      <Container as="main" size="lg" className="py-8 outline-none" id="main">
+      <Container as="main" size="lg" className="py-8 outline-none" id="main" aria-busy={loading && !loadFailed ? true : undefined}>
         <Stack gap={0}>
           <OfflineBanner online={online} placement="inline" className="mb-6">These times are from when the page loaded and may have gone. Booking needs a connection.</OfflineBanner>
           <PageHeader breadcrumb={[{ label: 'Services', href: '#services' }, { label: service.name }]} title={`Book ${/^[aeiou]/i.test(service.name) ? 'an' : 'a'} ${service.name.toLowerCase()}`}

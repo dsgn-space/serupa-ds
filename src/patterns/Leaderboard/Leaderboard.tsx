@@ -117,7 +117,7 @@ export function Leaderboard({ players = demo, me = 'ana', top = 5, loading = fal
         <p className="m-0 text-base font-semibold">Acme Steps</p>
         <Link underline="hover" href="#challenges">Challenges</Link>
       </header>
-      <Container as="main" size="md" className="py-8 outline-none" id="main">
+      <Container as="main" size="md" className="py-8 outline-none" id="main" aria-busy={loading && !loadFailed ? true : undefined}>
         <Stack gap={0}>
           <OfflineBanner online={online} placement="inline" className="mb-6">These scores are from when the page loaded. They update when you’re back.</OfflineBanner>
           <PageHeader breadcrumb={[{ label: 'Challenges', href: '#challenges' }, { label: 'Leaderboard' }]} title="Leaderboard"

@@ -125,7 +125,7 @@ export function Quiz({ title = 'Accessible forms: check what you learned', quest
         <p className="m-0 text-base font-semibold">Acme learning</p>
         <Link underline="hover" href="#course">Back to the course</Link>
       </header>
-      <Container as="main" size="prose" className="py-8 outline-none" id="main">
+      <Container as="main" size="prose" className="py-8 outline-none" id="main" aria-busy={loading && !loadFailed ? true : undefined}>
         <Stack gap={0}>
           <OfflineBanner online={online} placement="inline" className="mb-6">Your answers stay here. Checking them needs a connection.</OfflineBanner>
           <PageHeader breadcrumb={[{ label: 'Accessible forms', href: '#course' }, { label: 'Quiz' }]} title={title}

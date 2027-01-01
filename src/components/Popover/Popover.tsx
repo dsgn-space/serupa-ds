@@ -181,7 +181,7 @@ function PopoverRender({ ref, ...props }: PopoverProps & React.RefAttributes<HTM
     <>
       {trigger}
       <Panel {...omit(props, OWN)} ref={mergedRef} id={id} role="dialog" tabIndex={-1} {...{ popover: 'manual' }} hidden={!open || undefined}
-        aria-labelledby={titled ? id + '-title' : props['aria-labelledby']} aria-label={titled ? undefined : props['aria-label']}
+        aria-labelledby={titled ? (open || exit.leaving ? id + '-title' : undefined) : props['aria-labelledby']} aria-label={titled ? undefined : props['aria-label']}
         className={cn('srp-popover', sheet && 'srp-popover--sheet', props.className)} style={props.style} data-component="popover" data-state={open ? 'open' : 'closed'} data-instant={exit.instant ? '' : undefined}
         inert={!open || undefined} onKeyDown={onKeyDown} onFocus={(e: React.FocusEvent<HTMLDivElement>) => { focusIn.current = true; if (props.onFocus) props.onFocus(e); }} onBlur={onBlur}>
         {open || exit.leaving ? <>

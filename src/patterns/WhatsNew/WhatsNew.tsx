@@ -108,7 +108,7 @@ export function WhatsNew({ changes = demo, lastSeen = '2026-03-03', months = 2, 
         <p className="m-0 text-base font-semibold">Acme Boards</p>
         <Link underline="hover" href="#help">Help</Link>
       </header>
-      <Container as="main" size="prose" className="py-8 outline-none" id="main">
+      <Container as="main" size="prose" className="py-8 outline-none" id="main" aria-busy={loading && !loadFailed ? true : undefined}>
         <Stack gap={0}>
           <OfflineBanner online={online} placement="inline" className="mb-6">These are the changes loaded before you went offline.</OfflineBanner>
           <PageHeader title="What’s new" description={loading || loadFailed ? undefined : !changes.length ? 'Nothing has changed yet. New changes show here first.' : unseen ? `${formatNumber(unseen, locale)} ${unseen === 1 ? 'change' : 'changes'} since your last visit, marked below.` : 'You’ve seen every change. New ones show here first.'} />

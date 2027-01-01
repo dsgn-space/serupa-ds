@@ -85,3 +85,18 @@ describe('Divider surface', () => {
     expect(contrast('rgb(0, 0, 0)', 'rgb(255, 255, 255)')).toBeGreaterThan(4.5);
   });
 });
+
+describe('Divider: the caller\'s name, and a label of spaces (Gemini 1 Jan)', () => {
+  test('aria-labelledby alone names it: no aria-label beside it', async () => {
+    const screen = await render(<><span id="dv-name">Older messages</span><Divider label="Older" aria-labelledby="dv-name" /></>);
+    const sep = screen.container.querySelector('[role=separator]')!;
+    expect(sep.hasAttribute('aria-label')).toBe(false);
+    expect(sep.getAttribute('aria-labelledby')).toBe('dv-name');
+  });
+
+  test('a label of only spaces is no label: no blank name, no empty label box', async () => {
+    const screen = await render(<Divider label="   " />);
+    expect(screen.container.querySelector('[aria-label]')).toBeNull();
+    expect(screen.container.querySelector('[data-component=divider]')!.tagName).toBe('HR');
+  });
+});

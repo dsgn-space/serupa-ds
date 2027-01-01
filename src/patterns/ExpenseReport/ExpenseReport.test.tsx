@@ -192,3 +192,18 @@ describe('ExpenseReport (bug hunt r4)', () => {
     expect(latin(document.querySelector('section[aria-labelledby="report-sent"] p')?.textContent)).toMatch(new RegExp(`^${sent} expense`));
   });
 });
+
+describe('ExpenseReport: a draft saved after the report has gone (Gemini 1 Jan)', () => {
+  test('says nothing', async () => {
+    let finish!: () => void;
+    const onSaveDraft = vi.fn(() => new Promise<void>((ok) => { finish = ok; }));
+    const screen = await render(<ExpenseReport expenses={[expenses[0]!]} today={today} onSaveDraft={onSaveDraft} />);
+    await screen.getByRole('button', { name: 'More ways to save the report' }).click();
+    await screen.getByRole('menuitem', { name: 'Save as draft' }).click();
+    await expect.poll(() => onSaveDraft.mock.calls.length).toBe(1);
+    await screen.unmount();
+    finish();
+    await new Promise((r) => setTimeout(r, 800));
+    expect([...document.querySelectorAll('[data-srp-announcer]')].map((e) => e.textContent).join(' ')).not.toContain('Draft saved');
+  });
+});

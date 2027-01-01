@@ -11,6 +11,10 @@ import { Menubar, MenubarMenu } from '../components/Menubar/Menubar';
 import { MenuItem } from '../components/Menu/Menu';
 import { Meter } from '../components/Meter/Meter';
 import { AcceptInvite } from '../patterns/AcceptInvite/AcceptInvite';
+import { AccountSecurity } from '../patterns/AccountSecurity/AccountSecurity';
+import { Agenda } from '../patterns/Agenda/Agenda';
+import { Article } from '../patterns/Article/Article';
+import { CourseOverview } from '../patterns/CourseOverview/CourseOverview';
 
 // WCAG 1.4.10 at 320 px: a long unbroken word (a URL, a SKU, a file's name) in each part that shows text the app
 // gives, and the page zoomed to 200%, wrap inside the screen rather than make it scroll sideways (Gemini, 31 Dec).
@@ -69,6 +73,32 @@ describe('a long unbroken word, or 200% zoom, at 320 px', () => {
   test('AcceptInvite at 200% zoom: the heading goes under the avatar and wraps', async () => {
     await at320(true);
     await render(<SerupaProvider locale="en-US"><AcceptInvite now={new Date('2026-01-01T00:00:00Z')} /></SerupaProvider>);
+    expect(wide()).toBeLessThanOrEqual(320);
+  });
+});
+
+describe('a long unbroken word, or 200% zoom, at 320 px (Gemini 1 Jan)', () => {
+  test('AccountSecurity: the delete row at 200% zoom', async () => {
+    await at320(true);
+    await render(<SerupaProvider locale="en-US"><AccountSecurity /></SerupaProvider>);
+    expect(wide()).toBeLessThanOrEqual(320);
+  });
+
+  test('Agenda: a session title with no spaces wraps', async () => {
+    await at320();
+    await render(<SerupaProvider locale="en-US"><Agenda sessions={[{ id: 's1', day: '2026-11-12', start: '09:00', end: '10:00', title: longWord, speakers: longWord, room: longWord, track: 'Design' }]} /></SerupaProvider>);
+    expect(wide()).toBeLessThanOrEqual(320);
+  });
+
+  test('Article: an author name with no spaces wraps', async () => {
+    await at320();
+    await render(<SerupaProvider locale="en-US"><Article author={{ name: longWord, role: longWord }} /></SerupaProvider>);
+    expect(wide()).toBeLessThanOrEqual(320);
+  });
+
+  test('CourseOverview: a teacher name with no spaces wraps', async () => {
+    await at320();
+    await render(<SerupaProvider locale="en-US"><CourseOverview teacher={longWord} /></SerupaProvider>);
     expect(wide()).toBeLessThanOrEqual(320);
   });
 });
