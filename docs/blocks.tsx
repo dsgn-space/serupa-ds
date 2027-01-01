@@ -424,7 +424,7 @@ export function IconGallery() {
   // sb-unstyled: keeps Storybook's docs styles off the buttons.
   return <div className="sb-unstyled" style={{ display: 'flex', flexDirection: 'column', gap: 24 }}>
     <div style={{ maxWidth: 320 }}><SearchInput aria-label="Find an icon" placeholder="Find an icon, such as arrow" value={q} onChange={(e) => setQ(e.target.value)} /></div>
-    <p role="status" style={{ margin: 0, minHeight: 20, color: 'var(--fg-secondary)' }}>{copied ? <>Copied <code>{copied}</code></> : 'Click an icon to copy its name.'}</p>
+    <p role="status" style={{ margin: 0, minHeight: 20, color: 'var(--fg-secondary)' }}>{copied ? <>Copied <code>{copied}</code></> : null}</p>
     {custom.length ? <section>
       <h3 style={heading}>Your custom icons</h3>
       <div style={grid}>{custom.map((n) => tileFor(n, <Icon name={n} />))}</div>

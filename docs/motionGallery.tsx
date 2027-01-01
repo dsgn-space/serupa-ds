@@ -77,7 +77,7 @@ const ENTRIES: Entry[] = [
 export function MotionGallery() {
   return <>
     <Toaster />
-    <ul style={{ listStyle: 'none', padding: 0, margin: 0, display: 'grid', gap: 'var(--spacing-4)', gridTemplateColumns: 'repeat(auto-fill, minmax(min(100%, 18rem), 1fr))' }}>
+    <ul style={{ listStyle: 'none', padding: 0, margin: 'var(--spacing-4) 0 0', display: 'grid', gap: 'var(--spacing-4)', gridTemplateColumns: 'repeat(auto-fill, minmax(min(100%, 18rem), 1fr))' }}>
       {ENTRIES.map((e) => (
         <li key={e.name} style={{ minInlineSize: 0, display: 'grid', gap: 'var(--spacing-3)', alignContent: 'start', padding: 'var(--spacing-4)', border: 'var(--border-width-1) solid var(--separator)', borderRadius: 'var(--rounded-lg)', background: 'var(--bg-raised)' }}>
           <div data-site-demo="" style={{ minBlockSize: 'var(--spacing-20)', display: 'flex', alignItems: 'center' }}>{e.demo}</div>

@@ -613,7 +613,7 @@ Rules of thumb:
 
 ## Page layout
 
-How to lay out a page: the breakpoints it adapts at, the containers that hold its content, and the spacing between its parts.
+How to lay out a page: the breakpoints it adapts at, its navigation, and the containers that hold its content.
 
 ### Breakpoints
 
