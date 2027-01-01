@@ -6,6 +6,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { animals, people } from './faces.mjs';
 import { beanie, checks, giftCard, headphones, kawung, pourOver, shirt, soup, tote } from './products.mjs';
+import { bedroom, hotelHouse } from './rooms.mjs';
 import { field, hills, panorama, portrait, sea, steps, tower } from './scenes.mjs';
 import { crowd, ownColors, principles, spots, text } from './spots.mjs';
 
@@ -31,6 +32,7 @@ export const PICTURES = {
   'src/patterns/WriteReview': pick(SHIRTS, 'LINEN'),
   'src/patterns/Recipe': { SOUP: soup },
   'src/patterns/ProductCompare': { CALM_300: () => headphones('#3f3f46', '#52525b', '#dbeafe'), CALM_200: () => headphones('#a1a1aa', '#d4d4d8', '#fef3c7'), STREET_ONE: () => headphones('#1e40af', '#2563eb', '#fee2e2') },
+  'src/patterns/HotelBooking': { HOUSE: hotelHouse, GARDEN: () => bedroom('garden', { wall: '#e9dcc3', cover: '#2f8f6b' }), SEA: () => bedroom('sea', { wall: '#d3e3ee', cover: '#2563a8' }), SUITE: () => bedroom('sunset', { wall: '#f0d9cc', cover: '#c2415d', big: true }) },
   'src/patterns/GiftCard': { CONFETTI: () => giftCard('confetti'), LEAVES: () => giftCard('leaves'), PLAIN: () => giftCard('plain') },
   'src/blocks/CartSummary': pick(SHIRTS, 'LINEN', 'OXFORD', 'BATIK'),
   'src/blocks/ProductGrid': pick(SHIRTS, 'LINEN', 'OXFORD', 'BATIK', 'FLANNEL', 'DENIM', 'POLO'),

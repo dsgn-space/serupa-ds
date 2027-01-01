@@ -19,7 +19,7 @@ type State = 'Loading' | 'LoadFailed' | 'Empty' | 'Partial' | 'Offline' | 'SendF
 // Screens that load what they show; every other pattern sends something, or is a page that only reads.
 const LOADS = new Set(['AccountSecurity', 'ActivityLog', 'AddressBook', 'Agenda', 'ApiKeys', 'Appointment', 'Approvals',
   'Billing', 'Booking', 'CourseOverview', 'Dashboard', 'DataExport', 'DetailPage', 'ExpenseReport', 'FileBrowser',
-  'HelpCenter', 'Integrations', 'Invoice', 'Leaderboard', 'LeaveRequest', 'ListDetail', 'ListSearch', 'Messages',
+  'HelpCenter', 'HotelBooking', 'HotelManagement', 'Integrations', 'Invoice', 'Leaderboard', 'LeaveRequest', 'ListDetail', 'ListSearch', 'Messages',
   'Notifications', 'Onboarding', 'OrderHistory', 'OrderStatus', 'ProductCompare', 'ProductPage', 'Profile', 'Quiz',
   'Reviews', 'RolePermissions', 'SavedItems', 'SettingsForm', 'StatusPage', 'StockCount', 'StoreLocator', 'TaskBoard', 'TeamCalendar',
   'TeamMembers', 'Timesheet', 'Transactions', 'WhatsNew']);
@@ -38,6 +38,7 @@ const SAME_AS: Record<string, Partial<Record<State, string>>> = {
   EmailPreferences: { SendFails: 'SaveFails' },
   EventRegistration: { SendFails: 'RegisterFails' },
   GiftCard: { SendFails: 'AddFails' },
+  HotelBooking: { Empty: 'NothingFree' },
   LeaveRequest: { Empty: 'NoRequests' },
   ListSearch: { Empty: 'NoProjects' },
   OrderHistory: { Empty: 'NoOrders' },
@@ -80,6 +81,7 @@ const NOT_HERE: Record<string, Partial<Record<State, string>>> = {
   ExpenseReport: { Partial: 'one request' },
   FileBrowser: { Partial: 'one request per folder' },
   HelpCenter: { Empty: 'the topics come with the app', Partial: 'one request' },
+  HotelBooking: { Partial: 'one request' },
   Integrations: { Empty: 'the list of apps comes with the app', Partial: 'one request' },
   Invoice: { Empty: 'an invoice always has its lines', Partial: 'one request' },
   Leaderboard: { Partial: 'one request' },
