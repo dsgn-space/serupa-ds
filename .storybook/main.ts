@@ -59,9 +59,9 @@ const config: StorybookConfig = {
   // Storybook 11, which takes it here.)
   storySorts: [
     (a, b) => {
-      const order = ['Introduction', 'Getting started', 'Foundations', 'Components', 'Versioning and tools', 'Upgrading', 'Changelog', 'Health'];
+      const order = ['Introduction', 'Getting started', 'Foundations', 'Components', 'Versioning and tools', 'Changelog', 'Health'];
       const foundations = ['Colors and themes', 'Typography', 'Layout and shape', 'Motion', 'Icons and illustration', 'Content and voice', 'Accessibility', 'Tokens and classes'];
-      const guides = ['Choose a component', 'Build a page', 'Build a form', 'Forms', 'Customizing components'];
+      const guides = ['Choose a component', 'Build a page', 'Forms', 'Customizing components', 'Localization'];
       const at = (list, name) => { const i = list.indexOf(name); return i < 0 ? list.length : i; };
       const x = a.title.split('/'), y = b.title.split('/');
       if (x[0] !== y[0]) return at(order, x[0]) - at(order, y[0]);

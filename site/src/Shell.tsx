@@ -179,7 +179,6 @@ export function Shell({ children, aside, english = false }: { children: React.Re
         <p className="flex flex-wrap gap-4">
           <Link href="/changelog" tone="neutral" underline="hover">{say('Changelog')}</Link>
           <Link href="/foundations/accessibility" tone="neutral" underline="hover">{say('Accessibility')}</Link>
-          <Link href="/versioning-and-tools" tone="neutral" underline="hover">{say('Versioning')}</Link>
         </p>
       </footer></PageWords>
     </div>

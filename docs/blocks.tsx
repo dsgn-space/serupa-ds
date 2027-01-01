@@ -615,7 +615,7 @@ export function UpgradeGuide() {
     const intro = m.next && !m.entries.length
       ? `Not released yet. These props are deprecated now and go in ${m.version}.`
       : m.next
-      ? `Not released yet: these changes are waiting for the next major, so they may still change. [RFCs](https://github.com/dsgn-space/serupa-ds/tree/main/docs/rfcs) has the proposal.`
+      ? `Not released yet: these changes are waiting for the next major, so they may still change.`
       : m.date ? `Released ${m.date}.` : '';
     const run = mine.length
       ? `**Made for you:** \`npx serupa-migrate src --from ${prev}\` (add \`--write\` to change the files) makes ${mine.length === 1 ? 'this change' : 'these changes'}:\n\n${mine.map((t) => `- ${t.title}`).join('\n')}`
@@ -624,7 +624,7 @@ export function UpgradeGuide() {
       : m.next ? `- Nothing is removed yet. The old names still work in ${prev}.x and warn in development, so you can switch now, before the release.`
       : '- No entry of this release is marked breaking; [the Changelog](?path=/docs/changelog--docs) has what changed.';
     return <section key={m.version}>
-      <Markdown>{[`## ${m.version}${m.next ? ' (next)' : ''}`, intro, run, body].filter(Boolean).join('\n\n')}</Markdown>
+      <Markdown>{[`### ${m.version}${m.next ? ' (next)' : ''}`, intro, run, body].filter(Boolean).join('\n\n')}</Markdown>
     </section>;
   })}</>;
 }

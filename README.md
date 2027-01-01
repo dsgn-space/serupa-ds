@@ -34,7 +34,7 @@ Installed either way, the package is `@diki-stwn/serupa-ds` in your imports (`im
 
 Always pin a tag (`#v21.3.0`), never `#main`, so an update only reaches your project when you choose it. Each release tag is prebuilt: it carries `dist/` and nothing runs on install, so npm only copies files. Released versions and what changed in each are in [CHANGELOG.md](CHANGELOG.md) and on the repository's Releases page.
 
-To update later, change the tag in `package.json` (or run the install again with the new tag) and read the changelog entries in between. Major versions come with migration notes, collected in the docs' Upgrading page, and `npx serupa-migrate src --from <your major>` makes the renames a script can make.
+To update later, change the tag in `package.json` (or run the install again with the new tag) and read the changelog entries in between. Major versions come with migration notes, collected under Upgrading on the docs' Changelog page, and `npx serupa-migrate src --from <your major>` makes the renames a script can make.
 
 **Starting a new app?** `serupa-create` makes one with React, Vite and TypeScript, this release already installed, the stylesheets loaded in order, `theme.js` first in the page, a skip link and main landmark, a theme switch, and the CSS trimmed in `npm run build`:
 
@@ -189,7 +189,7 @@ npx serupa-usage src
 
 ### For your own components
 
-The package also exports what the components use themselves, so a component you build follows the same settings. Guides › Hooks and helpers in the docs gives each one an example (`docs/HooksAndHelpers.mdx`):
+The package also exports what the components use themselves, so a component you build follows the same settings. Guides › Customizing components in the docs gives each one an example (`docs/Customizing.mdx`):
 
 | Export | What it gives |
 | --- | --- |

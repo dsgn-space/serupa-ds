@@ -69,7 +69,7 @@ if (arg('--since')) {
   const names = changed && withDependents(changed);
   // The docs' Upgrading page renders the pending changesets (docs/upgrades.ts, the next major's breaking entries), so
   // a changed changeset re-checks that page in Storybook (GR284). It is a page, not a component: no tests or pictures.
-  if (names && diff.stdout.split('\n').some((l) => /^\.changeset\/[\w-]+\.md$/.test(l.split('\t')[2] || ''))) names.add('docs/Upgrading.mdx');
+  if (names && diff.stdout.split('\n').some((l) => /^\.changeset\/[\w-]+\.md$/.test(l.split('\t')[2] || ''))) names.add('docs/Changelog.mdx');
   // A change that tests everything still runs the components it edits itself in every language (touchedComponents).
   direct = changed ?? (diff.status === 0 ? touchedComponents(scopeFiles(diff.stdout)) : null);
   // A change that builds main's package again leaves the built package's checks to the queue and main (BUILT_CHECKS).

@@ -86,9 +86,9 @@ export interface NavSection {
   groups: NavGroup[];
 }
 
-// The Guides that build an app come first, in the order to read them (.storybook/main.ts); the rest follow A to Z.
-const GUIDES = ['Choose a component', 'Build a page', 'Build a form', 'Forms', 'Customizing components'];
-const START = ['Introduction', 'Getting started', 'Versioning and tools', 'Upgrading', 'Changelog'];
+// The Guides in the order to read them, as .storybook/main.ts has them.
+const GUIDES = ['Build a page', 'Forms', 'Customizing components', 'Localization'];
+const START = ['Getting started', 'Changelog'];
 const components = inSection('Components');
 // The sections' names, addresses and leads are in sections.json, which the build reads too for each index page's
 // description (tools/site/head.mjs).

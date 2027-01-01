@@ -19,5 +19,19 @@
   "/foundations/data-formats": "/foundations/content-and-voice#data-formats",
   "/foundations/token-explorer": "/foundations/tokens-and-classes#token-explorer",
   "/foundations/utility-classes": "/foundations/tokens-and-classes#utility-classes",
-  "/accessibility-statement": "/foundations/accessibility"
+  "/accessibility-statement": "/foundations/accessibility",
+  "/guides/build-a-form": "/guides/forms",
+  "/upgrading": "/changelog#upgrading",
+  "/guides/messages-and-feedback": "/guides/build-a-page#messages-and-feedback",
+  "/guides/loading-and-waiting": "/guides/build-a-page#loading-and-waiting",
+  "/guides/destructive-actions": "/guides/build-a-page#destructive-actions",
+  "/guides/drag-and-drop": "/guides/build-a-page#drag-and-drop",
+  "/guides/ai-features": "/guides/build-a-page#ai-features",
+  "/guides/rich-text-editors": "/guides/build-a-page#rich-text-editors",
+  "/guides/printing": "/guides/build-a-page#printing",
+  "/guides/hooks-and-helpers": "/guides/customizing-components#hooks-and-helpers",
+  "/guides/testing-your-app": "/guides/customizing-components#testing-your-app",
+  "/introduction": "/getting-started",
+  "/versioning-and-tools": "/changelog#versioning",
+  "/guides/choose-a-component": "/components"
 }

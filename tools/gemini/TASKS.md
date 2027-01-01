@@ -10,7 +10,7 @@ Docs, story, test and pattern work that is worth doing but belongs to no other t
 
 - [ ] **A read-through of the beta guides** against [Writing the docs](../../CONTRIBUTING.md#writing-the-docs), 6 to 8 components a pull request, starting with AppShell, Chart, DataGrid, Table, Form and Input: a lead sentence that says what it is, "When not to use" bullets that each name the alternative, no history in the guide. `node tools/test/voice.mjs` catches only the words, so read each guide.
   Claim:
-- [ ] **The pages with a description too short.** From the docs site audit of 16 December 2026. Give a description of 50 to 160 characters (`{/* description: … */}` in the page's .mdx, or `<!-- description: … -->` in a component's README.md) to the pages `node tools/site/head.mjs` shows under 50 (EmptyStates, Pricing and StatsRow blocks; EventCalendar, Form, Heading, Radio and Switch), and one to `docs/Introduction.mdx`, which shares the front page's.
+- [ ] **The pages with a description too short.** From the docs site audit of 16 December 2026. Give a description of 50 to 160 characters (`{/* description: … */}` in the page's .mdx, or `<!-- description: … -->` in a component's README.md) to the pages `node tools/site/head.mjs` shows under 50 (EmptyStates, Pricing and StatsRow blocks; EventCalendar, Form, Heading, Radio and Switch).
   Claim:
   Claim:
 

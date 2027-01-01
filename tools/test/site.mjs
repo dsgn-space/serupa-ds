@@ -613,7 +613,7 @@ await inParallel(opened, workers, async (p, w) => {
     // Words in any order, and a slip of the keys (Gemini's site review, 19 December): what people really type.
     ['pick a date', 'DatePicker'], ['brand color', 'Colors and themes'], ['buton', 'Button'], ['dialgo', 'Dialog'], ['combobx', 'Combobox'],
     // Tools and formats people know by name, and another form of a page's own name.
-    ['npm', 'Getting started'], ['upgrade', 'Upgrading'], ['zod', 'Build a form'], ['react hook form', 'Forms'], ['playwright', 'Testing your app'], ['tailwind', 'Tokens and classes'], ['css variables', 'Tokens and classes'], ['figma', 'Tokens and classes'], ['theme switcher', 'Colors and themes'], ['credit card', 'Checkout'],
+    ['npm', 'Getting started'], ['upgrade', 'Changelog'], ['zod', 'Forms'], ['react hook form', 'Forms'], ['playwright', 'Customizing components'], ['tailwind', 'Tokens and classes'], ['css variables', 'Tokens and classes'], ['figma', 'Tokens and classes'], ['theme switcher', 'Colors and themes'], ['credit card', 'Checkout'],
     // Gemini's site reviews, 25 December: a task said as words, and the theme settings by name.
     ['sorting table', 'Table'], ['save bar', 'SaveStatus'], ['density', 'Colors and themes'], ['theming', 'Colors and themes'],
     ['release notes', 'Changelog'], ['side menu', 'Sidebar'], ['palette', 'Colors and themes']]) {
@@ -1156,7 +1156,7 @@ for (const [id, section, note, query, found] of [['id', 'Komponen', 'belum diter
     await openUrl(page, base + '/'); await ready(page, false);
     await page.getByRole('group', { name: 'Density' }).getByRole('button', { name: 'Compact' }).click();
     await openUrl(page, base + '/showcase'); await ready(page, false);
-    const choose = (group, name) => page.getByRole('radiogroup', { name: group }).getByText(name, { exact: true }).click();
+    const choose = (group, name) => page.getByRole('group', { name: group }).getByRole('button', { name, exact: true }).click();
     await choose('Roundness', 'Round'); await choose('Contrast', 'High contrast'); await choose('Light and dark', 'Dark');
     await page.getByLabel('Brand', { exact: true }).selectOption('violet');
     const frame = page.locator('iframe.site-screen__page').contentFrame();
