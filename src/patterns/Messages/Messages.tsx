@@ -1,6 +1,5 @@
 'use client';
 import * as React from 'react';
-import { cn } from '../../internal/cn';
 import { SkipLink } from '../../components/SkipLink/SkipLink';
 import { Heading } from '../../components/Heading/Heading';
 import { Button } from '../../components/Button/Button';
@@ -188,7 +187,7 @@ export function Messages({ conversations: start = demo, defaultOpen, onOpen, onS
   };
 
   const rows = (
-    <section aria-labelledby="conversations-title" className={cn('flex min-w-0 flex-col gap-2 md:p-3', wide && 'border-e border-separator')}>
+    <section aria-labelledby="conversations-title" className={`flex min-w-0 flex-col gap-2 md:p-3${wide ? ' border-e border-separator' : ''}`}>
       <Heading level={2} size="base" id="conversations-title" className="md:px-3 md:py-2">Conversations</Heading>
       <List divided={false}>
         {list.map((c) => {
@@ -228,7 +227,7 @@ export function Messages({ conversations: start = demo, defaultOpen, onOpen, onS
         })}
       </Chat>
       {/* Keyed to the conversation: another person's thread starts with an empty field, never the text typed to someone else. */}
-      <div className={cn('md:p-4', wide && 'border-t border-separator')}><ChatComposer key={open.id} aria-label={`Message to ${open.name}`} placeholder={`Write to ${open.name}`} onSend={send} /></div>
+      <div className={`md:p-4${wide ? ' border-t border-separator' : ''}`}><ChatComposer key={open.id} aria-label={`Message to ${open.name}`} placeholder={`Write to ${open.name}`} onSend={send} /></div>
     </section>
   ) : null;
 
