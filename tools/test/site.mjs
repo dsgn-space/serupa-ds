@@ -1054,8 +1054,15 @@ for (const [id, section, note, query, found] of [['id', 'Komponen', 'belum diter
   const context = await b.newContext({ viewport: { width: 1280, height: 800 }, reducedMotion: 'reduce', locale: 'ja-JP' });
   const page = await context.newPage();
   const errors = [];
-  page.on('pageerror', (e) => errors.push(said(String(e))));
-  page.on('console', (m) => { if (m.type() === 'error') errors.push(said(m.text())); });
+  // Leaving a page cuts off the examples it is still loading, and Firefox reports each as an error on the page it leaves
+  // ("error loading dynamically imported module", Cross-browser on 31 Dec 2026 and 1 Jan 2027), which nobody meets: from
+  // the moment a new page is asked for until it has loaded, that error is the old page's, not the new one's.
+  let leaving = false;
+  page.on('request', (r) => { if (r.isNavigationRequest() && r.frame() === page.mainFrame()) leaving = true; });
+  page.on('load', () => { leaving = false; });
+  const cutOff = (text) => leaving && /error loading dynamically imported module/.test(text);
+  page.on('pageerror', (e) => { if (!cutOff(String(e))) errors.push(said(String(e))); });
+  page.on('console', (m) => { if (m.type() === 'error' && !cutOff(m.text())) errors.push(said(m.text())); });
   const at = () => new URL(page.url()).pathname + new URL(page.url()).hash;
   /** Picks a language in the top bar and waits for its address. */
   const pick = async (name, to) => {
@@ -1072,9 +1079,6 @@ for (const [id, section, note, query, found] of [['id', 'Komponen', 'belum diter
   const arabic = await pick('العربية', '/ar/components');
   t('Arabic picked in the top bar opens the same page in Arabic, right to left', !arabic && await page.evaluate(() => getComputedStyle(document.documentElement).direction) === 'rtl', arabic || at());
   await openUrl(page, base + '/components/button?x=1#when-to-use'); await ready(page, true);
-  // Its examples load after the article: leaving before they have, Firefox reports each unfinished import as an error
-  // on the page ("error loading dynamically imported module", Cross-browser on 31 Dec 2026), which nobody would meet.
-  await page.waitForLoadState('networkidle', { timeout: 15000 }).catch(() => {});
   t('an address without a language then opens in Arabic, at the same place', at() === '/ar/components/button#when-to-use' && page.url().includes('?x=1'), page.url());
   await openUrl(page, base + '/ja/components'); await ready(page, false);
   t('an address with a language stays in it', at() === '/ja/components', at());
