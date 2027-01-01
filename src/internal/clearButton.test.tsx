@@ -20,7 +20,7 @@ import { PhoneInput } from '../components/PhoneInput/PhoneInput';
 const EnUS = ({ children }: { children: React.ReactNode }) => <SerupaProvider locale="en-US">{children}</SerupaProvider>;
 const render: typeof mount = (ui, options) => mount(ui, { wrapper: EnUS, ...options });
 const clearer = (root: ParentNode = document) => root.querySelector<HTMLButtonElement>('button[aria-label^="Clear"]');
-const sent = () => [...new FormData(document.querySelector('form')!).values()].join('|');
+const sent = () => [...new FormData(document.querySelector('form')!).values()].map((v) => (typeof v === 'string' ? v : v.name)).join('|');
 const told = vi.fn<(value: unknown) => void>();
 beforeEach(() => { told.mockClear(); });
 
@@ -56,7 +56,7 @@ describe('clearable', () => {
     expect(told.mock.calls[0]![0]).toEqual(empty);
     await expect.poll(() => clearer()).toBeNull();
     expect(sent()).toMatch(/^\|?$/);
-    expect(document.activeElement!.matches('.srp-input__field, .srp-select__field, [class$="__button"]')).toBe(true);
+    expect(document.activeElement!.matches('input, select, [role=combobox]')).toBe(true);
   });
 
   test.each(FIELDS)('%s: no × by default, disabled or read-only', async (_, make) => {
@@ -100,24 +100,25 @@ describe('clearable', () => {
     await render(<DateField aria-label="Expiry" clearable defaultValue="2026-10-24" onValueChange={(_, d) => reasons.push(d.reason)} />);
     await userEvent.click(clearer()!);
     expect(reasons).toEqual(['clear']);
-    expect(document.activeElement).toBe(document.querySelector('.srp-date-field input'));
+    expect(document.activeElement).toBe(document.querySelector('[role=group] input'));
   });
 
   test('PhoneInput keeps its country, and a clearable Select with no placeholder starts empty', async () => {
     await render(<><PhoneInput aria-label="Phone" clearable defaultValue="+6281234567890" /><Select aria-label="Pick" clearable options={['a', 'b']} /></>);
     await userEvent.click(clearer()!);
-    expect(document.querySelector('.srp-phone-input__dial')!.textContent).toBe('+62');
+    expect(document.querySelector('[data-component=phone-input] button')!.textContent).toContain('+62');
     expect(document.querySelector('select')!.value).toBe('');
   });
 
   test('it comes before an Input’s own actions, and works from the keyboard where it has a Tab stop', async () => {
     await render(<><Input aria-label="Code" clearable defaultValue="X" actions={<InputAction label="Apply" />} /><PeriodPicker aria-label="Month" clearable defaultValue="2026-11" /></>);
-    expect([...document.querySelectorAll('.srp-input__actions button')].map((b) => b.getAttribute('aria-label') || b.textContent)).toEqual(['Clear Code', 'Apply']);
-    document.querySelector<HTMLElement>('.srp-period-picker__button')!.focus();
+    expect([...document.querySelectorAll('[data-component=input] button')].map((b) => b.getAttribute('aria-label') || b.textContent)).toEqual(['Clear Code', 'Apply']);
+    const month = document.querySelector<HTMLElement>('[role=combobox]')!;
+    month.focus();
     await userEvent.keyboard('{Tab}{Enter}');
-    expect(document.activeElement).toBe(document.querySelector('.srp-period-picker__button'));
-    expect(document.querySelector('.srp-period-picker__button')!.getAttribute('aria-expanded')).toBe('false');
-    expect(clearer(document.querySelector('.srp-period-picker')!)).toBeNull();
+    expect(document.activeElement).toBe(month);
+    expect(month.getAttribute('aria-expanded')).toBe('false');
+    expect(clearer(document.querySelector('[data-component=period-picker]')!)).toBeNull();
   });
 
   test.each(['sm', 'md', 'lg'] as const)('at %s it sits in one column with Combobox’s across the fields with an icon at the end, off the text', async (size) => {
@@ -131,7 +132,7 @@ describe('clearable', () => {
     const boxes = [...document.querySelectorAll('button[aria-label^="Clear"]')].map((b) => b.getBoundingClientRect());
     expect(boxes).toHaveLength(5);
     for (const b of boxes) { expect(Math.abs(b.right - boxes[0]!.right)).toBeLessThanOrEqual(1.5); expect(b.width).toBeCloseTo(boxes[0]!.width, 0); }
-    for (const v of document.querySelectorAll('.srp-period-picker, .srp-cascade-select')) expect(v.querySelector('[class$="__value"]')!.getBoundingClientRect().right).toBeLessThanOrEqual(clearer(v)!.getBoundingClientRect().left);
+    for (const v of document.querySelectorAll('[data-component=period-picker], [data-component=cascade-select]')) expect(v.querySelector('[role=combobox]')!.firstElementChild!.getBoundingClientRect().right).toBeLessThanOrEqual(clearer(v)!.getBoundingClientRect().left);
     const s = document.querySelector('select')!;
     expect(s.getBoundingClientRect().right - parseFloat(css(s).paddingRight)).toBeLessThanOrEqual(clearer(s.parentElement!)!.getBoundingClientRect().left);
   });

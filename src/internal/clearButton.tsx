@@ -6,6 +6,8 @@ import { Icon } from '../components/Icon/Icon';
 import { en as words } from '../components/Input/labels';
 import * as icons from '../material/builtin';
 
+const never = () => () => {};
+
 /* The × of a clearable field, drawn as an Input's icon action: it empties the field, and a press leaves focus where it
    is (the field's own clear puts it in the field). Named "Clear" and the field's label ("Clear Due date"). A field
    people can empty by typing keeps it out of the Tab order, as Combobox's is; one with no other way to empty it
@@ -17,9 +19,8 @@ export function ClearButton({ field, className, tabStop, onClear }: {
   onClear: () => void;
 }) {
   const sds = useSettings(words);
-  const [name, setName] = React.useState('');
-  // every render: the label is the page's, so it can change with no prop of this field changing.
-  React.useEffect(() => { setName(fieldName(field.current)); });
+  // The field's label is the page's, so it's read from there: once the field is drawn, and at each render after.
+  const name = React.useSyncExternalStore(never, () => fieldName(field.current), () => '');
   return (
     <button type="button" tabIndex={tabStop ? undefined : -1} className={cn('srp-input-action srp-input-action--icon', className)} aria-label={sds.labels.clearValue(name)}
       onMouseDown={(e) => e.preventDefault()} onClick={onClear}>

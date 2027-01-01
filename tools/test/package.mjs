@@ -188,7 +188,9 @@ if (D) {
   // press on an iPhone over it.
   // 1 Jan 2027: 354 KB. Diki's sixth design round (cards that glide, fingers that slide, Stepper's bars and loading
   // step) took it to 351.
-  t('index.js leaves the full icon set out (loaded on demand) and stays under 354 KB gzipped, minified', !indexJs.includes('"sports_cricket"') && zlib.gzipSync(indexJs).length < 354 * 1024, `${Math.round(zlib.gzipSync(indexJs).length / 1024)} KB`);
+  // 1 Jan 2027: 357 KB. Diki's seventh design round (clearable on every field and picker, NumberInput's split steppers)
+  // took it to just over 354.
+  t('index.js leaves the full icon set out (loaded on demand) and stays under 357 KB gzipped, minified', !indexJs.includes('"sports_cricket"') && zlib.gzipSync(indexJs).length < 357 * 1024, `${Math.round(zlib.gzipSync(indexJs).length / 1024)} KB`);
   // Tree-shaking: a bundler keeps only what a project imports. Every component is made by named()
   // with a /* @__PURE__ */ mark and nothing else runs at the top of a module, so Divider alone is a few hundred bytes.
   const alone = (name) => zlib.gzipSync(esbuild.buildSync({ stdin: { contents: `import { ${name} } from './dist/index.js'; console.log(${name});`, resolveDir: PROJECT }, bundle: true, minify: true, write: false, format: 'esm', external: ['react', 'react-dom', './material/icons.js', './material/named.js', './material/parts.js'], logLevel: 'silent' }).outputFiles[0].contents).length;

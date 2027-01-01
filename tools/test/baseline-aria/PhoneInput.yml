@@ -18,6 +18,11 @@
 - 'button "Country: Sri Lanka +94"'
 - textbox "Sri Lanka": 77 123 4567
 
+# Clearable
+- 'button "Country: Indonesia +62"'
+- textbox "Phone number": 812-3456-7890
+- button "Clear Phone number"
+
 # Controlled
 - text: Phone number
 - 'button "Country: Indonesia +62"'
