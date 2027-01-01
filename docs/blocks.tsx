@@ -401,11 +401,11 @@ const materialIcons = (): Promise<IconData[]> => import('../src/material/icons')
 export function IconGallery() {
   const [q, setQ] = React.useState('');
   const [copied, setCopied] = React.useState('');
-  const [limit, setLimit] = React.useState(64);
+  const [limit, setLimit] = React.useState(28);
   const [all, setAll] = React.useState<IconData[] | null>(null);
   React.useEffect(() => { let live = true; void materialIcons().then((list) => { if (live) setAll(list); }); return () => { live = false; }; }, []);
   const term = q.trim().toLowerCase().replace(/\s+/g, '_');
-  React.useEffect(() => setLimit(64), [term]);
+  React.useEffect(() => setLimit(28), [term]);
   const copy = (text: string) => {
     try { navigator.clipboard.writeText(text); } catch { /* no clipboard: the text still shows */ }
     setCopied(text);
@@ -654,15 +654,15 @@ export function UpgradeGuide() {
   })}</>;
 }
 
-/** The releases, newest first: the latest few as they are, the rest folded by major version. The site has the latest
- *  alone; CHANGELOG.md, which ships in the package, has them all. */
+/** The releases, newest first: the latest few as they are, the rest folded by major version. The site has the
+ *  current major alone; CHANGELOG.md, which ships in the package, has them all. */
 export function Releases({ open = 3 }: { /** How many are shown open. */ open?: number }) {
   const changelog = useLoaded(loadChangelog);
   const slugify = useSlugify();
   if (changelog === null) return null;
   const all = changelog.split(/\n(?=## \[?\d)/).slice(1).map((r) => r.replace(/^## \[([^\]]+)\] - (\S+)/, '## $1 ($2)')), latest = all.slice(0, open);
   const majorOf = (release: string) => /^## \[?(\d+)/.exec(release)![1];
-  const now = majorOf(all[0]), older = Map.groupBy(onSite ? [] : all.slice(open), majorOf);
+  const now = majorOf(all[0]), older = Map.groupBy(all.slice(open).filter((r) => !onSite || majorOf(r) === now), majorOf);
   return <>
     {latest.map((r, i) => <DocMarkdown key={i} slugify={slugify}>{r}</DocMarkdown>)}
     {[...older].map(([major, list]) => <Fold key={major} title={major === now ? `Earlier in version ${major}` : `Version ${major}`} slugify={slugify}><DocMarkdown slugify={slugify}>{demote(list.join('\n'))}</DocMarkdown></Fold>)}

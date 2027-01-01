@@ -32,7 +32,7 @@ Pin a tag, never `#main`, so updates reach your project only when you choose. Ea
 
 **Updating:** change the tag and read the [Changelog](?path=/docs/changelog--docs) entries in between. Minor and patch releases never remove anything; major releases list what changed and how to migrate.
 
-**Starting a new app?** `serupa-create` makes one with React, Vite and TypeScript, this release installed, the stylesheets loaded in order, `theme.js` first in the page, a skip link and main landmark, a theme switch, and the CSS trimmed in `npm run build`. Steps 2 and 3 below are then done for you:
+**Starting a new app?** `serupa-create` makes one with React, Vite and TypeScript. Steps 2 and 3 below are then done for you:
 
 ```sh
 npx --package=github:dsgn-space/serupa-ds#v21.3.0 serupa-create my-app
@@ -60,7 +60,13 @@ export function SignUp() {
 }
 ```
 
-A bundler hashes and compresses the files for you, so the only advice in [Before you ship](#4-before-you-ship) that applies is trimming the CSS. For router links, set the link component once at startup: `configure({ link: Link })`. In the Next.js App Router, call it in `app/layout.tsx` and again in a file that starts with `'use client'`, because pages drawn on the server and components in the browser each keep their own setting. For another language, wrap the app in `<SerupaProvider locale="id-ID" labels={idLabels}>` (see [Localization](?path=/docs/guides-localization--docs)). The components render on the server too, and types ship with the package. TypeScript takes the `.css` imports from your bundler's types: a Vite app has them in `vite-env.d.ts` (`/// <reference types="vite/client" />`), and another setup needs `declare module '*.css';` in a `.d.ts` file of its own.
+For router links, set the link component once at startup: `configure({ link: Link })`. In the Next.js App Router, call it in `app/layout.tsx` and again in a file that starts with `'use client'`. For another language, wrap the app in `<SerupaProvider locale="id-ID" labels={idLabels}>` (see [Localization](?path=/docs/guides-localization--docs)). The components render on the server too, and types ship with the package.
+
+<InStorybook>
+
+TypeScript takes the `.css` imports from your bundler's types: a Vite app has them in `vite-env.d.ts` (`/// <reference types="vite/client" />`), and another setup needs `declare module '*.css';` in a `.d.ts` file of its own.
+
+</InStorybook>
 
 <Fold title="Or on a plain page" level={3}>
 
@@ -113,7 +119,9 @@ A switch changes every color at once, with no control fading on its own, while m
 
 ## 4. Before you ship
 
-- **Trim the CSS.** `bundle.css` carries the utility classes (about 1.1 MB). The package trims it to the component styles (about 590 KB) and only the utility classes your code uses. With Vite, add `serupaPurge()` from `@diki-stwn/serupa-ds/purge` to the plugins in `vite.config.js` and keep importing `bundle.css`. With Next.js, put `export default { plugins: ['@diki-stwn/serupa-ds/purge'] };` in `postcss.config.mjs`. With webpack, or a stylesheet that `@import`s `bundle.css`, add `serupaPurgePostcss()` from the same place to that file instead. Without a bundler, run `npx serupa-purge src -o public/bundle.min.css`. Add `components: true` (or `--components`) to keep only the styles of the components your code names.
+- **Trim the CSS.** `bundle.css` carries the utility classes (about 1.1 MB). The package trims it to the component styles (about 590 KB) and only the utility classes your code uses.
+
+  With Vite, add `serupaPurge()` from `@diki-stwn/serupa-ds/purge` to the plugins in `vite.config.js` and keep importing `bundle.css`. With Next.js, put `export default { plugins: ['@diki-stwn/serupa-ds/purge'] };` in `postcss.config.mjs`. Without a bundler, run `npx serupa-purge src -o public/bundle.min.css`.
 - **Accessibility comes with the components,** but labels are yours: give every field a `Field` label, every `IconButton` a `label`, and check each component's Accessibility notes.
 
 <InStorybook>

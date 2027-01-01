@@ -238,7 +238,6 @@ Icons are **Material Symbols**, **Rounded** style, **Fill** on, weight 400, plus
 
 Use the `Icon` component (`<Icon name="delete" />`) or pass a name to Button (`startIcon="add"`) or IconButton (`<IconButton icon="settings" label="Settings" />`). Every Material Symbol works by name; find one in the gallery below. You can also pass an icon imported from `@diki-stwn/serupa-ds/icons` (`icon={RocketLaunch}`). Details are in the [Icon guidelines](../src/components/Icon/README.md).
 
-- **Sizes:** the `icon-size-*` tokens, `<Icon size="xs">` to `"xl"`: 14px (`sm` buttons, `text-xs`), 16px (`md` buttons, inline with `text-sm`), 20px (`lg` buttons, list rows, `text-base`), 24px (default, toolbars and navigation), 40px (empty states).
 - **Weight:** match the text beside the icon: weight 400 as drawn for regular and medium text, `weight="semibold"` or `weight="bold"` (the `icon-weight-*` tokens) next to semibold or bold text and headings.
 - **Color:** icons follow the text color. Use `fg`, `fg-secondary` or `fg-tertiary` for neutral icons and `fg-success`, `fg-warning`, `fg-danger` or `fg-info` for status.
 - **Meaning:** icons are decorative by default. Add an `aria-label` only when the icon carries meaning alone, and give icon-only buttons an `aria-label`.

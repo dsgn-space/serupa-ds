@@ -29,11 +29,11 @@ In Next.js, put the provider in a file that starts with `'use client'`.
 
 | Prop | What it changes |
 |---|---|
-| `locale` | Every component that writes a date, time or number. Calendar, DatePicker, DateRangePicker and TimePicker: how dates and times are written and typed, month and weekday names, the first day of the week. NumberInput: how numbers are typed and shown. FormattedNumber, Meter, Progress, Badge counts, Pagination's page numbers, Stepper's step numbers, Input and Textarea's character counts, and ColorPicker's values: the locale's digits and signs. RelativeTime: "3 hari yang lalu". PhoneInput: country names. `useCollator`: how text sorts. Default: the browser's. A tag with an underscore, such as `en_US` from a server's `LANG`, is read as `en-US`; one Intl can't read at all is skipped for the browser's, with a warning in development, so a bad locale never breaks the page. |
+| `locale` | How every component writes and reads dates, times and numbers: month names, the first day of the week, digits, signs and country names. Default: the browser's. |
 | `languages` | Language packs to take the words from by `locale`, so one setting switches the words with the dates, numbers and direction (below). |
 | `labels` | The built-in words: close and dismiss buttons, loading text, pagination, date and time buttons, file upload text and so on (the `SerupaLabels` type lists every key). Pass `idLabels` for Indonesian, or only the keys you want to change. |
 | `icons` | Icons that work by name inside it, in the shape [`registerIcons`](?path=/docs/foundations-icons-and-illustration--docs#iconography) takes. |
-| `platform` | Kbd's key names, ⌘ or Ctrl: `'apple'` or `'other'`. Set it from the request (the `User-Agent` or `Sec-CH-UA-Platform` header) so the server writes the right keys and nothing changes on hydration. Default: found on the device after it mounts. |
+| `platform` | Kbd's key names, ⌘ or Ctrl: `'apple'` or `'other'`. Default: found on the device. |
 | `size` | The size of every Button and field inside that doesn't set its own (`'sm'`, `'md'` or `'lg'`), as on a dense admin screen. A control's own size, or a group's, still wins. Default: each control's own, `md`. |
 
 ## Language packs
@@ -195,17 +195,19 @@ export default async function RootLayout({ children }: { children: React.ReactNo
 
 `useSerupa()` gives the nearest provider's settings (`locale`, `labels`, `icons`, `platform`), and `useLocale(own?)` the locale the components use: `own` when given, else the provider's, else the browser's, always one Intl can read (`en_US` comes back as `en-US`). Use them so your components follow the same settings, for example `date.toLocaleDateString(useLocale())`. `announce(text)` says text through the same live regions the components use. [Hooks and helpers](?path=/docs/guides-customizing-components--docs#hooks-and-helpers) has the rest.
 
-</InStorybook>
-
 ## See it in another language
 
 <Canvas of={Stories.Indonesian} />
 
 <Canvas of={Stories.Nested} />
 
+</InStorybook>
+
 ## Right to left
 
 Set `dir="rtl"` with the language, `<html lang="ar" dir="rtl">`, and the components mirror: layouts use logical properties, and arrows and chevrons point the way reading goes. The stylesheets find the direction with `:dir(rtl)`.
+
+<InStorybook>
 
 A CSS minifier can rewrite that for older browsers. Lightning CSS, Vite's default minifier, turns `:dir(rtl)` into a list of right-to-left languages (`:lang(ar)`, `:lang(he)`, `:lang(fa)`…), so a page with `dir="rtl"` but no such `lang` (a test page, or a language not on its list) doesn't mirror its arrows. Setting `lang` fixes it, or tell Lightning CSS to keep `:dir()`:
 
@@ -217,8 +219,6 @@ export default {
   css: { lightningcss: { exclude: Features.DirSelector } },
 };
 ```
-
-<InStorybook>
 
 ## Accessibility
 
