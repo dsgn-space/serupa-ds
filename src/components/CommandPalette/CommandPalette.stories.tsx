@@ -86,7 +86,7 @@ export const LongText: Story = {
 // opens over the whole page, so these draw its panel in place, with its own classes, to sit side by side.
 function Sketch({ commands }: { commands: { label: string; icon: string }[] }) {
   return (
-    <div className="srp-dialog__panel w-full border border-separator" style={{ maxWidth: 420, boxShadow: 'none' }}>
+    <div className="srp-dialog__panel w-full border border-separator" style={{ maxWidth: 420, boxShadow: 'none', '--srp-dialog-bleed': 'var(--space-surface)' } as React.CSSProperties}>
       <div className="srp-command-palette__search"><input className="srp-command-palette__field" type="search" readOnly aria-label="Search commands and pages" placeholder="Search commands and pages" /></div>
       <div className="srp-command-palette__list">
         <div className="srp-command-palette__group">
