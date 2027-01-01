@@ -1,4 +1,4 @@
-import { Meta, Canvas } from '@storybook/addon-docs/blocks';
+import { Meta, Canvas, Stories as Examples } from '@storybook/addon-docs/blocks';
 import * as Stories from './GiftCard.stories';
 
 <Meta of={Stories} />
@@ -17,6 +17,8 @@ Choose an amount and a design, say who it's for and when to send it, see what th
 
 - Not for paying with one: that's a field in the [Checkout pattern](?path=/docs/patterns-checkout--docs).
 
+<Examples title="Examples" includePrimary={false} />
+
 ## What each part is for
 
 - **The amounts and the designs are groups of radios named by their question** (1.3.1). Another amount brings a number field right after it, and the hint says the lowest and the highest.
@@ -26,8 +28,6 @@ Choose an amount and a design, say who it's for and when to send it, see what th
 - **Add to bag shows it's busy**; a card that can't be added says so and keeps everything (3.3.4, 4.1.3).
 - **Once added, the answer's heading takes focus** (2.4.3), with the amount, who it's for and when it's sent.
 - **A skip link** first, into main, as on every page.
-
-<Canvas of={Stories.Euros} />
 
 ## What stays your app's job
 

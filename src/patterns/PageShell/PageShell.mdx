@@ -1,4 +1,4 @@
-import { Meta, Canvas } from '@storybook/addon-docs/blocks';
+import { Meta, Canvas, Stories as Examples } from '@storybook/addon-docs/blocks';
 import * as Stories from './PageShell.stories';
 
 <Meta of={Stories} />
@@ -17,6 +17,8 @@ The frame around an app's pages: a skip link, a sticky [Navbar](?path=/docs/comp
 
 - Not for a single page or a sign-in screen: give it its own simple layout with a skip link.
 
+<Examples title="Examples" includePrimary={false} />
+
 ## What each part is for
 
 - **The [SkipLink](?path=/docs/components-navigation-skiplink--docs)** is the first Tab stop. It moves focus into main, past the Navbar and the Sidebar (WCAG 2.4.1).
@@ -26,11 +28,7 @@ The frame around an app's pages: a skip link, a sticky [Navbar](?path=/docs/comp
 - **main** holds the page's one h1.
 - **The footer** is the contentinfo landmark.
 
-<Canvas of={Stories.CollapsedSidebar} />
-
 **Adaptive**, the navigation follows the window's width: a [BottomNav](?path=/docs/components-navigation-bottomnav--docs) below 768px, the Sidebar's icon rail from 768px, and the full Sidebar from 1024px, with the same three places in the same order at every width. [Layout](?path=/docs/foundations-layout--docs)'s "Navigation by width" says when to use which.
-
-<Canvas of={Stories.AdaptiveNavigation} />
 
 ## Keeping state
 
@@ -44,9 +42,6 @@ Wrap every storage read in try/catch, since it can be blocked, and fall back to 
 
 ## What stays your app's job
 
+- **Copying it.** `npx serupa-add` doesn't write this one: copy the story's `render` into your app's layout and import the components from `@diki-stwn/serupa-ds`.
 - **The navigation.** Pass your own sections and links, and mark the one for the page people are on.
 - **Each page's content**, inside main, with its own h1.
-
-## Copying it
-
-Copy the story's `render` into your app's layout, change the imports to `@diki-stwn/serupa-ds`, and put each page's content in main.

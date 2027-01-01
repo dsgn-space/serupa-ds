@@ -15,10 +15,10 @@ type Story = StoryObj<typeof meta>;
 /** Everything chosen, with one export ready and one run out. */
 export const Default: Story = {};
 
-/** Nothing asked for yet. */
+/** Nothing asked for yet, so the list of exports under the form is empty. */
 export const FirstTime: Story = { args: { exports: [] } };
 
-/** A request that can't be taken says so and keeps the choices. */
+/** A request that can't be taken. Press Ask for my data: it says so and keeps the choices. */
 export const RequestFails: Story = { tags: ['!visual'], args: { onRequest: () => Promise.reject(new Error('offline')) } };
 
 /** While the exports load: one placeholder. */

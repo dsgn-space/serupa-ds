@@ -15,7 +15,7 @@ type Story = StoryObj<typeof meta>;
 /** A Wednesday evening: three shops open, one closing soon. "Use my location" sorts them by distance. */
 export const Default: Story = {};
 
-/** The browser won't share where you are: it says so, and what to do instead. */
+/** The browser won't share where you are. Press Use my location: it says so, and what to do instead. */
 export const NoLocation: Story = { tags: ['!visual'], args: { locate: () => new Promise((_, no) => setTimeout(() => no(new Error('denied')), 300)) } };
 
 /** While the stores load: one placeholder. */

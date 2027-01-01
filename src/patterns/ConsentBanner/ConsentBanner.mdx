@@ -1,4 +1,4 @@
-import { Meta, Canvas } from '@storybook/addon-docs/blocks';
+import { Meta, Canvas, Stories as Examples } from '@storybook/addon-docs/blocks';
 import * as Stories from './ConsentBanner.stories';
 
 <Meta of={Stories} />
@@ -18,6 +18,8 @@ Asks once whether optional cookies may be set, with accepting and rejecting one 
 - Not for essential cookies alone (sign-in, the basket): say what they are on the cookie settings page, and don't ask.
 - Not as a dialog that blocks the page until it's answered: the page has to work without an answer.
 
+<Examples title="Examples" includePrimary={false} />
+
 ## What each part is for
 
 - **At the top, in the flow.** The banner is the first thing after the skip link, a region named by its heading, and it pushes the page down rather than lying over it. A bar fixed to the bottom of the screen hides whatever scrolls under it, often the focused link, and at 400% zoom it can take half the screen (2.4.11, 1.4.10).
@@ -26,8 +28,6 @@ Asks once whether optional cookies may be set, with accepting and rejecting one 
 - **The answer, said.** After accepting or rejecting, the banner says what was chosen and where to change it, and focus moves to that message so it's read (4.1.3). "Hide this message" puts focus on main, not back at the top of the page (2.4.3).
 - **Cookie settings** on their own page (here a section), linked from the banner, the message and the footer, so the answer can be changed later. Saving there is announced.
 - **A skip link** first, as on every page; it also skips the banner.
-
-<Canvas of={Stories.AlreadyAnswered} />
 
 ## What stays your app's job
 

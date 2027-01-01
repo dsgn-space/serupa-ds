@@ -1,4 +1,4 @@
-import { Meta, Canvas } from '@storybook/addon-docs/blocks';
+import { Meta, Canvas, Stories as Examples } from '@storybook/addon-docs/blocks';
 import * as Stories from './SignIn.stories';
 
 <Meta of={Stories} />
@@ -20,6 +20,8 @@ An email and a password, then a one-time code, as one page. It meets WCAG 2.2's 
 - Not for creating an account: that's the [Sign-up pattern](?path=/docs/patterns-sign-up--docs), which asks for `autocomplete="new-password"` and says the password's rules before the first try.
 - Not for a passkey or "sign in with" button alone: those need no form. Add them above this one when you offer both.
 
+<Examples title="Examples" includePrimary={false} />
+
 ## What each part is for
 
 - **Email**, an [Input](?path=/docs/components-forms-input--docs) with `type="email"` and `autocomplete="username"`, and **Password**, a [PasswordInput](?path=/docs/components-forms-passwordinput--docs) with `autocomplete="current-password"`. These are the words password managers look for, so they fill both. Paste works in both: never block it.
@@ -32,15 +34,9 @@ An email and a password, then a one-time code, as one page. It meets WCAG 2.2's 
 - **No puzzle.** A CAPTCHA that asks someone to read, pick or work something out fails 3.3.8. Use rate limits, or a check that needs nothing from the person.
 - **A skip link** first, into main, as on every page.
 
-<Canvas of={Stories.Errors} />
-
 ## What stays your app's job
 
 - Checking the email, password and code against your server. `check` and `verify` stand in for that here.
 - Rate limits, and locking an account after many tries, said in words on the page when it happens.
 - Adding "Error: " to the page's `<title>` after a failed try, so it's the first thing read on reload.
 - The `action` and `method` of the form, so it works before JavaScript loads.
-
-## Copying it
-
-`npx serupa-add SignIn` writes it with `AuthCard.tsx`, the block it builds on. By hand, copy `SignIn.tsx`, `SignIn.test.tsx` and `src/blocks/AuthCard/AuthCard.tsx`. Change the imports to `@diki-stwn/serupa-ds`, pass your own `check` and `verify`, and keep the ids: the ErrorSummary links point at them.

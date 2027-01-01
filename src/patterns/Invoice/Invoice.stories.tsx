@@ -26,7 +26,7 @@ export const Overdue: Story = { args: { invoice: small } };
 /** Paid: the badge and the sentence say so, the amount due is nothing, and there is no Pay button. */
 export const Paid: Story = { args: { invoice: { ...small, number: 'INV-2030', paid: '2025-03-01' } } };
 
-/** The payment fails: the page says so next to Pay, and the invoice stays due. */
+/** The payment fails. Press Pay: the page says so next to it, and the invoice stays due. */
 export const PayFails: Story = { tags: ['!visual'], args: { onPay: () => new Promise((_, no) => setTimeout(() => no(new Error('declined')), 600)) } };
 
 /** The invoice is on its way from the server: placeholders, named once. */

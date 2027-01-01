@@ -14,5 +14,5 @@ type Story = StoryObj<typeof meta>;
 /** A product update: title, summary, byline, three sections, two posts to read next. */
 export const Default: Story = {};
 
-/** A post on its own, with nothing to read next: the section isn't there. */
+/** A post on its own, with nothing to read next: at the foot of the page, the section isn't there. */
 export const NothingNext: Story = { args: { related: [] } };

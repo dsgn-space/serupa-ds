@@ -1,4 +1,4 @@
-import { Meta, Canvas } from '@storybook/addon-docs/blocks';
+import { Meta, Canvas, Stories as Examples } from '@storybook/addon-docs/blocks';
 import * as Stories from './ShareDialog.stories';
 
 <Meta of={Stories} />
@@ -7,7 +7,7 @@ import * as Stories from './ShareDialog.stories';
 
 Who can open one document and what each person may do: add people by email, change or remove someone's access, set what the link alone allows, and copy the link.
 
-<Canvas of={Stories.Open} />
+<Canvas of={Stories.Default} />
 
 ## When to use it
 
@@ -17,6 +17,8 @@ Who can open one document and what each person may do: add people by email, chan
 
 - Not for a whole workspace's members and roles: that's [Team members](?path=/docs/patterns-team-members--docs).
 - Not for posting to another app only: a Share button that opens the device's share sheet (`navigator.share`) is enough, with [CopyButton](?path=/docs/components-actions-copybutton--docs) where the browser has none.
+
+<Examples title="Examples" includePrimary={false} />
 
 ## What each part is for
 
@@ -29,12 +31,6 @@ Who can open one document and what each person may do: add people by email, chan
 - **Copy link is always there**, and says "Copied". **Share via…** opens the device's own share sheet, and shows only where the browser has one.
 - **Done closes the dialog.** Every change has already been made by then, so there is no Save to forget.
 - **A skip link** first, into main, as on every page.
-
-<Canvas of={Stories.Default} />
-
-<Canvas of={Stories.NotShared} />
-
-<Canvas of={Stories.AnyoneWithTheLink} />
 
 ## What stays your app's job
 

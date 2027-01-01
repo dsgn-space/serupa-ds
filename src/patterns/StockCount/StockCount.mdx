@@ -1,4 +1,4 @@
-import { Meta, Canvas } from '@storybook/addon-docs/blocks';
+import { Meta, Canvas, Stories as Examples } from '@storybook/addon-docs/blocks';
 import * as Stories from './StockCount.stories';
 
 <Meta of={Stories} />
@@ -18,6 +18,8 @@ A shop's stock counted shelf by shelf, typed into a grid like a spreadsheet, wit
 
 - Not for reading a list with a few numbers: that's a [Table](?path=/docs/components-content-table--docs), as in [Transactions](?path=/docs/patterns-transactions--docs).
 
+<Examples title="Examples" includePrimary={false} />
+
 ## What each part is for
 
 - **The products are a [DataGrid](?path=/docs/components-content-datagrid--docs)** (role="grid") whose column headers name every cell. Arrows move between cells, Enter or F2 edits a count, typing starts one, and a column pasted from a spreadsheet fills many at once (1.3.1, 2.1.1).
@@ -28,8 +30,6 @@ A shop's stock counted shelf by shelf, typed into a grid like a spreadsheet, wit
 - **A save that fails says so where Save is**, and every count stays to save again (3.3.1).
 - **While the stock loads**, the grid shows placeholder rows the height of real ones; **a load that fails says so**, with Try again. Offline, counting goes on, and the banner says saving needs a connection.
 - **A skip link** first, into main, as on every page.
-
-<Canvas of={Stories.Partial} />
 
 ## What stays your app's job
 

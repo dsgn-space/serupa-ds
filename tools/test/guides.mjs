@@ -151,6 +151,18 @@ for (const group of ['patterns', 'blocks']) {
     const headings = [...text.matchAll(/^## (.+?)\s*$/gm)].map((m) => m[1]);
     const when = headings.findIndex((h) => /^(When to use|Which one to use)/.test(h)), parts = headings.indexOf('What each part is for');
     t(`${group}/${name}: the page says when to use it, before what each part is for`, when >= 0 && (parts < 0 || when < parts), `headings: ${headings.join(' · ')}`);
+    // Every story after the first is in the page's Examples, under its name: a <Canvas> further down showed it with
+    // neither, and nobody could tell a form that fails to send from the same form above it.
+    const source = fs.readFileSync(path.join(root, name, `${name}.stories.tsx`), 'utf8');
+    const stories = [...source.matchAll(/^export const (\w+): Story\b/gm)].map((m) => m[1]);
+    const shown = [...text.matchAll(/<Canvas of=\{\w+\.(\w+)\}/g)].map((m) => m[1]), examples = text.indexOf('<Examples title="Examples" includePrimary={false} />');
+    t(`${group}/${name}: the page opens with its first story and lists the rest as Examples, before what each part is for`,
+      shown.length === 1 && shown[0] === stories[0] && (stories.length < 2 || (examples > text.indexOf('## When not to use') && examples < text.indexOf('## What each part is for'))),
+      `<Canvas>: ${shown.join(', ') || 'none'}; the first story: ${stories[0]}; put <Examples title="Examples" includePrimary={false} /> above "## What each part is for"`);
+    const bare = stories.slice(1).filter((s) => !new RegExp(`\\*/\\s*(?://[^\\n]*\\n\\s*)*export const ${s}: Story\\b`).test(source));
+    t(`${group}/${name}: each example says what it shows`, !bare.length, `no doc comment above ${bare.join(', ')}`);
+    const caption = /^(?![-#*|>\s]).+:\n\n+(?=## |[A-Z])/m.exec(fs.readFileSync(file, 'utf8'));
+    t(`${group}/${name}: no caption is left over an example that isn't there`, !caption, `${caption?.[0].trim()}`);
     const wrongPackage = /change the imports to (?!`@diki-stwn\/serupa-ds`)\S+/i.exec(text);
     t(`${group}/${name}: "change the imports to" names the package`, !wrongPackage, `${wrongPackage?.[0]}: write \`@diki-stwn/serupa-ds\``);
     // "that's the Billing pattern" is a link the first time, so it can't name a page there isn't: the link check above

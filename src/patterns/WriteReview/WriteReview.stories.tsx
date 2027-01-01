@@ -15,7 +15,7 @@ type Story = StoryObj<typeof meta>;
 /** A shirt bought two weeks ago. */
 export const Default: Story = {};
 
-/** Sending fails: it says so, and everything stays. */
+/** Sending fails. Choose the stars, write a few words and press Send review: it says so, and everything stays. */
 export const SendFails: Story = { tags: ['!visual'], args: { onSend: () => new Promise((_, no) => setTimeout(() => no(new Error('offline')), 600)) } };
 
 /** Offline: the page as it was loaded, with “You’re offline” at the top and what still works. */

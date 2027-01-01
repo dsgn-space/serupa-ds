@@ -18,7 +18,7 @@ export const Default: Story = {};
 /** Nothing ordered yet. */
 export const NoOrders: Story = { args: { orders: [] } };
 
-/** Buy again fails: a toast says so. */
+/** Buying again fails. Press Buy again on an order: a toast says so. */
 export const BuyAgainFails: Story = { tags: ['!visual'], args: { onBuyAgain: () => new Promise((_, no) => setTimeout(() => no(new Error('offline')), 600)) } };
 
 /** On their way from the server. */

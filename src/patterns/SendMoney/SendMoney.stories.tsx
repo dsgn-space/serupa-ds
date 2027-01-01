@@ -15,7 +15,7 @@ type Story = StoryObj<typeof meta>;
 /** Nothing chosen yet. */
 export const Default: Story = {};
 
-/** Sending fails at the last step: it says nothing moved, and stays on the review. */
+/** Sending fails at the last step. Choose who and how much, press Review, then Send: it says nothing moved, and stays on the review. */
 export const SendFails: Story = { tags: ['!visual'], args: { onSend: () => new Promise((_, no) => setTimeout(() => no(new Error('offline')), 600)) } };
 
 /** Offline: the page as it was loaded, with “You’re offline” at the top and what still works. */

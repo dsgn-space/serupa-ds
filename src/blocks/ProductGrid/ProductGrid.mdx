@@ -1,4 +1,4 @@
-import { Meta, Canvas } from '@storybook/addon-docs/blocks';
+import { Meta, Canvas, Stories as Examples } from '@storybook/addon-docs/blocks';
 import * as Stories from './ProductGrid.stories';
 
 <Meta of={Stories} />
@@ -18,6 +18,8 @@ Product cards in a grid that fits the screen, for a shop's category, search or "
 - Not for one product's own page: that's the [Product page pattern](?path=/docs/patterns-product-page--docs).
 - Not for a cart or an order: those are line items with quantities, in a list or a table.
 
+<Examples title="Examples" includePrimary={false} />
+
 ## What each part is for
 
 - **A list of cards** (1.3.1). The products are a list, each card is named by its product, and each name is a heading, so a screen reader can count them and jump from one to the next. Pick `headingLevel` to fit the page: the names sit under its h2 by default.
@@ -30,16 +32,6 @@ Product cards in a grid that fits the screen, for a shop's category, search or "
 - **While the products load**, set `loading`: placeholder cards stand in the grid's place, the list says it's busy, and the placeholders are named once, "Loading products" (4.1.3). **A load that fails says so**: set `loadFailed` and pass `onRetry` for "Couldn’t load the products" with Try again.
 - **Money is the locale's.** Prices and review counts are written the way the reader's locale writes them, and every word is in `labels`.
 
-<Canvas of={Stories.AddFails} />
-
-<Canvas of={Stories.Loading} />
-
-<Canvas of={Stories.LoadFailed} />
-
-<Canvas of={Stories.Indonesian} />
-
-<Canvas of={Stories.LongText} />
-
 ## Writing the cards
 
 - Write the name people search for, without the brand when every product has it.
@@ -51,7 +43,4 @@ Product cards in a grid that fits the screen, for a shop's category, search or "
 - The products, their pictures and prices, sorting and filtering (with a [Table toolbar](?path=/docs/blocks-table-toolbar--docs) or a [FilterBar](?path=/docs/components-forms-filterbar--docs) above the grid), and loading more.
 - What "no products" says: an [Empty state](?path=/docs/blocks-empty-states--docs) with a way out, such as clearing the filters.
 - Adding to the cart, and a cart count in the header that says when it changes.
-
-## Copying it
-
-`npx serupa-add ProductGrid` writes it with `EmptyStates.tsx`, the block its failed-to-load state comes from. By hand, copy `ProductGrid.tsx`, `ProductGrid.test.tsx` and `src/blocks/EmptyStates/EmptyStates.tsx`, and change the imports to `@diki-stwn/serupa-ds`. Keep a `<Toaster />` on the page for what Add to cart says.
+- A `<Toaster />` on the page, which shows what Add to cart says.

@@ -18,7 +18,7 @@ export const Default: Story = {};
 /** In euros, with other amounts to choose from. */
 export const Euros: Story = { args: { currency: 'EUR', amounts: [20, 40, 80, 150] } };
 
-/** Adding fails: it says so, and everything stays. */
+/** Adding fails. Fill in the form and press Add to bag: it says so, and everything stays. */
 export const AddFails: Story = { tags: ['!visual'], args: { onAdd: () => new Promise((_, no) => setTimeout(() => no(new Error('offline')), 600)) } };
 
 /** Offline: the page as it was loaded, with “You’re offline” at the top and what still works. */

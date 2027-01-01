@@ -1,4 +1,4 @@
-import { Meta, Canvas } from '@storybook/addon-docs/blocks';
+import { Meta, Canvas, Stories as Examples } from '@storybook/addon-docs/blocks';
 import * as Stories from './TableToolbar.stories';
 
 <Meta of={Stories} />
@@ -17,6 +17,8 @@ The controls above a table: a search field, filters, a count of the results, and
 
 - Not for a short list that fits on one screen. There, the table on its own is enough.
 
+<Examples title="Examples" includePrimary={false} />
+
 ## What each part is for
 
 - **A search landmark** named after what the table lists ("Search and filter projects"), so a screen reader can jump straight to it. Each control has a visible label (2.4.6).
@@ -30,16 +32,8 @@ The controls above a table: a search field, filters, a count of the results, and
 - **Another language**: pass `labels` with the landmark's name, the search label and Clear filters. TableActionBar's words come from Serupa's own labels.
 - **On a phone**, the controls stack, and the table scrolls sideways in its own frame (1.4.10).
 
-<Canvas of={Stories.Filtered} />
-
-<Canvas of={Stories.Selected} />
-
 ## What stays your app's job
 
 - Filtering the rows, on the device or on a server, and writing the count in the person's language.
 - Keeping the search and filters in the URL, if people should be able to share a filtered view.
 - Choosing which rows a "Select all" covers: here, the rows that match.
-
-## Copying it
-
-Copy `TableToolbar.tsx` and `TableToolbar.test.tsx`. Change the imports to `@diki-stwn/serupa-ds`, and pass your own filters and table.

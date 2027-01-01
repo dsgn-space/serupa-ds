@@ -1,4 +1,4 @@
-import { Meta, Canvas } from '@storybook/addon-docs/blocks';
+import { Meta, Canvas, Stories as Examples } from '@storybook/addon-docs/blocks';
 import * as Stories from './Transactions.stories';
 
 <Meta of={Stories} />
@@ -17,6 +17,8 @@ An account's money in and out by month, found by what it was or its category, wi
 
 - Not for a business's ledger with many columns to sort: that's [DataGrid](?path=/docs/components-content-datagrid--docs).
 
+<Examples title="Examples" includePrimary={false} />
+
 ## What each part is for
 
 - **The transactions are a table** with a caption that names the month. Each one's description is its row header, so every amount is read with it (1.3.1).
@@ -26,8 +28,6 @@ An account's money in and out by month, found by what it was or its category, wi
 - **At narrow widths the table scrolls on its own**, and the page doesn't (1.4.10).
 - **While the transactions load**, set `loading`: one placeholder, named "Loading transactions" (4.1.3). **A load that fails says so**: set `loadFailed` and pass `onRetry`, for its Try again.
 - **A skip link** first, into main, as on every page.
-
-<Canvas of={Stories.InEuros} />
 
 ## What stays your app's job
 
