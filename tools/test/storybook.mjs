@@ -109,8 +109,8 @@ async function docsAxe(w) {
     // A subtle badge on a shaded surface (a selected, striped or hovered row, a sunken panel) lays its tint over the
     // shade: the plan's layers add up (4.0 to 4.5:1), and Diki accepts it (12 December 2026).
     const stacked = (n) => { const d = n.any?.[0]?.data, e = document.querySelector(n.target.join(' ')); return !!d && d.contrastRatio >= 4 && !!e?.closest('.srp-badge--subtle'); };
-    // A calendar's days of another month and a placeholder step back in fg-tertiary, 3:1 or more (Diki, 23 and 24 December 2026).
-    const stepsBack = (n) => { const d = n.any?.[0]?.data; return !!d && d.contrastRatio >= 3 && !!document.querySelector(n.target.join(' '))?.matches('.srp-calendar__day--outside, .srp-event-calendar__day--outside .srp-event-calendar__date, .srp-select[data-empty] .srp-select__field, :is(.srp-cascade-select__value, .srp-period-picker__value)[data-empty], .srp-inline-edit__text--placeholder'); };
+    // A calendar's days of another month, a placeholder and a Stepper's steps not reached yet step back in fg-tertiary, 3:1 or more (Diki, 23 and 24 December 2026, 1 January 2027).
+    const stepsBack = (n) => { const d = n.any?.[0]?.data; return !!d && d.contrastRatio >= 3 && !!document.querySelector(n.target.join(' '))?.matches('.srp-calendar__day--outside, .srp-event-calendar__day--outside .srp-event-calendar__date, .srp-select[data-empty] .srp-select__field, :is(.srp-cascade-select__value, .srp-period-picker__value)[data-empty], .srp-inline-edit__text--placeholder, .srp-stepper__step[data-state="upcoming"] :is(.srp-stepper__indicator, .srp-stepper__title, .srp-stepper__description)'); };
     // White text on the bright fills (the success and warning solids, and the bright brands' accent) is under 4.5:1, an
     // accepted exception (Diki, 13 December 2026), held to BRIGHT_WHITE_FLOOR (1.9:1).
     const brightWhite = (d) => d.fgColor === '#ffffff' && ['#ea580c', '#f59e0b', '#84cc16', '#16a34a', '#10b981', '#14b8a6', '#06b6d4', '#0ea5e9', '#ec4899'].includes(d.bgColor) && d.contrastRatio >= 1.9;
@@ -295,8 +295,8 @@ async function themeRun(w, e, th, loaded) {
     // A subtle badge on a shaded surface (a selected, striped or hovered row, a sunken panel) lays its tint over the
     // shade: the plan's layers add up (4.0 to 4.5:1), and Diki accepts it (12 December 2026).
     const stacked = (n) => { const d = n.any?.[0]?.data, e = document.querySelector(n.target.join(' ')); return !!d && d.contrastRatio >= 4 && !!e?.closest('.srp-badge--subtle'); };
-    // A calendar's days of another month and a placeholder step back in fg-tertiary, 3:1 or more (Diki, 23 and 24 December 2026).
-    const stepsBack = (n) => { const d = n.any?.[0]?.data; return !!d && d.contrastRatio >= 3 && !!document.querySelector(n.target.join(' '))?.matches('.srp-calendar__day--outside, .srp-event-calendar__day--outside .srp-event-calendar__date, .srp-select[data-empty] .srp-select__field, :is(.srp-cascade-select__value, .srp-period-picker__value)[data-empty], .srp-inline-edit__text--placeholder'); };
+    // A calendar's days of another month, a placeholder and a Stepper's steps not reached yet step back in fg-tertiary, 3:1 or more (Diki, 23 and 24 December 2026, 1 January 2027).
+    const stepsBack = (n) => { const d = n.any?.[0]?.data; return !!d && d.contrastRatio >= 3 && !!document.querySelector(n.target.join(' '))?.matches('.srp-calendar__day--outside, .srp-event-calendar__day--outside .srp-event-calendar__date, .srp-select[data-empty] .srp-select__field, :is(.srp-cascade-select__value, .srp-period-picker__value)[data-empty], .srp-inline-edit__text--placeholder, .srp-stepper__step[data-state="upcoming"] :is(.srp-stepper__indicator, .srp-stepper__title, .srp-stepper__description)'); };
     // White text on the bright fills (the success and warning solids, and the bright brands' accent) is under 4.5:1, an
     // accepted exception (Diki, 13 December 2026), held to BRIGHT_WHITE_FLOOR (1.9:1).
     const brightWhite = (d) => d.fgColor === '#ffffff' && ['#ea580c', '#f59e0b', '#84cc16', '#16a34a', '#10b981', '#14b8a6', '#06b6d4', '#0ea5e9', '#ec4899'].includes(d.bgColor) && d.contrastRatio >= 1.9;
