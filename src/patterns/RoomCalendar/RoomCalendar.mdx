@@ -1,0 +1,36 @@
+import { Meta, Canvas, Stories as Examples } from '@storybook/addon-docs/blocks';
+import * as Stories from './RoomCalendar.stories';
+
+<Meta of={Stories} />
+
+# Room calendar
+
+Every room's nights for two weeks: who has them, and which are free to book.
+
+<Canvas of={Stories.Default} />
+
+## When to use it
+
+- Rooms, cars or studios that are booked by the night or the day.
+
+## When not to use it
+
+- Not for hundreds of rooms. Add filters by floor and type first, and load a week at a time.
+- Not for meetings and events by the hour: that's the [Team calendar pattern](?path=/docs/patterns-team-calendar--docs).
+
+<Examples title="Examples" includePrimary={false} />
+
+## What each part is for
+
+- **It's a table**, its rows headed by room and its columns by night (1.3.1). The last row counts the rooms free each night.
+- **The color says what needs doing today**, not what kind of booking it is: three looks, explained under the table. An icon and the button's name say it too (1.4.1).
+- **Nothing needs a drag** (2.5.7, 2.1.1). A stay is one button as wide as its nights, and a guest changes room from a list of the rooms free for the whole stay.
+- **Free nights are one button too.** A pointer books from the night it pressed, the keyboard from the first.
+- **A new booking says its price as it's filled in**, for someone on the phone.
+- **Undo puts a move back**, and a change that can't be saved goes back by itself and says so (3.3.4, 4.1.3).
+
+## What stays your app's job
+
+- **Saving.** `onChange` gets each stay as it now is. Return its promise, and reject it when saving fails.
+- **Other people's changes.** When someone else books a room, pass the new `stays` on a new `key`.
+- **The price after a move.** It stays as agreed. Change `rate` if your hotel charges for a better room.

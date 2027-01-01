@@ -1,0 +1,35 @@
+import { Meta, Canvas, Stories as Examples } from '@storybook/addon-docs/blocks';
+import * as Stories from './RoomPicker.stories';
+
+<Meta of={Stories} />
+
+# Room picker
+
+One hotel's rooms for your dates. Each has its photos, the facts people choose by, and one price for the whole stay.
+
+<Canvas of={Stories.Default} />
+
+## When to use it
+
+- A hotel, guesthouse or hostel with a few kinds of room.
+
+## When not to use it
+
+- Not for one place booked as a whole: that's the [Stay page pattern](?path=/docs/patterns-stay-page--docs).
+- Not for many hotels. Start from the [List with search and filters pattern](?path=/docs/patterns-list-with-search-and-filters--docs).
+
+<Examples title="Examples" includePrimary={false} />
+
+## What each part is for
+
+- **Dates and guests sit above the rooms**, and the rooms follow them at once. How many are free is said in a status (4.1.3).
+- **One price a room**, for the whole stay with breakfast, taxes and fees (3.3.2). Ways to pay come later, at the checkout, so a room is one decision.
+- **A full room stays on the page.** It says which night is the trouble, and its button changes to the nearest dates it's free (3.3.3).
+- **Rooms too small for the group move down** and say so.
+- **The chosen room** has a ring, a check and a pressed button (1.4.1, 4.1.2), and the bar at the bottom says what it costs.
+
+## What stays your app's job
+
+- **Rooms and prices.** `full` lists the nights with no room of that kind left. `price` and `weekendPrice` are what the guest pays, taxes in.
+- **The next page.** `onContinue` gets the room, the dates, the guests and the total. Pass `defaultRoom` when someone comes back.
+- **The photos.** The demo's are [CC BY 2.0](https://creativecommons.org/licenses/by/2.0/), each with its name full size. Replace them with yours.
