@@ -80,7 +80,7 @@ export const loadBuiltWith = (part: string | null): Promise<BuiltWith | null> =>
 const az = (a: Page, b: Page) => a.name.localeCompare(b.name, 'en', { sensitivity: 'base' });
 const inSection = (section: string) => pages.filter((p) => p.section === section);
 // The reading order Storybook's sidebar gives the Foundations pages (.storybook/preview.tsx); the rest follow A to Z.
-const FOUNDATIONS = ['Colors and themes', 'Typography', 'Layout and shape', 'Motion', 'Icons and illustration', 'Content and voice', 'Accessibility', 'Tokens and classes'];
+const FOUNDATIONS = ['Design principles', 'Colors and themes', 'Typography', 'Layout and shape', 'Motion', 'Icons and illustration', 'Content and voice', 'Accessibility', 'Tokens and classes'];
 const ordered = (list: Page[], order: string[]) => [...list].sort((a, b) => {
   const i = order.indexOf(a.name), j = order.indexOf(b.name);
   return (i < 0 ? order.length : i) - (j < 0 ? order.length : j) || az(a, b);
