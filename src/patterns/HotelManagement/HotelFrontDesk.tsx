@@ -72,7 +72,7 @@ export function HotelFrontDesk({ today, rooms, stays, roomsFailed, onOpen, onChe
               <StayRow key={s.id} stay={s} onOpen={onOpen} line={`Room ${s.room}`}
                 badge={due > 0 ? <Badge dot tone="warning">{`${money(due, locale)} to pay`}</Badge> : <Badge dot tone="success">Paid</Badge>}
                 action={due > 0
-                  ? <Button variant="secondary" aria-label={`Open the bill for ${s.guest}`} onClick={() => onOpen(s)}>Open bill</Button>
+                  ? <Button variant="secondary" aria-label={`Open bill for ${s.guest}`} onClick={() => onOpen(s)}>Open bill</Button>
                   : <Button aria-label={`Check out ${s.guest}`} onClick={() => onCheckOut(s)}>Check out</Button>} />
             );
           })}

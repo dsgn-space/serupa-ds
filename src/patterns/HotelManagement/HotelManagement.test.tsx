@@ -79,10 +79,10 @@ describe('Patterns/Hotel management', () => {
   test('the bill says what’s left to pay, and checking out gives housekeeping the room', async () => {
     const onChange = vi.fn<(change: HotelChange) => unknown>();
     await render(<HotelManagement onChange={onChange} />);
-    await button('Open the bill for Ana Putri').click();
+    await button('Open bill for Ana Putri').click();
     await expect.element(page.getByRole('dialog', { name: 'Ana Putri' })).toBeVisible();
     await button(/^Take .* and check out$/).click();
-    await expect.element(button('Open the bill for Ana Putri')).not.toBeInTheDocument();
+    await expect.element(button('Open bill for Ana Putri')).not.toBeInTheDocument();
     const sent = onChange.mock.calls[0]![0];
     expect([dueOn(sent.stay!), sent.room]).toEqual([0, expect.objectContaining({ number: '101', status: 'dirty' })]);
     await go('Housekeeping');
