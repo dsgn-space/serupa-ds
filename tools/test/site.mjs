@@ -317,7 +317,7 @@ await inParallel(opened, workers, async (p, w) => {
   // woken: before that an anatomy diagram may still be opening its story's popover to copy it, for a moment.
   await w.page.waitForFunction(() => !document.querySelector('[data-site-demo][inert]'), null, { timeout: 15000 }).catch(() => {});
   // What starts closed (Fold in docs/blocks.tsx) is checked too.
-  await w.page.evaluate(() => document.querySelectorAll('details.sb-fold').forEach((d) => d.setAttribute('open', '')));
+  await w.page.evaluate(() => document.querySelectorAll('.sb-fold > * > * > button[aria-expanded="false"]').forEach((b) => b instanceof HTMLElement && b.click()));
   await w.page.waitForTimeout(500);
   // A busy machine takes longer to copy it and close it again (over 2 s at a twelfth of the speed), so what is open is
   // given time to close. One that stays open is still found below.
@@ -517,8 +517,8 @@ await inParallel(opened, workers, async (p, w) => {
 
   // A part that starts closed opens for a link to it, and stays closed otherwise.
   await openUrl(page, base + '/foundations/motion#waits'); await ready(page, true);
-  await page.waitForFunction(() => document.querySelector('details.sb-fold[open]'), null, { timeout: 5000 }).catch(() => {});
-  const folds = await page.evaluate(() => [...document.querySelectorAll('details.sb-fold[open]')].map((d) => d.querySelector('summary')?.textContent?.trim()));
+  await page.waitForFunction(() => document.querySelector('.sb-fold [data-state="open"]'), null, { timeout: 5000 }).catch(() => {});
+  const folds = await page.evaluate(() => [...document.querySelectorAll('.sb-fold > [data-state="open"]')].map((d) => d.querySelector('button')?.textContent?.trim()));
   t('a link to a part that starts closed opens that part alone', folds.length === 1 && folds[0] === 'Waits', `open: ${folds.join(', ') || 'none'}`);
 
   await openUrl(page, base + '/foundations/tokens-and-classes'); await ready(page, true);

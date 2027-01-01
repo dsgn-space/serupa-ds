@@ -6,6 +6,7 @@ import pkg from '../package.json';
 import tokens from '../tokens.json';
 import readme from '../README.md?raw';
 import foundations from './foundations.md?raw';
+import { Accordion, AccordionItem } from '../src/components/Accordion/Accordion';
 import { Icon } from '../src/components/Icon/Icon';
 import { Button } from '../src/components/Button/Button';
 import { CopyButton } from '../src/components/CopyButton/CopyButton';
@@ -55,13 +56,11 @@ function useSlugify(reserve: readonly string[] = []): Slugify {
     return out;
   };
 }
-// Storybook's headings hold a link to themselves, which a <summary>, a control already, can't.
-const PLAIN_HEADINGS = { h2: 'h2', h3: 'h3', h4: 'h4' } as const;
 /** Markdown whose headings have ids no other heading on the page has (useSlugify). */
-export function DocMarkdown({ children, reserve, slugify, plainHeadings }: { children: string; reserve?: readonly string[]; slugify?: Slugify; plainHeadings?: boolean }) {
+export function DocMarkdown({ children, reserve, slugify }: { children: string; reserve?: readonly string[]; slugify?: Slugify }) {
   const own = useSlugify(reserve);
   // Storybook's own overrides are repeated: options.overrides replaces them rather than adding to them.
-  return <Markdown options={{ slugify: slugify || own, overrides: { code: CodeOrSourceMdx, a: AnchorMdx, ...HeadersMdx, ...(plainHeadings && PLAIN_HEADINGS), table: WideTable } }}>{children}</Markdown>;
+  return <Markdown options={{ slugify: slugify || own, overrides: { code: CodeOrSourceMdx, a: AnchorMdx, ...HeadersMdx, table: WideTable } }}>{children}</Markdown>;
 }
 
 /** A guide's table that is wider than the page (a long type in a props table) scrolls in its own box, a named region
@@ -160,25 +159,36 @@ const SECTION_PAGE: Record<string, string> = Object.fromEntries(Object.entries({
   return [id, page === `foundations-${id}` ? `${page}--docs` : `${page}--docs#${id}`];
 })));
 
-/** A part of a page that starts closed, under its own heading: the details, for who needs them. A link to it, or to
+/** A part of a page that starts closed, an Accordion of one item: the details, for who needs them. A link to it, or to
  *  something in it, opens it. */
 export function Fold({ title, level = 2, slugify, children }: { title: string; level?: number; slugify?: Slugify; children: React.ReactNode }) {
-  const ref = React.useRef<HTMLDetailsElement>(null);
+  const own = useSlugify();
+  // Once: slugify counts what it has given, so asking again as the part opens would give "waits-1".
+  const [id] = React.useState(() => (slugify || own)(title, slug));
+  const ref = React.useRef<HTMLDivElement>(null);
+  const [open, setOpen] = React.useState<string[]>([]);
+  const [target, setTarget] = React.useState('');
+  // The id goes on the heading, where the page's list of sections looks for it; Accordion has no prop for it.
+  React.useLayoutEffect(() => { ref.current!.querySelector('.srp-accordion__heading')!.id = id; }, [id]);
   React.useEffect(() => {
-    const open = () => {
-      const id = window.location.hash.slice(1), el = id ? document.getElementById(id) : null;
-      if (!el || !ref.current?.contains(el) || ref.current.open) return;
-      ref.current.open = true;
-      el.scrollIntoView();
+    const go = () => {
+      const hash = window.location.hash.slice(1), el = hash ? document.getElementById(hash) : null;
+      if (el && ref.current!.contains(el)) { setOpen(['0']); setTarget(hash); }
     };
-    open();
-    window.addEventListener('hashchange', open);
-    return () => window.removeEventListener('hashchange', open);
+    go();
+    window.addEventListener('hashchange', go);
+    return () => window.removeEventListener('hashchange', go);
   }, []);
-  return <details ref={ref} className="sb-fold">
-    <summary><DocMarkdown slugify={slugify} plainHeadings>{`${'#'.repeat(level)} ${title}`}</DocMarkdown></summary>
-    <div className="sb-fold__body">{children}</div>
-  </details>;
+  // Open at once for a link, with no unfolding: the page scrolls to where the target will stay.
+  React.useLayoutEffect(() => {
+    if (!target) return;
+    for (const a of ref.current!.querySelector('.srp-accordion__panel')!.getAnimations()) a.finish();
+    document.getElementById(target)?.scrollIntoView();
+    setTarget('');
+  }, [target]);
+  return <Accordion ref={ref} className="sb-fold" headingLevel={level as 2} value={open} onValueChange={setOpen}>
+    <AccordionItem title={title}><div className="sb-fold__body">{children}</div></AccordionItem>
+  </Accordion>;
 }
 
 // Markdown in pieces: each section named in `names`, at whatever level, apart from the text around it.
