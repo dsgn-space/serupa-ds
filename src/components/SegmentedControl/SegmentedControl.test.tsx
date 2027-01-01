@@ -502,8 +502,10 @@ describe('SegmentedControl', () => {
       for (let i = 0; i < 20 && !slides().some((x) => x.playState === 'running'); i++) await Promise.resolve();
       const next = slides().filter((x) => x.playState === 'running');
       next.forEach((x) => { x.pause(); x.currentTime = 0; });
-      // It starts where it was (main jumped to Month first, about 40px on), within a pixel.
-      expect(drawn().map((n, i) => Math.abs(n - mid[i]!) < 1)).toEqual([true, true]);
+      // It starts where it was (main jumped to Month first, about 40px on), within a pixel. Firefox has drawn the
+      // right edge elsewhere: the slides, the width the style gives and the one drawn are said if it's off.
+      const now = drawn(), slid = { mid, now, slides: slides().map((x) => [x.transitionProperty, x.playState, x.currentTime]), width: [getComputedStyle(ind).width, ind.getBoundingClientRect().width], style: ind.getAttribute('style') };
+      expect(now.map((n, i) => Math.abs(n - mid[i]!) < 1), JSON.stringify(slid)).toEqual([true, true]);
       next.forEach((x) => x.play());
       await expect.poll(() => ind.hasAttribute('data-slide')).toBe(false);
       expect(off('qs')).toEqual([0, 0]);

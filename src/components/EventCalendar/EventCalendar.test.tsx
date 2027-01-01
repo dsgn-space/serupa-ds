@@ -548,8 +548,10 @@ describe('EventCalendar creating and moving', () => {
     const hours = hoursOf('2025-03-05');
     await drag(hours, [], at('2025-03-05', 10.2));
     await drag(hours, [at('2025-03-05', 10.6), at('2025-03-05', 11.4)], at('2025-03-05', 10.2), 'mouse', false);
+    // A drag's outline is drawn when React gets to it, a task of its own that WebKit can run after the test's next
+    // timer, so it's waited for rather than read at once.
+    await expect.poll(() => ['--srp-evc-at', '--srp-evc-for'].map((v) => ghostIn('2025-03-05')?.style.getPropertyValue(v))).toEqual(['10', '1.5']);
     const ghost = ghostIn('2025-03-05')!;
-    expect([ghost.style.getPropertyValue('--srp-evc-at'), ghost.style.getPropertyValue('--srp-evc-for')]).toEqual(['10', '1.5']);
     // Its outline is a color of its own: a page that recolors the calendar's focus ring leaves it alone.
     ghost.parentElement!.style.setProperty('--event-calendar-focus-ring', 'rgb(1, 2, 3)');
     expect(css(ghost).borderTopColor).toBe(color('var(--fg-accent)'));

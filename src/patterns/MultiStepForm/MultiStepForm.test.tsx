@@ -131,8 +131,20 @@ describe('Patterns/Multi-step form', () => {
     await userEvent.click(page.getByRole('button', { name: 'Send application' }));
     await expect.element(page.getByText('Your application wasn’t sent')).toBeVisible();
     fail = false;
+    // WebKit has kept "Try sending again" here without calling onSubmit a second time: what the click and the submit
+    // met is kept, and said if the confirmation doesn't come, so the failure shows which of them went missing.
+    const met: unknown[] = [];
+    const note = (when: string) => (e: Event) => {
+      const b = (e as SubmitEvent).submitter ?? (e.target as Element).closest?.('button');
+      met.push([when, e.type, (e.target as Element).tagName, (e as MouseEvent).detail, b?.textContent, b?.getAttribute('aria-disabled'), b?.getAttribute('aria-busy'), e.defaultPrevented]);
+    };
+    const kinds = ['pointerdown', 'mousedown', 'pointerup', 'click', 'submit'], before = note('capture'), after = note('bubble');
+    kinds.forEach((k) => { document.addEventListener(k, before, true); window.addEventListener(k, after); });
     await userEvent.click(page.getByRole('button', { name: 'Try sending again' }));
-    await expect.poll(() => active().textContent).toBe('Application sent');
+    // Waits as a poll does, then says what it met if the confirmation never came.
+    await expect.poll(() => active().textContent).toBe('Application sent').catch(() => {});
+    kinds.forEach((k) => { document.removeEventListener(k, before, true); window.removeEventListener(k, after); });
+    expect(active().textContent, JSON.stringify({ met, sends: onSubmit.mock.calls.length, button: document.querySelector('button[type="submit"]')?.outerHTML.slice(0, 200) })).toBe('Application sent');
     expect(onSubmit).toHaveBeenCalledTimes(2);
     expect(onSubmit.mock.calls[1]).toMatchObject([{ business: 'Kopi Senja', email: 'ani@example.com', cards: 2 }]);
     expect(page.getByRole('main').element().textContent).toMatch(/The cards arrive by post/);
