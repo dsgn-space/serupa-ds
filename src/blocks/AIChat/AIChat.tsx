@@ -38,6 +38,8 @@ export interface AIChatLabels {
   suggestions: string;
   copy: string;
   regenerate: string;
+  /** Why Copy and Regenerate are off while a reply streams. Default: "The reply is still being written". */
+  writing?: string;
   stopped: string;
   /** Said when a reply is stopped. */
   stoppedSaid: string;
@@ -51,6 +53,7 @@ const english: AIChatLabels = {
   suggestions: 'Suggestions',
   copy: 'Copy reply',
   regenerate: 'Regenerate',
+  writing: 'The reply is still being written',
   stopped: 'Stopped',
   stoppedSaid: 'Reply stopped',
   tryAgain: 'Try again',
@@ -127,9 +130,9 @@ export function AIChat({ messages, suggestions = [], onSend, onStop, onRegenerat
                       </span>
                     ) : null}
                     <span className="flex flex-wrap gap-1">
-                      <CopyButton size="sm" variant="ghost" value={m.text} disabled={!whole || !m.text}>{l.copy}</CopyButton>
+                      <CopyButton size="sm" variant="ghost" value={m.text} disabled={!whole || !m.text} disabledReason={whole ? undefined : l.writing}>{l.copy}</CopyButton>
                       {newest && onRegenerate ? (
-                        <Button size="sm" variant="ghost" startIcon="refresh" disabled={!whole} onClick={again}>{l.regenerate}</Button>
+                        <Button size="sm" variant="ghost" startIcon="refresh" disabled={!whole} disabledReason={whole ? undefined : l.writing} onClick={again}>{l.regenerate}</Button>
                       ) : null}
                     </span>
                   </span>

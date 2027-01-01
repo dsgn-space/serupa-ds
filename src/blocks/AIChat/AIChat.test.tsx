@@ -50,16 +50,21 @@ describe('Blocks/AI chat', () => {
     await userEvent.click(page.getByRole('button', { name: 'What fabric is coolest?' }));
     expect([reply().getAttribute('aria-busy'), reply().textContent]).toEqual(['true', expect.stringContaining('Thinking')]);
     const copy = page.getByRole('button', { name: 'Copy reply' }), again = page.getByRole('button', { name: 'Regenerate' });
-    await expect.element(copy).toBeDisabled();
-    await expect.element(again).toBeDisabled();
+    // Off, yet still in the Tab order saying why, rather than skipped without a word.
+    for (const b of [copy, again]) {
+      await expect.element(b).toHaveAttribute('aria-disabled', 'true');
+      await expect.element(b).toHaveAccessibleDescription('The reply is still being written');
+    }
     const before = [copy.element(), again.element()];
     React.act(() => ctl.step!()); React.act(() => ctl.step!());
     expect([reply().getAttribute('aria-busy'), reply().textContent]).toEqual(['true', expect.stringContaining('Linen breathes')]);
     expect(page.getByRole('button', { name: 'Stop' }).query()).not.toBeNull();
     React.act(() => ctl.finish!());
     expect(reply().hasAttribute('aria-busy')).toBe(false);
-    await expect.element(copy).toBeEnabled();
-    await expect.element(again).toBeEnabled();
+    for (const b of [copy, again]) {
+      await expect.element(b).not.toHaveAttribute('aria-disabled');
+      await expect.element(b).toBeEnabled();
+    }
     expect([copy.element(), again.element()]).toEqual(before);   // the same buttons, so the log reads nothing new
     expect(page.getByRole('button', { name: 'Send' }).query()).not.toBeNull();
   });
