@@ -119,7 +119,7 @@ export function Article({ title = 'Projects now open on what’s due this week',
                         </div>
                       </HoverCard>
                     ) : author.name}{author.role ? <span className="font-normal text-fg-secondary">, {author.role}</span> : null}</span>
-                    <span className="text-fg-secondary"><time dateTime={published}>{date}</time>{minutes ? ` · ${minutes} min read` : null}</span>
+                    <span className="text-fg-secondary"><time dateTime={published}>{date}</time>{minutes && minutes > 0 ? ` · ${minutes} min read` : null}</span>
                   </div>
                 </div>
               </header>
@@ -134,7 +134,7 @@ export function Article({ title = 'Projects now open on what’s due this week',
             </article>
             <div data-print="hide" className="order-first lg:order-none">
               <div className="top-8 lg:sticky">
-                <TableOfContents items={sections.map((s) => ({ id: s.id, label: s.title }))} />
+                {sections.length ? <TableOfContents items={sections.map((s) => ({ id: s.id, label: s.title }))} /> : null}
               </div>
             </div>
           </div>

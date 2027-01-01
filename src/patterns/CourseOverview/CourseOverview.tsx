@@ -12,6 +12,7 @@ import { formatNumber } from '../../components/FormattedNumber/formatNumber';
 import { useLocale } from '../../internal/provider';
 import { announce } from '../../internal/announce';
 import { EmptyLoadFailed } from '../../blocks/EmptyStates/EmptyStates';
+import { EmptyState } from '../../components/EmptyState/EmptyState';
 import { Skeleton } from '../../components/Skeleton/Skeleton';
 import { Duration } from '../../components/Duration/Duration';
 import { PageHeader } from '../../blocks/PageHeader/PageHeader';
@@ -87,6 +88,9 @@ export function CourseOverview({ title = 'Typography for the screen', descriptio
   const [done, setDone] = React.useState(defaultDone);
   const p = courseProgress(modules, done);
   const [open, setOpen] = React.useState<string[]>(p.nextModule ? [p.nextModule] : []);
+  // Modules that arrive after a first render with none (loaded later) open the one with the next lesson, once.
+  const [seeded, setSeeded] = React.useState(!!p.nextModule);
+  if (!seeded && p.nextModule) { setSeeded(true); setOpen([p.nextModule]); }
   const total = <Duration value={modules.flatMap((m) => m.lessons).reduce((a, l) => a + l.minutes, 0)} unit="minute" />;
   const lessonsWords = (d: number, t: number) => `${num(d)} of ${num(t)} ${t === 1 ? 'lesson' : 'lessons'}`;
 
@@ -105,12 +109,14 @@ export function CourseOverview({ title = 'Typography for the screen', descriptio
         <p className="m-0 text-base font-semibold">Acme</p>
         <Link underline="hover" href="#courses">Your courses</Link>
       </header>
-      <Container as="main" size="md" className="py-8 outline-none" id="main">
+      <Container as="main" size="md" className="py-8 outline-none wrap-anywhere" id="main">
         <Stack gap={0}>
           <OfflineBanner online={online} placement="inline" className="mb-6">This is your progress as it was when the page loaded. Lessons need a connection.</OfflineBanner>
           <PageHeader breadcrumb={[{ label: 'Your courses', href: '#courses' }, { label: title }]} title={title} description={description} />
           {loadFailed ? <div className="pt-6"><EmptyLoadFailed title="Couldn’t load the course" onRetry={onRetry} headingLevel={2} /></div>
-            : loading ? <Card className="mt-6"><Skeleton shape="text" lines={6} label="Loading the course" /></Card> : (<>
+            : loading ? <Card className="mt-6"><Skeleton shape="text" lines={6} label="Loading the course" /></Card>
+            : !p.total ? <div className="pt-6"><EmptyState icon="school" title="No lessons yet" headingLevel={2}
+                description="The lessons show here once they’re published. You’ll keep your place in the course." /></div> : (<>
           <div className="flex flex-col gap-6 pt-6">
             <p className="m-0 flex flex-wrap items-center gap-2 text-fg-secondary">
               <Avatar name={teacher} alt="" size="sm" />
@@ -137,7 +143,7 @@ export function CourseOverview({ title = 'Typography for the screen', descriptio
                 return (
                   <AccordionItem key={m.id} value={m.id} title={<span className="flex flex-wrap items-baseline gap-x-3">
                     <span>{num(mi + 1)}. {m.title}</span>
-                    <span className="text-sm font-normal text-fg-secondary">{d === m.lessons.length ? 'Done' : lessonsWords(d, m.lessons.length)}</span>
+                    <span className="text-sm font-normal text-fg-secondary">{!m.lessons.length ? 'No lessons yet' : d === m.lessons.length ? 'Done' : lessonsWords(d, m.lessons.length)}</span>
                   </span>}>
                     <ol role="list" className="m-0 flex list-none flex-col gap-3 pt-2">
                       {m.lessons.map((l) => (

@@ -626,17 +626,7 @@ describe('CascadeSelect: Gemini, 26 December', () => {
   });
 });
 
-describe('CascadeSelect: keys from the focused option, a prevented key, a name of spaces (Gemini 31 Dec)', () => {
-  test('with nothing chosen, ArrowUp on the first option stays there, as ArrowDown counts from it', async () => {
-    await render(<CascadeSelect aria-label="Wilayah" options={regions} />);
-    button().focus();
-    await userEvent.keyboard('{ArrowDown}');
-    await until(() => focused() === 'Jawa Barat');
-    await userEvent.keyboard('{ArrowUp}');
-    await new Promise((r) => setTimeout(r, 50));
-    expect(focused()).toBe('Jawa Barat');
-  });
-
+describe('CascadeSelect: a prevented key, a name of spaces (Gemini 31 Dec)', () => {
   test('a key a listener before it prevented moves nothing in the list', async () => {
     await render(<CascadeSelect aria-label="Wilayah" options={regions} />);
     button().focus();

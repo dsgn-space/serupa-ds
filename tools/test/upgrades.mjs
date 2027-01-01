@@ -311,6 +311,7 @@ try {
     ['no sources', [], 'no source files or folders given'],
     ['--from with no version', ['src', '--from'], '--from needs a version'],
     ['--from that isn\'t a version', ['src', '--from', 'latest'], '--from takes a version'],
+    ['--from with letters after the number', ['src', '--from', '12abc'], 'not 12abc'],
     ['an unknown option', ['src', '--force'], 'unknown option --force'],
     ['a source that isn\'t there', ['missing'], 'no such file or folder: missing'],
   ]) {
@@ -322,6 +323,8 @@ try {
   fs.writeFileSync(path.join(tmp, 'src', 'node_modules', 'x.tsx'), '<IconButton noTitle />');
   const dry = cli('src');
   t('without --write it says what it would change and changes nothing', dry.status === 0 && /would change src\/App\.tsx: icon-button-hide-title ×1/.test(dry.stdout) && fs.readFileSync(path.join(tmp, 'src', 'App.tsx'), 'utf8') === '<IconButton noTitle />', dry.stdout + dry.stderr);
+  const twice = cli('src', 'src/App.tsx');
+  t('a file named twice, or in a folder also named, is read and counted once', twice.status === 0 && twice.stdout.match(/would change src\/App\.tsx/g)?.length === 1, twice.stdout + twice.stderr);
   const wet = cli('src', '--from', '12', '--write');
   t('--write changes the file and leaves node_modules alone', wet.status === 0 && fs.readFileSync(path.join(tmp, 'src', 'App.tsx'), 'utf8') === '<IconButton hideTitle />' && fs.readFileSync(path.join(tmp, 'src', 'node_modules', 'x.tsx'), 'utf8').includes('noTitle'), wet.stdout + wet.stderr);
   // From before 15.0.0 the package is renamed before the later changes run, so those that read its import find it.

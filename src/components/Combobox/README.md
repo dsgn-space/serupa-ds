@@ -138,7 +138,7 @@ Each is an optional override: set it on the page, a container or one combobox. T
 | `--combobox-option-color` | `fg` | An option's label. |
 | `--combobox-option-bg-active` | `fill-secondary` | The highlighted option (hover or arrow keys). Its second line turns to `fg` on it. |
 | `--combobox-option-bg-pressed` | `fill` | An option while it's held down, one step past option-bg-active, as a Menu item is. |
-| `--combobox-option-indicator` | `fg` | The 2px bar at the highlighted item's start: none by default (the gray fill marks it), `fg`-dark with more contrast. |
+| `--combobox-option-indicator` | `fg` | The 2px bar at the highlighted item's start: none by default (the gray fill marks it), `fg` with more contrast. |
 | `--combobox-description-color` | `fg-secondary` | An option's second line, the group headings, and the empty and loading messages. |
 | `--combobox-check` | `fg-accent` | The check next to the selected option. |
 | `--combobox-text-disabled` | `fg-tertiary` | Disabled: the text, icon or mark, in place of fading it (3:1 or more on its background, more with more contrast). |

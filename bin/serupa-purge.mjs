@@ -189,7 +189,7 @@ const stop = (message) => { console.error(`serupa-purge: ${message}\n${USAGE}`);
 function main(argv) {
   const sources = [], keep = [];
   let out = 'bundle.min.css', css = path.join(HERE, '..', 'dist', 'bundle.css'), mode = 'src', components = false;
-  const value = (i) => (argv[i] != null && !argv[i].startsWith('-') ? argv[i] : stop(`${argv[i - 1]} needs a file name`));
+  const value = (i) => (argv[i] && !argv[i].startsWith('-') ? argv[i] : stop(`${argv[i - 1]} needs a file name`));
   for (let i = 0; i < argv.length; i++) {
     const a = argv[i];
     if (a === '-h' || a === '--help') { console.log(fs.readFileSync(fileURLToPath(import.meta.url), 'utf8').split('\nimport ')[0].replace(/^#!.*\n/, '').replace(/^\/\/ ?/gm, '')); return; }

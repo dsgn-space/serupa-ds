@@ -247,7 +247,7 @@ function CascadeSelectRender({ ref, ...props }: CascadeSelectProps & React.RefAt
       load(p); setPath(first ? p.concat(first.value) : p); setCol(c + 1); focusCol.current = c + 1;
     };
     if (k === 'ArrowDown') go(enabled.find((i) => i > here) ?? -1);
-    else if (k === 'ArrowUp') go([...enabled].reverse().find((i) => i < here) ?? (here < 0 ? enabled[enabled.length - 1] ?? -1 : -1));
+    else if (k === 'ArrowUp') go([...enabled].reverse().find((i) => i < at) ?? (at < 0 ? enabled[enabled.length - 1] ?? -1 : -1));
     else if (k === 'Home') go(enabled[0] ?? -1);
     else if (k === 'End') go(enabled[enabled.length - 1] ?? -1);
     else if (k === into) {

@@ -128,7 +128,7 @@ describe('ConsentBanner: one answer per press, and another saveKey (Gemini 31 De
     const save = screen.getByRole('button', { name: 'Save cookie settings' }).element() as HTMLElement;
     save.click(); save.click();
     await expect.poll(() => onChange.mock.calls.length).toBe(2);
-    expect(onChange.mock.calls.map((c) => c[0])).toEqual(['accepted', 'rejected']);
+    expect(onChange.mock.calls.map((c: unknown[]) => c[0] as string)).toEqual(['accepted', 'rejected']);
   });
 
   test('another saveKey shows the answer saved under it', async () => {

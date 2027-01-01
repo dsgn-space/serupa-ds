@@ -100,7 +100,7 @@ export function Agenda({ sessions = demo, defaultSaved = [], onSavedChange, load
     if (scope === 'mine' && !on) {
       const order = days.flatMap((d) => byStart(mine.filter((s) => s.day === d)).flatMap((g) => g.sessions.map((s) => s.id)));
       const at = order.indexOf(id), to = order[at + 1] ?? order[at - 1];
-      requestAnimationFrame(() => (document.getElementById(to ? `mine-save-${to}` : 'agenda-mine') as HTMLElement | null)?.focus());
+      requestAnimationFrame(() => document.getElementById(to ? `mine-save-${to}` : 'agenda-mine')?.focus());
     }
   };
 

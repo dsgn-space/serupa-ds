@@ -96,3 +96,9 @@ describe('Article: Gemini, 26 December', () => {
     expect([avatar.hasAttribute('role'), avatar.getAttribute('aria-hidden')]).toEqual([false, 'true']);
   });
 });
+
+test('no sections: no empty "On this page"; a reading time under 1 isn’t shown (Gemini 31 Dec)', async () => {
+  await render(<SerupaProvider locale="en-US"><Article sections={[]} minutes={-3} /></SerupaProvider>);
+  expect(document.querySelector('[data-component="table-of-contents"]')).toBeNull();
+  expect(document.body.textContent).not.toContain('min read');
+});
