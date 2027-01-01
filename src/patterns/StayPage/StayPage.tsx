@@ -64,8 +64,9 @@ export function StayPage({ place = demoPlace, today = '2026-03-11', defaultDates
   const money = (n: number) => formatNumber(n, locale, { style: 'currency', currency, currencyDisplay: 'narrowSymbol', maximumFractionDigits: currency === 'IDR' ? 0 : undefined });
   const dayOptions = { weekday: 'short', month: 'short', day: 'numeric' } as const;
   const day = (iso: string) => formatDate(iso, locale, { options: dayOptions });
-  const range = (d: StayDates) => formatDate(d.start, locale, { to: d.end, options: dayOptions });
-  const short = (d: StayDates) => formatDate(d.start, locale, { to: d.end, options: { month: 'short', day: 'numeric' } });
+  // Node and the browser space a range differently, so both get a plain space.
+  const range = (d: StayDates) => formatDate(d.start, locale, { to: d.end, options: dayOptions }).replace(/\u2009/g, ' ');
+  const short = (d: StayDates) => formatDate(d.start, locale, { to: d.end, options: { month: 'short', day: 'numeric' } }).replace(/\u2009/g, ' ');
 
   const [picked, setPicked] = React.useState<{ start: string | null; end: string | null }>(defaultDates ?? { start: null, end: null });
   const [guests, setGuests] = React.useState<number | null>(2);

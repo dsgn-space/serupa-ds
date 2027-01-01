@@ -60,8 +60,13 @@ export function Housekeeping({ rooms: startRooms = demoRooms, onChange, loading 
   const afterReport = React.useRef<HTMLElement | null>(null);
 
   const show = (r: CleanRoom) => setRooms((all) => all.map((x) => (x.number === r.number ? r : x)));
+  // A press counts once for each time the page is drawn, so a double one sends once.
+  const drawn = React.useRef(true);
+  React.useEffect(() => { drawn.current = true; });
   // Every change goes through here: shown at once, sent, and put back when it can't be saved.
   const save = (room: CleanRoom, before: CleanRoom, title: string, undo = false) => {
+    if (!drawn.current) return;
+    drawn.current = false;
     show(room);
     const id = `room-${room.number}`;
     toast({ id, title, tone: 'success', action: undo ? undefined : { label: 'Undo', onClick: () => save(before, room, `Undone: ${title}`, true) } });
@@ -110,7 +115,7 @@ export function Housekeeping({ rooms: startRooms = demoRooms, onChange, loading 
               {groups.map(([title, none, list]) => (
                 <section key={title} aria-label={title} className="flex flex-col gap-4">
                   {/* Takes focus when the last room, and its button, go. */}
-                  <Heading level={2} size="xl" tabIndex={-1} className="outline-none">{title}</Heading>
+                  <Heading level={2} size="lg" tabIndex={-1} className="outline-none">{title}</Heading>
                   {list.length ? (
                     <ul role="list" className="m-0 grid list-none grid-cols-1 gap-4 p-0 md:grid-cols-2">
                       {list.map((r) => (
@@ -135,7 +140,7 @@ export function Housekeeping({ rooms: startRooms = demoRooms, onChange, loading 
               ))}
               {broken.length ? (
                 <section aria-label="Waiting for a repair" className="flex flex-col gap-4">
-                  <Heading level={2} size="xl">Waiting for a repair</Heading>
+                  <Heading level={2} size="lg">Waiting for a repair</Heading>
                   <Card padding="none"><ul role="list" className="m-0 list-none divide-y divide-separator p-0">
                     {broken.map((r) => <li key={r.number} className="flex flex-wrap items-center justify-between gap-3 px-5 py-4"><p className="m-0 flex min-w-0 gap-3"><span className="font-semibold tabular-nums">{r.number}</span><span>{r.problem}</span></p><Button variant="secondary" aria-label={`Fixed: ${r.number}`} onClick={() => save({ ...r, problem: undefined }, r, `Room ${r.number} is fixed`)}>Fixed</Button></li>)}
                   </ul></Card>

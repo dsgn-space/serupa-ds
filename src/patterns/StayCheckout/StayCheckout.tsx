@@ -77,7 +77,8 @@ export function StayCheckout({ stay = demoStay, currency = 'IDR', prepaidDiscoun
   const locale = useLocale(), ids = React.useId();
   const money = (n: number) => formatNumber(n, locale, { style: 'currency', currency, currencyDisplay: 'narrowSymbol', maximumFractionDigits: currency === 'IDR' ? 0 : undefined });
   const dayOptions = { weekday: 'short', month: 'short', day: 'numeric' } as const;
-  const range = formatDate(stay.start, locale, { to: stay.end, options: dayOptions });
+  // Node and the browser space a range differently, so both get a plain space.
+  const range = formatDate(stay.start, locale, { to: stay.end, options: dayOptions }).replace(/\u2009/g, ' ');
   const nights = Math.round((Date.parse(stay.end) - Date.parse(stay.start)) / 86_400_000);
 
   const [rate, setRate] = React.useState<StayRate>('flexible');
@@ -171,6 +172,7 @@ export function StayCheckout({ stay = demoStay, currency = 'IDR', prepaidDiscoun
                   <Radio value="prepaid" description={`Save ${money(less)}. Can’t be changed or refunded.`}>{`Now, ${money(full - less)}`}</Radio>
                 </RadioGroup>
               </Field>
+              <p className="m-0 text-sm text-fg-secondary">Fields marked * are required.</p>
               <Field label="Your name" id={`${ids}-name`} error={problems.name} required hint="As on the ID you’ll bring.">
                 <Input autoComplete="name" value={form.name} onChange={(e) => edit({ name: e.target.value })} />
               </Field>

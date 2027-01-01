@@ -13,8 +13,8 @@ import { addDays, isFree, nightsBetween, type CalendarRoom, type CalendarStay } 
    the keyboard goes from stay to stay rather than through two hundred cells. The color says what needs doing today. */
 
 const NIGHTS = 14, BEFORE = 2;
-/** "Mar 13 – 16": the day they arrive and the day they leave. */
-export const stayDays = (s: Pick<CalendarStay, 'arrive' | 'leave'>, locale: string): string => formatDate(s.arrive, locale, { to: s.leave, options: { month: 'short', day: 'numeric' } });
+/** "Mar 13 – 16": the day they arrive and the day they leave. Node and the browser space a range differently, so both get a plain space. */
+export const stayDays = (s: Pick<CalendarStay, 'arrive' | 'leave'>, locale: string): string => formatDate(s.arrive, locale, { to: s.leave, options: { month: 'short', day: 'numeric' } }).replace(/\u2009/g, ' ');
 const nightsFrom = (start: string, n: number): string[] => Array.from({ length: n }, (_, i) => addDays(start, i));
 
 export interface RoomNightsProps {
@@ -60,7 +60,7 @@ export function RoomNights({ today, rooms, stays, onOpen, onBook }: RoomNightsPr
   const locale = useLocale();
   const [start, setStart] = React.useState(addDays(today, -BEFORE));
   const nights = nightsFrom(start, NIGHTS), end = addDays(start, NIGHTS);
-  const range = (from: string) => formatDate(from, locale, { to: addDays(from, NIGHTS - 1) });
+  const range = (from: string) => formatDate(from, locale, { to: addDays(from, NIGHTS - 1) }).replace(/\u2009/g, ' ');
   const go = (to: string) => { setStart(to); announce(range(to)); };
   const title = React.useId();
 

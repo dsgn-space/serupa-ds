@@ -5,7 +5,7 @@ import { Heading } from '../../components/Heading/Heading';
 import { Icon } from '../../components/Icon/Icon';
 import { Meter } from '../../components/Meter/Meter';
 import { Rating } from '../../components/Rating/Rating';
-import { PhotoButton, PhotoViewer } from './StayGallery';
+import { PhotoButton, PhotoViewer, sized } from './StayGallery';
 import type { StayPlace } from './stayRates';
 
 /* What people ask before they book: where they'll sleep, what's there, what others thought, where it is, the rules. */
@@ -13,7 +13,7 @@ import type { StayPlace } from './stayRates';
 /** A titled part of the page. */
 function Part({ title, children, ...rest }: { title: string; id?: string; children: React.ReactNode }) {
   const id = React.useId();
-  return <section aria-labelledby={id} className="flex scroll-mt-8 flex-col gap-6" {...rest}><Heading level={2} size="2xl" id={id}>{title}</Heading>{children}</section>;
+  return <section aria-labelledby={id} className="flex scroll-mt-8 flex-col gap-6" {...rest}><Heading level={2} size="lg" id={id}>{title}</Heading>{children}</section>;
 }
 
 /** The reasons to pick it, the bedrooms, and what's there. */
@@ -74,15 +74,15 @@ export function StayOutside({ place }: { place: StayPlace }) {
         <p className="m-0 text-fg-secondary">{place.where}</p>
         <div className="grid grid-cols-1 items-center gap-8 md:grid-cols-5">
           {/* A drawing for the demo: put your map here. The list beside it says the same in words. */}
-          <div aria-hidden="true" className="relative overflow-hidden rounded-xl bg-info-subtle md:col-span-3" style={{ aspectRatio: '2' }}>
+          <div aria-hidden="true" className="relative overflow-hidden rounded-xl bg-info-subtle md:col-span-3" {...sized({ aspectRatio: '2' })}>
             <svg viewBox="0 0 600 300" preserveAspectRatio="none" className="absolute inset-0 h-full w-full" fill="none">
               <path d="M0 152C60 142 78 106 128 108s62 36 128 30 88-52 150-42 78 52 128 42 46-24 66-28v190H0z" className="fill-bg-sunken stroke-border" strokeWidth="2" />
               <path d="M60 300c40-64 96-76 168-72s104 42 92 72M130 300c20-26 52-34 92-32s52 16 50 32" className="stroke-border" strokeWidth="2" />
               <path d="M0 192c64-8 92-34 140-34s84 24 140 18 92-36 132-30 76 40 124 36 48-16 64-20M528 184c-4 40-30 60-20 116" className="stroke-border-strong" strokeWidth="9" />
               <path d="M0 192c64-8 92-34 140-34s84 24 140 18 92-36 132-30 76 40 124 36 48-16 64-20M528 184c-4 40-30 60-20 116" className="stroke-bg" strokeWidth="6" />
             </svg>
-            <span className={`${pin} size-12 bg-accent text-fg-on-accent`} style={{ left: '50%', top: '50%' }}><Icon name="home" /></span>
-            {place.near.map((n) => <span key={n.name} className={`${pin} size-8 bg-bg text-fg`} style={{ left: `${n.x}%`, top: `${n.y}%` }}><Icon name={n.icon} size="sm" /></span>)}
+            <span className={`${pin} size-12 bg-accent text-fg-on-accent`} {...sized({ left: '50%', top: '50%' })}><Icon name="home" /></span>
+            {place.near.map((n) => <span key={n.name} className={`${pin} size-8 bg-bg text-fg`} {...sized({ left: `${n.x}%`, top: `${n.y}%` })}><Icon name={n.icon} size="sm" /></span>)}
           </div>
           <ul role="list" className="m-0 flex list-none flex-col gap-4 p-0 md:col-span-2">
             {place.near.map((n) => <li key={n.name} className="flex items-center gap-3"><Icon name={n.icon} className="text-fg-secondary" /><span><span className="block font-medium">{n.name}</span><span className="text-sm text-fg-secondary">{n.away}</span></span></li>)}

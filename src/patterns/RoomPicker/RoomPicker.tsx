@@ -61,7 +61,8 @@ export function RoomPicker({ rooms = demoRooms, today = '2026-03-11', defaultDat
   const money = (n: number) => formatNumber(n, locale, { style: 'currency', currency, currencyDisplay: 'narrowSymbol', maximumFractionDigits: currency === 'IDR' ? 0 : undefined });
   const dayOptions = { weekday: 'short', month: 'short', day: 'numeric' } as const;
   const day = (iso: string) => formatDate(iso, locale, { options: dayOptions });
-  const range = (d: RoomDates) => formatDate(d.start, locale, { to: d.end, options: { month: 'short', day: 'numeric' } });
+  // Node and the browser space a range differently, so both get a plain space.
+  const range = (d: RoomDates) => formatDate(d.start, locale, { to: d.end, options: { month: 'short', day: 'numeric' } }).replace(/\u2009/g, ' ');
 
   const [picked, setPicked] = React.useState<{ start: string | null; end: string | null }>(defaultDates ?? { start: null, end: null });
   const [guestCount, setGuests] = React.useState<number | null>(defaultGuests);
@@ -109,7 +110,7 @@ export function RoomPicker({ rooms = demoRooms, today = '2026-03-11', defaultDat
                     ) : null}
                     <div className="flex flex-col gap-5 p-6 md:col-span-3">
                       <div className="flex flex-col gap-1">
-                        <Heading level={2} size="xl">{r.name}</Heading>
+                        <Heading level={2} size="lg">{r.name}</Heading>
                         <p className="m-0 text-fg-secondary">{r.description}</p>
                       </div>
                       <ul role="list" className="m-0 grid list-none grid-cols-2 gap-x-4 gap-y-2 p-0 text-sm">

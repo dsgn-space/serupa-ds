@@ -81,8 +81,13 @@ export function FrontDesk({ today = '2026-03-13', arrivals: startArrivals = demo
   if (bill && bill !== lastBill) setLastBill(bill);   // the dialog keeps its bill as it closes
 
   const show = (c: FrontDeskChange) => { setArrivals((l) => swap(l, c.arrival)); setDepartures((l) => swap(l, c.departure)); };
+  // A press counts once for each time the page is drawn, so a double one sends once.
+  const drawn = React.useRef(true);
+  React.useEffect(() => { drawn.current = true; });
   // Every change goes through here: shown at once, sent, and put back when it can't be saved.
   const save = (change: FrontDeskChange, before: Pick<FrontDeskChange, 'arrival' | 'departure'>, title: string, description?: string) => {
+    if (!drawn.current) return;
+    drawn.current = false;
     show(change);
     const id = `front-desk-${change.arrival?.id ?? change.departure?.id}`;
     toast({ id, title, description, tone: 'success', action: change.undo ? undefined : { label: 'Undo', onClick: () => save({ kind: change.kind, undo: true, ...before }, change, `Undone: ${title}`) } });
@@ -165,7 +170,7 @@ function DeskList({ title, left, total, word, none, children }: { title: string;
     <section aria-labelledby={id} className="flex min-w-0 flex-col gap-4">
       <div className="flex flex-col gap-2">
         {/* Takes focus when the last row, and its button, go. */}
-        <Heading level={2} size="xl" id={id} tabIndex={-1} className="outline-none">{title}</Heading>
+        <Heading level={2} size="lg" id={id} tabIndex={-1} className="outline-none">{title}</Heading>
         {total ? <Progress size="sm" value={total - left} max={total} label={<span className="font-normal text-fg-secondary">{`${total - left} of ${total} ${word}`}</span>} /> : null}
       </div>
       <Card padding="none">
