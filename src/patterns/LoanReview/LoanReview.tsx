@@ -8,6 +8,7 @@ import { Icon } from '../../components/Icon/Icon';
 import { OfflineBanner } from '../../components/OfflineBanner/OfflineBanner';
 import { Skeleton } from '../../components/Skeleton/Skeleton';
 import { Slider } from '../../components/Slider/Slider';
+import { Stack } from '../../components/Stack/Stack';
 import { Toaster, toast } from '../../components/Toast/Toast';
 import { EmptyLoadFailed } from '../../blocks/EmptyStates/EmptyStates';
 import { Workspace, type WorkspaceGroup } from '../../blocks/Workspace/Workspace';
@@ -91,7 +92,7 @@ export function LoanReview({ application: a = tooMuch, defaultAnswer, today = '2
 
   return (
     <Workspace current="Applications" product="Acme Loans" nav={PLACES} person={{ name: 'Rina Wulandari', detail: 'Loan officer' }} busy={loading && !loadFailed}>
-      <div className="flex flex-col gap-8">
+      <Stack gap={8}>
         <OfflineBanner online={online} placement="inline">You can read the application. Answering it needs a connection.</OfflineBanner>
         {loadFailed || loading ? (
           <>
@@ -154,7 +155,7 @@ export function LoanReview({ application: a = tooMuch, defaultAnswer, today = '2
             </div>
           </>
         )}
-      </div>
+      </Stack>
       <LoanLetter key={a.id} application={a} open={refusing} finalFocus={afterLetter} today={today} sendsAt={sendsAt} onClose={() => setRefusing(false)} onSend={(reasons) => save({ kind: 'no', reasons })} />
       <Toaster />
     </Workspace>

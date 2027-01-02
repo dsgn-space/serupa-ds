@@ -14,6 +14,7 @@ import { Meter } from '../../components/Meter/Meter';
 import { OfflineBanner } from '../../components/OfflineBanner/OfflineBanner';
 import { SearchInput } from '../../components/SearchInput/SearchInput';
 import { Skeleton } from '../../components/Skeleton/Skeleton';
+import { Stack } from '../../components/Stack/Stack';
 import { Toaster, toast } from '../../components/Toast/Toast';
 import { EmptyLoadFailed } from '../../blocks/EmptyStates/EmptyStates';
 import { Workspace, type WorkspaceGroup } from '../../blocks/Workspace/Workspace';
@@ -108,7 +109,7 @@ export function MemberCheckIn({ members: start = demoMembers, defaultSearch = ''
 
   return (
     <Workspace current="Check-in" product="Acme Gym" nav={PLACES} person={{ name: 'Rina Wulandari', detail: 'Front desk' }} busy={loading && !loadFailed}>
-      <div className="flex flex-col gap-8">
+      <Stack gap={8}>
         <OfflineBanner online={online} placement="inline">You can find people in the list as it was. Letting them in is saved when you’re back.</OfflineBanner>
         <Heading level={1}>Who’s here?</Heading>
         {waiting ? (loadFailed ? <EmptyLoadFailed title="Couldn’t load the members" onRetry={onRetry} headingLevel={2} /> : <Card><Skeleton shape="text" lines={8} label="Loading the members" /></Card>)
@@ -169,7 +170,7 @@ export function MemberCheckIn({ members: start = demoMembers, defaultSearch = ''
               </Card>
             </div>
           )}
-      </div>
+      </Stack>
       <Toaster />
     </Workspace>
   );

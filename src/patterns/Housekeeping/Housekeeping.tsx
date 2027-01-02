@@ -11,6 +11,7 @@ import { Icon } from '../../components/Icon/Icon';
 import { OfflineBanner } from '../../components/OfflineBanner/OfflineBanner';
 import { Progress } from '../../components/Progress/Progress';
 import { Skeleton } from '../../components/Skeleton/Skeleton';
+import { Stack } from '../../components/Stack/Stack';
 import { Textarea } from '../../components/Textarea/Textarea';
 import { Toaster, toast } from '../../components/Toast/Toast';
 import { EmptyLoadFailed } from '../../blocks/EmptyStates/EmptyStates';
@@ -110,7 +111,7 @@ export function Housekeeping({ rooms: startRooms = demoRooms, onChange, loading 
 
   return (
     <Workspace current="Housekeeping" product="Acme Hotel" nav={PLACES} person={{ name: 'Wayan Sudana', detail: 'Housekeeping' }} size="lg" busy={loading && !loadFailed}>
-      <div className="flex flex-col gap-8">
+      <Stack gap={8}>
         <OfflineBanner online={online} placement="inline">These are the rooms as they were when you lost the connection. Changing one needs it back.</OfflineBanner>
         <div className="flex flex-col gap-4">
           <Heading level={1}>Rooms to clean</Heading>
@@ -160,7 +161,7 @@ export function Housekeeping({ rooms: startRooms = demoRooms, onChange, loading 
             ) : null)}
           </>
         )}
-      </div>
+      </Stack>
       <Dialog open={reporting !== null} onOpenChange={(o) => { if (!o) setReporting(null); }} finalFocus={afterReport} title={`What’s wrong in ${reporting ?? 'this room'}?`} unsaved={reporting !== null && problem.trim() !== ''}>
         <form onSubmit={report} noValidate className="flex flex-col gap-4">
           <Field label="What’s broken or missing" hint="The room waits for a repair, and the front desk sees why." error={tried && !problem.trim() ? 'Say what’s wrong, so it can be fixed.' : undefined} required>

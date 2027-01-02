@@ -74,9 +74,9 @@ export function InstalmentPicker({ purchase = { item: 'Washing machine, 8 kg', s
     <div className="min-h-screen bg-bg text-fg">
       <SkipLink />
       <AppHeader product="Acme Pay" />
-      <main id="main" className="outline-none">
+      <main id="main" className="py-8 outline-none">
         {done ? (
-          <Container size="md" className="flex flex-col gap-8 py-12">
+          <Container size="md" className="flex flex-col gap-8">
             <div className="flex flex-col gap-2">
               <Heading level={1} ref={title} tabIndex={-1} className="text-balance outline-none">{`${purchase.shop} has your order`}</Heading>
               <p className="m-0 text-fg-secondary">You’ve paid nothing today. We’ll remind you three days before each payment.</p>
@@ -89,7 +89,7 @@ export function InstalmentPicker({ purchase = { item: 'Washing machine, 8 kg', s
             </DescriptionList>
           </Container>
         ) : (
-          <Container size="lg" className="flex flex-col gap-8 py-8">
+          <Container size="lg" className="flex flex-col gap-8">
             <OfflineBanner online={online} placement="inline">You can compare the choices. Ordering needs a connection.</OfflineBanner>
             <div className="flex flex-col gap-2">
               <Heading level={1} className="text-balance">How would you like to pay?</Heading>

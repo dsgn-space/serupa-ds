@@ -9,6 +9,7 @@ import { formatNumber } from '../../components/FormattedNumber/formatNumber';
 import { OfflineBanner } from '../../components/OfflineBanner/OfflineBanner';
 import { Select } from '../../components/Select/Select';
 import { Skeleton } from '../../components/Skeleton/Skeleton';
+import { Stack } from '../../components/Stack/Stack';
 import { Toaster, toast } from '../../components/Toast/Toast';
 import { EmptyLoadFailed } from '../../blocks/EmptyStates/EmptyStates';
 import { PageHeader } from '../../blocks/PageHeader/PageHeader';
@@ -103,12 +104,12 @@ export function RoomCalendar({ today = demoToday, rooms = demoRooms, stays: star
 
   return (
     <Workspace current="Room calendar" product="Acme Hotel" nav={PLACES} person={{ name: 'Rina Wulandari', detail: 'Front desk' }} size="full" busy={loading && !loadFailed}>
-      <div className="flex flex-col gap-6">
+      <Stack gap={6}>
         <OfflineBanner online={online} placement="inline">These are the rooms as they were when you lost the connection. Booking or moving a guest needs it back.</OfflineBanner>
         <PageHeader title="Room calendar" primary={{ label: 'New booking', icon: 'add', disabled: waiting, onSelect: () => book({ room: '', night: today }) }} />
         {loadFailed ? <EmptyLoadFailed title="Couldn’t load the rooms" onRetry={onRetry} headingLevel={2} /> : loading ? <Card><Skeleton shape="text" lines={10} label="Loading the rooms" /></Card>
           : <RoomNights today={today} rooms={rooms} stays={stays} onOpen={(one) => setOpenId(one.id)} onBook={(r, night) => book({ room: r.number, night })} />}
-      </div>
+      </Stack>
       {s ? (
         <Drawer open={!!stay} onOpenChange={(o) => { if (!o) setOpenId(null); }} title={s.guest} description={`${stayDays(s, locale)} · ${count(nights, 'night')} · ${count(s.people, 'guest')}`}>
           <div className="flex flex-col gap-6">

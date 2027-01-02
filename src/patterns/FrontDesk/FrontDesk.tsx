@@ -11,6 +11,7 @@ import { Heading } from '../../components/Heading/Heading';
 import { Icon } from '../../components/Icon/Icon';
 import { OfflineBanner } from '../../components/OfflineBanner/OfflineBanner';
 import { Skeleton } from '../../components/Skeleton/Skeleton';
+import { Stack } from '../../components/Stack/Stack';
 import { Toaster, toast } from '../../components/Toast/Toast';
 import { EmptyLoadFailed } from '../../blocks/EmptyStates/EmptyStates';
 import { PageHeader } from '../../blocks/PageHeader/PageHeader';
@@ -124,7 +125,7 @@ export function FrontDesk({ today = '2026-03-13', arrivals: startArrivals = demo
 
   return (
     <Workspace current="Front desk" product="Acme Hotel" nav={PLACES} person={{ name: 'Rina Wulandari', detail: 'Front desk' }} busy={loading && !loadFailed}>
-      <div className="flex flex-col gap-8">
+      <Stack gap={8}>
         <OfflineBanner online={online} placement="inline">This is the day as it was when you lost the connection. Checking guests in or out needs it back.</OfflineBanner>
         <PageHeader title={formatDate(today, locale, { options: { weekday: 'long', month: 'long', day: 'numeric' } })}
           description={waiting ? undefined : notReady ? `${plural(notReady, 'guest')} can’t have ${notReady === 1 ? 'their room' : 'their rooms'} yet.` : toCome.length ? 'Every room that’s needed is ready.' : undefined} />
@@ -152,7 +153,7 @@ export function FrontDesk({ today = '2026-03-13', arrivals: startArrivals = demo
             </DeskList>
           </div>
         )}
-      </div>
+      </Stack>
       {shown ? (
         <Dialog open={!!bill} onOpenChange={(o) => { if (!o) setBillId(null); }} finalFocus={afterBill} title={`${shown.guest}’s bill`} description={`Room ${shown.room}`}
           footer={<><Button variant="secondary" onClick={() => setBillId(null)}>Not now</Button><Button onClick={() => checkOut(shown)}>{`Take ${money(dueOn(shown))} and check out`}</Button></>}>
