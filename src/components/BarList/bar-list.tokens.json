@@ -4,8 +4,8 @@
     "color": {
       "bar": {
         "$type": "color",
-        "$value": "{color.fill-secondary}",
-        "$description": "The bars: pale, so the label reads on them.",
+        "$value": "{color.accent-subtle}",
+        "$description": "The bars: the brand's tint, laid on twice. Pale, so the label reads on them.",
         "$extensions": {
           "com.serupa": {
             "cssVar": "--bar-list-bar"
@@ -14,8 +14,8 @@
       },
       "bar-pressed": {
         "$type": "color",
-        "$value": "{color.fill}",
-        "$description": "A linked row's bar while it's pressed.",
+        "$value": "{color.accent-subtle}",
+        "$description": "Laid over a linked row's bar while it's pressed.",
         "$extensions": {
           "com.serupa": {
             "cssVar": "--bar-list-bar-pressed"

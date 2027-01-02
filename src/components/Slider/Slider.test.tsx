@@ -836,10 +836,21 @@ describe('Slider: histogram and fields below', () => {
     const screen = await render(box({ inputs: 'below', marks: [{ value: 0, label: 'Low' }, { value: 100, label: 'High' }] }));
     const [a, b] = [...el('h').querySelectorAll('[data-component=number-input]')].map(rect);
     expect(bar('h').width).toBe(300);
-    expect([a!.top === b!.top, a!.left < b!.left, a!.width]).toEqual([true, true, b!.width]);
+    expect([a!.top === b!.top, a!.left - rect(el('h')).left, rect(el('h')).right - b!.right, a!.width]).toEqual([true, 0, 0, b!.width]);
+    await expect.element(screen.getByText('Minimum', { exact: true })).toBeVisible();
     expect(a!.top).toBeGreaterThanOrEqual(Math.max(...['Low', 'High'].map((l) => rect(screen.getByText(l).element()).bottom)));
     expect([...el('h').querySelectorAll('input')].map((i) => i.type)).toEqual(['range', 'range', 'text', 'text']);
     await userEvent.click(el('h'), { position: { x: a!.right - rect(el('h')).left + 5, y: a!.top - rect(el('h')).top + 5 } });
+    expect([now('h'), now('h', 1)]).toEqual([25, 50]);
+  });
+
+  test('formatOptions: the fields and the thumbs say money, and a press on a field\'s name focuses it', async () => {
+    const screen = await render(box({ inputs: 'below', formatOptions: { style: 'currency', currency: 'USD', maximumFractionDigits: 0 } }));
+    const fields = [...el('h').querySelectorAll<HTMLInputElement>('[data-component=number-input] input')];
+    expect(fields.map((f) => f.value)).toEqual(['$25', '$50']);
+    expect(thumb('h').getAttribute('aria-valuetext')).toBe('$25');
+    await userEvent.click(screen.getByText('Maximum', { exact: true }));
+    expect(document.activeElement).toBe(fields[1]);
     expect([now('h'), now('h', 1)]).toEqual([25, 50]);
   });
 

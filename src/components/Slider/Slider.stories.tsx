@@ -36,13 +36,13 @@ export const WithInputs: Story = {
 };
 /** One thumb and one field. */
 export const SingleWithInput: Story = { args: { 'aria-label': 'Volume', defaultValue: 35, inputs: true } };
-const nights = [2, 5, 11, 18, 26, 31, 28, 22, 17, 13, 9, 7, 5, 4, 3, 2, 2, 1, 1, 1];
-/** `histogram` shows where the results are, so people don't pick a range with nothing in it. `inputs="below"` keeps the fields under the track in a narrow place. */
+const nights = [0, 9, 4, 2, 12, 7, 17, 15, 31, 26, 22, 21, 26, 18, 24, 19, 20, 22, 19, 21, 26, 23, 25, 30, 31, 31, 29, 28, 22, 25, 30, 21, 19, 22, 16, 11, 17, 10, 10, 11, 10, 7, 9, 6, 6, 4, 5, 2];
+/** `histogram` shows where the results are, so people don't pick a range with nothing in it. `inputs="below"` puts a field under each end, and `formatOptions` writes them as money. */
 export const Histogram: Story = {
   render: function Render() {
-    const [price, setPrice] = React.useState<[number, number]>([60, 180]);
+    const [price, setPrice] = React.useState<[number, number]>([190, 560]);
     return <Field label="Price per night" group>
-      <Slider value={price} onValueChange={setPrice} max={400} step={5} formatValue={(v) => `$${v}`} histogram={nights} inputs="below" />
+      <Slider value={price} onValueChange={setPrice} min={20} max={840} step={5} formatOptions={{ style: 'currency', currency: 'USD', maximumFractionDigits: 0 }} histogram={nights} inputs="below" />
     </Field>;
   },
 };

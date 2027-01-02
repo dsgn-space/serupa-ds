@@ -36,9 +36,9 @@ export const CountsAndRange: Story = {
   args: {
     fields: [
       { id: 'brand', label: 'Brand', type: 'select', multiple: true, options: [{ value: 'aldo', label: 'Aldo', count: 485 }, { value: 'birk', label: 'Birkenstock', count: 195 }, { value: 'clarks', label: 'Clarks', count: 82 }, { value: 'geox', label: 'Geox', count: 9 }] },
-      { id: 'price', label: 'Price', type: 'range', min: 0, max: 400, step: 5, format: { style: 'currency', currency: 'USD', maximumFractionDigits: 0 }, histogram: [2, 5, 11, 18, 26, 31, 28, 22, 17, 13, 9, 7, 5, 4, 3, 2, 2, 1, 1, 1] },
+      { id: 'price', label: 'Price', type: 'range', min: 20, max: 840, step: 5, format: { style: 'currency', currency: 'USD', maximumFractionDigits: 0 }, histogram: [0, 9, 4, 2, 12, 7, 17, 15, 31, 26, 22, 21, 26, 18, 24, 19, 20, 22, 19, 21, 26, 23, 25, 30, 31, 31, 29, 28, 22, 25, 30, 21, 19, 22, 16, 11, 17, 10, 10, 11, 10, 7, 9, 6, 6, 4, 5, 2] },
     ],
-    defaultValue: { brand: ['aldo'], price: { min: 60, max: 180 } },
+    defaultValue: { brand: ['aldo'], price: { min: 190, max: 560 } },
     resultsCount: 212,
   },
 };

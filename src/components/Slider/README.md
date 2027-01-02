@@ -33,7 +33,7 @@ Drawn from the `Marks` story.
 4. **Mark** (`.srp-slider__mark-label`): a named value along the track.
 5. **Value** (`.srp-slider__value`): the value, in words or numbers.
 
-With `histogram`, a row of bars (`.srp-slider__bars`) stands on the track.
+With `histogram`, a row of bars (`.srp-slider__bars`) stands on the track, which thins to a line. With `inputs="below"`, each end of a range (`.srp-slider__end`) is a name over its field.
 
 ## How to use
 
@@ -47,8 +47,8 @@ With `histogram`, a row of bars (`.srp-slider__bars`) stands on the track.
 - Use `showValue` when people need to see the number while they drag, and there is no label nearby that shows it.
 - Use `inputs` when an exact number matters as much as the rough one, such as a price filter: a number field (`.srp-slider__input`, a [NumberInput](../NumberInput/README.md)) sits beside each thumb, after the track for one and at either end for a range. It brings NumberInput's code with it, so a page that imports Slider and not NumberInput grows by about 6.5 KiB.
 
-- In a price or date filter, pass `histogram` so people see where the results are before they pick: count them in equal steps from `min` to `max`, about 20 to 40 of them. Say the usual range in words too when it matters ("Most cost $60 to $180"), since the bars are only for the eye.
-- Use `inputs="below"` in a narrow place, such as a popover or a phone: the track keeps the whole width and the fields share the line under it.
+- In a price or date filter, pass `histogram` so people see where the results are before they pick: count them in equal steps from `min` to `max`, about 40 to 50 of them. Say the usual range in words too when it matters ("Most cost $60 to $180"), since the bars are only for the eye.
+- Use `inputs="below"` in a narrow place, such as a popover or a phone: the track keeps the whole width, and a range's two fields sit under its ends with their names over them. Give `formatOptions` a currency and the fields show "$60".
 
 ### Behavior
 
@@ -108,10 +108,11 @@ Your `onKeyDown` runs before the slider's own keys, so `e.preventDefault()` in i
 | `invalid` | `boolean` | `false` | A danger fill and thumb edge, and `aria-invalid` on the thumbs. Field's `error` sets it. |
 | `readOnly` | `boolean` | `false` | Focusable and read out, but it doesn't move; the value is still submitted. |
 | `formatValue` | `(value: number) => string` | | The words read out for a value (`aria-valuetext`), such as "$40". |
+| `formatOptions` | `Intl.NumberFormatOptions` | | Writes the values with Intl, in the number fields too: `{ style: 'currency', currency: 'USD', maximumFractionDigits: 0 }` for "$60". `formatValue` still wins for the words read out. |
 | `thumbLabels` | `[string, string]` | `['Minimum', 'Maximum']` | A range's thumb names. By default the `sliderMinimum` and `sliderMaximum` labels ("Minimum", "Maksimum" in `idLabels`). |
 | `marks` | `boolean \| { value: number; label?: ReactNode }[]` | | Dots on the track: `true` for every step, or the listed values with text under them. Visual only. |
 | `showValue` | `boolean` | `false` | The value over the thumb while it's focused, hovered or dragged. Visual only. |
-| `inputs` | `boolean \| 'below'` | `false` | A number field beside each thumb, kept in step with it, for typing an exact value. `'below'` puts the fields in a row under the track. |
+| `inputs` | `boolean \| 'below'` | `false` | A number field beside each thumb, kept in step with it, for typing an exact value. `'below'` puts them under the track, a range's two at its ends with their names over them. |
 | `histogram` | `number[]` | | How many results sit along the track, as bars standing on it: one count per equal part of `min` to `max`. Visual only. |
 | `orientation` | `'horizontal'` \| `'vertical'` | `'horizontal'` | `'vertical'` runs the track bottom to top, min at the bottom, `--slider-length` long; Up and Right raise it, in either direction of text, and the thumbs say `aria-orientation="vertical"`. Mark labels sit to the right of the track, the value chip to its left |
 | `origin` | `number` | `min` | Where a single thumb's fill starts: `0` on a -10 to +10 scale fills from the middle toward the thumb, either way. A range ignores it. |
@@ -147,6 +148,7 @@ Each is an optional override: set it on the page, a container or one slider. The
 | `--slider-fill-edge` | `accent` | The selected part's 1px edge: the fill's own color. |
 | `--slider-thumb-behind-disabled` | `bg` | Disabled: the solid color under the thumb's gray, so the track doesn't show through. Unset, it takes the fill behind the slider (--surface-behind, which the page and every surface set), else bg. |
 | `--slider-bar-off` | `fill` | histogram: a bar outside the chosen part, as light as the track. |
+| `--slider-end-label` | `fg-secondary` | inputs="below" on a range: the name over each field. |
 
 **Sizing**
 
@@ -170,6 +172,7 @@ Each is an optional override: set it on the page, a container or one slider. The
 | --- | --- | --- |
 | `--slider-thumb-border-width` | `border-width-1` | The thumb's edge (1px). |
 | `--slider-radius` | `radius-pill` | The track's ends and the thumb. |
+| `--slider-bar-radius` | `rounded-xs` | histogram: a bar's top corners (2px). |
 
 **Shadow**
 
@@ -183,4 +186,7 @@ Each is an optional override: set it on the page, a container or one slider. The
 | --- | --- | --- |
 | `--slider-input-gap` | `spacing-3` | With inputs, between the track and each number field (12px). |
 | `--slider-bar-gap` | `spacing-px` | histogram: between two bars (1px). |
+| `--slider-histogram-track` | `spacing-0.5` | histogram: the line the bars stand on (2px). |
+| `--slider-histogram-thumb` | `spacing-7` | histogram: the thumbs (28px). |
+| `--slider-end-width` | `spacing-28` | inputs="below" on a range: each field's width (112px). It narrows when there's less room. |
 <!-- token-table:end -->

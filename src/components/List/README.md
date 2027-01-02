@@ -54,6 +54,7 @@ Drawn from the `Settings` story.
 - Show what a row is set to, or its amount, in `detail` ("English", "$9.98"). It's part of the link or button, so a screen reader says it with the title.
 - Say what a press does with `indicator`: `next` (›) goes a level deeper, `choose` (up and down arrows) picks a value right here, `external` (an arrow to the corner) leaves for another app or site. Leave it out when every row does the same, such as a list of files.
 - Group rows that share a month, a team or a kind of setting in a `ListSection`, with their total or count in its `detail`. With `variant="card"` each section gets its own frame. Skip the sections when there are fewer than about six rows.
+- For settings people change in place, put the field, select or switch in `trailing` and name it for its row, with `variant="card"` and `divided="inset"`. Save each one as it changes.
 - Use `as="ol"` when the order matters.
 - Use `divided="inset"` when every row leads with an avatar or icon: the lines start at the text, so the pictures read as one column.
 - Use `variant="card"` for a list that stands on its own; inside a Card or a panel that already has a frame, keep it `plain`.

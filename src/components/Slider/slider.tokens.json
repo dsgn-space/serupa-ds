@@ -151,6 +151,16 @@
             "cssVar": "--slider-bar-off"
           }
         }
+      },
+      "end-label": {
+        "$type": "color",
+        "$value": "{color.fg-secondary}",
+        "$description": "inputs=\"below\" on a range: the name over each field.",
+        "$extensions": {
+          "com.serupa": {
+            "cssVar": "--slider-end-label"
+          }
+        }
       }
     },
     "sizing": {
@@ -285,6 +295,16 @@
             "cssVar": "--slider-radius"
           }
         }
+      },
+      "bar-radius": {
+        "$type": "dimension",
+        "$value": "{radius.rounded-xs}",
+        "$description": "histogram: a bar's top corners (2px).",
+        "$extensions": {
+          "com.serupa": {
+            "cssVar": "--slider-bar-radius"
+          }
+        }
       }
     },
     "shadow": {
@@ -317,6 +337,36 @@
         "$extensions": {
           "com.serupa": {
             "cssVar": "--slider-bar-gap"
+          }
+        }
+      },
+      "histogram-track": {
+        "$type": "dimension",
+        "$value": "{spacing.spacing-0_5}",
+        "$description": "histogram: the line the bars stand on (2px).",
+        "$extensions": {
+          "com.serupa": {
+            "cssVar": "--slider-histogram-track"
+          }
+        }
+      },
+      "histogram-thumb": {
+        "$type": "dimension",
+        "$value": "{spacing.spacing-7}",
+        "$description": "histogram: the thumbs (28px).",
+        "$extensions": {
+          "com.serupa": {
+            "cssVar": "--slider-histogram-thumb"
+          }
+        }
+      },
+      "end-width": {
+        "$type": "dimension",
+        "$value": "{spacing.spacing-28}",
+        "$description": "inputs=\"below\" on a range: each field's width (112px). It narrows when there's less room.",
+        "$extensions": {
+          "com.serupa": {
+            "cssVar": "--slider-end-width"
           }
         }
       }

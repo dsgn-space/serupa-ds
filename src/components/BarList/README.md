@@ -70,7 +70,7 @@ Drawn from the `Default` story.
 | `max` | `number` | the largest value | The value a full bar stands for |
 | `id` | `string` | | Goes to the root `<div>`. |
 
-`className`, `ref` and other props go to the root `<div>`.
+`className`, `ref` and other props go to the root `<div>`, but `children`: the rows come from `items`.
 
 ## Component tokens
 
@@ -79,8 +79,8 @@ Each is an optional override: set it on the page, a container or one BarList. Th
 <!-- token-table:start (made from bar-list.tokens.json by npm run tokens: edit the descriptions there) -->
 | Token | Default | Use |
 | --- | --- | --- |
-| `--bar-list-bar` | `fill-secondary` | The bars: pale, so the label reads on them. |
-| `--bar-list-bar-pressed` | `fill` | A linked row's bar while it's pressed. |
+| `--bar-list-bar` | `accent-subtle` | The bars: the brand's tint, laid on twice. Pale, so the label reads on them. |
+| `--bar-list-bar-pressed` | `accent-subtle` | Laid over a linked row's bar while it's pressed. |
 | `--bar-list-text` | `fg` | The labels and numbers (4.5:1 on a bar). |
 | `--bar-list-head-text` | `fg-secondary` | The two headings and the icons. |
 | `--bar-list-focus-ring` | `fg-accent` | The ring around a focused link. |

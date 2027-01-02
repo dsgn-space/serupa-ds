@@ -2,6 +2,7 @@ import * as React from 'react';
 import { describe, expect, test } from 'vitest';
 import { render as draw } from 'vitest-browser-react';
 import { page } from 'vitest/browser';
+import { THEMES, contrast, css, fillOf } from '../../../tools/test/vitest/helpers';
 import { SerupaProvider } from '../../internal/provider';
 import { BarList, type BarListProps } from './BarList';
 
@@ -52,5 +53,13 @@ describe('BarList', () => {
     expect(el('x').querySelectorAll('li').length).toBe(2);
     await draw(<BarList id="none" label="Pages" valueLabel="Visitors" items={[]} />);
     expect(el('none').querySelectorAll('li').length).toBe(0);
+  });
+
+  test('labels and numbers read 4.5:1 on the brand-tinted bar in every theme', async () => {
+    await show();
+    for (const th of THEMES) {
+      document.documentElement.setAttribute('data-theme', th);
+      expect(contrast(css(el('x').querySelector('.srp-bar-list__label')).color, fillOf(bars()[0]!)), th).toBeGreaterThanOrEqual(4.5);
+    }
   });
 });

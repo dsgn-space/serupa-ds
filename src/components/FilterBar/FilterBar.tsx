@@ -222,7 +222,7 @@ function FilterBarRender({ ref, ...props }: FilterBarProps & React.RefAttributes
     if (f.type === 'range') {
       const r = v as { min: number; max: number };
       return <React.Suspense fallback={null}><SliderPart aria-label={f.label} inputs="below" min={f.min} max={f.max} step={f.step} histogram={f.histogram}
-        formatValue={(n) => numberFormat(locale, f.format).format(n)} value={[r.min, r.max]} onValueChange={(x) => { const [min, max] = x as [number, number]; put({ min, max }); }} /></React.Suspense>;
+        formatOptions={f.format} value={[r.min, r.max]} onValueChange={(x) => { const [min, max] = x as [number, number]; put({ min, max }); }} /></React.Suspense>;
     }
     if (f.type === 'boolean') return <Switch checked={v === true} onCheckedChange={(on) => put(on)}>{f.label}</Switch>;
     return <Input aria-label={f.label} placeholder={f.placeholder} value={typeof v === 'string' ? v : ''} onChange={(e) => put(e.target.value)}

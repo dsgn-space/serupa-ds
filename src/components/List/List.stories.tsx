@@ -9,6 +9,9 @@ import { EmptyState } from '../EmptyState/EmptyState';
 import { Avatar } from '../Avatar/Avatar';
 import { Badge } from '../Badge/Badge';
 import { IconButton } from '../IconButton/IconButton';
+import { Input } from '../Input/Input';
+import { Select } from '../Select/Select';
+import { Switch } from '../Switch/Switch';
 import { Text } from '../Text/Text';
 import { usePeople } from '../../../.storybook/content';
 
@@ -111,6 +114,26 @@ export const SectionsInCards: Story = {
       <ListSection key="app" title="App">
         <ListItem leading="language" title="Language" detail="English" indicator="choose" onClick={() => {}} />
         <ListItem leading="dark_mode" title="Appearance" detail="Same as device" indicator="choose" onClick={() => {}} />
+      </ListSection>,
+    ],
+  },
+};
+
+/** Settings people change in place: what it is at the start, the control at the end, in `trailing`. Name each control for its row. Save as it changes, so there's no Save button to find. */
+export const SettingsRows: Story = {
+  name: 'Settings, changed in place',
+  args: {
+    variant: 'card', divided: 'inset', 'aria-label': 'Workspace settings',
+    children: [
+      <ListSection key="a" title="Workspace">
+        <ListItem title="Logo" description="Square, at least 256 px" trailing={<Avatar name="Atlas Studio" shape="square" size="sm" />} />
+        <ListItem title="Name" trailing={<div className="w-44"><Input aria-label="Name" defaultValue="Atlas Studio" /></div>} />
+        <ListItem title="URL" trailing={<div className="w-44"><Input aria-label="URL" prefix="atlas.app/" defaultValue="studio" /></div>} />
+      </ListSection>,
+      <ListSection key="b" title="Time and region">
+        <ListItem title="First month of the year" description="Groups reports by quarter and year" trailing={<div className="w-32"><Select aria-label="First month of the year" defaultValue="1" options={[{ value: '1', label: 'January' }, { value: '4', label: 'April' }]} /></div>} />
+        <ListItem title="Region" description="Set when the workspace was created" detail="Singapore" />
+        <ListItem title="Open invites" description="Members can invite other people" trailing={<Switch aria-label="Open invites" defaultChecked />} />
       </ListSection>,
     ],
   },

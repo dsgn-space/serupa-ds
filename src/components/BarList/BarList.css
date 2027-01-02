@@ -9,7 +9,7 @@
 .srp-bar-list__head { display: flex; justify-content: space-between; gap: var(--spacing-4); padding-block-end: var(--spacing-2); color: var(--bar-list-head-text, var(--fg-secondary)); }
 .srp-bar-list__rows { display: flex; flex-direction: column; gap: var(--bar-list-gap, var(--spacing-1)); margin: var(--spacing-0); padding: var(--spacing-0); list-style: none; }
 .srp-bar-list__main { position: relative; display: flex; align-items: center; gap: var(--spacing-2); min-block-size: var(--bar-list-row-height, var(--spacing-8)); padding-inline-start: var(--spacing-2); color: inherit; text-decoration: none; border-radius: var(--bar-list-radius, var(--radius-inner)); }
-.srp-bar-list__bar { position: absolute; inset-block: var(--spacing-0); inset-inline-start: var(--spacing-0); min-inline-size: var(--spacing-0\.5); border-radius: var(--bar-list-radius, var(--radius-inner)); background: var(--bar-list-bar, var(--fill-secondary)); }
+.srp-bar-list__bar { position: absolute; inset-block: var(--spacing-0); inset-inline-start: var(--spacing-0); min-inline-size: var(--spacing-0\.5); border-radius: var(--bar-list-radius, var(--radius-inner)); background: linear-gradient(var(--bar-list-bar, var(--accent-subtle)), var(--bar-list-bar, var(--accent-subtle))) var(--bar-list-bar, var(--accent-subtle)); } /* the tint twice: once is too faint to compare */
 .srp-bar-list__bar ~ span { position: relative; } /* over the bar, which is drawn first */
 .srp-bar-list__icon { display: inline-flex; flex: none; color: var(--bar-list-head-text, var(--fg-secondary)); }
 .srp-bar-list__icon .srp-icon { font-size: var(--spacing-4); }
@@ -17,7 +17,7 @@
 .srp-bar-list__value { flex: none; padding-inline: var(--spacing-2); font-weight: var(--font-medium); font-variant-numeric: tabular-nums; }
 a.srp-bar-list__main { cursor: var(--cursor-interactive); }
 @media (hover: hover) { a.srp-bar-list__main:hover .srp-bar-list__label { text-decoration: underline; } }
-a.srp-bar-list__main:active .srp-bar-list__bar { background: var(--bar-list-bar-pressed, var(--fill)); }
+a.srp-bar-list__main:active .srp-bar-list__bar { box-shadow: inset 0 0 0 var(--spacing-20) var(--bar-list-bar-pressed, var(--accent-subtle)); }
 .srp-bar-list__main:focus-visible { outline: var(--focus-ring-width) solid var(--bar-list-focus-ring, var(--srp-focus-ring, var(--fg-accent))); outline-offset: var(--focus-ring-offset); }
 @media (pointer: coarse) { a.srp-bar-list__main { min-block-size: var(--spacing-11); } }
 @media (forced-colors: active) { .srp-bar-list__bar { border: var(--border-width-1) solid GrayText; } }
