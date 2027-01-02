@@ -59,6 +59,10 @@ describe('Patterns/Loan application review', () => {
     await button('Say no').click();
     await page.getByRole('dialog').getByRole('button', { name: 'Cancel' }).click();
     await expect.element(page.getByRole('dialog')).not.toBeInTheDocument();
+    await button('Say no').click();
+    await expect.element(page.getByRole('dialog')).toBeVisible();
+    await userEvent.keyboard('{Escape}');
+    await expect.element(page.getByRole('dialog')).not.toBeInTheDocument();
     await screen.rerender(<LoanReview application={paperMissing} onAnswer={onAnswer} />);
     await button('Ask for a new February payslip').click();
     await expect.element(heading('You asked for a new February payslip')).toBeInTheDocument();

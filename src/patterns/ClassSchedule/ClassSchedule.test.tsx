@@ -1,7 +1,7 @@
 import * as React from 'react';
 import { describe, expect, test, vi } from 'vitest';
 import { render } from 'vitest-browser-react';
-import { page } from 'vitest/browser';
+import { page, userEvent } from 'vitest/browser';
 import { SerupaProvider } from '../../internal/provider';
 import { ClassSchedule } from './ClassSchedule';
 import { before, clashOf, demoWeek } from './gymWeek';
@@ -59,6 +59,10 @@ describe('Patterns/Class schedule', () => {
     await button('Cancel: Barbell basics').click();
     const dialog = page.getByRole('dialog', { name: 'Give up Barbell basics?' });
     await dialog.getByRole('button', { name: 'Keep my place' }).click();
+    await expect.element(dialog).not.toBeInTheDocument();
+    await button('Cancel: Barbell basics').click();
+    await expect.element(dialog).toBeVisible();
+    await userEvent.keyboard('{Escape}');
     await expect.element(dialog).not.toBeInTheDocument();
     await button('Cancel: Barbell basics').click();
     await dialog.getByRole('button', { name: /^Give it up for Rp\s50,000/ }).click();

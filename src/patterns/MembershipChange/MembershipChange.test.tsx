@@ -49,6 +49,7 @@ describe('Patterns/Membership change', () => {
   test('cancelling is one button, and a failure changes nothing', async () => {
     const onChange = vi.fn<(change: unknown) => unknown>().mockRejectedValueOnce(new Error('offline'));
     await show(<MembershipChange defaultTab="cancel" onChange={onChange} />);
+    await expect.element(page.getByText(/^You keep Rp\s5,400,000 over the next 12 months\./)).toBeInTheDocument();
     await button('Cancel my membership').click();
     await expect.element(page.getByText('Nothing has changed')).toBeInTheDocument();
     await button('Cancel my membership').click();

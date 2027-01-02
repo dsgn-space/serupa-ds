@@ -1,7 +1,7 @@
 import * as React from 'react';
 import { describe, expect, test, vi } from 'vitest';
 import { render } from 'vitest-browser-react';
-import { page } from 'vitest/browser';
+import { page, userEvent } from 'vitest/browser';
 import { Housekeeping } from './Housekeeping';
 import { demoRooms, type CleanRoom } from './housekeepingDemo';
 
@@ -53,6 +53,10 @@ describe('Patterns/Housekeeping', () => {
     await render(<Housekeeping onChange={() => Promise.reject(new Error('offline'))} />);
     await button('Report a problem in 205').click();
     await page.getByRole('dialog').getByRole('button', { name: 'Cancel' }).click();
+    await expect.element(page.getByRole('dialog')).not.toBeInTheDocument();
+    await button('Report a problem in 205').click();
+    await expect.element(page.getByRole('dialog')).toBeVisible();
+    await userEvent.keyboard('{Escape}');
     await expect.element(page.getByRole('dialog')).not.toBeInTheDocument();
     await button('Start cleaning 205').click();
     await expect.element(page.getByText('That wasn’t saved').first()).toBeInTheDocument();

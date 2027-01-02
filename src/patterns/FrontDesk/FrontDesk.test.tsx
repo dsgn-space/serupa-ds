@@ -1,7 +1,7 @@
 import * as React from 'react';
 import { describe, expect, test, vi } from 'vitest';
 import { render } from 'vitest-browser-react';
-import { page } from 'vitest/browser';
+import { page, userEvent } from 'vitest/browser';
 import { SerupaProvider } from '../../internal/provider';
 import { FrontDesk, type FrontDeskChange } from './FrontDesk';
 import { demoArrivals } from './frontDeskDemo';
@@ -56,6 +56,10 @@ describe('Patterns/Front desk', () => {
     const bill = page.getByRole('dialog', { name: 'Ana Putri’s bill' });
     await expect.element(bill).toBeVisible();
     await bill.getByRole('button', { name: 'Not now' }).click();
+    await expect.element(bill).not.toBeInTheDocument();
+    await button('Open bill for Ana Putri').click();
+    await expect.element(bill).toBeVisible();
+    await userEvent.keyboard('{Escape}');
     await expect.element(bill).not.toBeInTheDocument();
     await button('Open bill for Ana Putri').click();
     await button(/^Take .*460,000 and check out$/).click();
