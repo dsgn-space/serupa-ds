@@ -18,7 +18,7 @@ An email and a password, then a one-time code, as one page. It meets WCAG 2.2's 
 ## When not to use it
 
 - Not for creating an account: that's the [Sign-up pattern](?path=/docs/patterns-sign-up--docs), which asks for `autocomplete="new-password"` and says the password's rules before the first try.
-- Not for a passkey or "sign in with" button alone: those need no form. Add them above this one when you offer both.
+- Not for a passkey or "sign in with" button alone: those need no form.
 
 <Examples title="Examples" includePrimary={false} />
 
@@ -32,11 +32,14 @@ An email and a password, then a one-time code, as one page. It meets WCAG 2.2's 
 - **The code step**, a PinInput, which sets `autocomplete="one-time-code"`, so a phone offers the texted code and a pasted code fills every box. "Send a new code" is a button beside it. Pressing it says "We sent a new code" under the button, in a status region that is always on the page, so a screen reader reads it each time without focus leaving the button.
 - **Focus on each new step's heading** (an h1 with `tabIndex={-1}`), so a screen reader says the step changed and the next Tab goes on from there.
 - **No puzzle.** A CAPTCHA that asks someone to read, pick or work something out fails 3.3.8. Use rate limits, or a check that needs nothing from the person.
+- **Other ways in** come after the password form, under "or": a passkey, a company account, and a link to create an account. Leave out the ones you don't offer.
+- **The page around the form** is the [Sign-in page block](?path=/docs/blocks-sign-in-page--docs): your name, the form, and a picture beside it on a wide screen.
 - **A skip link** first, into main, as on every page.
 
 ## What stays your app's job
 
 - Checking the email, password and code against your server. `check` and `verify` stand in for that here.
+- Asking the browser for a passkey: `onPasskey` runs when its button is pressed.
 - Rate limits, and locking an account after many tries, said in words on the page when it happens.
 - Adding "Error: " to the page's `<title>` after a failed try, so it's the first thing read on reload.
 - The `action` and `method` of the form, so it works before JavaScript loads.
