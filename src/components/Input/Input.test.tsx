@@ -59,7 +59,7 @@ describe('Input', () => {
 
   test('a prefix and a suffix sit on the baseline of what is typed', async () => {
     await render(<Input id="base" aria-label="URL" prefix="atlas.app/" suffix=".com" defaultValue="studio" />);
-    const box = document.getElementById('base')!.closest('.srp-input')!;
+    const box = document.getElementById('base')!.parentElement!;
     expect([...box.children].map((e) => getComputedStyle(e).alignSelf)).toEqual(['baseline', 'baseline', 'baseline']);
   });
 

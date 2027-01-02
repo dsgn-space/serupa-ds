@@ -4,6 +4,7 @@ import { cn, domId, omit } from '../../internal/cn';
 import { named } from '../../internal/component';
 import { displayNumber } from '../../internal/numbers';
 import { useLocale } from '../../internal/provider';
+import { useServerStyles } from '../../internal/serverStyles';
 import { asIcon } from '../Icon/asIcon';
 import type { IconSource } from '../Icon/Icon';
 
@@ -37,11 +38,12 @@ export interface BarListProps extends Omit<React.HTMLAttributes<HTMLDivElement>,
 function BarListRender({ ref, ...props }: BarListProps & React.RefAttributes<HTMLDivElement>) {
   const rest = omit(props, { items: 1, label: 1, valueLabel: 1, formatValue: 1, max: 1, className: 1 } as const);
   const locale = useLocale();
+  const restyle = useServerStyles(ref);   // the bars keep their lengths under a strict CSP
   const base = domId('srp-bar-list', React.useId());
   const size = (v: number) => (v > 0 && isFinite(v) ? v : 0);
   const full = props.max != null && props.max > 0 ? props.max : Math.max(0, ...props.items.map((x) => size(x.value)));
   return (
-    <div {...rest} ref={ref} className={cn('srp-bar-list', props.className)} data-component="bar-list">
+    <div {...rest} ref={restyle} className={cn('srp-bar-list', props.className)} data-component="bar-list">
       <div className="srp-bar-list__head"><span id={base + '-label'}>{props.label}</span><span id={base + '-value'}>{props.valueLabel}</span></div>
       <ol role="list" className="srp-bar-list__rows" aria-labelledby={`${base}-label ${base}-value`}>
         {props.items.map((x) => {

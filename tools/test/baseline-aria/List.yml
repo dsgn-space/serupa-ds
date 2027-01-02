@@ -180,8 +180,8 @@
         - text: Name
         - textbox "Name": Atlas Studio
       - listitem:
-        - text: URL atlas.app/
-        - textbox "URL": studio
+        - text: Web address atlas.app/
+        - textbox "Web address": studio
   - listitem:
     - text: Time and region
     - list "Time and region":

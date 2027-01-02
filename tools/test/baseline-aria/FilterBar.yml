@@ -10,6 +10,17 @@
   - status: 95 results
 - code: "{\"status\":[\"open\"]}"
 
+# Counts
+- group "Filters":
+  - list:
+    - listitem:
+      - button "Brand is Aldo"
+      - 'button "Remove filter: Brand"'
+    - listitem:
+      - button "Add filter" [disabled]
+  - button "Clear all"
+  - status: 485 results
+
 # DoShowCount
 - group "Filters":
   - list:

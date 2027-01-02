@@ -15,6 +15,7 @@ interface FilterBarLabels {
 type FilterOption = {
     value: string;
     label: string;
+    count?: number | undefined;
 } | string;
 type FilterField = {
     id: string;

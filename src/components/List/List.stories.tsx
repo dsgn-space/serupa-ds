@@ -128,7 +128,7 @@ export const SettingsRows: Story = {
       <ListSection key="a" title="Workspace">
         <ListItem title="Logo" description="Square, at least 256 px" trailing={<Avatar name="Atlas Studio" shape="square" size="sm" />} />
         <ListItem title="Name" trailing={<div className="w-44"><Input aria-label="Name" defaultValue="Atlas Studio" /></div>} />
-        <ListItem title="URL" trailing={<div className="w-44"><Input aria-label="URL" prefix="atlas.app/" defaultValue="studio" /></div>} />
+        <ListItem title="Web address" trailing={<div className="w-44"><Input aria-label="Web address" prefix="atlas.app/" defaultValue="studio" /></div>} />
       </ListSection>,
       <ListSection key="b" title="Time and region">
         <ListItem title="First month of the year" description="Groups reports by quarter and year" trailing={<div className="w-32"><Select aria-label="First month of the year" defaultValue="1" options={[{ value: '1', label: 'January' }, { value: '4', label: 'April' }]} /></div>} />
