@@ -15,7 +15,7 @@ function Page({ children, title }: { children: React.ReactNode; title: string })
 const meta = {
   title: 'Blocks/Empty states',
   component: EmptyFirstRun,
-  parameters: { layout: 'fullscreen' },
+  parameters: { layout: 'fullscreen', docs: { story: { height: '26rem' } } },
 } satisfies Meta<typeof EmptyFirstRun>;
 export default meta;
 type Story = StoryObj<typeof meta>;

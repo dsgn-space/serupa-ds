@@ -1,6 +1,6 @@
 # Input
 
-A single-line text field: a native `<input>` in a box that can hold icons. Three sizes at the control heights (24, 32 and 44px, like Button), a focus ring, and invalid, read-only and disabled states. Field colors come from the alias tokens (`fill-quaternary`, `border`, `fg-tertiary`), so text keeps 4.5:1 and the focus ring 3:1 in every theme.
+A single-line text field in three sizes (24, 32 and 44px, like Button), with room for icons, a prefix or suffix, a mask, a count and buttons inside it.
 
 **Also called:** text input, text field.
 
@@ -53,6 +53,7 @@ Drawn from the `Icons` story.
 
 ## How to use
 
+- It's a native `<input>` in a box whose colors come from the alias tokens (`fill-quaternary`, `border`, `fg-tertiary`).
 - Match the input's size to the buttons beside it: an `md` input with an `md` Button lines up exactly.
 - Keep labels above the field, short and specific; use the placeholder only for an example of the format.
 - Show errors after someone leaves the field or submits, not on every keystroke.

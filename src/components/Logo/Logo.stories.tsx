@@ -27,12 +27,12 @@ export const Default: Story = { name: 'Full logo' };
 /** Only the symbol. */
 export const Mark: Story = { name: 'Small mark', args: { variant: 'mark' } };
 // The mark below 768px, the full logo from there up: narrow the window to see it change.
-/** The symbol on a narrow screen and the whole logo on a wide one. */
-export const Auto: Story = { name: 'Mark on a narrow screen (auto)', args: { variant: 'auto' } };
+/** The mark on a narrow screen and the whole logo on a wide one. The change comes at 768px, where Navbar folds its links. */
+export const Auto: Story = { name: 'Auto: Below 768px', args: { variant: 'auto' } };
 /** The change comes at 640px. */
-export const AutoSm: Story = { name: 'Auto, below 640px', args: { variant: 'auto', collapseBelow: 'sm' } };
+export const AutoSm: Story = { name: 'Auto: Below 640px', args: { variant: 'auto', collapseBelow: 'sm' } };
 /** The change comes at 1024px. */
-export const AutoLg: Story = { name: 'Auto, below 1024px', args: { variant: 'auto', collapseBelow: 'lg' } };
+export const AutoLg: Story = { name: 'Auto: Below 1024px', args: { variant: 'auto', collapseBelow: 'lg' } };
 /** Every size, side by side. */
 export const Sizes: Story = {
   render: (args) => <div className="flex flex-wrap gap-6 items-center"><Logo {...args} alt={args.alt} size="sm" /><Logo {...args} alt={args.alt} size="md" /><Logo {...args} alt={args.alt} size="lg" /></div>,

@@ -37,8 +37,11 @@ export interface Plan { id: string; name: string; perSeat: number; about: string
 export interface Extra { id: string; name: string; price: number; perSeat: boolean; about: string }
 
 export interface PriceEstimateProps {
+  /** An ISO 4217 code. */
   currency?: string | undefined;
+  /** The plans, each with its price a seat. */
   plans?: Plan[] | undefined;
+  /** What people can add, each with its price. */
   extras?: Extra[] | undefined;
   /** Off a yearly bill, as a share. Default: 0.2. */
   yearlyOff?: number | undefined;

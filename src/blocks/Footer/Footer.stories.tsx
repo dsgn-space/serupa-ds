@@ -33,7 +33,7 @@ function Live() {
 const meta = {
   title: 'Blocks/Footer',
   component: Footer,
-  parameters: { layout: 'fullscreen' },
+  parameters: { layout: 'fullscreen', docs: { story: { height: '32rem' } } },
   args: { groups, legal: '© 2026 Acme, Inc.' },
 } satisfies Meta<typeof Footer>;
 export default meta;

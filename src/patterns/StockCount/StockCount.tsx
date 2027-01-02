@@ -49,6 +49,7 @@ type Density = 'sm' | 'md' | 'lg';
 type Optional = 'sku' | 'location' | 'expected' | 'difference';
 
 export interface StockCountProps {
+  /** What to count, with how many the system expects. */
   items?: StockItem[] | undefined;
   /** The place being counted, in the title. */
   place?: string | undefined;

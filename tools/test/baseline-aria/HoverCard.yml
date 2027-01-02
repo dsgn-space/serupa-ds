@@ -1,3 +1,8 @@
+# Anatomy
+- link "@dewi":
+  - /url: "#dewi"
+- paragraph: Dewi owns the checkout and invoice screens.
+
 # BottomStart
 - text: Reviewed by
 - link "@dewi":

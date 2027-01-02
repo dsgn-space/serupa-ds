@@ -17,7 +17,7 @@ const Col = ({ children }: { children: React.ReactNode }) => <div className="fle
 
 export const Playground: Story = {};
 /** A second line under the label, read out with it. */
-export const WithDescription: Story = { name: 'With a description', args: { description: 'About once a month. Unsubscribe any time.' } };
+export const WithDescription: Story = { name: 'With a description', args: { defaultChecked: true, description: 'About once a month. Unsubscribe any time.' } };
 
 /** Use the size of the controls beside it. The large one suits touch screens. */
 export const Sizes: Story = {

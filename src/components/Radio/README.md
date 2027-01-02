@@ -1,6 +1,6 @@
 # Radio and RadioGroup
 
-Native radios for one choice from a short list. `RadioGroup` names them, holds the value and lays them out; each `Radio` is drawn from tokens like Checkbox, sits centered on its label's first line, and the whole label picks it. Arrow keys move the choice, as browsers do for radios.
+Native radios for one choice from a short list: as plain rows, as cards with a sentence or a price, or as small tiles. A press anywhere on a label picks it, and the arrow keys move the choice.
 
 **Also called:** radio button, radio group.
 
@@ -44,6 +44,7 @@ Drawn from the `Playground` story.
 
 ## How to use
 
+- `RadioGroup` names the radios, holds the value and lays them out. Each `Radio` is drawn from tokens like Checkbox and sits centered on its label's first line.
 - Pick a default when one is safe, so the group never starts empty; leave it empty when the choice has to be deliberate.
 - Stack options; use a row only for short labels that fit on one line.
 - `variant="card"` makes each radio a bordered card, pressed as a whole: for a few choices that each need a sentence, a price or a delivery time (plans, shipping methods, onboarding questions). The radios stay native, so the arrow keys and the form value work as in a plain group. Keep cards to about two to five options; past that, a plain group or a Select scans faster.

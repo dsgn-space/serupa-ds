@@ -33,6 +33,7 @@ import { Workspace, type WorkspaceGroup } from '../../blocks/Workspace/Workspace
 export interface Transaction { id: string; date: string; description: string; category: string; amount: number; pending?: boolean | undefined }
 
 export interface TransactionsProps {
+  /** The money in and out of the account. */
   transactions?: Transaction[] | undefined;
   /** The money it's in. Default: "USD". */
   currency?: string | undefined;

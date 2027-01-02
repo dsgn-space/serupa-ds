@@ -32,7 +32,7 @@ import { Alert, Button } from '@diki-stwn/serupa-ds';
 
 ## Anatomy
 
-Drawn from the `LongText` story.
+Drawn from the `Anatomy` story.
 
 1. **Icon** (`.srp-alert__icon`): shows the tone (info, success, warning, danger) beside the words, never instead of them.
 2. **Title** (`.srp-alert__title`): the short summary, read first.

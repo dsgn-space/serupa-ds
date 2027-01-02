@@ -55,6 +55,7 @@ export interface GiftCardProps {
   amounts?: number[] | undefined;
   /** The lowest and highest amount. Default: 10 and 500. */
   min?: number | undefined;
+  /** The most a card can hold. */
   max?: number | undefined;
   /** Today, as YYYY-MM-DD: the first day it can be sent. Default: today. */
   today?: string | undefined;

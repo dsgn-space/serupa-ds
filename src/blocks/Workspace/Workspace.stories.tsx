@@ -13,7 +13,7 @@ import { Workspace } from './Workspace';
 const meta = {
   title: 'Blocks/Workspace',
   component: Workspace,
-  parameters: { layout: 'fullscreen' },
+  parameters: { layout: 'fullscreen', docs: { story: { height: '26rem' } } },
   args: {
     current: 'Projects',
     children: (

@@ -173,7 +173,14 @@ ol.site-list { list-style: decimal; }
 /* A whole screen (a pattern): a page of its own in a frame (site/src/blocks.tsx Demo), as tall as a laptop's window
    or nine tenths of this one, whichever is less. It scrolls inside, and what it fixes or sticks stays inside too. */
 .site-demo[data-layout="fullscreen"] .site-demo__stage { padding: 0; overflow: clip; }
-.site-demo__frame { display: block; inline-size: 100%; block-size: min(44rem, 90dvh); border: 0; background: var(--bg); }
+.site-demo__frame { --site-frame-block: var(--site-frame-height, min(44rem, 90dvh)); display: block; inline-size: 100%; block-size: var(--site-frame-block); border: 0; background: var(--bg); }
+/* A block's or pattern's screen changes at 1024px (a Workspace's sidebar), which this column is just short of: where the
+   column is at its widest, the screen is laid out for over 1024px and drawn at 85%. Narrower, it has the column's width. */
+.site-demo[data-layout="fullscreen"] { container: site-demo / inline-size; }
+@container site-demo (min-width: 55rem) {
+  .site-demo__frame[data-laptop] { inline-size: calc(100% / 0.85); block-size: calc(var(--site-frame-block) / 0.85); margin-block-end: calc(var(--site-frame-block) - var(--site-frame-block) / 0.85); scale: 0.85; transform-origin: 0 0; }
+  .site-demo__frame[data-laptop]:dir(rtl) { transform-origin: 100% 0; }
+}
 .site-demo__stage:focus-visible { outline: var(--focus-ring-width) solid var(--srp-focus-ring, var(--fg-accent)); outline-offset: calc(-1 * var(--focus-ring-width)); }
 .site-demo__bar { display: flex; flex-wrap: wrap; gap: var(--spacing-1); justify-content: flex-end; padding: var(--spacing-1) var(--spacing-2); border-block-start: var(--border-width-1) solid var(--separator); background: var(--bg-sunken); }
 .site-demo__code:not([hidden]) { border-block-start: var(--border-width-1) solid var(--separator); background: var(--bg-sunken); }
@@ -202,7 +209,8 @@ ol.site-list { list-style: decimal; }
 [data-site-away] [role="tooltip"] { visibility: hidden; }
 [data-site-off] *, [data-site-off] *::before, [data-site-off] *::after { animation-play-state: paused; }
 .site-held { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: var(--spacing-3) var(--spacing-4); color: var(--fg-secondary); font-size: var(--text-sm); line-height: var(--text-sm--line-height); }
-.site-story > .site-p { margin-block-start: var(--spacing-2); color: var(--fg-secondary); }
+.site-story > .site-p, .site-lead-example .site-p { margin-block-start: var(--spacing-2); color: var(--fg-secondary); }
+.site-lead-example { margin-block-start: var(--spacing-4); }
 
 .site-prevnext { display: flex; flex-wrap: wrap; gap: var(--spacing-3); margin-block-start: var(--spacing-16); }
 .site-prevnext__next { margin-inline-start: auto; }

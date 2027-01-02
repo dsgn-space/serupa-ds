@@ -27,7 +27,7 @@ const meta = {
   title: 'Components/Navigation/Sidebar',
   component: Sidebar,
   subcomponents: { SidebarSection, SidebarItem },
-  parameters: { layout: 'fullscreen' },
+  parameters: { layout: 'fullscreen', docs: { story: { height: '34rem' } } },
   args: {
     header: <strong className="block px-3 py-1 text-base text-fg">Acme</strong>,
     footer: <Me />,

@@ -80,6 +80,7 @@ const english: PricingLabels = {
 };
 
 export interface PricingProps {
+  /** The plans, side by side, each with its prices and what it includes. */
   plans: readonly PricingPlan[];
   /** An ISO 4217 code: "USD", "IDR", "EUR". */
   currency: string;
@@ -87,11 +88,13 @@ export interface PricingProps {
   period?: PricingPeriod | undefined;
   /** The period shown first, when Pricing holds it. Default: monthly. */
   defaultPeriod?: PricingPeriod | undefined;
+  /** Monthly or yearly was chosen. */
   onPeriodChange?: ((period: PricingPeriod) => void) | undefined;
   /** A plan's button was pressed. */
   onChoose: (planId: string, period: PricingPeriod) => void | Promise<unknown>;
   /** Each plan's name. Default: 3, under the page's h2. */
   headingLevel?: 2 | 3 | 4 | undefined;
+  /** The block's own words, for another language. Leave out the ones you don't change. */
   labels?: Partial<PricingLabels> | undefined;
   /** Where a plan is canceled, linked under the plans. Default: "#settings-billing". */
   cancelHref?: string | undefined;

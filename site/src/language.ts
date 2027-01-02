@@ -57,10 +57,14 @@ async function show(id: string) {
     const next = await loadLanguage(id);
     if (asked !== id) return;
     shown = next;
+    chosen = true;
     for (const fn of listeners) fn();
   } catch { if (asked === id) asked = shown.id; }
 }
 
+// Whether the examples are in a language someone picked, English included, now or on an earlier visit.
+let chosen = false;
+const picked = () => chosen;
 /** Shows every example in this language, and keeps the choice for the next visit. */
 export function pickLanguage(id: string): void {
   try { localStorage.setItem(KEPT, id); } catch { /* storage off: kept until the page reloads */ }
@@ -73,6 +77,7 @@ function subscribe(fn: () => void) {
     started = true;
     let kept: string | null = null;
     try { kept = localStorage.getItem(KEPT); } catch { /* storage off: the page's language */ }
+    chosen = !!kept;
     if (kept && kept !== page.id) void show(kept);
   }
   return () => { listeners.delete(fn); };
@@ -80,6 +85,27 @@ function subscribe(fn: () => void) {
 
 /** The language the examples are in. */
 export const useExampleLanguage = (): ExampleLanguage => React.useSyncExternalStore(subscribe, () => shown, () => page);
+
+const SAMPLE = 'ar';
+let sample: ExampleLanguage | null = null;
+/** The language of a docs page's one example in another language: the one someone picked, or else the page's own, or on
+ *  an English page Arabic, whose words and right-to-left layout show at once what a language changes. Its words load as
+ *  the example comes near the screen. */
+export function useSampleLanguage(near: React.RefObject<Element | null>): ExampleLanguage {
+  React.useEffect(() => {
+    const el = near.current;
+    if (!el || sample || page.id !== ENGLISH.id || picked()) return;
+    const seen = new IntersectionObserver((entries) => {
+      if (!entries.some((e) => e.isIntersecting)) return;
+      seen.disconnect();
+      if (picked()) return;
+      loadLanguage(SAMPLE).then((next) => { sample = next; for (const fn of listeners) fn(); }, () => { /* it stays in English */ });
+    }, { rootMargin: '600px 0px' });
+    seen.observe(el);
+    return () => seen.disconnect();
+  }, [near]);
+  return React.useSyncExternalStore(subscribe, () => (picked() ? shown : sample ?? shown), () => page);
+}
 
 /** The address of a story's frame in this language. */
 export const inLanguage = (address: string, language: ExampleLanguage) => (language.labels ? `${address}?lang=${language.id}` : address);

@@ -1,6 +1,6 @@
 # Textarea
 
-A multi-line text field, Input's sibling: a native `<textarea>` in a box. Three sizes with Input's text sizes and side padding, a height set in `rows`, a resize handle, and optional auto-resize, a character count and a row of actions under the text. Focus, invalid, read-only and disabled states look like Input's, and field colors come from the same alias tokens (`fill-quaternary`, `border`, `fg-tertiary`), so text keeps 4.5:1, and the focus ring and invalid border 3:1, in every theme (the resting border is softer on purpose: see Accessibility).
+A multi-line text field, Input's sibling. Its height is set in rows, and it can grow as people type, count characters and hold a row of actions under the text.
 
 **Also called:** text box, multiline text field.
 
@@ -48,6 +48,7 @@ Drawn from the `Actions` story.
 
 ## How to use
 
+- It's a native `<textarea>` in a box, with Input's text sizes, side padding, states and alias tokens, and a resize handle.
 - Size `rows` to the answer you expect, so people see how much to write: 2 or 3 for a short note, 5 or more for a description.
 - Use `autoResize` where the page has room to grow, such as a comment box; give it a `maxRows` so a long text doesn't push the page's buttons out of view.
 - Put a form's own buttons in `actions` only when they act on this text, such as Attach or Send. Use `size="sm"` buttons in a `md` Textarea, so the row stays low. The buttons go at the end of the row. To start a toolbar (bold, italic, a mention), give it `className="me-auto"`. They come after the field in the Tab order and are disabled with it. With `showCount`, the count starts the row.

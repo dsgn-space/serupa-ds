@@ -37,7 +37,9 @@ export interface Service { id: string; name: string; state: ServiceState; days: 
 export interface Incident { id: string; title: string; services: string[]; resolved: boolean; updates: { at: string; status: string; text: string }[] }
 
 export interface StatusPageProps {
+  /** What is watched, each with its state now and its history. */
   services?: Service[] | undefined;
+  /** What went wrong, newest first, with the updates on each. */
   incidents?: Incident[] | undefined;
   /** Adds an email to the updates list. Reject when it can't be added. */
   onSubscribe?: ((email: string) => unknown) | undefined;

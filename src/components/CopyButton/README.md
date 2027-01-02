@@ -27,11 +27,8 @@ import { CopyButton } from "@diki-stwn/serupa-ds";
 
 Drawn from the `VariantsAndSizes` story.
 
-1. **Icons** (`.srp-copy-btn__icons`): the copy icon and, in the same place, the check that replaces it once copied.
-2. **Copy icon** (`.srp-copy-btn__icon--copy`): shown until a copy.
-3. **Copied icon** (`.srp-copy-btn__icon--done`): shown for a moment after a copy.
-4. **Failed icon** (`.srp-copy-btn__icon--failed`): shown instead when the browser refused.
-5. **Labels** (`.srp-copy-btn__labels`): "Copy" and "Copied" in the same place, cross-fading. The button hugs the one it shows, so "Copied" doesn't sit in a button sized for a long "Copy the API key". "Couldn’t copy" joins them only while it shows.
+1. **Icon** (`.srp-copy-btn__icons`): the copy icon, and in the same place a check for a moment after a copy, or an error when the browser refused.
+2. **Label** (`.srp-copy-btn__labels`): "Copy", "Copied" or "Couldn’t copy" in the same place, cross-fading. The button hugs the one it shows.
 
 ## How to use
 

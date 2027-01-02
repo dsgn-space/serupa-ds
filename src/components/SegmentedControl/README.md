@@ -36,11 +36,9 @@ import { SegmentedControl } from "@diki-stwn/serupa-ds";
 Drawn from the `WithIcons` story.
 
 1. **Item** (`.srp-segmented__item`): one choice, a radio in a group.
-2. **Selected item** (`.srp-segmented__item--selected`): the choice that's on, in the text color (`--segmented-control-text-selected`) rather than the muted one.
+2. **Selected item** (`.srp-segmented__item--selected`): the choice that's on, on a raised surface that slides to the next choice, in the text color rather than the muted one.
 3. **Icon** (`.srp-segmented__icon`): an optional picture of the choice.
 4. **Label** (`.srp-segmented__label`): the choice, in words.
-
-Once the script runs, the raised surface under the selected item is the **indicator** (`.srp-segmented__indicator`), its own element that slides to the new choice and that the `--segmented-control-indicator*` tokens style. Before that, in the page's first paint from the server, the selected item draws the surface itself, so style the surface through those tokens rather than on `.srp-segmented__item--selected`.
 
 ## How to use
 
@@ -51,6 +49,7 @@ Once the script runs, the raised surface under the selected item is the **indica
 - Give an icon-only segment an `aria-label`, and use icons alone only when they're widely understood.
 - Icon-only segments are at least 24px wide, so even in `sm` their centers are 24px apart, which meets WCAG 2.2's target size (2.5.8).
 - Use `fullWidth` in narrow spaces such as a panel or a phone layout, and match the `size` to the controls beside it.
+- To style the raised surface, set the `--segmented-control-indicator*` tokens rather than `.srp-segmented__item--selected`. Once the script runs it is the indicator (`.srp-segmented__indicator`), its own element; before that, in the page's first paint from the server, the selected item draws it.
 
 ### Do and don't
 

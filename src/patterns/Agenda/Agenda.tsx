@@ -37,9 +37,11 @@ const LINKS = [{ label: 'Agenda', href: '#agenda' }, { label: 'Speakers', href: 
 export interface Session { id: string; day: string; start: string; end: string; title: string; speakers: string; room: string; track: string }
 
 export interface AgendaProps {
+  /** The sessions, each with its time, room and track. */
   sessions?: Session[] | undefined;
   /** The ids saved already. */
   defaultSaved?: string[] | undefined;
+  /** A session was saved or taken off. Gets the ids now saved. */
   onSavedChange?: ((saved: string[]) => void) | undefined;
   /** Still loading: a placeholder shows instead of the sessions. Default: false. */
   loading?: boolean | undefined;

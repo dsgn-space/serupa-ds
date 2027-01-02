@@ -57,6 +57,7 @@ export interface ApprovalRequest {
 export interface Decision { id: string; approved: boolean; reason?: string | undefined }
 
 export interface ApprovalsProps {
+  /** What waits for a decision, each with who asks and what it takes to decide. */
   requests?: ApprovalRequest[] | undefined;
   /** The money amounts are in. Default: "USD". */
   currency?: string | undefined;

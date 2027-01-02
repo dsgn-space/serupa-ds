@@ -76,7 +76,8 @@ export const Intrinsic: Story = {
 /** `padded={false}`: no side padding, for content inside something that already has it. */
 export const NotPadded: Story = { name: 'No side padding', args: { padded: false } };
 
-/** A long word and a long line wrap inside the maximum width, never pushing the page sideways. */
+// A long word and a long line wrap inside the maximum width, never pushing the page sideways.
+/** Long words and many items, in a narrow space. */
 export const LongText: Story = {
   args: { children: <Box><span className="wrap-anywhere">Donaudampfschifffahrtsgesellschaftskapitänswitwenrentenversicherung and a line long enough to wrap two or three times inside the 448px column.</span></Box> },
 };

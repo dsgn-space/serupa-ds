@@ -57,5 +57,5 @@ export const Locales: Story = {
 };
 
 // The stress story (G14): days to seconds in long words in a narrow column; it wraps only between units.
-/** Long words wrap in a narrow column. */
+/** Long words and many items, in a narrow space. */
 export const LongWordsNarrow: Story = { name: 'Long text', args: { value: 2 * 86400 + 3 * 3600 + 4 * 60 + 5, display: 'long' }, render: (args) => <p className="m-0" style={{ inlineSize: 140 }}>Ran for <Duration {...args} /></p> };

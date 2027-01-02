@@ -36,7 +36,9 @@ import { Stack } from '../../components/Stack/Stack';
 export interface Review { id: string; stars: number; title: string; body: string; author: string; photo?: string | undefined; date: string; bought: boolean; helpful: number }
 
 export interface ReviewsProps {
+  /** The product's name, for the title and the way back to it. */
   product?: string | undefined;
+  /** The reviews, each with its stars, words and who wrote it. */
   reviews?: Review[] | undefined;
   /** How many show at first, and how many more each time. Default: 3. */
   pageSize?: number | undefined;

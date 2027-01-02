@@ -44,6 +44,7 @@ export interface SendMoneyProps {
   recipients?: Recipient[] | undefined;
   /** Who and how much to start with, as from “Send again” on an earlier transfer: a recipient’s id and an amount. Default: nothing chosen. */
   defaultTo?: string | undefined;
+  /** The amount it starts with. */
   defaultAmount?: number | undefined;
   /** The fee: a share of the amount and a smallest fee. Default: 0.5% and 1. */
   fee?: { rate: number; min: number } | undefined;

@@ -9,7 +9,7 @@ import { StatsRow } from './StatsRow';
 const meta = {
   title: 'Blocks/Stats row',
   component: StatsRow,
-  parameters: { layout: 'fullscreen' },
+  parameters: { layout: 'fullscreen', docs: { story: { height: '24rem' } } },
   decorators: [(Story) => <div className="min-h-screen bg-bg-sunken text-fg"><SkipLink /><main id="main" className="mx-auto flex max-w-5xl flex-col gap-6 px-4 py-6 outline-none"><Heading level={1}>Dashboard</Heading><Story /></main></div>],
   args: {
     title: 'This month',

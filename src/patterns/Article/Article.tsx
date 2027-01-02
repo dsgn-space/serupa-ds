@@ -39,6 +39,7 @@ export interface ArticleSection {
 export interface ArticleSummary { id: string; title: string; summary: string; href: string; image?: string | undefined }
 
 export interface ArticleProps {
+  /** The post's title, and the page's h1. */
   title?: string | undefined;
   /** The line under the title: what the reader gets from it. */
   summary?: string | undefined;
@@ -53,9 +54,11 @@ export interface ArticleProps {
   minutes?: number | undefined;
   /** The post's language, when it isn't the page's: "id". */
   lang?: string | undefined;
+  /** The post's parts, each with a heading and an id its link in the contents goes to. */
   sections?: readonly ArticleSection[] | undefined;
   /** Other posts to read next. With none, the section isn't there. */
   related?: readonly ArticleSummary[] | undefined;
+  /** The site's links, at the foot of the page. */
   footer?: readonly FooterLinkGroup[] | undefined;
 }
 

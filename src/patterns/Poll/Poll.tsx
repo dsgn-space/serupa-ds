@@ -33,7 +33,9 @@ const LINKS = [{ label: 'Home', href: '#home' }, { label: 'Polls', href: '#polls
 export interface PollOption { id: string; label: string }
 
 export interface PollProps {
+  /** What you're asking, and the poll's heading. */
   question?: string | undefined;
+  /** The answers to choose from. */
   options?: PollOption[] | undefined;
   /** Votes so far, by option id. */
   counts?: Record<string, number> | undefined;

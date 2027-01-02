@@ -1,6 +1,6 @@
 # Badge
 
-A short label for status, counts and categories, optionally clickable. One size (20px tall, `text-xs`, 12px icons) in three styles (**subtle**, **solid**, **outline**), six tones built on the status colors and 17 palette tones for categories and tags. Every tone and style keeps 4.5:1 text in every theme, apart from three bright solid tones noted under Accessibility. Extras: a status dot, a leading icon, a count and a remove button. States: hover, focus and active on clickable badges, and loading on any badge.
+A short label for a status, a count or a category. Three styles (subtle, solid, outline), six status tones and 17 palette tones for categories, with a dot, an icon, a count or a remove button when it needs one.
 
 **Also called:** tag, chip, pill, label.
 
@@ -55,6 +55,7 @@ Drawn from the `Extras` story.
 
 ## How to use
 
+- One size: 20px tall, `text-xs`, with 12px icons. It can be clicked, and any badge can show `loading`.
 - Keep the label to one or two words. A longer one ends in an ellipsis, and only a mouse can show the rest.
 - Use status tones (`success`, `warning`, `danger`, `info`) for status and palette tones (`teal`, `violet` and the rest) for categories. A red or green category reads as a status.
 - Use `subtle` by default, `solid` for one strong badge per row or card, and `outline` on busy or tinted surfaces.
