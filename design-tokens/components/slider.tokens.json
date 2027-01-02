@@ -141,26 +141,6 @@
             "cssVar": "--slider-thumb-behind-disabled"
           }
         }
-      },
-      "bar-off": {
-        "$type": "color",
-        "$value": "{color.fill}",
-        "$description": "histogram: a bar outside the chosen part, as light as the track.",
-        "$extensions": {
-          "com.serupa": {
-            "cssVar": "--slider-bar-off"
-          }
-        }
-      },
-      "end-label": {
-        "$type": "color",
-        "$value": "{color.fg}",
-        "$description": "inputs=\"below\" on a range: the name over each field, as Field's label.",
-        "$extensions": {
-          "com.serupa": {
-            "cssVar": "--slider-end-label"
-          }
-        }
       }
     },
     "sizing": {
@@ -263,16 +243,6 @@
             "cssVar": "--slider-mark-size"
           }
         }
-      },
-      "bars-height": {
-        "$type": "dimension",
-        "$value": "{spacing.spacing-12}",
-        "$description": "histogram: the tallest bar (48px).",
-        "$extensions": {
-          "com.serupa": {
-            "cssVar": "--slider-bars-height"
-          }
-        }
       }
     },
     "borders": {
@@ -293,16 +263,6 @@
         "$extensions": {
           "com.serupa": {
             "cssVar": "--slider-radius"
-          }
-        }
-      },
-      "bar-radius": {
-        "$type": "dimension",
-        "$value": "{radius.rounded-xs}",
-        "$description": "histogram: a bar's top corners (2px).",
-        "$extensions": {
-          "com.serupa": {
-            "cssVar": "--slider-bar-radius"
           }
         }
       }
@@ -327,36 +287,6 @@
         "$extensions": {
           "com.serupa": {
             "cssVar": "--slider-input-gap"
-          }
-        }
-      },
-      "bar-gap": {
-        "$type": "dimension",
-        "$value": "{spacing.spacing-px}",
-        "$description": "histogram: between two bars (1px).",
-        "$extensions": {
-          "com.serupa": {
-            "cssVar": "--slider-bar-gap"
-          }
-        }
-      },
-      "histogram-track": {
-        "$type": "dimension",
-        "$value": "{spacing.spacing-0_5}",
-        "$description": "histogram: the line the bars stand on (2px).",
-        "$extensions": {
-          "com.serupa": {
-            "cssVar": "--slider-histogram-track"
-          }
-        }
-      },
-      "end-width": {
-        "$type": "dimension",
-        "$value": "{spacing.spacing-28}",
-        "$description": "inputs=\"below\" on a range: each field's width (112px). It narrows when there's less room.",
-        "$extensions": {
-          "com.serupa": {
-            "cssVar": "--slider-end-width"
           }
         }
       }

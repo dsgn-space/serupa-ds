@@ -11,7 +11,6 @@ const fields: FilterField[] = [
   { id: "status", label: "Status", type: "select", multiple: true, options: [{ value: "open", label: "Open", count: 12 }, { value: "closed", label: "Closed" }] },
   { id: "owner", label: "Owner", type: "select", options: ["Ana", "Budi"] },
   { id: "due", label: "Due", type: "date-range" },
-  { id: "price", label: "Price", type: "range", min: 0, max: 400, step: 5, format: { style: "currency", currency: "USD" } },
   { id: "archived", label: "Archived", type: "boolean" },
   { id: "q", label: "Title", type: "text" },
 ];
@@ -48,8 +47,7 @@ Drawn from the `Playground` story.
 - Keep labels short ("Status", "Due"): they start each chip.
 - Give `resultsCount` whenever you know it: it tells people what their filters did, and screen readers hear it change.
 - Give each option a `count` when you know it: people see what a choice leaves before they make it. Count with the other filters applied.
-- For a price, a size or an age, use `range`: a [Slider](../Slider/README.md) with a field for each end. Give it a `histogram` so people see where the results are.
-- The value has a key for each filter in use: `select` gives a string (or an array with `multiple`), `date-range` `{ start, end }` as "yyyy-mm-dd" (either may be null, and its chip then says "Due from Nov 2, 2026" or "Due until Nov 8, 2026" with the `filterFrom` and `filterUntil` labels), `range` `{ min, max }` (from end to end counts as nothing chosen), `boolean` `true`, `text` a string. A filter whose editor closes with nothing chosen is taken out.
+- The value has a key for each filter in use: `select` gives a string (or an array with `multiple`), `date-range` `{ start, end }` as "yyyy-mm-dd" (either may be null, and its chip then says "Due from Nov 2, 2026" or "Due until Nov 8, 2026" with the `filterFrom` and `filterUntil` labels), `boolean` `true`, `text` a string. A filter whose editor closes with nothing chosen is taken out.
 - A `boolean` filter is on as soon as it's added, with no editor to open first; its chip opens a switch to turn it off.
 - Put a sort or a view switch in `actions`, so it sits with the filters and before the count.
 
@@ -81,7 +79,7 @@ Drawn from the `Playground` story.
 
 | Prop | Type | Default | Notes |
 | --- | --- | --- | --- |
-| `fields` | `FilterField[]` | | `{ id, label, type }`, `type` one of `'select'` (with `options`, each with an optional `count`, and `multiple`), `'date-range'`, `'range'` (with `min`, `max`, `step`, `format`, an `Intl.NumberFormatOptions`, and `histogram`), `'boolean'`, `'text'` (with `placeholder`) |
+| `fields` | `FilterField[]` | | `{ id, label, type }`, `type` one of `'select'` (with `options`, each with an optional `count`, and `multiple`), `'date-range'`, `'boolean'`, `'text'` (with `placeholder`) |
 | `value` | `FilterValues` | | The filters in use, by field id (controlled) |
 | `defaultValue` | `FilterValues` | `{}` | The filters it starts with (uncontrolled) |
 | `onValueChange` | `(value) => void` | | Called with every filter in use when one is added, changed, removed or cleared |

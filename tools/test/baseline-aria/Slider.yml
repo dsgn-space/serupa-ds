@@ -13,17 +13,6 @@
 # FromTheMiddle
 - slider "Balance": "-4"
 
-# Histogram
-- group "Price per night":
-  - text: Price per night
-  - group:
-    - slider "Minimum": "190"
-    - slider "Maximum": "560"
-    - text: Minimum
-    - spinbutton "Minimum": $190
-    - text: Maximum
-    - spinbutton "Maximum": $560
-
 # Invalid
 - text: Volume
 - slider "Volume" [invalid]: "90"

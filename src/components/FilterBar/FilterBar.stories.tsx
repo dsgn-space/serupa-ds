@@ -30,16 +30,13 @@ export const Every: Story = {
   args: { defaultValue: { status: ['closed'], owner: 'Citra', due: { start: '2026-11-02', end: null }, archived: true, q: 'login' }, resultsCount: 1 },
 };
 
-/** A `count` on each option says what choosing it leaves, and a `range` filter's `histogram` shows where the results are. */
-export const CountsAndRange: Story = {
-  name: 'Counts and a price range',
+/** A `count` on each option says what choosing it leaves. */
+export const Counts: Story = {
+  name: 'With counts',
   args: {
-    fields: [
-      { id: 'brand', label: 'Brand', type: 'select', multiple: true, options: [{ value: 'aldo', label: 'Aldo', count: 485 }, { value: 'birk', label: 'Birkenstock', count: 195 }, { value: 'clarks', label: 'Clarks', count: 82 }, { value: 'geox', label: 'Geox', count: 9 }] },
-      { id: 'price', label: 'Price', type: 'range', min: 20, max: 840, step: 5, format: { style: 'currency', currency: 'USD', maximumFractionDigits: 0 }, histogram: [0, 9, 4, 2, 12, 7, 17, 15, 31, 26, 22, 21, 26, 18, 24, 19, 20, 22, 19, 21, 26, 23, 25, 30, 31, 31, 29, 28, 22, 25, 30, 21, 19, 22, 16, 11, 17, 10, 10, 11, 10, 7, 9, 6, 6, 4, 5, 2] },
-    ],
-    defaultValue: { brand: ['aldo'], price: { min: 190, max: 560 } },
-    resultsCount: 212,
+    fields: [{ id: 'brand', label: 'Brand', type: 'select', multiple: true, options: [{ value: 'aldo', label: 'Aldo', count: 485 }, { value: 'birk', label: 'Birkenstock', count: 195 }, { value: 'clarks', label: 'Clarks', count: 82 }, { value: 'geox', label: 'Geox', count: 9 }] }],
+    defaultValue: { brand: ['aldo'] },
+    resultsCount: 485,
   },
 };
 

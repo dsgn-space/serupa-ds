@@ -10,20 +10,6 @@
   - status: 95 results
 - code: "{\"status\":[\"open\"]}"
 
-# CountsAndRange
-- group "Filters":
-  - list:
-    - listitem:
-      - button "Brand is Aldo"
-      - 'button "Remove filter: Brand"'
-    - listitem:
-      - button "Price is $190 – $560"
-      - 'button "Remove filter: Price"'
-    - listitem:
-      - button "Add filter" [disabled]
-  - button "Clear all"
-  - status: 212 results
-
 # DoShowCount
 - group "Filters":
   - list:

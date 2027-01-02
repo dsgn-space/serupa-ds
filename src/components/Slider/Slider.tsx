@@ -48,9 +48,6 @@ export interface SliderProps<V extends SliderValue = SliderValue> extends Omit<R
   disabled?: boolean | undefined;
   /** Turns a value into the words read out (aria-valuetext), such as "$40". Default: the number (shown by showValue in the locale's digits). */
   formatValue?: ((value: number) => string) | undefined;
-  /** Writes the values with Intl: `{ style: 'currency', currency: 'USD', maximumFractionDigits: 0 }` for $60, in the
-      number fields too. formatValue still wins for the words read out. */
-  formatOptions?: Intl.NumberFormatOptions | undefined;
   /** A range's thumb names. Default: the sliderMinimum and sliderMaximum labels ("Minimum", "Maximum"). A single thumb is named by aria-label or aria-labelledby. */
   thumbLabels?: [string, string] | undefined;
   /** Submits the value with a form: the thumb's range input takes it, or a range's two with the same name. */
@@ -69,12 +66,8 @@ export interface SliderProps<V extends SliderValue = SliderValue> extends Omit<R
   showValue?: boolean | undefined;
   /** A number field beside each thumb, kept in step with it, for typing an exact value: after the track for one
       thumb, at either end for a range (the low one first). A typed number past the other thumb, min or max waits
-      for Enter or leaving the field, which brings it back inside. 'below' puts the fields under the track, a
-      range's two at its ends with their names over them, for a filter (beside it when vertical). */
-  inputs?: boolean | 'below' | undefined;
-  /** How many results sit along the track, as small bars standing on it: one count per equal part of min to max, from
-      min up. The bars inside the chosen part take the fill's color. Visual only, and not drawn when vertical. */
-  histogram?: number[] | undefined;
+      for Enter or leaving the field, which brings it back inside. */
+  inputs?: boolean | undefined;
   /** A single thumb's fill runs from this value to the thumb, not from min: 0 for a -10 to +10 balance or offset,
       so the fill shows how far and which way from the middle. Ignored for a range. Default: min. */
   origin?: number | undefined;
@@ -83,7 +76,7 @@ export interface SliderProps<V extends SliderValue = SliderValue> extends Omit<R
   orientation?: 'horizontal' | 'vertical' | undefined;
 }
 
-const OWN = { value: 1, defaultValue: 1, onValueChange: 1, onValueCommit: 1, min: 1, max: 1, step: 1, largeStep: 1, size: 1, disabled: 1, formatValue: 1, formatOptions: 1, thumbLabels: 1, name: 1, form: 1, invalid: 1, readOnly: 1, required: 1, marks: 1, showValue: 1, inputs: 1, histogram: 1, origin: 1, orientation: 1, 'aria-required': 1, 'aria-invalid': 1, 'aria-readonly': 1, autoFocus: 1, className: 1, 'aria-label': 1, 'aria-labelledby': 1, 'aria-describedby': 1, 'aria-errormessage': 1 } as const;
+const OWN = { value: 1, defaultValue: 1, onValueChange: 1, onValueCommit: 1, min: 1, max: 1, step: 1, largeStep: 1, size: 1, disabled: 1, formatValue: 1, thumbLabels: 1, name: 1, form: 1, invalid: 1, readOnly: 1, required: 1, marks: 1, showValue: 1, inputs: 1, origin: 1, orientation: 1, 'aria-required': 1, 'aria-invalid': 1, 'aria-readonly': 1, autoFocus: 1, className: 1, 'aria-label': 1, 'aria-labelledby': 1, 'aria-describedby': 1, 'aria-errormessage': 1 } as const;
 
 // The marks to draw: every step for true (every largeStep steps when that's over 100 ticks), or the listed values on the track.
 function markList(marks: SliderProps['marks'], min: number, max: number, step: number, large: number): SliderMark[] {
@@ -181,7 +174,6 @@ function SliderRender({ ref, ...props }: SliderProps & React.RefAttributes<HTMLD
   // Vertical: the track is laid out top to bottom (writing-mode in Slider.css), so a point's place is counted from
   // the top, and min sits at the bottom.
   const vertical = props.orientation === 'vertical';
-  const below = props.inputs === 'below' && !vertical;
   const place = (p: number) => (vertical ? 100 - p : p);
   // Where the fill starts or stops: at a thumb's center, or, when that is an end of the scale, on to the track's own end.
   // At the origin its round end goes a dot's width past it, so a mark's dot there sits inside the fill.
@@ -190,7 +182,7 @@ function SliderRender({ ref, ...props }: SliderProps & React.RefAttributes<HTMLD
   const at = (vs: number[], i: number) => vs[i] ?? min;
   const out = (vs: number[]): SliderValue => (isRange ? [at(vs, 0), at(vs, 1)] : at(vs, 0));
   // Without formatValue, showValue writes the number in the locale's digits and marks, as Badge and Pagination do: "٤٠" in ar-EG (GR24).
-  const text = (v: number) => (props.formatValue ? props.formatValue(v) : displayNumber(v, locale, props.formatOptions));
+  const text = (v: number) => (props.formatValue ? props.formatValue(v) : displayNumber(v, locale));
   // ref.current.focus() and autoFocus land on the first thumb, as they would on an <input type="range">.
   const liveRef = useLatest(disabled);
   const first = () => (liveRef.current ? null : thumbs.current[0]);
@@ -230,7 +222,7 @@ function SliderRender({ ref, ...props }: SliderProps & React.RefAttributes<HTMLD
   };
   const onPointerDown = (e: React.PointerEvent<HTMLDivElement>) => {
     if (rest.onPointerDown) rest.onPointerDown(e);
-    if (disabled || e.button !== 0 || e.defaultPrevented || inField(e.target, e.clientY)) return;
+    if (disabled || e.button !== 0 || e.defaultPrevented || inField(e.target)) return;
     e.preventDefault();
     const v = fromPoint(e.clientX, e.clientY), vs = latestRef.current;
     let i = 0;
@@ -244,12 +236,7 @@ function SliderRender({ ref, ...props }: SliderProps & React.RefAttributes<HTMLD
     if (t) moveFocus(t, { preventScroll: true });
   };
   // A press in a number field (inputs) is the field's: it places the caret, it doesn't move a thumb.
-  // So is a press between or around the fields when they sit below.
-  const inField = (t: EventTarget, y: number) => {
-    if (t instanceof Element && t.closest('.srp-slider__input, .srp-slider__end')) return true;
-    const f = below && root.current!.querySelector('.srp-slider__end, .srp-slider__input');
-    return !!f && y >= f.getBoundingClientRect().top;
-  };
+  const inField = (t: EventTarget) => t instanceof Element && !!t.closest('.srp-slider__input');
   const onPointerMove = (e: React.PointerEvent<HTMLDivElement>) => { if (rest.onPointerMove) rest.onPointerMove(e); if (drag.current != null) set(drag.current, fromPoint(e.clientX, e.clientY)); };
   const end = (e: React.PointerEvent<HTMLDivElement>) => { if (rest.onPointerUp) rest.onPointerUp(e); if (drag.current == null) return; drag.current = null; if (e.currentTarget.hasPointerCapture(e.pointerId)) e.currentTarget.releasePointerCapture(e.pointerId); if (latestRef.current.some((v, k) => v !== from.current[k])) commit(); };
   // The browser took the press for a scroll of the page (touch-action: pan-y): the thumb goes back, and nothing commits.
@@ -298,9 +285,6 @@ function SliderRender({ ref, ...props }: SliderProps & React.RefAttributes<HTMLD
   const lo = isRange ? pct(at(vals, 0)) : originAt != null ? Math.min(originAt, thumbAt) : 0, hi = originAt != null ? Math.max(originAt, thumbAt) : thumbAt;
   const fromOrigin = originAt != null && lo !== hi ? originAt : null;
   const marks = markList(props.marks, min, max, step, large);
-  // Each bar's height is its share of the tallest one's. A bar counts as chosen when any of its part is.
-  const counts = vertical ? [] : (props.histogram || []).map((c) => (c > 0 && isFinite(c) ? c : 0));
-  const tallest = Math.max(...counts, 0);
   const labelled = marks.some((m) => m.label != null && m.label !== false && m.label !== '');
   // The value chip and the mark labels center on their points, but one near an end would hang past the slider and
   // widen the page (a hidden chip too): each is nudged inward to stay inside the slider's box (GM2).
@@ -343,7 +327,7 @@ function SliderRender({ ref, ...props }: SliderProps & React.RefAttributes<HTMLD
   // and a range's two fields would share it. What the Field gives a thumb is passed as the thumb gets it.
   const field = (i: number) => (
     <FieldContext.Provider key={'field' + i} value={null}><NumberInput className="srp-slider__input" size={size} steppers={false}
-      value={vals[i]} min={isRange && i === 1 ? vals[0] : min} max={isRange && i === 0 ? vals[1] : max} step={step} largeStep={large} formatOptions={props.formatOptions}
+      value={vals[i]} min={isRange && i === 1 ? vals[0] : min} max={isRange && i === 0 ? vals[1] : max} step={step} largeStep={large}
       disabled={disabled} readOnly={readOnly} invalid={invalid || undefined}
       aria-label={isRange ? names[i] : props['aria-label']} aria-labelledby={isRange ? undefined : labelledBy}
       aria-describedby={isRange ? undefined : props['aria-describedby']} aria-errormessage={invalid ? props['aria-errormessage'] : undefined}
@@ -352,24 +336,17 @@ function SliderRender({ ref, ...props }: SliderProps & React.RefAttributes<HTMLD
       onKeyUp={(e) => { if (e.key === 'Enter' && !isComposing(e)) fieldDone(); }}
       onBlur={() => { fieldDone(); typedFrom.current = null; }} /></FieldContext.Provider>
   );
-  // Below a range, each field's name is over it, so people see which end it is; a press on the name focuses the field.
-  const fields = props.inputs ? vals.map((_, i) => (isRange && below ? <label key={'end' + i} className="srp-slider__end"><span>{names[i]}</span>{field(i)}</label> : field(i))) : [];
   return (
     <div {...rest} ref={(n) => { root.current = n; delegateFocus(n, first); restyle(n); }}
       role={isRange ? 'group' : rest.role} aria-label={isRange ? props['aria-label'] : undefined} aria-labelledby={isRange ? labelledBy : undefined}
       aria-describedby={isRange ? props['aria-describedby'] : undefined}
-      className={cn('srp-slider', 'srp-slider--size-' + size, disabled && 'srp-slider--disabled', readOnly && 'srp-slider--readonly', invalid && 'srp-slider--invalid', labelled && 'srp-slider--mark-labels', props.inputs && 'srp-slider--inputs', below && 'srp-slider--inputs-below', tallest > 0 && 'srp-slider--histogram', vertical && 'srp-slider--vertical', props.className)}
+      className={cn('srp-slider', 'srp-slider--size-' + size, disabled && 'srp-slider--disabled', readOnly && 'srp-slider--readonly', invalid && 'srp-slider--invalid', labelled && 'srp-slider--mark-labels', props.inputs && 'srp-slider--inputs', vertical && 'srp-slider--vertical', props.className)}
       data-component="slider" data-size={size} data-orientation={vertical ? 'vertical' : undefined} data-disabled={disabled ? '' : undefined} data-readonly={readOnly ? '' : undefined} data-invalid={invalid ? '' : undefined}
       onPointerDown={onPointerDown} onPointerMove={onPointerMove} onPointerUp={end} onPointerCancel={cancel}
       onKeyDown={undefined} onKeyDownCapture={onKeyDownCapture} onFocus={onFocus} onBlur={onBlur}>
-      {isRange && !below ? fields[0] : null}
+      {props.inputs && isRange ? field(0) : null}
       <div className="srp-slider__track">
         <div className="srp-slider__rail">
-        {tallest > 0 ? <div className="srp-slider__bars" aria-hidden="true">
-          {counts.map((c, i) => (
-            <span key={i} className={cn('srp-slider__bar', i / counts.length * 100 < hi && (i + 1) / counts.length * 100 > lo && 'srp-slider__bar--in', !c && 'srp-slider__bar--none')} style={{ blockSize: (c / tallest) * 100 + '%' }} />
-          ))}
-        </div> : null}
         <div className="srp-slider__fill" style={{ insetInlineStart: reach(vertical ? 100 - hi : lo, (vertical ? hi : lo) === fromOrigin), insetInlineEnd: reach(vertical ? lo : 100 - hi, (vertical ? lo : hi) === fromOrigin) }} />
         {marks.map((m, i) => (
           <span key={i} className="srp-slider__mark" style={{ insetInlineStart: place(pct(m.value)) + '%' }} aria-hidden="true">
@@ -385,7 +362,7 @@ function SliderRender({ ref, ...props }: SliderProps & React.RefAttributes<HTMLD
             <input ref={(n) => { thumbs.current[i] = n; if (!isRange) nameRef(n); }} className="srp-slider__range" type="range"
               value={v} min={isRange && i === 1 ? vals[0] : min} max={isRange && i === 0 ? vals[1] : max} step={step}
               name={props.name} form={props.form} disabled={disabled}
-              aria-valuetext={props.formatValue || props.formatOptions ? text(v) : undefined} aria-orientation={vertical ? 'vertical' : 'horizontal'} aria-readonly={readOnly || undefined} aria-invalid={invalid || undefined}
+              aria-valuetext={props.formatValue ? text(v) : undefined} aria-orientation={vertical ? 'vertical' : 'horizontal'} aria-readonly={readOnly || undefined} aria-invalid={invalid || undefined}
               // The error goes where aria-invalid is: on the root <div> it pointed nowhere a screen reader looks (L8E87).
               aria-errormessage={invalid ? props['aria-errormessage'] : undefined}
               aria-label={isRange ? names[i] : props['aria-label']} aria-labelledby={isRange ? undefined : labelledBy}
@@ -396,8 +373,7 @@ function SliderRender({ ref, ...props }: SliderProps & React.RefAttributes<HTMLD
         ))}
         </div>
       </div>
-      {isRange && below ? fields[0] : null}
-      {fields[vals.length - 1]}
+      {props.inputs ? field(vals.length - 1) : null}
     </div>
   );
 }

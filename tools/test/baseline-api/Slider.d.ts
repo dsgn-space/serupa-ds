@@ -23,7 +23,6 @@ interface SliderProps<V extends SliderValue = SliderValue> extends Omit<React.HT
     size?: "lg" | "md" | "sm" | undefined;
     disabled?: boolean | undefined;
     formatValue?: ((value: number) => string) | undefined;
-    formatOptions?: Intl.NumberFormatOptions | undefined;
     thumbLabels?: [
         string,
         string
@@ -35,8 +34,7 @@ interface SliderProps<V extends SliderValue = SliderValue> extends Omit<React.HT
     required?: boolean | undefined;
     marks?: boolean | SliderMark[] | undefined;
     showValue?: boolean | undefined;
-    inputs?: "below" | boolean | undefined;
-    histogram?: number[] | undefined;
+    inputs?: boolean | undefined;
     origin?: number | undefined;
     orientation?: "horizontal" | "vertical" | undefined;
 }

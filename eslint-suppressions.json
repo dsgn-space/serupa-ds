@@ -176,6 +176,11 @@
       "count": 1
     }
   },
+  "src/components/Slider/Slider.tsx": {
+    "react-hooks/refs": {
+      "count": 2
+    }
+  },
   "src/components/Splitter/Splitter.tsx": {
     "jsx-a11y-x/no-noninteractive-element-interactions": {
       "count": 1
