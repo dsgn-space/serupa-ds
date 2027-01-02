@@ -1,5 +1,5 @@
 import * as React from 'react';
-import { afterEach, describe, expect, test } from 'vitest';
+import { afterEach, describe, expect, test, vi } from 'vitest';
 import { render } from 'vitest-browser-react';
 import { userEvent } from 'vitest/browser';
 import { THEMES, color, contrast, css, press, withMoreContrast, disabledLook, plain } from '../../../tools/test/vitest/helpers';
@@ -10,7 +10,7 @@ import { IconButton } from '../IconButton/IconButton';
 import { page } from 'vitest/browser';
 import { SerupaProvider } from '../../internal/provider';
 import { idLabels } from '../../internal/labels';
-import { List, ListItem, ListLoadingItems, ListSelectAll } from './List';
+import { List, ListItem, ListLoadingItems, ListSection, ListSelectAll } from './List';
 
 const el = (id: string) => document.getElementById(id) as HTMLElement;
 const q = <T extends HTMLElement = HTMLElement>(sel: string) => document.querySelector(sel) as T;
@@ -517,5 +517,52 @@ describe('List with selectionMode: the roles are ones its elements allow (docs s
     const r = await axe.run(screen.container, { runOnly: ['aria-allowed-role', 'aria-required-children', 'aria-required-parent', 'list', 'listitem'] });
     expect(r.violations.map((v) => `${v.id}: ${v.nodes.map((n) => n.target.join(' ')).join(', ')}`)).toEqual([]);
     expect(screen.getByRole('grid', { name: 'Files' }).getByRole('row').elements().length).toBe(2);
+  });
+});
+
+describe('ListSection, detail and indicator', () => {
+  test('detail is part of the link, read with the title and pressed with it; each indicator draws its own hidden mark', async () => {
+    await render(<List aria-label="Settings">
+      <ListItem title="Language" detail="English" indicator="choose" href="#lang" />
+      <ListItem title="Profile" indicator="next" href="#profile" />
+      <ListItem title="Help" indicator="external" href="#help" />
+      <ListItem title="About" detail="" href="#about" />
+    </List>);
+    await expect.element(page.getByRole('link', { name: 'Language English' })).toBeVisible();
+    await userEvent.click(page.getByText('English'));
+    expect(location.hash).toBe('#lang');
+    const marks = [...document.querySelectorAll('.srp-list__indicator')];
+    expect([marks.length, new Set(marks.map((m) => m.innerHTML)).size, marks.every((m) => m.getAttribute('aria-hidden') === 'true')]).toEqual([3, 3, true]);
+    expect(document.querySelectorAll('.srp-list__detail').length).toBe(1);
+  });
+
+  test('a section: a header with its total, over a list named by its title; ref, className and props reach the <li>', async () => {
+    const ref = React.createRef<HTMLLIElement>();
+    await render(<List aria-label="Transactions"><ListSection ref={ref} className="extra" data-x="y" title="October" detail="$12" headingLevel={3}><ListItem title="Metro" /><ListItem title="Mokafe" /></ListSection><ListSection title="September"><ListItem title="Heytea" /></ListSection></List>);
+    expect([ref.current!.tagName, ref.current!.className, ref.current!.dataset.x]).toEqual(['LI', 'srp-list__section extra', 'y']);
+    const rows = page.getByRole('list', { name: 'October', exact: true });
+    expect(rows.element().children.length).toBe(2);
+    await expect.element(page.getByRole('heading', { name: 'October', level: 3 })).toBeVisible();
+    await expect.element(page.getByText('$12')).toBeVisible();
+    expect(page.getByRole('heading', { name: 'September' }).elements().length).toBe(0);
+    expect(css(rows.element().children[1]!).borderTopWidth).toBe('1px');
+  });
+
+  test('variant card: the frame goes round each section\'s rows, not the whole list', async () => {
+    await render(<List id="framed" variant="card"><ListSection title="A"><ListItem title="1" /></ListSection><ListSection title="B"><ListItem title="2" /></ListSection></List>);
+    const list = document.getElementById('framed')!;
+    expect([css(list).borderTopWidth, ...[...list.querySelectorAll('.srp-list__rows')].map((r) => css(r).borderTopWidth)]).toEqual(['0px', '1px', '1px']);
+  });
+
+  test('selectable: rowgroups named by their titles, and the arrows, Shift runs and Ctrl+A go through every section', async () => {
+    const changed = vi.fn();
+    await render(<List aria-label="Files" selectionMode="multiple" onSelectedChange={changed}><ListSection title="New"><ListItem value="a" title="a" /><ListItem value="b" title="b" /></ListSection><ListSection title="Old"><ListItem value="c" title="c" /></ListSection></List>);
+    await expect.element(page.getByRole('rowgroup', { name: 'Old' })).toBeVisible();
+    await userEvent.click(page.getByRole('row', { name: 'b' }));
+    await userEvent.keyboard('{Shift>}{ArrowDown}{/Shift}');
+    expect(document.activeElement!.getAttribute('data-list-value')).toBe('c');
+    expect(changed.mock.calls.at(-1)).toEqual([['b', 'c']]);
+    await userEvent.keyboard('{Control>}a{/Control}');
+    expect(changed.mock.calls.at(-1)).toEqual([['a', 'b', 'c']]);
   });
 });

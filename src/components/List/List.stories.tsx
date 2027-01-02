@@ -1,6 +1,6 @@
 import * as React from 'react';
 import type { Meta, StoryObj } from '@storybook/react-vite';
-import { List, ListItem, ListLoadingItems, ListSelectAll, ListVirtualItems, type ListProps } from './List';
+import { List, ListItem, ListSection, ListLoadingItems, ListSelectAll, ListVirtualItems, type ListProps } from './List';
 import { Stack } from '../Stack/Stack';
 import { Alert } from '../Alert/Alert';
 import { Button } from '../Button/Button';
@@ -72,9 +72,46 @@ export const Settings: Story = {
   args: {
     variant: 'card', 'aria-label': 'Settings',
     children: [
-      <ListItem key="a" leading="person" title="Profile" description="Name, photo and email" onClick={() => {}} trailing="›" />,
-      <ListItem key="b" leading="notifications" title="Notifications" description="Email and push" onClick={() => {}} />,
-      <ListItem key="c" leading="lock" title="Security" description="Password and two-step sign-in" disabled href="#" />,
+      <ListItem key="a" leading="person" title="Profile" description="Name, photo and email" href="#profile" indicator="next" />,
+      <ListItem key="b" leading="language" title="Language" detail="English" indicator="choose" onClick={() => {}} />,
+      <ListItem key="c" leading="lock" title="Security" description="Password and two-step sign-in" disabled href="#" indicator="next" />,
+      <ListItem key="d" leading="help" title="Help center" href="#help" indicator="external" />,
+    ],
+  },
+};
+
+/** Rows under headers of their own, each with its total at the end. */
+export const Sections: Story = {
+  args: {
+    'aria-label': 'Transactions', divided: 'inset',
+    children: [
+      <ListSection key="oct" title="October" detail="$38.25">
+        <ListItem leading="directions_subway" title="Metro card" description="October 6" detail="$2.90" href="#a" />
+        <ListItem leading="restaurant" title="Mokafe" description="October 5" detail="$9.98" href="#b" />
+        <ListItem leading="local_parking" title="City parking" description="October 2" detail="$25.37" href="#c" />
+      </ListSection>,
+      <ListSection key="sep" title="September" detail="$12.40">
+        <ListItem leading="restaurant" title="Heytea" description="September 30" detail="$7.45" href="#d" />
+        <ListItem leading="directions_subway" title="Metro card" description="September 29" detail="$4.95" href="#e" />
+      </ListSection>,
+    ],
+  },
+};
+
+/** In a card List each section gets the frame, with its header above it. */
+export const SectionsInCards: Story = {
+  name: 'Sections, in cards',
+  args: {
+    variant: 'card', divided: 'inset', 'aria-label': 'Settings',
+    children: [
+      <ListSection key="you" title="Account">
+        <ListItem leading="person" title="Profile" href="#profile" indicator="next" />
+        <ListItem leading="lock" title="Security" href="#security" indicator="next" />
+      </ListSection>,
+      <ListSection key="app" title="App">
+        <ListItem leading="language" title="Language" detail="English" indicator="choose" onClick={() => {}} />
+        <ListItem leading="dark_mode" title="Appearance" detail="Same as device" indicator="choose" onClick={() => {}} />
+      </ListSection>,
     ],
   },
 };

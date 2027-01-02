@@ -101,6 +101,26 @@
             "cssVar": "--list-text-disabled"
           }
         }
+      },
+      "header-color": {
+        "$type": "color",
+        "$value": "{color.fg-secondary}",
+        "$description": "A ListSection's header: its title and the total at its end.",
+        "$extensions": {
+          "com.serupa": {
+            "cssVar": "--list-header-color"
+          }
+        }
+      },
+      "mark-color": {
+        "$type": "color",
+        "$value": "{color.fg-tertiary}",
+        "$description": "The mark at a row's end (indicator), a step lighter than the value beside it.",
+        "$extensions": {
+          "com.serupa": {
+            "cssVar": "--list-mark-color"
+          }
+        }
       }
     },
     "typography": {
@@ -183,6 +203,16 @@
         "$extensions": {
           "com.serupa": {
             "cssVar": "--list-virtual-height"
+          }
+        }
+      },
+      "section-gap": {
+        "$type": "dimension",
+        "$value": "{spacing.spacing-6}",
+        "$description": "Space between two ListSections (24px).",
+        "$extensions": {
+          "com.serupa": {
+            "cssVar": "--list-section-gap"
           }
         }
       }

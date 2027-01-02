@@ -44,11 +44,16 @@ Drawn from the `Settings` story.
 2. **Leading** (`.srp-list__leading`): an optional icon, avatar or image before the text.
 3. **Title** (`.srp-list__title`): the row's main line.
 4. **Description** (`.srp-list__description`): a second line with more detail.
-5. **Trailing** (`.srp-list__trailing`): an optional value, badge, switch or action at the end.
+5. **Detail** (`.srp-list__detail`): an optional short value, such as what a setting is now, inside the link or button.
+6. **Mark** (`.srp-list__indicator`): what a press does (`indicator`).
+7. **Trailing** (`.srp-list__trailing`): an optional badge, switch or action at the end, outside the link or button.
 
 ## How to use
 
 - Put actions in `trailing`, never inside the row's link or button, and name them for their row ("More for Ada Lovelace").
+- Show what a row is set to, or its amount, in `detail` ("English", "$9.98"). It's part of the link or button, so a screen reader says it with the title.
+- Say what a press does with `indicator`: `next` (›) goes a level deeper, `choose` (up and down arrows) picks a value right here, `external` (an arrow to the corner) leaves for another app or site. Leave it out when every row does the same, such as a list of files.
+- Group rows that share a month, a team or a kind of setting in a `ListSection`, with their total or count in its `detail`. With `variant="card"` each section gets its own frame. Skip the sections when there are fewer than about six rows.
 - Use `as="ol"` when the order matters.
 - Use `divided="inset"` when every row leads with an avatar or icon: the lines start at the text, so the pictures read as one column.
 - Use `variant="card"` for a list that stands on its own; inside a Card or a panel that already has a frame, keep it `plain`.
@@ -73,6 +78,8 @@ Drawn from the `Settings` story.
 - It's a real list, so screen readers say how many rows there are, Safari's VoiceOver included (`role="list"` keeps the role it would drop from a list without bullets). Name it with `aria-label` when there's no heading over it.
 - A whole row is one link or button, named by its title and description; trailing actions are separate controls, so give them names that say which row they're for ("More for Ada Lovelace").
 - An Avatar beside a written name repeats it, so give it `alt=""`, as in the example above. Otherwise every row reads the name twice ("Ada Lovelace Ada Lovelace ada@example.com"). An icon beside a title that says the same is decorative too.
+- A `ListSection`'s rows are a list of their own, named by its title, so a screen reader says "October, list, 3 items". Give it a `headingLevel` when people should reach it by heading. Arrow keys, Shift runs and Ctrl or Cmd+A in a selectable List go through every section (each a `rowgroup`).
+- The mark of `indicator` is hidden from screen readers: a link and a button already say what they are. Say in the title or the `linkProps` name when a link opens a new tab.
 - Selected rows have `aria-current` or `aria-pressed`, not only a background, and a 2px `fg` bar at their start with more contrast.
 - Titles and descriptions keep 4.5:1 on plain and shaded rows, and the selected bar 3:1, in every theme (`List.test.tsx`).
 - **Keyboard:** an item with `href` or `onClick` has one Tab stop, its main area, where Enter (Space too for a button) acts. A disabled one is skipped. Controls in `trailing` are Tab stops of their own. Plain items add none.
@@ -117,6 +124,8 @@ It leaves out `checked`, `defaultChecked`, `icon`, `indeterminate`, `invalid`, `
 | `title` | node | required | The main line |
 | `description` | node | none | A second, muted line |
 | `leading` | an icon name or node | none | Before the text: a 20px muted icon, an Avatar, an image |
+| `detail` | node | none | A short value at the end, inside the link or button: what a setting is now, an amount |
+| `indicator` | `'next'` \| `'choose'` \| `'external'` | none | A mark at the row's end for what a press does: goes deeper, picks a value here, leaves the app |
 | `trailing` | node | none | After the text, outside any link or button |
 | `href` | string | none | Makes the main area a link |
 | `onClick` | function | none | Makes the main area a button (without `href`) |
@@ -125,6 +134,19 @@ It leaves out `checked`, `defaultChecked`, `icon`, `indeterminate`, `invalid`, `
 | `selected` | boolean | `false` | Shaded (with a bar at its start when more contrast is asked for); `aria-current="true"` on a link (an `aria-current` in `linkProps`, such as `"page"` for the current page of a nav list, wins), `aria-pressed` on a button |
 | `disabled` | boolean | `false` | Draws a link or button row in `fg-tertiary` and stops it; with `selectionMode`, it can't be picked |
 | `value` | string | | With `selectionMode`: what `onSelectedChange` reports for this row |
+
+`className`, `ref` and everything else go to the `<li>`.
+
+### ListSection
+
+Rows of a List under a header of their own. Not with `ListVirtualItems`.
+
+| Prop | Type | Default | What it does |
+| --- | --- | --- | --- |
+| `title` | node | required | What its rows share. It names them |
+| `detail` | node | none | At the header's end: the rows' total or count |
+| `headingLevel` | 2 to 6 | none | Makes the title a heading |
+| `children` | ListItems | | Its rows |
 
 `className`, `ref` and everything else go to the `<li>`.
 
@@ -183,6 +205,8 @@ Each is an optional override: set it on the page, a container or one list. The l
 | `--list-indicator-selected` | `fg` | The bar at the start of a selected item. Drawn only with more contrast: by default it has no width (`highlight-indicator-width`), and the fill alone marks the item. |
 | `--list-focus-ring` | `fg-accent` | The keyboard focus ring. |
 | `--list-text-disabled` | `fg-tertiary` | Disabled: the text, icon or mark, in place of fading it (3:1 or more on its background, more with more contrast). |
+| `--list-header-color` | `fg-secondary` | A ListSection's header: its title and the total at its end. |
+| `--list-mark-color` | `fg-tertiary` | The mark at a row's end (indicator), a step lighter than the value beside it. |
 
 **Type**
 
@@ -201,6 +225,7 @@ Each is an optional override: set it on the page, a container or one list. The l
 | `--list-padding-y` | `space-row` | An item's top and bottom padding: 12px, 6px in the compact density. |
 | `--list-gap` | `spacing-3` | Space between the leading element, the text and the trailing element (12px). |
 | `--list-virtual-height` | `spacing-96` | With ListVirtualItems inside: the most the list grows to before it scrolls inside (384px). |
+| `--list-section-gap` | `spacing-6` | Space between two ListSections (24px). |
 
 **Border**
 

@@ -3,7 +3,8 @@ import * as React from 'react';
 import { useControllable } from '../../internal/controllable';
 import { cn, oneOf, omit, useIsoLayoutEffect, useMergedRef, hasContent } from '../../internal/cn';
 import { config } from '../../internal/config';
-import type { IconSource } from '../Icon/Icon';
+import * as icons from '../../material/builtin';
+import { Icon, type IconSource } from '../Icon/Icon';
 import { asIcon } from '../Icon/asIcon';
 import { named } from '../../internal/component';
 import { SkeletonArt, useSkeletonShown } from '../../internal/skeletonArt';
@@ -44,7 +45,8 @@ export interface ListProps extends React.HTMLAttributes<HTMLUListElement> {
 
 interface Pick { mode: 'single' | 'multiple'; has: (value: string) => boolean }
 const PickContext = /* @__PURE__ */ React.createContext<Pick | null>(null);
-const ROWS = ':scope > [data-list-value]';
+const LinesContext = /* @__PURE__ */ React.createContext('');   // the List's own lines between rows, which a ListSection's rows draw too
+const ROWS = '[data-list-value]', LIST = '[data-component="list"]';
 const INSIDE = 'a[href], button, input, select, textarea, [tabindex]';
 const val = (r: HTMLElement) => r.dataset.listValue as string;
 const usable = (r: HTMLElement) => r.getAttribute('aria-disabled') !== 'true';
@@ -59,6 +61,12 @@ export interface ListItemOwnProps extends Omit<React.LiHTMLAttributes<HTMLLIElem
   leading?: IconSource | undefined;
   /** After the text: meta (a date, a Badge) or actions (an IconButton, a Menu). Stays outside the link or button. */
   trailing?: React.ReactNode | undefined;
+  /** A short value at the end, inside the link or button: what a setting is now ("English"), an amount. It's read with
+   *  the title, and a press on it is a press on the row. Actions and Badges go in trailing. */
+  detail?: React.ReactNode | undefined;
+  /** What a press does, as a mark at the row's end: 'next' (›) goes a level deeper, 'choose' (up and down arrows) picks
+   *  a value right here, 'external' (an arrow to the corner) leaves for another app or site. Default: no mark. */
+  indicator?: 'next' | 'choose' | 'external' | undefined;
   /** Makes the item's main area a link. */
   href?: string | undefined;
   /** Makes the item's main area a button (when there's no href). */
@@ -89,7 +97,9 @@ function ListRender({ ref, ...props }: ListProps & React.RefAttributes<HTMLUList
   const merged = useMergedRef(ref, (n: HTMLUListElement | null) => { ul.current = n; });
   const focused = React.useRef<string | null>(null);   // the row that holds the Tab stop
   const anchor = React.useRef<string | null>(null);    // where a Shift run starts
-  const rows = () => (ul.current ? Array.from(ul.current.querySelectorAll<HTMLElement>(ROWS)) : []);
+  // Its own rows, in a ListSection or not, but none of a list inside a row.
+  const mine = (r: Element) => r.closest(LIST) === ul.current;
+  const rows = () => (ul.current ? Array.from(ul.current.querySelectorAll<HTMLElement>(ROWS)).filter(mine) : []);
   // One Tab stop: the focused row (the first until the reader moves), and nothing inside a row in the Tab order;
   // the arrow keys reach a row's checkbox, link and actions.
   const rove = () => {
@@ -125,7 +135,7 @@ function ListRender({ ref, ...props }: ListProps & React.RefAttributes<HTMLUList
   };
   const onKeyDown = (e: React.KeyboardEvent<HTMLUListElement>) => {
     const t = e.target as HTMLElement, row = t.closest<HTMLElement>('[data-list-value]');
-    if (!row || e.defaultPrevented || row.parentElement !== ul.current || (modified(e) && e.key.indexOf('Arrow') === 0)) return;
+    if (!row || e.defaultPrevented || !mine(row) || (modified(e) && e.key.indexOf('Arrow') === 0)) return;
     const all = rows(), i = all.indexOf(row), onRow = t === row;
     const inside = Array.from(row.querySelectorAll<HTMLElement>(INSIDE)).filter((c) => !(c as HTMLButtonElement).disabled);
     const rtl = isRtl(row);
@@ -154,14 +164,14 @@ function ListRender({ ref, ...props }: ListProps & React.RefAttributes<HTMLUList
   // A press on the row picks it, but not one on its link, button or actions: only the checkbox itself among the controls.
   const onClick = (e: React.MouseEvent<HTMLUListElement>) => {
     const t = e.target as HTMLElement, row = t.closest<HTMLElement>('[data-list-value]');
-    if (!row || row.parentElement !== ul.current) return;
+    if (!row || !mine(row)) return;
     const control = t.closest('a, button, input, select, textarea, label, [role="button"], [role="menuitem"]');
     if (control && !(control.matches('input') && control.closest('.srp-list__select'))) return;
     pick(row, e.shiftKey);
   };
   const onFocus = (e: React.FocusEvent<HTMLUListElement>) => {
     const row = (e.target as HTMLElement).closest<HTMLElement>('[data-list-value]');
-    if (row && row.parentElement === ul.current) { focused.current = val(row); rove(); }
+    if (row && mine(row)) { focused.current = val(row); rove(); }
   };
 
   const theirs = { key: rest.onKeyDown, click: rest.onClick, focus: rest.onFocus };
@@ -169,6 +179,7 @@ function ListRender({ ref, ...props }: ListProps & React.RefAttributes<HTMLUList
   // role="list": Safari drops list semantics from a <ul>/<ol> styled list-style: none, so VoiceOver stops saying "list, 6 items" (FU1).
   // With selectionMode it's a grid of rows, which a <ul> and its <li>s may not be: <div>s then.
   const Tag = (mode ? 'div' : props.as === 'ol' ? 'ol' : 'ul') as 'ul';   // typed as the <ul> its props are for
+  const lines = props.divided === 'inset' ? 'srp-list--inset' : props.divided !== false ? 'srp-list--divided' : '';
   const attrs = {
     ...rest,
     'data-component': 'list', role: rest.role ?? (mode ? 'grid' : 'list'), 'aria-busy': rest['aria-busy'] ?? (props.loading || undefined),
@@ -176,9 +187,9 @@ function ListRender({ ref, ...props }: ListProps & React.RefAttributes<HTMLUList
     onKeyDown: mode ? (e: React.KeyboardEvent<HTMLUListElement>) => { if (theirs.key) theirs.key(e); if (!e.defaultPrevented) onKeyDown(e); } : theirs.key,
     onClick: mode ? (e: React.MouseEvent<HTMLUListElement>) => { if (theirs.click) theirs.click(e); onClick(e); } : theirs.click,
     onFocus: mode ? (e: React.FocusEvent<HTMLUListElement>) => { if (theirs.focus) theirs.focus(e); onFocus(e); } : theirs.focus,
-    className: cn('srp-list', variant === 'card' && 'srp-list--card', props.divided === 'inset' ? 'srp-list--inset' : props.divided !== false && 'srp-list--divided', mode && 'srp-list--selectable', props.className),
+    className: cn('srp-list', variant === 'card' && 'srp-list--card', lines, mode && 'srp-list--selectable', props.className),
   };
-  return <PickContext.Provider value={ctx}><Tag {...attrs} ref={merged} /></PickContext.Provider>;
+  return <PickContext.Provider value={ctx}><LinesContext.Provider value={lines}><Tag {...attrs} ref={merged} /></LinesContext.Provider></PickContext.Provider>;
 }
 
 /* List: rows of related things (people, files, settings), each a title with an optional description, leading
@@ -187,20 +198,25 @@ function ListRender({ ref, ...props }: ListProps & React.RefAttributes<HTMLUList
 /** Rows of related things: title, description, leading avatar or icon, trailing meta or actions; rows can be links. */
 export const List = /* @__PURE__ */ named('List', ListRender);
 
+const MARKS = { next: icons.ChevronRight, choose: icons.UnfoldMore, external: icons.ArrowOutward };
+
 function ListItemBaseRender({ ref, ...props }: ListItemProps<React.ElementType> & React.RefAttributes<HTMLLIElement>) {
-  const rest = omit(props, { title: 1, description: 1, leading: 1, trailing: 1, href: 1, onClick: 1, as: 1, linkProps: 1, selected: 1, disabled: 1, className: 1, value: 1 });
+  const rest = omit(props, { title: 1, description: 1, leading: 1, trailing: 1, detail: 1, indicator: 1, href: 1, onClick: 1, as: 1, linkProps: 1, selected: 1, disabled: 1, className: 1, value: 1 });
   const pick = React.useContext(PickContext);
   const titleId = React.useId();
   if (process.env.NODE_ENV !== 'production' && pick && props.value == null) warnOnce('list-value', 'ListItem: in a List with selectionMode, give each ListItem a value, which onSelectedChange reports.');
   const value = props.value != null ? props.value : titleId;
   const on = pick ? pick.has(value) : false;
   const lead = asIcon(props.leading as React.ReactNode);
+  const mark = props.indicator && Object.hasOwn(MARKS, props.indicator) ? MARKS[props.indicator] : null;
   const body = <>
     {lead != null && lead !== false ? <span className={cn('srp-list__leading', typeof props.leading === 'string' && 'srp-list__leading--icon')}>{lead}</span> : null}
     <span className="srp-list__text">
       <span className="srp-list__title" id={pick ? titleId : undefined}>{props.title}</span>
       {hasContent(props.description) ? <span className="srp-list__description">{props.description}</span> : null}
     </span>
+    {hasContent(props.detail) ? <>{' '}<span className="srp-list__detail">{props.detail}</span></> : null}
+    {mark ? <Icon icon={mark} className="srp-list__indicator" /> : null}
   </>;
   const lp: Record<string, unknown> = Object.assign({}, props.linkProps);
   let main: React.ReactNode;
@@ -245,6 +261,40 @@ export const ListItem = ListItemBase as {
   <C extends React.ElementType = 'a'>(props: ListItemProps<C> & React.RefAttributes<HTMLLIElement>): React.ReactElement | null;
   displayName?: string | undefined;
 };
+
+export interface ListSectionProps extends Omit<React.LiHTMLAttributes<HTMLLIElement>, 'title' | 'value'> {
+  /** What its rows share: a month, a team, a kind of setting. It names them. */
+  title: React.ReactNode;
+  /** At the header's end: the rows' total or count ("$103.45"). */
+  detail?: React.ReactNode | undefined;
+  /** Makes the title a heading, so people can jump to it by heading. Default: plain text. */
+  headingLevel?: 2 | 3 | 4 | 5 | 6 | undefined;
+  /** ListItems. */
+  children?: React.ReactNode | undefined;
+}
+
+function ListSectionRender({ ref, ...props }: ListSectionProps & React.RefAttributes<HTMLLIElement>) {
+  const rest = omit(props, { title: 1, detail: 1, headingLevel: 1, className: 1, children: 1 });
+  const pick = React.useContext(PickContext), lines = React.useContext(LinesContext);
+  const titleId = React.useId();
+  const Title = (props.headingLevel && [2, 3, 4, 5, 6].includes(props.headingLevel) ? 'h' + props.headingLevel : 'span') as 'span';
+  const Li = (pick ? 'div' : 'li') as 'li', Rows = (pick ? 'div' : 'ul') as 'ul';   // in a selectable List's grid: a rowgroup
+  return (
+    <Li {...rest} ref={ref} className={cn('srp-list__section', props.className)}>
+      <div className="srp-list__header">
+        <Title className="srp-list__heading" id={titleId}>{props.title}</Title>
+        {hasContent(props.detail) ? <>{' '}<span className="srp-list__total">{props.detail}</span></> : null}
+      </div>
+      <Rows role={pick ? 'rowgroup' : 'list'} aria-labelledby={titleId} className={cn('srp-list__rows', lines, pick && 'srp-list--selectable')}>{props.children}</Rows>
+    </Li>
+  );
+}
+
+/* ListSection: rows of a List under a header of their own: what they share, and their total at its end. The rows are a
+   list named by the header, inside the List's own row (a rowgroup in a selectable List, whose arrow keys, runs and
+   Ctrl+A go on through every section). With variant="card" each section gets the frame, and the header sits above it. */
+/** Rows of a List under a header: a title and, at its end, their total or count. */
+export const ListSection = /* @__PURE__ */ named('ListSection', ListSectionRender);
 
 export interface ListLoadingItemsProps {
   /** How many placeholder rows: about as many as will load, up to a screenful. Default: 3. */
