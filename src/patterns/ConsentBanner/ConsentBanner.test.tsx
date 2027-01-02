@@ -48,7 +48,7 @@ describe('Patterns/Consent banner', () => {
     const stops: string[] = [];
     for (let i = 0; i < 6; i++) { await userEvent.tab(); stops.push(active().textContent || ''); }
     expect(stops.slice(1, 4)).toEqual(['Accept analytics cookies', 'Reject analytics cookies', 'Choose your cookies']);
-    expect(stops[4]).toBe('Acme');   // the page's header, next after the banner
+    expect(stops[4]).toBe('Shop the range');   // the page, next after the banner
   });
 
   test('an answer is kept, said in the banner with focus on it, and "Hide this message" moves focus to main', async () => {

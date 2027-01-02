@@ -13,7 +13,7 @@ import type { StayPlace } from './stayRates';
 /** A titled part of the page. */
 function Part({ title, children, ...rest }: { title: string; id?: string; children: React.ReactNode }) {
   const id = React.useId();
-  return <section aria-labelledby={id} className="flex scroll-mt-8 flex-col gap-6" {...rest}><Heading level={2} size="lg" id={id}>{title}</Heading>{children}</section>;
+  return <section aria-labelledby={id} className="flex scroll-mt-8 flex-col gap-4" {...rest}><Heading level={2} size="lg" id={id}>{title}</Heading>{children}</section>;
 }
 
 /** The reasons to pick it, the bedrooms, and what's there. */

@@ -1,6 +1,6 @@
 'use client';
 import * as React from 'react';
-import { BeachAccess, ContentCopy, Delete, Group, Home, ReceiptLong, Schedule } from '../../material/icons';
+import { ContentCopy, Delete } from '../../material/icons';
 import { Alert } from '../../components/Alert/Alert';
 import { Button } from '../../components/Button/Button';
 import { Field } from '../../components/Field/Field';
@@ -14,6 +14,7 @@ import { formatNumber } from '../../components/FormattedNumber/formatNumber';
 import { useLocale } from '../../internal/provider';
 import { formatDate } from '../../components/FormattedDate/FormattedDate';
 import { announce } from '../../internal/announce';
+import { PageLayout } from '../../blocks/PageLayout/PageLayout';
 import { EmptyLoadFailed } from '../../blocks/EmptyStates/EmptyStates';
 import { Skeleton } from '../../components/Skeleton/Skeleton';
 import { Card } from '../../components/Card/Card';
@@ -22,8 +23,6 @@ import { OfflineBanner } from '../../components/OfflineBanner/OfflineBanner';
 import { IconButton } from '../../components/IconButton/IconButton';
 import { IconTile } from '../../components/IconTile/IconTile';
 import { Progress } from '../../components/Progress/Progress';
-import { Stack } from '../../components/Stack/Stack';
-import { Workspace, type WorkspaceGroup } from '../../blocks/Workspace/Workspace';
 
 /* Timesheet: a week's hours by project and day, the totals as you type, and sending it for approval. For an app to
    copy. What it carries (WCAG 2.2):
@@ -95,15 +94,6 @@ export function weekProblems(week: Week, dayNames: string[]): Record<string, str
   return out;
 }
 
-// The places in this app. Yours go here.
-const PLACES: WorkspaceGroup[] = [{ links: [
-  { label: 'Home', href: '#home', icon: Home },
-  { label: 'Time off', href: '#time-off', icon: BeachAccess },
-  { label: 'Timesheets', href: '#timesheets', icon: Schedule },
-  { label: 'Expenses', href: '#expenses', icon: ReceiptLong },
-  { label: 'Approvals', href: '#approvals', icon: 'task_alt' },
-  { label: 'Your team', href: '#team', icon: Group },
-] }];
 
 /** The timesheet page: the app’s frame, then main with the h1, the week's table and Send, or the answer. */
 export function Timesheet({ weekStart = '2026-02-09', projects = demoProjects, defaultHours = demoHours, lastWeek = demoLast,
@@ -179,25 +169,24 @@ export function Timesheet({ weekStart = '2026-02-09', projects = demoProjects, d
   const range = formatDate(weekStart, locale, { to: lastDay, dateStyle: 'long' }).replace(/[\u2009\u202f]/g, ' ');
 
   return (
-    <Workspace current="Timesheets" product="Acme People" nav={PLACES} busy={loading && !loadFailed}>
-        <Stack gap={0}>
-          <OfflineBanner online={online} placement="inline" className="mb-6">Your hours stay here. Sending the timesheet needs a connection.</OfflineBanner>
-          <PageHeader breadcrumb={[{ label: 'Timesheets', href: '#timesheets' }, { label: range }]} title={`Week of ${range}`}
+    <PageLayout product="Acme People" busy={loading && !loadFailed}>
+          <OfflineBanner online={online} placement="inline">Your hours stay here. Sending the timesheet needs a connection.</OfflineBanner>
+          <PageHeader title={`Week of ${range}`}
             secondary={[
               { label: 'Previous week', icon: 'chevron_left', href: weekHref(-7) },
               { label: 'Next week', icon: 'chevron_right', href: weekHref(7) },
             ]} />
-          {loadFailed ? <div className="pt-6"><EmptyLoadFailed title="Couldn’t load your timesheet" onRetry={onRetry} headingLevel={2} /></div>
-            : loading ? <Card className="mt-6"><Skeleton shape="text" lines={6} label="Loading your timesheet" /></Card> : (<>
+          {loadFailed ? <EmptyLoadFailed title="Couldn’t load your timesheet" onRetry={onRetry} headingLevel={2} />
+            : loading ? <Card><Skeleton shape="text" lines={6} label="Loading your timesheet" /></Card> : (<>
           {sent ? (
-            <section aria-labelledby="ts-sent" className="flex flex-col items-start gap-3 pt-6">
+            <section aria-labelledby="ts-sent" className="flex flex-col items-start gap-4">
               <IconTile icon="check_circle" tone="success" size="lg" />
               <h2 id="ts-sent" ref={answer} tabIndex={-1} className="m-0 text-2xl font-semibold outline-none">Sent to {approver} for approval</h2>
               <p className="m-0">{hoursWords(weekTotals(sent).week)} on {`${num(Object.keys(sent).length)} ${Object.keys(sent).length === 1 ? 'project' : 'projects'}`}. We’ll email you once it’s approved, or if anything needs a change.</p>
               <Link href="#timesheets">Back to your timesheets</Link>
             </section>
           ) : (
-            <form onSubmit={send} noValidate aria-label="Timesheet" className="flex flex-col gap-4 pt-6">
+            <form onSubmit={send} noValidate aria-label="Timesheet" className="flex flex-col gap-4">
               <ErrorSummary key={tries} errors={errors} />
               <div className="flex flex-col gap-3">
                 <p className="m-0 font-medium" id="ts-total">
@@ -257,7 +246,6 @@ export function Timesheet({ weekStart = '2026-02-09', projects = demoProjects, d
             </form>
           )}
           </>)}
-        </Stack>
-    </Workspace>
+    </PageLayout>
   );
 }

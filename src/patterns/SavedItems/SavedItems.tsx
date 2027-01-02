@@ -1,7 +1,6 @@
 'use client';
 import * as React from 'react';
 import { Delete, Favorite } from '../../material/icons';
-import { SkipLink } from '../../components/SkipLink/SkipLink';
 import { Button } from '../../components/Button/Button';
 import { Badge } from '../../components/Badge/Badge';
 import { Card, CardHeader } from '../../components/Card/Card';
@@ -13,14 +12,12 @@ import { EmptyState } from '../../components/EmptyState/EmptyState';
 import { Toaster, toast } from '../../components/Toast/Toast';
 import { formatNumber } from '../../components/FormattedNumber/formatNumber';
 import { useLocale } from '../../internal/provider';
+import { PageLayout } from '../../blocks/PageLayout/PageLayout';
 import { EmptyLoadFailed } from '../../blocks/EmptyStates/EmptyStates';
 import { Skeleton } from '../../components/Skeleton/Skeleton';
 import { PageHeader } from '../../blocks/PageHeader/PageHeader';
 import { OfflineBanner } from '../../components/OfflineBanner/OfflineBanner';
-import { SiteHeader } from '../../blocks/SiteHeader/SiteHeader';
-import { Container } from '../../components/Container/Container';
 import { IconButton } from '../../components/IconButton/IconButton';
-import { Stack } from '../../components/Stack/Stack';
 import { BEANIE, LINEN, POUR_OVER, TOTE } from './savedItemsPictures';
 
 /* Saved items: things kept for later, with what changed since (a lower price, few left, sold out), and a way to move
@@ -150,16 +147,12 @@ export function SavedItems({ items = demo, currency = 'USD', onMoveToCart, onRem
   };
 
   return (
-    <div className="min-h-screen bg-bg text-fg">
-      <SkipLink />
-      <SiteHeader cart={2} />
-      <Container as="main" size="lg" className="py-8 outline-none" id="main" aria-busy={loading && !loadFailed ? true : undefined}>
-        <Stack gap={0}>
-          <OfflineBanner online={online} placement="inline" className="mb-6">These prices are from when the page loaded. Moving items to your cart needs a connection.</OfflineBanner>
-          <PageHeader breadcrumb={[{ label: 'Account', href: '#account' }, { label: 'Saved items' }]} title="Saved items" headingRef={heading} />
-          {loadFailed ? <div className="pt-6"><EmptyLoadFailed title="Couldn’t load your saved items" onRetry={onRetry} headingLevel={2} /></div>
-            : loading ? <Card className="mt-6"><Skeleton shape="text" lines={6} label="Loading saved items" /></Card> : (<>
-          <div className="flex flex-col gap-4 pt-6">
+    <PageLayout busy={loading && !loadFailed}>
+          <OfflineBanner online={online} placement="inline">These prices are from when the page loaded. Moving items to your cart needs a connection.</OfflineBanner>
+          <PageHeader title="Saved items" headingRef={heading} />
+          {loadFailed ? <EmptyLoadFailed title="Couldn’t load your saved items" onRetry={onRetry} headingLevel={2} />
+            : loading ? <Card><Skeleton shape="text" lines={6} label="Loading saved items" /></Card> : (<>
+          <div className="flex flex-col gap-4">
             {shown.length ? <div className="flex flex-wrap items-end justify-between gap-3">
               <h2 id="saved-list" className="m-0 text-lg font-semibold">{`${formatNumber(shown.length, locale)} ${shown.length === 1 ? 'item' : 'items'}`}</h2>
               {shown.length > 1 ? (
@@ -202,9 +195,8 @@ export function SavedItems({ items = demo, currency = 'USD', onMoveToCart, onRem
             )}
           </div>
           </>)}
-        </Stack>
-      </Container>
+      
       <Toaster />
-    </div>
+    </PageLayout>
   );
 }

@@ -3,7 +3,6 @@ import * as React from 'react';
 import { Alert } from '../../components/Alert/Alert';
 import { Button } from '../../components/Button/Button';
 import { Card } from '../../components/Card/Card';
-import { Container } from '../../components/Container/Container';
 import { DescriptionItem, DescriptionList } from '../../components/DescriptionList/DescriptionList';
 import { ErrorSummary } from '../../components/ErrorSummary/ErrorSummary';
 import { Field } from '../../components/Field/Field';
@@ -16,11 +15,10 @@ import { Image } from '../../components/Image/Image';
 import { Input } from '../../components/Input/Input';
 import { OfflineBanner } from '../../components/OfflineBanner/OfflineBanner';
 import { Radio, RadioGroup } from '../../components/Radio/Radio';
-import { SkipLink } from '../../components/SkipLink/SkipLink';
 import { Stack } from '../../components/Stack/Stack';
 import { Textarea } from '../../components/Textarea/Textarea';
+import { PageLayout } from '../../blocks/PageLayout/PageLayout';
 import { FlowLayout } from '../../blocks/FlowLayout/FlowLayout';
-import { SiteHeader } from '../../blocks/SiteHeader/SiteHeader';
 import { useLocale } from '../../internal/provider';
 import { SEA_BED } from './stayCheckoutPhotos';
 
@@ -84,8 +82,6 @@ const demoStay: CheckoutStay = {
 type Problem = 'name' | 'email';
 const plural = (n: number, one: string) => `${n} ${one}${n === 1 ? '' : 's'}`;
 
-// The pages of this site. Yours go here.
-const LINKS = [{ label: 'Stays', href: '#stays' }, { label: 'Saved', href: '#saved' }, { label: 'Trips', href: '#trips' }];
 
 /** The stay and its bill beside a short form, then the booked page. */
 export function StayCheckout({ stay = demoStay, currency = 'IDR', prepaidDiscount = 10, phone = '0363 555 0142', onBook, onBack, closeHref = '#stay', changeHref = '#dates', online }: StayCheckoutProps) {
@@ -133,11 +129,7 @@ export function StayCheckout({ stay = demoStay, currency = 'IDR', prepaidDiscoun
 
   if (reference) {
     return (
-      <div className="min-h-screen bg-bg text-fg">
-        <SkipLink />
-        <SiteHeader product="Acme Stays" links={LINKS} current="Stays" search={false} />
-        <main id="main" className="outline-none">
-          <Container size="prose" className="flex flex-col gap-8 py-12">
+      <PageLayout product="Acme Stays" size="prose">
             <div className="flex flex-col gap-2">
               <Heading level={1} ref={title} tabIndex={-1} className="text-balance outline-none">Your booking is confirmed</Heading>
               <p className="m-0 text-fg-secondary">{`We sent your confirmation to ${form.email.trim()}.`}</p>
@@ -156,9 +148,7 @@ export function StayCheckout({ stay = demoStay, currency = 'IDR', prepaidDiscoun
                 <DescriptionItem term="Cancellation">{rate === 'flexible' && stay.cancelBy ? `Free until ${day(stay.cancelBy)}` : 'Non-refundable'}</DescriptionItem>
               </DescriptionList>
             </Card>
-          </Container>
-        </main>
-      </div>
+      </PageLayout>
     );
   }
   const review = stay.rating ? `${formatNumber(stay.rating.score, locale)} (${plural(stay.rating.reviews, 'review')})` : null;
@@ -167,7 +157,7 @@ export function StayCheckout({ stay = demoStay, currency = 'IDR', prepaidDiscoun
       <Stack gap={8}>
         <OfflineBanner online={online} placement="inline">Your details stay here. Booking needs a connection.</OfflineBanner>
         <Heading level={1}>Confirm and book</Heading>
-        <div className="flex flex-col gap-8 lg:flex-row-reverse lg:gap-16">
+        <div className="flex flex-col gap-8 lg:flex-row-reverse lg:gap-12">
           <div className="lg:w-5/12 lg:shrink-0">
             <Card as="section" aria-label="Your stay" className="top-8 flex flex-col gap-5 lg:sticky">
               <div className="flex items-center gap-4">
@@ -211,7 +201,7 @@ export function StayCheckout({ stay = demoStay, currency = 'IDR', prepaidDiscoun
                   <Textarea rows={3} value={form.request} onChange={(e) => edit({ request: e.target.value })} />
                 </Field>
               </section>
-              <section aria-labelledby={`${ids}-cancel`} className="flex flex-col gap-2">
+              <section aria-labelledby={`${ids}-cancel`} className="flex flex-col gap-4">
                 <Heading level={2} size="lg" id={`${ids}-cancel`}>Cancellation policy</Heading>
                 <p className="m-0">{rate === 'flexible' && cancel ? `${cancel}. After that, the hotel charges the first night.` : 'This booking is non-refundable.'}</p>
               </section>

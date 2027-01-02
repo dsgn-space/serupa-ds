@@ -1,25 +1,23 @@
 'use client';
 import * as React from 'react';
-import { AccountBalance, CreditCard, DirectionsBus, Home, LocalGroceryStore, Mail, Payments, ReceiptLong, Restaurant, Savings, Settings, ShoppingBag } from '../../material/icons';
+import { DirectionsBus, Home, LocalGroceryStore, Payments, ReceiptLong, Restaurant, ShoppingBag } from '../../material/icons';
 import type { IconData } from '../../material/types';
 import { IconTile } from '../../components/IconTile/IconTile';
 import { Badge } from '../../components/Badge/Badge';
 import { Button } from '../../components/Button/Button';
 import { Card } from '../../components/Card/Card';
-import { Field } from '../../components/Field/Field';
 import { SearchInput } from '../../components/SearchInput/SearchInput';
 import { Select } from '../../components/Select/Select';
 import { Table, TableHead, TableBody, TableRow, TableHeaderCell, TableCell } from '../../components/Table/Table';
 import { formatNumber } from '../../components/FormattedNumber/formatNumber';
 import { useLocale } from '../../internal/provider';
+import { PageLayout } from '../../blocks/PageLayout/PageLayout';
 import { EmptyLoadFailed } from '../../blocks/EmptyStates/EmptyStates';
 import { EmptyState } from '../../components/EmptyState/EmptyState';
 import { Skeleton } from '../../components/Skeleton/Skeleton';
 import { PageHeader } from '../../blocks/PageHeader/PageHeader';
 import { formatDate } from '../../components/FormattedDate/FormattedDate';
 import { OfflineBanner } from '../../components/OfflineBanner/OfflineBanner';
-import { Stack } from '../../components/Stack/Stack';
-import { Workspace, type WorkspaceGroup } from '../../blocks/Workspace/Workspace';
 
 /* Transactions: an account's money in and out by month, found by what it was or its category, with the month's
    totals first. For an app to copy. What it carries (WCAG 2.2):
@@ -70,7 +68,6 @@ const demo: Transaction[] = [
   T('t2', '2026-10-01', 'Salary, Acme Ltd', 'Income', 3420),
 ];
 
-
 /** The months that have transactions, as YYYY-MM, newest first. */
 export function monthsOf(tx: Transaction[]) {
   return [...new Set(tx.map((t) => t.date.slice(0, 7)))].sort().reverse();
@@ -89,14 +86,6 @@ export function findTx(tx: Transaction[], month: string, query: string, category
   return tx.filter((t) => t.date.startsWith(month) && (!category || t.category === category) && words.every((w) => t.description.toLocaleLowerCase().includes(w)));
 }
 
-// The places in this app. Yours go here.
-const PLACES: WorkspaceGroup[] = [{ links: [
-  { label: 'Home', href: '#home', icon: Home },
-  { label: 'Accounts', href: '#accounts', icon: AccountBalance },
-  { label: 'Payments', href: '#payments', icon: 'swap_horiz' },
-  { label: 'Cards', href: '#cards', icon: CreditCard },
-  { label: 'Savings', href: '#savings', icon: Savings },
-] }, { title: 'You', links: [{ label: 'Messages', href: '#messages', icon: Mail }, { label: 'Settings', href: '#settings', icon: Settings }] }];
 
 /** The page: the app’s frame, then main with the h1, the month and its totals, the filters, and the table. */
 export function Transactions({ transactions = demo, currency = 'USD', account = 'Everyday account', loading = false, loadFailed = false, onRetry, online }: TransactionsProps) {
@@ -122,20 +111,17 @@ export function Transactions({ transactions = demo, currency = 'USD', account = 
   const name = monthName(month);
 
   return (
-    <Workspace current="Accounts" product="Acme Bank" nav={PLACES} busy={loading && !loadFailed}>
-        <Stack gap={0}>
-          <OfflineBanner online={online} placement="inline" className="mb-6">These are the transactions loaded before you went offline. New ones show when you’re back.</OfflineBanner>
-          <PageHeader breadcrumb={[{ label: 'Accounts', href: '#accounts' }, { label: account }]} title={`${account}: transactions`} />
-          {loadFailed ? <div className="pt-6"><EmptyLoadFailed title="Couldn’t load your transactions" onRetry={onRetry} headingLevel={2} /></div>
-            : loading ? <Card className="mt-6"><Skeleton shape="text" lines={6} label="Loading transactions" /></Card>
-            : !transactions.length ? <div className="pt-6"><EmptyState icon={ReceiptLong} title="No transactions yet" headingLevel={2}
-                description="Transactions will appear here as soon as they’re processed." /></div> : (<>
-          <section aria-labelledby="tx-sums" className="flex flex-col gap-4 pt-6">
-            <div className="flex flex-wrap items-end justify-between gap-3">
+    <PageLayout product="Acme Bank" busy={loading && !loadFailed}>
+          <OfflineBanner online={online} placement="inline">These are the transactions loaded before you went offline. New ones show when you’re back.</OfflineBanner>
+          <PageHeader title={`${account}: transactions`} />
+          {loadFailed ? <EmptyLoadFailed title="Couldn’t load your transactions" onRetry={onRetry} headingLevel={2} />
+            : loading ? <Card><Skeleton shape="text" lines={6} label="Loading transactions" /></Card>
+            : !transactions.length ? <EmptyState icon={ReceiptLong} title="No transactions yet" headingLevel={2}
+                description="Transactions will appear here as soon as they’re processed." /> : (<>
+          <section aria-labelledby="tx-sums" className="flex flex-col gap-4">
+            <div className="flex flex-wrap items-center justify-between gap-3">
               <h2 id="tx-sums" className="m-0 text-lg font-semibold">{name}</h2>
-              <Field label="Month" id="tx-month">
-                <Select value={month} onChange={(e) => { setMonth(e.target.value); setCategory(''); }} options={months.map((m) => ({ value: m, label: monthName(m) }))} />
-              </Field>
+              <div className="shrink-0"><Select aria-label="Month" id="tx-month" value={month} onChange={(e) => { setMonth(e.target.value); setCategory(''); }} options={months.map((m) => ({ value: m, label: monthName(m) }))} /></div>
             </div>
             <dl className="m-0 grid grid-cols-1 gap-px overflow-hidden rounded-lg border border-separator bg-separator sm:grid-cols-3">
               {[
@@ -150,7 +136,8 @@ export function Transactions({ transactions = demo, currency = 'USD', account = 
               ))}
             </dl>
           </section>
-          <div role="search" aria-label="Transactions" data-print="hide" className="flex flex-wrap items-end gap-4 pt-6">
+          <div className="flex flex-col gap-3">
+<div role="search" aria-label="Transactions" data-print="hide" className="flex flex-wrap items-end gap-4">
             <div className="min-w-0 grow basis-64">
               <div className="w-full">
                 <SearchInput id="tx-search" aria-label="Search transactions" placeholder="Search transactions" ref={search} value={query} onChange={(e) => setQuery(e.target.value)} />
@@ -159,10 +146,10 @@ export function Transactions({ transactions = demo, currency = 'USD', account = 
             <Select id="tx-category" aria-label="Category" className="w-40" value={category} onChange={(e) => setCategory(e.target.value)} options={[{ value: '', label: 'All categories' }, ...categories]} />
             {filtered ? <Button variant="outline" onClick={() => { setQuery(''); setCategory(''); search.current?.focus(); }}>Clear filters</Button> : null}
           </div>
-          <p role="status" id="tx-shown" className="m-0 pt-4 text-sm text-fg-secondary">
+          <p role="status" id="tx-shown" className="m-0 text-sm text-fg-secondary">
             {filtered ? `Showing ${formatNumber(shown.length, locale)} of ${formatNumber(ofMonth.length, locale)} ${ofMonth.length === 1 ? 'transaction' : 'transactions'}` : `${formatNumber(ofMonth.length, locale)} ${ofMonth.length === 1 ? 'transaction' : 'transactions'}`} in {name}
           </p>
-          <div className="pt-3">
+          <div>
             {shown.length ? (
               <Table caption={`Transactions in ${name}`} hideCaption>
                 <TableHead><TableRow>
@@ -197,8 +184,8 @@ export function Transactions({ transactions = demo, currency = 'USD', account = 
               </Table>
             ) : <p className="m-0">No transactions in {name} match. Try other words, or clear the filters.</p>}
           </div>
+</div>
           </>)}
-        </Stack>
-    </Workspace>
+    </PageLayout>
   );
 }

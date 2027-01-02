@@ -54,7 +54,7 @@ export function FlowLayout({ product = 'Acme', mark, steps, current = 0, stepsLa
     <div className="flex min-h-screen flex-col bg-bg text-fg">
       <SkipLink />
       <header className="border-b border-separator bg-bg-raised">
-        <Container size="xl" className="flex flex-wrap items-center justify-between gap-3 py-3">
+        <Container size="lg" className="flex min-h-14 flex-wrap items-center justify-between gap-3 py-2">
           <p className="m-0 flex min-w-0 text-base font-semibold lg:flex-1"><Brand product={product} mark={mark} /></p>
           {steps?.length ? (
             <div className="order-last w-full md:order-none md:max-w-lg md:flex-1">

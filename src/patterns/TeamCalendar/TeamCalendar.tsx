@@ -14,11 +14,10 @@ import { Skeleton } from '../../components/Skeleton/Skeleton';
 import { Toaster, toast } from '../../components/Toast/Toast';
 import { EventCalendar, type CalendarEvent, type CalendarSlot } from '../../components/EventCalendar/EventCalendar';
 import { useLocale } from '../../internal/provider';
+import { PageLayout } from '../../blocks/PageLayout/PageLayout';
 import { PageHeader } from '../../blocks/PageHeader/PageHeader';
 import { EmptyLoadFailed } from '../../blocks/EmptyStates/EmptyStates';
 import { OfflineBanner } from '../../components/OfflineBanner/OfflineBanner';
-import { Stack } from '../../components/Stack/Stack';
-import { Workspace } from '../../blocks/Workspace/Workspace';
 
 /* Team calendar: a team's events by month, week, day or as a list, with a way to add one, open one, move one and
    delete one. For an app to copy. What it carries (WCAG 2.2):
@@ -215,12 +214,11 @@ export function TeamCalendar({ title = 'Team calendar', events: start = demo, de
   };
 
   return (
-    <Workspace current="Calendar" size="full" busy={loading && !loadFailed}>
-        <Stack gap={0}>
-          <OfflineBanner online={online} placement="inline" className="mb-6">This is the calendar as it was when the page loaded. Adding or moving events needs a connection.</OfflineBanner>
+    <PageLayout size="full" busy={loading && !loadFailed}>
+          <OfflineBanner online={online} placement="inline">This is the calendar as it was when the page loaded. Adding or moving events needs a connection.</OfflineBanner>
           <PageHeader title={title}
             primary={{ label: 'New event', icon: 'add', onSelect: () => { newButton.current = document.activeElement as HTMLElement | null; ask(); }, disabled: loading || loadFailed }} />
-          <div className="pt-6">
+          <div>
             {loadFailed ? <EmptyLoadFailed title="Couldn’t load the events" onRetry={onRetry} headingLevel={2} />
               : loading ? <Card><Skeleton shape="text" lines={6} label="Loading events" /></Card>
               : <EventCalendar ref={calendar} events={events} defaultMonth={defaultMonth} headingLevel={2}
@@ -265,8 +263,8 @@ export function TeamCalendar({ title = 'Team calendar', events: start = demo, de
               </div>
             ) : null}
           </Dialog>
-        </Stack>
+        
       <Toaster />
-    </Workspace>
+    </PageLayout>
   );
 }

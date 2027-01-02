@@ -27,6 +27,8 @@ export interface KanbanColumn<T> {
   id: string;
   /** The column's name: its heading, and in what's said as cards move ("Done"). */
   title: string;
+  /** A small picture before the name, such as the stage's status Icon. Decorative: the name says it in words. */
+  icon?: React.ReactNode | undefined;
   /** The cards in the column, top to bottom. */
   items: readonly T[];
   /** The most cards the column should hold (a work-in-progress limit). Over it, the count says "Over limit" in danger. Cards can still be moved in. */
@@ -52,7 +54,8 @@ export interface KanbanProps<T> extends Omit<React.HTMLAttributes<HTMLDivElement
   /** Called with the new columns when a card is dropped somewhere new, and the move. */
   onMove: (columns: KanbanColumn<T>[], move: KanbanMove<T>) => void;
   /** What a card can be dragged by: "handle" (default), or "item", anywhere on the card as well as its handle, except its
-   *  links, buttons and fields. A finger holds the card for a moment first, so a swipe on it still scrolls the page. */
+   *  links, buttons and fields; with a mouse, the handle and the menu then show over the card's corner as it's pointed at
+   *  or focused, so the card is all content. A finger holds the card for a moment first, so a swipe on it still scrolls the page. */
   dragFrom?: 'handle' | 'item' | undefined;
   /** The column headings' level. Default: 3. */
   headingLevel?: 2 | 3 | 4 | 5 | 6 | undefined;
@@ -448,6 +451,7 @@ function KanbanRender({ ref, ...props }: KanbanProps<unknown> & React.RefAttribu
         return (
           <section key={col.id} className={cn('srp-kanban__column', over && 'srp-kanban__column--over')} aria-labelledby={titleId} data-column={col.id}>
             <div className="srp-kanban__header">
+              {col.icon ? <span className="srp-kanban__status" aria-hidden="true">{col.icon}</span> : null}
               <H className="srp-kanban__title" id={titleId}>{col.title}</H>
               <span className={cn('srp-kanban__count', over && 'srp-kanban__count--over')} data-over={over ? '' : undefined}>
                 {over ? <Icon icon={icons.Warning} /> : null}

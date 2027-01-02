@@ -9,14 +9,13 @@ import { Avatar } from '../../components/Avatar/Avatar';
 import { Badge } from '../../components/Badge/Badge';
 import { EmptyState } from '../../components/EmptyState/EmptyState';
 import { Table, TableHead, TableBody, TableRow, TableHeaderCell, TableCell, TableLoadingRows } from '../../components/Table/Table';
+import { PageLayout } from '../../blocks/PageLayout/PageLayout';
 import { PageHeader } from '../../blocks/PageHeader/PageHeader';
 import { EmptyLoadFailed, EmptyNoResults } from '../../blocks/EmptyStates/EmptyStates';
 import { formatNumber } from '../../components/FormattedNumber/formatNumber';
 import { FormattedDate } from '../../components/FormattedDate/FormattedDate';
 import { useLocale } from '../../internal/provider';
 import { OfflineBanner } from '../../components/OfflineBanner/OfflineBanner';
-import { Stack } from '../../components/Stack/Stack';
-import { Workspace } from '../../blocks/Workspace/Workspace';
 import { ANA, BUDI, CHEN, DEWI } from './activityLogPictures';
 
 /* Activity log: what people did in a workspace, newest first, with a search, a type filter, more on request, and an
@@ -108,13 +107,13 @@ export function ActivityLog({ events = demo, pageSize = 8, onExport, loading = f
   const count = loading ? 'Loading activity' : `${formatNumber(found.length, locale)} ${found.length === 1 ? 'event' : 'events'}`;
 
   return (
-    <Workspace current="Settings">
-        <Stack gap={6}>
+    <PageLayout>
           <OfflineBanner online={online} placement="inline">These are the events loaded before you went offline. New ones show when you’re back.</OfflineBanner>
           <PageHeader title="Activity log"
             primary={onExport && !loading && !loadFailed ? { label: 'Export', icon: 'download', variant: 'secondary', onSelect: () => onExport(found) } : undefined} />
           {loadFailed ? <EmptyLoadFailed title="Couldn’t load the activity log" onRetry={onRetry} headingLevel={2} /> : <>
-            <div className="flex flex-wrap items-end gap-3">
+            <div className="flex flex-col gap-3">
+<div className="flex flex-wrap items-end gap-3">
               <div className="min-w-0 grow basis-60">
                 <SearchInput aria-label="Search events" placeholder="Search events" ref={search} value={query} onChange={(e) => refine(() => setQuery(e.target.value))} onClear={() => refine(() => setQuery(''))} clearLabel="Clear the search" />
               </div>
@@ -159,8 +158,8 @@ export function ActivityLog({ events = demo, pageSize = 8, onExport, loading = f
               <LoadMore onLoadMore={() => setPages((p) => p + 1)} hasMore={rows.length < found.length}
                 count={rows.length} total={found.length} endText={filtered || found.length > pageSize ? 'That’s every event' : null} />
             </>}
+</div>
           </>}
-        </Stack>
-    </Workspace>
+    </PageLayout>
   );
 }

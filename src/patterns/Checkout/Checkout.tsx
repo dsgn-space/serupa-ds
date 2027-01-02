@@ -305,7 +305,7 @@ export function Checkout({
           <OfflineBanner online={online} placement="inline">Your details stay here. Placing the order needs a connection.</OfflineBanner>
           <Heading level={1}>Checkout</Heading>
           <div className="grid grid-cols-1 gap-6 lg:grid-cols-3">
-            <section aria-labelledby="checkout-step" className="flex min-w-0 flex-col gap-6 lg:col-span-2">
+            <section aria-labelledby="checkout-step" className="flex min-w-0 flex-col gap-4 lg:col-span-2">
               <Heading level={2} size="lg" id="checkout-step" ref={stepHeading} tabIndex={-1} className="outline-none">{titles[step]}</Heading>
 
               {step === 'details' ? (

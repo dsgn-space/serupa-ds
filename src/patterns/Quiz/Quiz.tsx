@@ -3,7 +3,6 @@ import * as React from 'react';
 import { SkipLink } from '../../components/SkipLink/SkipLink';
 import { Button } from '../../components/Button/Button';
 import { Heading } from '../../components/Heading/Heading';
-import { Link } from '../../components/Link/Link';
 import { Skeleton } from '../../components/Skeleton/Skeleton';
 import { RadioGroup, Radio } from '../../components/Radio/Radio';
 import { CheckboxGroup, Checkbox } from '../../components/Checkbox/Checkbox';
@@ -140,7 +139,7 @@ export function Quiz({ title = 'Accessible forms quiz', questions = demo, pass =
   return (
     <div className="flex min-h-screen flex-col bg-bg text-fg">
       <SkipLink />
-      <AppHeader product="Acme Learning" size="prose"><Link href="#course">Back to the course</Link></AppHeader>
+      <AppHeader product="Acme Learning" size="prose" />
       <main id="main" className="flex grow flex-col pt-8 outline-none" aria-busy={loading && !loadFailed ? true : undefined}>
       <Container size="prose" className="flex flex-col gap-8">
         <OfflineBanner online={online} placement="inline">Your answers stay here. Your score needs a connection to save.</OfflineBanner>
@@ -163,7 +162,7 @@ export function Quiz({ title = 'Accessible forms quiz', questions = demo, pass =
           : loading ? <Container size="prose" className="py-8"><Skeleton shape="text" lines={6} label="Loading the quiz" /></Container>
           : q ? (
             <form key={q.id} onSubmit={check} noValidate aria-label="Quiz" className="flex grow flex-col">
-              <Container size="prose" className="flex grow flex-col gap-6 py-10">
+              <Container size="prose" className="flex grow flex-col gap-6 py-8">
               <div className="flex flex-col gap-2">
                 <Heading level={2} size="2xl" id="quiz-question" ref={heading} tabIndex={-1} className="text-balance outline-none">{q.question}{q.answer.length > 1 ? <span className="sr-only"> Select all that apply.</span> : null}</Heading>
                 <p className="m-0 text-fg-secondary" aria-hidden={q.answer.length > 1 ? true : undefined}>{q.answer.length > 1 ? 'Select all that apply.' : 'Select one answer.'}</p>
@@ -196,8 +195,8 @@ export function Quiz({ title = 'Accessible forms quiz', questions = demo, pass =
               )}
             </form>
           ) : done ? (
-            <Container size="prose" className="flex flex-col gap-10 py-10">
-              <section aria-labelledby="quiz-score" className="flex flex-col items-start gap-5">
+            <Container size="prose" className="flex flex-col gap-8 py-8">
+              <section aria-labelledby="quiz-score" className="flex flex-col items-start gap-4">
                 <div className="flex flex-col gap-2">
                   <Heading level={2} size="2xl" id="quiz-score" ref={heading} tabIndex={-1} className="outline-none">
                     {score >= pass ? 'You passed' : 'Not passed yet'}: {n(score)} of {n(questions.length)} right
@@ -209,7 +208,7 @@ export function Quiz({ title = 'Accessible forms quiz', questions = demo, pass =
                   <Button size="lg" variant={score >= pass ? 'secondary' : 'primary'} onClick={again}>Try again</Button>
                 </div>
               </section>
-              <section aria-labelledby="quiz-review" className="flex flex-col gap-2">
+              <section aria-labelledby="quiz-review" className="flex flex-col gap-4">
                 <Heading level={2} size="lg" id="quiz-review">Your answers</Heading>
                 <ol role="list" className="m-0 flex list-none flex-col divide-y divide-separator p-0">
                   {questions.map((x) => (

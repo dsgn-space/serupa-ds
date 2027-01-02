@@ -18,13 +18,12 @@ import { Alert } from '../../components/Alert/Alert';
 import { formatNumber } from '../../components/FormattedNumber/formatNumber';
 import { useLocale } from '../../internal/provider';
 import { Skeleton } from '../../components/Skeleton/Skeleton';
+import { PageLayout } from '../../blocks/PageLayout/PageLayout';
 import { PageHeader } from '../../blocks/PageHeader/PageHeader';
 import { EmptyLoadFailed } from '../../blocks/EmptyStates/EmptyStates';
 import { formatDate } from '../../components/FormattedDate/FormattedDate';
 import { OfflineBanner } from '../../components/OfflineBanner/OfflineBanner';
-import { Stack } from '../../components/Stack/Stack';
 import { ANA, BUDI, CHEN } from './detailPagePictures';
-import { Workspace } from '../../blocks/Workspace/Workspace';
 
 /* Detail page: one thing (a project) with where it sits, its name and details editable in place, its parts in tabs,
    small removals that can be undone, and a delete that can't, behind typing its name. For an app to copy. What it
@@ -172,8 +171,7 @@ export function DetailPage({ project = demo, onRename, onTaskDone, onRemoveTask,
     : 'its files';
 
   return (
-    <Workspace current="Projects" busy={loading && !loadFailed}>
-        <Stack gap={6}>
+    <PageLayout busy={loading && !loadFailed}>
           <OfflineBanner online={online} placement="inline">This is the project as it was when the page loaded. Changes need a connection.</OfflineBanner>
           {loadFailed || loading ? (
             // The name isn't known yet, so the h1 says only what the page is; the way back stays.
@@ -281,8 +279,8 @@ export function DetailPage({ project = demo, onRename, onTaskDone, onRemoveTask,
               </Dialog>
             </>
           )}
-        </Stack>
+        
       <Toaster />
-    </Workspace>
+    </PageLayout>
   );
 }

@@ -1,11 +1,11 @@
 'use client';
 import * as React from 'react';
-import { Event as EventIcon } from '../../material/icons';
+import { CheckCircle, Circle, Event as EventIcon, RateReview, Timelapse } from '../../material/icons';
 import { Avatar } from '../../components/Avatar/Avatar';
 import { FormattedDate } from '../../components/FormattedDate/FormattedDate';
 import { Icon } from '../../components/Icon/Icon';
 import { Button } from '../../components/Button/Button';
-import { Badge } from '../../components/Badge/Badge';
+import { Badge, type BadgeTone } from '../../components/Badge/Badge';
 import { Dialog } from '../../components/Dialog/Dialog';
 import { Field } from '../../components/Field/Field';
 import { Input } from '../../components/Input/Input';
@@ -15,12 +15,11 @@ import { Toaster, toast } from '../../components/Toast/Toast';
 import { Kanban, type KanbanColumn, type KanbanMove } from '../../components/Kanban/Kanban';
 import { formatNumber } from '../../components/FormattedNumber/formatNumber';
 import { useLocale } from '../../internal/provider';
+import { PageLayout } from '../../blocks/PageLayout/PageLayout';
 import { PageHeader } from '../../blocks/PageHeader/PageHeader';
 import { EmptyLoadFailed } from '../../blocks/EmptyStates/EmptyStates';
 import { OfflineBanner } from '../../components/OfflineBanner/OfflineBanner';
-import { Stack } from '../../components/Stack/Stack';
 import { ANA, BUDI, CHEN } from './taskBoardPictures';
-import { Workspace } from '../../blocks/Workspace/Workspace';
 
 /* Task board: a team's tasks in columns, moved between stages and saved as they move, with a way to add one. For an
    app to copy. What it carries (WCAG 2.2):
@@ -49,6 +48,10 @@ export interface BoardTask {
   due?: string | undefined;
   /** A word for its kind: "Bug". */
   tag?: string | undefined;
+  /** The badge's color. Default: 'neutral'. */
+  tagTone?: BadgeTone | undefined;
+  /** Its short id, as people quote it: "WEB-214". */
+  code?: string | undefined;
 }
 export type BoardColumn = KanbanColumn<BoardTask>;
 export interface BoardTaskDraft {
@@ -77,18 +80,25 @@ export interface TaskBoardProps {
   online?: boolean | undefined;
 }
 
+// Each stage's status, in its color: the column's name says it in words.
+const status = (icon: React.ComponentProps<typeof Icon>['icon'], tone = '') => <Icon icon={icon} className={tone} />;
 const demo: BoardColumn[] = [
-  { id: 'todo', title: 'To do', items: [
-    { id: 't1', title: 'Fix login on Safari', due: '2026-11-13', assignee: 'Budi Santoso', photo: BUDI, tag: 'Bug' },
-    { id: 't2', title: 'Write the release notes', assignee: 'Ana Lima', photo: ANA },
-    { id: 't3', title: 'Translate checkout into Indonesian', tag: 'Copy', due: '2026-11-20' },
+  { id: 'todo', title: 'To do', icon: status(Circle), items: [
+    { id: 't1', code: 'WEB-214', title: 'Fix login on Safari', due: '2026-11-13', assignee: 'Budi Santoso', photo: BUDI, tag: 'Bug', tagTone: 'danger' },
+    { id: 't2', code: 'WEB-219', title: 'Write the release notes', assignee: 'Ana Lima', photo: ANA, tag: 'Docs', tagTone: 'warning' },
+    { id: 't3', code: 'WEB-221', title: 'Translate checkout into Indonesian', tag: 'Copy', due: '2026-11-20' },
   ] },
-  { id: 'doing', title: 'In progress', limit: 2, items: [
-    { id: 't4', title: 'Dark mode for charts', tag: 'Design', due: '2026-11-17', assignee: 'Ana Lima', photo: ANA },
-    { id: 't5', title: 'Invoice PDF export', due: '2026-11-14', assignee: 'Chen Wei', photo: CHEN },
+  { id: 'doing', title: 'In progress', limit: 2, icon: status(Timelapse, 'text-fg-warning'), items: [
+    { id: 't4', code: 'WEB-207', title: 'Dark mode for charts', tag: 'Design', tagTone: 'info', due: '2026-11-17', assignee: 'Ana Lima', photo: ANA },
+    { id: 't5', code: 'WEB-211', title: 'Invoice PDF export', tag: 'Feature', tagTone: 'success', due: '2026-11-14', assignee: 'Chen Wei', photo: CHEN },
   ] },
-  { id: 'review', title: 'In review', limit: 3, items: [{ id: 't6', title: 'Cart summary block', tag: 'Design', assignee: 'Budi Santoso', photo: BUDI }] },
-  { id: 'done', title: 'Done', items: [{ id: 't7', title: 'Audit form labels', assignee: 'Chen Wei', photo: CHEN }] },
+  { id: 'review', title: 'In review', limit: 3, icon: status(RateReview, 'text-fg-info'), items: [
+    { id: 't6', code: 'WEB-198', title: 'Cart summary block', tag: 'Design', tagTone: 'info', assignee: 'Budi Santoso', photo: BUDI },
+  ] },
+  { id: 'done', title: 'Done', icon: status(CheckCircle, 'text-fg-success'), items: [
+    { id: 't7', code: 'WEB-190', title: 'Audit form labels', assignee: 'Chen Wei', photo: CHEN, tag: 'Design', tagTone: 'info' },
+    { id: 't8', code: 'WEB-187', title: 'Faster product search', assignee: 'Ana Lima', photo: ANA, tag: 'Feature', tagTone: 'success' },
+  ] },
 ];
 
 /** "1 task" or "3 tasks": English's rule, since the words are English; an app translating them uses its own. */
@@ -169,31 +179,35 @@ export function TaskBoard({ title = 'Sprint 42', columns: start = demo, onMove, 
   };
 
   const card = (t: BoardTask) => (
-    <div className="flex flex-col gap-3">
+    <div className="flex flex-col gap-2">
+      {t.code || t.assignee ? (
+        <span className="flex min-h-6 items-center justify-between gap-2 text-xs text-fg-secondary">
+          <span className="tabular-nums">{t.code}</span>
+          {t.assignee ? <Avatar size="xs" name={t.assignee} src={t.photo} /> : null}
+        </span>
+      ) : null}
       <span className="font-medium">{t.title}</span>
-      {t.assignee || t.tag || t.due ? (
-        <span className="flex flex-wrap items-center gap-2 text-sm text-fg-secondary">
-          {t.tag ? <Badge tone={t.tag === 'Bug' ? 'danger' : 'info'}>{t.tag}</Badge> : null}
+      {t.tag || t.due ? (
+        <span className="flex flex-wrap items-center gap-2 text-xs text-fg-secondary">
+          {t.tag ? <Badge dot tone={t.tagTone ?? 'neutral'}>{t.tag}</Badge> : null}
           {t.due ? <span className="inline-flex items-center gap-1"><Icon icon={EventIcon} size="sm" /><FormattedDate value={t.due} options={{ month: 'short', day: 'numeric', timeZone: 'UTC' }} /></span> : null}
-          {t.assignee ? <Avatar size="xs" name={t.assignee} src={t.photo} className="ms-auto" /> : null}
         </span>
       ) : null}
     </div>
   );
   return (
-    <Workspace current="Boards" size="full">
-        <Stack gap={0}>
-          <OfflineBanner online={online} placement="inline" className="mb-6">This is the board as it was when the page loaded. Moving or adding cards needs a connection.</OfflineBanner>
-          <PageHeader breadcrumb={[{ label: 'Boards', href: '#boards' }, { label: title }]} title={title}
+    <PageLayout size="full">
+          <OfflineBanner online={online} placement="inline">This is the board as it was when the page loaded. Moving or adding cards needs a connection.</OfflineBanner>
+          <PageHeader title={title}
             description={loading || loadFailed ? undefined : countTasks(total, locale)}
             primary={{ label: 'New task', icon: 'add', onSelect: () => ask(true), disabled: loading || loadFailed || !columns.length }} />
 
-          <div className="flex flex-col gap-4 pt-6">
+          <div className="flex flex-col gap-4">
             {loadFailed ? <EmptyLoadFailed title="Couldn’t load the board" onRetry={onRetry} headingLevel={2} /> : <>
               {!loading && over.length ? (
                 <Alert tone="warning" role="status" title={over.join(' ')}>Finish or move a task before starting another.</Alert>
               ) : null}
-              <Kanban style={{ '--kanban-column-width': 'var(--spacing-56)' } as React.CSSProperties} aria-label={title} headingLevel={2} dragFrom="item" loading={loading} loadingLabel="Loading tasks"
+              <Kanban style={{ '--kanban-column-width': 'var(--spacing-56)', '--kanban-card-padding': 'var(--spacing-3)' } as React.CSSProperties} aria-label={title} headingLevel={2} dragFrom="item" loading={loading} loadingLabel="Loading tasks"
                 columns={loading ? columns.map((c) => ({ ...c, items: [] })) : columns}
                 getKey={(t) => t.id} getLabel={(t) => t.title} renderCard={card} onMove={move} />
             </>}
@@ -214,8 +228,8 @@ export function TaskBoard({ title = 'Sprint 42', columns: start = demo, onMove, 
               </div>
             </form>
           </Dialog>
-        </Stack>
+        
       <Toaster />
-    </Workspace>
+    </PageLayout>
   );
 }

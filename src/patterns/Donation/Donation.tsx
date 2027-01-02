@@ -118,11 +118,11 @@ export function Donation({ currency = 'USD', amounts = demoAmounts, defaultAmoun
 
   return (
     <FlowLayout product="Acme Schools" closeHref="#about">
-        <Stack gap={0}>
-          <OfflineBanner online={online} placement="inline" className="mb-6">Your choices stay here. Donating needs a connection.</OfflineBanner>
+        <Stack gap={8}>
+          <OfflineBanner online={online} placement="inline">Your choices stay here. Donating needs a connection.</OfflineBanner>
           <PageHeader title="Donate to Acme Schools" description="Your donation funds meals, books and teacher training in rural schools. Donations are tax-deductible." />
           {given ? (
-            <section aria-labelledby="donate-thanks" className="flex flex-col items-start gap-3 pt-6">
+            <section aria-labelledby="donate-thanks" className="flex flex-col items-start gap-4">
               <Heading level={2} size="2xl" id="donate-thanks" ref={answer} tabIndex={-1} className="outline-none">Thank you, {given.name}</Heading>
               <p className="m-0">
                 Your donation of {money(given.amount + given.fee)}{given.monthly ? ' a month' : ''} went through. We sent your receipt to {given.email}.
@@ -131,7 +131,7 @@ export function Donation({ currency = 'USD', amounts = demoAmounts, defaultAmoun
               <Link href="#about">See how donations are used</Link>
             </section>
           ) : (
-            <form onSubmit={give} noValidate aria-label="Your donation" className="flex flex-col gap-8 pt-6">
+            <form onSubmit={give} noValidate aria-label="Your donation" className="flex flex-col gap-8">
               <ErrorSummary key={tries} errors={errors} />
               <Field label="Frequency">
                 <SegmentedControl name="donate-often" fullWidth value={d.monthly} onValueChange={(v) => edit({ monthly: v })}

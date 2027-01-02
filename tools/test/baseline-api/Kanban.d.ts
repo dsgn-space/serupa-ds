@@ -14,6 +14,7 @@ interface KanbanLabels {
 interface KanbanColumn<T> {
     id: string;
     title: string;
+    icon?: React.ReactNode | undefined;
     items: readonly T[];
     limit?: number | undefined;
 }

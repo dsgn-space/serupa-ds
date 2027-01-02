@@ -15,14 +15,13 @@ import { Alert } from '../../components/Alert/Alert';
 import { Toaster, toast } from '../../components/Toast/Toast';
 import { EmptyState } from '../../components/EmptyState/EmptyState';
 import { Table, TableHead, TableBody, TableRow, TableHeaderCell, TableCell, TableLoadingRows } from '../../components/Table/Table';
+import { PageLayout } from '../../blocks/PageLayout/PageLayout';
 import { PageHeader } from '../../blocks/PageHeader/PageHeader';
 import { EmptyLoadFailed } from '../../blocks/EmptyStates/EmptyStates';
 import { formatNumber } from '../../components/FormattedNumber/formatNumber';
 import { useLocale } from '../../internal/provider';
 import { FormattedDate } from '../../components/FormattedDate/FormattedDate';
 import { OfflineBanner } from '../../components/OfflineBanner/OfflineBanner';
-import { Stack } from '../../components/Stack/Stack';
-import { Workspace } from '../../blocks/Workspace/Workspace';
 import { MaskedValue } from '../../components/MaskedValue/MaskedValue';
 import { ContextualHelp } from '../../components/ContextualHelp/ContextualHelp';
 
@@ -202,8 +201,7 @@ export function ApiKeys({ keys = demo, onCreate, onRevoke, loading = false, load
   );
 
   return (
-    <Workspace current="Settings">
-        <Stack gap={6}>
+    <PageLayout>
           <OfflineBanner online={online} placement="inline">These are the keys loaded before you went offline. Creating or revoking one needs a connection.</OfflineBanner>
           <PageHeader title="API keys" description="Access your workspace from scripts and integrations."
             primary={loading || loadFailed ? undefined : { label: 'Create key', icon: 'add', onSelect: () => openCreate(true) }} />
@@ -284,8 +282,8 @@ export function ApiKeys({ keys = demo, onCreate, onRevoke, loading = false, load
               </div>
             </div>
           </Dialog>
-        </Stack>
+        
       <Toaster />
-    </Workspace>
+    </PageLayout>
   );
 }

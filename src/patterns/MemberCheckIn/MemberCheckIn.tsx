@@ -1,6 +1,6 @@
 'use client';
 import * as React from 'react';
-import { CalendarMonth, Group, HowToReg, Payments, PersonSearch } from '../../material/icons';
+import { Group, PersonSearch } from '../../material/icons';
 import { Avatar } from '../../components/Avatar/Avatar';
 import { Alert } from '../../components/Alert/Alert';
 import { Button } from '../../components/Button/Button';
@@ -15,10 +15,9 @@ import { Meter } from '../../components/Meter/Meter';
 import { OfflineBanner } from '../../components/OfflineBanner/OfflineBanner';
 import { SearchInput } from '../../components/SearchInput/SearchInput';
 import { Skeleton } from '../../components/Skeleton/Skeleton';
-import { Stack } from '../../components/Stack/Stack';
 import { Toaster, toast } from '../../components/Toast/Toast';
+import { PageLayout } from '../../blocks/PageLayout/PageLayout';
 import { EmptyLoadFailed } from '../../blocks/EmptyStates/EmptyStates';
-import { Workspace, type WorkspaceGroup } from '../../blocks/Workspace/Workspace';
 import { useLocale } from '../../internal/provider';
 import { demoMembers, findMembers, type GymMember } from './gymMembers';
 
@@ -59,14 +58,6 @@ export interface MemberCheckInProps {
   online?: boolean | undefined;
 }
 
-// The places in this app. Yours go here.
-const PLACES: WorkspaceGroup[] = [{ links: [
-  { label: 'Check-in', href: '#check-in', icon: HowToReg },
-  { label: 'Members', href: '#members', icon: Group },
-  { label: 'Classes', href: '#classes', icon: CalendarMonth },
-  { label: 'Payments', href: '#payments', icon: Payments },
-  { label: 'Reports', href: '#reports', icon: 'bar_chart' },
-] }];
 
 /** Find a member, and let them in. */
 export function MemberCheckIn({ members: start = demoMembers, defaultSearch = '', now = '17:44', focusOnLoad = false, inside = { now: 64, most: 120 }, currency = 'IDR', onChange, loading = false, loadFailed = false, onRetry, online }: MemberCheckInProps) {
@@ -109,13 +100,12 @@ export function MemberCheckIn({ members: start = demoMembers, defaultSearch = ''
   };
 
   return (
-    <Workspace current="Check-in" product="Acme Gym" nav={PLACES} person={{ name: 'Rina Wulandari', detail: 'Front desk' }} busy={loading && !loadFailed}>
-      <Stack gap={8}>
+    <PageLayout product="Acme Gym" busy={loading && !loadFailed}>
         <OfflineBanner online={online} placement="inline">You can find people in the list as it was. Letting them in is saved when you’re back.</OfflineBanner>
         <Heading level={1}>Member check-in</Heading>
         {waiting ? (loadFailed ? <EmptyLoadFailed title="Couldn’t load the members" onRetry={onRetry} headingLevel={2} /> : <Card><Skeleton shape="text" lines={8} label="Loading the members" /></Card>)
           : !members.length ? <EmptyState icon={Group} headingLevel={2} title="No members yet" description="Members will appear here when they join." /> : (
-            <div className="grid grid-cols-1 items-start gap-8 lg:grid-cols-3">
+            <div className="grid grid-cols-1 items-start gap-x-12 gap-y-8 lg:grid-cols-3">
               <div className="flex min-w-0 flex-col gap-5 lg:col-span-2">
                 <form role="search" onSubmit={(e) => { e.preventDefault(); if (shown && !shown.stop && !shown.cameIn) save(shown, 'in'); }}>
                   <Field label="Find a member">
@@ -154,7 +144,7 @@ export function MemberCheckIn({ members: start = demoMembers, defaultSearch = ''
                     </Card>
                   ) : <Card variant="filled"><p className="m-0 text-fg-secondary">Ready for the next person. Press Enter to check in to let in the one that shows up.</p></Card>}
                 {others.length ? (
-                  <section aria-labelledby={`${ids}-others`} className="flex flex-col gap-3">
+                  <section aria-labelledby={`${ids}-others`} className="flex flex-col gap-4">
                     <Heading level={2} size="base" id={`${ids}-others`} className="text-fg-secondary">Other matches</Heading>
                     <ul role="list" className="m-0 flex list-none flex-wrap gap-3 p-0">{others.map((m) => <li key={m.id}><Button variant="secondary" onClick={() => { setPicked(m.id); field.current?.focus(); }}>{m.name}</Button></li>)}</ul>
                   </section>
@@ -171,8 +161,8 @@ export function MemberCheckIn({ members: start = demoMembers, defaultSearch = ''
               </Card>
             </div>
           )}
-      </Stack>
+      
       <Toaster />
-    </Workspace>
+    </PageLayout>
   );
 }

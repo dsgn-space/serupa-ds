@@ -139,7 +139,7 @@ describe('Patterns/Task board', () => {
     expect(countTasks(12, 'ar-EG')).toBe('١٢ tasks');
     expect(overLimit([{ id: 'c', title: 'Doing', limit: 1, items: [{ id: 'a', title: 'A' }, { id: 'b', title: 'B' }] }], 'ar-EG')).toEqual(['Doing has ٢ tasks, over its limit of ١.']);
     await render(<SerupaProvider locale="ar-EG"><TaskBoard /></SerupaProvider>);
-    expect(bodyText()).toContain('٧ tasks');
+    expect(bodyText()).toContain('٨ tasks');
   });
 
   test('the cards that arrive once loading ends are the ones on the board', async () => {

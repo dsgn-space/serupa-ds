@@ -36,19 +36,19 @@ describe('Patterns/Detail page', () => {
     const screen = await render(<DetailPage loading />);
     expect([document.querySelectorAll('h1').length, h1()]).toEqual([1, 'Project']);
     await expect.element(screen.getByRole('link', { name: 'Back to projects' })).toHaveAttribute('href', '#projects');
-    expect(document.querySelector('main > div')!.getAttribute('aria-busy')).toBe('true');
+    expect(document.querySelector('main')!.getAttribute('aria-busy')).toBe('true');
     await expect.poll(() => screen.getByRole('progressbar').elements().map((e) => e.getAttribute('aria-label'))).toEqual(['Loading project']);
     expect(screen.getByRole('tab').elements()).toHaveLength(0);
     await screen.rerender(<DetailPage />);
     expect(h1()).toBe('Website redesign');
-    expect(document.querySelector('main > div')!.hasAttribute('aria-busy')).toBe(false);
+    expect(document.querySelector('main')!.hasAttribute('aria-busy')).toBe(false);
   });
 
   test('a failed load says so in place of the page, and Try again calls onRetry', async () => {
     const onRetry = vi.fn();
     const screen = await render(<DetailPage loading loadFailed onRetry={onRetry} />);
     await expect.element(screen.getByRole('heading', { level: 2, name: 'Couldn’t load this project' })).toBeVisible();
-    expect(document.querySelector('main > div')!.hasAttribute('aria-busy')).toBe(false);
+    expect(document.querySelector('main')!.hasAttribute('aria-busy')).toBe(false);
     expect(screen.getByRole('tab').elements()).toHaveLength(0);
     await screen.getByRole('button', { name: 'Try again' }).click();
     expect(onRetry).toHaveBeenCalledOnce();

@@ -1,6 +1,5 @@
 'use client';
 import * as React from 'react';
-import { SkipLink } from '../../components/SkipLink/SkipLink';
 import { Heading } from '../../components/Heading/Heading';
 import { Button } from '../../components/Button/Button';
 import { Link } from '../../components/Link/Link';
@@ -15,11 +14,9 @@ import { Stepper } from '../../components/Stepper/Stepper';
 import { useSteps } from '../../components/Stepper/useSteps';
 import { DescriptionList, DescriptionItem } from '../../components/DescriptionList/DescriptionList';
 import { ErrorSummary, type ErrorSummaryItem } from '../../components/ErrorSummary/ErrorSummary';
+import { PageLayout } from '../../blocks/PageLayout/PageLayout';
 import { PageHeader } from '../../blocks/PageHeader/PageHeader';
 import { OfflineBanner } from '../../components/OfflineBanner/OfflineBanner';
-import { AppHeader } from '../../blocks/AppHeader/AppHeader';
-import { Container } from '../../components/Container/Container';
-import { Stack } from '../../components/Stack/Stack';
 
 /* Multi-step form: an application for a business account in three steps of questions and a step that shows every
    answer before it's sent, then what happens next. For an app to copy. What it carries (WCAG 2.2):
@@ -182,11 +179,7 @@ export function MultiStepForm({ initial, start = 0, failed: startFailed, sent: s
   const h2 = (i: number) => <Heading level={2} size="lg" {...s.headingProps(i)} className="outline-none">{STEPS[i]?.title}</Heading>;
 
   return (
-    <div className="min-h-screen bg-bg text-fg">
-      <SkipLink />
-      <AppHeader size="md" product="Acme Bank">{sent ? null : <Link href="#save">Save and finish later</Link>}</AppHeader>
-      <Container as="main" size="md" className="py-8 outline-none" id="main">
-        <Stack gap={6}>
+    <PageLayout product="Acme Bank" actions={sent ? null : <Link href="#save">Save and finish later</Link>} size="md">
           <OfflineBanner online={online} placement="inline">Your answers stay here. Sending them needs a connection.</OfflineBanner>
           <PageHeader title="Open a business account" />
           <Stepper {...s.stepperProps} current={sent ? STEPS.length : s.current} onStepClick={sent || busy ? undefined : s.stepperProps.onStepClick} size="sm" aria-label="Application steps" />
@@ -314,8 +307,6 @@ export function MultiStepForm({ initial, start = 0, failed: startFailed, sent: s
             <Heading level={2} id="apply-help" size="base">Need help?</Heading>
             <p className="m-0">Call <Link href="tel:+62215550100">+62 21 555 0100</Link>, Monday to Friday, 8 am to 6 pm, or <Link href="#chat">chat with us</Link>.</p>
           </aside>
-        </Stack>
-      </Container>
-    </div>
+    </PageLayout>
   );
 }

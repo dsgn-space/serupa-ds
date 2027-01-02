@@ -1,6 +1,5 @@
 'use client';
 import * as React from 'react';
-import { CalendarMonth, CleaningServices, Concierge, Group } from '../../material/icons';
 import { Alert } from '../../components/Alert/Alert';
 import { Card } from '../../components/Card/Card';
 import { DescriptionItem, DescriptionList } from '../../components/DescriptionList/DescriptionList';
@@ -10,11 +9,10 @@ import { formatNumber } from '../../components/FormattedNumber/formatNumber';
 import { OfflineBanner } from '../../components/OfflineBanner/OfflineBanner';
 import { Select } from '../../components/Select/Select';
 import { Skeleton } from '../../components/Skeleton/Skeleton';
-import { Stack } from '../../components/Stack/Stack';
 import { Toaster, toast } from '../../components/Toast/Toast';
+import { PageLayout } from '../../blocks/PageLayout/PageLayout';
 import { EmptyLoadFailed } from '../../blocks/EmptyStates/EmptyStates';
 import { PageHeader } from '../../blocks/PageHeader/PageHeader';
-import { Workspace, type WorkspaceGroup } from '../../blocks/Workspace/Workspace';
 import { useLocale } from '../../internal/provider';
 import { NewStay } from './NewStay';
 import { RoomNights, stayDays } from './RoomNights';
@@ -59,14 +57,6 @@ export interface RoomCalendarProps {
   online?: boolean | undefined;
 }
 
-// The places in this app. Yours go here.
-const PLACES: WorkspaceGroup[] = [{ links: [
-  { label: 'Front desk', href: '#front-desk', icon: Concierge },
-  { label: 'Room calendar', href: '#room-calendar', icon: CalendarMonth },
-  { label: 'Housekeeping', href: '#housekeeping', icon: CleaningServices },
-  { label: 'Guests', href: '#guests', icon: Group },
-  { label: 'Reports', href: '#reports', icon: 'bar_chart' },
-] }];
 
 /** Two weeks of a hotel's rooms, by night. */
 export function RoomCalendar({ today = demoToday, rooms = demoRooms, stays: startStays = demoStays, currency = 'IDR', onChange, loading = false, loadFailed = false, onRetry, online }: RoomCalendarProps) {
@@ -104,13 +94,12 @@ export function RoomCalendar({ today = demoToday, rooms = demoRooms, stays: star
   const choices = s ? rooms.filter((r) => r.number === s.room || isFree(r, stays, s.arrive, s.leave, s.id)) : [];
 
   return (
-    <Workspace current="Room calendar" product="Acme Hotel" nav={PLACES} person={{ name: 'Rina Wulandari', detail: 'Front desk' }} size="full" busy={loading && !loadFailed}>
-      <Stack gap={6}>
+    <PageLayout product="Acme Hotel" size="full" busy={loading && !loadFailed}>
         <OfflineBanner online={online} placement="inline">These are the rooms as they were when you lost the connection. Booking or moving a guest needs it back.</OfflineBanner>
         <PageHeader title="Room calendar" primary={{ label: 'New booking', icon: 'add', disabled: waiting, onSelect: () => book({ room: '', night: today }) }} />
         {loadFailed ? <EmptyLoadFailed title="Couldn’t load the rooms" onRetry={onRetry} headingLevel={2} /> : loading ? <Card><Skeleton shape="text" lines={10} label="Loading the rooms" /></Card>
           : <RoomNights today={today} rooms={rooms} stays={stays} onOpen={(one) => setOpenId(one.id)} onBook={(r, night) => book({ room: r.number, night })} />}
-      </Stack>
+      
       {s ? (
         <Drawer open={!!stay} onOpenChange={(o) => { if (!o) setOpenId(null); }} title={s.guest} description={`${stayDays(s, locale)} · ${count(nights, 'night')} · ${count(s.people, 'guest')}`}>
           <div className="flex flex-col gap-6">
@@ -129,6 +118,6 @@ export function RoomCalendar({ today = demoToday, rooms = demoRooms, stays: star
       ) : null}
       <NewStay key={bookings} today={today} from={booking} rooms={rooms} stays={stays} money={money} onClose={() => setBooking(null)} onBook={added} />
       <Toaster />
-    </Workspace>
+    </PageLayout>
   );
 }

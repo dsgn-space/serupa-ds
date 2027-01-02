@@ -6,6 +6,7 @@ import { Badge, type BadgeTone } from '../../components/Badge/Badge';
 import { Button } from '../../components/Button/Button';
 import { Pagination } from '../../components/Pagination/Pagination';
 import { Table, TableBody, TableCell, TableHead, TableHeaderCell, TableRow, TableSelectCell, TableLoadingRows, type SortDirection } from '../../components/Table/Table';
+import { PageLayout } from '../../blocks/PageLayout/PageLayout';
 import { TableToolbar } from '../../blocks/TableToolbar/TableToolbar';
 import { EmptyLoadFailed, EmptyNoResults } from '../../blocks/EmptyStates/EmptyStates';
 import { Toaster, toast } from '../../components/Toast/Toast';
@@ -15,9 +16,7 @@ import { useLocale } from '../../internal/provider';
 import { PageHeader } from '../../blocks/PageHeader/PageHeader';
 import { formatDate } from '../../components/FormattedDate/FormattedDate';
 import { OfflineBanner } from '../../components/OfflineBanner/OfflineBanner';
-import { Stack } from '../../components/Stack/Stack';
 import { ANA, BUDI, CHEN, DEWI } from './listSearchPictures';
-import { Workspace } from '../../blocks/Workspace/Workspace';
 
 /* List with search and filters: a page of rows to search, filter, sort, select and page through. For an app to
    copy. What it carries (WCAG 2.2):
@@ -118,7 +117,6 @@ export function writeView(v: View): string {
   return s ? `?${s}` : '';
 }
 
-
 /** The projects a view shows, in the list's order: not archived, and matching its search and filters. */
 function matchProjects(projects: readonly Project[], archived: ReadonlySet<string>, v: View): Project[] {
   const q = v.q.trim().toLowerCase();
@@ -175,8 +173,7 @@ export function ListSearch({ projects = demo, search = '', onSearchChange, pageS
   const clear = () => change({ q: '', status: '', owner: '' });
 
   return (
-    <Workspace current="Projects">
-        <Stack gap={6} ref={mainRef}>
+    <PageLayout ref={mainRef}>
           <OfflineBanner online={online} placement="inline">These are the projects loaded before you went offline. Archiving and exporting need a connection.</OfflineBanner>
           <PageHeader title="Projects" primary={{ label: 'New project', icon: 'add', href: '#new-project' }} />
           <TableToolbar
@@ -184,8 +181,8 @@ export function ListSearch({ projects = demo, search = '', onSearchChange, pageS
             query={view.q}
             onQueryChange={(value) => change({ q: value })}
             filters={[
-              { label: 'Status', value: view.status, onChange: (value) => change({ status: value }), options: [{ value: '', label: 'All' }, ...STATUSES] },
-              { label: 'Owner', value: view.owner, onChange: (value) => change({ owner: value }), options: [{ value: '', label: 'Anyone' }, ...OWNERS] },
+              { label: 'Status', value: view.status, onChange: (value) => change({ status: value }), options: [{ value: '', label: 'All statuses' }, ...STATUSES] },
+              { label: 'Owner', value: view.owner, onChange: (value) => change({ owner: value }), options: [{ value: '', label: 'All owners' }, ...OWNERS] },
             ]}
             results={loadFailed ? '' : loading ? 'Loading projects' : found.length === live ? count(found.length) : `${formatNumber(found.length, locale)} of ${count(live)}`}
             onClearFilters={clear}
@@ -247,8 +244,8 @@ export function ListSearch({ projects = demo, search = '', onSearchChange, pageS
             <Pagination count={pages} page={page} onPageChange={(n) => change({ page: n }, true)} total={found.length} pageSize={pageSize}
               aria-label="Projects pages" />
           ) : null}
-        </Stack>
+        
       <Toaster />
-    </Workspace>
+    </PageLayout>
   );
 }

@@ -2,22 +2,17 @@
 import * as React from 'react';
 import { RepeatPicture, SharePicture, ThemePicture } from './whatsNewPictures';
 import { Link } from '../../components/Link/Link';
-import { SkipLink } from '../../components/SkipLink/SkipLink';
 import { Badge } from '../../components/Badge/Badge';
 import { Button } from '../../components/Button/Button';
 import { useLocale } from '../../internal/provider';
+import { PageLayout } from '../../blocks/PageLayout/PageLayout';
 import { EmptyLoadFailed } from '../../blocks/EmptyStates/EmptyStates';
 import { Skeleton } from '../../components/Skeleton/Skeleton';
 import { Card } from '../../components/Card/Card';
 import { PageHeader } from '../../blocks/PageHeader/PageHeader';
 import { formatDate } from '../../components/FormattedDate/FormattedDate';
 import { OfflineBanner } from '../../components/OfflineBanner/OfflineBanner';
-import { SiteHeader } from '../../blocks/SiteHeader/SiteHeader';
-import { Container } from '../../components/Container/Container';
-import { Stack } from '../../components/Stack/Stack';
 
-// The pages of this site. Yours go here.
-const LINKS = [{ label: 'Product', href: '#product' }, { label: 'What’s new', href: '#whats-new' }, { label: 'Help', href: '#help' }];
 
 /* What's new: the product's changes, newest first, by month, the bigger ones with a picture; what's new since your last visit
    marked; and older months on request. For an app to copy. What it carries (WCAG 2.2):
@@ -102,21 +97,17 @@ export function WhatsNew({ changes = demo, lastSeen = '2026-03-03', months = 2, 
   }, [extra]);
 
   return (
-    <div className="min-h-screen bg-bg text-fg">
-      <SkipLink />
-      <SiteHeader product="Acme Boards" links={LINKS} current="What’s new" />
-      <Container as="main" size="md" className="py-8 outline-none" id="main" aria-busy={loading && !loadFailed ? true : undefined}>
-        <Stack gap={0}>
-          <OfflineBanner online={online} placement="inline" className="mb-6">These are the changes loaded before you went offline.</OfflineBanner>
+    <PageLayout product="Acme Boards" size="md" busy={loading && !loadFailed}>
+          <OfflineBanner online={online} placement="inline">These are the changes loaded before you went offline.</OfflineBanner>
           <PageHeader title="What’s new" description={loading || loadFailed || changes.length ? undefined : 'No updates yet.'} />
-          {loadFailed ? <div className="pt-6"><EmptyLoadFailed title="Couldn’t load what’s new" onRetry={onRetry} headingLevel={2} /></div>
-            : loading ? <Card className="mt-6"><Skeleton shape="text" lines={6} label="Loading what’s new" /></Card> : !changes.length ? null : (<>
-          <div className="flex flex-col pt-4">
+          {loadFailed ? <EmptyLoadFailed title="Couldn’t load what’s new" onRetry={onRetry} headingLevel={2} />
+            : loading ? <Card><Skeleton shape="text" lines={6} label="Loading what’s new" /></Card> : !changes.length ? null : (<>
+          <div className="flex flex-col">
             {visible.map((g) => (
               <section key={g.month} aria-labelledby={`month-${g.month}`} className="flex flex-col divide-y divide-separator border-b border-separator">
                 <h2 id={`month-${g.month}`} className="sr-only">{monthName(g.month)}</h2>
                 {g.changes.map((c) => (
-                  <article key={c.id} aria-labelledby={`change-${c.id}-title`} className="grid gap-x-6 gap-y-3 py-10 sm:grid-cols-4">
+                  <article key={c.id} aria-labelledby={`change-${c.id}-title`} className={`grid gap-x-6 gap-y-3 sm:grid-cols-4 ${c === visible[0]?.changes[0] ? 'pb-8' : 'py-8'}`}>
                     <div className="flex items-center gap-3 self-start sm:flex-col sm:items-start sm:gap-2"><time dateTime={c.date} className="inline-flex items-center gap-2 text-sm text-fg-secondary">{dayName(c.date)}{isNew(c.date) ? <Badge dot tone="primary" aria-label="New since your last visit" /> : null}</time><Badge tone={KINDS[c.kind].tone}>{KINDS[c.kind].label}</Badge></div>
                     <div className="flex min-w-0 flex-col items-start gap-3 sm:col-span-3">
                       <h3 id={`change-${c.id}-title`} tabIndex={-1} className="m-0 text-xl font-semibold text-balance outline-none">{c.title}</h3>
@@ -130,8 +121,6 @@ export function WhatsNew({ changes = demo, lastSeen = '2026-03-03', months = 2, 
             {groups.length > shown ? <div className="pt-8"><Button variant="outline" onClick={more}>Show older updates</Button></div> : null}
           </div>
           </>)}
-        </Stack>
-      </Container>
-    </div>
+    </PageLayout>
   );
 }

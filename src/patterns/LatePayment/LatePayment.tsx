@@ -15,7 +15,7 @@ import { OfflineBanner } from '../../components/OfflineBanner/OfflineBanner';
 import { Radio, RadioGroup } from '../../components/Radio/Radio';
 import { SkipLink } from '../../components/SkipLink/SkipLink';
 import { Timeline, TimelineItem } from '../../components/Timeline/Timeline';
-import { SiteHeader } from '../../blocks/SiteHeader/SiteHeader';
+import { AppHeader } from '../../blocks/AppHeader/AppHeader';
 import { useLocale } from '../../internal/provider';
 
 /* Late payment: a payment was missed, and here are the ways out. For an app to copy. What it carries (WCAG 2.2):
@@ -60,8 +60,6 @@ export interface LatePaymentProps {
 const utc = (iso: string) => Date.parse(iso + 'T00:00:00Z');
 const addDays = (iso: string, n: number) => new Date(utc(iso) + n * 86_400_000).toISOString().slice(0, 10);
 
-// The pages of this site. Yours go here.
-const LINKS = [{ label: 'Payments', href: '#payments' }, { label: 'Shops', href: '#shops' }, { label: 'Help', href: '#help' }];
 
 /** A missed payment, and four ways to put it right. */
 export function LatePayment({ payment = { item: 'Phone', amount: 645_000, due: '2026-03-29' }, today = '2026-04-02', lateFee = { perDay: 1_000, atMost: 30_000 }, longest = 30, bank = { name: 'BCA', last4: '4021' }, phone = '021 555 0188', currency = 'IDR', defaultChoice = 'now', onSettle, online }: LatePaymentProps) {
@@ -100,10 +98,10 @@ export function LatePayment({ payment = { item: 'Phone', amount: 645_000, due: '
   return (
     <div className="min-h-screen bg-bg text-fg">
       <SkipLink />
-      <SiteHeader product="Acme Pay" links={LINKS} current="Payments" search={false} />
+      <AppHeader product="Acme Pay" />
       <main id="main" className="outline-none">
         {done ? (
-          <Container size="md" className="flex flex-col gap-8 py-12">
+          <Container size="md" className="flex flex-col gap-8 py-8">
             <Heading level={1} ref={title} tabIndex={-1} className="text-balance outline-none">{choice === 'now' ? 'Payment received' : choice === 'help' ? 'Call scheduled' : choice === 'split' ? 'First half received' : 'Due date changed'}</Heading>
             {next}
             <p className="m-0 text-fg-secondary">If something changes, call us on <Link href={`tel:${phone.replace(/\s/g, '')}`}>{phone}</Link>.</p>
@@ -115,7 +113,7 @@ export function LatePayment({ payment = { item: 'Phone', amount: 645_000, due: '
               <Heading level={1} className="text-balance">{`${payment.item} payment overdue`}</Heading>
               <p className="m-0 text-fg-secondary">{`${money(payment.amount)} was due on ${date(payment.due)}, ${days} ${days === 1 ? 'day' : 'days'} ago. Late fee: ${money(fee)}${fee < lateFee.atMost ? `, up to ${money(lateFee.atMost)}` : ''}.`}</p>
             </div>
-            <div className="grid grid-cols-1 items-start gap-8 lg:grid-cols-5">
+            <div className="grid grid-cols-1 items-start gap-x-12 gap-y-8 lg:grid-cols-5">
               <div className="flex min-w-0 flex-col gap-5 lg:col-span-3">
                 <Field group label="Payment options">
                   <RadioGroup variant="card" value={choice} onValueChange={(v) => { setChoice(v); setFailed(false); }}>

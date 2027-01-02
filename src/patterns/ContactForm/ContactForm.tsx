@@ -1,7 +1,6 @@
 'use client';
 import * as React from 'react';
 import { Call, Help, Storefront } from '../../material/icons';
-import { SkipLink } from '../../components/SkipLink/SkipLink';
 import { Button } from '../../components/Button/Button';
 import { Alert } from '../../components/Alert/Alert';
 import { Link } from '../../components/Link/Link';
@@ -11,14 +10,12 @@ import { CascadeSelect, type CascadeOption } from '../../components/CascadeSelec
 import { Textarea } from '../../components/Textarea/Textarea';
 import { Checkbox } from '../../components/Checkbox/Checkbox';
 import { ErrorSummary, type ErrorSummaryItem } from '../../components/ErrorSummary/ErrorSummary';
+import { PageLayout } from '../../blocks/PageLayout/PageLayout';
 import { PageHeader } from '../../blocks/PageHeader/PageHeader';
 import { OfflineBanner } from '../../components/OfflineBanner/OfflineBanner';
-import { SiteHeader } from '../../blocks/SiteHeader/SiteHeader';
-import { Container } from '../../components/Container/Container';
 import { IconTile } from '../../components/IconTile/IconTile';
 import { Heading } from '../../components/Heading/Heading';
 import { Card } from '../../components/Card/Card';
-import { Stack } from '../../components/Stack/Stack';
 
 /* Contact form: a message to the people behind a product, with what they need to answer it, and an answer to say it
    arrived. For an app to copy. What it carries (WCAG 2.2):
@@ -123,17 +120,13 @@ export function ContactForm({ onSend, replyTime = 'within 2 business days', onli
   React.useEffect(() => { if (sent) answer.current?.focus(); }, [sent]);
 
   return (
-    <div className="min-h-screen bg-bg text-fg">
-      <SkipLink />
-      <SiteHeader cart={2} />
-      <Container as="main" size="lg" className="py-8 outline-none" id="main">
-        <Stack gap={0}>
-          <OfflineBanner online={online} placement="inline" className="mb-6">Your message stays here. Sending it needs a connection.</OfflineBanner>
+    <PageLayout>
+          <OfflineBanner online={online} placement="inline">Your message stays here. Sending it needs a connection.</OfflineBanner>
           <PageHeader title="Contact us" description={`We’ll get back to you ${replyTime}.`} />
-          <div className="grid items-start gap-8 pt-6 md:grid-cols-3">
+          <div className="grid items-start gap-x-12 gap-y-8 md:grid-cols-3">
             <div className="min-w-0 md:col-span-2">
             {sent ? (
-              <section aria-labelledby="sent" className="flex flex-col items-start gap-3">
+              <section aria-labelledby="sent" className="flex flex-col items-start gap-4">
                 <IconTile icon="check_circle" tone="success" size="lg" />
                 <h2 id="sent" ref={answer} tabIndex={-1} className="m-0 text-2xl font-semibold outline-none">Message sent</h2>
                 <p className="m-0 max-w-full wrap-anywhere">We’ll reply to {sent.email} {replyTime}.{sent.copy ? ' A copy of your message is on its way there too.' : ''}</p>
@@ -180,8 +173,6 @@ export function ContactForm({ onSend, replyTime = 'within 2 business days', onli
               </ul>
             </section></Card>
           </div>
-        </Stack>
-      </Container>
-    </div>
+    </PageLayout>
   );
 }

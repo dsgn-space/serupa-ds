@@ -1,6 +1,5 @@
 'use client';
 import * as React from 'react';
-import { SkipLink } from '../../components/SkipLink/SkipLink';
 import { Button } from '../../components/Button/Button';
 import { Alert } from '../../components/Alert/Alert';
 import { Avatar } from '../../components/Avatar/Avatar';
@@ -10,10 +9,8 @@ import { formatNumber } from '../../components/FormattedNumber/formatNumber';
 import { FormattedDate } from '../../components/FormattedDate/FormattedDate';
 import { useLocale } from '../../internal/provider';
 import { OfflineBanner } from '../../components/OfflineBanner/OfflineBanner';
-import { AppHeader } from '../../blocks/AppHeader/AppHeader';
-import { Container } from '../../components/Container/Container';
+import { PageLayout } from '../../blocks/PageLayout/PageLayout';
 import { CHEN, DEWI, EKO, SARA } from './acceptInvitePictures';
-import { Stack } from '../../components/Stack/Stack';
 
 /* Accept invite: the page a workspace invite links to. Who invited you, to what, as what, and Join or Decline; or
    why it can't be used any more and what to do. For an app to copy. What it carries (WCAG 2.2):
@@ -104,15 +101,11 @@ export function AcceptInvite({ invite = demo, signedInAs = invite.email, now, on
   React.useEffect(() => { if (done) answer.current?.focus(); }, [done]);
 
   return (
-    <div className="min-h-screen bg-bg text-fg">
-      <SkipLink />
-      <AppHeader size="prose"><Link underline="hover" href="#help">Help</Link></AppHeader>
-      <Container as="main" size="prose" className="py-8 outline-none" id="main">
-        <Stack gap={0}>
-          <OfflineBanner online={online} placement="inline" className="mb-6">You can read the invitation; joining needs a connection.</OfflineBanner>
-          <div className="mx-auto flex w-full max-w-md flex-col gap-6 pt-8 wrap-anywhere">
+    <PageLayout size="prose">
+          <OfflineBanner online={online} placement="inline">You can read the invitation; joining needs a connection.</OfflineBanner>
+          <div className="mx-auto flex w-full max-w-md flex-col gap-6 wrap-anywhere">
             {done ? (
-              <section aria-labelledby="invite-answer" className="flex flex-col items-start gap-3">
+              <section aria-labelledby="invite-answer" className="flex flex-col items-start gap-4">
                 <h1 id="invite-answer" ref={answer} tabIndex={-1} className="m-0 text-3xl font-semibold outline-none">
                   {done === 'joined' ? `You’ve joined ${invite.workspace}` : 'Invite declined'}
                 </h1>
@@ -161,8 +154,6 @@ export function AcceptInvite({ invite = demo, signedInAs = invite.email, now, on
               </>
             )}
           </div>
-        </Stack>
-      </Container>
-    </div>
+    </PageLayout>
   );
 }

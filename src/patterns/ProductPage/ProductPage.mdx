@@ -30,7 +30,7 @@ One product in a shop: its pictures, its price, the choices to make (a color, a 
 - **The color in the first picture is picked to start with** (`defaultChoice`), and picking another shows its picture. A size never is, unless only one is in stock. A size picked by default is how people buy the wrong size.
 - **Add to cart with a choice missing says which**: "Select a size." next to that group, and focus goes to its first radio (3.3.1, 3.3.3). The button is never disabled while a choice is missing: a disabled button can't say what it's waiting for.
 - **The quantity sits beside Add to cart** and keeps to what's in stock. The line under it says "In stock", or how many are left when it's five or fewer (3.3.2, 3.3.4).
-- **Adding says what was added, in full.** The button shows it's busy, then a toast says "Added to your cart: 2 × Linen shirt, Sand, M", and the cart link in the header carries the new count in its name (4.1.3).
+- **Adding says what was added, in full.** The button shows it's busy, then a toast says "Added to your cart: 2 × Linen shirt, Sand, M" (4.1.3).
 - **An add that fails says so above the button** and keeps every choice.
 - **None left says "Sold out"** in place of the choices and the button.
 - **The product's name is the h1**; Product details and Reviews are h2 sections, and each review's title an h3 (1.3.1, 2.4.6).
@@ -39,7 +39,7 @@ One product in a shop: its pictures, its price, the choices to make (a color, a 
 
 ## What stays your app's job
 
-- **The cart.** `onAddToCart` gets the choice for each option and the quantity: return its promise, and reject it when adding fails. Pass the cart's count as `cartCount`.
+- **The cart.** `onAddToCart` gets the choice for each option and the quantity: return its promise, and reject it when adding fails. 
 - **Stock per combination.** Here a choice is sold out on its own. When Navy is gone only in M, mark M sold out once Navy is picked, by passing new `options`.
 - **Prices per variant.** When a choice changes the price, pass the new `price`, and say the change in a status so it isn't missed.
 - **The pictures and their alt text.** Write each alt for what that picture adds. Give each color the number of its `picture`, and picking it shows it.

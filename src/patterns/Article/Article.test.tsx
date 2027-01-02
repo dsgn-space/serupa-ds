@@ -50,13 +50,6 @@ describe('Patterns/Article', () => {
     await expect.element(screen.getByText('Ana Putri')).toBeVisible();
   });
 
-  test('the breadcrumb leads back to the blog and marks this post as the current page', async () => {
-    await render(<Article title="A new start page" />);
-    const crumbs = page.getByRole('navigation', { name: /breadcrumb/i });
-    expect(crumbs.getByRole('link', { name: 'Blog' }).element().getAttribute('href')).toBe('#blog');
-    expect(crumbs.element().querySelector('[aria-current="page"]')?.textContent).toContain('A new start page');
-  });
-
   test('each "Read next" card is a link named by the post\'s title, and with none the section isn\'t there', async () => {
     const screen = await render(<Article />);
     const next = page.getByRole('region', { name: 'Read next' });

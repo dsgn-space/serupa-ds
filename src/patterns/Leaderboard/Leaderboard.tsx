@@ -1,12 +1,13 @@
 'use client';
 import * as React from 'react';
-import { Group, Leaderboard as LeaderboardIcon, Trophy } from '../../material/icons';
+import { Leaderboard as LeaderboardIcon } from '../../material/icons';
 import { Avatar } from '../../components/Avatar/Avatar';
 import { Badge } from '../../components/Badge/Badge';
 import { SegmentedControl } from '../../components/SegmentedControl/SegmentedControl';
 import { Table, TableHead, TableBody, TableRow, TableHeaderCell, TableCell } from '../../components/Table/Table';
 import { formatNumber } from '../../components/FormattedNumber/formatNumber';
 import { useLocale } from '../../internal/provider';
+import { PageLayout } from '../../blocks/PageLayout/PageLayout';
 import { EmptyLoadFailed } from '../../blocks/EmptyStates/EmptyStates';
 import { Skeleton } from '../../components/Skeleton/Skeleton';
 import { Card } from '../../components/Card/Card';
@@ -14,10 +15,8 @@ import { PageHeader } from '../../blocks/PageHeader/PageHeader';
 import { OfflineBanner } from '../../components/OfflineBanner/OfflineBanner';
 import { EmptyState } from '../../components/EmptyState/EmptyState';
 import { Icon } from '../../components/Icon/Icon';
-import { Stack } from '../../components/Stack/Stack';
 import { MEDALS } from './medals';
 import { ANA, CHEN, DEWI, KOFI, LENA, SARA } from './leaderboardPictures';
-import { Workspace, type WorkspaceGroup } from '../../blocks/Workspace/Workspace';
 
 /* Leaderboard: who's ahead this week, this month or of all time, where you are, and who's moving. For an app to copy.
    What it carries (WCAG 2.2):
@@ -84,13 +83,6 @@ export function ordinal(n: number) {
   return `${n}${s}`;
 }
 
-// The places in this app. Yours go here.
-const PLACES: WorkspaceGroup[] = [{ links: [
-  { label: 'Today', href: '#today', icon: 'directions_walk' },
-  { label: 'Challenges', href: '#challenges', icon: Trophy },
-  { label: 'Friends', href: '#friends', icon: Group },
-  { label: 'History', href: '#history', icon: 'bar_chart' },
-] }];
 
 /** How many places someone moved: an arrow and the words. */
 function Moved({ by, words, short }: { by: number; words: string; short: string }) {
@@ -142,21 +134,20 @@ export function Leaderboard({ players = demo, me = 'ana', top = 5, loading = fal
   );
 
   return (
-    <Workspace current="Challenges" product="Acme Steps" nav={PLACES} busy={loading && !loadFailed}>
-        <Stack gap={0}>
-          <OfflineBanner online={online} placement="inline" className="mb-6">These scores are from when the page loaded. They update when you’re back.</OfflineBanner>
-          <PageHeader breadcrumb={[{ label: 'Challenges', href: '#challenges' }, { label: 'Leaderboard' }]} title="Leaderboard"
+    <PageLayout product="Acme Steps" busy={loading && !loadFailed}>
+          <OfflineBanner online={online} placement="inline">These scores are from when the page loaded. They update when you’re back.</OfflineBanner>
+          <PageHeader title="Leaderboard"
             description={loading || loadFailed || !players.length ? undefined : mine ? `You’re ${placeWords(mine).toLowerCase()} of ${num(players.length)} ${long}, with ${num(mine.points[period])} ${mine.points[period] === 1 ? 'point' : 'points'}.` : `${num(players.length)} ${players.length === 1 ? 'person' : 'people'} taking part.`} />
-          {loadFailed ? <div className="pt-6"><EmptyLoadFailed title="Couldn’t load the leaderboard" onRetry={onRetry} headingLevel={2} /></div>
-            : loading ? <Card className="mt-6"><Skeleton shape="text" lines={6} label="Loading the leaderboard" /></Card>
-            : !players.length ? <div className="pt-6"><EmptyState icon={LeaderboardIcon} title="No scores yet" headingLevel={2}
-                description="Log your steps to start earning points." /></div> : (<>
-          <div className="flex flex-wrap items-center justify-between gap-3 pt-6">
+          {loadFailed ? <EmptyLoadFailed title="Couldn’t load the leaderboard" onRetry={onRetry} headingLevel={2} />
+            : loading ? <Card><Skeleton shape="text" lines={6} label="Loading the leaderboard" /></Card>
+            : !players.length ? <EmptyState icon={LeaderboardIcon} title="No scores yet" headingLevel={2}
+                description="Log your steps to start earning points." /> : (<>
+          <div className="flex flex-col gap-4">
+<div className="flex flex-wrap items-center justify-between gap-3">
             <SegmentedControl aria-label="Period" value={period} onValueChange={setPeriod} options={PERIODS.map(({ value, label }) => ({ value, label }))} />
             <p role="status" id="board-period" className="sr-only">Showing points {long}</p>
           </div>
-          <div className="pt-6">
-            <Table caption={`Leaderboard, points ${long}`} hideCaption>
+          <Table caption={`Leaderboard, points ${long}`} hideCaption>
               <TableHead><TableRow>
                 <TableHeaderCell className="w-20">Place</TableHeaderCell>
                 <TableHeaderCell>Name</TableHeaderCell>
@@ -177,9 +168,8 @@ export function Leaderboard({ players = demo, me = 'ana', top = 5, loading = fal
                 ) : null}
               </TableBody>
             </Table>
-          </div>
+</div>
           </>)}
-        </Stack>
-    </Workspace>
+    </PageLayout>
   );
 }

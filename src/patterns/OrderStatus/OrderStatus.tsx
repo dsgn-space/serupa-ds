@@ -1,7 +1,6 @@
 'use client';
 import * as React from 'react';
 import { MaskedValue } from '../../components/MaskedValue/MaskedValue';
-import { SkipLink } from '../../components/SkipLink/SkipLink';
 import { Button } from '../../components/Button/Button';
 import { Heading } from '../../components/Heading/Heading';
 import { Dialog } from '../../components/Dialog/Dialog';
@@ -18,12 +17,10 @@ import { FormattedNumber } from '../../components/FormattedNumber/FormattedNumbe
 import { formatNumber } from '../../components/FormattedNumber/formatNumber';
 import { FormattedDate } from '../../components/FormattedDate/FormattedDate';
 import { useLocale } from '../../internal/provider';
-import { SiteHeader } from '../../blocks/SiteHeader/SiteHeader';
+import { PageLayout } from '../../blocks/PageLayout/PageLayout';
 import { PageHeader } from '../../blocks/PageHeader/PageHeader';
 import { EmptyLoadFailed } from '../../blocks/EmptyStates/EmptyStates';
 import { OfflineBanner } from '../../components/OfflineBanner/OfflineBanner';
-import { Container } from '../../components/Container/Container';
-import { Stack } from '../../components/Stack/Stack';
 import { LINEN, TOTE } from './orderStatusPictures';
 
 /* Order status: when an order arrives, how far it has come, what's in it, and where to get help. The parcel and its items
@@ -185,20 +182,16 @@ export function OrderStatus({ order: start = demo, currency = 'USD', onCancel, l
   const track = !order.cancelled && !cancelable ? order.carrier : undefined;
   const part = 'flex flex-col gap-3 border-t border-separator pt-6';
   return (
-    <div className="min-h-screen bg-bg text-fg">
-      <SkipLink />
-      <SiteHeader cart={2} />
-      <Container as="main" size="lg" className="py-8 outline-none" id="main" aria-busy={loading && !loadFailed ? true : undefined}>
-        <Stack gap={0}>
-          <OfflineBanner online={online} placement="inline" className="mb-6">This may not be the latest status. Canceling needs a connection.</OfflineBanner>
-          <PageHeader breadcrumb={[{ label: 'Orders', href: '#orders' }, { label: name }]} title={name} headingRef={heading}
+    <PageLayout busy={loading && !loadFailed}>
+          <OfflineBanner online={online} placement="inline">This may not be the latest status. Canceling needs a connection.</OfflineBanner>
+          <PageHeader title={name} headingRef={heading}
             description={placed && !loading && !loadFailed ? <>Placed on <FormattedDate value={placed} dateStyle="long" /></> : undefined}
             secondary={loading || loadFailed ? undefined : [{ label: 'View invoice', href: '#invoice' }]} />
 
-          <div className={loading || loadFailed ? 'pt-6' : 'grid grid-cols-1 items-start gap-8 pt-6 lg:grid-cols-3 lg:gap-12'}>
+          <div className={loading || loadFailed ? undefined : 'grid grid-cols-1 items-start gap-x-12 gap-y-8 lg:grid-cols-3'}>
             {loadFailed ? <EmptyLoadFailed title="Couldn’t load the order" onRetry={onRetry} headingLevel={2} />
               : loading ? <Card><Skeleton shape="text" lines={5} label="Loading order" /></Card> : <>
-                <div className="flex min-w-0 flex-col gap-10 lg:col-span-2">
+                <div className="flex min-w-0 flex-col gap-8 lg:col-span-2">
                   <Card as="section" aria-labelledby="stage" className="flex flex-col gap-6">
                     <div className="flex flex-wrap items-start justify-between gap-4">
                       <div className="flex min-w-0 flex-col gap-1">
@@ -241,7 +234,7 @@ export function OrderStatus({ order: start = demo, currency = 'USD', onCancel, l
                 </div>
 
                 <Card className="flex min-w-0 flex-col gap-6 text-sm">
-                  <section aria-labelledby="sums" className="flex flex-col gap-3">
+                  <section aria-labelledby="sums" className="flex flex-col gap-4">
                     <Heading level={2} size="lg" id="sums">Order summary</Heading>
                     <DescriptionList layout="split" className="gap-2">
                       <DescriptionItem term="Subtotal">{money(sum)}</DescriptionItem>
@@ -282,9 +275,8 @@ export function OrderStatus({ order: start = demo, currency = 'USD', onCancel, l
               </div>
             </div>
           </Dialog>
-        </Stack>
-      </Container>
+      
       <Toaster />
-    </div>
+    </PageLayout>
   );
 }

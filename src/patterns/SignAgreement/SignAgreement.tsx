@@ -1,6 +1,5 @@
 'use client';
 import * as React from 'react';
-import { SkipLink } from '../../components/SkipLink/SkipLink';
 import { Alert } from '../../components/Alert/Alert';
 import { Button } from '../../components/Button/Button';
 import { Checkbox } from '../../components/Checkbox/Checkbox';
@@ -10,15 +9,11 @@ import { Prose } from '../../components/Prose/Prose';
 import { ScrollArea } from '../../components/ScrollArea/ScrollArea';
 import { SignaturePad, type SignatureValue } from '../../components/SignaturePad/SignaturePad';
 import { ErrorSummary, type ErrorSummaryItem } from '../../components/ErrorSummary/ErrorSummary';
+import { PageLayout } from '../../blocks/PageLayout/PageLayout';
 import { PageHeader } from '../../blocks/PageHeader/PageHeader';
 import { OfflineBanner } from '../../components/OfflineBanner/OfflineBanner';
-import { SiteHeader } from '../../blocks/SiteHeader/SiteHeader';
-import { Container } from '../../components/Container/Container';
 import { IconTile } from '../../components/IconTile/IconTile';
-import { Stack } from '../../components/Stack/Stack';
 
-// The pages of this site. Yours go here.
-const LINKS = [{ label: 'Documents', href: '#documents' }, { label: 'Templates', href: '#templates' }];
 
 /* Sign agreement: an agreement to read in a box of its own, a box to tick that you agree, and your signature, drawn or
    typed. For an app to copy. What it carries (WCAG 2.2):
@@ -99,16 +94,12 @@ export function SignAgreement({ title = 'Design services agreement', children = 
   React.useEffect(() => { if (signed) answer.current?.focus(); }, [signed]);
 
   return (
-    <div className="min-h-screen bg-bg text-fg">
-      <SkipLink />
-      <SiteHeader links={LINKS} current="Documents" search={false} />
-      <Container as="main" size="md" className="py-8 outline-none" id="main">
-        <Stack gap={6}>
+    <PageLayout size="md">
           <OfflineBanner online={online} placement="inline">You can read the agreement. Signing it needs a connection.</OfflineBanner>
-          <PageHeader breadcrumb={[{ label: 'Documents', href: '#documents' }, { label: title }]} title={title}
+          <PageHeader title={title}
             description={`Prepared for ${signer}. Review the agreement, then sign below.`} />
           {signed ? (
-            <section aria-labelledby="sign-done" className="flex flex-col items-start gap-3">
+            <section aria-labelledby="sign-done" className="flex flex-col items-start gap-4">
               <IconTile icon="check_circle" tone="success" size="lg" />
               <Heading level={2} size="lg" id="sign-done" ref={answer} tabIndex={-1} className="outline-none">Signed</Heading>
               <p className="m-0">Thanks, {signer}. We’ve emailed you a copy of the signed agreement.</p>
@@ -137,8 +128,6 @@ export function SignAgreement({ title = 'Design services agreement', children = 
               </form>
             </>
           )}
-        </Stack>
-      </Container>
-    </div>
+    </PageLayout>
   );
 }

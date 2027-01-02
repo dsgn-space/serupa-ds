@@ -12,11 +12,10 @@ import { Skeleton } from '../../components/Skeleton/Skeleton';
 import { Toaster, toast } from '../../components/Toast/Toast';
 import { formatNumber } from '../../components/FormattedNumber/formatNumber';
 import { useLocale } from '../../internal/provider';
+import { PageLayout } from '../../blocks/PageLayout/PageLayout';
 import { PageHeader } from '../../blocks/PageHeader/PageHeader';
 import { EmptyLoadFailed, EmptyNoResults } from '../../blocks/EmptyStates/EmptyStates';
 import { OfflineBanner } from '../../components/OfflineBanner/OfflineBanner';
-import { Stack } from '../../components/Stack/Stack';
-import { Workspace } from '../../blocks/Workspace/Workspace';
 import { GITHUB, GOOGLE_CALENDAR, GOOGLE_DRIVE, SLACK, STRIPE, ZAPIER } from './integrationLogos';
 
 /* Integrations: the other apps a workspace can connect, which are connected, connecting one and disconnecting one.
@@ -174,8 +173,7 @@ export function Integrations({ apps = demo, onConnect, onDisconnect, loading = f
   );
 
   return (
-    <Workspace current="Integrations">
-        <Stack gap={6}>
+    <PageLayout>
           <OfflineBanner online={online} placement="inline">These are the apps loaded before you went offline. Connecting or disconnecting needs a connection.</OfflineBanner>
           <PageHeader title="Integrations" />
 
@@ -185,7 +183,7 @@ export function Integrations({ apps = demo, onConnect, onDisconnect, loading = f
               {[0, 1, 2, 3].map((i) => <li key={i}><Card><Skeleton shape="text" lines={3} label={i === 0 ? 'Loading integrations' : ''} /></Card></li>)}
             </ul>
           ) : <>
-            <div className="flex flex-wrap items-end justify-between gap-3">
+            <div className="flex flex-wrap items-center justify-between gap-3">
               <div className="w-full max-w-md">
                 <SearchInput aria-label="Search integrations" placeholder="Search integrations" ref={search} value={query} onChange={(e) => setQuery(e.target.value)} onClear={() => setQuery('')} clearLabel="Clear the search" />
               </div>
@@ -211,8 +209,8 @@ export function Integrations({ apps = demo, onConnect, onDisconnect, loading = f
               </div>
             </div>
           </Dialog>
-        </Stack>
+        
       <Toaster />
-    </Workspace>
+    </PageLayout>
   );
 }

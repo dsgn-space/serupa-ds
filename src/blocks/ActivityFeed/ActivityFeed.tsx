@@ -49,10 +49,11 @@ export interface ActivityEvent {
 export interface ActivityFeedProps {
   /** What happened, newest first. */
   events: readonly ActivityEvent[];
-  /** Loads the next page. Return its promise, so the button shows loading and takes one press at a time. */
-  onLoadMore: () => void | PromiseLike<unknown>;
-  /** False after the last page. */
-  hasMore: boolean;
+  /** Loads the next page. Return its promise, so the button shows loading and takes one press at a time. Leave it out
+      for a short feed that only shows the latest: then there's no button. */
+  onLoadMore?: (() => void | PromiseLike<unknown>) | undefined;
+  /** False after the last page. Default: false. */
+  hasMore?: boolean | undefined;
   /** How many events there are in all, for "Showing 20 of 134". */
   total?: number | undefined;
   /** The feed's heading. Default: "Activity". */
@@ -82,7 +83,7 @@ export interface ActivityFeedProps {
 }
 
 /** Who did what and when, newest first, with "Load more" that keeps focus in place and says how many were added. */
-export function ActivityFeed({ events, onLoadMore, hasMore, total, title = 'Activity', headingLevel = 2, headingSize, emptyText = 'No activity yet', loadMoreLabel, endText, loading = false, loadingCount = 3, loadingLabel, loadFailed = false, onRetry, loadFailedText = 'Couldn’t load the activity' }: ActivityFeedProps) {
+export function ActivityFeed({ events, onLoadMore, hasMore = false, total, title = 'Activity', headingLevel = 2, headingSize, emptyText = 'No activity yet', loadMoreLabel, endText, loading = false, loadingCount = 3, loadingLabel, loadFailed = false, onRetry, loadFailedText = 'Couldn’t load the activity' }: ActivityFeedProps) {
   const id = React.useId();
   return (
     <section aria-labelledby={id} className="flex flex-col gap-4">
@@ -106,7 +107,7 @@ export function ActivityFeed({ events, onLoadMore, hasMore, total, title = 'Acti
             <TimelineItem key={e.id} tone={e.status}
               // on the card's own background, so initials keep their contrast whatever the event's tone
               icon={<span className="inline-flex rounded-full bg-bg-raised"><Avatar size="xs" name={e.actor.name} src={e.actor.avatar} alt="" /></span>}
-              title={<span className="flex flex-wrap items-start gap-2 font-normal">
+              title={<span className="flex flex-wrap items-start gap-2 text-sm font-normal">
                 <span className="flex min-w-0 grow basis-40 flex-col">
                   <span><strong className="font-semibold">{e.actor.name}</strong> {line(e)}</span>
                   <RelativeTime date={e.date} className="text-sm whitespace-normal text-fg-secondary" />
@@ -116,7 +117,7 @@ export function ActivityFeed({ events, onLoadMore, hasMore, total, title = 'Acti
           ))}
         </Timeline>
       )}
-      {!loading && !loadFailed && events.length > 0 && <LoadMore onLoadMore={onLoadMore} hasMore={hasMore} count={events.length} total={total} label={loadMoreLabel} endText={endText} />}
+      {!loading && !loadFailed && events.length > 0 && onLoadMore && <LoadMore onLoadMore={onLoadMore} hasMore={hasMore} count={events.length} total={total} label={loadMoreLabel} endText={endText} />}
     </section>
   );
 }

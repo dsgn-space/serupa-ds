@@ -4,7 +4,6 @@ import { MaskedValue } from '../../components/MaskedValue/MaskedValue';
 import { Savings } from '../../material/icons';
 import { Button } from '../../components/Button/Button';
 import { Card } from '../../components/Card/Card';
-import { Container } from '../../components/Container/Container';
 import { EmptyState } from '../../components/EmptyState/EmptyState';
 import { formatDate } from '../../components/FormattedDate/FormattedDate';
 import { formatNumber } from '../../components/FormattedNumber/formatNumber';
@@ -12,10 +11,9 @@ import { Heading } from '../../components/Heading/Heading';
 import { OfflineBanner } from '../../components/OfflineBanner/OfflineBanner';
 import { Progress } from '../../components/Progress/Progress';
 import { Skeleton } from '../../components/Skeleton/Skeleton';
-import { SkipLink } from '../../components/SkipLink/SkipLink';
 import { Toaster, toast } from '../../components/Toast/Toast';
+import { PageLayout } from '../../blocks/PageLayout/PageLayout';
 import { EmptyLoadFailed } from '../../blocks/EmptyStates/EmptyStates';
-import { SiteHeader } from '../../blocks/SiteHeader/SiteHeader';
 import { useLocale } from '../../internal/provider';
 import { PayDialog, type PayAsk } from './PayDialog';
 import { PayMonths } from './PayMonths';
@@ -50,8 +48,6 @@ export interface RepaymentScheduleProps {
   online?: boolean | undefined;
 }
 
-// The pages of this site. Yours go here.
-const LINKS = [{ label: 'Payments', href: '#payments' }, { label: 'Shops', href: '#shops' }, { label: 'Help', href: '#help' }];
 
 /** What's owed, as months that get shorter until it's done. */
 export function RepaymentSchedule({ plans: startPlans = demoPlans, bank = { name: 'BCA', last4: '4021' }, currency = 'IDR', onPay, loading = false, loadFailed = false, onRetry, online }: RepaymentScheduleProps) {
@@ -78,11 +74,7 @@ export function RepaymentSchedule({ plans: startPlans = demoPlans, bank = { name
 
   const lines = linesOf(plans), next = lines[0], owed = lines.reduce((n, l) => n + l.amount, 0);
   return (
-    <div className="min-h-screen bg-bg text-fg">
-      <SkipLink />
-      <SiteHeader product="Acme Pay" links={LINKS} current="Payments" search={false} />
-      <main id="main" className="outline-none" aria-busy={loading && !loadFailed ? true : undefined}>
-        <Container size="lg" className="flex flex-col gap-12 py-8">
+    <PageLayout product="Acme Pay" busy={loading && !loadFailed}>
           <OfflineBanner online={online} placement="inline">Your payments are as they were when the page loaded. Paying needs a connection.</OfflineBanner>
           <div className="flex flex-col gap-6">
             <Heading level={1} ref={title} tabIndex={-1} className="outline-none">Payments</Heading>
@@ -129,10 +121,9 @@ export function RepaymentSchedule({ plans: startPlans = demoPlans, bank = { name
               </section>
             </>
           )}
-        </Container>
-      </main>
+        
       {ask ? <PayDialog key={ask.n} ask={ask.q} open={ask.open} bank={bank} money={money} finalFocus={afterAsk} onClose={close} onPay={pay} /> : null}
       <Toaster />
-    </div>
+    </PageLayout>
   );
 }

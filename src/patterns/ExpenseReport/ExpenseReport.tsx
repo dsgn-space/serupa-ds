@@ -1,6 +1,6 @@
 'use client';
 import * as React from 'react';
-import { BeachAccess, Delete, Draft as DraftIcon, Group, Home, ReceiptLong, Schedule } from '../../material/icons';
+import { Delete, Draft as DraftIcon } from '../../material/icons';
 import { Button } from '../../components/Button/Button';
 import { SplitButton } from '../../components/SplitButton/SplitButton';
 import { MenuItem } from '../../components/Menu/Menu';
@@ -18,6 +18,7 @@ import { Table, TableHead, TableBody, TableFoot, TableRow, TableHeaderCell, Tabl
 import { formatNumber } from '../../components/FormattedNumber/formatNumber';
 import { useLocale } from '../../internal/provider';
 import { announce } from '../../internal/announce';
+import { PageLayout } from '../../blocks/PageLayout/PageLayout';
 import { EmptyLoadFailed } from '../../blocks/EmptyStates/EmptyStates';
 import { Skeleton } from '../../components/Skeleton/Skeleton';
 import { ErrorSummary, type ErrorSummaryItem } from '../../components/ErrorSummary/ErrorSummary';
@@ -27,8 +28,6 @@ import { OfflineBanner } from '../../components/OfflineBanner/OfflineBanner';
 import { Icon } from '../../components/Icon/Icon';
 import { IconButton } from '../../components/IconButton/IconButton';
 import { IconTile } from '../../components/IconTile/IconTile';
-import { Stack } from '../../components/Stack/Stack';
-import { Workspace, type WorkspaceGroup } from '../../blocks/Workspace/Workspace';
 
 /* Expense report: add what you spent, one expense at a time, see them in a table with the total, and send the report
    to be paid back. For an app to copy. What it carries (WCAG 2.2):
@@ -112,15 +111,6 @@ export function expenseProblems(d: Draft, today: string, receiptOver: number): P
 export const missingReceipts = (expenses: readonly Expense[], receiptOver: number) => expenses.filter((e) => e.amount > receiptOver && !e.receipt);
 
 /** The report's page: the app’s frame, then main with the h1, the add form, the expenses and Send. */
-// The places in this app. Yours go here.
-const PLACES: WorkspaceGroup[] = [{ links: [
-  { label: 'Home', href: '#home', icon: Home },
-  { label: 'Time off', href: '#time-off', icon: BeachAccess },
-  { label: 'Timesheets', href: '#timesheets', icon: Schedule },
-  { label: 'Expenses', href: '#expenses', icon: ReceiptLong },
-  { label: 'Approvals', href: '#approvals', icon: 'task_alt' },
-  { label: 'Your team', href: '#team', icon: Group },
-] }];
 
 /** The add form's parts, in the order they show. */
 const PARTS = ['date', 'category', 'what', 'amount', 'receipt'] as const;
@@ -191,16 +181,15 @@ export function ExpenseReport({ title = 'Trip to Bandung, February', expenses = 
   React.useEffect(() => { if (sent) answer.current?.focus(); }, [sent]);
 
   return (
-    <Workspace current="Expenses" product="Acme People" nav={PLACES} busy={loading && !loadFailed}>
-        <Stack gap={0}>
-          <OfflineBanner online={online} placement="inline" className="mb-6">Your expenses stay here. Sending the report needs a connection.</OfflineBanner>
-          <PageHeader breadcrumb={[{ label: 'Expense reports', href: '#reports' }, { label: title }]} title={title}
+    <PageLayout product="Acme People" busy={loading && !loadFailed}>
+          <OfflineBanner online={online} placement="inline">Your expenses stay here. Sending the report needs a connection.</OfflineBanner>
+          <PageHeader title={title}
             description={`Receipts are required for expenses over ${money(receiptOver)}.`} />
-          {loadFailed ? <div className="pt-6"><EmptyLoadFailed title="Couldn’t load your expenses" onRetry={onRetry} headingLevel={2} /></div>
-            : loading ? <Card className="mt-6"><Skeleton shape="text" lines={6} label="Loading expenses" /></Card> : (<>
-          <div className="flex flex-col gap-8 pt-6">
+          {loadFailed ? <EmptyLoadFailed title="Couldn’t load your expenses" onRetry={onRetry} headingLevel={2} />
+            : loading ? <Card><Skeleton shape="text" lines={6} label="Loading expenses" /></Card> : (<>
+          <div className="flex flex-col gap-8">
             {sent ? (
-              <section aria-labelledby="report-sent" className="flex flex-col items-start gap-3">
+              <section aria-labelledby="report-sent" className="flex flex-col items-start gap-4">
                 <IconTile icon="check_circle" tone="success" size="lg" />
                 <h2 id="report-sent" ref={answer} tabIndex={-1} className="m-0 text-2xl font-semibold outline-none">Sent for approval</h2>
                 <p className="m-0">{`${formatNumber(sent.length, locale)} ${sent.length === 1 ? 'expense' : 'expenses'}`}, {money(sent.reduce((s, e) => s + e.amount, 0))} total. Once approved, you’ll be reimbursed with your next paycheck.</p>
@@ -291,7 +280,6 @@ export function ExpenseReport({ title = 'Trip to Bandung, February', expenses = 
             )}
           </div>
           </>)}
-        </Stack>
-    </Workspace>
+    </PageLayout>
   );
 }

@@ -18,7 +18,7 @@ import { Skeleton } from '../../components/Skeleton/Skeleton';
 import { SkipLink } from '../../components/SkipLink/SkipLink';
 import { EmptyLoadFailed } from '../../blocks/EmptyStates/EmptyStates';
 import { ActionBar } from '../../blocks/ActionBar/ActionBar';
-import { SiteHeader } from '../../blocks/SiteHeader/SiteHeader';
+import { AppHeader } from '../../blocks/AppHeader/AppHeader';
 import { useLocale } from '../../internal/provider';
 import { StayInside, StayOutside } from './StayAbout';
 import { StayGallery } from './StayGallery';
@@ -59,8 +59,6 @@ export interface StayPageProps {
 
 const plural = (n: number, one: string) => `${n} ${one}${n === 1 ? '' : 's'}`;
 
-// The pages of this site. Yours go here.
-const LINKS = [{ label: 'Stays', href: '#stays' }, { label: 'Saved', href: '#saved' }, { label: 'Trips', href: '#trips' }];
 
 /** One place to stay: its photos, what people ask, and a price that follows the dates. */
 export function StayPage({ place = demoPlace, today = '2026-03-11', defaultDates, currency = 'IDR', cancelDays = 5, onReserve, loading = false, loadFailed = false, onRetry, online }: StayPageProps) {
@@ -102,7 +100,7 @@ export function StayPage({ place = demoPlace, today = '2026-03-11', defaultDates
     return (
       <div className="min-h-screen bg-bg text-fg">
         <SkipLink />
-        <SiteHeader product="Acme Stays" links={LINKS} current="Stays" search={false} size="lg" />
+        <AppHeader product="Acme Stays" />
         <main id="main" className="outline-none" aria-busy={loading && !loadFailed ? true : undefined}>
           <Container size="lg" className="py-8">
             <Heading level={1} className="sr-only">A place to stay</Heading>
@@ -115,9 +113,9 @@ export function StayPage({ place = demoPlace, today = '2026-03-11', defaultDates
   return (
     <div className="min-h-screen bg-bg text-fg">
       <SkipLink />
-      <SiteHeader product="Acme Stays" links={LINKS} current="Stays" search={false} size="lg" />
+      <AppHeader product="Acme Stays" />
       <main id="main" className="outline-none">
-        <Container size="lg" className="flex flex-col gap-6 py-8">
+        <Container size="lg" className="flex flex-col gap-8 py-8">
           <OfflineBanner online={online} placement="inline">This is the place as it was when the page loaded. Reserving it needs a connection.</OfflineBanner>
           <div className="flex flex-col gap-2">
             <Heading level={1} className="text-balance">{place.name}</Heading>
@@ -129,7 +127,7 @@ export function StayPage({ place = demoPlace, today = '2026-03-11', defaultDates
           </div>
           <StayGallery photos={place.photos} />
         </Container>
-        <Container size="lg" className="flex flex-col gap-10 pb-12 lg:flex-row-reverse lg:gap-16">
+        <Container size="lg" className="flex flex-col gap-8 pb-8 lg:flex-row-reverse lg:gap-12">
           <div className="lg:w-1/3 lg:shrink-0">
             <Card as="section" variant="elevated" aria-label="Your stay" ref={card} className="top-8 flex flex-col gap-5 lg:sticky">
               <p role="status" className="m-0 text-lg"><span className={dates && !free ? 'font-semibold' : 'text-2xl font-semibold tabular-nums'}>{amount}</span>{note ? ` ${note}` : null}</p>
@@ -159,9 +157,9 @@ export function StayPage({ place = demoPlace, today = '2026-03-11', defaultDates
               ) : null}
             </Card>
           </div>
-          <div className="flex min-w-0 flex-col gap-12 lg:flex-1"><StayInside place={place} /></div>
+          <div className="flex min-w-0 flex-col gap-8 lg:flex-1"><StayInside place={place} /></div>
         </Container>
-        <div className="border-t border-separator"><Container size="lg" className="flex flex-col gap-16 py-16"><StayOutside place={place} /></Container></div>
+        <div className="border-t border-separator"><Container size="lg" className="flex flex-col gap-8 py-8"><StayOutside place={place} /></Container></div>
         {away ? (
           <ActionBar label="Price" sticky size="lg" action={<Button size="lg" onClick={free ? reserve : toDates}>{free ? 'Reserve' : dates ? 'Change dates' : 'Choose dates'}</Button>}>
             <p className="m-0"><span className="block text-lg font-semibold tabular-nums">{amount}</span><span className="text-sm text-fg-secondary">{note || range(dates ?? { start: today, end: today })}</span></p>

@@ -1,6 +1,5 @@
 'use client';
 import * as React from 'react';
-import { SkipLink } from '../../components/SkipLink/SkipLink';
 import { Button } from '../../components/Button/Button';
 import { Alert } from '../../components/Alert/Alert';
 import { Avatar } from '../../components/Avatar/Avatar';
@@ -13,15 +12,11 @@ import { Attachment } from '../../components/Attachment/Attachment';
 import { Textarea } from '../../components/Textarea/Textarea';
 import { Toaster, toast } from '../../components/Toast/Toast';
 import { FormattedDate } from '../../components/FormattedDate/FormattedDate';
+import { PageLayout } from '../../blocks/PageLayout/PageLayout';
 import { PageHeader } from '../../blocks/PageHeader/PageHeader';
 import { OfflineBanner } from '../../components/OfflineBanner/OfflineBanner';
-import { SiteHeader } from '../../blocks/SiteHeader/SiteHeader';
-import { Container } from '../../components/Container/Container';
 import { ANA, RINA } from './supportTicketPictures';
-import { Stack } from '../../components/Stack/Stack';
 
-// The pages of this site. Yours go here.
-const LINKS = [{ label: 'Help center', href: '#help' }, { label: 'Your requests', href: '#tickets' }];
 
 /* Support ticket: one request to a support team, as the person who asked sees it. Status, the
    conversation so far, and a reply box; or a way to reopen it once solved. For an app to copy. What it carries
@@ -153,14 +148,10 @@ export function SupportTicket({ ticket = demo, onReply, onSolve, onReopen, onlin
   }, [state]);
 
   return (
-    <div className="min-h-screen bg-bg text-fg">
-      <SkipLink />
-      <SiteHeader product="Acme help" links={LINKS} current="Your requests" />
-      <Container as="main" size="lg" className="py-8 outline-none" id="main">
-        <Stack gap={0}>
-          <OfflineBanner online={online} placement="inline" className="mb-6">Your reply stays here. Sending it needs a connection.</OfflineBanner>
-          <PageHeader breadcrumb={[{ label: 'Your requests', href: '#tickets' }, { label: ticket.reference }]} title={ticket.subject} />
-          <div className="grid items-start gap-x-16 gap-y-8 pt-6 lg:grid-cols-3">
+    <PageLayout product="Acme help">
+          <OfflineBanner online={online} placement="inline">Your reply stays here. Sending it needs a connection.</OfflineBanner>
+          <PageHeader title={ticket.subject} />
+          <div className="grid items-start gap-x-12 gap-y-8 lg:grid-cols-3">
             <Card as="section" aria-labelledby="ticket-state" className="flex flex-col items-start gap-4 lg:order-last">
               <h2 id="ticket-state" className="m-0 text-lg font-semibold">Details</h2>
               <DescriptionList layout="split" className="w-full text-sm">
@@ -170,7 +161,7 @@ export function SupportTicket({ ticket = demo, onReply, onSolve, onReopen, onlin
                 <DescriptionItem term="Priority">{ticket.priority}</DescriptionItem>
               </DescriptionList>
             </Card>
-            <div className="flex min-w-0 flex-col gap-10 lg:col-span-2">
+            <div className="flex min-w-0 flex-col gap-8 lg:col-span-2">
             <section aria-labelledby="conversation" className="flex flex-col gap-4">
               <h2 id="conversation" className="sr-only">Conversation</h2>
               <ol role="list" className="m-0 flex list-none flex-col gap-8 p-0">
@@ -198,7 +189,7 @@ export function SupportTicket({ ticket = demo, onReply, onSolve, onReopen, onlin
             </section>
 
             {state === 'solved' ? (
-              <section aria-labelledby="solved" className="flex flex-col items-start gap-3">
+              <section aria-labelledby="solved" className="flex flex-col items-start gap-4">
                 <h2 id="solved" ref={solvedHeading} tabIndex={-1} className="m-0 text-lg font-semibold outline-none">This request is solved</h2>
                 <p className="m-0">If it isn’t sorted after all, reopen it and reply; it goes back to the same person.</p>
                 <Button variant="secondary" onClick={reopen}>Reopen</Button>
@@ -230,9 +221,8 @@ export function SupportTicket({ ticket = demo, onReply, onSolve, onReopen, onlin
             )}
             </div>
           </div>
-        </Stack>
-      </Container>
+      
       <Toaster />
-    </div>
+    </PageLayout>
   );
 }

@@ -32,33 +32,44 @@ describe('Patterns/Account security', () => {
   test('one main and h1, the skip link first, and the password fields marked for password managers', async () => {
     await render(<AccountSecurity />);
     expect([document.querySelectorAll('main').length, document.querySelector('h1')?.textContent]).toEqual([1, 'Security']);
-    await expect.element(current()).toHaveAttribute('autocomplete', 'current-password');
-    await expect.element(next()).toHaveAttribute('autocomplete', 'new-password');
-    expect(latin(document.body.textContent)).toContain('At least 12 characters.');
     await userEvent.tab();
     expect(active().getAttribute('href')).toBe('#main');
+    await page.getByRole('button', { name: 'Change password' }).click();
+    await expect.element(current()).toHaveAttribute('autocomplete', 'current-password');
+    await expect.element(next()).toHaveAttribute('autocomplete', 'new-password');
+    expect(latin(document.body.textContent)).toContain('At least 12 characters');
   });
 
-  test('problems are listed and focused; a good change is sent, clears the fields and says Saved; a failed one keeps them', async () => {
-    let fail = false;
+  test('problems are listed and focused; a failed change says so and keeps the fields; a good one is sent, closes the dialog and says so', async () => {
+    let fail = true;
     const onChangePassword = vi.fn(() => (fail ? Promise.reject(new Error('wrong')) : Promise.resolve()));
     const screen = await render(<AccountSecurity onChangePassword={onChangePassword} />);
     await screen.getByRole('button', { name: 'Change password' }).click();
+    const dialog = screen.getByRole('dialog', { name: 'Change password' });
+    await dialog.getByRole('button', { name: 'Change password' }).click();
     await expect.poll(() => active().textContent).toMatch(/^There are \S+ problems/);
-    expect(screen.getByRole('link', { name: digits('Make the new password at least 12 characters') }).elements()).toHaveLength(1);
+    expect(dialog.getByRole('link', { name: digits('Make the new password at least 12 characters') }).elements()).toHaveLength(1);
     expect(onChangePassword).not.toHaveBeenCalled();
     await current().fill('old password');
     await next().fill('a much longer phrase');
+    await dialog.getByRole('button', { name: 'Change password' }).click();
+    await expect.poll(() => inDialog('Couldn’t change your password. Try again.')).toBe(true);
+    await expect.element(next()).toHaveValue('a much longer phrase');
+    fail = false;
+    await dialog.getByRole('button', { name: 'Change password' }).click();
+    await expect.poll(() => toasted('Password changed')).toBe(true);
+    expect(onChangePassword.mock.calls).toEqual([['old password', 'a much longer phrase'], ['old password', 'a much longer phrase']]);
+    await expect.poll(() => active().getAttribute('aria-label')).toBe('Change password');
+    expect(document.body.textContent).toContain('Last changed');
+  });
+
+  test('Cancel closes the password dialog and forgets what was typed', async () => {
+    const screen = await render(<AccountSecurity />);
     await screen.getByRole('button', { name: 'Change password' }).click();
-    await expect.poll(() => onChangePassword.mock.calls).toEqual([['old password', 'a much longer phrase']]);
-    await expect.element(screen.getByText(/^Saved/)).toBeVisible();
-    await expect.element(current()).toHaveValue('');
-    fail = true;
     await current().fill('old password');
-    await next().fill('another long phrase');
+    await screen.getByRole('button', { name: 'Cancel' }).click();
     await screen.getByRole('button', { name: 'Change password' }).click();
-    await expect.element(screen.getByRole('button', { name: 'Try again' })).toBeVisible();
-    await expect.element(next()).toHaveValue('another long phrase');
+    await expect.element(current()).toHaveValue('');
   });
 
   test('two-step setup: a QR code of the key to scan, the key as text beside it', async () => {
@@ -179,11 +190,11 @@ describe('Patterns/Account security', () => {
 
   test('while the devices load, their list is busy and named once, with no Sign out yet, and the rest of the page works', async () => {
     const screen = await render(<AccountSecurity loading />);
-    const busy = document.querySelector('section[aria-labelledby="devices"] ul[aria-busy="true"]');
+    const busy = document.querySelector('section[aria-labelledby="devices"] [aria-busy="true"]');
     expect(busy).not.toBeNull();
     await expect.element(screen.getByText('Loading where you’re signed in')).toBeInTheDocument();
     expect(screen.getByRole('button', { name: /^Sign out/ }).elements()).toHaveLength(0);
-    await expect.element(screen.getByRole('heading', { level: 2, name: 'Two-factor authentication' })).toBeVisible();
+    await expect.element(screen.getByRole('button', { name: 'Turn on' })).toBeVisible();
   });
 
   test('a failed load of the devices says so in their place, and Try again calls onRetry', async () => {
@@ -259,11 +270,12 @@ describe('Patterns/Account security: a second press while a request runs (Audit 
     const onChangePassword = vi.fn(() => new Promise<void>(() => {}));
     const onKeepAccount = vi.fn(() => new Promise<void>(() => {}));
     const screen = await render(<AccountSecurity deletionDate="2030-01-01" onChangePassword={onChangePassword} onKeepAccount={onKeepAccount} />);
+    const press = (b: Element) => { (b as HTMLButtonElement).click(); (b as HTMLButtonElement).click(); };
+    press(screen.getByRole('button', { name: 'Keep my account' }).element());
+    await screen.getByRole('button', { name: 'Change password' }).click();
     await current().fill('old password');
     await next().fill('a much longer phrase');
-    const press = (name: string) => { const b = screen.getByRole('button', { name }).element() as HTMLButtonElement; b.click(); b.click(); };
-    press('Change password');
-    press('Keep my account');
+    press(screen.getByRole('dialog').getByRole('button', { name: 'Change password' }).element());
     await new Promise((r) => setTimeout(r, 50));
     expect([onChangePassword.mock.calls.length, onKeepAccount.mock.calls.length]).toEqual([1, 1]);
   });

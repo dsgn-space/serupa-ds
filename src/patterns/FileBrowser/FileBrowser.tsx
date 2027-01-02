@@ -17,13 +17,12 @@ import { RelativeTime } from '../../components/RelativeTime/RelativeTime';
 import { List, ListItem, ListSelectAll, ListLoadingItems } from '../../components/List/List';
 import { TableActionBar } from '../../components/Table/Table';
 import { formatFileSize } from '../../internal/formatFileSize';
+import { PageLayout } from '../../blocks/PageLayout/PageLayout';
 import { PageHeader } from '../../blocks/PageHeader/PageHeader';
 import { EmptyLoadFailed } from '../../blocks/EmptyStates/EmptyStates';
 import { formatNumber } from '../../components/FormattedNumber/formatNumber';
 import { useLocale } from '../../internal/provider';
 import { OfflineBanner } from '../../components/OfflineBanner/OfflineBanner';
-import { Stack } from '../../components/Stack/Stack';
-import { Workspace } from '../../blocks/Workspace/Workspace';
 
 /* File browser: one folder's files as a list people pick from, to move or delete several at once, with rename, move
    and delete on each row too. For an app to copy. What it carries (WCAG 2.2):
@@ -223,13 +222,12 @@ export function FileBrowser({ folder = 'Brand assets', path = [{ label: 'Files',
 
   const upload = { label: 'Upload files', icon: 'upload', onSelect: () => onUpload?.() };
   return (
-    <Workspace current="Files">
-        <Stack gap={0}>
-          <OfflineBanner online={online} placement="inline" className="mb-6">These are the files loaded before you went offline. Opening, moving or uploading needs a connection.</OfflineBanner>
+    <PageLayout>
+          <OfflineBanner online={online} placement="inline">These are the files loaded before you went offline. Opening, moving or uploading needs a connection.</OfflineBanner>
           <PageHeader breadcrumb={[...path, { label: folder }]} title={folder} headingRef={title} primary={upload}
             description={loading || loadFailed ? undefined : countFiles(files.length, locale)} />
 
-          <div className="flex flex-col gap-3 pt-6">
+          <div className="flex flex-col gap-3">
             {loadFailed ? <EmptyLoadFailed title="Couldn’t load the files" onRetry={onRetry} headingLevel={2} />
               : !loading && !files.length ? (
                 <EmptyState icon={FolderOpen} title="This folder is empty" headingLevel={2} description="Upload files or move them here from another folder."
@@ -288,8 +286,8 @@ export function FileBrowser({ folder = 'Brand assets', path = [{ label: 'Files',
               </div>
             </form>
           </Dialog>
-        </Stack>
+        
       <Toaster />
-    </Workspace>
+    </PageLayout>
   );
 }

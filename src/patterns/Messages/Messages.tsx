@@ -13,9 +13,9 @@ import { formatNumber } from '../../components/FormattedNumber/formatNumber';
 import { useLocale } from '../../internal/provider';
 import { announce } from '../../internal/announce';
 import { SearchInput } from '../../components/SearchInput/SearchInput';
+import { PageLayout } from '../../blocks/PageLayout/PageLayout';
 import { EmptyLoadFailed } from '../../blocks/EmptyStates/EmptyStates';
 import { OfflineBanner } from '../../components/OfflineBanner/OfflineBanner';
-import { Workspace } from '../../blocks/Workspace/Workspace';
 import { RelativeTime } from '../../components/RelativeTime/RelativeTime';
 import { BUDI, CHEN, DEWI, LENA } from './messagesPictures';
 
@@ -242,7 +242,7 @@ export function Messages({ conversations: start = demo, defaultOpen, onOpen, onS
   ) : null;
 
   return (
-    <Workspace current="Inbox" layout="panes" busy={loading && !loadFailed}>
+    <PageLayout layout="panes" busy={loading && !loadFailed}>
       <OfflineBanner online={online} placement="inline" className="m-4">These are the conversations loaded before you went offline. Sending needs a connection.</OfflineBanner>
       {loadFailed || loading || !list.length ? (
         <div className="flex flex-col gap-6 p-4 lg:p-8">
@@ -256,6 +256,6 @@ export function Messages({ conversations: start = demo, defaultOpen, onOpen, onS
           <div className="col-span-2 grid place-items-center"><EmptyState icon={Forum} title="Choose a conversation" headingLevel={2} description="Select a conversation to read and reply." /></div>
         )}</div>
       ) : showing && thread ? thread : rows}
-    </Workspace>
+    </PageLayout>
   );
 }

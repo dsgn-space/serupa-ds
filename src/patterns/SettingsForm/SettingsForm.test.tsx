@@ -10,7 +10,7 @@ const said = () => [...document.querySelectorAll('[aria-live="polite"],[role="st
 // Settings form (PT3): each section saves alone, says what's wrong with links to the fields, says when it's saved,
 // and asks before unsaved changes are lost.
 // Whether main, or the content inside it, is marked busy.
-const busy = () => document.querySelector('main > div[aria-busy="true"], main [aria-busy="true"]') !== null;
+const busy = () => document.querySelector('main[aria-busy="true"], main [aria-busy="true"]') !== null;
 
 describe('Patterns/Settings form', () => {
   test('the profile rules, in the order of the fields', () => {
@@ -58,19 +58,7 @@ describe('Patterns/Settings form', () => {
     await screen.getByRole('switch', { name: 'Weekly summary' }).click();
     await userEvent.fill(screen.getByLabelText('Bio', { exact: false }), 'Draws maps and the odd cat.');
     await screen.getByRole('button', { name: 'Save profile' }).click();
-    expect(onSave).toHaveBeenLastCalledWith('profile', { name: 'Ana Lima', email: 'ana@example.com', bio: 'Draws maps and the odd cat.', timeZone: 'Asia/Jakarta', color: '#1d4ed8' });
-  });
-
-  test('the initials color is picked from named swatches by keyboard, saved with the profile', async () => {
-    const onSave = vi.fn();
-    const screen = await render(<SettingsForm onSave={onSave} />);
-    const colors = screen.getByRole('radiogroup', { name: 'Avatar color' });
-    await expect.element(colors.getByRole('radio', { name: 'Blue' })).toBeChecked();
-    (colors.getByRole('radio', { name: 'Blue' }).element() as HTMLElement).focus();
-    await userEvent.keyboard('{ArrowDown}');
-    await expect.element(colors.getByRole('radio', { name: 'Violet' })).toBeChecked();
-    await screen.getByRole('button', { name: 'Save profile' }).click();
-    expect(onSave).toHaveBeenLastCalledWith('profile', expect.objectContaining({ color: '#6d28d9' }));
+    expect(onSave).toHaveBeenLastCalledWith('profile', { name: 'Ana Lima', email: 'ana@example.com', bio: 'Draws maps and the odd cat.', timeZone: 'Asia/Jakarta' });
   });
 
   test('a failed save says so with Try again, and keeps the change', async () => {

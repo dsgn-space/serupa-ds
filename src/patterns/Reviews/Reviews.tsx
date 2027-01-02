@@ -1,7 +1,6 @@
 'use client';
 import * as React from 'react';
 import { ThumbUp, Verified } from '../../material/icons';
-import { SkipLink } from '../../components/SkipLink/SkipLink';
 import { Button } from '../../components/Button/Button';
 import { Meter } from '../../components/Meter/Meter';
 import { Rating } from '../../components/Rating/Rating';
@@ -9,18 +8,16 @@ import { Select } from '../../components/Select/Select';
 import { ToggleButton } from '../../components/ToggleButton/ToggleButton';
 import { formatNumber } from '../../components/FormattedNumber/formatNumber';
 import { useLocale } from '../../internal/provider';
+import { PageLayout } from '../../blocks/PageLayout/PageLayout';
 import { EmptyLoadFailed } from '../../blocks/EmptyStates/EmptyStates';
 import { Skeleton } from '../../components/Skeleton/Skeleton';
 import { Card } from '../../components/Card/Card';
 import { FormattedDate } from '../../components/FormattedDate/FormattedDate';
 import { PageHeader } from '../../blocks/PageHeader/PageHeader';
 import { OfflineBanner } from '../../components/OfflineBanner/OfflineBanner';
-import { SiteHeader } from '../../blocks/SiteHeader/SiteHeader';
-import { Container } from '../../components/Container/Container';
 import { ANA, CHEN, KOFI, LENA, SARA } from './reviewsPictures';
 import { Avatar } from '../../components/Avatar/Avatar';
 import { Icon } from '../../components/Icon/Icon';
-import { Stack } from '../../components/Stack/Stack';
 
 /* Reviews: the average and how the stars split, then the reviews themselves, filtered by stars and sorted, a few at a
    time, each one marked helpful or not. For an app to copy. What it carries (WCAG 2.2):
@@ -36,7 +33,7 @@ import { Stack } from '../../components/Stack/Stack';
 export interface Review { id: string; stars: number; title: string; body: string; author: string; photo?: string | undefined; date: string; bought: boolean; helpful: number }
 
 export interface ReviewsProps {
-  /** The product's name, for the way back to it. */
+  /** The product's name, under the title. */
   product?: string | undefined;
   /** The reviews, each with its stars, words and who wrote it. */
   reviews?: Review[] | undefined;
@@ -108,16 +105,12 @@ export function Reviews({ product = 'Featherlight jacket', reviews = demo, pageS
   const press = (id: string, on: boolean) => { setPressed((p) => (on ? [...p, id] : p.filter((x) => x !== id))); onHelpful?.(id, on); };
 
   return (
-    <div className="min-h-screen bg-bg text-fg">
-      <SkipLink />
-      <SiteHeader current="Clothes" product="Acme Outdoors" cart={2} />
-      <Container as="main" size="lg" className="py-8 outline-none" id="main" aria-busy={loading && !loadFailed ? true : undefined}>
-        <Stack gap={0}>
-          <OfflineBanner online={online} placement="inline" className="mb-6">These are the reviews loaded before you went offline. Marking one helpful needs a connection.</OfflineBanner>
-          <PageHeader breadcrumb={[{ label: product, href: '#product' }, { label: 'Reviews' }]} title="Customer reviews" />
-          {loadFailed ? <div className="pt-6"><EmptyLoadFailed title="Couldn’t load the reviews" onRetry={onRetry} headingLevel={2} /></div>
-            : loading ? <Card className="mt-6"><Skeleton shape="text" lines={6} label="Loading reviews" /></Card> : (<>
-          <div className="grid grid-cols-1 gap-x-16 gap-y-8 pt-6 md:grid-cols-3">
+    <PageLayout product="Acme Outdoors" busy={loading && !loadFailed}>
+          <OfflineBanner online={online} placement="inline">These are the reviews loaded before you went offline. Marking one helpful needs a connection.</OfflineBanner>
+          <PageHeader title="Customer reviews" description={product} />
+          {loadFailed ? <EmptyLoadFailed title="Couldn’t load the reviews" onRetry={onRetry} headingLevel={2} />
+            : loading ? <Card><Skeleton shape="text" lines={6} label="Loading reviews" /></Card> : (<>
+          <div className="grid grid-cols-1 gap-x-12 gap-y-8 md:grid-cols-3">
             <section aria-label="Ratings" className="flex flex-col gap-5 top-6 md:sticky md:self-start">
               <div className="flex flex-wrap items-center gap-4">
                 <span aria-hidden="true" className="text-5xl font-semibold tabular-nums">{formatNumber(average, locale, { minimumFractionDigits: 1 })}</span>
@@ -175,8 +168,6 @@ export function Reviews({ product = 'Featherlight jacket', reviews = demo, pageS
             </section>
           </div>
           </>)}
-        </Stack>
-      </Container>
-    </div>
+    </PageLayout>
   );
 }

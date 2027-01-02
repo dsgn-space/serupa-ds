@@ -1,8 +1,6 @@
 'use client';
 import * as React from 'react';
-import { SkipLink } from '../../components/SkipLink/SkipLink';
-import { SiteHeader } from '../../blocks/SiteHeader/SiteHeader';
-import { Breadcrumb, BreadcrumbItem } from '../../components/Breadcrumb/Breadcrumb';
+import { PageLayout } from '../../blocks/PageLayout/PageLayout';
 import { Heading } from '../../components/Heading/Heading';
 import { Avatar } from '../../components/Avatar/Avatar';
 import { Prose } from '../../components/Prose/Prose';
@@ -11,19 +9,15 @@ import { Card, CardHeader } from '../../components/Card/Card';
 import { Divider } from '../../components/Divider/Divider';
 import { Link } from '../../components/Link/Link';
 import { HoverCard } from '../../components/HoverCard/HoverCard';
-import { Footer, type FooterLinkGroup } from '../../blocks/Footer/Footer';
 import { useLocale } from '../../internal/provider';
 import { formatDate } from '../../components/FormattedDate/FormattedDate';
-import { Container } from '../../components/Container/Container';
 import { ANA, COVER, OFFLINE, VIEWS } from './articlePictures';
 import { Image } from '../../components/Image/Image';
-import { Button } from '../../components/Button/Button';
-import { Stack } from '../../components/Stack/Stack';
 
 /* Article: one post of a blog, a changelog or a help article, for an app to copy. What it carries (WCAG 2.2):
    - 1.3.1: an <article> with one h1, its sections as h2s, and the byline's date in a <time> with the machine date,
      so it's read as a date and found by search engines.
-   - 2.4.5, 2.4.8: the breadcrumb says where the page sits, and "On this page" lists its sections, so there's more
+   - 2.4.5: "On this page" lists the post's sections, so there's more
      than one way to a part of it, and the reader knows where they are (the current section is marked).
    - 2.4.4: each "Read next" card is a link named by the post's title, with its summary under it.
    - 1.4.8, 1.4.12: the text keeps to a readable line length (Prose), and spacing set by the reader isn't cut off.
@@ -58,12 +52,7 @@ export interface ArticleProps {
   sections?: readonly ArticleSection[] | undefined;
   /** Other posts to read next. With none, the section isn't there. */
   related?: readonly ArticleSummary[] | undefined;
-  /** The site's links, at the foot of the page. */
-  footer?: readonly FooterLinkGroup[] | undefined;
 }
-
-// The pages of this site. Yours go here.
-const LINKS = [{ label: 'Product', href: '#product' }, { label: 'Pricing', href: '#pricing' }, { label: 'Blog', href: '#blog' }];
 
 const demoSections: ArticleSection[] = [
   { id: 'why', title: 'Why we changed it', body: <>
@@ -85,31 +74,16 @@ const demoRelated: ArticleSummary[] = [
   { id: 'views', title: 'Saved views, shared with a link', summary: 'Save a filter once and send it to your team.', href: '#saved-views', image: VIEWS },
   { id: 'offline', title: 'Working offline, and what syncs when', summary: 'What you can do on a plane, and how changes come back together.', href: '#offline', image: OFFLINE },
 ];
-const demoFooter: FooterLinkGroup[] = [
-  { title: 'Blog', links: [{ label: 'All posts', href: '#blog' }, { label: 'Product updates', href: '#updates' }, { label: 'RSS feed', href: '#rss' }] },
-  { title: 'Company', links: [{ label: 'About', href: '#about' }, { label: 'Contact', href: '#contact' }] },
-];
 
-/** A post: breadcrumb, title and byline, "On this page", the sections, then what to read next and the footer. */
+/** A post: title and byline, "On this page", the sections, then what to read next. */
 export function Article({ title = 'Projects now open on what’s due this week', summary = 'A project shows you what to do next, not everything at once. Here’s what changed, and how to keep the old view.',
-  cover = COVER, author = { name: 'Ana Putri', avatar: ANA, role: 'Product designer', href: '#authors/ana-putri', bio: 'Designs the forms and tables in Serupa, and writes about making them work for everyone.' }, published = '2026-11-12', minutes = 3, lang, sections = demoSections, related = demoRelated,
-  footer = demoFooter }: ArticleProps) {
+  cover = COVER, author = { name: 'Ana Putri', avatar: ANA, role: 'Product designer', href: '#authors/ana-putri', bio: 'Designs the forms and tables in Serupa, and writes about making them work for everyone.' }, published = '2026-11-12', minutes = 3, lang, sections = demoSections, related = demoRelated }: ArticleProps) {
   const locale = useLocale();
   // The date in the page's language, and in UTC so a date-only ISO string is the same day everywhere.
   const date = formatDate(published, locale, { dateStyle: 'long' });
   return (
-    <div className="min-h-screen bg-bg text-fg">
-      <SkipLink />
-      <SiteHeader links={LINKS} current="Blog" person={false}>
-        <Button href="#sign-up" size="sm">Start free</Button>
-      </SiteHeader>
-      <Container as="main" size="lg" className="py-8 outline-none" id="main">
-        <Stack gap={10}>
-          <Breadcrumb>
-            <BreadcrumbItem href="#blog">Blog</BreadcrumbItem>
-            <BreadcrumbItem current as="span">{title}</BreadcrumbItem>
-          </Breadcrumb>
-          <div className="grid grid-cols-1 gap-10 lg:grid-cols-4">
+    <PageLayout>
+          <div className="grid grid-cols-1 gap-x-12 gap-y-8 lg:grid-cols-4">
             <article lang={lang} aria-labelledby="article-title" className="flex min-w-0 flex-col gap-8 lg:col-span-3">
               <header className="flex flex-col gap-4">
                 <Heading level={1} size="4xl" id="article-title" className="text-balance">{title}</Heading>
@@ -166,9 +140,6 @@ export function Article({ title = 'Projects now open on what’s due this week',
               <p className="m-0"><Link href="#blog">All posts</Link></p>
             </section>
           ) : null}
-        </Stack>
-      </Container>
-      <Footer groups={footer} legal={<p className="m-0">© 2026 Acme, Inc. <Link href="#terms">Terms</Link> · <Link href="#privacy">Privacy</Link></p>} />
-    </div>
+    </PageLayout>
   );
 }

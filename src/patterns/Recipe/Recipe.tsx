@@ -1,7 +1,5 @@
 'use client';
 import * as React from 'react';
-import { SkipLink } from '../../components/SkipLink/SkipLink';
-import { Breadcrumb, BreadcrumbItem } from '../../components/Breadcrumb/Breadcrumb';
 import { Heading } from '../../components/Heading/Heading';
 import { Checkbox } from '../../components/Checkbox/Checkbox';
 import { DescriptionList, DescriptionItem } from '../../components/DescriptionList/DescriptionList';
@@ -12,13 +10,9 @@ import { formatNumber } from '../../components/FormattedNumber/formatNumber';
 import { Duration } from '../../components/Duration/Duration';
 import { useLocale } from '../../internal/provider';
 import { announce } from '../../internal/announce';
-import { SiteHeader } from '../../blocks/SiteHeader/SiteHeader';
-import { Container } from '../../components/Container/Container';
-import { Stack } from '../../components/Stack/Stack';
+import { PageLayout } from '../../blocks/PageLayout/PageLayout';
 import { SOUP } from './recipePictures';
 
-// The pages of this site. Yours go here.
-const LINKS = [{ label: 'Recipes', href: '#recipes' }, { label: 'Meal plans', href: '#plans' }, { label: 'Techniques', href: '#techniques' }];
 
 /* Recipe: what it is and how long it takes, the ingredients for as many people as you're cooking for, ticked off as
    you gather them, and the steps in order. For an app to copy. What it carries (WCAG 2.2):
@@ -72,7 +66,6 @@ export function scaleAmount(amount: number, from: number, to: number) {
   return v < 10 ? Math.round(v * 4) / 4 : Math.round(v);
 }
 
-
 /** The recipe page: a skip link, a header, then main with the h1, the facts, the ingredients and the steps. */
 export function Recipe({ recipe = demo }: RecipeProps) {
   const locale = useLocale();
@@ -92,14 +85,9 @@ export function Recipe({ recipe = demo }: RecipeProps) {
   }, [people, peopleWords, recipe.title]);
 
   return (
-    <div className="min-h-screen bg-bg text-fg">
-      <SkipLink />
-      <SiteHeader product="Acme Kitchen" links={LINKS} current="Recipes" />
-      <Container as="main" size="lg" className="py-8 outline-none" id="main">
-        <Stack gap={0}>
-          <Breadcrumb><BreadcrumbItem href="#recipes">Recipes</BreadcrumbItem><BreadcrumbItem>{recipe.title}</BreadcrumbItem></Breadcrumb>
-          <div className="flex flex-col gap-12 pt-6">
-            <div className="grid items-center gap-x-12 gap-y-6 md:grid-cols-2">
+    <PageLayout product="Acme Kitchen">
+          <div className="flex flex-col gap-8">
+            <div className="grid items-center gap-x-12 gap-y-8 md:grid-cols-2">
               <Image src={recipe.image} alt={recipe.imageAlt} ratio="4:3" rounded />
               <div className="flex flex-col gap-4">
                 <Heading level={1}>{recipe.title}</Heading>
@@ -111,7 +99,7 @@ export function Recipe({ recipe = demo }: RecipeProps) {
                 </DescriptionList>
               </div>
             </div>
-            <div className="grid grid-cols-1 items-start gap-x-16 gap-y-10 md:grid-cols-3">
+            <div className="grid grid-cols-1 items-start gap-x-12 gap-y-8 md:grid-cols-3">
               <section aria-labelledby="recipe-ingredients" className="top-6 flex flex-col gap-4 md:sticky">
                 <h2 id="recipe-ingredients" className="m-0 text-2xl font-semibold">Ingredients</h2>
                 <Field label="Servings" id="recipe-serves">
@@ -142,8 +130,6 @@ export function Recipe({ recipe = demo }: RecipeProps) {
               </section>
             </div>
           </div>
-        </Stack>
-      </Container>
-    </div>
+    </PageLayout>
   );
 }

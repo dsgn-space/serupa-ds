@@ -1,6 +1,6 @@
 'use client';
 import * as React from 'react';
-import { Home, MenuBook, School, WorkspacePremium } from '../../material/icons';
+import { School } from '../../material/icons';
 import { Accordion, AccordionItem } from '../../components/Accordion/Accordion';
 import { Badge } from '../../components/Badge/Badge';
 import { Avatar } from '../../components/Avatar/Avatar';
@@ -12,15 +12,14 @@ import { Progress } from '../../components/Progress/Progress';
 import { formatNumber } from '../../components/FormattedNumber/formatNumber';
 import { useLocale } from '../../internal/provider';
 import { announce } from '../../internal/announce';
+import { PageLayout } from '../../blocks/PageLayout/PageLayout';
 import { EmptyLoadFailed } from '../../blocks/EmptyStates/EmptyStates';
 import { EmptyState } from '../../components/EmptyState/EmptyState';
 import { Skeleton } from '../../components/Skeleton/Skeleton';
 import { Duration } from '../../components/Duration/Duration';
 import { PageHeader } from '../../blocks/PageHeader/PageHeader';
 import { OfflineBanner } from '../../components/OfflineBanner/OfflineBanner';
-import { Stack } from '../../components/Stack/Stack';
 import { LENA } from './courseOverviewPictures';
-import { Workspace, type WorkspaceGroup } from '../../blocks/Workspace/Workspace';
 
 /* Course overview: a course's modules and lessons, how far you are, where to carry on, and marking lessons done.
    For an app to copy. What it carries (WCAG 2.2):
@@ -88,13 +87,6 @@ export function courseProgress(modules: CourseModule[], done: string[]) {
   return { done: all.filter((l) => isDone.has(l.id)).length, total: all.length, next, nextModule: modules.find((m) => m.lessons.includes(next!))?.id ?? null };
 }
 
-// The places in this app. Yours go here.
-const PLACES: WorkspaceGroup[] = [{ links: [
-  { label: 'Home', href: '#home', icon: Home },
-  { label: 'Your courses', href: '#courses', icon: School },
-  { label: 'Library', href: '#library', icon: MenuBook },
-  { label: 'Certificates', href: '#certificates', icon: WorkspacePremium },
-] }];
 
 /** The course page: the app’s frame, then main with the h1, progress, Continue, and the modules. */
 export function CourseOverview({ title = 'Typography for the screen', description = 'Learn to choose, set and pair typefaces that read well on any screen.',
@@ -119,15 +111,14 @@ export function CourseOverview({ title = 'Typography for the screen', descriptio
   };
 
   return (
-    <Workspace current="Your courses" product="Acme Learning" nav={PLACES} busy={loading && !loadFailed}>
-        <Stack gap={0}>
-          <OfflineBanner online={online} placement="inline" className="mb-6">This is your progress as it was when the page loaded. Lessons need a connection.</OfflineBanner>
-          <PageHeader breadcrumb={[{ label: 'Your courses', href: '#courses' }, { label: title }]} title={title} description={description} />
-          {loadFailed ? <div className="pt-6"><EmptyLoadFailed title="Couldn’t load the course" onRetry={onRetry} headingLevel={2} /></div>
-            : loading ? <Card className="mt-6"><Skeleton shape="text" lines={6} label="Loading the course" /></Card>
-            : !p.total ? <div className="pt-6"><EmptyState icon={School} title="No lessons yet" headingLevel={2}
-                description="Lessons will appear here once they’re published." /></div> : (<>
-          <div className="flex flex-col gap-6 pt-6">
+    <PageLayout product="Acme Learning" busy={loading && !loadFailed}>
+          <OfflineBanner online={online} placement="inline">This is your progress as it was when the page loaded. Lessons need a connection.</OfflineBanner>
+          <PageHeader title={title} description={description} />
+          {loadFailed ? <EmptyLoadFailed title="Couldn’t load the course" onRetry={onRetry} headingLevel={2} />
+            : loading ? <Card><Skeleton shape="text" lines={6} label="Loading the course" /></Card>
+            : !p.total ? <EmptyState icon={School} title="No lessons yet" headingLevel={2}
+                description="Lessons will appear here once they’re published." /> : (<>
+          <div className="flex flex-col gap-6">
             <p className="m-0 flex flex-wrap items-center gap-2 text-fg-secondary">
               <Avatar name={teacher} src={teacherPhoto} alt="" size="sm" />
               <span className="min-w-0 wrap-anywhere">With {teacher} · {num(p.total)} {p.total === 1 ? 'lesson' : 'lessons'} · {total}</span>
@@ -177,7 +168,6 @@ export function CourseOverview({ title = 'Typography for the screen', descriptio
             </Accordion>
           </div>
           </>)}
-        </Stack>
-    </Workspace>
+    </PageLayout>
   );
 }

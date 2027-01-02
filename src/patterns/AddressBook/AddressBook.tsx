@@ -1,7 +1,6 @@
 'use client';
 import * as React from 'react';
 import { Delete, LocationOn } from '../../material/icons';
-import { SkipLink } from '../../components/SkipLink/SkipLink';
 import { Button } from '../../components/Button/Button';
 import { ErrorSummary, type ErrorSummaryItem } from '../../components/ErrorSummary/ErrorSummary';
 import { Alert } from '../../components/Alert/Alert';
@@ -18,12 +17,10 @@ import { Toaster, toast } from '../../components/Toast/Toast';
 import { formatNumber } from '../../components/FormattedNumber/formatNumber';
 import { useLocale } from '../../internal/provider';
 import { announce } from '../../internal/announce';
+import { PageLayout } from '../../blocks/PageLayout/PageLayout';
 import { PageHeader } from '../../blocks/PageHeader/PageHeader';
 import { EmptyLoadFailed } from '../../blocks/EmptyStates/EmptyStates';
 import { OfflineBanner } from '../../components/OfflineBanner/OfflineBanner';
-import { SiteHeader } from '../../blocks/SiteHeader/SiteHeader';
-import { Container } from '../../components/Container/Container';
-import { Stack } from '../../components/Stack/Stack';
 
 /* Address book: the addresses you've saved for delivery, one of them the default, each edited, removed or made the
    default in place. For an app to copy. What it carries (WCAG 2.2):
@@ -164,15 +161,11 @@ export function AddressBook({ addresses: start = demo, defaultId, countries = CO
   };
 
   return (
-    <div className="min-h-screen bg-bg text-fg">
-      <SkipLink />
-      <SiteHeader cart={2} />
-      <Container as="main" size="lg" className="py-8 outline-none" id="main" aria-busy={loading && !loadFailed ? true : undefined}>
-        <Stack gap={0}>
-          <OfflineBanner online={online} placement="inline" className="mb-6">These are your saved addresses. Saving a change needs a connection.</OfflineBanner>
-          <PageHeader breadcrumb={[{ label: 'Account', href: '#account' }, { label: 'Addresses' }]} title="Addresses"
+    <PageLayout busy={loading && !loadFailed}>
+          <OfflineBanner online={online} placement="inline">These are your saved addresses. Saving a change needs a connection.</OfflineBanner>
+          <PageHeader title="Addresses"
             primary={loading || loadFailed ? undefined : { label: 'Add address', icon: 'add', onSelect: () => open(blank) }} />
-          <section aria-labelledby="saved" className="flex flex-col gap-4 pt-6">
+          <section aria-labelledby="saved" className="flex flex-col gap-4">
             <h2 id="saved" ref={heading} tabIndex={-1} className="sr-only">Saved addresses ({formatNumber(shown.length, locale)})</h2>
             {loadFailed ? <EmptyLoadFailed title="Couldn’t load your addresses" onRetry={onRetry} headingLevel={3} />
               : loading ? <Card><Skeleton shape="text" lines={5} label="Loading addresses" /></Card>
@@ -245,9 +238,8 @@ export function AddressBook({ addresses: start = demo, defaultId, countries = CO
               </form>
             ) : null}
           </Dialog>
-        </Stack>
-      </Container>
+      
       <Toaster />
-    </div>
+    </PageLayout>
   );
 }

@@ -26,7 +26,7 @@ function Projects({ initialQuery = '', initialStatus = '', initialPicked = [] as
   return (
     <TableToolbar
       noun="projects" query={query} onQueryChange={setQuery}
-      filters={[{ label: 'Status', value: status, onChange: setStatus, options: [{ value: '', label: 'All' }, 'Active', 'Paused', 'Done'] }]}
+      filters={[{ label: 'Status', value: status, onChange: setStatus, options: [{ value: '', label: 'All statuses' }, 'Active', 'Paused', 'Done'] }]}
       results={rows.length === PROJECTS.length ? `${rows.length} projects` : `${rows.length} of ${PROJECTS.length} projects`}
       onClearFilters={() => { setQuery(''); setStatus(''); }}
       selectedCount={picked.length} onClearSelection={() => setPicked([])}
@@ -78,7 +78,7 @@ const status = () => document.querySelector('p[role="status"]')!;
 // Table toolbar (BL3): a named search landmark with labelled controls, a count that's read out, Clear filters that
 // doesn't lose focus, and bulk actions for the selected rows.
 describe('Blocks/Table toolbar', () => {
-  test('search and filters sit in a named search landmark, each with a visible label', async () => {
+  test('search and filters sit in a named search landmark, each with its own name', async () => {
     await render(<Default />);
     await expect.element(page.getByRole('search', { name: 'Search and filter projects' })).toBeVisible();
     await expect.element(page.getByRole('searchbox', { name: 'Search' })).toBeVisible();

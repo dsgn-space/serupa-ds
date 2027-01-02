@@ -10,12 +10,11 @@ import { Textarea } from '../../components/Textarea/Textarea';
 import { SaveStatus, type SaveState } from '../../components/SaveStatus/SaveStatus';
 import { Skeleton } from '../../components/Skeleton/Skeleton';
 import { ErrorSummary, type ErrorSummaryItem } from '../../components/ErrorSummary/ErrorSummary';
+import { PageLayout } from '../../blocks/PageLayout/PageLayout';
 import { PageHeader } from '../../blocks/PageHeader/PageHeader';
 import { EmptyLoadFailed } from '../../blocks/EmptyStates/EmptyStates';
 import { OfflineBanner } from '../../components/OfflineBanner/OfflineBanner';
-import { Stack } from '../../components/Stack/Stack';
 import { ANA } from './profilePictures';
-import { Workspace } from '../../blocks/Workspace/Workspace';
 import { TimeZonePicker } from '../../components/TimeZonePicker/TimeZonePicker';
 import { ImageCropper, type CropArea } from '../../components/ImageCropper/ImageCropper';
 
@@ -158,13 +157,12 @@ export function Profile({ profile: start = demo, bioLimit = 160, onSave, loading
   };
 
   return (
-    <Workspace current="Settings" busy={loading && !loadFailed}>
-        <Stack gap={0}>
-          <OfflineBanner online={online} placement="inline" className="mb-6">Your changes stay here. Saving them needs a connection.</OfflineBanner>
-          <PageHeader breadcrumb={[{ label: 'Settings', href: '#settings' }, { label: 'Profile' }]} title="Profile"
+    <PageLayout busy={loading && !loadFailed}>
+          <OfflineBanner online={online} placement="inline">Your changes stay here. Saving them needs a connection.</OfflineBanner>
+          <PageHeader title="Profile"
             description="Visible to your team." />
 
-          <div className="pt-6">
+          <div>
             {loadFailed ? <EmptyLoadFailed title="Couldn’t load your profile" onRetry={onRetry} headingLevel={2} />
               : loading ? <Card><Skeleton shape="text" lines={6} label="Loading profile" /></Card> : (
                   <form onSubmit={save} noValidate aria-labelledby="edit" className="flex max-w-xl flex-col gap-5">
@@ -210,7 +208,6 @@ export function Profile({ profile: start = demo, bioLimit = 160, onSave, loading
                   </form>
               )}
           </div>
-        </Stack>
-    </Workspace>
+    </PageLayout>
   );
 }

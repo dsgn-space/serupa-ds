@@ -1,14 +1,11 @@
 'use client';
 import * as React from 'react';
-import { SkipLink } from '../../components/SkipLink/SkipLink';
 import { Button } from '../../components/Button/Button';
 import { Alert } from '../../components/Alert/Alert';
 import { Switch } from '../../components/Switch/Switch';
+import { PageLayout } from '../../blocks/PageLayout/PageLayout';
 import { PageHeader } from '../../blocks/PageHeader/PageHeader';
 import { OfflineBanner } from '../../components/OfflineBanner/OfflineBanner';
-import { SiteHeader } from '../../blocks/SiteHeader/SiteHeader';
-import { Container } from '../../components/Container/Container';
-import { Stack } from '../../components/Stack/Stack';
 
 /* Email preferences: the page an email's "Manage emails" or "Unsubscribe" link opens, with no sign-in. Which emails
    come, each one a switch that says what it is and how often, and one button to stop them all. For an app to copy.
@@ -110,14 +107,10 @@ export function EmailPreferences({ email = 'ana@example.com', topics = demo, onS
   }, [stopped]);
 
   return (
-    <div className="min-h-screen bg-bg text-fg">
-      <SkipLink />
-      <SiteHeader cart={2} />
-      <Container as="main" size="prose" className="py-8 outline-none" ref={page} id="main">
-        <Stack gap={0}>
-          <OfflineBanner online={online} placement="inline" className="mb-6">Your choices stay here. Saving them needs a connection.</OfflineBanner>
+    <PageLayout size="prose" ref={page}>
+          <OfflineBanner online={online} placement="inline">Your choices stay here. Saving them needs a connection.</OfflineBanner>
           <PageHeader title="Email preferences" description={`Choose which emails we send to ${email}.`} />
-          <div className="pt-6">
+          <div>
             {stopped ? (
               <section aria-labelledby="stopped" className="flex flex-col items-start gap-4">
                 <h2 id="stopped" ref={answer} tabIndex={-1} className="m-0 text-2xl font-semibold outline-none">You won’t get these emails any more</h2>
@@ -146,8 +139,6 @@ export function EmailPreferences({ email = 'ana@example.com', topics = demo, onS
               </form>
             )}
           </div>
-        </Stack>
-      </Container>
-    </div>
+    </PageLayout>
   );
 }

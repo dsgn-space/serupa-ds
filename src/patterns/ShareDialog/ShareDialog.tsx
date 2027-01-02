@@ -1,7 +1,6 @@
 'use client';
 import * as React from 'react';
 import { Lock, Public } from '../../material/icons';
-import { SkipLink } from '../../components/SkipLink/SkipLink';
 import { Heading } from '../../components/Heading/Heading';
 import { Button } from '../../components/Button/Button';
 import { Avatar } from '../../components/Avatar/Avatar';
@@ -17,12 +16,11 @@ import { formatNumber } from '../../components/FormattedNumber/formatNumber';
 import { useLocale } from '../../internal/provider';
 import { announce } from '../../internal/announce';
 import { OfflineBanner } from '../../components/OfflineBanner/OfflineBanner';
-import { Container } from '../../components/Container/Container';
 import { Card } from '../../components/Card/Card';
 import { Icon } from '../../components/Icon/Icon';
 import { Progress } from '../../components/Progress/Progress';
 import { ANA, BUDI, CHEN } from './shareDialogPictures';
-import { AppHeader } from '../../blocks/AppHeader/AppHeader';
+import { PageLayout } from '../../blocks/PageLayout/PageLayout';
 import { Stack } from '../../components/Stack/Stack';
 
 /* Share dialog: who can open one document, what each may do, and the link to it. For an app to copy.
@@ -193,20 +191,15 @@ export function ShareDialog({ name = 'Q3 plan', url = 'https://acme.example/d/q3
   };
 
   return (
-    <div className="min-h-screen bg-bg text-fg">
-      <SkipLink />
-      <AppHeader size="prose" product="Acme Docs">
-        <div className="flex items-center gap-3">
+    <PageLayout product="Acme Docs" actions={<div className="flex items-center gap-3">
           {others.length ? (
             <AvatarGroup size="sm" max={3} aria-label={sharedWith(others.length, locale)}>
               {others.map((p) => <Avatar key={p.id} name={p.name} src={p.avatar} />)}
             </AvatarGroup>
           ) : null}
           <Button onClick={() => close(true)}>Share</Button>
-        </div>
-      </AppHeader>
-      <Container as="main" size="prose" className="py-8 outline-none" id="main" tabIndex={-1}>
-        <Stack gap={6}>
+        </div>} size="prose">
+        
           <OfflineBanner online={online} placement="inline">Sharing and changing who has access need a connection.</OfflineBanner>
           <Stack gap={2}>
             <Heading level={1}>{name}</Heading>
@@ -231,8 +224,6 @@ export function ShareDialog({ name = 'Q3 plan', url = 'https://acme.example/d/q3
             <Heading level={2} size="lg" id="doc-stop">What we’ll stop</Heading>
             <ul className="m-0 flex flex-col gap-2 ps-5"><li>The weekly status email. The board says the same thing, sooner.</li><li>Custom reports for single customers.</li></ul>
           </Stack>
-        </Stack>
-      </Container>
 
       <Dialog open={open} onOpenChange={close} title={`Share “${name}”`}
         footer={<>
@@ -289,6 +280,6 @@ export function ShareDialog({ name = 'Q3 plan', url = 'https://acme.example/d/q3
           </Field>
         </div>
       </Dialog>
-    </div>
+    </PageLayout>
   );
 }

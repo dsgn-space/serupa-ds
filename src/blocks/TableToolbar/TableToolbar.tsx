@@ -1,14 +1,13 @@
 'use client';
 import * as React from 'react';
 import { Button } from '../../components/Button/Button';
-import { Field } from '../../components/Field/Field';
 import { SearchInput } from '../../components/SearchInput/SearchInput';
 import { Select, type SelectOption } from '../../components/Select/Select';
 import { TableActionBar } from '../../components/Table/Table';
 
 /* Table toolbar (BL3): search, filters, a results count and bulk actions above a table, built from the components only,
    for an app to copy. What it carries (WCAG 2.2):
-   - 1.3.1 / 2.4.6: the search and filters sit in a search landmark with its own name, and each control has a visible label.
+   - 1.3.1 / 2.4.6: the search and filters sit in a search landmark with its own name, and each control has one too, which its choice says as well ("All statuses").
    - 4.1.3 status messages: the results count is a status region, so "8 of 24 projects" is read out when it changes,
      without moving focus.
    - 2.4.3 focus order / 2.4.11: "Clear filters" disappears once pressed, so focus goes to the search field rather than
@@ -23,11 +22,11 @@ import { TableActionBar } from '../../components/Table/Table';
    - 1.4.10 reflow: the controls stack on a phone; the table scrolls in its own frame. */
 
 export interface TableFilter {
-  /** The filter's visible label: "Status". */
+  /** The filter's name, for a screen reader: "Status". */
   label: string;
   /** The picked value. '' means no filter: the first option. */
   value: string;
-  /** The choices. Start with { value: '', label: 'All' }, the one that means no filter. */
+  /** The choices. Start with { value: '', label: 'All statuses' }, the one that means no filter. */
   options: SelectOption[];
   onChange: (value: string) => void;
 }
@@ -97,9 +96,7 @@ export function TableToolbar({ noun, query, onQueryChange, filters = [], filterB
           <SearchInput aria-label={w.search} placeholder={w.search} ref={search} value={query} onChange={(e) => onQueryChange(e.target.value)} />
         </div>
         {filters.map((f, i) => (
-          <Field key={i} label={f.label}>
-            <Select value={f.value} options={f.options} onChange={(e) => f.onChange(e.target.value)} />
-          </Field>
+          <div key={i} className="shrink-0"><Select aria-label={f.label} value={f.value} options={f.options} onChange={(e) => f.onChange(e.target.value)} /></div>
         ))}
         {filtered ? <Button type="button" variant="ghost" onClick={clear}>{w.clearFilters}</Button> : null}
         {filterBar ? <div className="w-full">{filterBar}</div> : null}

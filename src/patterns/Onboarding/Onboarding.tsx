@@ -11,11 +11,10 @@ import { EmptyState } from '../../components/EmptyState/EmptyState';
 import { formatNumber } from '../../components/FormattedNumber/formatNumber';
 import { useLocale } from '../../internal/provider';
 import { announce } from '../../internal/announce';
-import { Workspace } from '../../blocks/Workspace/Workspace';
+import { PageLayout } from '../../blocks/PageLayout/PageLayout';
 import { PageHeader } from '../../blocks/PageHeader/PageHeader';
 import { EmptyLoadFailed } from '../../blocks/EmptyStates/EmptyStates';
 import { OfflineBanner } from '../../components/OfflineBanner/OfflineBanner';
-import { Stack } from '../../components/Stack/Stack';
 import { Tour, type TourStep } from '../../components/Tour/Tour';
 
 /* Onboarding / first run: the first page a new account sees. A checklist of setup steps with how far along it
@@ -154,8 +153,7 @@ export function Onboarding({ name = 'Ana', steps = demoSteps, initial, saveKey, 
   const setHidden = (hidden: boolean) => { moved.current = true; update({ ...state, hidden }); };
 
   return (
-    <Workspace current="Dashboard" busy={loading && !loadFailed}>
-        <Stack gap={6}>
+    <PageLayout busy={loading && !loadFailed}>
           <OfflineBanner online={online} placement="inline">Your progress is kept on this device. Some steps need a connection.</OfflineBanner>
           <PageHeader title={`Welcome to Acme, ${name}`} description="Finish setting up your workspace."
             primary={{ label: 'Take a tour', icon: Explore, variant: 'secondary', onSelect: () => setTouring(true) }} />
@@ -218,7 +216,6 @@ export function Onboarding({ name = 'Ana', steps = demoSteps, initial, saveKey, 
                 actions={<Button variant="outline" startIcon="add" href="#new-project">Create a project</Button>} />
             </Card>
           </section>
-        </Stack>
-    </Workspace>
+    </PageLayout>
   );
 }

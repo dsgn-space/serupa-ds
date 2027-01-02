@@ -1,6 +1,5 @@
 'use client';
 import * as React from 'react';
-import { Dashboard, FactCheck, Group, Payments } from '../../material/icons';
 import { Badge } from '../../components/Badge/Badge';
 import { Button } from '../../components/Button/Button';
 import { Card } from '../../components/Card/Card';
@@ -9,10 +8,9 @@ import { Icon } from '../../components/Icon/Icon';
 import { OfflineBanner } from '../../components/OfflineBanner/OfflineBanner';
 import { Skeleton } from '../../components/Skeleton/Skeleton';
 import { Slider } from '../../components/Slider/Slider';
-import { Stack } from '../../components/Stack/Stack';
 import { Toaster, toast } from '../../components/Toast/Toast';
+import { PageLayout } from '../../blocks/PageLayout/PageLayout';
 import { EmptyLoadFailed } from '../../blocks/EmptyStates/EmptyStates';
-import { Workspace, type WorkspaceGroup } from '../../blocks/Workspace/Workspace';
 import { useLocale } from '../../internal/provider';
 import { LoanIncome } from './LoanIncome';
 import { LoanLetter } from './LoanLetter';
@@ -52,14 +50,6 @@ export interface LoanReviewProps {
 
 const MARK = { yes: { name: 'check_circle', tone: 'text-success', word: 'Fine' }, no: { name: 'cancel', tone: 'text-danger', word: 'Problem' }, missing: { name: 'help', tone: 'text-warning', word: 'Missing' } } as const;
 
-// The places in this app. Yours go here.
-const PLACES: WorkspaceGroup[] = [{ links: [
-  { label: 'Overview', href: '#overview', icon: Dashboard },
-  { label: 'Applications', href: '#applications', icon: FactCheck },
-  { label: 'Customers', href: '#customers', icon: Group },
-  { label: 'Payments', href: '#payments', icon: Payments },
-  { label: 'Reports', href: '#reports', icon: 'bar_chart' },
-] }];
 
 /** One loan application, and the answer to it. */
 export function LoanReview({ application: a = tooMuch, defaultAnswer, today = '2026-03-25', sendsAt = '2026-03-25T18:00', onAnswer, loading = false, loadFailed = false, onRetry, online }: LoanReviewProps) {
@@ -92,8 +82,7 @@ export function LoanReview({ application: a = tooMuch, defaultAnswer, today = '2
   const over = shareOf(a, amount) > MOST_OF_INCOME, first = a.person.split(' ')[0];
 
   return (
-    <Workspace current="Applications" product="Acme Loans" nav={PLACES} person={{ name: 'Rina Wulandari', detail: 'Loan officer' }} busy={loading && !loadFailed}>
-      <Stack gap={8}>
+    <PageLayout product="Acme Loans" busy={loading && !loadFailed}>
         <OfflineBanner online={online} placement="inline">You can read the application. Answering it needs a connection.</OfflineBanner>
         {loadFailed || loading ? (
           <>
@@ -109,7 +98,7 @@ export function LoanReview({ application: a = tooMuch, defaultAnswer, today = '2
               </div>
               {answer ? null : <Badge tone={a.answerBy.slice(0, 10) === today ? 'warning' : 'neutral'}>{`Due ${answerTime(a.answerBy, today, locale)}`}</Badge>}
             </div>
-            <div className="grid grid-cols-1 items-start gap-8 lg:grid-cols-5">
+            <div className="grid grid-cols-1 items-start gap-x-12 gap-y-8 lg:grid-cols-5">
               <div className="flex min-w-0 flex-col gap-8 lg:col-span-3">
                 <section aria-labelledby={`${ids}-checks`} className="flex flex-col gap-4">
                   <Heading level={2} size="lg" id={`${ids}-checks`}>Checks</Heading>
@@ -156,9 +145,9 @@ export function LoanReview({ application: a = tooMuch, defaultAnswer, today = '2
             </div>
           </>
         )}
-      </Stack>
+      
       <LoanLetter key={a.id} application={a} open={refusing} finalFocus={afterLetter} today={today} sendsAt={sendsAt} onClose={() => setRefusing(false)} onSend={(reasons) => save({ kind: 'no', reasons })} />
       <Toaster />
-    </Workspace>
+    </PageLayout>
   );
 }

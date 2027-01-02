@@ -1,6 +1,5 @@
 'use client';
 import * as React from 'react';
-import { SkipLink } from '../../components/SkipLink/SkipLink';
 import { Alert } from '../../components/Alert/Alert';
 import { Button } from '../../components/Button/Button';
 import { Card } from '../../components/Card/Card';
@@ -16,13 +15,11 @@ import { Textarea } from '../../components/Textarea/Textarea';
 import { ErrorSummary, type ErrorSummaryItem } from '../../components/ErrorSummary/ErrorSummary';
 import { formatNumber } from '../../components/FormattedNumber/formatNumber';
 import { useLocale } from '../../internal/provider';
+import { PageLayout } from '../../blocks/PageLayout/PageLayout';
 import { PageHeader } from '../../blocks/PageHeader/PageHeader';
 import { formatDate } from '../../components/FormattedDate/FormattedDate';
 import { OfflineBanner } from '../../components/OfflineBanner/OfflineBanner';
-import { SiteHeader } from '../../blocks/SiteHeader/SiteHeader';
-import { Container } from '../../components/Container/Container';
 import { IconTile } from '../../components/IconTile/IconTile';
-import { Stack } from '../../components/Stack/Stack';
 import { CONFETTI, LEAVES, PLAIN } from './giftCardPictures';
 
 /* Gift card: choose an amount and a design, say who it's for and when to send it, see what they'll get, and add it to
@@ -130,16 +127,12 @@ export function GiftCard({ currency = 'USD', amounts = [25, 50, 100], min = 10, 
   React.useEffect(() => { if (added) answer.current?.focus(); }, [added]);
 
   return (
-    <div className="min-h-screen bg-bg text-fg">
-      <SkipLink />
-      <SiteHeader current="Gift cards" cart={2} />
-      <Container as="main" size="lg" className="py-8 outline-none" id="main">
-        <Stack gap={0}>
-          <OfflineBanner online={online} placement="inline" className="mb-6">Your choices stay here. Adding the card to your cart needs a connection.</OfflineBanner>
-          <PageHeader breadcrumb={[{ label: 'Shop', href: '#shop' }, { label: 'Gift cards' }]} title="Send a gift card"
+    <PageLayout>
+          <OfflineBanner online={online} placement="inline">Your choices stay here. Adding the card to your cart needs a connection.</OfflineBanner>
+          <PageHeader title="Send a gift card"
             description="Delivered by email. No expiry date, and valid online and in stores." />
           {added ? (
-            <section aria-labelledby="gift-added" className="flex flex-col items-start gap-4 pt-6">
+            <section aria-labelledby="gift-added" className="flex flex-col items-start gap-4">
               <IconTile icon="check_circle" tone="success" size="lg" />
               <h2 id="gift-added" ref={answer} tabIndex={-1} className="m-0 text-2xl font-semibold outline-none">Gift card added to your cart</h2>
               <DescriptionList layout="split" className="max-w-md text-sm">
@@ -153,7 +146,7 @@ export function GiftCard({ currency = 'USD', amounts = [25, 50, 100], min = 10, 
               </div>
             </section>
           ) : (
-            <div className="grid gap-x-16 gap-y-8 pt-6 md:grid-cols-2">
+            <div className="grid gap-x-12 gap-y-8 md:grid-cols-2">
               <form onSubmit={add} noValidate aria-label="Gift card" className="flex flex-col gap-6">
                 <ErrorSummary key={tries} errors={errors} />
                 <Field label="Amount" hint={`From ${money(min)} to ${money(max)}.`} group error={problems.amount} required>
@@ -206,8 +199,6 @@ export function GiftCard({ currency = 'USD', amounts = [25, 50, 100], min = 10, 
               </section>
             </div>
           )}
-        </Stack>
-      </Container>
-    </div>
+    </PageLayout>
   );
 }

@@ -2,7 +2,6 @@
 import * as React from 'react';
 import { Alert } from '../../components/Alert/Alert';
 import { Button } from '../../components/Button/Button';
-import { Container } from '../../components/Container/Container';
 import { Field } from '../../components/Field/Field';
 import { formatDate } from '../../components/FormattedDate/FormattedDate';
 import { formatNumber } from '../../components/FormattedNumber/formatNumber';
@@ -10,8 +9,7 @@ import { Heading } from '../../components/Heading/Heading';
 import { OfflineBanner } from '../../components/OfflineBanner/OfflineBanner';
 import { Radio, RadioGroup } from '../../components/Radio/Radio';
 import { SegmentedControl } from '../../components/SegmentedControl/SegmentedControl';
-import { SkipLink } from '../../components/SkipLink/SkipLink';
-import { SiteHeader } from '../../blocks/SiteHeader/SiteHeader';
+import { PageLayout } from '../../blocks/PageLayout/PageLayout';
 import { useLocale } from '../../internal/provider';
 import { addMonths, dayBefore, demoPlans, yearTotal, type GymPlan, type MembershipChangeTo } from './membership';
 
@@ -44,8 +42,6 @@ export interface MembershipChangeProps {
   online?: boolean | undefined;
 }
 
-// The pages of this site. Yours go here.
-const LINKS = [{ label: 'Classes', href: '#classes' }, { label: 'Coaches', href: '#coaches' }, { label: 'Membership', href: '#membership' }];
 
 /** Pause, change or cancel a membership. */
 export function MembershipChange({ plans = demoPlans, current = 'anytime', nextPayment = '2026-04-05', longestPause = 3, defaultTab = 'pause', currency = 'IDR', onChange, online }: MembershipChangeProps) {
@@ -77,11 +73,7 @@ export function MembershipChange({ plans = demoPlans, current = 'anytime', nextP
       : `You can come until ${date(dayBefore(nextPayment))}, which is paid for. After that we take nothing. No call and no form.`;
 
   return (
-    <div className="min-h-screen bg-bg text-fg">
-      <SkipLink />
-      <SiteHeader product="Acme Gym" links={LINKS} current="Membership" search={false} size="md" />
-      <main id="main" className="outline-none">
-        <Container size="md" className="flex flex-col gap-8 py-8">
+    <PageLayout product="Acme Gym" size="md">
           <OfflineBanner online={online} placement="inline">You can look at what each choice does. Changing anything needs a connection.</OfflineBanner>
           <div className="flex flex-col gap-2">
             <Heading level={1} ref={title} tabIndex={-1} className="text-balance outline-none">{!done ? 'Manage membership' : done.kind === 'pause' ? `Paused until ${date(back)}` : done.kind === 'plan' ? `${done.plan.name} from ${date(nextPayment)}` : `Manage membership ends on ${date(dayBefore(nextPayment))}`}</Heading>
@@ -113,8 +105,6 @@ export function MembershipChange({ plans = demoPlans, current = 'anytime', nextP
               </>
             )}
           </div>
-        </Container>
-      </main>
-    </div>
+    </PageLayout>
   );
 }

@@ -1,6 +1,5 @@
 'use client';
 import * as React from 'react';
-import { BeachAccess, Group, Home, ReceiptLong, Schedule } from '../../material/icons';
 import { Button } from '../../components/Button/Button';
 import { Alert } from '../../components/Alert/Alert';
 import { Badge, type BadgeTone } from '../../components/Badge/Badge';
@@ -14,12 +13,11 @@ import { Skeleton } from '../../components/Skeleton/Skeleton';
 import { Toaster, toast } from '../../components/Toast/Toast';
 import { formatNumber } from '../../components/FormattedNumber/formatNumber';
 import { useLocale } from '../../internal/provider';
+import { PageLayout } from '../../blocks/PageLayout/PageLayout';
 import { PageHeader } from '../../blocks/PageHeader/PageHeader';
 import { EmptyLoadFailed } from '../../blocks/EmptyStates/EmptyStates';
 import { OfflineBanner } from '../../components/OfflineBanner/OfflineBanner';
 import { Progress } from '../../components/Progress/Progress';
-import { Stack } from '../../components/Stack/Stack';
-import { Workspace, type WorkspaceGroup } from '../../blocks/Workspace/Workspace';
 
 /* Leave request: time off asked for on a calendar, with the working days counted, weekends and holidays shown and
    left out of the count, and the balance that's left. For an app to copy. What it carries (WCAG 2.2):
@@ -140,15 +138,6 @@ const dayWords = (locale: string | undefined, a: string, b?: string, weekday = f
   return (b && b !== a ? f.formatRange(day(a), day(b)) : f.format(day(a))).replace(/[\u2009\u202f]/g, ' ');
 };
 
-// The places in this app. Yours go here.
-const PLACES: WorkspaceGroup[] = [{ links: [
-  { label: 'Home', href: '#home', icon: Home },
-  { label: 'Time off', href: '#time-off', icon: BeachAccess },
-  { label: 'Timesheets', href: '#timesheets', icon: Schedule },
-  { label: 'Expenses', href: '#expenses', icon: ReceiptLong },
-  { label: 'Approvals', href: '#approvals', icon: 'task_alt' },
-  { label: 'Your team', href: '#team', icon: Group },
-] }];
 
 /** The leave page: the app’s frame, then main with the h1, the balance, the request form and the requests. */
 export function LeaveRequest({ balance = 12, holidays = demoHolidays, weekend = [0, 6], requests: first = demoRequests, today = '2025-03-10', onSubmit, loading = false, loadFailed = false, onRetry, online }: LeaveRequestProps) {
@@ -214,16 +203,15 @@ export function LeaveRequest({ balance = 12, holidays = demoHolidays, weekend = 
 
   const h2 = 'm-0 text-lg font-semibold';
   return (
-    <Workspace current="Time off" product="Acme People" nav={PLACES} busy={loading && !loadFailed}>
-        <Stack gap={0}>
-          <OfflineBanner online={online} placement="inline" className="mb-6">Your request stays here. Sending it needs a connection.</OfflineBanner>
-          <PageHeader breadcrumb={[{ label: 'Time off', href: '#time-off' }, { label: 'Request leave' }]} title="Request leave" />
+    <PageLayout product="Acme People" busy={loading && !loadFailed}>
+          <OfflineBanner online={online} placement="inline">Your request stays here. Sending it needs a connection.</OfflineBanner>
+          <PageHeader title="Request leave" />
 
-          <div className="pt-6">
+          <div>
             {loadFailed ? <EmptyLoadFailed title="Couldn’t load your leave" onRetry={onRetry} headingLevel={2} />
               : loading ? <Card><Skeleton shape="text" lines={6} label="Loading leave" /></Card> : (
-                <div className="grid items-start gap-8 lg:grid-cols-3">
-                  <div className="flex min-w-0 flex-col gap-10 lg:col-span-2">
+                <div className="grid items-start gap-x-12 gap-y-8 lg:grid-cols-3">
+                  <div className="flex min-w-0 flex-col gap-8 lg:col-span-2">
                     <Field label="Leave type" group>
                       <RadioGroup name={kindName} variant="card" orientation="horizontal" value={kind} onValueChange={(v: LeaveKind) => { setKind(v); setFailed(false); }}>
                         {KINDS.map((k) => <Radio key={k.value} value={k.value} description={k.hint}>{k.label}</Radio>)}
@@ -295,8 +283,8 @@ export function LeaveRequest({ balance = 12, holidays = demoHolidays, weekend = 
                 </div>
               )}
           </div>
-        </Stack>
+        
       <Toaster />
-    </Workspace>
+    </PageLayout>
   );
 }

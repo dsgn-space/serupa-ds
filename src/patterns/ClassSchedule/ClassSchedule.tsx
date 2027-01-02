@@ -4,7 +4,6 @@ import { EventBusy } from '../../material/icons';
 import { Badge } from '../../components/Badge/Badge';
 import { Button } from '../../components/Button/Button';
 import { Card } from '../../components/Card/Card';
-import { Container } from '../../components/Container/Container';
 import { Dialog } from '../../components/Dialog/Dialog';
 import { EmptyState } from '../../components/EmptyState/EmptyState';
 import { formatDate } from '../../components/FormattedDate/FormattedDate';
@@ -13,10 +12,9 @@ import { Heading } from '../../components/Heading/Heading';
 import { OfflineBanner } from '../../components/OfflineBanner/OfflineBanner';
 import { SegmentedControl } from '../../components/SegmentedControl/SegmentedControl';
 import { Skeleton } from '../../components/Skeleton/Skeleton';
-import { SkipLink } from '../../components/SkipLink/SkipLink';
 import { Toaster, toast } from '../../components/Toast/Toast';
+import { PageLayout } from '../../blocks/PageLayout/PageLayout';
 import { EmptyLoadFailed } from '../../blocks/EmptyStates/EmptyStates';
-import { SiteHeader } from '../../blocks/SiteHeader/SiteHeader';
 import { useLocale } from '../../internal/provider';
 import { addDays, before, clashOf, demoMine, demoWeek, freeIn, type ClassKind, type ClassPlace, type GymClass, type MyClasses } from './gymWeek';
 
@@ -62,8 +60,6 @@ const DEMO = demoWeek(NOW.slice(0, 10));
 const PARTS = [{ name: 'Morning', until: '12:00' }, { name: 'Afternoon', until: '17:00' }, { name: 'Evening', until: '24:00' }];
 const KINDS: { value: 'all' | ClassKind; label: string }[] = [{ value: 'all', label: 'All' }, { value: 'strength', label: 'Strength' }, { value: 'cardio', label: 'Cardio' }, { value: 'calm', label: 'Calm' }];
 
-// The pages of this site. Yours go here.
-const LINKS = [{ label: 'Classes', href: '#classes' }, { label: 'Coaches', href: '#coaches' }, { label: 'Membership', href: '#membership' }];
 
 /** A week of classes, and a place in them. */
 export function ClassSchedule({ classes = DEMO, defaultMine = demoMine, now = NOW, freeUntil = 4, lateFee = 50_000, currency = 'IDR', onChange, loading = false, loadFailed = false, onRetry, online }: ClassScheduleProps) {
@@ -99,16 +95,12 @@ export function ClassSchedule({ classes = DEMO, defaultMine = demoMine, now = NO
   const own = coming.filter((c) => mine[c.id]), waitingToLoad = loading || loadFailed;
 
   return (
-    <div className="min-h-screen bg-bg text-fg">
-      <SkipLink />
-      <SiteHeader product="Acme Gym" links={LINKS} current="Classes" search={false} size="lg" />
-      <main id="main" className="outline-none" aria-busy={loading && !loadFailed ? true : undefined}>
-        <Container size="lg" className="flex flex-col gap-8 py-8">
+    <PageLayout product="Acme Gym" busy={loading && !loadFailed}>
           <OfflineBanner online={online} placement="inline">You can look at the week. Taking or giving up a place needs a connection.</OfflineBanner>
           <Heading level={1}>Class schedule</Heading>
           {waitingToLoad ? (loadFailed ? <EmptyLoadFailed title="Couldn’t load the classes" onRetry={onRetry} headingLevel={2} /> : <Card><Skeleton shape="text" lines={8} label="Loading the classes" /></Card>)
             : !classes.length ? <EmptyState icon={EventBusy} headingLevel={2} title="No classes this week" description="Next week’s schedule is published on Sunday." /> : (
-              <div className="grid grid-cols-1 items-start gap-8 lg:grid-cols-3">
+              <div className="grid grid-cols-1 items-start gap-x-12 gap-y-8 lg:grid-cols-3">
                 <div className="flex min-w-0 flex-col gap-8 lg:col-span-2">
                   <ul role="list" aria-label="Days" className="m-0 grid list-none grid-cols-7 gap-1 p-0">
                     {Array.from({ length: 7 }, (_, i) => addDays(today, i)).map((d) => {
@@ -173,13 +165,12 @@ export function ClassSchedule({ classes = DEMO, defaultMine = demoMine, now = NO
                 </Card>
               </div>
             )}
-        </Container>
-      </main>
+        
       {asking ? (
         <Dialog open={asking.open} onOpenChange={(open) => setAsking({ ...asking, open })} title={`Cancel ${asking.item.name}?`} description={`It starts ${short(asking.item.start)}, and it was free to cancel until ${time(before(asking.item.start, freeUntil))}. Now it costs ${fee}.`}
           footer={<><Button variant="secondary" onClick={() => setAsking({ ...asking, open: false })}>Keep my place</Button><Button onClick={() => { setAsking({ ...asking, open: false }); change(asking.item, null, lateFee); }}>{`Give it up for ${fee}`}</Button></>} />
       ) : null}
       <Toaster />
-    </div>
+    </PageLayout>
   );
 }

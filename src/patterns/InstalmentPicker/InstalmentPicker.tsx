@@ -95,7 +95,7 @@ export function InstalmentPicker({ purchase = { item: 'Washing machine, 8 kg', s
               <Heading level={1} className="text-balance">Choose a payment plan</Heading>
               <p className="m-0 text-fg-secondary">{`${purchase.item} from ${purchase.shop}`}</p>
             </div>
-            <div className="grid grid-cols-1 items-start gap-8 lg:grid-cols-5">
+            <div className="grid grid-cols-1 items-start gap-x-12 gap-y-8 lg:grid-cols-5">
               <Field group label="Payment plan" className="lg:col-span-3">
                 <RadioGroup variant="card" value={String(months)} onValueChange={(v) => setMonths(Number(v))}>
                   {choices.map((n) => {

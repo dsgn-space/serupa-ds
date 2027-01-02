@@ -8,7 +8,7 @@ import { Card } from '../../components/Card/Card';
 import { Field } from '../../components/Field/Field';
 import { RadioGroup, Radio } from '../../components/Radio/Radio';
 import { announce } from '../../internal/announce';
-import { SiteHeader } from '../../blocks/SiteHeader/SiteHeader';
+import { AppHeader } from '../../blocks/AppHeader/AppHeader';
 import { Container } from '../../components/Container/Container';
 import { Stack } from '../../components/Stack/Stack';
 
@@ -120,9 +120,9 @@ export function ConsentBanner({ initial, saveKey, onChange }: ConsentBannerProps
           </div>
         </section>
       )}
-      <SiteHeader cart={0} person={null} />
+      <AppHeader size="md" />
       <Container as="main" size="md" className="py-8 outline-none" id="main" tabIndex={-1}>
-        <Stack gap={6}>
+        <Stack gap={8}>
           <div className="flex flex-col gap-2">
             <Heading level={1} size="5xl" className="text-balance">Garden tools that last</Heading>
             <p className="m-0 text-lg text-fg-secondary">Spades, forks and shears made to be mended, not thrown away. <Link href="#shop">Shop the range</Link> or <Link href="#repairs">book a repair</Link>.</p>

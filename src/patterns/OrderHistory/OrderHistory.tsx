@@ -1,7 +1,6 @@
 'use client';
 import * as React from 'react';
 import { ReceiptLong } from '../../material/icons';
-import { SkipLink } from '../../components/SkipLink/SkipLink';
 import { Button } from '../../components/Button/Button';
 import { Link } from '../../components/Link/Link';
 import { Badge, type BadgeTone } from '../../components/Badge/Badge';
@@ -16,12 +15,10 @@ import { FormattedNumber } from '../../components/FormattedNumber/FormattedNumbe
 import { formatNumber } from '../../components/FormattedNumber/formatNumber';
 import { FormattedDate } from '../../components/FormattedDate/FormattedDate';
 import { useLocale } from '../../internal/provider';
-import { SiteHeader } from '../../blocks/SiteHeader/SiteHeader';
+import { PageLayout } from '../../blocks/PageLayout/PageLayout';
 import { PageHeader } from '../../blocks/PageHeader/PageHeader';
 import { EmptyLoadFailed, EmptyNoResults } from '../../blocks/EmptyStates/EmptyStates';
 import { OfflineBanner } from '../../components/OfflineBanner/OfflineBanner';
-import { Container } from '../../components/Container/Container';
-import { Stack } from '../../components/Stack/Stack';
 import { Heading } from '../../components/Heading/Heading';
 import { BEANIE, DENIM, FLANNEL, HEADPHONES, LINEN, OXFORD, POUR_OVER, TOTE } from './orderHistoryPictures';
 
@@ -172,14 +169,10 @@ export function OrderHistory({ orders = demo, currency = 'USD', pageSize = 5, on
   };
 
   return (
-    <div className="min-h-screen bg-bg text-fg">
-      <SkipLink />
-      <SiteHeader cart={2} />
-      <Container as="main" size="lg" className="py-8 outline-none" ref={mainRef} id="main" aria-busy={loading && !loadFailed ? true : undefined}>
-        <Stack gap={0}>
-          <OfflineBanner online={online} placement="inline" className="mb-6">These are the orders loaded before you went offline. Buying again needs a connection.</OfflineBanner>
-          <PageHeader breadcrumb={[{ label: 'Account', href: '#account' }, { label: 'Orders' }]} title="Orders" />
-          <div className="flex flex-col gap-5 pt-6">
+    <PageLayout ref={mainRef} busy={loading && !loadFailed}>
+          <OfflineBanner online={online} placement="inline">These are the orders loaded before you went offline. Buying again needs a connection.</OfflineBanner>
+          <PageHeader title="Orders" />
+          <div className="flex flex-col gap-3">
             {loadFailed ? <EmptyLoadFailed title="Couldn’t load your orders" onRetry={onRetry} headingLevel={2} />
               : loading ? <Card><Skeleton shape="text" lines={6} label="Loading orders" /></Card>
               : !orders.length ? <EmptyState icon={ReceiptLong} title="No orders yet" description="When you place an order, it will appear here." headingLevel={2}
@@ -239,9 +232,8 @@ export function OrderHistory({ orders = demo, currency = 'USD', pageSize = 5, on
                 {found.length ? <LoadMore onLoadMore={more} hasMore={page.length < found.length} count={page.length} total={found.length} label="Show more orders" /> : null}
               </>}
           </div>
-        </Stack>
-      </Container>
+      
       <Toaster />
-    </div>
+    </PageLayout>
   );
 }

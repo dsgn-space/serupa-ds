@@ -1,6 +1,6 @@
 'use client';
 import * as React from 'react';
-import { BeachAccess, Event as EventIcon, Group, Home, ReceiptLong, Schedule, ShoppingBag } from '../../material/icons';
+import { Event as EventIcon, ReceiptLong, ShoppingBag } from '../../material/icons';
 import type { IconData } from '../../material/types';
 import { Badge } from '../../components/Badge/Badge';
 import { Button } from '../../components/Button/Button';
@@ -17,13 +17,12 @@ import { Toaster, toast } from '../../components/Toast/Toast';
 import { formatNumber } from '../../components/FormattedNumber/formatNumber';
 import { useLocale } from '../../internal/provider';
 import { announce } from '../../internal/announce';
+import { PageLayout } from '../../blocks/PageLayout/PageLayout';
 import { EmptyLoadFailed } from '../../blocks/EmptyStates/EmptyStates';
 import { Skeleton } from '../../components/Skeleton/Skeleton';
 import { PageHeader } from '../../blocks/PageHeader/PageHeader';
 import { formatDate } from '../../components/FormattedDate/FormattedDate';
 import { OfflineBanner } from '../../components/OfflineBanner/OfflineBanner';
-import { Stack } from '../../components/Stack/Stack';
-import { Workspace, type WorkspaceGroup } from '../../blocks/Workspace/Workspace';
 import { DEWI, KOFI, LENA } from './approvalsPictures';
 
 /* Approvals: the requests waiting on you (expenses, leave, purchases), each with what you need to decide, approved in
@@ -92,15 +91,6 @@ export function nextAfter(ids: string[], id: string): string | null {
   return rest[Math.min(Math.max(i, 0), rest.length - 1)]!;
 }
 
-// The places in this app. Yours go here.
-const PLACES: WorkspaceGroup[] = [{ links: [
-  { label: 'Home', href: '#home', icon: Home },
-  { label: 'Time off', href: '#time-off', icon: BeachAccess },
-  { label: 'Timesheets', href: '#timesheets', icon: Schedule },
-  { label: 'Expenses', href: '#expenses', icon: ReceiptLong },
-  { label: 'Approvals', href: '#approvals', icon: 'task_alt' },
-  { label: 'Your team', href: '#team', icon: Group },
-] }];
 
 /** The approvals page: the app’s frame, then main with the h1, Waiting or Decided, and the requests. */
 export function Approvals({ requests = demo, currency = 'USD', onDecide, loading = false, loadFailed = false, onRetry, online }: ApprovalsProps) {
@@ -176,13 +166,13 @@ export function Approvals({ requests = demo, currency = 'USD', onDecide, loading
   );
 
   return (
-    <Workspace current="Approvals" product="Acme People" nav={PLACES} busy={loading && !loadFailed}>
-        <Stack gap={0}>
-          <OfflineBanner online={online} placement="inline" className="mb-6">These are the requests loaded before you went offline. Approving or declining needs a connection.</OfflineBanner>
+    <PageLayout product="Acme People" busy={loading && !loadFailed}>
+          <OfflineBanner online={online} placement="inline">These are the requests loaded before you went offline. Approving or declining needs a connection.</OfflineBanner>
           <PageHeader title="Approvals" />
-          {loadFailed ? <div className="pt-6"><EmptyLoadFailed title="Couldn’t load your requests" onRetry={onRetry} headingLevel={2} /></div>
-            : loading ? <Card className="mt-6"><Skeleton shape="text" lines={6} label="Loading requests" /></Card> : (<>
-          <div className="flex flex-wrap items-center justify-between gap-3 pt-6">
+          {loadFailed ? <EmptyLoadFailed title="Couldn’t load your requests" onRetry={onRetry} headingLevel={2} />
+            : loading ? <Card><Skeleton shape="text" lines={6} label="Loading requests" /></Card> : (<>
+          <div className="flex flex-col gap-4">
+<div className="flex flex-wrap items-center justify-between gap-3">
             <SegmentedControl aria-label="Show" value={show} onValueChange={setShow}
               options={[{ value: 'waiting', label: 'Waiting' }, { value: 'decided', label: 'Decided' }]} />
             <p role="status" id="approvals-shown" className="m-0 text-sm text-fg-secondary">
@@ -190,7 +180,7 @@ export function Approvals({ requests = demo, currency = 'USD', onDecide, loading
             </p>
           </div>
           {/* The control above shows which list this is; its heading is for a screen reader to jump to. */}
-          <section aria-labelledby="approvals-list" className="flex flex-col gap-4 pt-4">
+          <section aria-labelledby="approvals-list" className="flex flex-col gap-4">
             <Heading level={2} size="lg" id="approvals-list" ref={listHeading} tabIndex={-1} className="sr-only">{show === 'waiting' ? 'Waiting' : 'Decided'}</Heading>
             {show === 'waiting' ? (
               waiting.length ? waiting.map((r) => (
@@ -210,6 +200,7 @@ export function Approvals({ requests = demo, currency = 'USD', onDecide, loading
               )) : <p className="m-0 text-fg-secondary">You haven’t decided anything yet.</p>
             )}
           </section>
+</div>
           <Dialog open={!!declining} onOpenChange={(open) => { if (!open) setDeclining(null); }} finalFocus={after}
             title={declining ? `Decline ${declining.who}’s ${KIND[declining.kind].toLowerCase()}?` : 'Decline this request?'}
             description={declining ? `${declining.what}. ${declining.who} will read your reason.` : ''}>
@@ -224,8 +215,8 @@ export function Approvals({ requests = demo, currency = 'USD', onDecide, loading
             </div>
           </Dialog>
           </>)}
-        </Stack>
+        
       <Toaster />
-    </Workspace>
+    </PageLayout>
   );
 }

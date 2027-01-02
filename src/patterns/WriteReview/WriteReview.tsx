@@ -1,6 +1,5 @@
 'use client';
 import * as React from 'react';
-import { SkipLink } from '../../components/SkipLink/SkipLink';
 import { Button } from '../../components/Button/Button';
 import { Alert } from '../../components/Alert/Alert';
 import { Field } from '../../components/Field/Field';
@@ -14,12 +13,10 @@ import { Rating } from '../../components/Rating/Rating';
 import { Textarea } from '../../components/Textarea/Textarea';
 import { ErrorSummary, type ErrorSummaryItem } from '../../components/ErrorSummary/ErrorSummary';
 import { FormattedDate } from '../../components/FormattedDate/FormattedDate';
+import { PageLayout } from '../../blocks/PageLayout/PageLayout';
 import { PageHeader } from '../../blocks/PageHeader/PageHeader';
 import { OfflineBanner } from '../../components/OfflineBanner/OfflineBanner';
-import { SiteHeader } from '../../blocks/SiteHeader/SiteHeader';
-import { Container } from '../../components/Container/Container';
 import { IconTile } from '../../components/IconTile/IconTile';
-import { Stack } from '../../components/Stack/Stack';
 import { LINEN } from './writeReviewPictures';
 
 /* Write a review: stars, a few words and, if you like, photos, for something you bought; then a thank-you that says
@@ -146,14 +143,10 @@ export function WriteReview({ product = demo, defaultName = 'Ana L.', onSend, on
   React.useEffect(() => { if (sent) answer.current?.focus(); }, [sent]);
 
   return (
-    <div className="min-h-screen bg-bg text-fg">
-      <SkipLink />
-      <SiteHeader cart={2} />
-      <Container as="main" size="prose" className="py-8 outline-none" id="main">
-        <Stack gap={0}>
-          <OfflineBanner online={online} placement="inline" className="mb-6">Your review stays here. Sending it needs a connection.</OfflineBanner>
-          <PageHeader breadcrumb={[{ label: 'Your orders', href: '#orders' }, { label: 'Write a review' }]} title="Write a review" />
-          <div className="flex flex-col gap-6 pt-6">
+    <PageLayout size="prose">
+          <OfflineBanner online={online} placement="inline">Your review stays here. Sending it needs a connection.</OfflineBanner>
+          <PageHeader title="Write a review" />
+          <div className="flex flex-col gap-6">
             <div className="flex items-center gap-4">
               <Image src={product.image} alt="" ratio="square" rounded className="w-24 shrink-0" />
               <div className="min-w-0">
@@ -162,7 +155,7 @@ export function WriteReview({ product = demo, defaultName = 'Ana L.', onSend, on
               </div>
             </div>
             {sent ? (
-              <section aria-labelledby="review-sent" className="flex flex-col items-start gap-3">
+              <section aria-labelledby="review-sent" className="flex flex-col items-start gap-4">
                 <IconTile icon="check_circle" tone="success" size="lg" />
                 <h2 id="review-sent" ref={answer} tabIndex={-1} className="m-0 text-2xl font-semibold outline-none">Thank you for your review</h2>
                 <p className="m-0">We’ll publish it as {sent.name} within 2 days.</p>
@@ -199,8 +192,6 @@ export function WriteReview({ product = demo, defaultName = 'Ana L.', onSend, on
               </form>
             )}
           </div>
-        </Stack>
-      </Container>
-    </div>
+    </PageLayout>
   );
 }

@@ -28,6 +28,28 @@ function Board({ moves, dir, start, dragFrom }: { moves?: KanbanMove<T>[]; dir?:
 }
 
 describe('Kanban', () => {
+  test("a column's icon is decorative: the heading and the region keep the title alone as their name", async () => {
+    await render(<Kanban aria-label="Sprint" columns={[{ id: 'done', title: 'Done', icon: <svg data-testid="status" />, items: [{ id: 'a', t: 'Alpha' }] }]} getKey={(x) => x.id} getLabel={(x) => x.t} renderCard={(x) => x.t} onMove={() => {}} />);
+    await expect.element(page.getByRole('region', { name: 'Done', exact: true })).toBeVisible();
+    expect(page.getByTestId('status').element().closest('[aria-hidden="true"]')).not.toBeNull();
+  });
+
+  test('dragged from anywhere, a card shows its handle and menu as it is pointed at or focused, over its corner', async () => {
+    await render(<Board dragFrom="item" />);
+    const menu = page.getByRole('button', { name: /Alpha/ }).nth(1).element() as HTMLElement;
+    const grip = handle('Alpha').element() as HTMLElement;
+    const shown = () => [grip, menu].map((b) => getComputedStyle(b).opacity);
+    expect(shown()).toEqual(['0', '0']);
+    await userEvent.hover(page.getByText('Alpha', { exact: true }).first());
+    await expect.poll(shown).toEqual(['1', '1']);
+    await userEvent.unhover(page.getByText('Alpha', { exact: true }).first());
+    await expect.poll(shown).toEqual(['0', '0']);
+    grip.focus();
+    await expect.poll(shown).toEqual(['1', '1']);
+    const card = grip.closest('li')!.getBoundingClientRect();
+    for (const b of [grip, menu]) expect(b.getBoundingClientRect().right).toBeLessThanOrEqual(card.right);
+  });
+
   test('in a narrow column a long "over the limit" goes under the title, so the title keeps its words whole', async () => {
     const over = [{ id: 'p', title: 'In progress', limit: 1, items: [{ id: 'a', t: 'Alpha' }, { id: 'b', t: 'Bravo' }] }];
     await render(<SerupaProvider locale="id" labels={idLabels}><div style={{ width: 230 }}><Kanban aria-label="Sprint" columns={over} getKey={(x) => x.id} getLabel={(x) => x.t} renderCard={(x) => x.t} onMove={() => {}} /></div></SerupaProvider>);

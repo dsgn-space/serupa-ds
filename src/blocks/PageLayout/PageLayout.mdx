@@ -1,0 +1,35 @@
+import { Meta, Canvas, Stories as Examples } from '@storybook/addon-docs/blocks';
+import * as Stories from './PageLayout.stories';
+
+<Meta of={Stories} />
+
+# Page layout
+
+A page on its own: your product's bar at the top, and the page's parts under it in one evenly spaced column.
+
+<Canvas of={Stories.Default} />
+
+## When to use it
+
+- Around a page that stands by itself: an order, a booking, a list, a form.
+- To give every page the same width, padding and spacing.
+
+## When not to use it
+
+- Not around an app with four or more places to move between: use the [Workspace](?path=/docs/blocks-workspace--docs).
+- Not for a task in steps: the [Flow layout](?path=/docs/blocks-flow-layout--docs) says where people are and how to leave.
+
+<Examples title="Examples" includePrimary={false} />
+
+## What each part is for
+
+- **The bar** is the [App header](?path=/docs/blocks-app-header--docs): the mark, the name, and room for one action. It lines up with the page under it.
+- **The column** puts 32px above the first part, between the parts and under the last one. Inside a part, leave 16px under its heading.
+- **Panes** (`layout="panes"`) fill the space under the bar edge to edge, for an inbox or a map beside its list.
+- **Busy** is said on `main` while the page loads (4.1.3).
+- **A skip link** comes first and leads to `main` (2.4.1).
+
+## What stays your app's job
+
+- The page's `h1`, first in the column.
+- Your own mark and name. Acme's are only a stand-in.

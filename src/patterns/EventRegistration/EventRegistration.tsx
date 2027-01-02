@@ -1,7 +1,6 @@
 'use client';
 import * as React from 'react';
 import { LocationOn } from '../../material/icons';
-import { SkipLink } from '../../components/SkipLink/SkipLink';
 import { Button } from '../../components/Button/Button';
 import { Alert } from '../../components/Alert/Alert';
 import { Card } from '../../components/Card/Card';
@@ -15,18 +14,14 @@ import { RadioGroup, Radio } from '../../components/Radio/Radio';
 import { ErrorSummary, type ErrorSummaryItem } from '../../components/ErrorSummary/ErrorSummary';
 import { formatNumber } from '../../components/FormattedNumber/formatNumber';
 import { useLocale } from '../../internal/provider';
+import { PageLayout } from '../../blocks/PageLayout/PageLayout';
 import { PageHeader } from '../../blocks/PageHeader/PageHeader';
 import { OfflineBanner } from '../../components/OfflineBanner/OfflineBanner';
-import { SiteHeader } from '../../blocks/SiteHeader/SiteHeader';
-import { Container } from '../../components/Container/Container';
 import { ANA, CHEN, COVER, DEWI, KOFI } from './eventRegistrationPictures';
 import { IconTile } from '../../components/IconTile/IconTile';
 import { Avatar } from '../../components/Avatar/Avatar';
 import { AvatarGroup } from '../../components/AvatarGroup/AvatarGroup';
-import { Stack } from '../../components/Stack/Stack';
 
-// The pages of this site. Yours go here.
-const LINKS = [{ label: 'All events', href: '#events' }, { label: 'Calendar', href: '#calendar' }, { label: 'Host one', href: '#host' }];
 
 /* Event registration: what, when and where an event is, who hosts it and who's going, the schedule, and a ticket card
    with the spots left and a short form, or the waitlist once it's full. For an app to copy. What it carries (WCAG 2.2):
@@ -199,13 +194,9 @@ export function EventRegistration({ event = demo, currency = 'USD', onRegister, 
   React.useEffect(() => { if (done) answer.current?.focus(); }, [done]);
 
   return (
-    <div className="min-h-screen bg-bg text-fg">
-      <SkipLink />
-      <SiteHeader product="Acme events" links={LINKS} current="All events" />
-      <Container as="main" size="lg" className="py-8 outline-none" id="main">
-        <Stack gap={0}>
-          <OfflineBanner online={online} placement="inline" className="mb-6">Your details stay here. Registering needs a connection, and the spots left may have changed.</OfflineBanner>
-          <div className="grid items-start gap-x-16 gap-y-8 lg:grid-cols-5">
+    <PageLayout product="Acme events">
+          <OfflineBanner online={online} placement="inline">Your details stay here. Registering needs a connection, and the spots left may have changed.</OfflineBanner>
+          <div className="grid items-start gap-x-12 gap-y-8 lg:grid-cols-5">
             <div className="flex min-w-0 flex-col gap-8 lg:col-span-3">
               {event.cover ? <img src={event.cover} alt="" className="block h-64 w-full rounded-xl object-cover" /> : null}
               <PageHeader title={event.title} />
@@ -228,7 +219,7 @@ export function EventRegistration({ event = demo, currency = 'USD', onRegister, 
             </div>
             <Card className="top-6 row-span-2 lg:sticky lg:col-span-2">
             {done ? (
-              <section aria-labelledby="registered" className="flex flex-col items-start gap-3">
+              <section aria-labelledby="registered" className="flex flex-col items-start gap-4">
                 <IconTile icon="check_circle" tone="success" size="lg" />
                 <h2 id="registered" ref={answer} tabIndex={-1} className="m-0 text-2xl font-semibold outline-none">{done.waitlist ? 'You’re on the waitlist' : 'You’re registered'}</h2>
                 {done.waitlist
@@ -281,7 +272,7 @@ export function EventRegistration({ event = demo, currency = 'USD', onRegister, 
             </Card>
             <div className="flex min-w-0 flex-col gap-8 lg:col-span-3">
               {event.about?.length ? (
-                <section aria-labelledby="event-about" className="flex flex-col gap-3">
+                <section aria-labelledby="event-about" className="flex flex-col gap-4">
                   <h2 id="event-about" className="m-0 text-lg font-semibold">About this event</h2>
                   {event.about.map((t) => <p key={t} className="m-0">{t}</p>)}
                 </section>
@@ -305,7 +296,7 @@ export function EventRegistration({ event = demo, currency = 'USD', onRegister, 
                 </section>
               ) : null}
               {event.host ? (
-                <section aria-labelledby="event-host" className="flex flex-col gap-3">
+                <section aria-labelledby="event-host" className="flex flex-col gap-4">
                   <h2 id="event-host" className="m-0 text-lg font-semibold">Hosted by</h2>
                   <div className="flex items-center gap-3">
                     <Avatar name={event.host.name} src={event.host.photo} alt="" />
@@ -315,15 +306,13 @@ export function EventRegistration({ event = demo, currency = 'USD', onRegister, 
                 </section>
               ) : null}
               {event.going?.length ? (
-                <section aria-labelledby="event-going" className="flex flex-col gap-3">
+                <section aria-labelledby="event-going" className="flex flex-col gap-4">
                   <h2 id="event-going" className="m-0 text-lg font-semibold">{formatNumber(event.taken, locale)} going</h2>
                   <AvatarGroup max={4} total={event.taken} aria-label="Some of the people going">{event.going.map((g) => <Avatar key={g.name} name={g.name} src={g.photo} />)}</AvatarGroup>
                 </section>
               ) : null}
             </div>
           </div>
-        </Stack>
-      </Container>
-    </div>
+    </PageLayout>
   );
 }

@@ -12,7 +12,7 @@ export default meta;
 type Story = StoryObj<typeof meta>;
 
 /** Two-factor authentication off, and three devices signed in: this one, and two others with Sign out. */
-export const Default: Story = {};
+export const Default: Story = { args: { passwordChanged: Date.now() - 90 * 86400_000 } };
 
 /** Two-factor authentication on, with Turn off, and only this device signed in. */
 export const TwoStepOn: Story = {

@@ -1,6 +1,5 @@
 'use client';
 import * as React from 'react';
-import { SkipLink } from '../../components/SkipLink/SkipLink';
 import { Button } from '../../components/Button/Button';
 import { Alert } from '../../components/Alert/Alert';
 import { Link } from '../../components/Link/Link';
@@ -14,15 +13,11 @@ import { Checkbox } from '../../components/Checkbox/Checkbox';
 import { RadioGroup, Radio } from '../../components/Radio/Radio';
 import { FileUpload } from '../../components/FileUpload/FileUpload';
 import { ErrorSummary, type ErrorSummaryItem } from '../../components/ErrorSummary/ErrorSummary';
+import { PageLayout } from '../../blocks/PageLayout/PageLayout';
 import { PageHeader } from '../../blocks/PageHeader/PageHeader';
 import { OfflineBanner } from '../../components/OfflineBanner/OfflineBanner';
-import { SiteHeader } from '../../blocks/SiteHeader/SiteHeader';
-import { Container } from '../../components/Container/Container';
 import { IconTile } from '../../components/IconTile/IconTile';
-import { Stack } from '../../components/Stack/Stack';
 
-// The pages of this site. Yours go here.
-const LINKS = [{ label: 'All jobs', href: '#jobs' }, { label: 'Teams', href: '#teams' }, { label: 'Life at Acme', href: '#life' }];
 
 /* Job application: what the job is and what it asks for, then one short form to apply, and what happens next. For an app to copy. What it
    carries (WCAG 2.2):
@@ -144,15 +139,11 @@ export function JobApplication({ job = demoJob, onApply, online }: JobApplicatio
   React.useEffect(() => { if (sent) answer.current?.focus(); }, [sent]);
 
   return (
-    <div className="min-h-screen bg-bg text-fg">
-      <SkipLink />
-      <SiteHeader product="Acme careers" links={LINKS} current="All jobs" />
-      <Container as="main" size="lg" className="py-8 outline-none" id="main">
-        <Stack gap={0}>
-          <OfflineBanner online={online} placement="inline" className="mb-6">Your answers stay here. Sending the application needs a connection.</OfflineBanner>
-          <PageHeader breadcrumb={[{ label: 'Jobs', href: '#jobs' }, { label: job.title }]} title={job.title}
+    <PageLayout product="Acme careers">
+          <OfflineBanner online={online} placement="inline">Your answers stay here. Sending the application needs a connection.</OfflineBanner>
+          <PageHeader title={job.title}
             description={`${job.team} team`} />
-          <div className="grid items-start gap-x-16 gap-y-8 pt-6 lg:grid-cols-5">
+          <div className="grid items-start gap-x-12 gap-y-8 lg:grid-cols-5">
             <Card className="top-6 lg:sticky lg:order-2 lg:col-span-2">
               <section aria-labelledby="about-job" className="flex flex-col gap-4">
                 <h2 id="about-job" className="m-0 text-lg font-semibold">Job details</h2>
@@ -164,21 +155,21 @@ export function JobApplication({ job = demoJob, onApply, online }: JobApplicatio
                 {sent ? null : <Button href="#apply" size="lg" className="w-full">Apply now</Button>}
               </section>
             </Card>
-            <div className="flex min-w-0 flex-col gap-10 lg:order-1 lg:col-span-3">
+            <div className="flex min-w-0 flex-col gap-8 lg:order-1 lg:col-span-3">
             {!sent && job.about?.length ? (
-              <section aria-labelledby="job-about" className="flex flex-col gap-3">
+              <section aria-labelledby="job-about" className="flex flex-col gap-4">
                 <h2 id="job-about" className="m-0 text-lg font-semibold">About the role</h2>
                 {job.about.map((t) => <p key={t} className="m-0">{t}</p>)}
               </section>
             ) : null}
             {sent ? null : job.sections?.map((x, i) => (
-              <section key={x.title} aria-labelledby={`job-section-${i}`} className="flex flex-col gap-3">
+              <section key={x.title} aria-labelledby={`job-section-${i}`} className="flex flex-col gap-4">
                 <h2 id={`job-section-${i}`} className="m-0 text-lg font-semibold">{x.title}</h2>
                 <ul className="m-0 flex flex-col gap-2 ps-5">{x.items.map((t) => <li key={t}>{t}</li>)}</ul>
               </section>
             ))}
             {sent ? (
-              <section aria-labelledby="applied" className="flex flex-col items-start gap-3">
+              <section aria-labelledby="applied" className="flex flex-col items-start gap-4">
                 <IconTile icon="check_circle" tone="success" size="lg" />
                 <h2 id="applied" ref={answer} tabIndex={-1} className="m-0 text-2xl font-semibold outline-none">Application sent</h2>
                 <p className="m-0">Thank you, {sent.name}. We’ve sent a copy to {sent.email}. What happens next:</p>
@@ -237,8 +228,6 @@ export function JobApplication({ job = demoJob, onApply, online }: JobApplicatio
             )}
             </div>
           </div>
-        </Stack>
-      </Container>
-    </div>
+    </PageLayout>
   );
 }

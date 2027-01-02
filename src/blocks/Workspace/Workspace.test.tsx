@@ -19,13 +19,6 @@ describe('Blocks/Workspace', () => {
     expect(document.querySelector('main')!.textContent).toBe('Cards');
   });
 
-  test('panes fill the space beside the sidebar, edge to edge and as tall as the screen', async () => {
-    await page.viewport(1280, 800);
-    await render(<Workspace nav={nav} layout="panes"><div id="pane" className="min-h-0 flex-1"><h1>Inbox</h1></div></Workspace>);
-    const pane = document.getElementById('pane')!.getBoundingClientRect(), main = document.querySelector('main')!.getBoundingClientRect();
-    expect([Math.round(pane.height), Math.round(pane.width)]).toEqual([800, Math.round(main.width)]);
-  });
-
   test('on a phone the places are in a menu: focus goes in, a place closes it, Escape gives focus back, and nothing scrolls sideways', async () => {
     await page.viewport(320, 640);
     const screen = await render(<Workspace nav={nav} current="Cards"><h1>Cards</h1></Workspace>);

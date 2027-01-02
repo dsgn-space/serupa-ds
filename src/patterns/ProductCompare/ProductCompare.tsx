@@ -1,6 +1,5 @@
 'use client';
 import * as React from 'react';
-import { SkipLink } from '../../components/SkipLink/SkipLink';
 import { Button } from '../../components/Button/Button';
 import { Image } from '../../components/Image/Image';
 import { Link } from '../../components/Link/Link';
@@ -12,13 +11,11 @@ import { Skeleton } from '../../components/Skeleton/Skeleton';
 import { Toaster, toast } from '../../components/Toast/Toast';
 import { formatNumber } from '../../components/FormattedNumber/formatNumber';
 import { useLocale } from '../../internal/provider';
+import { PageLayout } from '../../blocks/PageLayout/PageLayout';
 import { PageHeader } from '../../blocks/PageHeader/PageHeader';
 import { EmptyLoadFailed } from '../../blocks/EmptyStates/EmptyStates';
 import { OfflineBanner } from '../../components/OfflineBanner/OfflineBanner';
-import { SiteHeader } from '../../blocks/SiteHeader/SiteHeader';
-import { Container } from '../../components/Container/Container';
 import { Icon } from '../../components/Icon/Icon';
-import { Stack } from '../../components/Stack/Stack';
 import { CALM_200, CALM_300, STREET_ONE } from './productComparePictures';
 
 /* Product compare: two to four products side by side, a row for each thing they differ on, and a way to see only the
@@ -138,16 +135,12 @@ export function ProductCompare({ products = demo, features = demoFeatures, curre
   };
 
   return (
-    <div className="min-h-screen bg-bg text-fg">
-      <SkipLink />
-      <SiteHeader cart={2} />
-      <Container as="main" size="lg" className="py-8 outline-none" id="main" aria-busy={loading && !loadFailed ? true : undefined}>
-        <Stack gap={0}>
-          <OfflineBanner online={online} placement="inline" className="mb-6">These prices are from when the page loaded. Adding to your cart needs a connection.</OfflineBanner>
-          <PageHeader breadcrumb={[{ label: 'Headphones', href: '#shop' }, { label: 'Compare' }]} title="Compare headphones" />
-          {loadFailed ? <div className="pt-6"><EmptyLoadFailed title="Couldn’t load the products" onRetry={onRetry} headingLevel={2} /></div>
-            : loading ? <Card className="mt-6"><Skeleton shape="text" lines={6} label="Loading the products" /></Card> : (
-          <section aria-labelledby="compare-table" className="flex flex-col gap-4 pt-6">
+    <PageLayout busy={loading && !loadFailed}>
+          <OfflineBanner online={online} placement="inline">These prices are from when the page loaded. Adding to your cart needs a connection.</OfflineBanner>
+          <PageHeader title="Compare headphones" />
+          {loadFailed ? <EmptyLoadFailed title="Couldn’t load the products" onRetry={onRetry} headingLevel={2} />
+            : loading ? <Card><Skeleton shape="text" lines={6} label="Loading the products" /></Card> : (
+          <section aria-labelledby="compare-table" className="flex flex-col gap-4">
             <div className="flex flex-wrap items-center justify-between gap-3">
               <h2 id="compare-table" ref={heading} tabIndex={-1} className="m-0 text-lg font-semibold outline-none">
                 {`${formatNumber(list.length, locale)} ${list.length === 1 ? 'product' : 'products'}`}
@@ -206,9 +199,8 @@ export function ProductCompare({ products = demo, features = demoFeatures, curre
             )}
           </section>
           )}
-        </Stack>
-      </Container>
+      
       <Toaster />
-    </div>
+    </PageLayout>
   );
 }

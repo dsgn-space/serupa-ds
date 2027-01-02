@@ -13,13 +13,12 @@ import { Toaster, toast } from '../../components/Toast/Toast';
 import { FormattedNumber } from '../../components/FormattedNumber/FormattedNumber';
 import { formatNumber } from '../../components/FormattedNumber/formatNumber';
 import { useLocale } from '../../internal/provider';
+import { PageLayout } from '../../blocks/PageLayout/PageLayout';
 import { Brand } from '../../blocks/AppHeader/AppHeader';
-import { Workspace } from '../../blocks/Workspace/Workspace';
 import { PageHeader } from '../../blocks/PageHeader/PageHeader';
 import { EmptyLoadFailed } from '../../blocks/EmptyStates/EmptyStates';
 import { OfflineBanner } from '../../components/OfflineBanner/OfflineBanner';
 import { Icon } from '../../components/Icon/Icon';
-import { Stack } from '../../components/Stack/Stack';
 
 // The decimals a currency is shown in (none for yen or rupiah), as formatNumber writes it in every engine.
 const shownDigits = (currency: string) => (formatNumber(0, 'en-US', { format: 'currency', currency, currencyDisplay: 'code' }).split('.')[1] ?? '').length;
@@ -167,12 +166,11 @@ export function Invoice({ invoice: start = demo, currency = 'USD', today = '2025
 
   const h2 = 'm-0 text-lg font-semibold';
   return (
-    <Workspace current="Billing" busy={loading && !loadFailed}>
-        <Stack gap={0}>
-          <OfflineBanner online={online} placement="inline" className="mb-6">This is the invoice as it was when the page loaded. Paying needs a connection.</OfflineBanner>
-          <PageHeader breadcrumb={[{ label: 'Invoices', href: '#invoices' }, { label: inv.number }]} title={name} headingRef={heading} />
+    <PageLayout busy={loading && !loadFailed}>
+          <OfflineBanner online={online} placement="inline">This is the invoice as it was when the page loaded. Paying needs a connection.</OfflineBanner>
+          <PageHeader title={name} headingRef={heading} />
 
-          <div className="flex flex-col gap-6 pt-6">
+          <div className="flex flex-col gap-6">
             {loadFailed ? <EmptyLoadFailed title="Couldn’t load the invoice" onRetry={onRetry} headingLevel={2} />
               : loading ? <Card><Skeleton shape="text" lines={6} label="Loading invoice" /></Card> : <>
                 <Card as="section" aria-labelledby="standing" className="flex flex-col gap-4">
@@ -252,8 +250,8 @@ export function Invoice({ invoice: start = demo, currency = 'USD', today = '2025
                 </Card>
               </>}
           </div>
-        </Stack>
+        
       <Toaster />
-    </Workspace>
+    </PageLayout>
   );
 }

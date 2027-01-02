@@ -1,7 +1,6 @@
 'use client';
 import * as React from 'react';
 import { Savings, Sell, Send as SendIcon } from '../../material/icons';
-import { SkipLink } from '../../components/SkipLink/SkipLink';
 import { Button } from '../../components/Button/Button';
 import { Alert } from '../../components/Alert/Alert';
 import { Badge, type BadgeTone } from '../../components/Badge/Badge';
@@ -16,12 +15,10 @@ import { Toaster, toast } from '../../components/Toast/Toast';
 import { formatNumber } from '../../components/FormattedNumber/formatNumber';
 import { FormattedDate } from '../../components/FormattedDate/FormattedDate';
 import { useLocale } from '../../internal/provider';
+import { PageLayout } from '../../blocks/PageLayout/PageLayout';
 import { PageHeader } from '../../blocks/PageHeader/PageHeader';
 import { OfflineBanner } from '../../components/OfflineBanner/OfflineBanner';
-import { SiteHeader } from '../../blocks/SiteHeader/SiteHeader';
-import { Container } from '../../components/Container/Container';
 import { Heading } from '../../components/Heading/Heading';
-import { Stack } from '../../components/Stack/Stack';
 
 /* Referral: invite friends with your own link or by email, and see who joined and what you've earned. For an app to
    copy. What it carries (WCAG 2.2):
@@ -122,18 +119,14 @@ export function Referral({ link = 'https://acme.example/r/ana-7k2', reward = 10,
   };
 
   return (
-    <div className="min-h-screen bg-bg text-fg">
-      <SkipLink />
-      <SiteHeader cart={2} />
-      <Container as="main" size="lg" className="py-8 outline-none" id="main">
-        <Stack gap={0}>
-          <OfflineBanner online={online} placement="inline" className="mb-6">You can copy your link. Sending invites needs a connection.</OfflineBanner>
-          <PageHeader breadcrumb={[{ label: 'Account', href: '#account' }, { label: 'Invite friends' }]} title="Invite friends"
+    <PageLayout>
+          <OfflineBanner online={online} placement="inline">You can copy your link. Sending invites needs a connection.</OfflineBanner>
+          <PageHeader title="Invite friends"
             description={`Your friend gets ${money(reward)} off their first order, and you get ${money(reward)} in credit.`} />
-          <div className="flex flex-col gap-12 pt-6">
+          <div className="flex flex-col gap-8">
             <div className="grid items-start gap-x-12 gap-y-8 lg:grid-cols-5">
             <Card className="lg:col-span-3">
-              <section aria-labelledby="share" className="flex flex-col gap-6">
+              <section aria-labelledby="share" className="flex flex-col gap-4">
                 <h2 id="share" className="m-0 text-lg font-semibold">Share your link</h2>
                 <div className="flex flex-wrap items-end gap-2">
                   <Field label="Your invite link" id="referral-link" className="min-w-0 flex-1">
@@ -203,9 +196,8 @@ export function Referral({ link = 'https://acme.example/r/ana-7k2', reward = 10,
               ) : <p className="m-0 text-fg-secondary">Nobody yet. Friends you invite show here, with where they’ve got to.</p>}
             </section>
           </div>
-        </Stack>
-      </Container>
+      
       <Toaster />
-    </div>
+    </PageLayout>
   );
 }

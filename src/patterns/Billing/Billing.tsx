@@ -13,14 +13,13 @@ import { Alert } from '../../components/Alert/Alert';
 import { Skeleton } from '../../components/Skeleton/Skeleton';
 import { Table, TableHead, TableBody, TableRow, TableHeaderCell, TableCell } from '../../components/Table/Table';
 import { Toaster, toast } from '../../components/Toast/Toast';
+import { PageLayout } from '../../blocks/PageLayout/PageLayout';
 import { PageHeader } from '../../blocks/PageHeader/PageHeader';
 import { EmptyLoadFailed } from '../../blocks/EmptyStates/EmptyStates';
 import { useLocale } from '../../internal/provider';
 import { formatNumber } from '../../components/FormattedNumber/formatNumber';
 import { formatDate } from '../../components/FormattedDate/FormattedDate';
 import { OfflineBanner } from '../../components/OfflineBanner/OfflineBanner';
-import { Stack } from '../../components/Stack/Stack';
-import { Workspace } from '../../blocks/Workspace/Workspace';
 import { IconTile } from '../../components/IconTile/IconTile';
 import { CARD_LOGOS } from './billingLogos';
 
@@ -174,8 +173,7 @@ export function Billing({ plan = demoPlan, usage = demoUsage, card = demoCard, p
   const resumeButton = React.useRef<HTMLButtonElement>(null);
 
   return (
-    <Workspace current="Billing" busy={loading && !loadFailed}>
-        <Stack gap={6}>
+    <PageLayout busy={loading && !loadFailed}>
           <OfflineBanner online={online} placement="inline">This is your plan as it was when the page loaded. Changes and payments need a connection.</OfflineBanner>
           <PageHeader title="Billing" />
           {loadFailed ? <EmptyLoadFailed title="Couldn’t load billing" onRetry={onRetry} headingLevel={2} /> : loading ? (
@@ -293,8 +291,8 @@ export function Billing({ plan = demoPlan, usage = demoUsage, card = demoCard, p
               </div>
             </div>
           </Dialog>
-        </Stack>
+        
       <Toaster />
-    </Workspace>
+    </PageLayout>
   );
 }

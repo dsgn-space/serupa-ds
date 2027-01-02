@@ -1,7 +1,6 @@
 'use client';
 import * as React from 'react';
 import { AccountCircle, CreditCard, Database, RocketLaunch } from '../../material/icons';
-import { SkipLink } from '../../components/SkipLink/SkipLink';
 import { Heading } from '../../components/Heading/Heading';
 import { Button } from '../../components/Button/Button';
 import { Card, CardHeader } from '../../components/Card/Card';
@@ -13,17 +12,13 @@ import { useLocale } from '../../internal/provider';
 import { Select } from '../../components/Select/Select';
 import { Textarea } from '../../components/Textarea/Textarea';
 import { Alert } from '../../components/Alert/Alert';
+import { PageLayout } from '../../blocks/PageLayout/PageLayout';
 import { Faq, type FaqGroup } from '../../blocks/Faq/Faq';
 import { EmptyLoadFailed } from '../../blocks/EmptyStates/EmptyStates';
 import { Skeleton } from '../../components/Skeleton/Skeleton';
 import { OfflineBanner } from '../../components/OfflineBanner/OfflineBanner';
-import { SiteHeader } from '../../blocks/SiteHeader/SiteHeader';
-import { Container } from '../../components/Container/Container';
 import { IconTile } from '../../components/IconTile/IconTile';
-import { Stack } from '../../components/Stack/Stack';
 
-// The pages of this site. Yours go here.
-const LINKS = [{ label: 'Product', href: '#product' }, { label: 'Pricing', href: '#pricing' }, { label: 'Help', href: '#help' }];
 
 /* Help center: the topics people come for, the common questions, one search over both, and a way to write to a person that
    says when they'll answer. For an app to copy. What it carries (WCAG 2.2):
@@ -147,13 +142,9 @@ export function HelpCenter({ topics = demoTopics, questions = demoQuestions, ema
   };
 
   return (
-    <div className="min-h-screen bg-bg text-fg">
-      <SkipLink />
-      <SiteHeader links={LINKS} current="Help" search={false} />
-      <Container as="main" size="lg" className="py-8 outline-none" id="main" aria-busy={loading && !loadFailed ? true : undefined}>
-        <Stack gap={10}>
+    <PageLayout busy={loading && !loadFailed}>
           <OfflineBanner online={online} placement="inline">You can read the answers already loaded. Searching for more and sending a question need a connection.</OfflineBanner>
-          <div className="mx-auto flex w-full max-w-xl flex-col gap-6 pt-4 text-center lg:pt-8">
+          <div className="mx-auto flex w-full max-w-xl flex-col gap-6 text-center">
             <Heading level={1}>How can we help?</Heading>
             {loading || loadFailed ? null : (
               <div role="search" aria-label="Help" className="flex flex-col gap-2">
@@ -207,8 +198,6 @@ export function HelpCenter({ topics = demoTopics, questions = demoQuestions, ema
             )}
           </section>
           </>)}
-        </Stack>
-      </Container>
-    </div>
+    </PageLayout>
   );
 }

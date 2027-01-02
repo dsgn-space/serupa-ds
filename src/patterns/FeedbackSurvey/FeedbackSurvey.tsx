@@ -2,7 +2,6 @@
 import * as React from 'react';
 import { SentimentDissatisfied, SentimentNeutral, SentimentSatisfied, SentimentVeryDissatisfied, SentimentVerySatisfied } from '../../material/icons';
 import { Heading } from '../../components/Heading/Heading';
-import { SkipLink } from '../../components/SkipLink/SkipLink';
 import { Button } from '../../components/Button/Button';
 import { Alert } from '../../components/Alert/Alert';
 import { Field } from '../../components/Field/Field';
@@ -11,11 +10,9 @@ import { Textarea } from '../../components/Textarea/Textarea';
 import { RadioGroup, Radio } from '../../components/Radio/Radio';
 import { Checkbox, CheckboxGroup } from '../../components/Checkbox/Checkbox';
 import { OfflineBanner } from '../../components/OfflineBanner/OfflineBanner';
-import { AppHeader } from '../../blocks/AppHeader/AppHeader';
-import { Container } from '../../components/Container/Container';
+import { PageLayout } from '../../blocks/PageLayout/PageLayout';
 import { IconTile } from '../../components/IconTile/IconTile';
 import { Icon } from '../../components/Icon/Icon';
-import { Stack } from '../../components/Stack/Stack';
 
 /* Feedback survey: a few questions after something happened (a visit, an order, a call): a rating, what you came to
    do, what could be better, your words, and whether we may write back. For an app to copy. What it carries (WCAG 2.2):
@@ -116,15 +113,11 @@ export function FeedbackSurvey({ about = 'your visit', onSend, online }: Feedbac
   React.useEffect(() => { if (sent) thanks.current?.focus(); }, [sent]);
 
   return (
-    <div className="min-h-screen bg-bg text-fg">
-      <SkipLink />
-      <AppHeader size="prose" />
-      <Container as="main" size="prose" className="py-8 outline-none" id="main">
-        <Stack gap={0}>
-          <OfflineBanner online={online} placement="inline" className="mb-6">Your answers stay here. Sending them needs a connection.</OfflineBanner>
-          <div className="pt-4">
+    <PageLayout size="prose">
+          <OfflineBanner online={online} placement="inline">Your answers stay here. Sending them needs a connection.</OfflineBanner>
+          <div>
             {sent ? (
-              <section aria-labelledby="thanks" className="flex flex-col items-start gap-5">
+              <section aria-labelledby="thanks" className="flex flex-col items-start gap-4">
                 <IconTile icon="check" tone="success" size="lg" />
                 <div className="flex flex-col gap-2">
                   <h1 id="thanks" ref={thanks} tabIndex={-1} className="m-0 text-3xl font-semibold tracking-tight outline-none">Thank you</h1>
@@ -132,7 +125,7 @@ export function FeedbackSurvey({ about = 'your visit', onSend, online }: Feedbac
                 </div>
               </section>
             ) : (
-              <form onSubmit={send} noValidate aria-label="Survey" className="flex flex-col gap-10">
+              <form onSubmit={send} noValidate aria-label="Survey" className="flex flex-col gap-8">
                 <div className="flex flex-col gap-2">
                   <Heading level={1} size="3xl">{`How was ${about}?`}</Heading>
                   <p className="m-0 text-fg-secondary">It takes about a minute.</p>
@@ -168,8 +161,6 @@ export function FeedbackSurvey({ about = 'your visit', onSend, online }: Feedbac
               </form>
             )}
           </div>
-        </Stack>
-      </Container>
-    </div>
+    </PageLayout>
   );
 }

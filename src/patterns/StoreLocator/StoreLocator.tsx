@@ -1,7 +1,6 @@
 'use client';
 import * as React from 'react';
 import { Call, Directions, MyLocation } from '../../material/icons';
-import { SkipLink } from '../../components/SkipLink/SkipLink';
 import { Button } from '../../components/Button/Button';
 import { Alert } from '../../components/Alert/Alert';
 import { Badge } from '../../components/Badge/Badge';
@@ -12,13 +11,11 @@ import { Switch } from '../../components/Switch/Switch';
 import { EmptyState } from '../../components/EmptyState/EmptyState';
 import { formatNumber } from '../../components/FormattedNumber/formatNumber';
 import { useLocale } from '../../internal/provider';
+import { PageLayout } from '../../blocks/PageLayout/PageLayout';
 import { EmptyLoadFailed } from '../../blocks/EmptyStates/EmptyStates';
 import { Skeleton } from '../../components/Skeleton/Skeleton';
 import { PageHeader } from '../../blocks/PageHeader/PageHeader';
 import { OfflineBanner } from '../../components/OfflineBanner/OfflineBanner';
-import { SiteHeader } from '../../blocks/SiteHeader/SiteHeader';
-import { Container } from '../../components/Container/Container';
-import { Stack } from '../../components/Stack/Stack';
 
 /* Store locator: find a shop by town or postcode, or by where you are, with each one's distance, whether it's open
    now, its hours and directions. A list, not a map alone, so it works with any screen reader and at any zoom. For an
@@ -179,16 +176,12 @@ export function StoreLocator({ stores = demo, now, locate = fromBrowser, loading
   };
 
   return (
-    <div className="min-h-screen bg-bg text-fg">
-      <SkipLink />
-      <SiteHeader cart={2} />
-      <Container as="main" size="lg" className="py-8 outline-none" id="main" aria-busy={loading && !loadFailed ? true : undefined}>
-        <Stack gap={0}>
-          <OfflineBanner online={online} placement="inline" className="mb-6">These stores and hours are from when the page loaded. Finding stores near you needs a connection.</OfflineBanner>
+    <PageLayout busy={loading && !loadFailed}>
+          <OfflineBanner online={online} placement="inline">These stores and hours are from when the page loaded. Finding stores near you needs a connection.</OfflineBanner>
           <PageHeader title="Find a store" />
-          {loadFailed ? <div className="pt-6"><EmptyLoadFailed title="Couldn’t load the stores" onRetry={onRetry} headingLevel={2} /></div>
-            : loading ? <Card className="mt-6"><Skeleton shape="text" lines={6} label="Loading stores" /></Card> : (<>
-          <div className="grid gap-x-8 pt-6 lg:grid-cols-5">
+          {loadFailed ? <EmptyLoadFailed title="Couldn’t load the stores" onRetry={onRetry} headingLevel={2} />
+            : loading ? <Card><Skeleton shape="text" lines={6} label="Loading stores" /></Card> : (<>
+          <div className="grid gap-x-8 lg:grid-cols-5">
             <div className="flex min-w-0 flex-col gap-4 lg:col-span-2">
             <div role="search" aria-label="Shops" className="flex flex-col gap-3">
               <div className="flex flex-wrap items-end gap-3">
@@ -237,8 +230,6 @@ export function StoreLocator({ stores = demo, now, locate = fromBrowser, loading
             <div className="hidden lg:col-span-3 lg:block"><StoreMap stores={shown} here={here} /></div>
           </div>
           </>)}
-        </Stack>
-      </Container>
-    </div>
+    </PageLayout>
   );
 }

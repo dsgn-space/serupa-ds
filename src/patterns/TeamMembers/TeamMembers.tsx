@@ -12,6 +12,7 @@ import { Textarea } from '../../components/Textarea/Textarea';
 import { Alert } from '../../components/Alert/Alert';
 import { Toaster, toast } from '../../components/Toast/Toast';
 import { Skeleton } from '../../components/Skeleton/Skeleton';
+import { PageLayout } from '../../blocks/PageLayout/PageLayout';
 import { PageHeader } from '../../blocks/PageHeader/PageHeader';
 import { EmptyLoadFailed } from '../../blocks/EmptyStates/EmptyStates';
 import { formatDate } from '../../components/FormattedDate/FormattedDate';
@@ -19,8 +20,6 @@ import { formatNumber } from '../../components/FormattedNumber/formatNumber';
 import { useLocale } from '../../internal/provider';
 import { announce } from '../../internal/announce';
 import { OfflineBanner } from '../../components/OfflineBanner/OfflineBanner';
-import { Stack } from '../../components/Stack/Stack';
-import { Workspace } from '../../blocks/Workspace/Workspace';
 import { IconButton } from '../../components/IconButton/IconButton';
 import { ANA, BUDI, CHEN, DEWI } from './teamMembersPictures';
 
@@ -202,8 +201,7 @@ export function TeamMembers({ members = demoMembers, invites = demoInvites, onIn
   };
 
   return (
-    <Workspace current="Team">
-        <Stack gap={8}>
+    <PageLayout>
           <OfflineBanner online={online} placement="inline">These are the members loaded before you went offline. Inviting and changing roles need a connection.</OfflineBanner>
           <PageHeader title="Team"
             primary={{ label: 'Invite members', icon: PersonAdd, onSelect: () => ask(true) }} />
@@ -281,8 +279,8 @@ export function TeamMembers({ members = demoMembers, invites = demoInvites, onIn
               <Button type="submit" className="self-start" loading={busy}>Send invites</Button>
             </form>
           </Dialog>
-        </Stack>
+        
       <Toaster />
-    </Workspace>
+    </PageLayout>
   );
 }

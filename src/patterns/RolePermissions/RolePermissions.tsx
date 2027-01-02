@@ -9,13 +9,12 @@ import { Table, TableHead, TableBody, TableRow, TableHeaderCell, TableCell } fro
 import { formatNumber } from '../../components/FormattedNumber/formatNumber';
 import { useLocale } from '../../internal/provider';
 import { announce } from '../../internal/announce';
+import { PageLayout } from '../../blocks/PageLayout/PageLayout';
 import { EmptyLoadFailed } from '../../blocks/EmptyStates/EmptyStates';
 import { Skeleton } from '../../components/Skeleton/Skeleton';
 import { Card } from '../../components/Card/Card';
 import { PageHeader } from '../../blocks/PageHeader/PageHeader';
 import { OfflineBanner } from '../../components/OfflineBanner/OfflineBanner';
-import { Stack } from '../../components/Stack/Stack';
-import { Workspace } from '../../blocks/Workspace/Workspace';
 
 /* Roles and permissions: what each role in a workspace can do, as a grid of checkboxes, where a permission that needs
    another brings it along, and nothing changes until Save. For an app to copy. What it carries (WCAG 2.2):
@@ -151,15 +150,13 @@ export function RolePermissions({ roles = demoRoles, permissions = demoPerms, gr
   };
 
   return (
-    <Workspace current="Settings" busy={loading && !loadFailed}>
-        <Stack gap={0}>
-          <OfflineBanner online={online} placement="inline" className="mb-6">Your changes stay here. Saving them needs a connection.</OfflineBanner>
-          <PageHeader breadcrumb={[{ label: 'Workspace settings', href: '#workspace' }, { label: 'Roles' }]} title="Roles and permissions" />
-          {loadFailed ? <div className="pt-6"><EmptyLoadFailed title="Couldn’t load the roles" onRetry={onRetry} headingLevel={2} /></div>
-            : loading ? <Card className="mt-6"><Skeleton shape="text" lines={6} label="Loading roles" /></Card> : (<>
-          {locked.length ? <p className="m-0 pt-6">{locked.map((r) => r.name).join(', ')} has full access. This can’t be changed.</p> : null}
-          <div className="pt-4">
-            <Table caption="What each role can do" hideCaption pinStart>
+    <PageLayout busy={loading && !loadFailed}>
+          <OfflineBanner online={online} placement="inline">Your changes stay here. Saving them needs a connection.</OfflineBanner>
+          <PageHeader title="Roles and permissions" />
+          {loadFailed ? <EmptyLoadFailed title="Couldn’t load the roles" onRetry={onRetry} headingLevel={2} />
+            : loading ? <Card><Skeleton shape="text" lines={6} label="Loading roles" /></Card> : (<>
+          {locked.length ? <p className="m-0">{locked.map((r) => r.name).join(', ')} has full access. This can’t be changed.</p> : null}
+          <Table caption="What each role can do" hideCaption pinStart>
               <TableHead><TableRow>
                 <TableHeaderCell>Permission</TableHeaderCell>
                 {roles.map((r) => <TableHeaderCell key={r.id} align="center">{r.name}</TableHeaderCell>)}
@@ -186,9 +183,8 @@ export function RolePermissions({ roles = demoRoles, permissions = demoPerms, gr
                 ))}
               </TableBody>
             </Table>
-          </div>
-          <p role="status" id="roles-also" className="m-0 min-h-6 pt-3 text-sm">{also}</p>
-          <div className="flex flex-col items-start gap-3 pt-4">
+          <div className="flex flex-col items-start gap-3">
+            <p role="status" id="roles-also" className={also ? 'm-0 text-sm' : 'sr-only'}>{also}</p>
             {failed ? <Alert tone="danger">Couldn’t save the roles. Try again; your changes are still here.</Alert> : null}
             <p className="m-0 text-sm text-fg-secondary" id="roles-changes" ref={changesLine} tabIndex={-1}>
               {changes ? `${formatNumber(changes, locale)} ${changes === 1 ? 'change' : 'changes'} not saved yet.` : 'All changes saved'}
@@ -201,7 +197,6 @@ export function RolePermissions({ roles = demoRoles, permissions = demoPerms, gr
             ) : null}
           </div>
           </>)}
-        </Stack>
-    </Workspace>
+    </PageLayout>
   );
 }

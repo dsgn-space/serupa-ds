@@ -94,11 +94,12 @@ describe('Blocks/Settings section', () => {
     expect(document.documentElement.scrollWidth).toBeLessThanOrEqual(360);
   });
 
-  test('on a wide screen the heading sits beside the fields', async () => {
+  test('on a wide screen too the heading sits above the fields, and Save at the end of the card\'s foot', async () => {
     await page.viewport(1024, 768);
     await render(<Settings />);
     const heading = section('Profile').getByRole('heading', { name: 'Profile' }).element().getBoundingClientRect();
     const field = page.getByRole('textbox', { name: 'Name' }).element().getBoundingClientRect();
-    expect(field.left).toBeGreaterThan(heading.right);
+    expect(field.top).toBeGreaterThan(heading.bottom);
+    expect(section('Profile').getByRole('button', { name: 'Save' }).element().getBoundingClientRect().top).toBeGreaterThan(field.bottom);
   });
 });

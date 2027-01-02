@@ -1,7 +1,6 @@
 'use client';
 import * as React from 'react';
 import { CalendarMonth, EventBusy, LocationOn } from '../../material/icons';
-import { SkipLink } from '../../components/SkipLink/SkipLink';
 import { Button } from '../../components/Button/Button';
 import { Alert } from '../../components/Alert/Alert';
 import { Card } from '../../components/Card/Card';
@@ -14,20 +13,16 @@ import { Skeleton } from '../../components/Skeleton/Skeleton';
 import { formatNumber } from '../../components/FormattedNumber/formatNumber';
 import { useLocale } from '../../internal/provider';
 import { announce } from '../../internal/announce';
+import { PageLayout } from '../../blocks/PageLayout/PageLayout';
 import { PageHeader } from '../../blocks/PageHeader/PageHeader';
 import { EmptyLoadFailed } from '../../blocks/EmptyStates/EmptyStates';
 import { OfflineBanner } from '../../components/OfflineBanner/OfflineBanner';
 import { EmptyState } from '../../components/EmptyState/EmptyState';
-import { SiteHeader } from '../../blocks/SiteHeader/SiteHeader';
-import { Container } from '../../components/Container/Container';
 import { SARI } from './appointmentPictures';
 import { IconTile } from '../../components/IconTile/IconTile';
 import { Avatar } from '../../components/Avatar/Avatar';
 import { Icon } from '../../components/Icon/Icon';
-import { Stack } from '../../components/Stack/Stack';
 
-// The pages of this site. Yours go here.
-const LINKS = [{ label: 'Services', href: '#services' }, { label: 'Our people', href: '#people' }, { label: 'Visit us', href: '#visit' }];
 
 /* Appointment: a time with someone, picked by day and then by time, with your details and a confirmation. For an
    app to copy. What it carries (WCAG 2.2):
@@ -208,32 +203,28 @@ export function Appointment({ service = demoService, slots = demoSlots, today = 
 
   const h2 = 'm-0 text-lg font-semibold';
   return (
-    <div className="min-h-screen bg-bg text-fg">
-      <SkipLink />
-      <SiteHeader product="Acme Clinic" links={LINKS} current="Services" search={false} />
-      <Container as="main" size="lg" className="py-8 outline-none" id="main" aria-busy={loading && !loadFailed ? true : undefined}>
-        <Stack gap={0}>
-          <OfflineBanner online={online} placement="inline" className="mb-6">These times are from when the page loaded and may have gone. Booking needs a connection.</OfflineBanner>
-          <PageHeader breadcrumb={[{ label: 'Services', href: '#services' }, { label: service.name }]} title={`Book ${/^[aeiou]/i.test(service.name) ? 'an' : 'a'} ${service.name.toLowerCase()}`}
+    <PageLayout product="Acme Clinic" busy={loading && !loadFailed}>
+          <OfflineBanner online={online} placement="inline">These times are from when the page loaded and may have gone. Booking needs a connection.</OfflineBanner>
+          <PageHeader title={`Book ${/^[aeiou]/i.test(service.name) ? 'an' : 'a'} ${service.name.toLowerCase()}`}
             description={`${formatNumber(service.minutes, locale)} minutes with ${service.with}`} />
 
-          <div className="pt-6">
+          <div>
             {loadFailed ? <EmptyLoadFailed title="Couldn’t load the times" onRetry={onRetry} headingLevel={2} />
               : loading ? <Card><Skeleton shape="text" lines={6} label="Loading times" /></Card>
               : !first && !booked ? <EmptyState icon={EventBusy} title="No free times" headingLevel={2}
                   description={`${service.with} is fully booked for the coming weeks. New times open every Monday.`} />
               : booked ? (
-                <section aria-labelledby="booked" className="flex flex-col items-start gap-3">
+                <section aria-labelledby="booked" className="flex flex-col items-start gap-4">
                   <IconTile icon="check_circle" tone="success" size="lg" />
                 <h2 id="booked" ref={done} tabIndex={-1} className="m-0 max-w-full text-2xl font-semibold outline-none wrap-anywhere">You’re booked for {slotWords(booked.day, booked.time, locale)}</h2>
                   <p className="m-0 max-w-full wrap-anywhere">We’ve sent the details to {booked.email}. To change the time, use the link in that email.</p>
                   <Button variant="outline" onClick={() => { again.current = true; setBooked(null); setPicked(null); setTime(null); }}>Book another time</Button>
                 </section>
               ) : (
-                <form onSubmit={book} noValidate className="grid items-start gap-8 lg:grid-cols-3">
-                  <div className="flex flex-col gap-10 lg:col-span-2">
+                <form onSubmit={book} noValidate className="grid items-start gap-x-12 gap-y-8 lg:grid-cols-3">
+                  <div className="flex flex-col gap-8 lg:col-span-2">
                     <div className="flex flex-col gap-px overflow-hidden rounded-lg border border-separator bg-separator sm:flex-row">
-                      <section aria-labelledby="day" className="flex flex-col gap-3 bg-bg p-5">
+                      <section aria-labelledby="day" className="flex flex-col gap-4 bg-bg p-5">
                         <h2 id="day" ref={dayHeading} tabIndex={-1} className={`${h2} outline-none`}>Day</h2>
                         <div className="-mx-3.5 sm:mx-0">
                           <Calendar ref={calendar} style={{ '--calendar-day-size': 'var(--spacing-10)' } as React.CSSProperties} className="mx-auto" aria-labelledby="day" aria-describedby="day-hint" value={picked} onValueChange={pickDay} min={today}
@@ -296,8 +287,6 @@ export function Appointment({ service = demoService, slots = demoSlots, today = 
                 </form>
               )}
           </div>
-        </Stack>
-      </Container>
-    </div>
+    </PageLayout>
   );
 }

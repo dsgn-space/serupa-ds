@@ -1,9 +1,10 @@
 'use client';
 import * as React from 'react';
-import { Workspace } from '../../blocks/Workspace/Workspace';
+import { PageLayout } from '../../blocks/PageLayout/PageLayout';
 import { Icon } from '../../components/Icon/Icon';
 import { Stack } from '../../components/Stack/Stack';
 import { Heading } from '../../components/Heading/Heading';
+import { Card } from '../../components/Card/Card';
 import { Link } from '../../components/Link/Link';
 import { Skeleton } from '../../components/Skeleton/Skeleton';
 import { Field } from '../../components/Field/Field';
@@ -18,7 +19,6 @@ import { SettingsSection } from '../../blocks/SettingsSection/SettingsSection';
 import { EmptyLoadFailed } from '../../blocks/EmptyStates/EmptyStates';
 import { PageHeader } from '../../blocks/PageHeader/PageHeader';
 import { OfflineBanner } from '../../components/OfflineBanner/OfflineBanner';
-import { ColorPicker } from '../../components/ColorPicker/ColorPicker';
 
 /* Settings form: a settings page of sections, each with its own Save, errors and status, and a question before
    unsaved changes are lost. For an app to copy. What it carries (WCAG 2.2):
@@ -35,8 +35,6 @@ import { ColorPicker } from '../../components/ColorPicker/ColorPicker';
 
 export interface Profile {
   name: string; email: string; bio: string; timeZone: string;
-  /** The color behind your initials where there's no photo, as #rrggbb. Leave it out for the app's own. */
-  color?: string | undefined;
 }
 export interface Notifications { comments: boolean; summary: boolean; news: boolean }
 export interface SettingsValues { profile: Profile; notifications: Notifications }
@@ -62,18 +60,13 @@ export interface SettingsFormProps {
 }
 
 const demo: SettingsValues = {
-  profile: { name: 'Ana Lima', email: 'ana@example.com', bio: '', timeZone: 'Europe/London', color: '#1d4ed8' },
+  profile: { name: 'Ana Lima', email: 'ana@example.com', bio: '', timeZone: 'Europe/London' },
   notifications: { comments: true, summary: true, news: false },
 };
 const ZONES = [
   { value: 'America/Los_Angeles', label: 'Los Angeles (UTC−8)' }, { value: 'America/New_York', label: 'New York (UTC−5)' },
   { value: 'Europe/London', label: 'London (UTC+0)' }, { value: 'Europe/Berlin', label: 'Berlin (UTC+1)' },
   { value: 'Asia/Jakarta', label: 'Jakarta (UTC+7)' }, { value: 'Asia/Tokyo', label: 'Tokyo (UTC+9)' },
-];
-/** The colors behind initials, each dark enough for white letters on it (4.5:1). */
-const COLORS = [
-  { value: '#1d4ed8', label: 'Blue' }, { value: '#6d28d9', label: 'Violet' }, { value: '#047857', label: 'Green' },
-  { value: '#b91c1c', label: 'Red' }, { value: '#a16207', label: 'Ochre' }, { value: '#3f3f46', label: 'Gray' },
 ];
 const BIO_MAX = 160;
 const id = (k: keyof Profile) => `profile-${k}`;
@@ -132,18 +125,16 @@ export function SettingsForm({ loading = false, loadFailed = false, onRetry, onl
 // they failed to load: the page says so in the sections' place, with Try again.
 function Loading({ failed, onRetry, online }: { failed: boolean; onRetry: SettingsFormProps['onRetry']; online: boolean | undefined }) {
   return (
-    <Workspace current="Settings" busy={!failed}>
-        <Stack gap={6}>
+    <PageLayout size="md" busy={!failed}>
           <OfflineBanner online={online} placement="inline">Saving needs a connection.</OfflineBanner>
         <PageHeader title="Settings" />
         {failed ? <EmptyLoadFailed title="Couldn’t load your settings" onRetry={onRetry} headingLevel={2} /> : ['Profile', 'Notifications'].map((t, i) => (
           <Stack as="section" key={t} aria-labelledby={'settings-loading-' + i} gap={4}>
             <Heading level={2} size="lg" id={'settings-loading-' + i}>{t}</Heading>
-            <Skeleton shape="text" lines={i === 0 ? 6 : 3} label={i === 0 ? 'Loading settings' : ''} />
+            <Card className="p-5"><Skeleton shape="text" lines={i === 0 ? 6 : 3} label={i === 0 ? 'Loading settings' : ''} /></Card>
           </Stack>
         ))}
-        </Stack>
-    </Workspace>
+    </PageLayout>
   );
 }
 
@@ -161,10 +152,12 @@ function Loaded({ initial = demo, onSave, onLeave, online }: Omit<SettingsFormPr
   };
 
   return (
-    <Workspace current="Settings">
-        <OfflineBanner online={online} placement="inline" className="mb-6">Your changes stay here. Saving them needs a connection.</OfflineBanner>
-        <Link underline="hover" href="#dashboard" onClick={(e) => void leave(e)} className="mb-4 inline-flex items-center gap-1 text-sm"><Icon name="arrow_back" size="sm" />Back to the dashboard</Link>
-        <PageHeader title="Settings" />
+    <PageLayout size="md">
+        <OfflineBanner online={online} placement="inline">Your changes stay here. Saving them needs a connection.</OfflineBanner>
+        <div className="flex flex-col items-start gap-3">
+          <Link underline="hover" href="#dashboard" onClick={(e) => void leave(e)} className="inline-flex items-center gap-1 text-sm"><Icon name="arrow_back" size="sm" />Back to the dashboard</Link>
+          <PageHeader title="Settings" />
+        </div>
         <SettingsSection title="Profile" description="Visible to your team." onSave={profile.save}
           errors={profile.errors} status={profile.status} savedAt={profile.savedAt} onRetry={profile.save} saveLabel="Save profile">
           <Field label="Name" error={err('name')} required>
@@ -180,9 +173,6 @@ function Loaded({ initial = demo, onSave, onLeave, online }: Omit<SettingsFormPr
           <Field label="Time zone">
             <Select id={id('timeZone')} name="timeZone" value={p.timeZone} options={ZONES} onChange={(e) => profile.set({ timeZone: e.target.value })} />
           </Field>
-          <Field label="Avatar color">
-            <ColorPicker swatches={COLORS} value={p.color ?? null} onValueChange={(color) => profile.set({ color })} custom={false} />
-          </Field>
         </SettingsSection>
         <SettingsSection title="Notifications" description="Choose which emails you receive."
           onSave={notes.save} status={notes.status} savedAt={notes.savedAt} onRetry={notes.save} saveLabel="Save notifications">
@@ -191,6 +181,6 @@ function Loaded({ initial = demo, onSave, onLeave, online }: Omit<SettingsFormPr
           <Switch labelPlacement="start" className="w-full justify-between" checked={n.news} onCheckedChange={(on) => notes.set({ news: on })} description="New features and updates, up to once a month.">Product news</Switch>
         </SettingsSection>
         {dialog}
-    </Workspace>
+    </PageLayout>
   );
 }

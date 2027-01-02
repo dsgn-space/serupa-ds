@@ -35,7 +35,7 @@ const [columns, setColumns] = useState<KanbanColumn<Task>[]>([
 Drawn from the `Default` story.
 
 1. **Column** (`.srp-kanban__column`): one stage, a `section` named by its heading.
-2. **Title** (`.srp-kanban__title`): the stage's name.
+2. **Title** (`.srp-kanban__title`): the stage's name, with its `icon` before it when the column has one.
 3. **Count** (`.srp-kanban__count`): how many cards, with the limit when there is one, and "Over limit" past it.
 4. **Card** (`.srp-kanban__card`): one item: its handle, your content and its menu.
 5. **Handle** (`.srp-kanban__handle`): picks the card up, by pointer or keyboard.
@@ -47,12 +47,13 @@ Drawn from the `Default` story.
 - `getLabel` names each card in words; it's read on its buttons and in every announcement, so keep it short and unique on the board ("Fix login", not "Task").
 - `renderCard` draws what's on the card. Put links and buttons there as you like; the handle and the menu are Kanban's. Each card redraws only when its item, place or `renderCard` changes, so on a big board define `renderCard` outside the component or in a `useCallback`: a new function every render redraws every card.
 - Set `dragFrom="item"` on most boards, so people can take a card anywhere. Leave the default, `"handle"`, where people select or copy the words on a card.
+- Give a column an `icon` when its stage has a familiar status picture, such as a half-filled circle for in progress. It's decorative, so the title still says the stage.
 - `limit` warns, it doesn't block: a column past its limit says "Over limit", and cards can still move in. Refuse a move in `onMove` if your process needs that.
 - Name the board with `aria-label` ("Sprint 42"). Set `headingLevel` to fit the page's outline (3 by default).
 
 ### Behavior
 
-- **Pointer:** press the handle and move; the card lifts above the board and follows the pointer, a dashed slot shows where it will land, and the other cards glide aside to make room. Let go, it glides into the slot. A card sent to another column with the arrow keys or the "Move to…" menu glides there above the board too, and with `prefers-reduced-motion` every card moves at once. The card being moved carries the focus ring around the whole card. Near the board's edge the board scrolls sideways, and near a column's top or bottom the column scrolls. With `dragFrom="item"`, a press anywhere on the card takes it, except on its buttons, links and fields; a click still moves nothing. A finger holds the card for a moment until it lifts, then drags; a swipe scrolls as usual. Let go to drop, or let the drag be canceled (a pointer cancel) to put it back.
+- **Pointer:** press the handle and move; the card lifts above the board and follows the pointer, a dashed slot shows where it will land, and the other cards glide aside to make room. Let go, it glides into the slot. A card sent to another column with the arrow keys or the "Move to…" menu glides there above the board too, and with `prefers-reduced-motion` every card moves at once. The card being moved carries the focus ring around the whole card. Near the board's edge the board scrolls sideways, and near a column's top or bottom the column scrolls. With `dragFrom="item"`, a press anywhere on the card takes it, except on its buttons, links and fields; a click still moves nothing. With a mouse, the card is then all content: the handle and the "Move to…" button show over its top corner while it's pointed at or focused, and touch keeps them in view. A finger holds the card for a moment until it lifts, then drags; a swipe scrolls as usual. Let go to drop, or let the drag be canceled (a pointer cancel) to put it back.
 - **Keyboard:** Tab to a handle, Space or Enter picks the card up. Up and Down move it within its column, Left and Right to the column before or after in reading order (mirrored right to left), Home and End to the top and bottom. Space or Enter drops it, and so does leaving it, with Tab or a click elsewhere: it stays where it stands. Escape puts it back. Focus stays on the card's handle as it moves.
 - **Move to…:** each card's menu lists the other columns; picking one puts the card at the end of that column and keeps focus on it. It's the way to move a card with one tap or click (WCAG 2.5.7).
 - A narrow board scrolls sideways in its own box, so the page doesn't. While nothing in it takes focus (disabled, loading, or no cards yet), the board itself is a Tab stop, so the keyboard can scroll it too.
@@ -100,7 +101,7 @@ type Task = { id: string; title: string };
 
 | Prop | Type | Default | Notes |
 | --- | --- | --- | --- |
-| `columns` | `KanbanColumn<T>[]` | | Required. `{ id, title, items, limit? }` for each column, in order. |
+| `columns` | `KanbanColumn<T>[]` | | Required. `{ id, title, icon?, items, limit? }` for each column, in order. |
 | `getKey` | `(item: T) => string \| number` | | Required. A stable key for each card. |
 | `getLabel` | `(item: T) => string` | | Required. The card's name in words. |
 | `renderCard` | `(item: T, state) => ReactNode` | | Required. What the card shows; `state` has `column`, `index` and `dragging`. |

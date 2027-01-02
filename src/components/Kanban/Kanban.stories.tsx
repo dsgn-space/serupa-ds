@@ -1,6 +1,8 @@
 import * as React from 'react';
 import type { Meta, StoryObj } from '@storybook/react-vite';
 import { Kanban, type KanbanColumn } from './Kanban';
+import { CheckCircle, Circle, Schedule, Visibility } from '../../material/icons';
+import { Icon } from '../Icon/Icon';
 import { Badge } from '../Badge/Badge';
 import { Alert } from '../Alert/Alert';
 import { Button } from '../Button/Button';
@@ -38,6 +40,8 @@ export const Default: Story = { render: () => <Board headingLevel={2} /> };
 export const Narrow: Story = { render: () => <Board width={420} /> };
 /** `dragFrom="handle"`, the default: only the handle drags, so the words on a card can be selected. */
 export const DragFromHandle: Story = { name: 'Drag from the handle', render: () => <Board dragFrom="handle" /> };
+/** Each column's `icon` shows its stage at a glance; its title says it in words. */
+export const ColumnIcons: Story = { name: 'Column icons', render: () => <Board columns={BOARD.map((c, i) => ({ ...c, icon: <Icon icon={[Circle, Schedule, Visibility, CheckCircle][i]} /> }))} /> };
 /** The cards can't be moved. */
 export const Disabled: Story = { render: () => <Board disabled /> };
 /** `headingLevel` fits the columns' headings into the page's outline. */

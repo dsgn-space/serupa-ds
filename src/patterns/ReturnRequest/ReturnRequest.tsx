@@ -1,6 +1,5 @@
 'use client';
 import * as React from 'react';
-import { SkipLink } from '../../components/SkipLink/SkipLink';
 import { Button } from '../../components/Button/Button';
 import { Alert } from '../../components/Alert/Alert';
 import { Link } from '../../components/Link/Link';
@@ -12,13 +11,11 @@ import { RadioGroup, Radio } from '../../components/Radio/Radio';
 import { DescriptionList, DescriptionItem } from '../../components/DescriptionList/DescriptionList';
 import { FormattedNumber } from '../../components/FormattedNumber/FormattedNumber';
 import { ErrorSummary, type ErrorSummaryItem } from '../../components/ErrorSummary/ErrorSummary';
+import { PageLayout } from '../../blocks/PageLayout/PageLayout';
 import { PageHeader } from '../../blocks/PageHeader/PageHeader';
 import { OfflineBanner } from '../../components/OfflineBanner/OfflineBanner';
-import { SiteHeader } from '../../blocks/SiteHeader/SiteHeader';
-import { Container } from '../../components/Container/Container';
 import { BEANIE, LINEN, TOTE } from './returnRequestPictures';
 import { IconTile } from '../../components/IconTile/IconTile';
-import { Stack } from '../../components/Stack/Stack';
 
 /* Return request: sending back some of an order, with why, how it goes back and where the money goes, and what
    happens next. For an app to copy. What it carries (WCAG 2.2):
@@ -144,17 +141,12 @@ export function ReturnRequest({ order = 'A-10432', items = demo, currency = 'USD
   React.useEffect(() => { if (sent != null) next.current?.focus(); }, [sent]);
 
   return (
-    <div className="min-h-screen bg-bg text-fg">
-      <SkipLink />
-      <SiteHeader cart={2} />
-      <Container as="main" size="lg" className="py-8 outline-none" id="main">
-        <Stack gap={0}>
-          <OfflineBanner online={online} placement="inline" className="mb-6">Your choices stay here. Sending the request needs a connection.</OfflineBanner>
-          <PageHeader breadcrumb={[{ label: 'Orders', href: '#orders' }, { label: `Order ${order}`, href: `#order-${order}` }, { label: 'Return' }]}
-            title={`Return items from order ${order}`} description={`Return eligible until ${until}.`} />
-          <div className="pt-6">
+    <PageLayout>
+          <OfflineBanner online={online} placement="inline">Your choices stay here. Sending the request needs a connection.</OfflineBanner>
+          <PageHeader title={`Return items from order ${order}`} description={`Return eligible until ${until}.`} />
+          <div>
             {sent != null ? (
-              <section aria-labelledby="next" className="flex flex-col items-start gap-3">
+              <section aria-labelledby="next" className="flex flex-col items-start gap-4">
                 <IconTile icon="check_circle" tone="success" size="lg" />
                 <h2 id="next" ref={next} tabIndex={-1} className="m-0 text-2xl font-semibold outline-none">Return {sent ? `${sent} ` : ''}started</h2>
                 <ol className="m-0 flex flex-col gap-2 ps-5">
@@ -167,7 +159,7 @@ export function ReturnRequest({ order = 'A-10432', items = demo, currency = 'USD
             ) : (
               <form onSubmit={send} noValidate aria-label="Return" className="grid items-start gap-x-12 gap-y-8 md:grid-cols-3">
                 <ErrorSummary key={tries} errors={errors} {...(editedAt === tries ? { autoFocus: false } : null)} className="md:col-span-3" />
-                <div className="flex flex-col gap-10 md:col-span-2">
+                <div className="flex flex-col gap-8 md:col-span-2">
                   <Field label="Select items to return" id="return-items" error={problems['return-items']} group required>
                     <div id="return-items" className="flex flex-col divide-y divide-separator border-y border-separator">
                       {items.map((i) => (
@@ -222,8 +214,6 @@ export function ReturnRequest({ order = 'A-10432', items = demo, currency = 'USD
               </form>
             )}
           </div>
-        </Stack>
-      </Container>
-    </div>
+    </PageLayout>
   );
 }

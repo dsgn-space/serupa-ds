@@ -41,7 +41,7 @@ export function LoanLetter({ application: a, open, today, sendsAt, finalFocus, o
             {all.map((r) => <Checkbox key={r.id} value={r.id}>{r.id === 'income' ? 'Too much of their income' : r.id}</Checkbox>)}
           </CheckboxGroup>
         </Field>
-        <section aria-label={`Message to ${first}`} className="flex flex-col gap-3">
+        <section aria-label={`Message to ${first}`} className="flex flex-col gap-4">
           <Heading level={3} size="sm">{`Message to ${first}`}</Heading>
           <Card variant="filled" className="flex flex-col gap-3">
             <p className="m-0">{`Hi ${first}, we can’t lend you this right now.`}</p>

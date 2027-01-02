@@ -42,8 +42,8 @@ function Projects({ initialQuery = '', initialStatus = '', initialPicked = [] as
       query={query}
       onQueryChange={setQuery}
       filters={[
-        { label: 'Status', value: status, onChange: setStatus, options: [{ value: '', label: 'All' }, 'Active', 'Paused', 'Done'] },
-        { label: 'Owner', value: owner, onChange: setOwner, options: [{ value: '', label: 'Anyone' }, 'Ana', 'Budi', 'Chen', 'Dewi'] },
+        { label: 'Status', value: status, onChange: setStatus, options: [{ value: '', label: 'All statuses' }, 'Active', 'Paused', 'Done'] },
+        { label: 'Owner', value: owner, onChange: setOwner, options: [{ value: '', label: 'All owners' }, 'Ana', 'Budi', 'Chen', 'Dewi'] },
       ]}
       results={projectsShown(rows.length, locale)}
       onClearFilters={() => { setQuery(''); setStatus(''); setOwner(''); }}

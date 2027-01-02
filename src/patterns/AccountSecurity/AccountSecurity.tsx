@@ -15,25 +15,23 @@ import { RelativeTime } from '../../components/RelativeTime/RelativeTime';
 import { Toaster, toast } from '../../components/Toast/Toast';
 import { TypeToConfirm } from '../../components/TypeToConfirm/TypeToConfirm';
 import { Alert } from '../../components/Alert/Alert';
-import type { ErrorSummaryItem } from '../../components/ErrorSummary/ErrorSummary';
-import type { SaveState } from '../../components/SaveStatus/SaveStatus';
-import { SettingsSection } from '../../blocks/SettingsSection/SettingsSection';
+import { ErrorSummary, type ErrorSummaryItem } from '../../components/ErrorSummary/ErrorSummary';
+import { List, ListItem, ListLoadingItems } from '../../components/List/List';
+import { PageLayout } from '../../blocks/PageLayout/PageLayout';
 import { PageHeader } from '../../blocks/PageHeader/PageHeader';
-import { Skeleton } from '../../components/Skeleton/Skeleton';
 import { EmptyLoadFailed } from '../../blocks/EmptyStates/EmptyStates';
 import { formatNumber } from '../../components/FormattedNumber/formatNumber';
 import { useLocale } from '../../internal/provider';
 import { formatDate } from '../../components/FormattedDate/FormattedDate';
 import { OfflineBanner } from '../../components/OfflineBanner/OfflineBanner';
 import { IconTile } from '../../components/IconTile/IconTile';
-import { Stack } from '../../components/Stack/Stack';
-import { Workspace } from '../../blocks/Workspace/Workspace';
 
-/* Account security: changing the password, turning two-factor authentication on and off, and the devices signed in, each
+/* Account security: a row for each thing to set, with its button at the end: changing the password in a dialog, turning two-factor authentication on and off, and the devices signed in, each
    with Sign out. For an app to copy. What it carries (WCAG 2.2):
    - 3.3.8, 1.3.5: the password fields say what they hold (current-password, new-password), so password managers fill
      and suggest them, and paste works; the rules are shown before typing, not after a failure.
-   - 3.3.1: problems are listed in an error summary that takes focus and links to each field.
+   - 3.3.1: problems are listed in an error summary that takes focus and links to each field; a change that fails
+     says so in the dialog, which stays open with what was typed.
    - 3.3.8: two-step setup shows the key as text with Copy beside the code box, not only a picture to scan, and the
      code box takes a pasted code and the one the phone offers (autocomplete one-time-code).
    - 3.3.4: recovery codes are shown once, with Copy, before setup ends; turning two-step off asks first.
@@ -65,6 +63,8 @@ export interface SignedInDevice {
 }
 
 export interface AccountSecurityProps {
+  /** When the password was last changed: a Date, a time in ms, or an ISO string. Default: not said. */
+  passwordChanged?: Date | number | string | undefined;
   /** Two-factor authentication is on at first. Default: false. */
   twoStep?: boolean | undefined;
   /** The key to add to an authenticator app, shown during setup. Default: a demo key. */
@@ -143,15 +143,19 @@ export function passwordProblems(current: string, next: string): ErrorSummaryIte
 }
 
 /** The security page: the app’s frame, then main with the h1 and a section per part. */
-export function AccountSecurity({ twoStep: on0 = false, setupKey = 'JBSW Y3DP EHPK 3PXP', recoveryCodes = demoCodes, devices = demoDevices,
+export function AccountSecurity({ passwordChanged, twoStep: on0 = false, setupKey = 'JBSW Y3DP EHPK 3PXP', recoveryCodes = demoCodes, devices = demoDevices,
   onChangePassword, onEnableTwoStep, onDisableTwoStep, onSignOut, onSignOutOthers, email = 'ana@example.com', dataHref = '#export', onDeleteAccount,
   deleteAfter, deletionDate, onKeepAccount, plan, loading = false, loadFailed = false, onRetry, online }: AccountSecurityProps) {
   // Password
   const [current, setCurrent] = React.useState('');
   const [next, setNext] = React.useState('');
   const [errors, setErrors] = React.useState<ErrorSummaryItem[]>([]);
-  const [status, setStatus] = React.useState<SaveState>('idle');
-  const [savedAt, setSavedAt] = React.useState<number | undefined>(undefined);
+  const [changedAt, setChangedAt] = React.useState<Date | number | string | undefined>(passwordChanged);
+  const [changing, setChanging] = React.useState(false);
+  const [saving, setSaving] = React.useState(false);
+  const [saveFailed, setSaveFailed] = React.useState(false);
+  const [tries, setTries] = React.useState(0);
+  const passwordButton = React.useRef<HTMLButtonElement>(null);
   const err = (f: string) => errors.find((e) => e.field === f)?.message;
   // Each request goes once: a second press before the first answers (before the busy state has drawn) does nothing.
   const inFlight = React.useRef(new Set<string>());
@@ -163,15 +167,19 @@ export function AccountSecurity({ twoStep: on0 = false, setupKey = 'JBSW Y3DP EH
     inFlight.current.add(key);
     return work().finally(() => { inFlight.current.delete(key); });
   };
-  const save = () => {
+  const openPassword = (o: boolean) => { setChanging(o); if (o) return; setCurrent(''); setNext(''); setErrors([]); setSaveFailed(false); };
+  const save = (e: React.FormEvent) => {
+    e.preventDefault();
     if (inFlight.current.has('password')) return;
     const found = passwordProblems(current, next);
     setErrors(found);
-    if (found.length) { setStatus('idle'); return; }
-    setStatus('saving');
+    setSaveFailed(false);
+    setTries((t) => t + 1);
+    if (found.length) return;
+    setSaving(true);
     void once('password', () => Promise.resolve().then(() => onChangePassword?.(current, next)).then(() => {
-      setCurrent(''); setNext(''); setSavedAt(Date.now()); setStatus('saved');
-    }, () => setStatus('error')));
+      openPassword(false); setChangedAt(Date.now()); toast({ title: 'Password changed', tone: 'success' });
+    }, () => setSaveFailed(true)).finally(() => setSaving(false)));
   };
 
   // Two-factor authentication: setting up is a code step, then the recovery codes.
@@ -278,11 +286,9 @@ export function AccountSecurity({ twoStep: on0 = false, setupKey = 'JBSW Y3DP EH
     ? `This deletes your projects, files and settings for good. It can’t be undone.${planGoes}`
     : `Your projects, files and settings will be deleted for good on ${day(isoIn(deleteAfter), locale)}. Until then you can sign in and keep your account.${planGoes}`;
 
-  const part = 'grid grid-cols-1 gap-4 border-b border-separator py-6 md:grid-cols-3 md:gap-8';
   return (
-    <Workspace current="Settings">
-        <Stack gap={0}>
-          <OfflineBanner online={online} placement="inline" className="mb-6">This is how your account was set up when the page loaded. Changes need a connection.</OfflineBanner>
+    <PageLayout size="md">
+          <OfflineBanner online={online} placement="inline">This is how your account was set up when the page loaded. Changes need a connection.</OfflineBanner>
           {deleted ? (
             <div className="flex flex-col gap-3">
               <Heading level={1} ref={goneHeading} tabIndex={-1} className="outline-none">Your account is deleted</Heading>
@@ -292,81 +298,69 @@ export function AccountSecurity({ twoStep: on0 = false, setupKey = 'JBSW Y3DP EH
           ) : <>
           <PageHeader title="Security" headingRef={titleRef} />
           {scheduled ? (
-            <Alert tone="warning" role="status" className="mt-6" title={<span id="deletion-scheduled">Your account will be deleted on {when}</span>}
+            <Alert tone="warning" role="status" title={<span id="deletion-scheduled">Your account will be deleted on {when}</span>}
               actions={<Button ref={keepButton} variant="outline" loading={keeping} aria-describedby="deletion-scheduled" onClick={keepAccount}>Keep my account</Button>}>
               {keepFailed ? 'Couldn’t keep your account. Try again.' : 'Until then you can use it as before. Download your data if you want a copy.'}
             </Alert>
           ) : null}
 
-          <SettingsSection title="Password"
-            onSave={save} errors={errors} status={status} savedAt={savedAt} onRetry={save} saveLabel="Change password">
-            <Field label="Current password" id="password-current" error={err('password-current')} required>
-              <PasswordInput name="current-password" autoComplete="current-password" value={current} onChange={(e) => setCurrent(e.target.value)} />
-            </Field>
-            <Field label="New password" id="password-new" hint={`At least ${MIN} characters.`} error={err('password-new')} required>
-              <PasswordInput name="new-password" autoComplete="new-password" value={next} onChange={(e) => setNext(e.target.value)} />
-            </Field>
-          </SettingsSection>
-
-          <section aria-labelledby="two-step" className={part}>
-            <div className="flex flex-col gap-1">
-              <Heading level={2} size="lg" id="two-step">Two-factor authentication</Heading>
-              <p className="m-0 text-sm text-fg-secondary">Ask for a code when you sign in on a new device.</p>
-            </div>
-            <div className="flex flex-wrap items-center justify-between gap-3 self-start md:col-span-2">
-              <div className="flex items-center gap-3">
-                <p className="m-0">{on ? <><Badge tone="success">On</Badge> Authenticator app</> : <Badge>Off</Badge>}</p>
-              </div>
-              {on ? <Button ref={twoStepButton} variant="outline" onClick={() => setAsking(true)}>Turn off</Button>
-                : <Button ref={twoStepButton} onClick={() => openSetup(true)}>Turn on</Button>}
-            </div>
+          <section aria-labelledby="sign-in" className="flex flex-col gap-4">
+            <Heading level={2} size="lg" id="sign-in">Sign-in</Heading>
+            <List variant="card" aria-labelledby="sign-in">
+              <ListItem title="Password" description={changedAt == null ? 'Use one you don’t use anywhere else.' : <>Last changed <RelativeTime date={changedAt} /></>}
+                trailing={<Button ref={passwordButton} variant="outline" aria-label="Change password" onClick={() => openPassword(true)}>Change</Button>} />
+              <ListItem title={<span className="inline-flex flex-wrap items-center gap-2">Two-factor authentication{on ? <Badge tone="success">On</Badge> : null}</span>}
+                description={on ? 'Authenticator app' : 'Ask for a code when you sign in on a new device.'}
+                trailing={on ? <Button ref={twoStepButton} variant="outline" onClick={() => setAsking(true)}>Turn off</Button>
+                  : <Button ref={twoStepButton} variant="outline" onClick={() => openSetup(true)}>Turn on</Button>} />
+            </List>
           </section>
 
-          <section aria-labelledby="devices" className={part}>
-            <div className="flex flex-col gap-1">
+          <section aria-labelledby="devices" className="flex min-w-0 flex-col gap-4">
+            <div className="flex flex-wrap items-center justify-between gap-3">
               <Heading level={2} size="lg" id="devices" ref={devicesHeading} tabIndex={-1} className="outline-none">Active sessions</Heading>
-              <p className="m-0 text-sm text-fg-secondary">Devices signed in to your account.</p>
+              {!loading && !loadFailed && others.length > 1 ? <Button variant="outline" onClick={signOutOthers}>Sign out of all other sessions</Button> : null}
             </div>
-            <div className="flex min-w-0 flex-col gap-3 md:col-span-2">
-              {loadFailed ? <EmptyLoadFailed title="Couldn’t load where you’re signed in" onRetry={onRetry} headingLevel={3} /> : loading ? (
-                // One name for all of them: the first row is named, the others are only pictures.
-                <ul role="list" aria-busy="true" className="m-0 flex list-none flex-col divide-y divide-separator p-0">
-                  {[0, 1, 2].map((i) => <li key={i} className="py-3"><Skeleton shape="text" size="sm" lines={2} label={i === 0 ? 'Loading where you’re signed in' : ''} /></li>)}
-                </ul>
-              ) : <>
-              <ul role="list" className="m-0 flex list-none flex-col divide-y divide-separator p-0">
+            {loadFailed ? <EmptyLoadFailed title="Couldn’t load where you’re signed in" onRetry={onRetry} headingLevel={3} /> : loading ? (
+              <List variant="card" loading><ListLoadingItems leading="lg" label="Loading where you’re signed in" /></List>
+            ) : (
+              <List variant="card" aria-labelledby="devices">
                 {shown.map((d) => (
-                  <li key={d.id} className="flex flex-wrap items-center gap-3 py-3">
-                    <IconTile icon={d.kind === 'phone' ? Smartphone : d.kind === 'tablet' ? TabletMac : Computer} />
-                    <div className="flex min-w-0 grow basis-40 flex-col">
-                      <span className="font-medium">{d.name}{d.current ? <Badge tone="primary" className="ms-2">This device</Badge> : null}</span>
-                      <span className="text-sm text-fg-secondary">{d.place}, {d.current ? 'active now' : <>last active <RelativeTime date={d.lastActive} /></>}</span>
-                    </div>
-                    {d.current ? null : <Button id={`sign-out-${d.id}`} variant="outline" aria-label={`Sign out of ${d.name}`} onClick={() => signOut(d)}>Sign out</Button>}
-                  </li>
+                  <ListItem key={d.id} leading={<IconTile icon={d.kind === 'phone' ? Smartphone : d.kind === 'tablet' ? TabletMac : Computer} />}
+                    title={<span className="inline-flex flex-wrap items-center gap-2">{d.name}{d.current ? <Badge tone="primary">This device</Badge> : null}</span>}
+                    description={<>{d.place} · {d.current ? 'Active now' : <RelativeTime date={d.lastActive} />}</>}
+                    trailing={d.current ? undefined : <Button id={`sign-out-${d.id}`} variant="outline" aria-label={`Sign out of ${d.name}`} onClick={() => signOut(d)}>Sign out</Button>} />
                 ))}
-              </ul>
-              {others.length > 1 ? <Button variant="outline" className="self-start" onClick={signOutOthers}>Sign out of all other sessions</Button> : null}
-              </>}
-            </div>
+              </List>
+            )}
           </section>
 
-          <section aria-labelledby="delete-account" className={part}>
-            <div className="flex flex-col gap-1">
-              <Heading level={2} size="lg" id="delete-account">Delete account</Heading>
-              <p className="m-0 text-sm text-fg-secondary">{scheduled ? 'You can still keep it.' : deleteAfter == null ? 'This can’t be undone.'
-                : `You have ${deleteAfter} ${deleteAfter === 1 ? 'day' : 'days'} to change your mind.`}</p>
-            </div>
-            <div className="flex min-w-0 max-w-full flex-col items-start gap-3 md:col-span-2">
-              {scheduled
-                ? <p className="m-0 max-w-prose">Your account will be deleted on {when}. Keep it from the message at the top of this page.</p>
-                : <p className="m-0 max-w-prose">Permanently delete your projects, files and settings.{planGoes}</p>}
-              <div className="flex min-w-0 max-w-full flex-wrap gap-2">
-                <Button href={dataHref} variant="outline" startIcon="download">Download your data</Button>
-                {scheduled ? null : <Button variant="outline" destructive onClick={() => askDelete(true)}>Delete account</Button>}
-              </div>
-            </div>
+          <section aria-labelledby="your-account" className="flex flex-col gap-4">
+            <Heading level={2} size="lg" id="your-account">Account</Heading>
+            <List variant="card" aria-labelledby="your-account">
+              <ListItem title="Your data" description="A copy of your projects, files and settings." trailing={<Button href={dataHref} variant="outline" startIcon="download" aria-label="Download your data">Download</Button>} />
+              <ListItem title="Delete account" description={scheduled ? <>Your account will be deleted on {when}. You can still keep it.</>
+                : `Permanently delete your projects, files and settings.${planGoes}${deleteAfter == null ? '' : ` You have ${formatNumber(deleteAfter, locale)} ${deleteAfter === 1 ? 'day' : 'days'} to change your mind.`}`}
+                trailing={scheduled ? undefined : <Button variant="outline" destructive aria-label="Delete account" onClick={() => askDelete(true)}>Delete</Button>} />
+            </List>
           </section>
+
+          <Dialog open={changing} onOpenChange={openPassword} finalFocus={passwordButton} title="Change password">
+            <form onSubmit={save} noValidate className="flex flex-col gap-4">
+              {errors.length ? <ErrorSummary key={tries} errors={errors} headingLevel={3} /> : null}
+              {saveFailed ? <Alert tone="danger">Couldn’t change your password. Try again.</Alert> : null}
+              <Field label="Current password" id="password-current" error={err('password-current')} required>
+                <PasswordInput name="current-password" autoComplete="current-password" value={current} onChange={(e) => setCurrent(e.target.value)} />
+              </Field>
+              <Field label="New password" id="password-new" hint={`At least ${MIN} characters`} error={err('password-new')} required>
+                <PasswordInput name="new-password" autoComplete="new-password" value={next} onChange={(e) => setNext(e.target.value)} />
+              </Field>
+              <div className="flex flex-wrap justify-end gap-2">
+                <Button variant="outline" onClick={() => openPassword(false)}>Cancel</Button>
+                <Button type="submit" loading={saving}>Change password</Button>
+              </div>
+            </form>
+          </Dialog>
 
           <Dialog open={setup !== 'closed'} onOpenChange={openSetup} finalFocus={twoStepButton}
             title={setup === 'codes' ? 'Save your recovery codes' : 'Turn on two-factor authentication'}
@@ -414,8 +408,8 @@ export function AccountSecurity({ twoStep: on0 = false, setupKey = 'JBSW Y3DP EH
             </div>
           </Dialog>
           </>}
-        </Stack>
+        
       <Toaster />
-    </Workspace>
+    </PageLayout>
   );
 }

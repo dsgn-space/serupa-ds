@@ -12,13 +12,12 @@ import { RelativeTime } from '../../components/RelativeTime/RelativeTime';
 import { SegmentedControl } from '../../components/SegmentedControl/SegmentedControl';
 import { EmptyState } from '../../components/EmptyState/EmptyState';
 import { Skeleton } from '../../components/Skeleton/Skeleton';
+import { PageLayout } from '../../blocks/PageLayout/PageLayout';
 import { EmptyLoadFailed } from '../../blocks/EmptyStates/EmptyStates';
 import { formatNumber } from '../../components/FormattedNumber/formatNumber';
 import { useLocale } from '../../internal/provider';
 import { PageHeader } from '../../blocks/PageHeader/PageHeader';
-import { Workspace } from '../../blocks/Workspace/Workspace';
 import { OfflineBanner } from '../../components/OfflineBanner/OfflineBanner';
-import { Stack } from '../../components/Stack/Stack';
 import { ANA, BUDI } from './notificationsPictures';
 
 /* Notifications: a bell beside the app's name that opens the recent ones in a drawer, and a full inbox page with a filter,
@@ -164,12 +163,12 @@ export function Notifications({ items = demo, onMarkRead, onMarkAllRead, setting
   const bellName = unread ? `Notifications, ${formatNumber(unread, locale)} unread` : 'Notifications';
 
   return (
-    <Workspace actions={(
+    <PageLayout actions={(
       <Button variant="ghost" startIcon={NotificationsIcon} aria-label={bellName} onClick={() => setOpen(true)}>
         {unread ? <Badge count={unread} /> : null}
       </Button>
     )}>
-        <Stack gap={6}>
+        
           <OfflineBanner online={online} placement="inline">These are the notifications loaded before you went offline. New ones show when you’re back.</OfflineBanner>
           <PageHeader title="Notifications" headingRef={heading}
             secondary={[{ label: 'Notification settings', icon: Settings, href: settingsHref }]} />
@@ -203,7 +202,7 @@ export function Notifications({ items = demo, onMarkRead, onMarkAllRead, setting
             ) : DAY_NAMES.map((name, d) => {
               const those = shown.filter((n) => dayOf(n.time, today) === d);
               return those.length ? (
-                <section key={name} aria-label={name} className="flex flex-col gap-3">
+                <section key={name} aria-label={name} className="flex flex-col gap-4">
                   <h2 className="m-0 text-lg font-semibold">{name}</h2>
                   <List variant="card" divided aria-label={`${listName}, ${name.toLowerCase()}`}>{those.map(row)}</List>
                 </section>
@@ -212,8 +211,8 @@ export function Notifications({ items = demo, onMarkRead, onMarkAllRead, setting
           ) : (
             <p className="m-0 rounded-lg border border-separator bg-bg-raised p-6 text-center text-fg-secondary">No unread notifications. You’re all caught up.</p>
           )}
-        </Stack>
+        
       <NotificationCenter items={all.slice(0, 5)} open={open} onOpenChange={setOpen} onMarkRead={(id) => markRead(id)} onMarkAllRead={() => markAll()} />
-    </Workspace>
+    </PageLayout>
   );
 }

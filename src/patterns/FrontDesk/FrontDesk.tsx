@@ -1,6 +1,6 @@
 'use client';
 import * as React from 'react';
-import { CalendarMonth, CleaningServices, Concierge, Group, StickyNote2 } from '../../material/icons';
+import { StickyNote2 } from '../../material/icons';
 import { Badge } from '../../components/Badge/Badge';
 import { Button } from '../../components/Button/Button';
 import { Card } from '../../components/Card/Card';
@@ -12,11 +12,10 @@ import { Heading } from '../../components/Heading/Heading';
 import { Icon } from '../../components/Icon/Icon';
 import { OfflineBanner } from '../../components/OfflineBanner/OfflineBanner';
 import { Skeleton } from '../../components/Skeleton/Skeleton';
-import { Stack } from '../../components/Stack/Stack';
 import { Toaster, toast } from '../../components/Toast/Toast';
+import { PageLayout } from '../../blocks/PageLayout/PageLayout';
 import { EmptyLoadFailed } from '../../blocks/EmptyStates/EmptyStates';
 import { PageHeader } from '../../blocks/PageHeader/PageHeader';
-import { Workspace, type WorkspaceGroup } from '../../blocks/Workspace/Workspace';
 import { useLocale } from '../../internal/provider';
 import { demoArrivals, demoDepartures, dueOn, type DeskArrival, type DeskDeparture } from './frontDeskDemo';
 
@@ -62,14 +61,6 @@ export interface FrontDeskProps {
 const plural = (n: number, one: string) => `${n} ${one}${n === 1 ? '' : 's'}`;
 const swap = <T extends { id: string }>(list: readonly T[], one: T | undefined) => list.map((x) => (x.id === one?.id ? one : x));
 
-// The places in this app. Yours go here.
-const PLACES: WorkspaceGroup[] = [{ links: [
-  { label: 'Front desk', href: '#front-desk', icon: Concierge },
-  { label: 'Room calendar', href: '#room-calendar', icon: CalendarMonth },
-  { label: 'Housekeeping', href: '#housekeeping', icon: CleaningServices },
-  { label: 'Guests', href: '#guests', icon: Group },
-  { label: 'Reports', href: '#reports', icon: 'bar_chart' },
-] }];
 
 /** The day at a hotel's front desk. */
 export function FrontDesk({ today = '2026-03-13', arrivals: startArrivals = demoArrivals, departures: startDepartures = demoDepartures, currency = 'IDR', onChange, loading = false, loadFailed = false, onRetry, online }: FrontDeskProps) {
@@ -125,13 +116,12 @@ export function FrontDesk({ today = '2026-03-13', arrivals: startArrivals = demo
   const shown = bill ?? lastBill;
 
   return (
-    <Workspace current="Front desk" product="Acme Hotel" nav={PLACES} person={{ name: 'Rina Wulandari', detail: 'Front desk' }} busy={loading && !loadFailed}>
-      <Stack gap={8}>
+    <PageLayout product="Acme Hotel" busy={loading && !loadFailed}>
         <OfflineBanner online={online} placement="inline">This is the day as it was when you lost the connection. Checking guests in or out needs it back.</OfflineBanner>
         <PageHeader title={formatDate(today, locale, { options: { weekday: 'long', month: 'long', day: 'numeric' } })}
           description={waiting ? undefined : notReady ? `${plural(notReady, 'guest')} can’t have ${notReady === 1 ? 'their room' : 'their rooms'} yet.` : toCome.length ? 'Every room that’s needed is ready.' : undefined} />
         {loadFailed ? <EmptyLoadFailed title="Couldn’t load today’s guests" onRetry={onRetry} headingLevel={2} /> : loading ? <Card><Skeleton shape="text" lines={8} label="Loading today’s guests" /></Card> : (
-          <div className="grid grid-cols-1 items-start gap-8 lg:grid-cols-2">
+          <div className="grid grid-cols-1 items-start gap-x-12 gap-y-8 lg:grid-cols-2">
             <DeskList title="Arrivals" left={toCome.length} total={arrivals.length} word="checked in" none="Nobody arrives today.">
               {toCome.map((a) => (
                 <DeskRow key={a.id} id={a.id} room={a.room.number} guest={a.guest} note={a.note}
@@ -154,7 +144,7 @@ export function FrontDesk({ today = '2026-03-13', arrivals: startArrivals = demo
             </DeskList>
           </div>
         )}
-      </Stack>
+      
       {shown ? (
         <Dialog open={!!bill} onOpenChange={(o) => { if (!o) setBillId(null); }} finalFocus={afterBill} title={`${shown.guest}’s bill`} description={`Room ${shown.room}`}
           footer={<><Button variant="secondary" onClick={() => setBillId(null)}>Not now</Button><Button onClick={() => checkOut(shown)}>{`Take ${money(dueOn(shown))} and check out`}</Button></>}>
@@ -166,7 +156,7 @@ export function FrontDesk({ today = '2026-03-13', arrivals: startArrivals = demo
         </Dialog>
       ) : null}
       <Toaster />
-    </Workspace>
+    </PageLayout>
   );
 }
 

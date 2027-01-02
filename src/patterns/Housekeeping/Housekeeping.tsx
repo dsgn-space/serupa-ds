@@ -1,6 +1,6 @@
 'use client';
 import * as React from 'react';
-import { CalendarMonth, CleaningServices, Concierge, Group, StickyNote2 } from '../../material/icons';
+import { StickyNote2 } from '../../material/icons';
 import { Badge } from '../../components/Badge/Badge';
 import { Button } from '../../components/Button/Button';
 import { Card } from '../../components/Card/Card';
@@ -12,11 +12,10 @@ import { Icon } from '../../components/Icon/Icon';
 import { OfflineBanner } from '../../components/OfflineBanner/OfflineBanner';
 import { Progress } from '../../components/Progress/Progress';
 import { Skeleton } from '../../components/Skeleton/Skeleton';
-import { Stack } from '../../components/Stack/Stack';
 import { Textarea } from '../../components/Textarea/Textarea';
 import { Toaster, toast } from '../../components/Toast/Toast';
+import { PageLayout } from '../../blocks/PageLayout/PageLayout';
 import { EmptyLoadFailed } from '../../blocks/EmptyStates/EmptyStates';
-import { Workspace, type WorkspaceGroup } from '../../blocks/Workspace/Workspace';
 import { useLocale } from '../../internal/provider';
 import { demoRooms, type CleanRoom } from './housekeepingDemo';
 
@@ -45,14 +44,6 @@ export interface HousekeepingProps {
   online?: boolean | undefined;
 }
 
-// The places in this app. Yours go here.
-const PLACES: WorkspaceGroup[] = [{ links: [
-  { label: 'Front desk', href: '#front-desk', icon: Concierge },
-  { label: 'Room calendar', href: '#room-calendar', icon: CalendarMonth },
-  { label: 'Housekeeping', href: '#housekeeping', icon: CleaningServices },
-  { label: 'Guests', href: '#guests', icon: Group },
-  { label: 'Reports', href: '#reports', icon: 'bar_chart' },
-] }];
 
 /** The rooms to clean, by when they're needed. */
 export function Housekeeping({ rooms: startRooms = demoRooms, onChange, loading = false, loadFailed = false, onRetry, online }: HousekeepingProps) {
@@ -111,8 +102,7 @@ export function Housekeeping({ rooms: startRooms = demoRooms, onChange, loading 
   const broken = rooms.filter((r) => r.problem);
 
   return (
-    <Workspace current="Housekeeping" product="Acme Hotel" nav={PLACES} person={{ name: 'Wayan Sudana', detail: 'Housekeeping' }} size="lg" busy={loading && !loadFailed}>
-      <Stack gap={8}>
+    <PageLayout product="Acme Hotel" size="lg" busy={loading && !loadFailed}>
         <OfflineBanner online={online} placement="inline">These are the rooms as they were when you lost the connection. Changing one needs it back.</OfflineBanner>
         <div className="flex flex-col gap-4">
           <Heading level={1}>Housekeeping</Heading>
@@ -155,14 +145,14 @@ export function Housekeeping({ rooms: startRooms = demoRooms, onChange, loading 
               </section>
             ) : null}
             {quiet.map(([title, list]) => list.length ? (
-              <section key={title} aria-label={title} className="flex flex-col gap-3">
+              <section key={title} aria-label={title} className="flex flex-col gap-4">
                 <Heading level={2} size="base">{title}</Heading>
                 <ul role="list" className="m-0 flex list-none flex-wrap gap-2 p-0">{list.map((r) => <li key={r.number}><Badge tone={title === 'Ready' ? 'success' : 'neutral'}>{r.number}</Badge></li>)}</ul>
               </section>
             ) : null)}
           </>
         )}
-      </Stack>
+      
       <Dialog open={reporting !== null} onOpenChange={(o) => { if (!o) setReporting(null); }} finalFocus={afterReport} title={`Report an issue in ${reporting ?? 'this room'}`} unsaved={reporting !== null && problem.trim() !== ''}>
         <form onSubmit={report} noValidate className="flex flex-col gap-4">
           <Field label="What’s broken or missing" hint="The room is marked out of service and the front desk is notified." error={tried && !problem.trim() ? 'Say what’s wrong, so it can be fixed.' : undefined} required>
@@ -172,6 +162,6 @@ export function Housekeeping({ rooms: startRooms = demoRooms, onChange, loading 
         </form>
       </Dialog>
       <Toaster />
-    </Workspace>
+    </PageLayout>
   );
 }

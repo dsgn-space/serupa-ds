@@ -17,7 +17,7 @@ import { Skeleton } from '../../components/Skeleton/Skeleton';
 import { SkipLink } from '../../components/SkipLink/SkipLink';
 import { EmptyLoadFailed } from '../../blocks/EmptyStates/EmptyStates';
 import { ActionBar } from '../../blocks/ActionBar/ActionBar';
-import { SiteHeader } from '../../blocks/SiteHeader/SiteHeader';
+import { AppHeader } from '../../blocks/AppHeader/AppHeader';
 import { useLocale } from '../../internal/provider';
 import { demoRooms } from './roomDemo';
 import { PhotoButton, PhotoViewer } from './RoomPhotos';
@@ -58,8 +58,6 @@ export interface RoomPickerProps {
 
 const plural = (n: number, one: string) => `${n} ${one}${n === 1 ? '' : 's'}`;
 
-// The pages of this site. Yours go here.
-const LINKS = [{ label: 'Stays', href: '#stays' }, { label: 'Saved', href: '#saved' }, { label: 'Trips', href: '#trips' }];
 
 /** One hotel's rooms for your dates, with the whole stay's price on each. */
 export function RoomPicker({ rooms = demoRooms, today = '2026-03-11', defaultDates, defaultRoom, defaultGuests = 2, currency = 'IDR', onContinue, loading = false, loadFailed = false, onRetry, online }: RoomPickerProps) {
@@ -86,9 +84,9 @@ export function RoomPicker({ rooms = demoRooms, today = '2026-03-11', defaultDat
   return (
     <div className="min-h-screen bg-bg text-fg">
       <SkipLink />
-      <SiteHeader product="Acme Stays" links={LINKS} current="Stays" search={false} />
+      <AppHeader product="Acme Stays" />
       <main id="main" className="outline-none" aria-busy={loading && !loadFailed ? true : undefined}>
-        <Container size="lg" className="flex flex-col gap-6 py-8">
+        <Container size="lg" className="flex flex-col gap-8 py-8">
           <OfflineBanner online={online} placement="inline">These rooms were free when the page loaded. Booking one needs a connection.</OfflineBanner>
           <div className="flex flex-col gap-1">
             <Heading level={1}>Choose your room</Heading>

@@ -69,7 +69,7 @@ const button = (a: PageHeaderAction, variant: 'primary' | 'secondary', i = 0) =>
 /** The top of a page: where it is, what it's called, what it's for, and what you can do there. */
 export function PageHeader({ breadcrumb, title, description, primary, secondary = [], sections, sectionsLabel = 'Sections', moreLabel = 'More actions', headingRef }: PageHeaderProps) {
   return (
-    <div className={sections?.length ? 'flex flex-col gap-4' : 'flex flex-col gap-4 pb-2'}>
+    <div className="flex flex-col gap-4">
       {breadcrumb?.length ? (
         <Breadcrumb>
           {breadcrumb.map((b, i) => <BreadcrumbItem key={i} href={i < breadcrumb.length - 1 ? b.href : undefined}>{b.label}</BreadcrumbItem>)}

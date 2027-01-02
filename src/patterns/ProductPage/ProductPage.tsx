@@ -3,7 +3,6 @@ import * as React from 'react';
 import type { IconData } from '../../material/types';
 import { Icon } from '../../components/Icon/Icon';
 import { AssignmentReturn, LocalShipping } from '../../material/icons';
-import { SkipLink } from '../../components/SkipLink/SkipLink';
 import { Button } from '../../components/Button/Button';
 import { Badge } from '../../components/Badge/Badge';
 import { Breadcrumb, BreadcrumbItem } from '../../components/Breadcrumb/Breadcrumb';
@@ -26,12 +25,10 @@ import { Toaster, toast } from '../../components/Toast/Toast';
 import { FormattedNumber } from '../../components/FormattedNumber/FormattedNumber';
 import { formatNumber } from '../../components/FormattedNumber/formatNumber';
 import { useLocale } from '../../internal/provider';
+import { PageLayout } from '../../blocks/PageLayout/PageLayout';
 import { EmptyLoadFailed } from '../../blocks/EmptyStates/EmptyStates';
 import { OfflineBanner } from '../../components/OfflineBanner/OfflineBanner';
-import { SiteHeader } from '../../blocks/SiteHeader/SiteHeader';
-import { Container } from '../../components/Container/Container';
 import { Avatar } from '../../components/Avatar/Avatar';
-import { Stack } from '../../components/Stack/Stack';
 import { ANA, CHEN, LINEN, LINEN_BACK, LINEN_NAVY } from './productPagePictures';
 
 /* Product page: one product in a shop, with its pictures, its price, the choices to make (color, size), how many,
@@ -126,8 +123,6 @@ export interface ProductPageProps {
   product?: ProductInfo | undefined;
   /** An ISO 4217 code. Default: "USD". */
   currency?: string | undefined;
-  /** How many items the cart holds as the page opens. Default: 0. */
-  cartCount?: number | undefined;
   /** Adds to the cart. Return its promise: a rejection says the add failed and keeps every choice. */
   onAddToCart?: ((line: ProductCartLine) => unknown) | undefined;
   /** Notify me was pressed, with a choice that's out of stock. Return its promise: a rejection says it failed. Left out, the button isn't shown. */
@@ -170,7 +165,6 @@ const demo: ProductInfo = {
   ],
 };
 
-
 /** The saving on a sale price as a whole percentage, or null when it isn't a sale: saving(39, 52) is 25. */
 export const saving = (price: number, was?: number): number | null => (was != null && was > price ? Math.round((1 - price / was) * 100) : null);
 
@@ -188,7 +182,7 @@ export function lineName(product: ProductInfo, line: ProductCartLine, count: str
 export const countItems = (n: number, formatted: string = String(n)): string => (n === 1 ? `${formatted} item` : `${formatted} items`);
 
 /** The product page: a skip link, a header with the cart, then main with the pictures, the product's h1 and its form. */
-export function ProductPage({ product = demo, currency = 'USD', cartCount = 0, onAddToCart, onNotify, loading = false, loadFailed = false, onRetry, online }: ProductPageProps) {
+export function ProductPage({ product = demo, currency = 'USD', onAddToCart, onNotify, loading = false, loadFailed = false, onRetry, online }: ProductPageProps) {
   const locale = useLocale(undefined);
   const money = (n: number) => <FormattedNumber value={n} format="currency" currency={currency} />;
   const off = saving(product.price, product.was);
@@ -209,10 +203,6 @@ export function ProductPage({ product = demo, currency = 'USD', cartCount = 0, o
   const [viewing, setViewing] = React.useState(false);
   const [busy, setBusy] = React.useState(false);
   const inFlight = React.useRef(false);
-  // What's added here counts on top of cartCount; a new cartCount from the app is the cart as it is now.
-  const [inCart, setInCart] = React.useState(cartCount);
-  const [wasCount, setWasCount] = React.useState(cartCount);
-  if (wasCount !== cartCount) { setWasCount(cartCount); setInCart(cartCount); }
   // Its own ids, so two on one page (a quick view over the page) don't share them.
   const ids = 'product-' + React.useId().replace(/[^\w-]/g, '') + '-', stockId = ids + 'stock', aboutId = ids + 'about', reviewsId = ids + 'reviews';
 
@@ -237,7 +227,6 @@ export function ProductPage({ product = demo, currency = 'USD', cartCount = 0, o
     setBusy(true);
     void Promise.resolve().then(() => (gone ? onNotify?.(picked) : onAddToCart?.(line))).then(() => {
       if (gone) { toast({ title: 'We’ll email you when it’s back in stock', description: lineName(product, { ...line, quantity: 1 }).slice(4), tone: 'success' }); return; }
-      setInCart((n) => n + line.quantity);
       toast({ title: 'Added to your cart', description: lineName(product, line, formatNumber(line.quantity, locale)), tone: 'success' });
     }, () => setFailed(true)).finally(() => { inFlight.current = false; setBusy(false); });
   };
@@ -256,7 +245,7 @@ export function ProductPage({ product = demo, currency = 'USD', cartCount = 0, o
       </div>
     </div>
   ) : (<>
-    <div className="grid grid-cols-1 items-start gap-8 md:grid-cols-2 lg:gap-12">
+    <div className="grid grid-cols-1 items-start gap-x-12 gap-y-8 md:grid-cols-2">
       <div className="flex min-w-0 flex-col items-start gap-3 top-6 md:sticky">
         <Carousel aria-label={`Pictures of ${product.name}`} index={picture} onIndexChange={setPicture} dots={false} className="w-full">
           {product.pictures.map((p, i) => <Image key={p.src} src={p.src} alt={p.alt} ratio="square" priority={i === 0} />)}
@@ -374,11 +363,7 @@ export function ProductPage({ product = demo, currency = 'USD', cartCount = 0, o
   </>);
 
   return (
-    <div className="min-h-screen bg-bg text-fg">
-      <SkipLink />
-      <SiteHeader current="Clothes" cart={inCart} />
-      <Container as="main" size="lg" className="py-8 outline-none" id="main">
-        <Stack gap={6}>
+    <PageLayout>
           <OfflineBanner online={online} placement="inline">This price and stock are from when the page loaded. Adding to your cart needs a connection.</OfflineBanner>
           <Breadcrumb>
             {/* The last item, the page itself, has no link. */}
@@ -387,10 +372,9 @@ export function ProductPage({ product = demo, currency = 'USD', cartCount = 0, o
             ))}
           </Breadcrumb>
           {body}
-        </Stack>
-      </Container>
+      
       <Toaster />
-    </div>
+    </PageLayout>
   );
 }
 
