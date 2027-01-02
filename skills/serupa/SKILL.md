@@ -10,7 +10,7 @@ Serupa is a React 19 component library with design tokens, a light and a dark th
 ## Install and load
 
 ```sh
-npm install github:dsgn-space/serupa-ds#v21.3.0
+npm install github:dsgn-space/serupa-ds#v21.4.0
 ```
 
 Pin a release tag, never `#main`. Then load the CSS once, in this order, before any of your own CSS:
@@ -220,7 +220,7 @@ Each component's guide covers when to use it, when not to, its props, its keyboa
 - **BottomNav** (beta): A bar of three to five main destinations fixed along the bottom of a phone screen, where a thumb reaches: each an icon over a short label, the current page marked. Also called: tab bar, bottom navigation bar.
 - **Breadcrumb**: Shows where the current page sits: links to the pages above it, from the top level down, with chevrons between them. Also called: breadcrumbs, breadcrumb trail.
 - **LoadMore**: The end of a list that loads in pages: "Showing 20 of 134" over a Load more button, or infinite scroll, and an announcement of what each load added. Also called: load more button, more results button.
-- **Navbar**: The bar across the top of an app: the brand on the left, the main page links, and actions on the right (search, a user menu, sign in). Also called: header, top bar, app bar, hamburger menu.
+- **Navbar**: The bar across the top of an app: the brand on the left, the main page links, and actions on the right (search, a user menu, sign in). Also called: header, top bar, app bar, hamburger menu, mega menu.
 - **Pagination**: Moves through pages of results: previous and next arrows around the page numbers, with … where pages are skipped. Also called: pager.
 - **Sidebar**: A vertical nav for an app's pages: an optional header (a logo, a workspace switcher), sections of items with icons, badges and nested groups, and a footer pinned to the bottom (settings, the signed-in user). Also called: side navigation, side nav, side menu, navigation rail.
 - **SkipLink**: The "Skip to content" link that keyboard and screen reader users need first on every page (WCAG 2.4.1 Bypass Blocks). Also called: skip to content link.
@@ -235,7 +235,7 @@ Each component's guide covers when to use it, when not to, its props, its keyboa
 - **CommandPalette** (beta): A search over the app's commands and pages in a dialog, opened with ⌘K (Ctrl+K off Apple devices) from anywhere: type a few letters, move with the arrows, press Enter. Also called: command menu, quick switcher, ⌘K menu.
 - **ContextualHelp** (beta): A small "?" or "i" button beside a label, heading or value that opens a sentence or two of explanation in a panel next to it: a toggletip. Also called: toggletip, info tip, help popover.
 - **Dialog**: A modal window over a dimmed page, for a task or a decision that needs attention before people go on: inviting someone, confirming a delete, editing a few fields. Also called: modal, modal window, popup.
-- **Drawer**: A modal panel that slides in from an edge of the screen: navigation on small screens, filters, or details and edits without leaving the page. Also called: sheet, tray, flyout, side panel.
+- **Drawer**: A modal panel that slides in from an edge of the screen: navigation on small screens, filters, or details and edits without leaving the page. Also called: sheet, bottom sheet, tray, flyout, side panel.
 - **HoverCard**: A preview of what a link points to: a person, a page, a repository. Also called: preview card, link preview.
 - **KeyboardShortcuts**: Keyboard shortcuts for an app, in one place: `useShortcut` sets one up where it's used, and `<KeyboardShortcuts>` is the help dialog that lists them all, opened with <kbd>?</kbd>. Also called: shortcut help, hotkeys dialog, cheat sheet.
 - **Menu**: A list of actions behind a button: a row's "More" menu, an "Actions" dropdown, a user menu. Also called: dropdown menu, action menu, overflow menu.

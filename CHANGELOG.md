@@ -4,6 +4,77 @@ Every change to Serupa (called the Diki Design System up to 4.8.1), newest first
 
 ## [Unreleased]
 
+## [21.4.0] - 2027-01-02
+
+### Added
+
+- Design feedback, round 7: two new options.
+  - **`clearable`** (off by default) on Input, NumberInput, Select, CascadeSelect, PhoneInput, DatePicker, DateRangePicker, TimePicker, PeriodPicker and DateField, as Combobox and TimeZonePicker have: a × that empties the field once it has a value, named after the field ("Clear Due date"), and puts focus back in it. Not while the field is disabled or read-only. Select and PeriodPicker give `""`, CascadeSelect `[]`, the others what they give when they're emptied by hand.
+  - **NumberInput:** `steppers="split"` puts − at the start and + at the end, with the number centered between them, for a quantity.
+  - **PeriodPicker (beta):** `onValueChange`'s `range` can be `null`, when a `clearable` one is cleared.
+  - **DateField (beta):** `onValueChange`'s `reason` can be `"clear"`.
+- Two more blocks can say why a button is off, as Button's guide asks:
+  - **AIChat:** while a reply streams, Copy and Regenerate stay reachable by keyboard and say "The reply is still being written". The text comes from a new `labels.writing`. Before, the Tab key skipped them.
+  - **PageHeader:** an action takes a new `disabledReason`, which goes with `disabled`. The button stays reachable and says why. On a phone, the same action in the More actions menu stays off.
+- Fixes from Gemini's second round of 31 December audits, bug hunts and site reviews.
+  - **New: `minorDigits(currency)`**, exported beside NumberInput: how many minor units a currency has (2 for USD, 0 for JPY, 3 for KWD), from ISO 4217, for amounts stored in cents. Checkout uses it, so `npx serupa-add Checkout` and `npx serupa-add Landing` now give you both patterns: they were listed as ready but left out.
+  - **The commands say what went wrong in a sentence.** All eight `serupa-` commands now stop with a sentence instead of a stack trace when a folder is where a file goes, a file is where a folder goes, or a write isn't allowed. `serupa-create` stops when `--brand`, `--serupa` or `--template` has no value, and when the folder is a file. `serupa-docs search --bg-sunken` finds the token (and so does `search -- --bg-sunken`), `search ""` is a usage error, and a word after a topic says a topic has no sections. `serupa-usage` no longer loses an import whose list has a comment with an apostrophe, counts a tag in a comment or a string, or counts a file named twice. `serupa-migrate` reads a file named twice once and refuses `--from 12abc`. `serupa-purge -o ""` says it needs a file name.
+  - **Keys:** CascadeSelect's typeahead counts from the focused option when nothing is chosen. CascadeSelect, Carousel's dots, PhoneInput's country list, CommandPalette's options, FilterBar's text filter and ImageCropper leave a key alone when a listener before them prevented it, or when Alt, Ctrl or ⌘ is held.
+  - **Names:** an `aria-label` of only spaces names nothing, so the usual name stands: CascadeSelect's popup, a linked Card, FilterBar, ImageCropper. A Card title or Meter label of spaces is none. CommandPalette gives no "Command palette" beside your `aria-labelledby`. ImageCropper takes `aria-disabled="true"` as disabled. DescriptionList falls back to `inline` for a layout it doesn't have.
+  - **Long words at 320px and 200% zoom:** a Meter value, a Menubar name, a FilterBar action, an EmptyState suggestion and a CommandPalette shortcut wrap or go under rather than make the page scroll sideways. EmptyState's side padding stops at 8% of the screen.
+  - **Combobox** calls off a `loadOptions` request when the Dialog or Drawer it's in closes. **TableOfContents** draws nothing for `items={[]}`.
+  - **Faster:** `formatDuration` and Duration make each formatter once per locale; Avatar's initials read each word once.
+  - **Patterns:** Agenda (the saved count, a track that's gone, focus after removing one, long words), Appointment ("Book a dental checkup"), ApiKeys (no Create key while loading), Approvals and Billing (focus after declining, undoing and canceling; 0 of 0 isn't almost full), Booking, Checkout (an empty promo code), ConsentBanner (one answer per press; another `saveKey`), ContactForm and GiftCard (a gone field's error, the copy that was sent, emoji counted as characters), CourseOverview (no lessons, modules that arrive later), Article, ActivityLog (Load more doesn't search again), AcceptInvite at 200% zoom. Every pattern's email check refuses an empty part of the domain (`ana@.example.com`).
+  - **Docs:** search finds "mega menu", "bottom sheet" and the language names; a few links and words fixed.
+- Radio, Checkbox, RadioGroup, CheckboxGroup: `labelPlacement="start"` puts the radio or box at the end of the row or card, as Switch's does. Radio, Checkbox: `icon` draws an icon or logo before the label in a column of its own, so the label and description share one edge. Radio and Checkbox cards: the description is a text size smaller than the title.
+- Four numbers now use the locale's own digits, like the rest of their page. Before, they were always written in Latin digits, for example in Arabic, where the page around them read ٣:
+  - **Pricing:** the yearly saving ("save ١٧%"). The `yearly` label gets the formatted saving as a third argument.
+  - **CommentThread:** the reply box's "Up to … characters". The `replyHint` label gets the formatted limit as a second argument.
+  - **Leaderboard:** each player's place ("١st").
+  - **SavedItems:** "Only … left". `savedChange` still returns what it did before.
+- Design feedback, round 6: smoother dragging, sliding, and Stepper's bars.
+  - **SortableList:** the row being dragged keeps up with the finger, by its handle or by the row (`dragFrom="item"`): it moves with the pointer itself, and the list is drawn again only when its place changes. Let go, it glides into its slot.
+  - **Kanban:** cards glide. The others make room with a glide, a card let go of glides into its slot, and one sent to another column by keyboard or from "Move to…" glides there above the board. With reduced motion they move at once.
+  - **Rating:** slide a finger, or the mouse held down, across the stars to pick a rating; letting go picks it, once.
+  - **StatusTracker:** slide a finger along the strip to go through its days. A strip that scrolls sideways keeps its swipe: hold still for a moment first.
+  - **Stepper:** `variant="bar"` draws a thin bar over each title in place of the circles and lines, and `status: 'loading'` on a step shows a spinner and is read out ("Check, Loading…", `labels.loading`). New tokens: `--stepper-bar-height`, `--stepper-bar-spacing`, `--stepper-mark`, `--stepper-mark-error` and `--stepper-mark-warning`.
+- Design feedback, round 7: looks.
+  - **Menu:** the check of a `MenuCheckboxItem` or `MenuRadioItem` is at the end of the row in the brand color, as Select's and Combobox's are, and labels no longer leave room for it at the start. New token: `--menu-check`.
+  - **PhoneInput:** the country list's search field has a "Search" placeholder (`labels.search`), the line under it runs from edge to edge, and the chosen country's check is in the brand color (`--phone-input-check`).
+  - **CommandPalette:** the line under the search field runs to the dialog's edges.
+  - **PhoneInput, Combobox, MentionInput and CommandPalette:** the muted text in a row (a calling code, a description) keeps its color when the row is highlighted.
+  - **PinInput:** the caret line blinks on and off as the browser's own caret does, in the brand color, instead of fading. New token: `--pin-input-caret`.
+  - **Stepper:** the number, title and description of a step not reached yet are `fg-tertiary`, a step fainter. New token: `--stepper-text-upcoming`. For 4.5:1 text, set it and `--stepper-indicator-text` to `var(--fg-secondary)`.
+  - **TableOfContents:** the current section's part of the line is 2px wide.
+  - **ToggleButton and ToggleGroup:** a toggle that's on looks the same under the pointer, so one just clicked no longer looks held down.
+
+### Fixed
+
+- Fixes from Gemini's three audits, bug hunt and site review of 1 January.
+  - **DataImport:** a different file chosen after Back starts with "Skip rows with problems" off again, and a file removed while it's read no longer moves on to Match columns. A file that can't be read says so in the error summary, rather than failing where no one sees it. The "Couldn’t import" alert goes when you go Back or choose another file. A column with no heading is named "Column 2" in a problem, not “”.
+  - **Loader and Skeleton name themselves the same way:** the `aria-label` you pass wins over `label` on both, as it did on Skeleton. If you gave Loader both, it now reads your `aria-label`. A decorative Loader (`label=""`) keeps no `aria-label`, and an `aria-labelledby` of only spaces no longer leaves either nameless.
+  - **A label of only spaces counts as none:** Sidebar, SignaturePad, Slider, SortableList, Splitter, Switch, Quote and SaveStatus fall back to their own name, or the Field's, as they do for an empty one.
+  - **DetailPage:** a new `project` starts with nothing hidden, not deleted and the delete dialog closed. A delete that fails after you closed the dialog no longer shows its error when you open it again.
+  - **Highlight:** か doesn't match inside が, ガ or ｶﾞ, and half a flag emoji marks nothing. ß is still found by "ss".
+  - **Link:** an external link with `target=""` opens in this tab, so it no longer shows the new-tab icon. A `rel` you pass isn't doubled. A flag, a skin tone or a family emoji at the end stays whole beside the icon.
+  - **Kbd:** ß shows as SS in a word key, not squeezed into a one-letter square.
+  - **Image:** a viewable image that fails to load reports it once, and an open viewer shows a new `fullSrc` that loads after one that failed.
+  - **Slider:** a mark label with one word wider than the slider breaks inside the word, so it stays inside the slider at 320px, a single mark label too.
+  - **ShowMore:** after "Show less", the text is focusable only while it holds focus.
+  - **Narrow screens:** LeaveRequest wraps a long holiday name at 320px, and Integrations' connected card wraps its badge in a 280px column.
+  - **Faster re-renders:** EventRegistration, Invoice and LeaveRequest make each date formatter once.
+  - **Docs:** ShowMore's Do and Don't examples fit on a phone, and component guides link the first mention of another component.
+- Fixes from Gemini's overnight audits, bug hunt and site reviews of 31 December and 1 January.
+  - **Loading says it's busy:** 28 patterns now put `aria-busy` on their main while `loading`, as the other patterns do, and Dashboard stops saying busy once `loadFailed` is set. A new check runs every pattern's Loading and LoadFailed stories, so a new pattern that leaves it out fails. `onRetry` takes a function that returns a promise in the 13 patterns that typed it narrower.
+  - **Nothing said after it's gone:** LoadMore says "More loaded", and ExpenseReport "Draft saved", only while they're still on the page.
+  - **Zero isn't full:** Dashboard's goal of 0 says "0 of 0 done", not "0 of 100", and storage at 0 of 0 isn't "almost full". DataExport's parts that arrive as loading ends start chosen.
+  - **Names:** Divider adds no `aria-label` beside your `aria-labelledby`, and a label of only spaces is no label. A closed Popover with a title no longer points `aria-labelledby` at a title that isn't there.
+  - **Long words at 320px:** AccountSecurity's delete row at 200% zoom, an Agenda session title, an Article author and a CourseOverview teacher wrap rather than make the page scroll sideways.
+  - **Faster:** Appointment and Booking make each date and list formatter once per locale; CourseOverview counts done lessons by lookup.
+  - **Docs:** about 60 links to the components and patterns the guides name; File browser points at List's `ListVirtualItems`; Prose's example imports `bundle.css`; Error pages says `npx serupa-add ErrorPages`; a few words fixed.
+- Button: `variant="link"` shows its underline on hover and while held only, as before 21.3.0. The underline stays Link's: 1px, 2px under the text, in the text's full color. EmptyState's suggestions stand in a sentence, so they keep theirs at rest.
+- SegmentedControl: in Firefox, a new choice made while the indicator is still sliding carries on from where the indicator is drawn. Before, its width jumped first.
+
 ## [21.3.0] - 2026-12-31
 
 ### Added
@@ -4342,7 +4413,8 @@ These still work and will be removed in 2.0.0:
 - `<Button variant="destructive">`: use `<Button destructive>`.
 - `<Button size="icon">`: use `<Button icon="…" aria-label="…">`.
 
-[Unreleased]: https://github.com/dsgn-space/serupa-ds/compare/v21.3.0...HEAD
+[Unreleased]: https://github.com/dsgn-space/serupa-ds/compare/v21.4.0...HEAD
+[21.4.0]: https://github.com/dsgn-space/serupa-ds/compare/v21.3.0...v21.4.0
 [21.3.0]: https://github.com/dsgn-space/serupa-ds/compare/v21.2.3...v21.3.0
 [21.2.3]: https://github.com/dsgn-space/serupa-ds/compare/v21.2.2...v21.2.3
 [21.2.2]: https://github.com/dsgn-space/serupa-ds/compare/v21.2.1...v21.2.2
