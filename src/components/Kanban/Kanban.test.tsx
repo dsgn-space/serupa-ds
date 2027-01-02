@@ -609,10 +609,18 @@ describe('Kanban: the columns change while a card is held (bug hunt r3)', () => 
 describe('Kanban: cards glide', () => {
   const li = (key: string) => document.querySelector<HTMLElement>(`li[data-key="${key}"]`)!;
   const place = (key: string) => { const b = li(key).getBoundingClientRect(); return [Math.round(b.left), Math.round(b.top)]; };
-  // Where a card shows as its move starts, taken as the transition starts: a busy machine draws the next frame late.
+  // Where a card shows as its move starts: the transition is set back to its start to be measured. WebKit says it has
+  // started a frame or two on, with the card already that far along.
   const starts = (prop: 'translate' | 'transform') => {
     const seen: Record<string, number[]> = {};
-    const run = (e: TransitionEvent) => { const key = (e.target as HTMLElement).dataset.key; if (key && e.propertyName === prop) seen[key] ??= place(key); };
+    const run = (e: TransitionEvent) => {
+      const el = e.target as HTMLElement, key = el.dataset.key;
+      if (!key || e.propertyName !== prop || seen[key]) return;
+      const t = el.getAnimations().find((a): a is CSSTransition => a instanceof CSSTransition && a.transitionProperty === prop), now = t?.currentTime;
+      if (t) t.currentTime = 0;
+      seen[key] = place(key);
+      if (t) t.currentTime = now ?? null;
+    };
     document.addEventListener('transitionrun', run, true);
     return { seen, stop: () => document.removeEventListener('transitionrun', run, true) };
   };
