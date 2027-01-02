@@ -153,7 +153,10 @@ export function SendMoney({ defaultTo = '', defaultAmount, account = { currency:
             </>
           ) : view === 1 && who ? (
             <form onSubmit={review} noValidate className="flex flex-col gap-6">
-              {title(`Send money to ${who.name}`)}
+              <div className="flex flex-col gap-2">
+                {title(`Send money to ${who.name}`)}
+                <p className="m-0 text-sm text-fg-secondary">Fields marked * are required.</p>
+              </div>
               <Field label="You send" id="send-amount" hint={`${money(account.balance)} available`} error={problem} required>
                 <NumberInput variant="display" currency={account.currency} min={0} value={amount} placeholder={money(0)}
                   onValueChange={(v) => { setAmount(v); setProblem(undefined); }} />
