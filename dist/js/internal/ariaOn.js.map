@@ -1,0 +1,7 @@
+{
+  "version": 3,
+  "sources": ["../../../src/internal/ariaOn.ts"],
+  "sourcesContent": ["/** Whether an ARIA state prop a caller passed (aria-disabled, aria-readonly) is on: true or \"true\". */\nexport const ariaOn = (v: unknown): boolean => v === true || v === 'true';\n/** A name a caller passed (aria-label, a title), or undefined when it's missing or only spaces, which name nothing. */\nexport const ariaName = (v: unknown): string | undefined => (typeof v === 'string' && v.trim() ? v : undefined);\n\n/** Loader's and Skeleton's name, by one rule: an aria-label you pass, else `label` (\"\" or spaces make it decorative),\n *  else the fallback, or none beside an aria-labelledby. `by` says whether an aria-labelledby names it; one of only\n *  spaces names nothing. */\nexport function loadingName(ariaLabel: unknown, label: string | null | undefined, labelledBy: unknown, fallback: string): { label: string; by: boolean } {\n  const by = ariaName(labelledBy) != null;\n  const own = ariaName(ariaLabel);\n  return { by, label: own != null ? own.trim() : label == null ? (by ? '' : fallback) : label.trim() };\n}\n"],
+  "mappings": ";AACO,IAAM,SAAS,CAAC,MAAwB,MAAM,QAAQ,MAAM;AAE5D,IAAM,WAAW,CAAC,MAAoC,OAAO,MAAM,YAAY,EAAE,KAAK,IAAI,IAAI;AAK9F,SAAS,YAAY,WAAoB,OAAkC,YAAqB,UAAkD;AACvJ,QAAM,KAAK,SAAS,UAAU,KAAK;AACnC,QAAM,MAAM,SAAS,SAAS;AAC9B,SAAO,EAAE,IAAI,OAAO,OAAO,OAAO,IAAI,KAAK,IAAI,SAAS,OAAQ,KAAK,KAAK,WAAY,MAAM,KAAK,EAAE;AACrG;",
+  "names": []
+}
