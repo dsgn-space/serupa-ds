@@ -51,14 +51,18 @@
 .srp-list__leading--icon { color: var(--list-description-color, var(--fg-secondary)); }
 .srp-list__leading--icon .srp-icon { font-size: var(--spacing-5); }
 .srp-list__text { display: flex; flex-direction: column; min-width: var(--spacing-0); }
+.srp-list__text:has(+ .srp-list__detail) { flex: auto; flex-basis: var(--spacing-24); flex-shrink: 0; }   /* a value gives way before the title's words break */
 .srp-list__title { color: var(--list-title-color, var(--fg)); font-size: var(--list-title-size, var(--text-sm)); line-height: var(--text-sm--line-height); font-weight: var(--list-title-weight, var(--font-medium)); overflow-wrap: anywhere; }
 .srp-list__description { color: var(--list-description-color, var(--fg-secondary)); font-size: var(--list-description-size, var(--text-sm)); line-height: var(--text-sm--line-height); overflow-wrap: anywhere; }
 .srp-list__detail { --srp-list-detail-most: calc(var(--sizing-full) / 2); max-width: var(--srp-list-detail-most); margin-inline-start: auto; color: var(--list-description-color, var(--fg-secondary)); font-size: var(--list-description-size, var(--text-sm)); line-height: var(--text-sm--line-height); font-variant-numeric: tabular-nums; text-align: end; overflow-wrap: break-word; }
 .srp-list__indicator { flex: none; margin-inline-start: auto; color: var(--list-mark-color, var(--fg-tertiary)); font-size: var(--spacing-5); }
 .srp-list__detail + .srp-list__indicator { margin-inline-start: calc(var(--spacing-0) - var(--spacing-1)); }   /* the mark belongs to the value */
 .srp-list__trailing { display: inline-flex; align-items: center; gap: var(--spacing-2); flex-shrink: 0; margin-inline-start: auto; color: var(--list-description-color, var(--fg-secondary)); font-size: var(--text-sm); }
-/* A field at the row's end keeps the same air above and below it as text does. */
-.srp-list__trailing:has([data-component='input'], [data-component='select'], [data-component='number-input'], [data-component='combobox']) { padding-block: var(--list-padding-y, var(--space-row)); }
+/* A field at the row's end keeps the same air above and below it as text does, and moves under the text where the two
+   don't fit side by side. */
+.srp-list__item:has(> .srp-list__trailing :is([data-component='input'], [data-component='select'], [data-component='number-input'], [data-component='combobox'])) { flex-wrap: wrap; gap: var(--spacing-2) var(--spacing-0); padding-block: var(--list-padding-y, var(--space-row)); }
+.srp-list__item:has(> .srp-list__trailing :is([data-component='input'], [data-component='select'], [data-component='number-input'], [data-component='combobox'])) .srp-list__main { flex-basis: var(--spacing-32); padding-block: var(--spacing-0); }
+.srp-list__trailing:has([data-component='input'], [data-component='select'], [data-component='number-input'], [data-component='combobox']) { margin-inline-start: var(--spacing-0); padding-inline-start: var(--srp-list-px); }
 /* With selectionMode: a checkbox cell at the row's start, the row focusable (one Tab stop), and a row with no link
    or button shades on hover and picks on a press. The checkbox paints above a link row's hit area. */
 .srp-list__select { position: relative; z-index: var(--z-10); display: inline-flex; flex-shrink: 0; padding-inline-start: var(--srp-list-px); }

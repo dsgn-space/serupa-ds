@@ -6,6 +6,7 @@ import { THEMES, color, contrast, css, press, withMoreContrast, disabledLook, pl
 import { Avatar } from '../Avatar/Avatar';
 import { Badge } from '../Badge/Badge';
 import { Card as SurfaceCard } from '../Card/Card';
+import { Input } from '../Input/Input';
 import { IconButton } from '../IconButton/IconButton';
 import { page } from 'vitest/browser';
 import { SerupaProvider } from '../../internal/provider';
@@ -86,6 +87,21 @@ describe('List', () => {
     };
     expect(getComputedStyle(rows[0]!.querySelector(':scope > :first-child > span:last-child')!, '::before').content).toBe('none');
     for (const li of rows.slice(1)) { const x = rule(li); expect([x.line, x.end, x.start]).toEqual([true, 12, x.text]); }
+  });
+
+  test('on a narrow phone a field moves under its label, and a label beside a value keeps its words whole', async () => {
+    const lines = (text: string) => { const r = document.createRange(); r.selectNodeContents(page.getByText(text, { exact: true }).element()); return new Set([...r.getClientRects()].map((x) => Math.round(x.top))).size; };
+    const top = (e: Element) => e.getBoundingClientRect().top;
+    const rows = (width: string) => <div style={{ width }}><List variant="card" divided="inset" aria-label="Settings">
+      <ListItem title="Nickname" trailing={<div style={{ width: '176px' }}><Input aria-label="Nickname" /></div>} />
+      <ListItem leading="dark_mode" title="Appearance" detail="Same as device" indicator="choose" onClick={() => {}} />
+    </List></div>;
+    const view = await render(rows('238px'));
+    expect([lines('Nickname'), lines('Appearance')]).toEqual([1, 1]);
+    const label = page.getByText('Nickname', { exact: true }).element(), field = page.getByRole('textbox', { name: 'Nickname' }).element();
+    expect(top(field)).toBeGreaterThanOrEqual(label.getBoundingClientRect().bottom);
+    await view.rerender(rows('480px'));
+    expect(top(field)).toBeLessThan(label.getBoundingClientRect().bottom);   // side by side where there's room
   });
 
   test('an icon name as leading: a 20px muted icon', async () => {
