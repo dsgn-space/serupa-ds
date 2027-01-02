@@ -196,10 +196,10 @@ export function SupportTicket({ ticket = demo, onReply, onSolve, onReopen, onlin
             ) : (
               <form onSubmit={send} noValidate aria-labelledby="reply-heading" className="flex flex-col gap-5 border-t border-separator pt-8">
                 <h2 id="reply-heading" className="m-0 text-lg font-semibold">Reply</h2>
-                <Field label="Your reply" id="ticket-reply" hint="We reply within 1 working day." error={problem ?? undefined} required>
+                <Field label="Your reply" id="ticket-reply" hint="We reply within 1 working day." error={problem ?? undefined}>
                   <Textarea ref={reply} rows={5} maxLength={LIMIT} value={body} onChange={(e) => { setBody(e.target.value); setProblem(null); setFailed(false); }} />
                 </Field>
-                <Field label="Files" optional>
+                <Field label="Files">
                   <FileUpload id="ticket-files" multiple maxFiles={3} maxSize={10 * 1024 * 1024} accept="image/*,.pdf" hint="Photos or PDFs, up to 3, 10 MB each" files={files} onFilesChange={(f) => { setFiles(f); setProblem(null); }} />
                 </Field>
                 {failed ? <Alert tone="danger">Couldn’t send your reply. Try again; your words and files are still here.</Alert> : null}

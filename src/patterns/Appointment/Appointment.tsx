@@ -264,6 +264,7 @@ export function Appointment({ service = demoService, slots = demoSlots, today = 
                     {pickProblem ? <Alert tone="danger">{pickProblem}</Alert> : null}
                     <section aria-labelledby="you" className="flex flex-col gap-4">
                       <h2 id="you" className={h2}>Your details</h2>
+                      <p className="m-0 text-sm text-fg-secondary">Fields marked * are required.</p>
                       <div className="grid gap-4 sm:grid-cols-2">
                       <Field label="Name" id="appointment-name" error={problems.name} required>
                         <Input autoComplete="name" value={details.name} onChange={(e) => edit({ name: e.target.value })} />
