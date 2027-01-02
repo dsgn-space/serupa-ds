@@ -210,10 +210,10 @@ export function MultiStepForm({ initial, start = 0, failed: startFailed, sent: s
                   {summary(0)}
                   {text(0, 'business', 'Business name', 'organization', {}, 'As it’s registered, or your own name for a sole trader.')}
                   <Field label="Type of business" group required error={fieldError(0, 'apply-type-sole')}>
-                    <RadioGroup name="type" variant="card" value={a.type} onValueChange={(v) => set('type')(v)} invalid={!!fieldError(0, 'apply-type-sole')}>
-                      <Radio id="apply-type-sole" value="sole" description="One person runs it and is the business.">{TYPES.sole}</Radio>
-                      <Radio value="company" description="Registered with its own registration number.">{TYPES.company}</Radio>
-                      <Radio value="partnership" description="Two or more people run it together.">{TYPES.partnership}</Radio>
+                    <RadioGroup name="type" variant="card" labelPlacement="start" value={a.type} onValueChange={(v) => set('type')(v)} invalid={!!fieldError(0, 'apply-type-sole')}>
+                      <Radio id="apply-type-sole" value="sole" icon="person" description="One person runs it and is the business.">{TYPES.sole}</Radio>
+                      <Radio value="company" icon="apartment" description="Registered with its own registration number.">{TYPES.company}</Radio>
+                      <Radio value="partnership" icon="group" description="Two or more people run it together.">{TYPES.partnership}</Radio>
                     </RadioGroup>
                   </Field>
                   {a.type === 'company' ? text(0, 'registration', 'Company registration number', 'off', { spellCheck: false, autoCapitalize: 'characters', className: 'max-w-64' }, 'On the certificate of registration, like 8120001234567.') : null}
@@ -264,7 +264,7 @@ export function MultiStepForm({ initial, start = 0, failed: startFailed, sent: s
                     <Select id={id('currency')} name="currency" value={a.currency} onChange={(e) => set('currency')(e.target.value)} options={CURRENCIES} />
                   </Field>
                   <Field label="About how many payments will the business make?" group required error={fieldError(2, 'apply-payments-few')}>
-                    <RadioGroup name="payments" variant="card" value={a.payments} onValueChange={(v) => set('payments')(v)} invalid={!!fieldError(2, 'apply-payments-few')}>
+                    <RadioGroup name="payments" variant="card" labelPlacement="start" value={a.payments} onValueChange={(v) => set('payments')(v)} invalid={!!fieldError(2, 'apply-payments-few')}>
                       <Radio id="apply-payments-few" value="few">{PAYMENTS.few}</Radio>
                       <Radio value="some">{PAYMENTS.some}</Radio>
                       <Radio value="many">{PAYMENTS.many}</Radio>

@@ -339,7 +339,7 @@ export function Checkout({
                   <div className="flex flex-col gap-4 border-t border-separator pt-8">
                     <Heading level={3}>Delivery</Heading>
                     <Field label="Delivery speed" group>
-                      <RadioGroup name="delivery" variant="card" value={d.delivery} onValueChange={(v) => setD({ ...d, delivery: v })}>
+                      <RadioGroup name="delivery" variant="card" labelPlacement="start" value={d.delivery} onValueChange={(v) => setD({ ...d, delivery: v })}>
                         <Radio value="standard" description="3 to 5 working days">Standard: free</Radio>
                         <Radio value="express" description="Next working day, ordered before 2 pm">Express: {money(expressPrice)}</Radio>
                       </RadioGroup>

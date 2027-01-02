@@ -151,7 +151,7 @@ export function MethodList({ methods, value, onChange, error }: {
 }) {
   return (
     <Field label="How would you like to pay?" group required error={error}>
-      <RadioGroup id="checkout-method" name="method" variant="card" value={value} onValueChange={(v) => onChange(String(v))}>
+      <RadioGroup id="checkout-method" name="method" variant="card" labelPlacement="start" value={value} onValueChange={(v) => onChange(String(v))}>
         {methods.map((m) => (
           <Radio key={m.id} value={m.id} disabled={!!m.unavailable} description={m.unavailable ?? m.description}
             icon={m.logo ? <Mark>{m.logo}</Mark> : <span className={`${TILE} bg-bg-sunken`}><Icon icon={m.icon ?? ICONS[m.kind]} size="sm" /></span>}>
