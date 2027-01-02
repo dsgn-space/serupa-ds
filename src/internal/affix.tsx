@@ -20,12 +20,16 @@ export function pressFocuses(field: React.RefObject<HTMLInputElement | HTMLTextA
   };
 }
 
+/** A prefix that ends in a sign ("atlas.app/", "@", "$") reads as one piece with what's typed after it, so there's no
+    gap between them; one that ends in a letter or a digit ("Rp", "+62") keeps it. */
+const joins = (n: React.ReactNode) => typeof n === 'string' && /[^\p{L}\p{N}\s]$/u.test(n);
+
 /** Input's and NumberInput's prefix and suffix: text in the box ("https://", "kg"), its id added to the field's
     aria-describedby so it's heard, and a press on it focuses the field as a press on the field would. */
 export function useAffixes(prefix: React.ReactNode, suffix: React.ReactNode, base: string, field: React.RefObject<HTMLInputElement | null>) {
   const ids = [has(prefix) ? base + '-prefix' : '', has(suffix) ? base + '-suffix' : ''].filter(Boolean).join(' ');
   const focus = (e: React.MouseEvent) => { e.preventDefault(); if (field.current && !field.current.disabled) field.current.focus(); };
   const part = (node: React.ReactNode, side: 'prefix' | 'suffix') => has(node)
-    ? <span className={'srp-input__affix srp-input__affix--' + side} id={base + '-' + side} key={side} onMouseDown={focus}>{node}</span> : null;
+    ? <span className={'srp-input__affix srp-input__affix--' + side + (side === 'prefix' && joins(node) ? ' srp-input__affix--joined' : '')} id={base + '-' + side} key={side} onMouseDown={focus}>{node}</span> : null;
   return { ids, prefix: part(prefix, 'prefix'), suffix: part(suffix, 'suffix') };
 }

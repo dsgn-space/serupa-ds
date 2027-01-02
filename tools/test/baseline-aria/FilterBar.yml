@@ -17,7 +17,7 @@
       - button "Brand is Aldo"
       - 'button "Remove filter: Brand"'
     - listitem:
-      - button "Price is $60 – $180"
+      - button "Price is $190 – $560"
       - 'button "Remove filter: Price"'
     - listitem:
       - button "Add filter" [disabled]

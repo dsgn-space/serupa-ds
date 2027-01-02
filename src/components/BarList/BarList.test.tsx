@@ -59,7 +59,7 @@ describe('BarList', () => {
     await show();
     for (const th of THEMES) {
       document.documentElement.setAttribute('data-theme', th);
-      expect(contrast(css(el('x').querySelector('.srp-bar-list__label')).color, fillOf(bars()[0]!)), th).toBeGreaterThanOrEqual(4.5);
+      expect(contrast(css(page.getByText('/pricing').element()).color, fillOf(bars()[0]!)), th).toBeGreaterThanOrEqual(4.5);
     }
   });
 });

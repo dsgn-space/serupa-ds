@@ -14,7 +14,7 @@
       },
       "bar-pressed": {
         "$type": "color",
-        "$value": "{color.accent-subtle}",
+        "$value": "{color.fill}",
         "$description": "Laid over a linked row's bar while it's pressed.",
         "$extensions": {
           "com.serupa": {

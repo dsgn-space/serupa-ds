@@ -13,6 +13,7 @@
 /* A ListSection: a muted header, then its rows; in a card List the header sits above the section's own frame. */
 .srp-list__section + .srp-list__section { margin-block-start: var(--list-section-gap, var(--spacing-6)); }
 .srp-list__header { display: flex; align-items: baseline; justify-content: space-between; gap: var(--spacing-4); padding-block-end: var(--spacing-2); padding-inline: var(--srp-list-px); color: var(--list-header-color, var(--fg-secondary)); font-size: var(--text-sm); line-height: var(--text-sm--line-height); }
+.srp-list--card > .srp-list__section > .srp-list__header { padding-inline: var(--spacing-0); }   /* on one line with the card's own edge */
 .srp-list__heading { margin: var(--spacing-0); font: inherit; font-weight: var(--font-medium); overflow-wrap: anywhere; }
 .srp-list__total { flex: none; font-variant-numeric: tabular-nums; }
 .srp-list__rows { margin: var(--spacing-0); padding: var(--spacing-0); list-style: none; }

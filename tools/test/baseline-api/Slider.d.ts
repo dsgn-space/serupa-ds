@@ -23,6 +23,7 @@ interface SliderProps<V extends SliderValue = SliderValue> extends Omit<React.HT
     size?: "lg" | "md" | "sm" | undefined;
     disabled?: boolean | undefined;
     formatValue?: ((value: number) => string) | undefined;
+    formatOptions?: Intl.NumberFormatOptions | undefined;
     thumbLabels?: [
         string,
         string

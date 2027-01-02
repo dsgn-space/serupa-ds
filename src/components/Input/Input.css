@@ -41,6 +41,8 @@
    the box (GR23: in a 156px grid column, or with a wider font before Inter loads). The field shrinks first: it grows
    from 0. */
 .srp-input__affix { min-width: var(--spacing-0); overflow: hidden; text-overflow: ellipsis; color: var(--input-affix, var(--fg-secondary)); white-space: nowrap; -webkit-user-select: none; user-select: none; cursor: text; }
+/* "atlas.app/" and what's typed after it are one address, so they touch. */
+.srp-input__affix--joined { margin-inline-end: calc(var(--spacing-0) - var(--input-gap, var(--spacing-2))); }
 .srp-input__icon { display: inline-flex; flex-shrink: 0; color: var(--input-icon-color, var(--fg-tertiary)); pointer-events: none; }
 .srp-input__icon .srp-icon { font-size: var(--srp-input-icon); }
 /* The count sits at the end of the field, in text-xs with tabular digits, like Textarea's; text-colored at maxLength. */

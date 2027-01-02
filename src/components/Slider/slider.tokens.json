@@ -350,16 +350,6 @@
           }
         }
       },
-      "histogram-thumb": {
-        "$type": "dimension",
-        "$value": "{spacing.spacing-7}",
-        "$description": "histogram: the thumbs (28px).",
-        "$extensions": {
-          "com.serupa": {
-            "cssVar": "--slider-histogram-thumb"
-          }
-        }
-      },
       "end-width": {
         "$type": "dimension",
         "$value": "{spacing.spacing-28}",

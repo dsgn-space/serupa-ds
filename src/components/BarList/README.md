@@ -80,7 +80,7 @@ Each is an optional override: set it on the page, a container or one BarList. Th
 | Token | Default | Use |
 | --- | --- | --- |
 | `--bar-list-bar` | `accent-subtle` | The bars: the brand's tint, laid on twice. Pale, so the label reads on them. |
-| `--bar-list-bar-pressed` | `accent-subtle` | Laid over a linked row's bar while it's pressed. |
+| `--bar-list-bar-pressed` | `fill` | Laid over a linked row's bar while it's pressed. |
 | `--bar-list-text` | `fg` | The labels and numbers (4.5:1 on a bar). |
 | `--bar-list-head-text` | `fg-secondary` | The two headings and the icons. |
 | `--bar-list-focus-ring` | `fg-accent` | The ring around a focused link. |

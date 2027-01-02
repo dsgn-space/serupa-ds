@@ -17,7 +17,7 @@
 .srp-bar-list__value { flex: none; padding-inline: var(--spacing-2); font-weight: var(--font-medium); font-variant-numeric: tabular-nums; }
 a.srp-bar-list__main { cursor: var(--cursor-interactive); }
 @media (hover: hover) { a.srp-bar-list__main:hover .srp-bar-list__label { text-decoration: underline; } }
-a.srp-bar-list__main:active .srp-bar-list__bar { box-shadow: inset 0 0 0 var(--spacing-20) var(--bar-list-bar-pressed, var(--accent-subtle)); }
+a.srp-bar-list__main:active .srp-bar-list__bar { box-shadow: inset 0 0 0 var(--spacing-20) var(--bar-list-bar-pressed, var(--fill)); }
 .srp-bar-list__main:focus-visible { outline: var(--focus-ring-width) solid var(--bar-list-focus-ring, var(--srp-focus-ring, var(--fg-accent))); outline-offset: var(--focus-ring-offset); }
 @media (pointer: coarse) { a.srp-bar-list__main { min-block-size: var(--spacing-11); } }
 @media (forced-colors: active) { .srp-bar-list__bar { border: var(--border-width-1) solid GrayText; } }

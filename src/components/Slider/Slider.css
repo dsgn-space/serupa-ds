@@ -72,8 +72,8 @@
 .srp-slider--mark-labels.srp-slider--inputs-below { block-size: auto; padding-block-end: var(--spacing-0); }
 .srp-slider--mark-labels.srp-slider--inputs-below .srp-slider__track { margin-block-end: calc(var(--srp-slider-proud) + var(--srp-slider-labels)); }
 /* histogram: bars standing on the track, in room made above it. They span the thumbs' centers, so a bar is over its values.
-   The track is a hairline they stand on, and the thumbs are large, so they're easy to find in front of the bars. */
-.srp-slider--histogram { --srp-slider-track: var(--slider-histogram-track, var(--spacing-0\.5)); --srp-slider-thumb: var(--slider-histogram-thumb, var(--spacing-7)); --srp-slider-bars: var(--slider-bars-height, var(--spacing-12)); box-sizing: content-box; padding-block-start: calc(var(--srp-slider-bars) - var(--srp-slider-proud)); }
+   The track is a hairline they stand on. */
+.srp-slider--histogram { --srp-slider-track: var(--slider-histogram-track, var(--spacing-0\.5)); --srp-slider-bars: var(--slider-bars-height, var(--spacing-12)); box-sizing: content-box; padding-block-start: calc(var(--srp-slider-bars) - var(--srp-slider-proud)); }
 .srp-slider__bars { position: absolute; inset-inline: var(--spacing-0); inset-block-end: var(--sizing-full); block-size: var(--srp-slider-bars); display: flex; align-items: flex-end; gap: var(--slider-bar-gap, var(--spacing-px)); pointer-events: none; }
 .srp-slider__bar { flex: auto; inline-size: var(--spacing-0); min-inline-size: var(--spacing-0); min-block-size: var(--spacing-0\.5); border-start-start-radius: var(--slider-bar-radius, var(--rounded-xs)); border-start-end-radius: var(--slider-bar-radius, var(--rounded-xs)); background: var(--slider-bar-off, var(--fill)); }
 .srp-slider__bar--in { background: var(--slider-fill, var(--accent)); }

@@ -51,6 +51,12 @@ describe('Input', () => {
     expect([wide, Math.round(button.width), label.scrollWidth > label.clientWidth]).toEqual([[], Math.round(document.getElementById('natural')!.getBoundingClientRect().width), false]);   // with flex-1, as the README says, the field takes what the button leaves
   });
 
+  test('a prefix that ends in a sign touches what is typed after it; one that ends in a letter keeps the gap', async () => {
+    await render(<><Input id="url" aria-label="URL" prefix="atlas.app/" /><Input id="rp" aria-label="Price" prefix="Rp" /></>);
+    const gap = (id: string) => Math.round(field(id).getBoundingClientRect().left - field(id).previousElementSibling!.getBoundingClientRect().right);
+    expect([gap('url'), gap('rp')]).toEqual([0, 8]);
+  });
+
   test('prefix and suffix: muted text in the box around the field, heard after the field\'s own description; a press on one focuses the field; NumberInput takes them too', async () => {
     await render(<><span id="site-hint">Your shop</span>
       <Input id="site" aria-label="Website" prefix="https://" suffix=".com" aria-describedby="site-hint" />

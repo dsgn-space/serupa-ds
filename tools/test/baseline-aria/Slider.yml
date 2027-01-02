@@ -17,10 +17,12 @@
 - group "Price per night":
   - text: Price per night
   - group:
-    - slider "Minimum": "60"
-    - slider "Maximum": "180"
-    - spinbutton "Minimum": "60"
-    - spinbutton "Maximum": "180"
+    - slider "Minimum": "190"
+    - slider "Maximum": "560"
+    - text: Minimum
+    - spinbutton "Minimum": $190
+    - text: Maximum
+    - spinbutton "Maximum": $560
 
 # Invalid
 - text: Volume

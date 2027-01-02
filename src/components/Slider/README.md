@@ -187,6 +187,5 @@ Each is an optional override: set it on the page, a container or one slider. The
 | `--slider-input-gap` | `spacing-3` | With inputs, between the track and each number field (12px). |
 | `--slider-bar-gap` | `spacing-px` | histogram: between two bars (1px). |
 | `--slider-histogram-track` | `spacing-0.5` | histogram: the line the bars stand on (2px). |
-| `--slider-histogram-thumb` | `spacing-7` | histogram: the thumbs (28px). |
 | `--slider-end-width` | `spacing-28` | inputs="below" on a range: each field's width (112px). It narrows when there's less room. |
 <!-- token-table:end -->

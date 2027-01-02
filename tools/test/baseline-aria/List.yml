@@ -168,6 +168,33 @@
     - link "Help center":
       - /url: "#help"
 
+# SettingsRows
+- list "Workspace settings":
+  - listitem:
+    - text: Workspace
+    - list "Workspace":
+      - listitem:
+        - text: Logo Square, at least 256 px
+        - img "Atlas Studio"
+      - listitem:
+        - text: Name
+        - textbox "Name": Atlas Studio
+      - listitem:
+        - text: URL atlas.app/
+        - textbox "URL": studio
+  - listitem:
+    - text: Time and region
+    - list "Time and region":
+      - listitem:
+        - text: First month of the year Groups reports by quarter and year
+        - combobox "First month of the year":
+          - option "January" [selected]
+          - option "April"
+      - listitem: Region Set when the workspace was created Singapore
+      - listitem:
+        - text: Open invites Members can invite other people
+        - switch "Open invites" [checked]
+
 # Virtual
 - list "Members":
   - listitem: Ada Lovelace 1 ada.lovelace.1@example.com Admin
