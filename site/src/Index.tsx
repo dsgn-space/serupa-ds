@@ -7,10 +7,13 @@ import { EmptyState } from '../../src/components/EmptyState/EmptyState';
 import { Heading } from '../../src/components/Heading/Heading';
 import { SearchInput } from '../../src/components/SearchInput/SearchInput';
 import { pageLanguage } from './language';
+import { Art } from './home/Art';
+import type { Drawing } from './home/drawings';
+import { Squares } from './home/Squares';
 import { COUNT, groupId, pagesOf, type NavSection, type Page } from './pages';
 import { Picture } from './Picture';
 import { Shell } from './Shell';
-import { englishProps, say } from './words';
+import { englishProps, say, siteLanguage } from './words';
 import { loadStories, StoryView, type StoryEntry } from './stories';
 
 const STATUS = { alpha: 'warning', beta: 'info', deprecated: 'danger' } as const;
@@ -86,10 +89,38 @@ function Preview({ file }: { file: string }) {
 // A pattern is a whole screen, as a laptop shows it. A block is a part of one, so it's drawn closer.
 const SCREEN = { pattern: { width: 1200, height: 750 }, block: { width: 880, height: 550 } };
 
+// A foundation or a guide is a page to read, so its card has one of the site's drawings, in two of the brand colors: the
+// field's and the drawing's.
+const DRAWN: Record<string, [art: Drawing | 'hello', field: string, brand: string]> = {
+  '/foundations/design-principles': ['balance', 'lime', 'blue'],
+  '/foundations/colors-and-themes': ['foundations', 'yellow', 'violet'],
+  '/foundations/typography': ['specimen', 'sky', 'blue'],
+  '/foundations/layout-and-shape': ['diceRound', 'violet', 'rose'],
+  '/foundations/motion': ['wave', 'rose', 'blue'],
+  '/foundations/icons-and-illustration': ['stampFill', 'emerald', 'sky'],
+  '/foundations/content-and-voice': ['hello', 'indigo', 'blue'],
+  '/foundations/accessibility': ['chartClear', 'orange', 'blue'],
+  '/foundations/tokens-and-classes': ['components', 'teal', 'blue'],
+  '/getting-started': ['parcel', 'sky', 'amber'],
+  '/guides/build-a-page': ['patterns', 'orange', 'blue'],
+  '/guides/forms': ['form', 'violet', 'blue'],
+  '/guides/customizing-components': ['diceDefault', 'emerald', 'rose'],
+  '/guides/localization': ['globe-en', 'rose', 'sky'],
+  '/changelog': ['releases', 'yellow', 'blue'],
+};
+
+function Drawn({ path }: { path: string }) {
+  const [art, field, brand] = DRAWN[path]!;
+  return <div className="site-card__preview site-card__preview--drawn" data-brand={field} aria-hidden="true" inert>
+    <Squares seed={Object.keys(DRAWN).indexOf(path)} /><Art name={art === 'hello' ? `hello-${siteLanguage()}` : art} brand={brand} />
+  </div>;
+}
+
 export function PageCard({ page, headingLevel = 3 }: { page: Page; headingLevel?: 2 | 3 }) {
   return <Card as="li" href={page.path} className="site-card" {...englishProps()}>
     {page.component && page.stories && <Preview file={page.stories} />}
     {page.part && page.example && <Picture story={`${page.id}--${page.example}`} {...SCREEN[page.section === 'Patterns' ? 'pattern' : 'block']} />}
+    {DRAWN[page.path] && <Drawn path={page.path} />}
     {/* The status sits beside the name, not in the header's action column, which would hold the summary to a
         narrower column for the card's whole height. */}
     <CardHeader headingLevel={headingLevel} description={page.summary || undefined}

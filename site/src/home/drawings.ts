@@ -63,6 +63,39 @@ const patterns = () => paint((box) => {
     block(box, 4, 12, 28, 49, 5, paper); box(7, 16, 21, 15, 2, (_a, b, x, y) => (b < 0.4 ? (chk(x, y) ? 'h' : 's') : b < 0.6 ? 'h' : 'l')); box(19, 18, 5, 5, 2.5, solid('w')); for (let i = 0; i < 8; i++) box(8 + i, 30 - i, 20 - i * 2, 1, 0, solid(i % 3 ? '#' : 'd')); box(7, 35, 16, 3, 1, solid('d')); box(7, 41, 21, 2, 1, solid('+')); box(7, 45, 17, 2, 1, solid('+')); box(7, 51, 21, 6, 2, lit);
   });
 
+// The guides and foundations
+// A capital and a small letter on their baseline, as a type specimen has them.
+const specimen = () => paint((box, set) => {
+  box(7, 6, 78, 56, 2, shadow); box(4, 3, 78, 56, 2, solid('d')); box(5, 4, 76, 54, 1, paper);
+  for (const y of [13, 27, 46]) for (let x = 9; x < 77; x++) if (x % 4 < 2) set(x, y, y === 46 ? '1' : '+');
+  const letter = (t: Tone, dx: number, dy: number) => {
+    const at = (p: Array<[number, number, number]>) => stroke(set, p.map(([x, y, r]) => [x + dx, y + dy, r]), t);
+    at([[14, 43, 2.4], [26, 16, 2.4], [38, 43, 2.4]]); at([[19, 35, 1.8], [33, 35, 1.8]]);
+    at([[50, 32, 2.2], [56, 29, 2.2], [63, 31, 2.4], [65, 36, 2.4], [65, 43, 2.4]]);
+    at([[64, 35, 1.6], [55, 35, 1.8], [50, 39, 2.2], [53, 43, 2.2], [59, 43, 2], [64, 39, 1.8]]);
+  };
+  letter('h', 2, 1); letter('d', 0, 0);
+}, 88, 66);
+// A form with its answers in, and the button that sends it.
+const form = () => paint((box, set) => {
+  block(box, 10, 2, 52, 58, 3, paper); box(11, 3, 50, 6, 2, lit);
+  const tick = (x: number, y: number) => { for (const [a, b] of [[0, 1], [1, 2], [2, 1], [3, 0], [4, -1]] as const) { set(x + a, y + b, '3'); set(x + a, y + b + 1, '3'); } };
+  for (const [y, w] of [[14, 20], [29, 13]] as const) { box(16, y, w - 3, 2, 0, solid('+')); box(16, y + 4, 40, 8, 1, solid('d')); box(17, y + 5, 38, 6, 0, solid('w')); box(19, y + 7, w, 2, 0, solid('d')); tick(48, y + 7); }
+  box(30, 46, 26, 10, 2, solid('d')); box(31, 47, 24, 8, 1, lit); box(37, 50, 12, 2, 0, solid('w'));
+}, 72, 66);
+// A parcel, taped up, with its label.
+const parcel = () => paint((box, set) => {
+  box(7, 20, 66, 44, 1, shadow); box(3, 16, 66, 44, 1, solid('d')); box(4, 17, 64, 42, 0, lit);
+  for (let y = 0; y < 13; y++) { const x = 3 + Math.round((12 - y) * 0.7), w = 66 - Math.round((12 - y) * 1.4); box(x, 4 + y, w, 1, 0, solid('d')); if (y && y < 12) box(x + 1, 4 + y, w - 2, 1, 0, solid(y < 3 ? 'h' : 'l')); }
+  box(30, 4, 12, 26, 0, solid('2')); box(30, 16, 12, 1, 0, solid('d')); for (let x = 30; x < 42; x += 2) set(x, 30, '2');
+  box(44, 40, 20, 14, 1, solid('d')); box(45, 41, 18, 12, 0, solid('w')); box(47, 43, 9, 2, 0, solid('d')); box(47, 47, 14, 1, 0, solid('+')); box(47, 50, 11, 1, 0, solid('+'));
+}, 76, 66);
+// A list of releases: a dot and a line for each.
+const releases = () => paint((box, set) => {
+  block(box, 8, 2, 54, 58, 3, paper); box(18, 10, 1, 42, 0, solid('+'));
+  ([[11, '1', 24], [24, '2', 17], [37, '3', 26], [50, '#', 14]] as const).forEach(([y, t, w]) => { disc(set, 18, y, 4, 'd'); disc(set, 18, y, 2.9, t); box(27, y - 3, w, 3, 0, solid('d')); box(27, y + 2, 27, 2, 0, solid('+')); });
+}, 70, 66);
+
 // What the chameleon says, in pixel letters (GNU Unifont, SIL Open Font License 1.1), in an outlined bubble.
 const HELLO: Record<string, string> = {
   en: '..................ddd.....ddd/dd...dd............dd......dd..............dd/dd...dd............dd......dd..............dd/dd...dd..ddddd.....dd......dd....ddddd.....dd/dd...dd.dd...dd....dd......dd...dd...dd....dd/ddddddd.dd...dd....dd......dd...dd...dd....dd/dd...dd.ddddddd....dd......dd...dd...dd....dd/dd...dd.dd.........dd......dd...dd...dd....dd/dd...dd.dd.........dd......dd...dd...dd/dd...dd.dd...dd....dd......dd...dd...dd....dd/dd...dd..ddddd...dddddd..dddddd..ddddd.....dd',
@@ -125,7 +158,7 @@ const globe = (map: string) => paint((box, set) => {
 
 // Each is painted the first time it is drawn.
 const PAINTERS = {
-  phone, button, toggle, calendar, rating, message, foundations, components, patterns,
+  phone, button, toggle, calendar, rating, message, foundations, components, patterns, specimen, form, parcel, releases,
   diceSharp: () => dice(0), diceDefault: () => dice(8), diceRound: () => dice(16),
   shelfRoomy: () => shelf(false), shelfFull: () => shelf(true),
   chartFaint: () => chart(false), chartClear: () => chart(true),

@@ -683,18 +683,25 @@ export function UpgradeGuide() {
   })}</>;
 }
 
-/** The releases, newest first: the latest few as they are, the rest folded by major version. The site has the
- *  current major alone; CHANGELOG.md, which ships in the package, has them all. */
-export function Releases({ open = 3 }: { /** How many are shown open. */ open?: number }) {
+// "2027-01-02" as "January 2, 2027", the same day wherever the page is read.
+const dayOf = (date: string) => new Intl.DateTimeFormat('en-US', { dateStyle: 'long', timeZone: 'UTC' }).format(new Date(date));
+
+/** The releases, newest first: the latest open, each earlier one of its major on a row of its own, and older majors a
+ *  row each. The site has the current major alone; CHANGELOG.md, which ships in the package, has them all. */
+export function Releases() {
   const changelog = useLoaded(loadChangelog);
   const slugify = useSlugify();
-  if (changelog === null) return null;
-  const all = changelog.split(/\n(?=## \[?\d)/).slice(1).map((r) => r.replace(/^## \[([^\]]+)\] - (\S+)/, '## $1 ($2)')), latest = all.slice(0, open);
-  const majorOf = (release: string) => /^## \[?(\d+)/.exec(release)![1];
-  const now = majorOf(all[0]), older = Map.groupBy(all.slice(open).filter((r) => !onSite || majorOf(r) === now), majorOf);
+  // A screen's room while it loads, so what follows doesn't jump down the page under the reader.
+  if (changelog === null) return <div style={{ minBlockSize: '100vh' }} />;
+  const all = changelog.split(/\n(?=## \[\d)/).slice(1).map((release) => {
+    const [, version, date] = /^## \[([^\]]+)\] - (\S+)/.exec(release)!;
+    return { version, major: version.split('.')[0], day: dayOf(date), notes: release.slice(release.indexOf('\n') + 1) };
+  });
+  const [latest, ...rest] = all, older = Map.groupBy(rest.filter((r) => r.major !== latest.major), (r) => r.major);
   return <>
-    {latest.map((r, i) => <DocMarkdown key={i} slugify={slugify}>{r}</DocMarkdown>)}
-    {[...older].map(([major, list]) => <Fold key={major} title={major === now ? `Earlier in version ${major}` : `Version ${major}`} slugify={slugify}><DocMarkdown slugify={slugify}>{demote(list.join('\n'))}</DocMarkdown></Fold>)}
+    <DocMarkdown slugify={slugify}>{`## ${latest.version}\n\n${latest.day}\n${latest.notes}`}</DocMarkdown>
+    {rest.filter((r) => r.major === latest.major).map((r) => <Fold key={r.version} title={`${r.version}, ${r.day}`} slugify={slugify}><DocMarkdown slugify={slugify}>{r.notes}</DocMarkdown></Fold>)}
+    {!onSite && [...older].map(([major, list]) => <Fold key={major} title={`Version ${major}`} slugify={slugify}><DocMarkdown slugify={slugify}>{demote(list.map((r) => `## ${r.version} (${r.day})\n${r.notes}`).join('\n'))}</DocMarkdown></Fold>)}
   </>;
 }
 type Criterion = { id: string; name: string; level: string; conformance: string; remarks: string };

@@ -4,22 +4,27 @@ import * as React from 'react';
 import { Button } from '../../src/components/Button/Button';
 import { Heading } from '../../src/components/Heading/Heading';
 import { Link } from '../../src/components/Link/Link';
+import { Hello } from './home/Scenes';
+import { Squares } from './home/Squares';
 import { languages } from './language';
 import { COUNT, pages } from './pages';
 import { Shell } from './Shell';
-import { BRANDS } from './theme';
+import { BRANDS, useTheme } from './theme';
 
 const count = (section: string) => pages.filter((p) => p.section === section && p.stories).length;
 const FACTS: Array<[number, string]> = [[COUNT, 'components'], [count('Patterns'), 'page patterns'], [count('Blocks'), 'blocks'], [BRANDS.length, 'brand colors'], [languages().length, 'languages']];
 
 export function About() {
   React.useEffect(() => { document.title = 'About · Serupa'; window.scrollTo(0, 0); }, []);
+  const { brand } = useTheme();
   return <Shell english>
     <article className="site-doc">
       <header className="site-title">
         <Heading level={1} className="site-h1">Hi, I’m Diki</Heading>
         <p className="site-p">I’m a senior product designer based in Indonesia. This is Serupa, a design system I make for my own projects.</p>
       </header>
+
+      <div className="site-hi" data-brand="rose" aria-hidden="true"><Squares seed={4} /><Hello language="id" brand={brand} /></div>
 
       <Heading level={2} id="why" className="site-h site-h2">Why a design system, now</Heading>
       <p className="site-p">AI has made it easy to produce a screen. Keeping the tenth screen consistent with the first is still hard, because AI only knows what it’s been told.</p>
