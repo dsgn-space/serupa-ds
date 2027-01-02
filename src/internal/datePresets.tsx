@@ -43,21 +43,25 @@ export function PresetList(p: { label: string; items: PresetItem[]; allowed: (d:
   const hydrated = React.useSyncExternalStore(never, yes, no);
   const pressed = hydrated ? p.items.findIndex((it) => sameDay(it.start, p.current.start) && (it.end ? sameDay(it.end, p.current.end) : true)) : -1;
   // On a narrow screen the row scrolls sideways: opened, it shows the chosen one. Sized once its popup shows, so it waits
-  // for that; only the row scrolls, never the page.
+  // for that, and it centres again whenever the row or the chosen one changes size (a web font that loads later widens
+  // every button, which pushed the chosen one out of the row in the ar-EG run of 2 Jan 2027), until the reader scrolls
+  // the row themselves. Only the row scrolls, never the page.
   const row = React.useRef<HTMLDivElement>(null);
   React.useEffect(() => {
     const el = row.current;
-    if (!el || pressed < 0 || typeof ResizeObserver === 'undefined') return;
+    const chosen = el?.children[pressed];
+    if (!el || !chosen || typeof ResizeObserver === 'undefined') return;
     const seen = new ResizeObserver(() => {
-      const chosen = el.children[pressed];
-      if (!chosen || !el.clientWidth) return;
-      seen.disconnect();
-      if (el.scrollWidth <= el.clientWidth) return;
+      if (!el.clientWidth || el.scrollWidth <= el.clientWidth) return;
       const r = el.getBoundingClientRect(), c = chosen.getBoundingClientRect();
       el.scrollLeft += c.left + c.width / 2 - (r.left + r.width / 2);
     });
+    const stop = () => seen.disconnect();
+    const theirs = ['pointerdown', 'wheel', 'touchstart', 'keydown'] as const;
     seen.observe(el);
-    return () => seen.disconnect();
+    seen.observe(chosen);
+    for (const e of theirs) el.addEventListener(e, stop, { passive: true });
+    return () => { stop(); for (const e of theirs) el.removeEventListener(e, stop); };
   }, [pressed]);
   return (
     <div ref={row} role="group" aria-label={p.label} className="srp-calendar__presets">
