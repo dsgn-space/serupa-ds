@@ -22,7 +22,7 @@ import { Workspace, type WorkspaceGroup } from '../../blocks/Workspace/Workspace
    totals first. For an app to copy. What it carries (WCAG 2.2):
    - 1.3.1: the transactions are a table with a caption that names the month; each one's description is its row
      header, so every amount is read with it.
-   - 1.4.1: money in and money out are their own columns, never a color or a sign alone; a pending one says
+   - 1.4.1: money in has a plus and money out a minus, never a color alone; a pending one says
      "Pending" in a badge.
    - 1.3.1: the month's totals are a list of terms before the table: in, out, and the difference.
    - 4.1.3: searching or filtering says how many transactions show, of how many that month.
@@ -97,6 +97,8 @@ const PLACES: WorkspaceGroup[] = [{ links: [
 export function Transactions({ transactions = demo, currency = 'USD', account = 'Everyday account', loading = false, loadFailed = false, onRetry, online }: TransactionsProps) {
   const locale = useLocale();
   const money = (n: number) => formatNumber(n, locale, { style: 'currency', currency });
+  // Money in has a plus and money out a minus, so one column says both without color.
+  const signed = (n: number) => formatNumber(n, locale, { style: 'currency', currency, signDisplay: 'exceptZero' });
   const months = monthsOf(transactions);
   const monthName = (m: string) => formatDate(`${m}-15`, locale, { options: { month: 'long', year: 'numeric' } });
   const day = (iso: string) => formatDate(iso, locale, { options: { day: 'numeric', month: 'short' } });
@@ -162,12 +164,11 @@ export function Transactions({ transactions = demo, currency = 'USD', account = 
               <Table caption={`Transactions in ${name}`} hideCaption>
                 <TableHead><TableRow>
                   {/* On a phone the date and the category go under each description rather than in columns of their own,
-                     so the table fits a 390px screen in every language with money in and money out still in their own columns. */}
+                     so the table fits a 390px screen in every language. */}
                   <TableHeaderCell className="hidden sm:table-cell">Date</TableHeaderCell>
                   <TableHeaderCell>Description</TableHeaderCell>
                   <TableHeaderCell className="hidden sm:table-cell">Category</TableHeaderCell>
-                  <TableHeaderCell align="end">Money out</TableHeaderCell>
-                  <TableHeaderCell align="end">Money in</TableHeaderCell>
+                  <TableHeaderCell align="end">Amount</TableHeaderCell>
                 </TableRow></TableHead>
                 <TableBody>
                   {shown.map((t) => (
@@ -185,8 +186,7 @@ export function Transactions({ transactions = demo, currency = 'USD', account = 
                         </span>
                       </TableHeaderCell>
                       <TableCell className="hidden sm:table-cell">{t.category}</TableCell>
-                      <TableCell align="end" className="tabular-nums">{t.amount < 0 ? money(-t.amount) : ''}</TableCell>
-                      <TableCell align="end" className="font-medium tabular-nums">{t.amount > 0 ? money(t.amount) : ''}</TableCell>
+                      <TableCell align="end" className={`whitespace-nowrap tabular-nums ${t.amount > 0 ? 'font-semibold' : ''}`}>{signed(t.amount)}</TableCell>
                     </TableRow>
                   ))}
                 </TableBody>

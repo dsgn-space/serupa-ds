@@ -34,6 +34,23 @@ describe('Patterns/Help center', () => {
     expect(active().getAttribute('href')).toBe('#main');
   });
 
+  test('one search over the topics and the questions says how many match, and points to a person when none do', async () => {
+    const screen = await render(<HelpCenter />);
+    const search = screen.getByRole('searchbox', { name: 'Search for an answer' });
+    const status = () => document.querySelector('main [role="search"] [role="status"]')!.textContent;
+    await search.fill('billing');
+    await expect.poll(status).toMatch(/^[2٢] results$/);
+    expect(screen.getByRole('link', { name: 'Your account' }).elements()).toHaveLength(0);
+    await search.fill('mfa');
+    await expect.poll(status).toMatch(/^[1١] result$/);
+    await expect.element(screen.getByRole('button', { name: 'How do I turn on two-step verification?' })).toBeVisible();
+    await search.fill('zebra');
+    await expect.poll(status).toContain('Nothing matches “zebra”');
+    await screen.getByRole('button', { name: 'Clear', exact: false }).click();
+    await expect.poll(status).toBe('');
+    expect(screen.getByRole('link', { name: 'Your account' }).elements()).toHaveLength(1);
+  });
+
   test('Send names what\'s missing and focuses it; a fixed problem goes at once', async () => {
     const onSend = vi.fn();
     const screen = await render(<HelpCenter onSend={onSend} />);

@@ -54,13 +54,19 @@ describe('Patterns/Timesheet', () => {
 
   test('adding a project moves focus to its first day; removing one moves it to the next Remove, or to Add', async () => {
     const screen = await render(<Timesheet />);
-    await screen.getByRole('combobox', { name: /^Add a project/ }).selectOptions('support');
-    await screen.getByRole('button', { name: 'Add', exact: true }).click();
+    await screen.getByRole('button', { name: 'Add project' }).click();
+    await screen.getByRole('menuitem', { name: 'Customer support' }).click();
     await expect.poll(() => active().id).toBe('ts-support-0');
     await screen.getByRole('button', { name: 'Remove: Website redesign' }).click();
     await expect.poll(() => active().id).toBe('ts-remove-admin');
     await screen.getByRole('button', { name: 'Remove: Customer support' }).click();
     await expect.poll(() => active().id).toBe('ts-add');
+  });
+
+  test('the week before and the week after are a link away', async () => {
+    const screen = await render(<Timesheet weekStart="2026-03-02" />);
+    await expect.element(screen.getByRole('link', { name: 'Previous week' })).toHaveAttribute('href', '#timesheets/2026-02-23');
+    await expect.element(screen.getByRole('link', { name: 'Next week' })).toHaveAttribute('href', '#timesheets/2026-03-09');
   });
 
   test('Copy last week fills in last week\'s hours', async () => {

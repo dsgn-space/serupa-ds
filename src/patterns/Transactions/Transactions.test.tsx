@@ -29,7 +29,7 @@ describe('Patterns/Transactions', () => {
     expect(findTx(tx, '2026-10', '', '').map((x) => x.id)).toEqual(['a']);
   });
 
-  test('one main and h1, the skip link first, the month’s totals, and a table with money in and out apart', async () => {
+  test('one main and h1, the skip link first, the month’s totals, and a table whose one amount column says in and out with a sign', async () => {
     const screen = await render(<Transactions />);
     await userEvent.tab();
     expect(active().getAttribute('href')).toBe('#main');
@@ -41,10 +41,8 @@ describe('Patterns/Transactions', () => {
     expect(screen.getByRole('rowheader', { name: /Corner Café/ }).elements()).toHaveLength(1);
     expect(rows()).toHaveLength(6);
     expect(rows()[0]![1]).toBe('Corner CaféPending');
-    expect(rows()[0]![4]).toBe('');
-    expect(rows()[0]![3]).toMatch(/6[.,]40/);
-    expect(rows()[3]![3]).toBe('');
-    expect(rows()[3]![4]).toMatch(/59[.,]99/);
+    expect(rows()[0]![3]).toMatch(/[-−].*6[.,]40/);
+    expect(rows()[3]![3]).toMatch(/\+.*59[.,]99/);
     expect(shownText()).toMatch(/^6 transactions in /);
   });
 
@@ -112,14 +110,14 @@ describe('Transactions printed', () => {
     } finally { await commands.printMedia(false); }
   });
 
-  test('on a phone the date and the category move under each description, so the table fits with money in and out still apart', async () => {
+  test('on a phone the date and the category move under each description, so the table fits', async () => {
     await page.viewport(390, 844);
     document.body.style.padding = '0';
     try {
       await render(<Transactions />);
       await document.fonts.ready; // measured in the real font, not the wider fallback it starts in
       const first = [...document.querySelectorAll('tbody tr')[0]!.children].filter((c) => c.checkVisibility()).map(said);
-      expect(first).toEqual([expect.stringMatching(/^Corner CaféPending.+ · Eating out$/), expect.stringMatching(/6[.,]40/), '']);
+      expect(first).toEqual([expect.stringMatching(/^Corner CaféPending.+ · Eating out$/), expect.stringMatching(/6[.,]40/)]);
       const frame = document.querySelector('[data-component="table"]')!;
       expect(frame.scrollWidth - frame.clientWidth).toBeLessThanOrEqual(1);
     } finally { document.body.style.padding = ''; await page.viewport(900, 700); }

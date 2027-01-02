@@ -27,6 +27,8 @@ import { ANA, BUDI } from './notificationsPictures';
      title, which are what make it stand out at a glance (the same dot and weight as the drawer's).
    - 1.1.1: the face or icon at a row's start says at a glance who or what it's about; the title says it in words, so
      it's a picture only.
+   - 1.3.1, 2.4.6: they're grouped by day under a heading each (Today, Yesterday, Earlier), up to 30 of them; a longer
+     list is one that scrolls, and draws only the rows in view.
    - 4.1.3, 3.3.3: a failed load says so once, in the list's place, with Try again (EmptyLoadFailed).
    - 4.1.3: while they load, the count says "Loading notifications" and the list is busy, with placeholder rows.
    - 4.1.3: the count above the list is a status, so marking one read or changing the filter is said politely.
@@ -86,6 +88,17 @@ type Filter = 'all' | 'unread';
 const ROW = 72;   // a notification's height in px, about: for the rows not drawn yet
 const FEW = 30;   // up to this many, the page shows them all and scrolls itself
 
+// The days the notifications fall on, by the visitor's clock: read only in the browser, so the server's page hydrates.
+const DAY_NAMES = ['Today', 'Yesterday', 'Earlier'] as const;
+const startOfToday = () => new Date().setHours(0, 0, 0, 0);
+const never = () => () => {};
+const noDay = () => null;
+const dayOf = (time: number | Date | undefined, today: number) => {
+  const t = Number(time ?? now), before = new Date(today);
+  before.setDate(before.getDate() - 1);
+  return t >= today ? 0 : t >= Number(before) ? 1 : 2;
+};
+
 export function Notifications({ items = demo, onMarkRead, onMarkAllRead, settingsHref = '#settings-notifications', loading = false, loadFailed = false, onRetry, online }: NotificationsProps) {
   const locale = useLocale();
   // Marked read here, on top of what the items say, so items that arrive later (after loading) keep their own.
@@ -96,6 +109,7 @@ export function Notifications({ items = demo, onMarkRead, onMarkAllRead, setting
   const focusTo = React.useRef<string | null>(null);
   const list = React.useRef<HTMLUListElement>(null);
   const all = items.map((n) => ({ ...n, read: !!n.read || read.has(n.id) }));
+  const today = React.useSyncExternalStore(never, startOfToday, noDay);
   const unread = all.filter((n) => !n.read).length;
   const shown = filter === 'unread' ? all.filter((n) => !n.read) : all;
 
@@ -145,6 +159,7 @@ export function Notifications({ items = demo, onMarkRead, onMarkAllRead, setting
       trailing={<span className="flex flex-col items-end gap-1 sm:flex-row sm:items-center"><RelativeTime date={n.time ?? now} format="narrow" className="text-xs whitespace-nowrap text-fg-secondary" />
         {n.read ? <span className="hidden size-6 sm:block" /> : <IconButton id={`read-${n.id}`} size="sm" icon="check" label={typeof n.title === 'string' ? `Mark as read: ${n.title}` : 'Mark as read'} onClick={() => markRead(n.id, true)} />}</span>} />
   );
+  const listName = filter === 'unread' ? 'Unread notifications' : 'All notifications';
   const bellName = unread ? `Notifications, ${formatNumber(unread, locale)} unread` : 'Notifications';
 
   return (
@@ -180,9 +195,19 @@ export function Notifications({ items = demo, onMarkRead, onMarkAllRead, setting
           ) : shown.length ? (
             // A few show whole. ListVirtualItems: a year of them draws only the rows in view, in a box that scrolls by
             // keyboard, and each row still says where it is ("5 of 1,200").
-            <List ref={list} variant="card" divided aria-label={filter === 'unread' ? 'Unread notifications' : 'All notifications'}>
-              {shown.length <= FEW ? shown.map(row) : <ListVirtualItems count={shown.length} itemKey={(i) => shown[i]!.id} estimatedItemHeight={ROW} renderItem={(i) => row(shown[i]!)} />}
-            </List>
+            shown.length > FEW || today == null ? (
+              <List ref={list} variant="card" divided aria-label={listName}>
+                {shown.length <= FEW ? shown.map(row) : <ListVirtualItems count={shown.length} itemKey={(i) => shown[i]!.id} estimatedItemHeight={ROW} renderItem={(i) => row(shown[i]!)} />}
+              </List>
+            ) : DAY_NAMES.map((name, d) => {
+              const those = shown.filter((n) => dayOf(n.time, today) === d);
+              return those.length ? (
+                <section key={name} aria-label={name} className="flex flex-col gap-3">
+                  <h2 className="m-0 text-lg font-semibold">{name}</h2>
+                  <List variant="card" divided aria-label={`${listName}, ${name.toLowerCase()}`}>{those.map(row)}</List>
+                </section>
+              ) : null;
+            })
           ) : (
             <p className="m-0 rounded-lg border border-separator bg-bg-raised p-6 text-center text-fg-secondary">No unread notifications. You’re all caught up.</p>
           )}
