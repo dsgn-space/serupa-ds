@@ -4,6 +4,7 @@ import { render } from 'vitest-browser-react';
 import { page, userEvent } from 'vitest/browser';
 import { Notifications } from './Notifications';
 import { SerupaProvider } from '../../internal/provider';
+import { hydrateAfterServer } from '../../../tools/test/vitest/helpers';
 const latin = (t: string | null | undefined) => (t ?? '').replace(/[\u0660-\u0669]/g, (d) => String(d.charCodeAt(0) - 0x660));
 // A name with its digits in Latin or Arabic-Indic, for a role query that runs in every locale.
 const digits = (s: string) => new RegExp(`^${s.replace(/[.*+?^${}()|[\]\\]/g, '\\$&').replace(/\d/g, (d) => `[${d}${String.fromCharCode(0x660 + Number(d))}]`)}$`);
@@ -164,6 +165,14 @@ describe('Patterns/Notifications', () => {
     const day = 24 * 60 * 60_000;
     await render(<Notifications items={[{ id: 'a', title: 'One', time: Date.now() }, { id: 'b', title: 'Two', time: Date.now() - day }, { id: 'c', title: 'Three', time: Date.now() - 3 * day }]} />);
     expect(onPage('h2').map((h) => [h.textContent, latin(h.nextElementSibling!.textContent).match(/One|Two|Three/)![0]])).toEqual([['Today', 'One'], ['Yesterday', 'Two'], ['Earlier', 'Three']]);
+  });
+
+  test('server-rendered: one list until the visitor’s day is known, then it hydrates with no mismatch and groups them', async () => {
+    const r = await hydrateAfterServer(<Notifications />, () => {});
+    try {
+      expect(r.errors).toEqual([]);
+      await vi.waitFor(() => expect([...r.host.querySelectorAll('main h2')].map((h) => h.textContent)).toContain('Today'));
+    } finally { r.done(); }
   });
 
   test('a year of notifications draws only the rows in view, each saying where it is, in a list that scrolls by keyboard', async () => {
