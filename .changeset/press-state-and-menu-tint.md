@@ -2,7 +2,7 @@
 "@diki-stwn/serupa-ds": minor
 ---
 
-Design feedback, round 8.
+Clearer pressed and checked states.
 
 - **ToggleButton and ToggleGroup:** a toggle fills while it's held down again: one that's off takes `fill`, as a Button does, and one that's on gets a stronger brand tint. One that's on gets a stronger tint under the pointer too. Alone and in a group they look the same.
 - **Calendar, DatePicker, DateRangePicker, RangeCalendar and PeriodPicker:** a day, month, year or period takes `fill` while it's held down, and a day inside a range or the chosen shortcut a stronger brand tint. `--calendar-day-bg-pressed` and `--period-picker-period-bg-pressed` are no longer deprecated: they stay in 22.0.0.

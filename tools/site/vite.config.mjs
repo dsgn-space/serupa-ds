@@ -123,6 +123,21 @@ function openKeptLanguage(base) {
 
 const storyFiles = () => ['components', 'patterns', 'blocks'].flatMap((g) => fs.readdirSync(path.join(ROOT, 'src', g)).map((n) => `src/${g}/${n}/${n}.stories.tsx`)).filter((f) => fs.existsSync(path.join(ROOT, f)));
 
+/** CHANGELOG.md as text, cut to the current major: the releases the site shows (docs/blocks.tsx Releases). Before Vite's
+ *  own ?raw, which would take all of it. */
+function currentReleases() {
+  const file = path.join(ROOT, 'CHANGELOG.md');
+  return {
+    name: 'serupa-site-releases',
+    enforce: /** @type {const} */ ('pre'),
+    load(id) {
+      if (id !== `${file}?raw`) return null;
+      const text = fs.readFileSync(file, 'utf8'), releases = [...text.matchAll(/^## \[(\d+)\./gm)];
+      return `export default ${js(text.slice(0, releases.find((m) => m[1] !== releases[0]?.[1])?.index))};`;
+    },
+  };
+}
+
 /** The site's own data: its page list, each component's props, each example's code, and the stories' names for the doc blocks. */
 function site() {
   /** @type {Promise<Awaited<ReturnType<typeof componentProps>>> | null} */
@@ -216,7 +231,7 @@ export default defineConfig({
   // The icons, the web manifest and the link-preview picture, copied as they are.
   publicDir: path.join(SITE, 'public'),
   // Only .mdx is a page: a README.md is read as text (?raw), as Storybook reads it.
-  plugins: [{ enforce: 'pre', ...mdx({ remarkPlugins: [remarkGfm, siteSectionsOnly], mdExtensions: [] }) }, utilities(), site(), host()],
+  plugins: [{ enforce: 'pre', ...mdx({ remarkPlugins: [remarkGfm, siteSectionsOnly], mdExtensions: [] }) }, utilities(), currentReleases(), site(), host()],
   resolve: {
     alias: [
       // The pages import Storybook's doc blocks; here they get the site's, with the same names.

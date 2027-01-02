@@ -282,7 +282,7 @@ For what Material Symbols doesn't have, draw your own on the same 24×24 grid, i
 
 ## Illustration style
 
-Illustrations are **pixel drawings**: friendly, bright and shaded, built from square dots. They all follow the same rules, so a shirt, a face and an empty box look alike.
+Illustrations are **pixel drawings**, built from square dots and shaded. They all follow the rules below.
 
 Use an illustration where a picture helps: an empty or failed page, a finished flow, a stand-in for a photo. Use an [icon](?path=/docs/foundations-icons-and-illustration--docs#iconography) for an action, a status or a place in the navigation. Don't put two illustrations side by side to decorate, and don't mix this style with flat, outlined or 3D art.
 
@@ -846,18 +846,18 @@ Rules of thumb:
 
 ## Motion
 
-Motion explains a change: where a menu came from, that a press registered, that something is still loading. Most of it takes 100 to 300ms.
+Motion shows where a menu came from, that a press registered, or that something is still loading. Most of it takes 100 to 300ms.
 
-### Should it move?
+### When to use motion
 
-Something moves only when it does one of these:
+Use motion only to:
 
 - Shows where a thing came from or went: a menu growing from its button, a drawer sliding from its edge.
 - Confirms a press: a switch's thumb traveling, a check popping in.
 - Shows that something is still happening: a spinner, a placeholder's pulse.
 - Joins two states that would otherwise jump: a panel opening, an indicator sliding between tabs.
 
-How often people see it decides how much it may move:
+The more often people see something, the less it moves:
 
 | How often | Examples | Motion |
 | --- | --- | --- |
@@ -868,12 +868,12 @@ How often people see it decides how much it may move:
 
 ### Rules
 
-- **One thing to follow.** At most two or three things move at once, and one of them explains what happened. The rest change in place.
-- **A choice is instant.** A checkbox, a toggle or a picked row changes color in the same frame. Only a part that travels, such as a switch's thumb, takes its short glide.
-- **Keys don't wait.** Focus and selection jump when an arrow key moves them. A menu opened or closed from the keyboard is there, or gone, in the same frame.
-- **Direction means something.** A menu grows from its button and a drawer comes from its edge. Forward slides one way and back the other, mirrored in right-to-left pages.
-- **Leaving is faster.** An exit takes about two thirds of its enter.
-- **Reduced motion is complete.** What slides or scales becomes a fade, or nothing, and spinners breathe instead of turning. `data-motion="reduce"` does the same for an app's own setting.
+- **Few things at once.** Move at most two or three things together. The rest change in place.
+- **Selection has no transition.** A checkbox, a toggle or a picked row changes color in the same frame. Only a part that travels, such as a switch's thumb, takes its short glide.
+- **Keyboard actions have no animation.** Focus and selection jump when an arrow key moves them. A menu opened or closed from the keyboard is there, or gone, in the same frame.
+- **Direction matches position.** A menu grows from its button and a drawer comes from its edge. Forward slides one way and back the other, mirrored in right-to-left pages.
+- **Exits are shorter.** An exit takes about two thirds of its enter.
+- **Reduced motion is supported.** What slides or scales becomes a fade, or nothing, and spinners fade in and out instead of turning. `data-motion="reduce"` does the same for an app's own setting.
 
 Some popular effects are left out on purpose: menu items arriving one by one, cards that lift or tilt under the pointer, buttons that follow it, text that shimmers, and pages that fade in on every visit. They are seen many times a day, and they slow people down.
 
@@ -900,20 +900,20 @@ Components use roles, not numbers. A role names what is moving and points at a s
 | `motion-stagger` | `delay-50` | The gap between items of a group arriving one after another: list rows, toasts, grid cards. |
 | `motion-stagger-limit` | `delay-300` | The longest any staggered item waits, so a long list still arrives within a moment. |
 | `motion-sequence` | `delay-50` | The offset between the steps of one entrance: a dialog's or drawer's backdrop starts, then its panel. Exits don't sequence. |
-| `ease-enter` | `cubic-bezier(0.25, 1, 0.5, 1)` | Something appearing: quick off the mark, then a long smooth landing. |
+| `ease-enter` | `cubic-bezier(0.25, 1, 0.5, 1)` | Something appearing: fast at first, then a long slowdown. |
 | `ease-exit` | `cubic-bezier(0.25, 1, 0.5, 1)` | Something leaving: at full speed from the first frame, then easing off as it fades. An ease-in starts slowly, and the first frames after a close are the ones people watch, so closing felt sluggish. |
 | `ease-move` | `cubic-bezier(0.65, 0, 0.35, 1)` | Something that stays on screen and changes: a thumb sliding, a panel resizing, a color changing. |
 | `ease-settle` | `cubic-bezier(0.16, 1, 0.3, 1)` | Something arriving at a new value or let go by the hand: a fill, a slide, a drawer dropped. Most of the travel at once, then a long glide to rest. |
 | `ease-pop` | `cubic-bezier(0.34, 1.36, 0.64, 1)` | Something small popping into place: a check mark, a count, a dot. Overshoots by about 4%, then settles. |
 | `ease-spring` | a spring, damping 0.6 | A press let go springing back, or a thumb or indicator landing: a real spring that overshoots and settles. |
 | `ease-fling` | `cubic-bezier(0.33, 1, 0.68, 1)` | Something the hand let go of mid-motion carrying on to rest at the hand's speed: a drawer or carousel slide flicked. |
-| `ease-celebrate` | a spring, damping 0.3 | A small, rare moment worth celebrating: a success check landing, a count bumping, an item snapping into its slot after a drag. Wobbles, then settles. |
+| `ease-celebrate` | a spring, damping 0.3 | Something rare and small: a success check landing, a count bumping, an item snapping into its slot after a drag. Wobbles, then settles. |
 
 ### Easing
 
 - Enter with `ease-enter`, leave with `ease-exit`, change in place with `ease-move` and arrive at a value with `ease-settle`. Loops turn at a constant speed, `ease-linear`.
 - **Exits ease out too.** People look at a surface the moment they close it, so most of it goes in the first frames.
-- **Overshoot is for small things.** `ease-pop` suits a check or a count, never a dialog. `ease-celebrate` wobbles, so keep it for a rare, good moment.
+- **Overshoot is for small things.** `ease-pop` suits a check or a count, never a dialog. `ease-celebrate` wobbles, so keep it for rare successes.
 - **Springs need time.** `ease-spring` and `ease-celebrate` settle within the duration you give them, so give about twice the motion they answer.
 - **A swipe keeps its speed.** A drawer or a slide let go mid-swipe carries on at the hand's speed with `ease-fling`.
 
@@ -1082,7 +1082,7 @@ How the words in a product built with the system should read: buttons, labels, h
 
 ### Tone for the moment
 
-The voice stays the same; the tone moves with what just happened to the person.
+The voice stays the same. The tone depends on what just happened.
 
 | Moment | Tone | Example |
 | --- | --- | --- |
@@ -1091,11 +1091,11 @@ The voice stays the same; the tone moves with what just happened to the person.
 | A mistake the person can fix | Calm, says how | Enter a password with at least 12 characters |
 | A failure they can't fix | Honest, says what happens next | We couldn't reach the server. Your changes are kept and will be sent when you're back online. |
 | Something that can't be undone | Plain, names what's lost | Delete 3 files? This can't be undone. |
-| A first visit, nothing here yet | Inviting, one next step | Add your first customer |
+| A first visit, nothing here yet | Friendly, one next step | Add your first customer |
 
 ### Words to use
 
-One word for one act, so a form reads in one voice and someone using voice control can say what they see. The components' own words follow this list.
+Use one word for each action, so people using voice control can say what they see. The components' own words follow this list.
 
 | Use | Not | For |
 | --- | --- | --- |
@@ -1112,7 +1112,7 @@ One word for one act, so a form reads in one voice and someone using voice contr
 - No full stop on a label, button, heading or single-line hint. Use one when a message has more than one sentence, and on Alert and Toast bodies.
 - The ellipsis character (…), not three dots. Use it for something in progress ("Loading…", "Saving…") and on a menu item or button that asks for more before it acts ("Rename…").
 - Avoid ampersands, slashes and abbreviations people have to decode: "and", "or", "for example".
-- American spelling, as the tokens, props and CSS already spell it: color, center, behavior, organization, neighbor. One spelling keeps the docs in one voice, and a search for "color" finds every page about it.
+- American spelling, as the tokens, props and CSS already spell it: color, center, behavior, organization, neighbor. With one spelling, a search for "color" finds every page about it.
 
 ### Buttons and links
 
@@ -1263,7 +1263,7 @@ Mask what a passer-by, a screenshot or a shared screen shouldn't show. Keep just
 
 ## Ethical design
 
-A product built with the system asks for people's time, money and data honestly. Each choice is one the person makes for themselves, with what it costs in plain sight, and a "no" counts as much as a "yes". These rules sit beside Content and voice and Accessibility: a page can pass WCAG and still push someone into a choice they didn't mean to make.
+Show what a choice costs, and give "no" the same weight as "yes". A page can pass WCAG and still push someone into a choice they didn't mean to make.
 
 ### Choices of equal weight
 
@@ -1304,7 +1304,7 @@ When a pattern breaks one of these, the fix is in the pattern, not in the words 
 
 ## Who does what
 
-The components do their share, and a page meets WCAG only when the app does the rest.
+The components cover part of WCAG. The app covers the rest.
 
 ### What the system guarantees
 

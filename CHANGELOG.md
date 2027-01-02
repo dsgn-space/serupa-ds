@@ -8,7 +8,7 @@ Every change to Serupa (called the Diki Design System up to 4.8.1), newest first
 
 ### Added
 
-- Design feedback, round 7: two new options.
+- New options on the form fields.
   - **`clearable`** (off by default) on Input, NumberInput, Select, CascadeSelect, PhoneInput, DatePicker, DateRangePicker, TimePicker, PeriodPicker and DateField, as Combobox and TimeZonePicker have: a × that empties the field once it has a value, named after the field ("Clear Due date"), and puts focus back in it. Not while the field is disabled or read-only. Select and PeriodPicker give `""`, CascadeSelect `[]`, the others what they give when they're emptied by hand.
   - **NumberInput:** `steppers="split"` puts − at the start and + at the end, with the number centered between them, for a quantity.
   - **PeriodPicker (beta):** `onValueChange`'s `range` can be `null`, when a `clearable` one is cleared.
@@ -16,7 +16,7 @@ Every change to Serupa (called the Diki Design System up to 4.8.1), newest first
 - Two more blocks can say why a button is off, as Button's guide asks:
   - **AIChat:** while a reply streams, Copy and Regenerate stay reachable by keyboard and say "The reply is still being written". The text comes from a new `labels.writing`. Before, the Tab key skipped them.
   - **PageHeader:** an action takes a new `disabledReason`, which goes with `disabled`. The button stays reachable and says why. On a phone, the same action in the More actions menu stays off.
-- Fixes from Gemini's second round of 31 December audits, bug hunts and site reviews.
+- Fixes to components, patterns and the commands.
   - **New: `minorDigits(currency)`**, exported beside NumberInput: how many minor units a currency has (2 for USD, 0 for JPY, 3 for KWD), from ISO 4217, for amounts stored in cents. Checkout uses it, so `npx serupa-add Checkout` and `npx serupa-add Landing` now give you both patterns: they were listed as ready but left out.
   - **The commands say what went wrong in a sentence.** All eight `serupa-` commands now stop with a sentence instead of a stack trace when a folder is where a file goes, a file is where a folder goes, or a write isn't allowed. `serupa-create` stops when `--brand`, `--serupa` or `--template` has no value, and when the folder is a file. `serupa-docs search --bg-sunken` finds the token (and so does `search -- --bg-sunken`), `search ""` is a usage error, and a word after a topic says a topic has no sections. `serupa-usage` no longer loses an import whose list has a comment with an apostrophe, counts a tag in a comment or a string, or counts a file named twice. `serupa-migrate` reads a file named twice once and refuses `--from 12abc`. `serupa-purge -o ""` says it needs a file name.
   - **Keys:** CascadeSelect's typeahead counts from the focused option when nothing is chosen. CascadeSelect, Carousel's dots, PhoneInput's country list, CommandPalette's options, FilterBar's text filter and ImageCropper leave a key alone when a listener before them prevented it, or when Alt, Ctrl or ⌘ is held.
@@ -32,13 +32,13 @@ Every change to Serupa (called the Diki Design System up to 4.8.1), newest first
   - **CommentThread:** the reply box's "Up to … characters". The `replyHint` label gets the formatted limit as a second argument.
   - **Leaderboard:** each player's place ("١st").
   - **SavedItems:** "Only … left". `savedChange` still returns what it did before.
-- Design feedback, round 6: smoother dragging, sliding, and Stepper's bars.
+- Smoother dragging and sliding, and Stepper's bars.
   - **SortableList:** the row being dragged keeps up with the finger, by its handle or by the row (`dragFrom="item"`): it moves with the pointer itself, and the list is drawn again only when its place changes. Let go, it glides into its slot.
   - **Kanban:** cards glide. The others make room with a glide, a card let go of glides into its slot, and one sent to another column by keyboard or from "Move to…" glides there above the board. With reduced motion they move at once.
   - **Rating:** slide a finger, or the mouse held down, across the stars to pick a rating; letting go picks it, once.
   - **StatusTracker:** slide a finger along the strip to go through its days. A strip that scrolls sideways keeps its swipe: hold still for a moment first.
   - **Stepper:** `variant="bar"` draws a thin bar over each title in place of the circles and lines, and `status: 'loading'` on a step shows a spinner and is read out ("Check, Loading…", `labels.loading`). New tokens: `--stepper-bar-height`, `--stepper-bar-spacing`, `--stepper-mark`, `--stepper-mark-error` and `--stepper-mark-warning`.
-- Design feedback, round 7: looks.
+- Quieter menus, fields and steps.
   - **Menu:** the check of a `MenuCheckboxItem` or `MenuRadioItem` is at the end of the row in the brand color, as Select's and Combobox's are, and labels no longer leave room for it at the start. New token: `--menu-check`.
   - **PhoneInput:** the country list's search field has a "Search" placeholder (`labels.search`), the line under it runs from edge to edge, and the chosen country's check is in the brand color (`--phone-input-check`).
   - **CommandPalette:** the line under the search field runs to the dialog's edges.
@@ -50,7 +50,7 @@ Every change to Serupa (called the Diki Design System up to 4.8.1), newest first
 
 ### Fixed
 
-- Fixes from Gemini's three audits, bug hunt and site review of 1 January.
+- Fixes to names, labels and links.
   - **DataImport:** a different file chosen after Back starts with "Skip rows with problems" off again, and a file removed while it's read no longer moves on to Match columns. A file that can't be read says so in the error summary, rather than failing where no one sees it. The "Couldn’t import" alert goes when you go Back or choose another file. A column with no heading is named "Column 2" in a problem, not “”.
   - **Loader and Skeleton name themselves the same way:** the `aria-label` you pass wins over `label` on both, as it did on Skeleton. If you gave Loader both, it now reads your `aria-label`. A decorative Loader (`label=""`) keeps no `aria-label`, and an `aria-labelledby` of only spaces no longer leaves either nameless.
   - **A label of only spaces counts as none:** Sidebar, SignaturePad, Slider, SortableList, Splitter, Switch, Quote and SaveStatus fall back to their own name, or the Field's, as they do for an empty one.
@@ -64,7 +64,7 @@ Every change to Serupa (called the Diki Design System up to 4.8.1), newest first
   - **Narrow screens:** LeaveRequest wraps a long holiday name at 320px, and Integrations' connected card wraps its badge in a 280px column.
   - **Faster re-renders:** EventRegistration, Invoice and LeaveRequest make each date formatter once.
   - **Docs:** ShowMore's Do and Don't examples fit on a phone, and component guides link the first mention of another component.
-- Fixes from Gemini's overnight audits, bug hunt and site reviews of 31 December and 1 January.
+- More fixes to components and patterns.
   - **Loading says it's busy:** 28 patterns now put `aria-busy` on their main while `loading`, as the other patterns do, and Dashboard stops saying busy once `loadFailed` is set. A new check runs every pattern's Loading and LoadFailed stories, so a new pattern that leaves it out fails. `onRetry` takes a function that returns a promise in the 13 patterns that typed it narrower.
   - **Nothing said after it's gone:** LoadMore says "More loaded", and ExpenseReport "Draft saved", only while they're still on the page.
   - **Zero isn't full:** Dashboard's goal of 0 says "0 of 0 done", not "0 of 100", and storage at 0 of 0 isn't "almost full". DataExport's parts that arrive as loading ends start chosen.
@@ -79,7 +79,7 @@ Every change to Serupa (called the Diki Design System up to 4.8.1), newest first
 
 ### Added
 
-- Design feedback, round 6: looks and fixes.
+- Looks and fixes.
   - **Colors that flip are instant.** ToggleButton, ToggleGroup, TagGroup, Checkbox, Radio, List and Table rows take their new colors in the same frame, also when clicked with the pointer on them. The pointer's own tint still fades. Switch and its track color glide together, with no jump to another color at the start.
   - **One underline.** A link-style Button, EmptyState's link, titles in Accordion, Breadcrumb, Chat and Table use Link's underline: 1px, 2px under the text. A link-style Button is now underlined at rest, softly, and in full on hover.
   - **Stepper:** steps not done yet are a soft gray circle and line, with no edge; the current step has no ring around it; a warning step is filled, with a white mark.
@@ -91,7 +91,7 @@ Every change to Serupa (called the Diki Design System up to 4.8.1), newest first
 
 ### Fixed
 
-- Fixes from Gemini's audits, bug hunts and site reviews of 31 December.
+- Fixes to components and patterns.
   - `npx serupa-agents` no longer deletes the words between a start marker with no end and the section it added: markers that don't pair up leave AGENTS.md as it is and say why. A CRLF AGENTS.md is left unchanged on a second run, an empty CLAUDE.md gets `@AGENTS.md` alone, and an AGENTS.md that is a folder stops with a sentence. `npx serupa-add` keeps a file that differs only in CRLF line endings, and says so in a sentence, not a stack trace, when `--to` is a file or a folder stands where a file goes.
   - FormattedDate no longer throws on a day-to-moment range with a time zone Intl rejects ("WIB"): it writes a medium date and warns, as a single date does. Such a range also takes the zone in `options.timeZone`.
   - `aria-disabled` passed straight in now disables Tabs' Tab, ToggleGroup, TreeView and MenubarMenu as `disabled` does, and a disabled MenubarMenu doesn't call `onClick`. Toolbar's More menu names a disabled button by its label alone, not with its `disabledReason` glued on. A SidebarItem group in the collapsed rail calls its `onClick`, and `onOpenChange` as its menu opens and closes.
@@ -141,7 +141,7 @@ Every change to Serupa (called the Diki Design System up to 4.8.1), newest first
 ### Added
 
 - SortableList, Kanban: with `dragFrom="item"`, a finger can drag a row or a card from anywhere on it. Held for a moment, it lifts and follows the finger. A swipe scrolls as before, and the handle still drags at once.
-- Fixes from Gemini's audits, bug hunt and site reviews of 25 and 26 December.
+- Fixes to components and patterns.
   - TransferList takes `aria-invalid` as `invalid`. CascadeSelect and PeriodPicker are read-only with `aria-readonly`, and CascadeSelect closes with the reason `'blur'` when focus leaves it and doesn't call `onValueChange` for the value it already has. Select's read-only trigger lets Alt+key shortcuts through.
   - IconTile, Illustration, Loader and Avatar take a name from `aria-label` or `aria-labelledby`, and an empty or blank one hides them as decoration. Meter passes `aria-describedby` to its meter.
   - TreeView leaves Ctrl and ⌘ shortcuts to the browser (only Ctrl+A selects all, in a multi-select tree). Splitter and SortableList leave a key another handler already took.
@@ -173,7 +173,7 @@ Every change to Serupa (called the Diki Design System up to 4.8.1), newest first
 
 - Alert, ErrorBoundary: an outline button is solid, so the status color no longer shows through it in dark themes. `--alert-action-bg` sets it.
 - Kanban: dragging a card into another column with a finger drops it there. The card was drawn again in the new column, and the browser stopped following the finger.
-- Fixes from the second round of Gemini's reports of 26 December.
+- More fixes to components and patterns.
   - **One press, one send.** Two quick presses before the screen has answered the first now act once: AIChat's suggestions, Stop, Regenerate and Try again, Chat's Load earlier messages, Alert's ×, AuthCard's Sign in and Verify, CartSummary's Remove, CommentThread's Post reply, Save and Delete, and FileUpload's Remove.
   - **Nothing said for a screen that has gone.** An answer that comes after its component has left the page no longer speaks or calls back: CopyButton's Copied, AuthCard's onSignedIn, CartSummary's Check out, CommentThread's reply and save, EmptyNoAccess's request, and Checkout's order and promo code. A toast that confirms what was done still shows.
   - **A popover on a part of the page that goes inert closes.** A ContextualHelp, Menu or picker open on a Carousel slide closes when the carousel moves on without a click.

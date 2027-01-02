@@ -69,7 +69,7 @@ export function Showcase() {
   return <Shell>
     <div className="site-index">
       <header className="site-title">
-        <Heading level={1} className="site-h1">{say('Whole screens, built from the system')}</Heading>
+        <Heading level={1} className="site-h1">{say('Showcase')}</Heading>
         <p className="site-p">{say('{count} patterns, each a working screen made only of Serupa’s components. Pick one, choose a state, and change the width to see it reflow.', { count: SCREENS.length })}</p>
       </header>
       <div className="site-showcase__bar">

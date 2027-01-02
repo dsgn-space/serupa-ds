@@ -723,7 +723,7 @@ await inParallel(opened, workers, async (p, w) => {
   const beside = await page.locator('.site-side').getByRole('link', { name: 'DataGrid', exact: true }).waitFor({ timeout: 5000 }).then(() => '', (e) => String(e.message).split('\n')[0]);
   t('widened, the page has its section\'s list beside it', !beside, beside);
   // The site's own pages load when someone goes to one.
-  const showcase = await page.locator('.srp-navbar').getByRole('link', { name: 'Showcase' }).click({ timeout: 5000 }).then(() => page.waitForFunction(() => /whole screens/i.test(document.querySelector('main h1')?.textContent ?? ''), null, { timeout: 10000 })).then(() => '', (e) => String(e.message).split('\n')[0]);
+  const showcase = await page.locator('.srp-navbar').getByRole('link', { name: 'Showcase' }).click({ timeout: 5000 }).then(() => page.waitForFunction(() => /^showcase$/i.test(document.querySelector('main h1')?.textContent ?? ''), null, { timeout: 10000 })).then(() => '', (e) => String(e.message).split('\n')[0]);
   t('a link from a docs page opens the showcase', !showcase && !errors.length, showcase || errors.join('; '));
   await context.close();
 }
@@ -929,6 +929,29 @@ for (const { address, least } of [{ address: '/patterns', least: 75 }, { address
   if (at) await w.page.mouse.click(at.x + at.width / 2, at.y + 20);
   await w.page.waitForURL(new RegExp(`${address}/[a-z]`), { timeout: 5000 }).catch(() => {});
   t(`${address}: a click on a picture opens its page`, new RegExp(`${address}/[a-z]`).test(w.page.url()), w.page.url());
+}
+
+// Each card on the Foundations and Guides indexes has a drawing (site/src/Index.tsx DRAWN), whole inside its picture
+// and hidden from assistive technology: a new page without one would stand out as the only card of words.
+for (const address of ['/foundations', '/guides']) {
+  const w = workers[0];
+  await openUrl(w.page, base + address); await ready(w.page, true);
+  const cards = await w.page.evaluate(() => [...document.querySelectorAll('.site-card')].map((card) => {
+    const box = card.querySelector('.site-card__preview--drawn'), r = box?.getBoundingClientRect(), d = box?.querySelector('.site-pixels')?.getBoundingClientRect();
+    return { name: card.querySelector('h2')?.textContent, whole: !!r && !!d && d.width > 0 && d.left >= r.left && d.right <= r.right && d.top >= r.top && d.bottom <= r.bottom, hidden: box?.getAttribute('aria-hidden') === 'true' };
+  }));
+  const bad = cards.filter((c) => !c.whole || !c.hidden).map((c) => c.name);
+  t(`${address}: every card has a drawing, whole and hidden from assistive technology`, cards.length > 0 && !bad.length, `${cards.length} cards; not in ${bad.join(', ')}`);
+}
+
+// The Changelog opens on the latest release, with each earlier one of its major in a row, and none of an older major.
+{
+  const w = workers[0], [latest = '', before = ''] = [...fs.readFileSync(path.join(PROJECT, 'CHANGELOG.md'), 'utf8').matchAll(/^## \[(\d[^\]]*)\]/gm)].map((m) => m[1] ?? '');
+  await openUrl(w.page, base + '/changelog'); await ready(w.page, true);
+  await w.page.getByRole('heading', { name: latest, exact: true }).waitFor({ timeout: 10000 }).catch(() => {});
+  const heads = (await w.page.locator('main h2').allTextContents()).filter((h) => /^\d/.test(h.trim()));
+  const major = latest.split('.')[0], others = heads.filter((h) => /^\d+\./.test(h.trim()) && !h.trim().startsWith(major + '.'));
+  t('/changelog opens on the latest release, the earlier ones of its major in a row each', heads[0]?.trim() === latest && !others.length && (!before.startsWith(major + '.') || heads.some((h) => h.trim().startsWith(before + ', '))), heads.join(' | '));
 }
 
 // "On this page" is the contents' rail (site/src/Doc.tsx): pointing at it opens the list, inside the window even on a

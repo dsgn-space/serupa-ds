@@ -221,8 +221,9 @@ ol.site-list { list-style: decimal; }
 .site-index__group + .site-index__group { margin-block-start: var(--spacing-4); }
 .site-index__group > .site-h2:first-child { margin-block-start: var(--spacing-10); }
 .site-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 17rem), 1fr)); gap: var(--spacing-4); margin-block-start: var(--spacing-6); padding: 0; list-style: none; }
-/* A screen needs more room than a component to be read: three to a row on a laptop. */
-.site-grid[data-screens] { grid-template-columns: repeat(auto-fill, minmax(min(100%, 21rem), 1fr)); }
+/* A screen needs more room than a component to be read: three to a row on a laptop. So do the drawn cards, whose
+   sections are short: nine foundations and six guides fill their rows. */
+.site-grid:is([data-screens], :has(.site-card__preview--drawn)) { grid-template-columns: repeat(auto-fill, minmax(min(100%, 21rem), 1fr)); }
 /* The introduction has no picture: a row of its own, not a card as tall as the screens beside it. */
 .site-grid[data-screens] > .site-card:not(:has(.site-card__preview)) { grid-column: 1 / -1; }
 .site-card { block-size: 100%; transition: var(--transition-colors); }
@@ -234,6 +235,9 @@ ol.site-list { list-style: decimal; }
 .site-card .srp-card__description { grid-column: 1 / -1; }
 .site-card__preview { position: relative; block-size: var(--spacing-36); margin: calc(var(--card-padding-md, var(--spacing-5)) * -1) calc(var(--card-padding-md, var(--spacing-5)) * -1) 0; overflow: hidden; border-block-end: 1px solid var(--separator); border-start-start-radius: inherit; border-start-end-radius: inherit; background: var(--bg-sunken); pointer-events: none; user-select: none; }
 .site-card__preview--screen { block-size: auto; }
+.site-card__preview--drawn { display: grid; place-items: center; background: var(--accent); }
+.site-card__preview--drawn > .site-art { position: relative; }
+.site-card__preview--drawn .site-pixels { inline-size: auto; block-size: var(--spacing-28); }
 .site-card__stage { position: absolute; inset-block-start: 50%; inset-inline-start: 50%; display: flex; flex-direction: column; align-items: safe center; inline-size: 22rem; translate: -50% -50%; scale: var(--site-preview-scale, 1); }
 .site-card__stage:dir(rtl) { translate: 50% -50%; }
 .site-card__stage[data-tall] { inset-block-start: var(--spacing-3); overflow: hidden; translate: -50% 0; transform-origin: 50% 0; }
@@ -283,6 +287,8 @@ ol.site-list { list-style: decimal; }
 .site-doc .sb-principles { margin-block-start: 0; }
 
 /* ── About ───────────────────────────────────────────────────────────────────────────────────────────────────── */
+.site-hi { position: relative; display: grid; place-items: end center; block-size: 17.5rem; margin-block-end: var(--spacing-10); overflow: hidden; border-radius: var(--radius-container); background: var(--accent); }
+.site-hi > .site-hello { position: relative; margin-block-end: var(--spacing-4); }
 .site-facts { display: grid; padding: 0; list-style: none; }
 .site-facts { grid-template-columns: repeat(auto-fit, minmax(8rem, 1fr)); gap: var(--spacing-6); margin-block-start: var(--spacing-8); color: var(--fg-secondary); font-size: var(--text-sm); line-height: var(--text-sm--line-height); }
 .site-facts b { display: block; color: var(--fg); font-size: var(--text-3xl); line-height: var(--text-3xl--line-height); font-variant-numeric: tabular-nums; }
