@@ -894,6 +894,43 @@ await inParallel(opened, workers, async (p, w) => {
   t('/components: a click on a preview opens its component\'s page', /\/components\/[a-z]/.test(w.page.url()), w.page.url());
 }
 
+// Each card on the Patterns and Blocks indexes shows its screen (site/src/Picture.tsx): the story's own page, drawn ahead
+// of time, without its scripts, the whole width of the card, in the page's theme and after a change of it, hidden from
+// assistive technology and out of the tab order. A click on it opens the page.
+for (const { address, least } of [{ address: '/patterns', least: 75 }, { address: '/blocks', least: 15 }]) {
+  const w = workers[0];
+  await w.page.setViewportSize({ width: 1280, height: 900 });
+  await openUrl(w.page, base + address); await ready(w.page, true);
+  const height = await w.page.evaluate(() => document.documentElement.scrollHeight);
+  for (let y = 0; y < height; y += 800) { await w.page.evaluate((top) => window.scrollTo(0, top), y); await w.page.waitForTimeout(150); }
+  await w.page.evaluate(() => /** @type {any} */ (window).Serupa.theme.set({ brand: 'violet', mode: 'dark' }));
+  await w.page.waitForTimeout(800);
+  const cards = await w.page.evaluate(() => {
+    const boxes = [...document.querySelectorAll('.site-card__preview')];
+    const name = (b) => b.closest('li')?.querySelector('h2, h3')?.textContent;
+    const page = (b) => b.querySelector('iframe')?.contentDocument;
+    return {
+      count: boxes.length,
+      empty: boxes.filter((b) => !page(b)?.querySelector('#root [data-component], #root main')).map(name),
+      scripts: boxes.filter((b) => page(b)?.querySelector('script')).map(name),
+      theme: boxes.filter((b) => page(b)?.documentElement.dataset.theme !== 'violet-dark').map(name),
+      wide: boxes.filter((b) => { const r = b.getBoundingClientRect(), s = b.querySelector('iframe')?.getBoundingClientRect(); return !s || Math.abs(s.left - r.left) > 2 || Math.abs(s.right - r.right) > 2; }).map(name),
+      shown: boxes.filter((b) => b.getAttribute('aria-hidden') !== 'true' || !(b instanceof HTMLElement && b.inert)).map(name),
+    };
+  });
+  await w.page.evaluate(() => /** @type {any} */ (window).Serupa.theme.set({ brand: 'blue', mode: 'auto' }));
+  t(`${address}: every card shows its screen`, cards.count >= least && !cards.empty.length, `${cards.count} pictures; none drawn in ${cards.empty.join(', ')}`);
+  t(`${address}: the pictures run no scripts`, !cards.scripts.length, cards.scripts.join(', '));
+  t(`${address}: the pictures follow the page's theme`, !cards.theme.length, cards.theme.join(', '));
+  t(`${address}: every picture fills its card's width`, !cards.wide.length, cards.wide.join(', '));
+  t(`${address}: the pictures are hidden from assistive technology and out of the tab order`, !cards.shown.length, cards.shown.join(', '));
+  await w.page.evaluate(() => window.scrollTo(0, 0));
+  const at = await w.page.locator('.site-card__preview').first().boundingBox();
+  if (at) await w.page.mouse.click(at.x + at.width / 2, at.y + 20);
+  await w.page.waitForURL(new RegExp(`${address}/[a-z]`), { timeout: 5000 }).catch(() => {});
+  t(`${address}: a click on a picture opens its page`, new RegExp(`${address}/[a-z]`).test(w.page.url()), w.page.url());
+}
+
 // "On this page" is the contents' rail (site/src/Doc.tsx): pointing at it opens the list, inside the window even on a
 // page with more headings than the window is tall.
 {
