@@ -357,4 +357,16 @@ describe('DetailPage: another project, and a delete that fails after its dialog 
     await expect.element(reopened).toBeVisible();
     expect(reopened.getByRole('alert').elements()).toHaveLength(0);
   });
+
+  test('ticking a task done tells the app which one, and the overview counts it', async () => {
+    const onTaskDone = vi.fn();
+    const screen = await render(<DetailPage onTaskDone={onTaskDone} />);
+    const bar = () => latin(screen.getByRole('progressbar', { name: 'Tasks' }).element().getAttribute('aria-valuetext'));
+    expect(bar()).toBe('2 of 4 done');
+    await userEvent.click(screen.getByRole('tab', { name: 'Tasks' }));
+    await userEvent.click(screen.getByRole('checkbox', { name: 'Review the pricing page' }));
+    expect(onTaskDone).toHaveBeenCalledExactlyOnceWith('t3', true);
+    await userEvent.click(screen.getByRole('tab', { name: 'Overview' }));
+    expect(bar()).toBe('3 of 4 done');
+  });
 });

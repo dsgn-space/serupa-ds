@@ -181,4 +181,11 @@ describe('Patterns/Notifications', () => {
     const box = screen.getByRole('list', { name: 'All notifications' }).element().getBoundingClientRect();
     await expect.poll(() => { const r = active().getBoundingClientRect(); return r.top >= box.top - 1 && r.bottom <= box.bottom + 1; }).toBe(true);   // and in view
   });
+
+  test('marking one read in the bell’s drawer counts on the page too', async () => {
+    const screen = await render(<Notifications />);
+    await userEvent.click(screen.getByRole('button', { name: digits('Notifications, 3 unread') }));
+    await userEvent.click(screen.getByRole('dialog').getByRole('button', { name: 'Mark as read' }).first());
+    await expect.poll(status).toBe('2 unread');
+  });
 });

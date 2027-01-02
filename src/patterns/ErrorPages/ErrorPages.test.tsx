@@ -1,5 +1,5 @@
 import * as React from 'react';
-import { describe, expect, test } from 'vitest';
+import { describe, expect, test, vi } from 'vitest';
 import { render } from 'vitest-browser-react';
 import { userEvent } from 'vitest/browser';
 import { ErrorBoundary } from '../../components/ErrorBoundary/ErrorBoundary';
@@ -89,5 +89,13 @@ describe('Patterns/Error pages', () => {
       pictures[kind] = (svg?.getAttribute('data-name') ?? '') + (svg?.closest('[aria-hidden="true"]') ? ' hidden' : '');
     }
     expect(pictures).toEqual({ 'not-found': 'search hidden', offline: 'offline hidden', server: 'error hidden', 'no-access': 'no-access hidden' });
+  });
+
+  test('"Go back" on a page that isn’t there returns to the one before it', async () => {
+    const back = vi.spyOn(window.history, 'back').mockImplementation(() => {});
+    const screen = await render(<ErrorPage kind="not-found" />);
+    await userEvent.click(screen.getByRole('button', { name: 'Go back' }));
+    expect(back).toHaveBeenCalledTimes(1);
+    back.mockRestore();
   });
 });
