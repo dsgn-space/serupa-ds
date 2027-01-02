@@ -138,12 +138,9 @@ export function Transactions({ transactions = demo, currency = 'USD', account = 
                 { term: 'Money out', value: sum.out, icon: 'north_east', tone: 'neutral' as const },
                 { term: sum.into >= sum.out ? 'You kept' : 'You spent more by', value: Math.abs(sum.into - sum.out), icon: 'savings', tone: sum.into >= sum.out ? 'primary' as const : 'warning' as const },
               ].map((x) => (
-                <div key={x.term} className="flex items-center gap-3 rounded-lg border border-separator bg-bg-raised p-4">
-                  <IconTile icon={x.icon} tone={x.tone} />
-                  <div className="min-w-0">
-                    <dt className="text-sm text-fg-secondary">{x.term}</dt>
-                    <dd className="m-0 text-xl font-semibold tabular-nums">{money(x.value)}</dd>
-                  </div>
+                <div key={x.term} className="relative rounded-lg border border-separator bg-bg-raised py-4 ps-16 pe-4">
+                  <dt className="text-sm text-fg-secondary"><IconTile icon={x.icon} tone={x.tone} className="absolute inset-s-3 top-1/2 -translate-y-1/2" />{x.term}</dt>
+                  <dd className="m-0 text-xl font-semibold tabular-nums">{money(x.value)}</dd>
                 </div>
               ))}
             </dl>
@@ -192,7 +189,7 @@ export function Transactions({ transactions = demo, currency = 'USD', account = 
                       </TableHeaderCell>
                       <TableCell className="hidden sm:table-cell">{t.category}</TableCell>
                       <TableCell align="end" className="tabular-nums">{t.amount < 0 ? money(-t.amount) : ''}</TableCell>
-                      <TableCell align="end" className="font-medium text-success tabular-nums">{t.amount > 0 ? money(t.amount) : ''}</TableCell>
+                      <TableCell align="end" className="font-medium tabular-nums">{t.amount > 0 ? money(t.amount) : ''}</TableCell>
                     </TableRow>
                   ))}
                 </TableBody>

@@ -55,7 +55,8 @@ export function SiteHeader({ product = 'Acme', mark, links = SHOP, current, sear
           {person ? (
             <a href="#account" className="flex items-center rounded-full p-1"><Avatar size="sm" name={person.name} src={person.src} alt={account} /></a>
           ) : <IconButton href="#account" icon="person" label="Account" variant="ghost" />}
-          {bag == null ? null : <Button href="#bag" variant="ghost" startIcon="shopping_bag" aria-label={many}>{bag}</Button>}
+          {bag == null ? null : bag === 0 ? <IconButton href="#bag" icon="shopping_bag" label={many} variant="ghost" />
+            : <Button href="#bag" variant="ghost" startIcon="shopping_bag" aria-label={many}>{bag}</Button>}
           {children}
         </>
       )}>
