@@ -17,6 +17,7 @@ import { OfflineBanner } from '../../components/OfflineBanner/OfflineBanner';
 import { Skeleton } from '../../components/Skeleton/Skeleton';
 import { SkipLink } from '../../components/SkipLink/SkipLink';
 import { EmptyLoadFailed } from '../../blocks/EmptyStates/EmptyStates';
+import { SiteHeader } from '../../blocks/SiteHeader/SiteHeader';
 import { useLocale } from '../../internal/provider';
 import { StayInside, StayOutside } from './StayAbout';
 import { StayGallery } from './StayGallery';
@@ -56,6 +57,9 @@ export interface StayPageProps {
 }
 
 const plural = (n: number, one: string) => `${n} ${one}${n === 1 ? '' : 's'}`;
+
+// The pages of this site. Yours go here.
+const LINKS = [{ label: 'Stays', href: '#stays' }, { label: 'Saved', href: '#saved' }, { label: 'Trips', href: '#trips' }];
 
 /** One place to stay: its photos, what people ask, and a price that follows the dates. */
 export function StayPage({ place = demoPlace, today = '2026-03-11', defaultDates, currency = 'IDR', cancelDays = 5, onReserve, loading = false, loadFailed = false, onRetry, online }: StayPageProps) {
@@ -97,6 +101,7 @@ export function StayPage({ place = demoPlace, today = '2026-03-11', defaultDates
     return (
       <div className="min-h-screen bg-bg text-fg">
         <SkipLink />
+        <SiteHeader product="Acme Stays" links={LINKS} current="Stays" search={false} size="xl" />
         <main id="main" className="outline-none" aria-busy={loading && !loadFailed ? true : undefined}>
           <Container size="xl" className="py-8">
             <Heading level={1} className="sr-only">A place to stay</Heading>
@@ -109,6 +114,7 @@ export function StayPage({ place = demoPlace, today = '2026-03-11', defaultDates
   return (
     <div className="min-h-screen bg-bg text-fg">
       <SkipLink />
+      <SiteHeader product="Acme Stays" links={LINKS} current="Stays" search={false} size="xl" />
       <main id="main" className="outline-none">
         <Container size="xl" className="flex flex-col gap-6 py-8">
           <OfflineBanner online={online} placement="inline">This is the place as it was when the page loaded. Reserving it needs a connection.</OfflineBanner>

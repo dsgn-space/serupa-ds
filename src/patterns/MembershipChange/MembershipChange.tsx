@@ -11,6 +11,7 @@ import { OfflineBanner } from '../../components/OfflineBanner/OfflineBanner';
 import { Radio, RadioGroup } from '../../components/Radio/Radio';
 import { SegmentedControl } from '../../components/SegmentedControl/SegmentedControl';
 import { SkipLink } from '../../components/SkipLink/SkipLink';
+import { SiteHeader } from '../../blocks/SiteHeader/SiteHeader';
 import { useLocale } from '../../internal/provider';
 import { addMonths, dayBefore, demoPlans, yearTotal, type GymPlan, type MembershipChangeTo } from './membership';
 
@@ -42,6 +43,9 @@ export interface MembershipChangeProps {
       the page, with what still works. */
   online?: boolean | undefined;
 }
+
+// The pages of this site. Yours go here.
+const LINKS = [{ label: 'Classes', href: '#classes' }, { label: 'Coaches', href: '#coaches' }, { label: 'Membership', href: '#membership' }];
 
 /** Pause, change or cancel a membership. */
 export function MembershipChange({ plans = demoPlans, current = 'anytime', nextPayment = '2026-04-05', longestPause = 3, defaultTab = 'pause', currency = 'IDR', onChange, online }: MembershipChangeProps) {
@@ -75,6 +79,7 @@ export function MembershipChange({ plans = demoPlans, current = 'anytime', nextP
   return (
     <div className="min-h-screen bg-bg text-fg">
       <SkipLink />
+      <SiteHeader product="Acme Gym" links={LINKS} current="Membership" search={false} size="md" />
       <main id="main" className="outline-none">
         <Container size="md" className="flex flex-col gap-8 py-8">
           <OfflineBanner online={online} placement="inline">You can look at what each choice does. Changing anything needs a connection.</OfflineBanner>

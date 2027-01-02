@@ -16,6 +16,7 @@ import { OfflineBanner } from '../../components/OfflineBanner/OfflineBanner';
 import { Radio, RadioGroup } from '../../components/Radio/Radio';
 import { SkipLink } from '../../components/SkipLink/SkipLink';
 import { Textarea } from '../../components/Textarea/Textarea';
+import { SiteHeader } from '../../blocks/SiteHeader/SiteHeader';
 import { useLocale } from '../../internal/provider';
 import { SEA_BED } from './stayCheckoutPhotos';
 
@@ -72,6 +73,9 @@ const demoStay: CheckoutStay = {
 type Problem = 'name' | 'email';
 const plural = (n: number, one: string) => `${n} ${one}${n === 1 ? '' : 's'}`;
 
+// The pages of this site. Yours go here.
+const LINKS = [{ label: 'Stays', href: '#stays' }, { label: 'Saved', href: '#saved' }, { label: 'Trips', href: '#trips' }];
+
 /** The stay and its bill beside a short form, then the booked page. */
 export function StayCheckout({ stay = demoStay, currency = 'IDR', prepaidDiscount = 10, phone = '0363 555 0142', onBook, onBack, online }: StayCheckoutProps) {
   const locale = useLocale(), ids = React.useId();
@@ -119,6 +123,7 @@ export function StayCheckout({ stay = demoStay, currency = 'IDR', prepaidDiscoun
     return (
       <div className="min-h-screen bg-bg text-fg">
         <SkipLink />
+        <SiteHeader product="Acme Stays" links={LINKS} current="Stays" search={false} />
         <main id="main" className="outline-none">
           <Container size="md" className="flex flex-col gap-8 py-12">
             {stay.photo ? <Image src={stay.photo.src} alt={stay.photo.alt} ratio={2.2} /> : null}
@@ -141,6 +146,7 @@ export function StayCheckout({ stay = demoStay, currency = 'IDR', prepaidDiscoun
   return (
     <div className="min-h-screen bg-bg text-fg">
       <SkipLink />
+      <SiteHeader product="Acme Stays" links={LINKS} current="Stays" search={false} />
       <main id="main" className="outline-none">
         <Container size="lg" className="flex flex-col gap-8 py-8">
           <OfflineBanner online={online} placement="inline">You can fill this in now. Booking needs a connection.</OfflineBanner>

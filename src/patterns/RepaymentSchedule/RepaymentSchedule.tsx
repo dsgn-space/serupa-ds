@@ -13,6 +13,7 @@ import { Skeleton } from '../../components/Skeleton/Skeleton';
 import { SkipLink } from '../../components/SkipLink/SkipLink';
 import { Toaster, toast } from '../../components/Toast/Toast';
 import { EmptyLoadFailed } from '../../blocks/EmptyStates/EmptyStates';
+import { SiteHeader } from '../../blocks/SiteHeader/SiteHeader';
 import { useLocale } from '../../internal/provider';
 import { PayDialog, type PayAsk } from './PayDialog';
 import { PayMonths } from './PayMonths';
@@ -47,6 +48,9 @@ export interface RepaymentScheduleProps {
   online?: boolean | undefined;
 }
 
+// The pages of this site. Yours go here.
+const LINKS = [{ label: 'Payments', href: '#payments' }, { label: 'Shops', href: '#shops' }, { label: 'Help', href: '#help' }];
+
 /** What's owed, as months that get shorter until it's done. */
 export function RepaymentSchedule({ plans: startPlans = demoPlans, bank = 'BCA, ending in 4021', currency = 'IDR', onPay, loading = false, loadFailed = false, onRetry, online }: RepaymentScheduleProps) {
   const locale = useLocale(), id = React.useId();
@@ -74,6 +78,7 @@ export function RepaymentSchedule({ plans: startPlans = demoPlans, bank = 'BCA, 
   return (
     <div className="min-h-screen bg-bg text-fg">
       <SkipLink />
+      <SiteHeader product="Acme Pay" links={LINKS} current="Payments" search={false} />
       <main id="main" className="outline-none" aria-busy={loading && !loadFailed ? true : undefined}>
         <Container size="lg" className="flex flex-col gap-12 py-8">
           <OfflineBanner online={online} placement="inline">Your payments are as they were when the page loaded. Paying needs a connection.</OfflineBanner>
