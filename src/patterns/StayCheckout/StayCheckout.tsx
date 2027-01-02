@@ -123,8 +123,8 @@ export function StayCheckout({ stay = demoStay, currency = 'IDR', prepaidDiscoun
           <Container size="md" className="flex flex-col gap-8 py-12">
             {stay.photo ? <Image src={stay.photo.src} alt={stay.photo.alt} ratio={2.2} /> : null}
             <div className="flex flex-col gap-2">
-              <Heading level={1} size="4xl" ref={title} tabIndex={-1} className="text-balance outline-none">{`See you on ${formatDate(stay.start, locale, { options: { weekday: 'long', month: 'long', day: 'numeric' } })}`}</Heading>
-              <p className="m-0 text-lg text-fg-secondary">{`Your ${stay.name.toLowerCase()} is booked. We’ve sent the details to ${form.email.trim()}.`}</p>
+              <Heading level={1} ref={title} tabIndex={-1} className="text-balance outline-none">{`See you on ${formatDate(stay.start, locale, { options: { weekday: 'long', month: 'long', day: 'numeric' } })}`}</Heading>
+              <p className="m-0 text-fg-secondary">{`Your ${stay.name.toLowerCase()} is booked. We’ve sent the details to ${form.email.trim()}.`}</p>
             </div>
             <DescriptionList dividers>
               <DescriptionItem term="Booking reference"><span className="font-semibold">{reference}</span></DescriptionItem>

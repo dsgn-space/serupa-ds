@@ -21,8 +21,7 @@ import { addMonths, demoPlans, linesOf, payOff, type PayPlan } from './payPlans'
 /* Repayment schedule: the next payment, every month after it, and the day it's all paid. For an app to copy. What it
    carries (WCAG 2.2):
    - 3.3.4: every payment is confirmed with its amount and its bank account.
-   - 1.3.1, 1.4.1: each month is a button that says its name and its total, and a plan's progress is a number beside
-     its bar.
+   - 1.3.1, 1.4.1: the months are a list, and a plan's progress is a number beside its bar.
    - 2.4.3: closing the dialog gives focus back. After a payment it goes to the h1, which says what's next.
    - 4.1.3: what was paid is said in a toast.
    Money is the app's job: onPay gets what was agreed. Reject its promise when it fails. */
@@ -53,7 +52,6 @@ export function RepaymentSchedule({ plans: startPlans = demoPlans, bank = 'BCA, 
   const locale = useLocale(), id = React.useId();
   const money = (n: number) => formatNumber(n, locale, { style: 'currency', currency, currencyDisplay: 'narrowSymbol', maximumFractionDigits: currency === 'IDR' ? 0 : undefined });
   const day = (iso: string) => formatDate(iso, locale, { options: { weekday: 'short', month: 'short', day: 'numeric' } });
-  const month = (iso: string) => formatDate(iso + '-01', locale, { options: { month: 'long' } });
   const [plans, setPlans] = React.useState(startPlans);
   // What the app passes once loading ends, or a retry works, replaces what was there.
   const waiting = loading || loadFailed;
@@ -86,13 +84,13 @@ export function RepaymentSchedule({ plans: startPlans = demoPlans, bank = 'BCA, 
             </div>
           ) : (
             <div className="flex flex-col items-start gap-4">
-              <Heading level={1} size="4xl" ref={title} tabIndex={-1} className="text-balance outline-none">{next ? `${money(next.amount)} on ${formatDate(next.day, locale, { options: { weekday: 'long', month: 'long', day: 'numeric' } })}` : 'You don’t owe anything'}</Heading>
-              {next ? <><p className="m-0 text-lg text-fg-secondary">{`For the ${next.plan.item.toLowerCase()}, payment ${next.n} of ${next.plan.of}. We take it from ${bank}.`}</p><Button size="lg" aria-haspopup="dialog" onClick={() => question(next.plan, false)}>Pay it now</Button></> : null}
+              <Heading level={1} ref={title} tabIndex={-1} className="text-balance outline-none">{next ? `${money(next.amount)} on ${formatDate(next.day, locale, { options: { weekday: 'long', month: 'long', day: 'numeric' } })}` : 'You don’t owe anything'}</Heading>
+              {next ? <><p className="m-0 text-fg-secondary">{`For the ${next.plan.item.toLowerCase()}, payment ${next.n} of ${next.plan.of}. We take it from ${bank}.`}</p><Button size="lg" aria-haspopup="dialog" onClick={() => question(next.plan, false)}>Pay it now</Button></> : null}
             </div>
           )}
           {waiting ? null : !next ? <Card><EmptyState icon="savings" headingLevel={2} title="Nothing to pay back" description="When you borrow or pay a shop later, every payment shows up here, month by month." /></Card> : (
             <>
-              <PayMonths lines={lines} money={money} day={day} month={month} />
+              <PayMonths lines={lines} money={money} />
               <section aria-labelledby={id} className="flex flex-col gap-4">
                 <div className="flex flex-col gap-1">
                   <Heading level={2} size="lg" id={id}>What you’re paying for</Heading>

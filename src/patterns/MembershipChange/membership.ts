@@ -2,7 +2,6 @@
 
 export interface GymPlan { id: string; name: string; price: number; what: string }
 export type MembershipChangeTo = { kind: 'pause'; months: number } | { kind: 'plan'; plan: GymPlan } | { kind: 'cancel' };
-export interface MemberMonth { day: string; pays: number; state: 'on' | 'paused' | 'ended' }
 
 /** The same day some months later, or the month's last day when it's shorter. */
 export function addMonths(iso: string, n: number): string {
@@ -11,14 +10,9 @@ export function addMonths(iso: string, n: number): string {
   return new Date(Date.UTC(y, m - 1 + n, Math.min(d, last))).toISOString().slice(0, 10);
 }
 export const dayBefore = (iso: string): string => new Date(Date.parse(iso + 'T00:00:00Z') - 86_400_000).toISOString().slice(0, 10);
-/** The next twelve payments from a day on, with a change or without one. */
-export const yearOf = (plan: GymPlan, next: string, change?: MembershipChangeTo): MemberMonth[] => Array.from({ length: 12 }, (_, i) => {
-  const day = addMonths(next, i);
-  if (change?.kind === 'cancel') return { day, pays: 0, state: 'ended' };
-  if (change?.kind === 'pause' && i < change.months) return { day, pays: 0, state: 'paused' };
-  return { day, pays: change?.kind === 'plan' ? change.plan.price : plan.price, state: 'on' };
-});
-export const totalOf = (months: readonly MemberMonth[]): number => months.reduce((n, m) => n + m.pays, 0);
+/** What the next twelve payments come to, with a change or without one. */
+export const yearTotal = (plan: GymPlan, change?: MembershipChangeTo): number =>
+  change?.kind === 'cancel' ? 0 : change?.kind === 'pause' ? plan.price * Math.max(0, 12 - change.months) : 12 * (change?.kind === 'plan' ? change.plan.price : plan.price);
 
 export const demoPlans: readonly GymPlan[] = [
   { id: 'offpeak', name: 'Off-peak', price: 290_000, what: 'Weekdays from 9:00 AM to 4:00 PM' },

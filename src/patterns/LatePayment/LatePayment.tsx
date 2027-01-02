@@ -10,7 +10,6 @@ import { formatDate } from '../../components/FormattedDate/FormattedDate';
 import { formatNumber } from '../../components/FormattedNumber/formatNumber';
 import { Heading } from '../../components/Heading/Heading';
 import { Link } from '../../components/Link/Link';
-import { Meter } from '../../components/Meter/Meter';
 import { OfflineBanner } from '../../components/OfflineBanner/OfflineBanner';
 import { Radio, RadioGroup } from '../../components/Radio/Radio';
 import { SkipLink } from '../../components/SkipLink/SkipLink';
@@ -19,7 +18,6 @@ import { useLocale } from '../../internal/provider';
 
 /* Late payment: a payment was missed, and here are the ways out. For an app to copy. What it carries (WCAG 2.2):
    - 3.3.2, 3.3.4: each way says what it costs and when, and the button repeats it.
-   - 1.4.1: the fee is a number beside its bar, with the most it can reach.
    - 1.3.1: the ways are a named group of radios, and what happens next is an ordered list with its days.
    - 3.3.1: a day that's missing is said beside its field, which takes focus.
    - 2.4.3: once it's settled, the new page's h1 takes focus.
@@ -100,7 +98,7 @@ export function LatePayment({ payment = { item: 'Phone', amount: 645_000, due: '
       <main id="main" className="outline-none">
         {done ? (
           <Container size="md" className="flex flex-col gap-8 py-12">
-            <Heading level={1} size="4xl" ref={title} tabIndex={-1} className="text-balance outline-none">{choice === 'now' ? 'Paid, and you’re back on track' : choice === 'help' ? 'We’ll call you tomorrow' : `You’re set until ${date(answer.later?.day ?? today)}`}</Heading>
+            <Heading level={1} ref={title} tabIndex={-1} className="text-balance outline-none">{choice === 'now' ? 'Paid, and you’re back on track' : choice === 'help' ? 'We’ll call you tomorrow' : `You’re set until ${date(answer.later?.day ?? today)}`}</Heading>
             {next}
             <p className="m-0 text-fg-secondary">If something changes, call us on <Link href={`tel:${phone.replace(/\s/g, '')}`}>{phone}</Link>.</p>
           </Container>
@@ -108,8 +106,8 @@ export function LatePayment({ payment = { item: 'Phone', amount: 645_000, due: '
           <Container size="lg" className="flex flex-col gap-8 py-8">
             <OfflineBanner online={online} placement="inline">You can look at the choices. Paying or moving it needs a connection.</OfflineBanner>
             <div className="flex flex-col gap-2">
-              <Heading level={1} size="4xl" className="text-balance">{`Your ${payment.item.toLowerCase()} payment is ${days} ${days === 1 ? 'day' : 'days'} late`}</Heading>
-              <p className="m-0 text-lg text-fg-secondary">{`It happens. ${money(payment.amount)} was due on ${date(payment.due)}. Here’s how you can put it right.`}</p>
+              <Heading level={1} className="text-balance">{`Your ${payment.item.toLowerCase()} payment is ${days} ${days === 1 ? 'day' : 'days'} late`}</Heading>
+              <p className="m-0 text-fg-secondary">{`${money(payment.amount)} was due on ${date(payment.due)}. The late fee is ${money(fee)} so far, and never more than ${money(lateFee.atMost)}.`}</p>
             </div>
             <div className="grid grid-cols-1 items-start gap-8 lg:grid-cols-5">
               <div className="flex min-w-0 flex-col gap-5 lg:col-span-3">
@@ -128,7 +126,6 @@ export function LatePayment({ payment = { item: 'Phone', amount: 645_000, due: '
                 ) : null}
               </div>
               <Card as="section" variant="elevated" aria-labelledby={id} className="top-8 flex flex-col gap-5 lg:sticky lg:col-span-2">
-                <Meter value={fee} max={lateFee.atMost} label="Late fee" showValue formatValue={() => `${money(fee)} of ${money(lateFee.atMost)} at most`} />
                 <Heading level={2} size="lg" id={id}>What happens next</Heading>
                 <div aria-live="polite">{next}</div>
                 {failed ? <Alert tone="danger" title="Nothing has changed">Something went wrong on our side, and no money was taken. Try again in a minute.</Alert> : null}

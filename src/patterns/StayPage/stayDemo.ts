@@ -46,10 +46,10 @@ export const demoPlace: StayPlace = {
   ],
   where: 'On the coast road in Amed, East Bali. The airport is two and a half hours away, and we can send a car.',
   near: [
-    { icon: 'scuba_diving', name: 'House reef', away: '10 steps', x: 47, y: 26 },
-    { icon: 'beach_access', name: 'Jemeluk Bay', away: '5 minutes on foot', x: 21, y: 32 },
-    { icon: 'restaurant', name: 'Warung Enak', away: '8 minutes on foot', x: 73, y: 58 },
-    { icon: 'landscape', name: 'Lempuyang Temple', away: '35 minutes by car', x: 86, y: 84 },
+    { icon: 'scuba_diving', name: 'House reef', away: '10 steps' },
+    { icon: 'beach_access', name: 'Jemeluk Bay', away: '5 minutes on foot' },
+    { icon: 'restaurant', name: 'Warung Enak', away: '8 minutes on foot' },
+    { icon: 'landscape', name: 'Lempuyang Temple', away: '35 minutes by car' },
   ],
   rules: [
     { title: 'Arrive and leave', lines: ['Arrive from 2:00 PM', 'Leave by 12:00 PM', 'We keep your bags before and after'] },

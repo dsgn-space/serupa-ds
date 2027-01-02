@@ -4,7 +4,7 @@ import { render } from 'vitest-browser-react';
 import { page } from 'vitest/browser';
 import { SerupaProvider } from '../../internal/provider';
 import { MembershipChange } from './MembershipChange';
-import { demoPlans, totalOf, yearOf } from './membership';
+import { addMonths, demoPlans, yearTotal } from './membership';
 
 // Membership change: pause, change plan or cancel, what the year comes to, and a way back.
 const button = (name: string) => page.getByRole('button', { name });
@@ -16,18 +16,18 @@ const show = (ui: React.ReactElement) => render(ui, { wrapper: ({ children }) =>
 describe('Patterns/Membership change', () => {
   test('the year: a pause skips its months, a plan changes the price, and a cancel takes nothing', () => {
     const plan = demoPlans[1]!;
-    expect(totalOf(yearOf(plan, '2026-04-05'))).toBe(5_400_000);
-    expect(yearOf(plan, '2026-04-05', { kind: 'pause', months: 2 }).map((m) => m.state).slice(0, 3)).toEqual(['paused', 'paused', 'on']);
-    expect(totalOf(yearOf(plan, '2026-04-05', { kind: 'plan', plan: demoPlans[0]! }))).toBe(3_480_000);
-    expect(totalOf(yearOf(plan, '2026-04-05', { kind: 'cancel' }))).toBe(0);
-    expect(yearOf(plan, '2026-01-31')[1]!.day).toBe('2026-02-28');
+    expect(yearTotal(plan)).toBe(5_400_000);
+    expect(yearTotal(plan, { kind: 'pause', months: 2 })).toBe(4_500_000);
+    expect(yearTotal(plan, { kind: 'plan', plan: demoPlans[0]! })).toBe(3_480_000);
+    expect(yearTotal(plan, { kind: 'cancel' })).toBe(0);
+    expect(addMonths('2026-01-31', 1)).toBe('2026-02-28');
   });
 
   test('a pause says until when, and can be taken back', async () => {
     const onChange = vi.fn<(change: unknown) => unknown>();
     await show(<MembershipChange onChange={onChange} />);
     await page.getByRole('radio', { name: '2 months' }).click();
-    await expect.element(page.getByText(/^Rp\s900,000 less than now/)).toBeInTheDocument();
+    await expect.element(page.getByText(/Rp\s900,000 less than now/)).toBeInTheDocument();
     await button('Pause until June 5').click();
     await expect.element(title('Paused until June 5')).toHaveFocus();
     await button('Take it back').click();
@@ -40,7 +40,7 @@ describe('Patterns/Membership change', () => {
     await show(<MembershipChange onChange={onChange} />);
     await open('Change plan');
     await page.getByRole('radio', { name: 'Classes' }).click();
-    await expect.element(page.getByText(/^Rp\s2,400,000 more than now/)).toBeInTheDocument();
+    await expect.element(page.getByText(/Rp\s2,400,000 more than now/)).toBeInTheDocument();
     await button('Change to Classes').click();
     await expect.element(title('Classes from April 5')).toBeInTheDocument();
     expect(onChange).toHaveBeenCalledWith({ kind: 'plan', plan: demoPlans[2] });

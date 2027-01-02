@@ -7,7 +7,7 @@ import type { StayPhoto } from './stayRates';
 /* The place's photos: five at the top of the page, each opening full size, where the rest are too. */
 
 /** A size worked out here, set through the element too: a strict Content Security Policy blocks it in server HTML. */
-export const sized = (style: React.CSSProperties) => ({ style, ref: (el: HTMLElement | null) => { if (el) Object.assign(el.style, style); } });
+const sized = (style: React.CSSProperties) => ({ style, ref: (el: HTMLElement | null) => { if (el) Object.assign(el.style, style); } });
 
 /** A photo that opens full size. */
 export function PhotoButton({ photo, onOpen, shape, className = '' }: { photo: StayPhoto; onOpen: () => void; shape: string; className?: string }) {

@@ -24,11 +24,9 @@ describe('Patterns/Repayment schedule', () => {
 
   test('a month says what it’s made of', async () => {
     await show(<RepaymentSchedule />);
-    await expect.element(button(/^Mar, Rp\s645,000/)).toHaveAttribute('aria-pressed', 'true');
-    await button(/^Apr, Rp\s1,595,000/).click();
-    const made = page.getByRole('region', { name: 'You’re done on August 5' });
-    await expect.element(made.getByRole('heading', { name: 'April' })).toBeInTheDocument();
-    await expect.element(made.getByText(/^Motorbike repair/)).toBeInTheDocument();
+    const april = page.getByRole('region', { name: 'You’re done on August 5' }).getByRole('listitem').nth(1);
+    await expect.element(april.getByText(/^Rp\s1,595,000$/)).toBeInTheDocument();
+    await expect.element(april.getByText('Motorbike repair, Apr 12')).toBeInTheDocument();
   });
 
   test('the next payment is confirmed, taken, and followed by the one after it', async () => {

@@ -96,8 +96,8 @@ export function LoanReview({ application: a = tooMuch, defaultAnswer, today = '2
             <>
               <div className="flex flex-wrap items-start justify-between gap-4">
                 <div className="flex flex-col gap-2">
-                  <Heading level={1} size="4xl">{a.person}</Heading>
-                  <p className="m-0 text-lg text-fg-secondary">{`Asks for ${money(a.amount, locale)} over ${plural(a.months, 'month')}, for ${a.purpose}.`}</p>
+                  <Heading level={1}>{a.person}</Heading>
+                  <p className="m-0 text-fg-secondary">{`Asks for ${money(a.amount, locale)} over ${plural(a.months, 'month')}, for ${a.purpose}.`}</p>
                 </div>
                 {answer ? null : <Badge tone={a.answerBy.slice(0, 10) === today ? 'warning' : 'neutral'}>{`Answer by ${answerTime(a.answerBy, today, locale)}`}</Badge>}
               </div>

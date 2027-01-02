@@ -18,10 +18,3 @@ export function quote(price: number, months: number): { each: number; cost: numb
 }
 /** The days of the payments: one is due in 30 days, several on the same day of each month. */
 export const payDays = (today: string, months: number): string[] => (months === 1 ? [addDays(today, 30)] : Array.from({ length: months }, (_, i) => addMonths(today, i + 1)));
-
-/** Each month from the first payment to the last one owed: what's owed already, and what this adds. */
-export function monthsAhead(days: readonly string[], each: number, owed: Readonly<Record<string, number>>): { month: string; owed: number; added: number }[] {
-  const from = days[0]!.slice(0, 7), to = [days.at(-1)!.slice(0, 7), ...Object.keys(owed)].sort().at(-1)!, out = [];
-  for (let m = from; m <= to; m = addMonths(m + '-01', 1).slice(0, 7)) out.push({ month: m, owed: owed[m] ?? 0, added: days.some((d) => d.startsWith(m)) ? each : 0 });
-  return out;
-}

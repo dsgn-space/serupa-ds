@@ -28,7 +28,6 @@ import { cheaperDates, nearestFree, nightLines, nightsOf, noChangeover, shiftDay
    - 3.3.2: the price is the whole stay with taxes and fees, and its bill is open, not behind a link.
    - 3.3.3: dates someone else has say which night, and offer the nearest that are free.
    - 4.1.3: a change of dates says the new price in a status.
-   - 1.4.1: the map is a drawing; the list beside it says how far each place is.
    Reserving is the app's job: onReserve gets the dates, the guests and the total. */
 
 export interface StayReservation extends StayDates { guests: number; total: number }
@@ -114,7 +113,7 @@ export function StayPage({ place = demoPlace, today = '2026-03-11', defaultDates
         <Container size="xl" className="flex flex-col gap-6 py-8">
           <OfflineBanner online={online} placement="inline">This is the place as it was when the page loaded. Reserving it needs a connection.</OfflineBanner>
           <div className="flex flex-col gap-2">
-            <Heading level={1} size="4xl" className="text-balance">{place.name}</Heading>
+            <Heading level={1} className="text-balance">{place.name}</Heading>
             <p className="m-0 flex flex-wrap items-center gap-x-4 gap-y-1 text-fg-secondary">
               <Link href="#reviews" className="inline-flex items-center gap-1"><Icon name="star" size="sm" />{`${place.score} from ${place.count} guests`}</Link>
               <span>{place.line}</span>

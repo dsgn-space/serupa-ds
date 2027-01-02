@@ -34,8 +34,8 @@ export interface StayPlace {
   reviews: readonly { name: string; when: string; stars: number; text: string }[];
   /** The address, and how to get there. */
   where: string;
-  /** x and y place each on the map, in percent. The place itself is in the middle. */
-  near: readonly { icon: IconSource & string; name: string; away: string; x: number; y: number }[];
+  /** What is near, and how far. */
+  near: readonly { icon: IconSource & string; name: string; away: string }[];
   rules: readonly { title: string; lines: readonly string[] }[];
 }
 export interface StayDates { start: string; end: string }

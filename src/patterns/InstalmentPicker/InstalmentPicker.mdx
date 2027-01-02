@@ -5,7 +5,7 @@ import * as Stories from './InstalmentPicker.stories';
 
 # Instalment picker
 
-How to pay for one thing later. Each choice says what it costs in all, and what the months ahead come to with what's owed already.
+How to pay for one thing later. Each choice says what it costs in all, and what the first month comes to with what's owed already.
 
 <Canvas of={Stories.Default} />
 
@@ -23,8 +23,7 @@ How to pay for one thing later. Each choice says what it costs in all, and what 
 ## What each part is for
 
 - **Each choice has the payment, what it adds to the price, and the total** in money, not a percentage a month (3.3.2).
-- **What next month comes to** is the largest number on the page, because that's the one people forget. It's said again when the choice changes (4.1.3).
-- **The bars** show this on top of what they pay already, until the last payment. Each has its month and amount for a screen reader (1.1.1).
+- **What the first month comes to**, with everything else they pay, is a sentence above the button, because people forget it. It's said again when the choice changes (4.1.3).
 - **The button says the whole amount**, so nobody agrees to a number they haven't seen (3.3.4).
 - **Late fees are on the page before it's agreed**, with the most they can reach.
 - **The free choice comes first**, and is the one chosen unless you say otherwise.

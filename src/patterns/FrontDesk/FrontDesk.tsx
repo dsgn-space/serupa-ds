@@ -11,7 +11,6 @@ import { formatNumber } from '../../components/FormattedNumber/formatNumber';
 import { Heading } from '../../components/Heading/Heading';
 import { Icon } from '../../components/Icon/Icon';
 import { OfflineBanner } from '../../components/OfflineBanner/OfflineBanner';
-import { Progress } from '../../components/Progress/Progress';
 import { Skeleton } from '../../components/Skeleton/Skeleton';
 import { SkipLink } from '../../components/SkipLink/SkipLink';
 import { Toaster, toast } from '../../components/Toast/Toast';
@@ -26,7 +25,7 @@ import { demoArrivals, demoDepartures, dueOn, type DeskArrival, type DeskDepartu
    - 3.3.4, 4.1.3: a step happens at once, a toast says it and offers Undo, and one that can't be saved goes back and
      says so.
    - 2.4.3: a row that goes when it's done passes focus to the next one, or to its list's heading.
-   - 1.4.1: whether a room is ready or a bill is paid is a word, not only a color.
+   - 1.4.1: what's in the way of a check-in or a check-out is a word, not only a color.
    Saving is the app's job: onChange gets each change. Reject its promise when saving fails. */
 
 /** What was done, with the guest as they now are. */
@@ -129,7 +128,7 @@ export function FrontDesk({ today = '2026-03-13', arrivals: startArrivals = demo
                 {toCome.map((a) => (
                   <DeskRow key={a.id} id={a.id} room={a.room.number} guest={a.guest} note={a.note}
                     line={[a.eta ? time(a.eta) : '', plural(a.nights, 'night'), plural(a.people, 'guest')].filter(Boolean).join(' · ')}
-                    badge={<Badge dot tone={a.room.waitingFor ? 'warning' : 'success'}>{a.room.waitingFor ?? 'Room ready'}</Badge>}
+                    badge={a.room.waitingFor ? <Badge dot tone="warning">{a.room.waitingFor}</Badge> : null}
                     action={!a.room.waitingFor ? <Button aria-label={`Check in ${a.guest}`} onClick={() => checkIn(a)}>Check in</Button>
                       : a.other ? <Button variant="secondary" aria-label={`Move to ${a.other.number}, a ${a.other.type.toLowerCase()} that’s ready: ${a.guest}`} onClick={() => move(a)}>{`Move to ${a.other.number}`}</Button> : null} />
                 ))}
@@ -139,7 +138,7 @@ export function FrontDesk({ today = '2026-03-13', arrivals: startArrivals = demo
                   const due = dueOn(d);
                   return (
                     <DeskRow key={d.id} id={d.id} room={d.room} guest={d.guest} note={d.note}
-                      badge={due > 0 ? <Badge dot tone="warning">{`${money(due)} to pay`}</Badge> : <Badge dot tone="success">Paid</Badge>}
+                      badge={due > 0 ? <Badge dot tone="warning">{`${money(due)} to pay`}</Badge> : null}
                       action={due > 0 ? <Button variant="secondary" aria-haspopup="dialog" aria-label={`Open bill for ${d.guest}`} onClick={() => { afterBill.current = null; setBillId(d.id); }}>Open bill</Button>
                         : <Button aria-label={`Check out ${d.guest}`} onClick={() => checkOut(d)}>Check out</Button>} />
                   );
@@ -168,10 +167,10 @@ function DeskList({ title, left, total, word, none, children }: { title: string;
   const id = React.useId();
   return (
     <section aria-labelledby={id} className="flex min-w-0 flex-col gap-4">
-      <div className="flex flex-col gap-2">
+      <div className="flex flex-wrap items-baseline justify-between gap-x-4 gap-y-1">
         {/* Takes focus when the last row, and its button, go. */}
         <Heading level={2} size="lg" id={id} tabIndex={-1} className="outline-none">{title}</Heading>
-        {total ? <Progress size="sm" value={total - left} max={total} label={<span className="font-normal text-fg-secondary">{`${total - left} of ${total} ${word}`}</span>} /> : null}
+        {total ? <p className="m-0 text-sm text-fg-secondary">{`${total - left} of ${total} ${word}`}</p> : null}
       </div>
       <Card padding="none">
         {left ? <ul role="list" className="m-0 list-none divide-y divide-separator p-0">{children}</ul> : <p className="m-0 p-6 text-fg-secondary">{total ? `Everyone is ${word}.` : none}</p>}
@@ -190,7 +189,7 @@ function DeskRow({ id, room, guest, line, note, badge, action }: { id: string; r
           <Heading level={3} size="base">{guest}</Heading>
           {line ? <p className="m-0 text-sm text-fg-secondary">{line}</p> : null}
           {note ? <p className="m-0 flex items-start gap-2 text-sm"><Icon name="sticky_note_2" size="sm" className="mt-0.5 text-fg-secondary" />{note}</p> : null}
-          <div className="mt-1">{badge}</div>
+          {badge ? <div className="mt-1">{badge}</div> : null}
         </div>
         {action}
       </div>

@@ -1,6 +1,5 @@
 'use client';
 import * as React from 'react';
-import { Avatar } from '../../components/Avatar/Avatar';
 import { Badge } from '../../components/Badge/Badge';
 import { Button } from '../../components/Button/Button';
 import { Card } from '../../components/Card/Card';
@@ -100,7 +99,7 @@ export function ClassSchedule({ classes = DEMO, defaultMine = demoMine, now = NO
       <main id="main" className="outline-none" aria-busy={loading && !loadFailed ? true : undefined}>
         <Container size="xl" className="flex flex-col gap-8 py-8">
           <OfflineBanner online={online} placement="inline">You can look at the week. Taking or giving up a place needs a connection.</OfflineBanner>
-          <Heading level={1} size="4xl">Classes this week</Heading>
+          <Heading level={1}>Classes this week</Heading>
           {waitingToLoad ? <Card>{loadFailed ? <EmptyLoadFailed title="Couldn’t load the classes" onRetry={onRetry} headingLevel={2} /> : <Skeleton shape="text" lines={8} label="Loading the classes" />}</Card>
             : !classes.length ? <Card><EmptyState icon="event_busy" headingLevel={2} title="No classes this week" description="The gym is open as usual. Next week’s classes show up here on Sunday." /></Card> : (
               <div className="grid grid-cols-1 items-start gap-8 lg:grid-cols-3">
@@ -159,7 +158,6 @@ export function ClassSchedule({ classes = DEMO, defaultMine = demoMine, now = NO
                     <ul role="list" className="m-0 flex list-none flex-col gap-4 p-0">
                       {own.map((c) => (
                         <li key={c.id} className="flex items-center gap-3">
-                          <Avatar name={c.coach} aria-hidden="true" />
                           <div className="min-w-0"><p className="m-0 font-semibold">{c.name}</p><p className="m-0 text-sm text-fg-secondary">{`${short(c.start).replace(/^./, (x) => x.toUpperCase())}${mine[c.id] === 'line' ? ', in line' : ''}`}</p></div>
                         </li>
                       ))}

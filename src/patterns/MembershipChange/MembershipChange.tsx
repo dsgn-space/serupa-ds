@@ -2,7 +2,6 @@
 import * as React from 'react';
 import { Alert } from '../../components/Alert/Alert';
 import { Button } from '../../components/Button/Button';
-import { Card } from '../../components/Card/Card';
 import { Container } from '../../components/Container/Container';
 import { Field } from '../../components/Field/Field';
 import { formatDate } from '../../components/FormattedDate/FormattedDate';
@@ -13,12 +12,11 @@ import { Radio, RadioGroup } from '../../components/Radio/Radio';
 import { SegmentedControl } from '../../components/SegmentedControl/SegmentedControl';
 import { SkipLink } from '../../components/SkipLink/SkipLink';
 import { useLocale } from '../../internal/provider';
-import { addMonths, dayBefore, demoPlans, totalOf, yearOf, type GymPlan, type MembershipChangeTo } from './membership';
+import { addMonths, dayBefore, demoPlans, yearTotal, type GymPlan, type MembershipChangeTo } from './membership';
 
 /* Membership change: pause it, change the plan, or cancel, all in one place. For an app to copy. What it
    carries (WCAG 2.2):
    - 3.3.2, 3.3.4: what happens and when is a sentence before the button, and the button says it again.
-   - 1.4.1, 1.1.1: the year's bars say their month, and paid, paused or ended, in words.
    - 4.1.3: what the year comes to is said again when the choice changes it.
    - 2.4.3: once it's done the h1 says so and takes focus, and there's a way back.
    Saving is the app's job: onChange gets the change, or null when it's taken back. Reject its promise when saving
@@ -45,14 +43,10 @@ export interface MembershipChangeProps {
   online?: boolean | undefined;
 }
 
-/** A size worked out here, set through the element too: a strict Content Security Policy blocks it in server HTML. */
-const sized = (style: React.CSSProperties) => ({ style, ref: (el: HTMLElement | null) => { if (el) Object.assign(el.style, style); } });
-
 /** Pause, change or cancel a membership. */
 export function MembershipChange({ plans = demoPlans, current = 'anytime', nextPayment = '2026-04-05', longestPause = 3, defaultTab = 'pause', currency = 'IDR', onChange, online }: MembershipChangeProps) {
-  const locale = useLocale(), id = React.useId();
-  const number = (n: number, options: Intl.NumberFormatOptions) => formatNumber(n, locale, { style: 'currency', currency, currencyDisplay: 'narrowSymbol', ...options });
-  const money = (n: number) => number(n, { maximumFractionDigits: currency === 'IDR' ? 0 : undefined });
+  const locale = useLocale();
+  const money = (n: number) => formatNumber(n, locale, { style: 'currency', currency, currencyDisplay: 'narrowSymbol', maximumFractionDigits: currency === 'IDR' ? 0 : undefined });
   const date = (iso: string) => formatDate(iso, locale, { options: { month: 'long', day: 'numeric' } });
   const plan = plans.find((p) => p.id === current) ?? plans[0]!, others = plans.filter((p) => p !== plan);
 
@@ -66,7 +60,7 @@ export function MembershipChange({ plans = demoPlans, current = 'anytime', nextP
 
   const other = others.find((p) => p.id === to) ?? others[0] ?? plan;
   const change: MembershipChangeTo = tab === 'pause' ? { kind: 'pause', months } : tab === 'plan' ? { kind: 'plan', plan: other } : { kind: 'cancel' };
-  const year = yearOf(plan, nextPayment, done ?? change), total = totalOf(year), less = totalOf(yearOf(plan, nextPayment)) - total, most = Math.max(...plans.map((p) => p.price));
+  const total = yearTotal(plan, change), less = yearTotal(plan) - total;
   const back = addMonths(nextPayment, months);
 
   const save = (next: MembershipChangeTo | null) => {
@@ -82,11 +76,11 @@ export function MembershipChange({ plans = demoPlans, current = 'anytime', nextP
     <div className="min-h-screen bg-bg text-fg">
       <SkipLink />
       <main id="main" className="outline-none">
-        <Container size="lg" className="flex flex-col gap-8 py-8">
+        <Container size="md" className="flex flex-col gap-8 py-8">
           <OfflineBanner online={online} placement="inline">You can look at what each choice does. Changing anything needs a connection.</OfflineBanner>
           <div className="flex flex-col gap-2">
-            <Heading level={1} size="4xl" ref={title} tabIndex={-1} className="text-balance outline-none">{!done ? 'Your membership' : done.kind === 'pause' ? `Paused until ${date(back)}` : done.kind === 'plan' ? `${done.plan.name} from ${date(nextPayment)}` : `Your membership ends on ${date(dayBefore(nextPayment))}`}</Heading>
-            <p className="m-0 text-lg text-fg-secondary">{done ? says : `${plan.name}, ${money(plan.price)} a month. The next payment is on ${date(nextPayment)}.`}</p>
+            <Heading level={1} ref={title} tabIndex={-1} className="text-balance outline-none">{!done ? 'Your membership' : done.kind === 'pause' ? `Paused until ${date(back)}` : done.kind === 'plan' ? `${done.plan.name} from ${date(nextPayment)}` : `Your membership ends on ${date(dayBefore(nextPayment))}`}</Heading>
+            <p className="m-0 text-fg-secondary">{done ? says : `${plan.name}, ${money(plan.price)} a month. The next payment is on ${date(nextPayment)}.`}</p>
           </div>
           {done ? null : (
             <div className="flex flex-col items-start gap-6">
@@ -102,29 +96,14 @@ export function MembershipChange({ plans = demoPlans, current = 'anytime', nextP
               ) : null}
             </div>
           )}
-          <Card as="section" aria-labelledby={id} className="flex flex-col gap-6">
-            <div className="flex flex-wrap items-baseline justify-between gap-x-6 gap-y-1">
-              <Heading level={2} size="lg" id={id}>Your next 12 months</Heading>
-              <p role="status" className="m-0 flex flex-wrap items-baseline gap-x-3"><span className="text-xl font-semibold tabular-nums">{money(total)}</span><span className="text-fg-secondary">{less ? `${money(Math.abs(less))} ${less > 0 ? 'less' : 'more'} than now` : ''}</span></p>
-            </div>
-            <ul role="list" aria-label="Month by month" className="m-0 grid list-none grid-cols-6 gap-x-2 gap-y-5 p-0 lg:grid-cols-12">
-              {year.map((m) => (
-                <li key={m.day} className="flex min-w-0 flex-col gap-2 text-center text-sm">
-                  <span aria-hidden="true" className="flex h-24 items-end">
-                    {m.state === 'on' ? <span className="w-full rounded-md bg-accent" {...sized({ height: `${(m.pays / most) * 100}%` })} /> : <span className="w-full rounded-md border border-dashed border-border-strong" {...sized({ height: `${(plan.price / most) * 100}%` })} />}
-                  </span>
-                  <span aria-hidden="true">{formatDate(m.day, locale, { options: { month: 'short' } })}</span>
-                  <span aria-hidden="true" className="text-xs text-fg-secondary">{m.state === 'on' ? formatNumber(m.pays, locale, { notation: 'compact' }) : m.state === 'paused' ? 'Paused' : 'None'}</span>
-                  <span className="sr-only">{`${formatDate(m.day, locale, { options: { month: 'long' } })}, ${m.state === 'on' ? money(m.pays) : m.state === 'paused' ? 'paused' : 'nothing to pay'}`}</span>
-                </li>
-              ))}
-            </ul>
-          </Card>
           {failed ? <Alert tone="danger" title="Nothing has changed">Something went wrong on our side. Your membership is as it was. Try again in a minute.</Alert> : null}
           <div className="flex flex-col items-start gap-4">
             {done ? <Button size="lg" variant="secondary" loading={busy} onClick={() => save(null)}>Take it back</Button> : (
               <>
-                <p className="m-0 text-lg">{says}</p>
+                <div className="flex flex-col gap-1">
+                  <p className="m-0">{says}</p>
+                  <p role="status" className="m-0 text-fg-secondary">{`The next 12 months come to ${money(total)}${less ? `, ${money(Math.abs(less))} ${less > 0 ? 'less' : 'more'} than now` : ''}.`}</p>
+                </div>
                 <Button size="lg" loading={busy} onClick={() => save(change)}>{tab === 'pause' ? `Pause until ${date(back)}` : tab === 'plan' ? `Change to ${other.name}` : 'Cancel my membership'}</Button>
               </>
             )}

@@ -12,7 +12,7 @@ const meta = {
 export default meta;
 type Story = StoryObj<typeof meta>;
 
-/** Three plans as one run of months. Press a month, pay the next payment, or pay one off. */
+/** Three plans month by month. Pay the next payment, or pay one off. */
 export const Default: Story = {};
 
 /** One plan, with one payment left. */

@@ -104,7 +104,7 @@ export function MemberCheckIn({ members: start = demoMembers, defaultSearch = ''
       <main id="main" className="outline-none" aria-busy={loading && !loadFailed ? true : undefined}>
         <Container size="xl" className="flex flex-col gap-8 py-8">
           <OfflineBanner online={online} placement="inline">You can find people in the list as it was. Letting them in is saved when you’re back.</OfflineBanner>
-          <Heading level={1} size="4xl">Who’s here?</Heading>
+          <Heading level={1}>Who’s here?</Heading>
           {waiting ? <Card>{loadFailed ? <EmptyLoadFailed title="Couldn’t load the members" onRetry={onRetry} headingLevel={2} /> : <Skeleton shape="text" lines={8} label="Loading the members" />}</Card>
             : !members.length ? <Card><EmptyState icon="group" headingLevel={2} title="No members yet" description="People show up here when they join." /></Card> : (
               <div className="grid grid-cols-1 items-start gap-8 lg:grid-cols-3">
