@@ -4,6 +4,27 @@ Every change to Serupa (called the Diki Design System up to 4.8.1), newest first
 
 ## [Unreleased]
 
+## [21.5.0] - 2027-01-02
+
+### Added
+
+- Four new patterns for lenders, each one screen to copy on its own, in its app's or site's frame: Loan application review, Instalment picker, Repayment schedule and Late payment. Copy one with `npx serupa-add LoanReview`, `InstalmentPicker`, `RepaymentSchedule` or `LatePayment`.
+- Three new patterns for gyms, each one screen to copy on its own, in its app's or site's frame: Class schedule, Member check-in and Membership change. Copy one with `npx serupa-add ClassSchedule`, `MemberCheckIn` or `MembershipChange`.
+- Six new patterns for hotels, each one screen to copy on its own, in its app's or site's frame. For guests: Stay page, Room picker and Booking checkout. For staff: Front desk, Room calendar and Housekeeping. Copy one with `npx serupa-add StayPage`, `RoomPicker`, `StayCheckout`, `FrontDesk`, `RoomCalendar` or `Housekeeping`.
+- Eleven patterns are simpler, after a comparison with best-in-class products. Quiz keeps its action and its verdict in one bar at the page's foot. Leaderboard lists nobody twice. Recipe puts amounts in a column and steps in plain numbers. Referral leads with the link. Store locator has a tall map and denser rows. Notifications are grouped by day. Help center has one search over topics and questions, and its topics take an `icon`. Saved items are whole-card links, two across on a phone. Transactions have one signed Amount column. Timesheet adds a project from a menu under the last row, and links to the week before and after. Onboarding shows one main button, and done steps are quiet.
+- Clearer pressed and checked states.
+  - **ToggleButton and ToggleGroup:** a toggle fills while it's held down again: one that's off takes `fill`, as a Button does, and one that's on gets a stronger brand tint. One that's on gets a stronger tint under the pointer too. Alone and in a group they look the same.
+  - **Calendar, DatePicker, DateRangePicker, RangeCalendar and PeriodPicker:** a day, month, year or period takes `fill` while it's held down, and a day inside a range or the chosen shortcut a stronger brand tint. `--calendar-day-bg-pressed` and `--period-picker-period-bg-pressed` are no longer deprecated: they stay in 22.0.0.
+  - **Menu:** a checked `MenuCheckboxItem` or `MenuRadioItem` has the brand tint, as Select's and Combobox's chosen option does. New token: `--menu-item-bg-checked`.
+  - **Radio and Checkbox:** a checked tile's edge is 1px, as a card's is, and the `icon` is `fg-secondary`, so it's quieter than the label. New tokens: `--radio-lead-color` and `--checkbox-lead-color`.
+- **RadioGroup, Radio, CheckboxGroup and Checkbox:** `variant="tile"` is a small centered card with no circle or box, for short answers such as a size, an amount, a day or a face. New tokens: `--radio-tile-min-width`, `--radio-tile-group-gap`, `--radio-tile-padding-block`, `--radio-tile-padding-inline`, and the same for `--checkbox-tile-*`.
+- **Radio and Checkbox cards:** the label fills the card, so a price, a picture or a check put at its end sits at the card's far edge.
+- **Calendar, RangeCalendar and Kanban:** a `style` such as `--calendar-day-size` or `--kanban-column-width` also holds on a server-rendered page whose Content Security Policy blocks style attributes.
+
+### Fixed
+
+- Calendar and DateRangePicker: on a narrow screen the chosen shortcut stays in view when a web font loads after the calendar opens, which widened every shortcut and pushed it out of the row.
+
 ## [21.4.0] - 2027-01-02
 
 ### Added
@@ -4413,7 +4434,8 @@ These still work and will be removed in 2.0.0:
 - `<Button variant="destructive">`: use `<Button destructive>`.
 - `<Button size="icon">`: use `<Button icon="…" aria-label="…">`.
 
-[Unreleased]: https://github.com/dsgn-space/serupa-ds/compare/v21.4.0...HEAD
+[Unreleased]: https://github.com/dsgn-space/serupa-ds/compare/v21.5.0...HEAD
+[21.5.0]: https://github.com/dsgn-space/serupa-ds/compare/v21.4.0...v21.5.0
 [21.4.0]: https://github.com/dsgn-space/serupa-ds/compare/v21.3.0...v21.4.0
 [21.3.0]: https://github.com/dsgn-space/serupa-ds/compare/v21.2.3...v21.3.0
 [21.2.3]: https://github.com/dsgn-space/serupa-ds/compare/v21.2.2...v21.2.3

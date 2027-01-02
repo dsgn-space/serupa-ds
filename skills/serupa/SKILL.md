@@ -10,7 +10,7 @@ Serupa is a React 19 component library with design tokens, a light and a dark th
 ## Install and load
 
 ```sh
-npm install github:dsgn-space/serupa-ds#v21.4.0
+npm install github:dsgn-space/serupa-ds#v21.5.0
 ```
 
 Pin a release tag, never `#main`. Then load the CSS once, in this order, before any of your own CSS:
@@ -145,7 +145,7 @@ Each component's guide covers when to use it, when not to, its props, its keyboa
 ### Feedback
 
 - **Alert**: A message about the page or a task: something saved, something to know, something that went wrong. Also called: callout, banner, inline message.
-- **Badge**: A short label for status, counts and categories, optionally clickable. Also called: tag, chip, pill, label.
+- **Badge**: A short label for a status, a count or a category. Also called: tag, chip, pill, label.
 - **EmptyState**: What a page or a panel shows when there's nothing in it yet, or nothing matches: an icon, a few words saying what's empty, what it means, and the action that fills it. Also called: blank slate, zero state.
 - **ErrorBoundary**: Catches an error thrown while rendering anything inside it and shows a message with "Try again" in its place, so one broken widget doesn't blank the whole page. Also called: error fallback, crash screen.
 - **Illustration** (beta): A small pixel drawing for an empty state, an error page or a finished flow. Also called: spot illustration, artwork.
@@ -161,7 +161,7 @@ Each component's guide covers when to use it, when not to, its props, its keyboa
 
 - **Calendar**: A month of days to pick one from, with full keyboard navigation. Also called: date grid, month view.
 - **CascadeSelect** (beta): One choice made through a hierarchy, such as Provinsi › Kabupaten/Kota › Kecamatan or Category › Subcategory › Item. Also called: cascader, cascading dropdown, nested select.
-- **Checkbox**: A native checkbox with its label, for turning one option on or off, or picking any number from a list. Also called: check box, tick box.
+- **Checkbox**: A native checkbox with its label, for turning one option on or off, or picking any number from a list: as plain rows, as cards with a sentence or a price, or as small tiles. Also called: check box, tick box.
 - **ColorPicker**: Picks a color from a set of swatches, or any color by its hex code or with the browser's own picker. Also called: color input, swatch picker.
 - **Combobox**: A text field with a list of options that narrows as you type: pick a country, an assignee, a project. Also called: autocomplete, autosuggest, typeahead, multi select, tag picker.
 - **DateField** (beta): A date people know or copy from a document, such as a date of birth or a passport's expiry, typed as day, month and year in three boxes, in the locale's order. Also called: date input, segmented date input.
@@ -175,23 +175,23 @@ Each component's guide covers when to use it, when not to, its props, its keyboa
 - **Form** (beta): A `<form>` checked against one schema. Also called: form validation, schema form, form wrapper.
 - **ImageCropper** (beta): A picture in a frame of a fixed shape, which people move and zoom to choose the part to keep: a profile photo, a team logo, a cover. Also called: image crop, avatar editor, photo cropper.
 - **InlineEdit**: Text people can change where it is: a project name, a card title, a slug. Also called: click to edit, editable text.
-- **Input**: A single-line text field: a native `<input>` in a box that can hold icons. Also called: text input, text field.
+- **Input**: A single-line text field in three sizes (24, 32 and 44px, like Button), with room for icons, a prefix or suffix, a mask, a count and buttons inside it. Also called: text input, text field.
 - **MentionInput** (beta): A multi-line text field where typing "@" opens a list of people to mention, at the caret. Also called: mentions, @-mentions, user tagging.
 - **NumberInput**: A field for a number, with − and + buttons at the end. Also called: nudger, quantity input, counter, spin button.
 - **PasswordInput**: A password field with a button at the end that shows and hides what was typed, so people can check it before they submit. Also called: password field, show password field.
 - **PeriodPicker** (beta): A month, a quarter or a year, picked from a grid: for a report's month, a billing period or a dashboard's quarter. Also called: month picker, month and year picker, quarter picker, fiscal period selector.
 - **PhoneInput**: A phone number field with a country menu at the start. Also called: phone number field, telephone input.
 - **PinInput**: A one-time code or PIN, shown as one box per character, such as the 6-digit code texted at sign-in. Also called: OTP input, one-time code input, verification code input.
-- **Radio**: Native radios for one choice from a short list. Also called: radio button, radio group.
+- **Radio**: Native radios for one choice from a short list: as plain rows, as cards with a sentence or a price, or as small tiles. Also called: radio button, radio group.
 - **RangeCalendar** (beta): A calendar on the page that picks a range of days: the check-in and check-out of a booking, a report's period, the first and last day of a leave request. Also called: date range calendar.
 - **Rating**: Stars to pick a score (how was your stay, how useful was this article) or to show one (a product's average). Also called: star rating.
 - **SearchInput**: A search field: a search icon at the start, and a × at the end once something is typed. Also called: search, search field, search box.
 - **SegmentedControl**: Picks one of a few options shown side by side, such as a view (List, Board) or a period (Day, Week, Month). Also called: segmented button, button toggle group.
-- **Select**: A native `<select>` styled like Input: the same three heights (24, 32 and 44px), colors, focus ring and states, with a chevron and an optional start icon. Also called: dropdown, select input, picker.
+- **Select**: A native `<select>` in Input's three sizes, with a chevron and an optional start icon. Also called: dropdown, select input, picker.
 - **SignaturePad** (beta): A place to sign: people draw their signature with a mouse, pen or finger, or type their full name instead. Also called: signature field, e-signature input.
 - **Slider**: Picks a number, or a range with two thumbs, by dragging along a track or with the keyboard. Also called: range input, range slider.
 - **Switch**: An on/off setting that takes effect at once. Also called: toggle, toggle switch, lightswitch.
-- **Textarea**: A multi-line text field, Input's sibling: a native `<textarea>` in a box. Also called: text box, multiline text field.
+- **Textarea**: A multi-line text field, Input's sibling. Also called: text box, multiline text field.
 - **TimePicker**: A time-of-day field: people type a time, or pick one from a list. Also called: time input, time selector.
 - **TimeZonePicker** (beta): A searchable list of time zones, by city, with each one's offset now and its name in the reader's language. Also called: time zone select, timezone dropdown.
 - **TransferList**: Two lists, Available and Chosen, with Add and Remove between them, for picking a set out of many: the columns a table shows, the permissions a role has, the people on a team. Also called: dual list, shuttle, list builder, pick list.
