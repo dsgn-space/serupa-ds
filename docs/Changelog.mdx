@@ -1,13 +1,16 @@
 import { Meta } from '@storybook/addon-docs/blocks';
-import { DocMarkdown, Fold, UpgradeGuide } from './blocks';
-import changelog from '../CHANGELOG.md?raw';
+import { InStorybook, Releases, UpgradeGuide } from './blocks';
 
 <Meta title="Changelog" />
 
 {/* also: Upgrading, Versioning, release notes, releases, what's new, migration, migrate, breaking changes, upgrade, update, codemod, semver */}
-{/* description: Every Serupa release, newest first, with how versions work and how to move up a major. */}
+{/* description: What changed in the latest releases, and how versions work. */}
 
 # Changelog
+
+<Releases />
+
+Older versions, with what each major breaks and what to do instead, are in `CHANGELOG.md`, in the package.
 
 ## Versioning
 
@@ -19,9 +22,11 @@ Versions follow [Semantic Versioning](https://semver.org).
 
 Components marked beta may still change in a minor release.
 
-<Fold title="Upgrading">
+<InStorybook>
 
-A minor or a patch release never breaks a working project: update and carry on. A major release can, and this page lists what each one breaks and what to do instead, newest first. It's made from the changelog's entries, so it says what they say, before and after.
+## Upgrading
+
+A minor or a patch release never breaks a working project: update and carry on. A major release can, and this page lists what the latest one breaks and what to do instead. It's made from the changelog's entries, so it says what they say, before and after.
 
 To go up more than one major, read each one between your version and the new one, oldest first.
 
@@ -41,7 +46,4 @@ A theme file `serupa-brand` made is quicker to make again than to migrate: run `
 
 <UpgradeGuide />
 
-</Fold>
-
-{/* Unreleased stays in the file for the release tool; on the page it's an empty heading until there's something in it. */}
-<DocMarkdown>{changelog.replace(/^# .*\n+/, '').replace(/^## \[Unreleased\]\n+(?=## )/m, '')}</DocMarkdown>
+</InStorybook>

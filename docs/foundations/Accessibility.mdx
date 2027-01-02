@@ -1,5 +1,5 @@
 import { Meta } from '@storybook/addon-docs/blocks';
-import { ConformanceReport, ConformanceSummary, Fold, ReadmeSections } from '../blocks';
+import { ConformanceReport, ConformanceSummary, Fold, InStorybook, ReadmeSections } from '../blocks';
 
 <Meta title="Foundations/Accessibility" />
 
@@ -27,9 +27,11 @@ On every change to a component:
 
 Every night the component tests also run in Firefox and WebKit, and VoiceOver and NVDA read a set of components. Automated checks find only part of what people meet, so a real flow still needs a person to try it.
 
-<ReadmeSections headings={["Who does what"]} fold={["What the system guarantees", "What the app must do"]} />
-
 <ReadmeSections headings={["States"]} />
+
+<ReadmeSections fold headings={["Who does what"]} />
+
+<InStorybook>
 
 <Fold title="Cognitive accessibility">
 
@@ -47,6 +49,8 @@ Reviewed against the eight objectives of the W3C's [Making Content Usable for Pe
 | 8. Support adaptation and personalization | Text zooms to 200% and beyond, more contrast, compact density, dark themes, reduced motion, right to left and the language packs all work together. | Keep those settings available and remember them. |
 
 </Fold>
+
+</InStorybook>
 
 <Fold title="Conformance report">
 

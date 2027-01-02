@@ -1,5 +1,5 @@
 import { Meta } from '@storybook/addon-docs/blocks';
-import { Fold, ReadmeSections, TokenTable, TypeScale } from '../blocks';
+import { Fold, InStorybook, ReadmeSections, TokenTable, TypeScale } from '../blocks';
 
 <Meta title="Foundations/Typography" />
 
@@ -8,21 +8,23 @@ import { Fold, ReadmeSections, TokenTable, TypeScale } from '../blocks';
 
 # Typography
 
-<ReadmeSections headings={["Typography"]} reserve={["Typography"]} fold={["Size styles"]}>
+<ReadmeSections headings={["Typography"]} reserve={["Typography"]} before="Type roles" inStorybook={["Size styles"]}>
 
 ## How they look
 
 <TypeScale group="Type roles" />
 
-## In detail
-
 </ReadmeSections>
+
+<InStorybook>
 
 <Fold title="The size scale">
 
 <TypeScale group="Type scale" />
 
 </Fold>
+
+</InStorybook>
 
 <Fold title="Type tokens">
 

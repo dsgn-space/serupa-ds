@@ -45,30 +45,30 @@ function DrawerDemo() {
 }
 
 const ENTRIES: Entry[] = [
-  { name: 'Switch and Checkbox press', why: 'The hand was felt: the thumb stretches and the track darkens while it is held, then the thumb travels.', often: 'Hundreds of times a day',
+  { name: 'Switch and Checkbox press', why: 'The thumb stretches and the track darkens while it is held. On release, the thumb moves across.', often: 'Hundreds of times a day',
     roles: 'motion-press, ease-move', demo: <Switch defaultChecked>Email me updates</Switch> },
-  { name: 'Tooltip', why: 'A hint that waits a beat before showing, then leaves at once so it never covers the next thing.', often: 'Hundreds of times a day',
+  { name: 'Tooltip', why: 'Shows after a short wait and leaves at once, so it never covers the next thing.', often: 'Hundreds of times a day',
     roles: 'motion-enter-sm, ease-enter; motion-exit-sm, ease-exit', demo: <Tooltip content="Download as PDF"><Button variant="secondary">Hover or focus me</Button></Tooltip> },
-  { name: 'Menu', why: 'Where it came from: it grows out of its button, from the side it opens on.', often: 'Many times a session',
+  { name: 'Menu', why: 'Grows out of its button, from the side it opens on.', often: 'Many times a session',
     roles: 'motion-enter-sm, ease-enter; motion-exit-sm, ease-exit',
     demo: <Menu trigger={<Button variant="secondary" endIcon="expand_more">Sort</Button>}><MenuItem>Name</MenuItem><MenuItem>Date modified</MenuItem><MenuItem>Size</MenuItem></Menu> },
-  { name: 'Tabs and SegmentedControl indicator', why: 'Two states joined: the indicator slides to the new choice instead of jumping.', often: 'Many times a session',
+  { name: 'Tabs and SegmentedControl indicator', why: 'The indicator slides to the new choice instead of jumping.', often: 'Many times a session',
     roles: 'Tabs: motion-change-md, ease-move; SegmentedControl: motion-change-md, ease-settle',
     demo: <div style={{ display: 'grid', gap: 'var(--spacing-3)' }}>
       <SegmentedControl aria-label="Period" defaultValue="week" options={[{ value: 'day', label: 'Day' }, { value: 'week', label: 'Week' }, { value: 'month', label: 'Month' }]} />
       <Tabs defaultValue="a" variant="pill"><TabList aria-label="Section"><Tab value="a">Overview</Tab><Tab value="b">Activity</Tab><Tab value="c">Members</Tab></TabList>
         <TabPanel value="a">Overview</TabPanel><TabPanel value="b">Activity</TabPanel><TabPanel value="c">Members</TabPanel></Tabs>
     </div> },
-  { name: 'CopyButton', why: 'One thing changing in place: the icon and label swap through a short blur, so it reads as the same button.', often: 'Many times a session',
+  { name: 'CopyButton', why: 'The icon and label swap through a short blur, so it reads as the same button.', often: 'Many times a session',
     roles: 'motion-change-sm, ease-enter', demo: <CopyButton value="npm i @diki-stwn/serupa-ds">Copy the command</CopyButton> },
-  { name: 'Accordion', why: 'A panel opening joins the closed and open states; the chevron turns with it.', often: 'Many times a session',
+  { name: 'Accordion', why: 'The panel grows open, and the chevron turns with it.', often: 'Many times a session',
     roles: 'motion-change-md, ease-enter; motion-exit-md, ease-exit',
     demo: <div style={{ inlineSize: 'var(--sizing-full)' }}><Accordion><AccordionItem value="a" title="Is there a warranty?">One year against defects.</AccordionItem></Accordion></div> },
-  { name: 'Dialog', why: 'Something new and important arrived, above the page.', often: 'Now and then',
+  { name: 'Dialog', why: 'Appears above the page, just after its backdrop.', often: 'Now and then',
     roles: 'motion-enter-md, ease-enter; motion-exit-md, ease-exit', demo: <DialogDemo /> },
-  { name: 'Drawer', why: 'Where it came from and where it goes back to: its own edge.', often: 'Now and then',
+  { name: 'Drawer', why: 'Slides in from its edge, and goes back the same way.', often: 'Now and then',
     roles: 'motion-enter-lg, ease-enter; motion-exit-lg, ease-exit', demo: <DrawerDemo /> },
-  { name: 'Toast', why: 'Something finished: it rises into the stack, and the stack makes room as fast as it comes.', often: 'Now and then',
+  { name: 'Toast', why: 'Rises into the stack, and the others move up to make room.', often: 'Now and then',
     roles: 'motion-enter-md, ease-enter; motion-exit-md, ease-exit',
     demo: <Button variant="secondary" onClick={() => toast({ title: 'Changes saved', tone: 'success' })}>Show a toast</Button> },
 ];
@@ -77,7 +77,7 @@ const ENTRIES: Entry[] = [
 export function MotionGallery() {
   return <>
     <Toaster />
-    <ul style={{ listStyle: 'none', padding: 0, margin: 0, display: 'grid', gap: 'var(--spacing-4)', gridTemplateColumns: 'repeat(auto-fill, minmax(min(100%, 18rem), 1fr))' }}>
+    <ul style={{ listStyle: 'none', padding: 0, margin: 'var(--spacing-4) 0 0', display: 'grid', gap: 'var(--spacing-4)', gridTemplateColumns: 'repeat(auto-fill, minmax(min(100%, 18rem), 1fr))' }}>
       {ENTRIES.map((e) => (
         <li key={e.name} style={{ minInlineSize: 0, display: 'grid', gap: 'var(--spacing-3)', alignContent: 'start', padding: 'var(--spacing-4)', border: 'var(--border-width-1) solid var(--separator)', borderRadius: 'var(--rounded-lg)', background: 'var(--bg-raised)' }}>
           <div data-site-demo="" style={{ minBlockSize: 'var(--spacing-20)', display: 'flex', alignItems: 'center' }}>{e.demo}</div>

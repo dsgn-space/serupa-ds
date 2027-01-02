@@ -70,7 +70,7 @@ A pattern is a whole page or flow an app copies into its own code: a dashboard, 
 
 - **Built only from what's here.** A pattern uses the package's components, blocks and layout components, and the utility classes for details inside a part ([ADR-0019](docs/adr/0019-layout-components-and-utilities.md)). If it needs a part that doesn't exist, that part is a component proposal first.
 - **Every state, not just the happy path** ([ADR-0023](docs/adr/0023-every-pattern-shows-every-state.md)). A pattern that loads data has `Loading`, `LoadFailed`, `Empty`, `Partial` and `Offline` stories. One that only sends has `SendFails` and `Offline`. `src/internal/patternStates.test.tsx` lists which patterns load and fails one that's missing a state; a state that can't happen there goes in its `NOT_HERE` with the reason.
-- **Its page shows every story by name.** The guide (`<Name>.mdx`) opens with the first story, then lists the rest with `<Examples title="Examples" includePrimary={false} />` above "What each part is for". Each story's doc comment shows under its name, so it says what to press when the example starts out looking like the first. The site adds the props and what the pattern is built with from the code. A new pattern's row in `src/patterns/Introduction.mdx` goes under the job it's for, which is its group on the site.
+- **Its page shows every story by name.** The guide (`<Name>.mdx`) opens with the first story, then lists the rest with `<Examples title="Examples" includePrimary={false} />` above "What each part is for". Each story's doc comment shows under its name, so it says what to press when the example starts out looking like the first. The site shows them as one example with a menu, and keeps "What each part is for" to Storybook. The site adds the props and what the pattern is built with from the code. A new pattern's row in `src/patterns/Introduction.mdx` goes under the job it's for, which is its group on the site.
 - **Its own test file** checks what a person meets: one main and one h1, the skip link first, headings in order, the states above, and nothing scrolling sideways at 320px.
 - Patterns don't ship in the package, so a pull request that only adds or changes patterns takes the `no-changeset` label.
 
@@ -204,6 +204,38 @@ A value named `default` in a prop's union means the prop's default: `tone="defau
 ### Token names
 
 A component token names the part, then the property, then the state: `--<component>-<part>-<property>-<state>`, such as `--tabs-indicator-width`, `--button-bg-disabled` and `--checkbox-bg-checked-hover`. With the state last, a token's states sort together in its table and read as one family. A word that is a part, such as Field's error message in `--field-error-color`, isn't a state. `node tools/test/token-names.mjs` fails a state before the property. The tokens that still put it first are listed in its `GAPS` with their new names, and that list only shrinks. A renamed token keeps its old name as an inner fallback (`var(--button-bg-disabled, var(--button-disabled-bg, …))`) until the next major, as a renamed prop does.
+
+## Language packs
+
+To add one to the package, copy an existing pack in `src/labels/` to `src/labels/<language>.ts`, translate each word, and run `npm run build && node tools/test/label-packs.mjs`: it names any word missing, empty or still in English.
+
+`tools/test/label-packs.mjs` checks every pack on every build, and fails it when one:
+
+- **misses a word or has one English doesn't**, or gives a text where English gives a function;
+- **says nothing** for a case, or **leaves a word in English** (a loanword the language really uses, such as "Video", is listed as allowed);
+- **drops what the caller passes**: a name, a value or a count English shows must show in the translation, in the language's own digits if it has them;
+- **leaves a plural or format broken**: a `#`, `undefined`, `NaN` or `{name}` in the text;
+- **writes a large count the English way**: 1,240 must read 1.240, 1 240 or ১,২৪০ as the language groups it;
+- **has untidy text**: doubled or edge spaces, `...` for `…`, or `…` spaced two ways in one pack;
+- **changes how a text ends**: a sentence ends like a sentence (with Greek's `;` and Thai's missing full stop allowed), and a label doesn't gain one;
+- **risks overflow**: a short control word (16 characters or fewer in English) that grows past 24 characters and three times its English length;
+- **translates one term two ways**: the same English text gets the same words everywhere in a pack, unless it has its own sense there (a step that is "Done" beside a "Done" button).
+
+The words were also compared with the terms established design systems and operating systems use in each language. No pack has yet been read by a native speaker working with this package. The 11 added last (Bengali, Thai, Persian, Hebrew, Czech, Romanian, Greek, Hungarian, Danish, Finnish and Norwegian) are in beta until one has, so their words may still change in a minor release. That review matters most for the right-to-left Persian and Hebrew, then Bengali and Thai, whose scripts and counting words differ most from English. If you speak one of these languages, a correction is welcome as a pull request.
+
+### In Indonesian
+
+The Indonesian words (`idLabels`) follow [Content and voice](docs/foundations.md#content-and-voice), and these rules as well.
+
+- **Anda, not kamu.** Address the person as "Anda", with a capital A wherever it falls in the sentence ("Zona waktu Anda"). A button or a hint needs neither: the plain verb says it ("Simpan", "Pilih file"). Don't switch to "kamu" for a casual product. A product with that voice changes the labels through `<SerupaProvider labels>`, every one of them, so the two never mix on one screen.
+- **Buttons are the base verb:** "Simpan", "Kirim", "Hapus", "Coba lagi". The me- form is for something under way, with the ellipsis: "Menyimpan…", "Memuat…". A done thing takes di-: "3 dihapus", "Disalin".
+- **No "silakan", "mohon" or "maaf"** in the words the components say, as no "please" or "sorry" in English.
+- **Loanwords.** Use the Indonesian word people already use on their phones and computers: "unduh", "unggah", "kata sandi", "salin", "pengaturan", "pencarian". Keep the loanword where it is the everyday word and the Indonesian one would make people stop: "file", "email", "online", "offline", "slide", "filter". Pick one word for each thing and use it everywhere: "file", not "file" in one place and "berkas" in another; "pilihan", not "pilihan" and "opsi". Loanwords aren't set in italics in an interface, and Indonesian affixes don't go on English words ("mengunggah", not "meng-upload").
+- **Plurals.** A number already says there's more than one, so the noun stays as it is: "3 file", "12 pesan baru", never "3 file-file". `plural()` takes the same form for one and many.
+- **Dates and times.** Day, month, year, with no comma: "24 Okt 2026" or "24 Oktober 2026". Times use a full stop, "14.30", as `Intl.DateTimeFormat` writes for `id-ID`. Let the locale write both.
+- **Numbers and money.** A full stop groups thousands and a comma marks decimals: "12.400", "2,5 MB". Rupiah goes before the amount, and whole rupiah need no ",00": "Rp 12.400" (`maximumFractionDigits: 0`). Let `Intl.NumberFormat` with `id-ID` write them; never build one by hand from the English form.
+- **Ranges.** In a sentence write "sampai" ("3 sampai 12"); in a short label use an en dash with no spaces ("1–5"), as in English.
+- **One word for one act**, as in English: "pilih" for choose and select (not "klik" or "ketuk"), "masukkan" for enter (not "ketik" or "isi"), "masuk" and "keluar" for sign in and sign out, "hapus" for delete, and "hapus" or "keluarkan" for remove.
 
 ## Release cadence and support
 
