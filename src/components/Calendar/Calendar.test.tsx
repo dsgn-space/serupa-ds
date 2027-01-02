@@ -630,6 +630,9 @@ describe('Calendar presets (RU11)', () => {
       const row = document.querySelector('#pv [role=group]')!, on = page.getByRole('button', { name: 'End of term' }).element();
       await expect.poll(() => { const r = row.getBoundingClientRect(), b = on.getBoundingClientRect(); return [b.left >= r.left - 1, b.right <= r.right + 1]; }).toEqual([true, true]);
       expect(row.scrollLeft).toBeGreaterThan(0);
+      // A web font that arrives after the first layout widens every button: the chosen one stays in the row.
+      (row as HTMLElement).style.letterSpacing = '3px';
+      await expect.poll(() => { const r = row.getBoundingClientRect(), b = on.getBoundingClientRect(); return [b.left >= r.left - 1, b.right <= r.right + 1]; }).toEqual([true, true]);
     } finally { await page.viewport(900, 700); }
   });
   test('your own presets jump to their month; without presets there is no list', async () => {
