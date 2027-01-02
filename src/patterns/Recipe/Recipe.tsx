@@ -132,7 +132,7 @@ export function Recipe({ recipe = demo }: RecipeProps) {
                 </div>
                 <ol role="list" className="m-0 flex list-none flex-col divide-y divide-separator p-0">
                   {recipe.steps.map((s, n) => (
-                    <li key={n} className="flex gap-4 py-5 text-lg first:pt-0">
+                    <li key={n} className="flex gap-4 py-5 text-lg">
                       {/* The list says the number to a screen reader ("2 of 4"). */}
                       <span aria-hidden="true" className={`w-5 shrink-0 font-semibold tabular-nums ${done.includes(n) ? 'text-fg-secondary' : ''}`}>{num(n + 1)}</span>
                       <label htmlFor={`recipe-step-${n}`} className={`min-w-0 flex-1 cursor-pointer ${done.includes(n) ? 'text-fg-secondary line-through' : ''}`}>{s}</label>
