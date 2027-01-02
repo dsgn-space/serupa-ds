@@ -32,7 +32,7 @@ export default meta;
 type Story = StoryObj<typeof meta>;
 
 /** An app's places down the side, the product above them and the person below. Under 1024px they fold into a menu. */
-export const Default: Story = { args: { background: 'muted' } };
+export const Default: Story = {};
 
 const Bank = (args: React.ComponentProps<typeof Workspace>) => <Workspace {...args} person={{ name: useName('Budi Santoso'), detail: 'Everyday account' }} />;
 /** Your own places, in titled groups, with a count of what's waiting. */

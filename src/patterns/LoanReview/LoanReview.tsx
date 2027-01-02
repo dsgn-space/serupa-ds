@@ -90,7 +90,7 @@ export function LoanReview({ application: a = tooMuch, defaultAnswer, today = '2
           {loadFailed || loading ? (
             <>
               <Heading level={1}>Loan application</Heading>
-              <Card>{loadFailed ? <EmptyLoadFailed title="Couldn’t load the application" onRetry={onRetry} headingLevel={2} /> : <Skeleton shape="text" lines={8} label="Loading the application" />}</Card>
+              {loadFailed ? <EmptyLoadFailed title="Couldn’t load the application" onRetry={onRetry} headingLevel={2} /> : <Card><Skeleton shape="text" lines={8} label="Loading the application" /></Card>}
             </>
           ) : (
             <>

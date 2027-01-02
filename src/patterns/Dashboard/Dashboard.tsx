@@ -160,15 +160,11 @@ export function Dashboard({ data = demo, loading = false, loadFailed = false, on
           )}
 
           {loadFailed ? (
-            <Card>
-              <EmptyLoadFailed title="Couldn’t load your dashboard" onRetry={onRetry} headingLevel={2} />
-            </Card>
+            <EmptyLoadFailed title="Couldn’t load your dashboard" onRetry={onRetry} headingLevel={2} />
           ) : firstRun ? (
-            <Card>
-              <EmptyFirstRun title="No projects yet" headingLevel={2} createLabel="New project" onCreate={() => onCreateProject?.()}
-                description="A project holds the tasks, files and people for one piece of work. Start one, and its numbers show up here."
-                learnHref="#guide" learnLabel="How projects work" />
-            </Card>
+            <EmptyFirstRun title="No projects yet" headingLevel={2} createLabel="New project" onCreate={() => onCreateProject?.()}
+              description="A project holds the tasks, files and people for one piece of work. Start one, and its numbers show up here."
+              learnHref="#guide" learnLabel="How projects work" />
           ) : (
             <>
               <StatsRow title="This month, compared with last" stats={data.stats} loading={loading} />

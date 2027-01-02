@@ -122,7 +122,7 @@ export function FrontDesk({ today = '2026-03-13', arrivals: startArrivals = demo
           <OfflineBanner online={online} placement="inline">This is the day as it was when you lost the connection. Checking guests in or out needs it back.</OfflineBanner>
           <PageHeader title={formatDate(today, locale, { options: { weekday: 'long', month: 'long', day: 'numeric' } })}
             description={waiting ? undefined : notReady ? `${plural(notReady, 'guest')} can’t have ${notReady === 1 ? 'their room' : 'their rooms'} yet.` : toCome.length ? 'Every room that’s needed is ready.' : undefined} />
-          {loadFailed ? <Card><EmptyLoadFailed title="Couldn’t load today’s guests" onRetry={onRetry} headingLevel={2} /></Card> : loading ? <Card><Skeleton shape="text" lines={8} label="Loading today’s guests" /></Card> : (
+          {loadFailed ? <EmptyLoadFailed title="Couldn’t load today’s guests" onRetry={onRetry} headingLevel={2} /> : loading ? <Card><Skeleton shape="text" lines={8} label="Loading today’s guests" /></Card> : (
             <div className="grid grid-cols-1 items-start gap-8 lg:grid-cols-2">
               <DeskList title="Arriving" left={toCome.length} total={arrivals.length} word="checked in" none="Nobody arrives today.">
                 {toCome.map((a) => (

@@ -100,7 +100,7 @@ export function RoomCalendar({ today = demoToday, rooms = demoRooms, stays: star
         <Container size="full" className="flex flex-col gap-6 py-8">
           <OfflineBanner online={online} placement="inline">These are the rooms as they were when you lost the connection. Booking or moving a guest needs it back.</OfflineBanner>
           <PageHeader title="Room calendar" primary={{ label: 'New booking', icon: 'add', disabled: waiting, onSelect: () => book({ room: '', night: today }) }} />
-          {loadFailed ? <Card><EmptyLoadFailed title="Couldn’t load the rooms" onRetry={onRetry} headingLevel={2} /></Card> : loading ? <Card><Skeleton shape="text" lines={10} label="Loading the rooms" /></Card>
+          {loadFailed ? <EmptyLoadFailed title="Couldn’t load the rooms" onRetry={onRetry} headingLevel={2} /> : loading ? <Card><Skeleton shape="text" lines={10} label="Loading the rooms" /></Card>
             : <RoomNights today={today} rooms={rooms} stays={stays} onOpen={(one) => setOpenId(one.id)} onBook={(r, night) => book({ room: r.number, night })} />}
         </Container>
         {s ? (

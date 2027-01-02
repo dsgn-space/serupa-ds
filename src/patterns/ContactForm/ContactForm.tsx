@@ -127,7 +127,7 @@ export function ContactForm({ onSend, replyTime = 'within 2 working days', onlin
       <Container as="main" size="lg" className="py-8 outline-none" id="main">
         <Stack gap={0}>
           <OfflineBanner online={online} placement="inline" className="mb-6">Your message stays here. Sending it needs a connection.</OfflineBanner>
-          <PageHeader title="Contact us" description={`We read every message and reply ${replyTime}. All fields are needed unless they say they’re optional.`} />
+          <PageHeader title="Contact us" description={`We read every message and reply ${replyTime}.`} />
           <div className="grid items-start gap-8 pt-6 md:grid-cols-3">
             <div className="min-w-0 md:col-span-2">
             {sent ? (

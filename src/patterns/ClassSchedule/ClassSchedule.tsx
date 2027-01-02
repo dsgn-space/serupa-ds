@@ -100,8 +100,8 @@ export function ClassSchedule({ classes = DEMO, defaultMine = demoMine, now = NO
         <Container size="xl" className="flex flex-col gap-8 py-8">
           <OfflineBanner online={online} placement="inline">You can look at the week. Taking or giving up a place needs a connection.</OfflineBanner>
           <Heading level={1}>Classes this week</Heading>
-          {waitingToLoad ? <Card>{loadFailed ? <EmptyLoadFailed title="Couldn’t load the classes" onRetry={onRetry} headingLevel={2} /> : <Skeleton shape="text" lines={8} label="Loading the classes" />}</Card>
-            : !classes.length ? <Card><EmptyState icon="event_busy" headingLevel={2} title="No classes this week" description="The gym is open as usual. Next week’s classes show up here on Sunday." /></Card> : (
+          {waitingToLoad ? (loadFailed ? <EmptyLoadFailed title="Couldn’t load the classes" onRetry={onRetry} headingLevel={2} /> : <Card><Skeleton shape="text" lines={8} label="Loading the classes" /></Card>)
+            : !classes.length ? <EmptyState icon="event_busy" headingLevel={2} title="No classes this week" description="The gym is open as usual. Next week’s classes show up here on Sunday." /> : (
               <div className="grid grid-cols-1 items-start gap-8 lg:grid-cols-3">
                 <div className="flex min-w-0 flex-col gap-8 lg:col-span-2">
                   <ul role="list" aria-label="Days" className="m-0 grid list-none grid-cols-7 gap-1 p-0">
@@ -150,7 +150,7 @@ export function ClassSchedule({ classes = DEMO, defaultMine = demoMine, now = NO
                         </ul>
                       </section>
                     ) : null;
-                  }) : <Card><EmptyState icon="event_busy" headingLevel={3} title="Nothing left that day" description="Try another day, or another kind of class." /></Card>}
+                  }) : <EmptyState icon="event_busy" headingLevel={3} title="Nothing left that day" description="Try another day, or another kind of class." />}
                 </div>
                 <Card as="section" aria-labelledby={`${ids}-mine`} className="top-8 flex flex-col gap-4 lg:sticky">
                   <Heading level={2} size="lg" id={`${ids}-mine`}>Your week</Heading>

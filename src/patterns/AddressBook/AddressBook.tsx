@@ -205,13 +205,11 @@ export function AddressBook({ addresses: start = demo, defaultId, countries = CO
               )}
           </section>
 
-          <Dialog open={!!draft} onOpenChange={(o) => { if (!o && !busy) setDraft(null); }} title={draft?.id ? `Edit ${draft.label || 'address'}` : 'Add an address'}
-            description="All fields are needed unless they say they’re optional.">
+          <Dialog open={!!draft} onOpenChange={(o) => { if (!o && !busy) setDraft(null); }} title={draft?.id ? `Edit ${draft.label || 'address'}` : 'Add an address'} description="Fields marked * are required.">
             {draft ? (
               <form onSubmit={save} noValidate className="flex flex-col gap-4">
                 <ErrorSummary key={tries} errors={errors} headingLevel={3} />
                 {failed ? <Alert tone="danger">Couldn’t save the address. Try again; everything you entered is still here.</Alert> : null}
-                <p className="m-0 text-sm text-fg-secondary">Fields marked * are required.</p>
                 <Field label="Name for this address" id="address-label" hint="Like Home or Office." error={problems.label} required>
                   <Input autoComplete="off" value={draft.label} onChange={(e) => edit({ label: e.target.value })} />
                 </Field>

@@ -56,7 +56,7 @@ export interface WorkspaceProps {
   person?: WorkspacePerson | null | undefined;
   /** The widest the page's content gets, as Container's. Default: "xl". */
   size?: ContainerSize | undefined;
-  /** "plain" (default) for a page people read or fill in, "muted" for one built from Cards. */
+  /** "plain" (default), as every pattern has it, or "muted" for a page that is only Cards. */
   background?: 'muted' | 'plain' | undefined;
   /** The page's content is on its way: main says it's busy. Default: false. */
   busy?: boolean | undefined;
