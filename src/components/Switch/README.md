@@ -1,6 +1,6 @@
 # Switch
 
-An on/off setting that takes effect at once. It's a native checkbox with `role="switch"`, so screen readers announce "on" and "off", drawn as a track (the input, `appearance: none`) and a thumb that slides along it. The track sits centered on the label's first line (each size's track is as tall as its line), and a click anywhere on the label flips it.
+An on/off setting that takes effect at once. It's a native checkbox with `role="switch"`, so screen readers announce "on" and "off", and a press anywhere on the label flips it.
 
 **Also called:** toggle, toggle switch, lightswitch.
 
@@ -39,6 +39,7 @@ Drawn from the `WithDescription` story.
 
 ## How to use
 
+- The track is the input itself (`appearance: none`) and sits centered on the label's first line: each size's track is as tall as its line.
 - Label the setting, not the state: "Wi-Fi", not "Turn Wi-Fi on". The switch shows on or off.
 - Don't change the label with the state, and don't add "On" and "Off" text beside it.
 - In a settings list, put the label first and the switch at the end of the row.

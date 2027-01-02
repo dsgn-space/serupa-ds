@@ -1,6 +1,6 @@
 # Checkbox
 
-A native checkbox with its label, for turning one option on or off, or picking any number from a list. The box is drawn from tokens (`appearance: none`) and sits centered on the label's first line; a click anywhere on the label toggles it. `indeterminate` shows a dash for a select-all box when only some items are picked.
+A native checkbox with its label, for turning one option on or off, or picking any number from a list: as plain rows, as cards with a sentence or a price, or as small tiles.
 
 **Also called:** check box, tick box.
 
@@ -56,6 +56,7 @@ Drawn from the `WithDescription` story.
 
 ## How to use
 
+- The box is drawn from tokens (`appearance: none`) and sits centered on the label's first line; a press anywhere on the label toggles it. `indeterminate` shows a dash for a select-all box when only some items are picked.
 - Write the label as a statement that's true when checked ("Email me about replies"), not a question.
 - Stack sets vertically: they're quicker to scan than a row.
 - For a set whose answer is a list of values, use `CheckboxGroup`. It holds the list, gives every box one `name`, and passes `size`, `variant`, `invalid`, `disabled`, `readOnly` and `required` down.

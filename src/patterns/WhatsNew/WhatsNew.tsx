@@ -32,6 +32,7 @@ export type ChangeKind = 'new' | 'improved' | 'fixed';
 export interface Change { id: string; date: string; kind: ChangeKind; title: string; body: string; href?: string | undefined }
 
 export interface WhatsNewProps {
+  /** The changes, in any order: the page groups them by month, newest first. */
   changes?: Change[] | undefined;
   /** When this person last looked, as YYYY-MM-DD: later changes are marked. */
   lastSeen?: string | undefined;

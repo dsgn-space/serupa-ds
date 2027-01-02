@@ -1,6 +1,6 @@
 # Select
 
-A native `<select>` styled like Input: the same three heights (24, 32 and 44px), colors, focus ring and states, with a chevron and an optional start icon. It keeps everything the browser gives a select for free: the system picker on phones, type-to-find, and full keyboard and screen-reader support.
+A native `<select>` in Input's three sizes, with a chevron and an optional start icon. It keeps everything the browser gives a select for free: the system picker on phones, type-to-find, and full keyboard and screen-reader support.
 
 **Also called:** dropdown, select input, picker.
 

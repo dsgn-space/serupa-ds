@@ -34,7 +34,9 @@ export interface Permission { id: string; label: string; allows: string; needs?:
 export type Grants = Record<string, string[]>;
 
 export interface RolePermissionsProps {
+  /** The roles, a column each. */
   roles?: Role[] | undefined;
+  /** What a role can be allowed to do, a row each. */
   permissions?: Permission[] | undefined;
   /** Each role's permissions, by role id. */
   grants?: Grants | undefined;

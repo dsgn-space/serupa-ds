@@ -26,7 +26,7 @@ import { HoverCard, Link, Avatar } from "@diki-stwn/serupa-ds";
 
 ## Anatomy
 
-Drawn from the `Open` story.
+Drawn from the `Anatomy` story.
 
 1. **Link** (`.srp-link`): what people point at or focus. It still goes where it goes.
 2. **Card** (`.srp-hover-card`): the preview, beside the link.

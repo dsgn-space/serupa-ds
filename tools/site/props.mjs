@@ -43,12 +43,16 @@ export function typeText(t) {
   return wrapped(text) ? text.slice(1, -1) : text;
 }
 
+/** Whether a block's or pattern's default is its demo data rather than a value to know: a picture, a sentence, a drawing,
+ *  an object, or code that works one out. */
+const isDemo = (value) => /^(data:|[[{(<])/.test(value) ? value.length > 24 : value.length > 40 || /[;?]|=>|\w\(/.test(value);
+
 /** A prop's default and its description. A block's or pattern's comments say the default in words too, for whoever reads
  *  the copied code: the table has a column for it. Its demo data is left to those words ("Default: a demo account"). */
 function defaultOf(p, part) {
   const value = p.defaultValue?.value != null ? String(p.defaultValue.value) : null;
   if (!part || value == null) return { default: value, description: p.description };
-  return /^[[{(]/.test(value) && value.length > 40 ? { default: null, description: p.description } : { default: value, description: p.description.replace(/\s+Default: [^.]*\.$/, '') };
+  return isDemo(value) ? { default: null, description: p.description } : { default: value, description: p.description.replace(/\s+Default: [^.]*\.$/, '') };
 }
 
 /**

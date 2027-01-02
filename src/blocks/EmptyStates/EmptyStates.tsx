@@ -21,11 +21,13 @@ export interface EmptyFirstRunProps {
   description?: string | undefined;
   /** The first step's button: "New project". */
   createLabel: string;
+  /** The button that makes the first one was pressed. */
   onCreate: () => void;
   /** A guide for people who want to read first. */
   learnHref?: string | undefined;
   /** The guide link's words. Default: "How it works". */
   learnLabel?: string | undefined;
+  /** The level of its heading, one under the page's own. */
   headingLevel?: 2 | 3 | 4 | 5 | undefined;
   /** 'md' (default) on a page, or 'sm' inside a card, a table or a panel, as EmptyState's own size. */
   size?: 'sm' | 'md' | undefined;
@@ -48,9 +50,11 @@ export interface EmptyNoResultsProps {
   description?: string | undefined;
   /** Other searches to try, such as a spelling fix. */
   suggestions?: string[] | undefined;
+  /** A suggested search was pressed. Gets its words. */
   onSuggestion?: ((suggestion: string) => void) | undefined;
   /** Adds Clear filters, the usual way out. */
   onClearFilters?: (() => void) | undefined;
+  /** The level of its heading, one under the page's own. */
   headingLevel?: 2 | 3 | 4 | 5 | undefined;
   /** 'md' (default) on a page, or 'sm' inside a card, a table or a panel, as EmptyState's own size. */
   size?: 'sm' | 'md' | undefined;
@@ -82,6 +86,7 @@ export interface EmptyNoAccessProps {
   backHref?: string | undefined;
   /** Default: "Go back". */
   backLabel?: string | undefined;
+  /** The level of its heading, one under the page's own. */
   headingLevel?: 2 | 3 | 4 | 5 | undefined;
   /** 'md' (default) on a page, or 'sm' inside a card, a table or a panel, as EmptyState's own size. */
   size?: 'sm' | 'md' | undefined;
@@ -127,6 +132,7 @@ export interface EmptyLoadFailedProps {
   reference?: string | undefined;
   /** The words before the code. Default: "Reference". */
   referenceLabel?: string | undefined;
+  /** The level of its heading, one under the page's own. */
   headingLevel?: 2 | 3 | 4 | 5 | undefined;
   /** 'md' (default) on a page, or 'sm' inside a card, a table or a panel, as EmptyState's own size. */
   size?: 'sm' | 'md' | undefined;

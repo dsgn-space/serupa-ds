@@ -29,7 +29,7 @@ const content = <Stack gap={4}>
 const meta = {
   title: 'Components/Layout and type/AppShell',
   component: AppShell,
-  parameters: { layout: 'fullscreen' },
+  parameters: { layout: 'fullscreen', docs: { story: { height: '24rem' } } },
   args: { header, sidebar: sidebar(), footer: '© 2026 Acme', children: content, mainId: 'shell-playground' },
   argTypes: { header: { control: false }, sidebar: { control: false }, footer: { control: false }, bottomNav: { control: false }, children: { control: false }, background: { control: 'inline-radio', options: ['plain', 'muted'] }, sidebarFrom: { control: 'inline-radio', options: ['sm', 'md', 'lg'] } },
 } satisfies Meta<typeof AppShell>;
@@ -50,6 +50,7 @@ export const Default: Story = { args: { mainId: 'shell-default' } };
  */
 export const MutedForCards: Story = {
   name: 'Muted, for Cards',
+  parameters: { docs: { story: { height: '31rem' } } },
   args: {
     background: 'muted', mainId: 'shell-muted',
     children: <Stack gap={6}>
@@ -84,7 +85,8 @@ export const WithBottomNav: Story = {
  */
 export const NoSidebar: Story = { name: 'No sidebar', args: { sidebar: undefined, padded: false, mainId: 'shell-nosidebar', children: <div className="bg-bg-sunken p-6">{content}</div> } };
 
-/** A long page title and a long footer wrap inside main and the footer, and the Sidebar stays put beside them. */
+// A long page title and a long footer wrap inside main and the footer, and the Sidebar stays put beside them.
+/** Long words and many items, in a narrow space. */
 export const LongText: Story = {
   args: {
     mainId: 'shell-long',

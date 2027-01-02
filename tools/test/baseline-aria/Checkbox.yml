@@ -142,6 +142,6 @@
   - text: Fri
 
 # WithDescription
-- checkbox "Email me about updates"
+- checkbox "Email me about updates" [checked]
 - text: Email me about updates About once a month. Unsubscribe any time.
 

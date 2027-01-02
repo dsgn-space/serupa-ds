@@ -102,6 +102,7 @@ const english: CommentThreadLabels = {
 };
 
 export interface CommentThreadProps {
+  /** The comments, oldest first, each with its replies. */
   comments: readonly ThreadComment[];
   /** Posts a reply. Return its promise: the button shows it's working, and the box clears once it succeeds.
    *  details.mentions: the people it mentions, in order, to notify. */
@@ -115,6 +116,7 @@ export interface CommentThreadProps {
   onDelete?: ((id: string) => void) | undefined;
   /** The longest reply, in characters. Default: 1000. */
   maxLength?: number | undefined;
+  /** The level of its heading, one under the page's own. */
   headingLevel?: 2 | 3 | 4 | undefined;
   /** The comments are on their way: skeleton comments in place of the list. The reply box is there already. Default: false. */
   loading?: boolean | undefined;
@@ -125,6 +127,7 @@ export interface CommentThreadProps {
   loadFailed?: boolean | undefined;
   /** Loads again, after a failed load. Return a promise: Try again shows it's working until it settles. */
   onRetry?: (() => void | Promise<unknown>) | undefined;
+  /** The block's own words, for another language. Leave out the ones you don't change. */
   labels?: Partial<CommentThreadLabels> | undefined;
 }
 

@@ -33,7 +33,7 @@ function Bar(args: React.ComponentProps<typeof BottomNav>) {
 const meta = {
   title: 'Components/Navigation/BottomNav',
   component: BottomNav,
-  parameters: { layout: 'fullscreen' },
+  parameters: { layout: 'fullscreen', docs: { story: { height: '18rem' } } },
   // Stories show it at every width, so the screenshots (wider than a phone) have it; on a page it hides from 768px.
   args: { 'aria-label': 'Main', hideFrom: false },
   render: (args) => <Bar {...args} />,

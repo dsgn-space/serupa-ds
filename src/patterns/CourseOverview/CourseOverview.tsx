@@ -35,11 +35,15 @@ export interface Lesson { id: string; title: string; minutes: number }
 export interface CourseModule { id: string; title: string; lessons: Lesson[] }
 
 export interface CourseOverviewProps {
+  /** The course's name. */
   title?: string | undefined;
+  /** What people will be able to do at the end, in a sentence or two. */
   description?: string | undefined;
+  /** Who teaches it. */
   teacher?: string | undefined;
   /** The teacher’s picture. Left out, their initials show. */
   teacherPhoto?: string | undefined;
+  /** The modules in order, each with its lessons. */
   modules?: CourseModule[] | undefined;
   /** The ids of the lessons done so far. */
   defaultDone?: string[] | undefined;

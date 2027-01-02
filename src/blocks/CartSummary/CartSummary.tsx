@@ -93,6 +93,7 @@ const english: CartSummaryLabels = {
 };
 
 export interface CartSummaryProps {
+  /** What's in the cart, each with its price and how many. */
   items: readonly CartItem[];
   /** An ISO 4217 code: "USD", "IDR", "EUR". */
   currency: string;
@@ -104,11 +105,13 @@ export interface CartSummaryProps {
   onApplyCoupon?: ((code: string) => Promise<number>) | undefined;
   /** The tax rate, such as 0.11 for 11%. Without it there's no tax line. */
   taxRate?: number | undefined;
+  /** Check out was pressed. Return a promise: the button shows it's working until it settles. */
   onCheckout: () => void | Promise<unknown>;
   /** Where "Continue shopping" goes from an empty cart. Default: "/". */
   continueHref?: string | undefined;
   /** The heading's level. Default: 2. */
   headingLevel?: 2 | 3 | undefined;
+  /** The block's own words, for another language. Leave out the ones you don't change. */
   labels?: Partial<CartSummaryLabels> | undefined;
   /** The cart is on its way: a placeholder under the heading, named once ("Loading your cart"). Default: false. */
   loading?: boolean | undefined;

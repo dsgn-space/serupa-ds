@@ -64,7 +64,8 @@ export const Marks: Story = {
 /** A mark for each step. */
 export const EveryStep: Story = { args: { 'aria-label': 'Rating', defaultValue: 3, min: 0, max: 10, marks: true } };
 
-/** Long names wrap and stay apart. */
+// Long names wrap and stay apart.
+/** Long words and many items, in a narrow space. */
 export const LongMarks: Story = {
   args: { marks: [{ value: 0, label: 'Completely silent' }, { value: 50, label: 'Halfway there' }, { value: 100, label: 'As loud as it goes' }] },
   decorators: [(Story) => <div className="pb-8" style={{ width: 200 }}><Story /></div>],

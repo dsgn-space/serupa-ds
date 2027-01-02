@@ -1,6 +1,6 @@
 # Illustration
 
-A small pixel drawing for an empty state, an error page or a finished flow. It's drawn in tones of the theme's accent, so it fits every theme and follows a brand's overrides without new artwork. The style is described in [Illustration](?path=/docs/foundations-icons-and-illustration--docs#illustration-style) under Foundations.
+A small pixel drawing for an empty state, an error page or a finished flow. It's drawn in tones of the theme's accent, so it fits every theme and follows a brand's overrides without new artwork. The style is described in [Icons and illustration](?path=/docs/foundations-icons-and-illustration--docs#illustration-style).
 
 **Also called:** spot illustration, artwork.
 
@@ -24,7 +24,7 @@ import { EmptyState, Illustration } from "@diki-stwn/serupa-ds";
 
 Drawn from the `Search` story.
 
-1. **Accent** (`.srp-illustration__main`): the drawing itself, in `--illustration-accent` and four tones mixed from it, from outline (`__ink`) to highlight (`__light`).
+1. **Accent** (`.srp-illustration__main`): the drawing itself, in the theme's accent and four tones mixed from it, from outline to highlight.
 2. **Paper** (`.srp-illustration__paper`): the white parts, such as the page and its lens.
 3. **Touches** (`.srp-illustration__yellow`): the small bright details, in yellow, red and green.
 4. **Shadow** (`.srp-illustration__shadow`): the checkerboard on the floor.

@@ -4,8 +4,8 @@
 import * as React from 'react';
 import { AnatomyDiagram, parseAnatomy } from '../../docs/anatomy';
 import { Heading } from '../../src/components/Heading/Heading';
-import { Controls, Demo, Languages, Stories, useDocs, type GuideProps } from './blocks';
-import { functionsIn, pageOf } from './guideText';
+import { Controls, Demo, Languages, Stories, leadOf, useDocs, type GuideProps } from './blocks';
+import { functionsIn, pageOf, withoutClasses } from './guideText';
 
 // The examples come before the first of these, and the languages before the props.
 const AFTER_EXAMPLES = ['Anatomy', "Do and don't", 'Keyboard', 'Props'];
@@ -17,19 +17,20 @@ function Parts({ text, Text, slugify }: { text: string } & Pick<GuideProps, 'Tex
   return <>
     <Heading level={2} id="anatomy" className="site-h site-h2">Anatomy</Heading>
     <AnatomyDiagram {...anatomy} />
-    <Text slugify={slugify}>{list.replace(/^(\d+\. \*\*.+?\*\*) \(`[^`]+`\)/gm, '$1')}</Text>
+    <Text slugify={slugify}>{withoutClasses(list)}</Text>
   </>;
 }
 
 export function Guide({ source, Text, slugify }: GuideProps) {
   const { componentStories, docs } = useDocs();
   const { lead, sections } = React.useMemo(() => pageOf(source), [source]);
-  const first = componentStories()[0];
+  const first = leadOf(componentStories());
   const examples = sections.find((s) => AFTER_EXAMPLES.includes(s.title))?.title;
   return <>
     {/* The other names are under the title (blocks.tsx Title), and each example has its own code: the page leaves out
         the ones the README opens with. */}
     <Text slugify={slugify}>{lead.replace(/^\*\*Also called:\*\* .*$/m, '').replace(/^```[\s\S]*?^```$/m, '')}</Text>
+    {first?.description && first.exportName === 'Default' && <div className="site-lead-example"><Text slugify={slugify}>{first.description}</Text></div>}
     {first && <Demo entry={first} />}
     {sections.map(({ title, text }) => <React.Fragment key={title}>
       {title === examples && <Stories title="Examples" includePrimary={false} placed />}

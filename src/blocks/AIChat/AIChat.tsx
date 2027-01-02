@@ -72,7 +72,9 @@ export interface AIChatProps {
   onRegenerate?: (() => void) | undefined;
   /** The heading's level, to fit the page. Default: 2. */
   headingLevel?: 1 | 2 | 3 | 4 | 5 | 6 | undefined;
+  /** The block's own words, for another language. Leave out the ones you don't change. */
   labels?: Partial<AIChatLabels> | undefined;
+  /** Added to the block's own element, such as a height for the chat. */
   className?: string | undefined;
 }
 

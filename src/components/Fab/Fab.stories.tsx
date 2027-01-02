@@ -80,7 +80,7 @@ export const Positions: Story = {
 // With an OfflineBanner at the same edge, the Fab sits above the bar instead of under it (GR157).
 /** The button moves up, so the banner doesn't cover it. */
 export const WithOfflineBanner: Story = {
-  parameters: { layout: 'fullscreen' },
+  parameters: { layout: 'fullscreen', docs: { story: { height: '20rem' } } },
   render: (args) => (
     <div className="min-h-80">
       <Fab {...args} placement="bottom-end" />

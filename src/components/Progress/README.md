@@ -28,7 +28,7 @@ import { Progress } from "@diki-stwn/serupa-ds";
 
 ## Anatomy
 
-Drawn from the `AnnounceComplete` story.
+Drawn from the `Playground` story.
 
 1. **Label** (`.srp-progress__label`): what is in progress.
 2. **Value** (`.srp-progress__value`): how far along, as a whole percentage rounded down, so only a full bar says 100%.

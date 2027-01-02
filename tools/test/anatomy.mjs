@@ -14,7 +14,7 @@ const DIR = path.join(PROJECT, 'src', 'components');
 // Components whose guide has no Anatomy section yet. The check fails when one gets it, so the entry is removed.
 const TODO = new Set([]);
 // Components that have parts but no story to draw them on, and why.
-const EXEMPT = { FormattedNumber: "its one part marks the characters a change replaced, so it exists only after the value changes, never in a story's first markup", TruncatedText: "its one part, the start of text cut in the middle, exists only once it has measured itself cut, never in a story's first markup" };
+const EXEMPT = { Logo: "it's one picture: its other part, the `<picture>` around it, has no box to point at", FormattedNumber: "its one part marks the characters a change replaced, so it exists only after the value changes, never in a story's first markup", TruncatedText: "its one part, the start of text cut in the middle, exists only once it has measured itself cut, never in a story's first markup" };
 
 // Components a server can't draw, so there's no markup to check their parts against: site.mjs counts the diagram's numbers.
 const NO_SERVER = new Set(['ErrorBoundary']);   // its fallback shows only once a browser catches an error

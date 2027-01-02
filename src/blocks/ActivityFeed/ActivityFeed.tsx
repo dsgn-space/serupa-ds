@@ -47,6 +47,7 @@ export interface ActivityEvent {
 }
 
 export interface ActivityFeedProps {
+  /** What happened, newest first. */
   events: readonly ActivityEvent[];
   /** Loads the next page. Return its promise, so the button shows loading and takes one press at a time. */
   onLoadMore: () => void | PromiseLike<unknown>;
@@ -56,6 +57,7 @@ export interface ActivityFeedProps {
   total?: number | undefined;
   /** The feed's heading. Default: "Activity". */
   title?: string | undefined;
+  /** The level of its heading, one under the page's own. */
   headingLevel?: 2 | 3 | 4 | undefined;
   /** The heading's look, to match the page's other section headings ("lg" on Dashboard). Default: the level's own. */
   headingSize?: HeadingSize | undefined;

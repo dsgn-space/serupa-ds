@@ -1,6 +1,6 @@
 # Button
 
-Triggers an action: submitting a form, opening a dialog, confirming or canceling. With `href` it becomes a link that looks like a button, for navigation. Every variant also has a destructive version; every value comes from this system's tokens.
+Triggers an action: submitting a form, opening a dialog, confirming or canceling. With `href` it becomes a link that looks like a button, for navigation. Every variant also has a destructive version.
 
 **Also called:** call to action, CTA.
 

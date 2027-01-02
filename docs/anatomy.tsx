@@ -24,6 +24,18 @@ const idPart = (exportName: string) => exportName.replace(/([a-z0-9])([A-Z])/g, 
 
 type Box = { n: number; x: number; y: number; w: number; h: number };
 
+/** Whether an element shows in the boxes around it that scroll or clip sideways: a carousel's slide out of view isn't
+ *  what its number points at. */
+function inView(e: Element, until: Element): boolean {
+  const own = e.getBoundingClientRect();
+  for (let p = e.parentElement; p && p !== until; p = p.parentElement) {
+    if (getComputedStyle(p).overflowX === 'visible') continue;
+    const r = p.getBoundingClientRect();
+    if (r.width > 0 && (own.right <= r.left + 1 || own.left >= r.right - 1)) return false;
+  }
+  return true;
+}
+
 /** Where an element is drawn: its own box, or the boxes of what's in it when it has no size of its own (a mark that
  * only places its label), or nothing when it isn't drawn or can't be seen. */
 function drawnBox(e: Element): { left: number; top: number; right: number; bottom: number } | null {
@@ -33,6 +45,11 @@ function drawnBox(e: Element): { left: number; top: number; right: number; botto
   if (cs.visibility === 'hidden' || cs.opacity === '0') return null;
   const own = e.getBoundingClientRect();
   if (own.width > 0 && own.height > 0) return own;
+  // A dot drawn as a line with no length has no box: its stroke is all there is of it (Sparkline's).
+  if (e instanceof SVGElement && cs.stroke !== 'none' && own.width === 0 && own.height === 0) {
+    const half = parseFloat(cs.strokeWidth) / 2;
+    return { left: own.left - half, top: own.top - half, right: own.left + half, bottom: own.top + half };
+  }
   const rs = [...e.querySelectorAll('*')].map((x) => x.getBoundingClientRect()).filter((r) => r.width > 0 && r.height > 0);
   if (!rs.length) return null;
   return { left: Math.min(...rs.map((r) => r.left)), top: Math.min(...rs.map((r) => r.top)), right: Math.max(...rs.map((r) => r.right)), bottom: Math.max(...rs.map((r) => r.bottom)) };
@@ -84,7 +101,8 @@ export function AnatomyDiagram({ parts, story, opened }: Anatomy) {
         // Copied already and open again (the story opened it once more: a Tour shown again as it lays out): closed
         // again, as the picture has its copy. Left open, it stayed over the docs page (nightly, 21 Dec).
         if (copied.has(o)) { shut(o); continue; }
-        if (!o.childElementCount) continue;
+        // Empty, or a tooltip's words alone, which are only copied where the tooltip is what the picture shows.
+        if (!o.childElementCount && !(o.textContent && parts.some((p) => o.matches(p.selector)))) continue;
         // A picture or an icon still loading is copied blank (Lightbox's stage hides it until it says it's loaded): wait for it,
         // as its arrival changes the markup and measures again.
         if ([...o.querySelectorAll('img')].some((i) => !i.complete) || o.querySelector('[data-state="loading"], [data-icon]:empty')) continue;
@@ -131,7 +149,7 @@ export function AnatomyDiagram({ parts, story, opened }: Anatomy) {
       const found: Box[] = [];
       for (const p of parts) {
         // The first one that is drawn: a part can be in the markup more than once (one per item), or hidden in one.
-        const hit = [...(frozen.current?.querySelectorAll(p.selector) || []), ...el.querySelectorAll(p.selector)].map(drawnBox).find(Boolean);
+        const hit = [...(frozen.current?.querySelectorAll(p.selector) || []), ...el.querySelectorAll(p.selector)].filter((e) => inView(e, el)).map(drawnBox).find(Boolean);
         // Kept inside the stage: a part wider than a box that scrolls (a long code line) is outlined where it shows,
         // not past the page's edge, where at 320px it made the docs scroll sideways (WCAG 1.4.10).
         const l = hit ? Math.max(hit.left, o.left) : 0, r = hit ? Math.min(hit.right, o.right) : 0;
@@ -149,6 +167,9 @@ export function AnatomyDiagram({ parts, story, opened }: Anatomy) {
     mo.observe(el, { subtree: true, childList: true, attributes: true });
     // Showing a popover changes no markup the observer sees: its toggle says so.
     el.addEventListener('toggle', later, true);
+    // Nor does a part that fades in (Loader's, after its delay): the end of its motion does.
+    el.addEventListener('animationend', later, true);
+    el.addEventListener('transitionend', later, true);
     // One copied already stays closed: a Tour whose step's element scrolls back into view shows its panel again, and
     // closing it each time it came back left it open over the docs page whenever a check looked in between (CI,
     // 26 Dec). beforetoggle can be called off before it opens.
@@ -156,7 +177,7 @@ export function AnatomyDiagram({ parts, story, opened }: Anatomy) {
     el.addEventListener('beforetoggle', keepShut, true);
     const t = setTimeout(measure, 300);   // after the story's fonts and its own first layout
     later();
-    return () => { el.removeEventListener('toggle', later, true); el.removeEventListener('beforetoggle', keepShut, true); ro.disconnect(); mo.disconnect(); cancelAnimationFrame(frame); clearTimeout(t); clearTimeout(open); clearTimeout(release); unstay(); };
+    return () => { for (const type of ['toggle', 'animationend', 'transitionend']) el.removeEventListener(type, later, true); el.removeEventListener('beforetoggle', keepShut, true); ro.disconnect(); mo.disconnect(); cancelAnimationFrame(frame); clearTimeout(t); clearTimeout(open); clearTimeout(release); unstay(); };
   }, [parts, chosen?.id, opened]);
   // Each number outside its outline's top-left corner; one that would sit on an earlier number (parts nested or side
   // by side: an alert's icon and title, an accordion's header and title) moves along the top edge until it's clear.

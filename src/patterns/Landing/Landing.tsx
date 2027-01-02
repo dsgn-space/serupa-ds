@@ -62,13 +62,17 @@ export interface LandingProps {
   action?: string | undefined;
   /** Under the call to action: what it costs to try. Default: "14 days free. No card needed." */
   actionNote?: string | undefined;
+  /** What the product does, each with an icon, a title and a sentence. */
   features?: readonly LandingFeature[] | undefined;
+  /** The plans to choose from, each with its prices and what it includes. */
   plans?: readonly PricingPlan[] | undefined;
   /** An ISO 4217 code for the plans' prices. Default: "USD". */
   currency?: string | undefined;
+  /** The questions people ask before they start, in groups. */
   questions?: readonly FaqGroup[] | undefined;
   /** What customers say, two or three: their words, name and role. An empty list leaves the section out. */
   quotes?: readonly LandingQuote[] | undefined;
+  /** The site's links, at the foot of the page. */
   footer?: readonly FooterLinkGroup[] | undefined;
   /** The product, shown under the hero. null leaves it out. Default: a demo board built from the components. */
   preview?: React.ReactNode;

@@ -1,6 +1,6 @@
 # Field
 
-A label, an optional hint and a message (an error, a warning or "checking…") around one form control, wired up for screen readers. The label names the control, the hint, or the error that takes its place, is added to its `aria-describedby`, and an error makes the control invalid. It works with Input, Textarea, Select and any native control, a plain `<select>` with its options included. With `group` it renders a `<fieldset>` and `<legend>` for a set of checkboxes or radios.
+A label, an optional hint and a message (an error, a warning or "checking…") around one form control, wired up for screen readers. It works with every form control here and any native one, and with `group` it names a set of checkboxes or radios.
 
 **Also called:** form field, form label, fieldset.
 
@@ -45,6 +45,7 @@ Drawn from the `Horizontal` story.
 
 ## How to use
 
+- The label names the control, and the hint, or the error that takes its place, is added to its `aria-describedby`. An error also makes the control invalid. With `group` it renders a `<fieldset>` and `<legend>`.
 - Keep labels short and specific ("Work email", not "Please enter your email address"). Put format help in the hint, never only in the placeholder.
 - Show errors after someone leaves the field or submits, not on every keystroke, and on submit move focus to the first field with an error.
 - An error replaces the hint while it shows, so there is one message under the control, not the hint and then the error. Write the error so it still says what the hint asked for: with the hint "12 characters or more", the error is "Use 12 characters or more", not "Too short". The hint comes back once the error is gone. "Checking…" takes the hint's place too while the answer is checked, and the hint comes back after. A warning sits under the hint instead, since the hint still applies.

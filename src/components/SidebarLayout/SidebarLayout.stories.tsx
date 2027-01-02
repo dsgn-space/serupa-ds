@@ -57,7 +57,8 @@ export const FiltersAndResults: Story = {
   ),
 };
 
-/** Long words in both columns wrap inside them, and the narrow column never pushes the wide one off the page. */
+// Long words in both columns wrap inside them, and the narrow column never pushes the wide one off the page.
+/** Long words and many items, in a narrow space. */
 export const LongText: Story = {
   args: {
     sidebar: <Box><span className="wrap-anywhere">Donaudampfschifffahrtsgesellschaftskapitänswitwenrentenversicherung, a filter label long enough to wrap</span></Box>,

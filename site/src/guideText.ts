@@ -35,6 +35,10 @@ export function pageOf(source: string): { lead: string; sections: Section[] } {
   return { lead: lead!.text, sections };
 }
 
+/** An Anatomy section's list as people read it: a part's class, in brackets after its name or what it is, finds it in the
+ *  picture and is for whoever styles it, so it stays in the guide and its Markdown. */
+export const withoutClasses = (anatomy: string): string => anatomy.replace(/ \((?:`(?:\.srp-|\[data-)[^`]*`(?:, )?)+(?:the `\w+` story)?\)/g, '').replace(/ \(the `\w+` story\)/g, '');
+
 /** The functions a guide's Props section documents beside the component, each under its own heading: a hook's or a
  *  call's arguments (useSteps(options), toast(options)), which the component's props don't list. */
 export const functionsIn = (props: string): string => split(props, 3).filter((s) => /\(|^Helpers$/.test(s.title)).map((s) => `### ${s.title}\n${s.text}`).join('');

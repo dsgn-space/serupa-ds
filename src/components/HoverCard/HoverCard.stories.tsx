@@ -40,8 +40,11 @@ export default meta;
 type Story = StoryObj<typeof meta>;
 
 export const Playground: Story = {};
-/** The card, open, so you can see it here. Keep the same details on the page the link opens, for people who don't hover. */
-export const Open: Story = { args: { open: true }, decorators: [centered], parameters: { centered: true } };
+// The card, open. In the docs it waits for the pointer as the first example does, so it isn't among the examples there.
+/** The card open under its link. */
+export const Open: Story = { tags: ['!autodocs'], args: { open: true }, decorators: [centered], parameters: { centered: true } };
+/** The parts of a hover card: the link, and the card open beside it. Open in the docs too, where the other stories wait for the pointer. */
+export const Anatomy: Story = { decorators: [centered], parameters: { centered: true }, render: (args) => <HoverCard {...args} open><p className="m-0">Dewi owns the checkout and invoice screens.</p></HoverCard> };
 /** The card opens above the link, and moves to the other side when there's no room. */
 export const Top: Story = { name: 'Placement: top', args: { open: true, placement: 'top' }, decorators: [centered], parameters: { centered: true } };
 /** Below the link, lined up with its start edge. */

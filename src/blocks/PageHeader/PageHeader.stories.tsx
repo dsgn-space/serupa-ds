@@ -10,7 +10,7 @@ const stay = () => {};
 const meta = {
   title: 'Blocks/Page header',
   component: PageHeader,
-  parameters: { layout: 'fullscreen' },
+  parameters: { layout: 'fullscreen', docs: { story: { height: '16rem' } } },
   decorators: [(Story) => <div className="min-h-screen bg-bg text-fg"><SkipLink /><main id="main" className="mx-auto max-w-5xl px-4 py-6 outline-none"><Story /></main></div>],
   args: {
     breadcrumb: [{ label: 'Home', href: '#home' }, { label: 'Projects', href: '#projects' }, { label: 'Website redesign' }],

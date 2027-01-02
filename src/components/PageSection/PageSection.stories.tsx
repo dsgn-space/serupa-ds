@@ -57,7 +57,8 @@ export const Features: Story = {
 /** `spacing="sm"`: a short band, such as a row of logos or a note. */
 export const Small: Story = { args: { spacing: 'sm', divider: true } };
 
-/** A long word in the heading and the text wraps inside the content's width. */
+// A long word in the heading and the text wraps inside the content's width.
+/** Long words and many items, in a narrow space. */
 export const LongText: Story = {
   args: { children: <><Heading level={2} id="ps-title" className="wrap-anywhere">Donaudampfschifffahrtsgesellschaftskapitänswitwenrentenversicherung</Heading><p className="m-0 max-w-prose wrap-anywhere">Rechtsschutzversicherungsgesellschaften and a sentence long enough to wrap two or three times in a narrow window.</p></> },
 };

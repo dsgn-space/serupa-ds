@@ -20,7 +20,7 @@ import { Markdown, elements } from './markdown';
 import { groupId, pages, sectionOf, type ComponentDoc, type Page } from './pages';
 import { href } from './router';
 import { Drawn } from './drawn';
-import { ENGLISH, inLanguage, langProps, languageName, languages, ownName, pageLanguage, pickLanguage, useExampleLanguage, type ExampleLanguage } from './language';
+import { ENGLISH, inLanguage, langProps, languageName, languages, ownName, pageLanguage, pickLanguage, useSampleLanguage, type ExampleLanguage } from './language';
 import { CopyPage } from './CopyPage';
 import { ExampleCodeBlock, codeOf, type Snippet } from './code';
 import translatedByAi from './translated-by-ai.json';
@@ -239,11 +239,12 @@ function Stage({ entry, className, language = ENGLISH }: { entry: StoryEntry; cl
 }
 
 /** The story in a frame of its own, or null when its page can't be found. height is the story's docs.story.height
- *  parameter, Storybook's own: a strip of a page (a Container, a PageSection) says how much of a screen it needs. */
+ *  parameter, Storybook's own: a strip of a page (a Container, a PageSection) says how much of a screen it needs. A block's
+ *  or a pattern's is laid out at a laptop's width and drawn a little smaller (site.css), so a screen with a sidebar shows it. */
 function OwnFrame({ entry, language = ENGLISH }: { entry: StoryEntry; language?: ExampleLanguage }) {
   const page = pages.find((p) => p.stories === entry.file);
   if (!page) return null;
-  return <iframe className="site-demo__frame" style={{ blockSize: heightOf(entry) }} title={`${entry.name}, example`} src={href(inLanguage(`/frame/${page.id}--${entry.slug}`, language))} loading="lazy" />;
+  return <iframe className="site-demo__frame" data-laptop={page.part ? '' : undefined} style={{ '--site-frame-height': heightOf(entry) } as React.CSSProperties} title={`${entry.name}, example`} src={href(inLanguage(`/frame/${page.id}--${entry.slug}`, language))} loading="lazy" />;
 }
 const heightOf = (entry: StoryEntry) => (parameter(entry, 'docs') as { story?: { height?: string } } | undefined)?.story?.height;
 
@@ -278,15 +279,17 @@ export function Demo({ entry, language = pageLanguage() }: { entry: StoryEntry; 
 const TRANSLATED = 'AI translated this text for the example. It may contain errors.';
 const notes: Record<string, string> = translatedByAi;
 
-/** One example in the language someone picks: the component's own words, dates, numbers and direction. For the
- *  components a language changes (page.languages, tools/site/pages.mjs). The choice is kept for the next page. */
+/** One example in another language: the component's own words, dates, numbers and direction. For the components a
+ *  language changes (page.languages, tools/site/pages.mjs). On an English page it is in Arabic until someone picks
+ *  another, since English is what every example above it shows. The choice is kept for the next page. */
 export function Languages() {
   const { componentStories, page } = useDocs();
-  const language = useExampleLanguage();
+  const section = React.useRef<HTMLElement>(null);
+  const language = useSampleLanguage(section);
   const first = componentStories().find((s) => s.exportName === page?.languages);
   if (!first) return null;
   const note = notes[language.id];
-  return <section aria-labelledby="languages-and-rtl">
+  return <section ref={section} aria-labelledby="languages-and-rtl">
     <Heading level={2} id="languages-and-rtl" className="site-h site-h2">Languages and RTL</Heading>
     <p className="site-p">The component’s own words, dates and numbers follow the language around it, and its layout mirrors in a right-to-left one. The text an app passes in stays as written.</p>
     <div className="site-language">
@@ -366,6 +369,12 @@ const lead = (entry: { name: string; description: string }) => {
 // pictures that check it. One with something of its own to show says so in its description, and stays.
 const STRESS = new Set(['Long words and many items, in a narrow space.', "Text that's longer than there's room for."]);
 
+/** The example a component's page opens with: its Default story, which says what it shows, or else its first one. Not a
+ *  Default that opens over the page as it arrives (a command palette): that one waits behind a button, among the examples. */
+export function leadOf(entries: StoryEntry[]): StoryEntry | undefined {
+  return entries.find((e) => e.exportName === 'Default' && e.meta.component && !['open', 'defaultOpen'].some((a) => e.moduleExport.args?.[a] === true)) ?? entries[0];
+}
+
 // Stories named alike ("Placement: top", "Placement: left") are one example with a menu.
 const KIND = /^(\w+): /;
 const kindOf = (entry: StoryEntry) => KIND.exec(entry.name)?.[1];
@@ -376,8 +385,10 @@ export function Stories({ title, includePrimary = true, placed = false }: { titl
   const { page, componentStories } = useDocs();
   // A Do or a Don't is drawn in the guide's "Do and don't" section, beside its rule, and a story made for the
   // Anatomy section is drawn there: not again among the examples.
-  const all = componentStories().filter((entry) => !VERDICT.test(entry.name) && entry.exportName !== 'Anatomy' && !STRESS.has(entry.description));
-  const list = includePrimary ? all : all.slice(1);
+  // Storybook's own !autodocs tag keeps a story off its docs page, and off this one.
+  const every = componentStories();
+  const list = every.filter((entry) => !VERDICT.test(entry.name) && entry.exportName !== 'Anatomy' && !STRESS.has(entry.description) && !entry.moduleExport.tags?.includes('!autodocs')
+    && (includePrimary || entry !== every[0] && entry !== leadOf(every)));
   const groups = list.flatMap((entry) => {
     const kind = kindOf(entry), alike = kind ? list.filter((e) => kindOf(e) === kind) : [];
     return alike.length < 3 ? [[entry]] : alike[0] === entry ? [alike] : [];

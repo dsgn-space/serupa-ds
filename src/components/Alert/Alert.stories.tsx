@@ -54,6 +54,11 @@ export const LongText: Story = {
   ),
 };
 
+/** The parts of an alert: the tone's icon, a title, a message, and a button that dismisses it. */
+export const Anatomy: Story = {
+  render: () => <Col><Alert tone="warning" title="Your storage is almost full" onDismiss={() => {}}>You've used 9.6 of 10 GB. Delete files you don't need, or upgrade your plan.</Alert></Col>,
+};
+
 // Do and don't, drawn on the guide's page beside each rule (the README's "### Do and don't").
 /** Do: what happened, and the way out. */
 export const DoWhatAndNext: Story = {

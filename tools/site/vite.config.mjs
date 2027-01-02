@@ -97,6 +97,9 @@ function utilities() {
 // What a block's or pattern's page says for whoever builds or copies it, in Storybook only: what each part does for
 // WCAG, and the lists the site's index pages already are. The site shows the screen and the short basics.
 const NOT_ON_SITE = new Set(['What each part is for', 'What each one holds', 'The blocks', 'The patterns']);
+// What 20 patterns with a form repeat among the app's jobs: the site says it once, in the Forms guide.
+const SAID_ONCE = /^"Error: " in the page's/;
+const textOf = (node) => node.value ?? (node.children ?? []).map(textOf).join('');
 /** Leaves those sections out of the pages under src/blocks and src/patterns, each up to the next h2. */
 function siteSectionsOnly() {
   return (tree, file) => {
@@ -104,7 +107,8 @@ function siteSectionsOnly() {
     let out = false;
     tree.children = tree.children.filter((node) => {
       if (node.type === 'heading' && node.depth <= 2) out = NOT_ON_SITE.has(node.children.map((c) => c.value ?? '').join(''));
-      return !out;
+      if (node.type === 'list') node.children = node.children.filter((item) => !SAID_ONCE.test(textOf(item)));
+      return !out && (node.type !== 'list' || node.children.length > 0);
     });
   };
 }

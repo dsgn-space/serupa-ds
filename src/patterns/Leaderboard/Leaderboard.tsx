@@ -31,6 +31,7 @@ export type Period = 'week' | 'month' | 'all';
 export interface Player { id: string; name: string; photo?: string | undefined; points: Record<Period, number>; moved?: Partial<Record<Period, number>> | undefined }
 
 export interface LeaderboardProps {
+  /** Everyone in it, with their points. The page puts them in order. */
   players?: Player[] | undefined;
   /** Your id. */
   me?: string | undefined;

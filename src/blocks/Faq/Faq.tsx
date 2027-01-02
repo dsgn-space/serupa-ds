@@ -59,6 +59,7 @@ const EN: FaqLabels = {
 };
 
 export interface FaqProps {
+  /** The questions and answers, in groups with a heading each. */
   groups: readonly FaqGroup[];
   /** The FAQ's heading level, to fit the page. Groups and questions take the next levels. Default: 2. */
   headingLevel?: 2 | 3 | undefined;

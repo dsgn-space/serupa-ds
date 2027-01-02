@@ -31,13 +31,13 @@ import { AppShell, Heading, Navbar, Sidebar } from "@diki-stwn/serupa-ds";
 
 ## Anatomy
 
-Drawn from the `WithBottomNav` story.
+Drawn from the `Default` story.
 
-1. **Skip link** (`.srp-skip-link`): "Skip to content", the first Tab stop, shown only while it has focus.
-2. **Sidebar** (`.srp-app-shell__side`): the column beside main, from `sidebarFrom` up, holding your Sidebar.
-3. **Main** (`.srp-app-shell__main`): the page's content, the skip link's target.
-4. **Footer** (`.srp-app-shell__footer`): the footer landmark below main.
-5. **Bottom navigation** (`.srp-app-shell__bottom`): the last thing in the page, holding a BottomNav for phones.
+1. **Sidebar** (`.srp-app-shell__side`): the column beside main, from `sidebarFrom` up, holding your Sidebar.
+2. **Main** (`.srp-app-shell__main`): the page's content, the skip link's target.
+3. **Footer** (`.srp-app-shell__footer`): the footer landmark below main.
+
+Two parts show only at times. The skip link (`.srp-skip-link`), "Skip to content", is the first Tab stop and shows while it has focus. On a phone, the bottom navigation (`.srp-app-shell__bottom`) is the last thing in the page and holds a BottomNav.
 
 ## How to use
 

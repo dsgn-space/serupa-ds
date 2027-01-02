@@ -57,12 +57,13 @@ export const Rotation: Story = {
 };
 
 /** `fullPage`: over the whole window, such as a support agent's shared screen. Scroll: it stays put. */
-export const FullPage: Story = { args: { text: ['Support · Dana Putri', 'Shared screen'], fullPage: true }, parameters: { layout: 'fullscreen' } };
+export const FullPage: Story = { args: { text: ['Support · Dana Putri', 'Shared screen'], fullPage: true }, parameters: { layout: 'fullscreen', docs: { story: { height: '24rem' } } } };
 
 /** Arabic and Chinese marks read the right way round. */
 export const OtherScripts: Story = { args: { text: ['سري للغاية', '机密文件'] } };
 
-/** A long unbroken word and a long second line. The marks spread out to fit them. */
+// A long unbroken word and a long second line. The marks spread out to fit them.
+/** Long words and many items, in a narrow space. */
 export const LongText: Story = { args: { text: ['Donaudampfschifffahrtsgesellschaftskapitänswitwenrentenversicherung', 'a second line long enough to make the mark wide'] } };
 
 // Do and don't, drawn on the guide's page beside each rule (the README's "### Do and don't").

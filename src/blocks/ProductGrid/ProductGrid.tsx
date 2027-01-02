@@ -83,6 +83,7 @@ const english: ProductGridLabels = {
 };
 
 export interface ProductGridProps {
+  /** The products, in the order to show them. */
   products: readonly Product[];
   /** An ISO 4217 code: "USD", "IDR", "EUR". */
   currency: string;
@@ -90,6 +91,7 @@ export interface ProductGridProps {
   onAddToCart: (productId: string) => void | Promise<unknown>;
   /** Each product's name. Default: 3, under the page's h2. */
   headingLevel?: 2 | 3 | 4 | undefined;
+  /** The block's own words, for another language. Leave out the ones you don't change. */
   labels?: Partial<ProductGridLabels> | undefined;
   /** Placeholder cards in place of the products while they load, named once ("Loading products"). Default: false. */
   loading?: boolean | undefined;

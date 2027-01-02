@@ -322,6 +322,15 @@ await inParallel(opened, workers, async (p, w) => {
   // A busy machine takes longer to copy it and close it again (over 2 s at a twelfth of the speed), so what is open is
   // given time to close. One that stays open is still found below.
   await w.page.waitForFunction(() => ![...document.querySelectorAll('.sb-anatomy__stage :is(dialog, [popover])')].some((e) => e.matches(':modal, :popover-open')), null, { timeout: 10000 }).catch(() => {});
+  // Each part an anatomy list names has its number in the picture (a story with a part it hides drew a list of four
+  // under a picture of three), and a props table's defaults are values, not a pattern's demo data.
+  // In view, as an example out of it holds its motion still, and a part may only be fading in.
+  await w.page.evaluate(() => document.querySelector('figure.sb-anatomy')?.scrollIntoView({ block: 'center', behavior: 'instant' }));
+  const numbered = await w.page.waitForFunction(() => [...document.querySelectorAll('figure.sb-anatomy')].every((a) => Number(/\d+/.exec(a.getAttribute('aria-label') ?? '')?.[0]) === a.querySelectorAll('.sb-anatomy__n').length), null, { timeout: 8000 }).then(() => '', () => 'a number is missing from the picture');
+  t(`${p.path}: the anatomy picture numbers every part in its list`, !numbered, numbered);
+  await w.page.evaluate(() => window.scrollTo({ top: 0, behavior: 'instant' }));
+  const long = await w.page.evaluate(() => [...document.querySelectorAll('.site-table--props td[data-label="Default"]')].map((c) => c.textContent ?? '').filter((x) => x.length > 60));
+  t(`${p.path}: the props table's defaults are short values`, !long.length, long.map((x) => x.slice(0, 60)).join(' | '));
   const seen = await w.page.evaluate(() => ({
     h1: [...document.querySelectorAll('#article h1')].filter((h) => !h.closest('[data-site-demo]')).map((h) => h.textContent.trim()),
     broken: document.querySelectorAll('.site-broken').length,
@@ -331,7 +340,7 @@ await inParallel(opened, workers, async (p, w) => {
       return /^(?:\/|#|\?|[a-z][a-z0-9+.-]*:)/i.test(h) ? h : new URL(/** @type {HTMLAnchorElement} */ (a).href).pathname;
     }))],
     // A link to a part of this page whose id isn't on it (a section that is on another page now) goes nowhere.
-    noTarget: [...new Set([...document.querySelectorAll('#article a[href^="#"]')].filter((a) => !a.closest('[data-site-demo]') && a.getAttribute('href').length > 1
+    noTarget: [...new Set([...document.querySelectorAll('#article a[href^="#"]')].filter((a) => !a.closest('[data-site-demo], .sb-anatomy') && a.getAttribute('href').length > 1
       && !document.getElementById(decodeURIComponent(a.getAttribute('href').slice(1)))).map((a) => a.getAttribute('href')))],
     demos: document.querySelectorAll('.site-demo').length,
     picks: [...document.querySelectorAll('.site-picker select')].filter((s) => !s.closest('[data-site-demo]')).map((s) => /** @type {HTMLSelectElement} */ (s).options.length),
@@ -654,7 +663,7 @@ await inParallel(opened, workers, async (p, w) => {
     if (found.some((f) => /<\/?[a-z]+>/.test(f))) missed.push(`"${query}" shows markup: ${found.find((f) => /<\/?[a-z]+>/.test(f))}`);
   }
   // A tag a summary names in code is a word of it: Form is "A <form> checked against one schema.", not "A  checked".
-  for (const [query, words] of [['form', '<form>'], ['textarea', '<textarea>']]) {
+  for (const [query, words] of [['form', '<form>'], ['select', '<select>']]) {
     await w.page.keyboard.press('ControlOrMeta+A'); await w.page.keyboard.type(query); await w.page.waitForTimeout(150);
     const all = await w.page.evaluate(() => [...document.querySelectorAll('[role="option"]')].map((o) => o.textContent.trim()).join(' | '));
     if (!all.includes(words)) missed.push(`"${query}": no summary says ${words}: ${all.slice(0, 200)}`);
@@ -974,9 +983,24 @@ if (!only || only.has('Accordion')) {
   t('/components/accordion: the Do and the Don\'t are as wide as each other', widths.length === 2 && widths[0] === widths[1] && widths[0] >= 280, `widths ${widths.join(', ')}`);
 }
 
+// A pattern's screen is laid out for a laptop on a wide window, so one with a sidebar shows it, and for the phone on a phone.
+if (!only || only.has('Dashboard')) {
+  const context = await b.newContext({ viewport: { width: 1440, height: 900 }, reducedMotion: 'reduce' });
+  const page = await context.newPage();
+  const frame = () => page.evaluate(() => { const f = /** @type {HTMLIFrameElement} */ (document.querySelector('.site-demo__frame')), r = f.getBoundingClientRect(), d = /** @type {Element} */ (f.closest('.site-demo')).getBoundingClientRect(); return { laidOut: f.clientWidth, drawn: Math.round(r.width), box: Math.round(d.width) }; });
+  await openUrl(page, base + '/patterns/dashboard'); await ready(page, true);
+  const wide = await frame();
+  t('/patterns/dashboard: its screen is laid out for a laptop and drawn to fit its box', wide.laidOut >= 1024 && Math.abs(wide.box - wide.drawn) <= 3, JSON.stringify(wide));
+  await page.setViewportSize({ width: 390, height: 800 });
+  const narrow = await frame();
+  t('/patterns/dashboard: on a phone its screen is as wide as its box', narrow.laidOut === narrow.drawn && Math.abs(narrow.box - narrow.drawn) <= 3, JSON.stringify(narrow));
+  await context.close();
+}
+
 // A component a language changes has one example in the language someone picks ("Languages and RTL", site/src/blocks.tsx):
-// English until then, whatever the browser speaks, and kept for the next page, with the page around it still English. The words of
-// a language are fetched only once it is picked, so a page costs a phone nothing more.
+// Arabic until then, whatever the browser speaks, and the pick is kept for the next page, with the page around it still
+// English. The words of a language are fetched only once the example comes near or it is picked, so the top of a page
+// costs a phone nothing more.
 {
   const context = await b.newContext({ viewport: { width: 1280, height: 800 }, reducedMotion: 'reduce', locale: 'ar-EG' });
   const page = await context.newPage();
@@ -999,23 +1023,22 @@ if (!only || only.has('Accordion')) {
   const said = (e) => String(e.message).split('\n')[0];
   await openUrl(page, base + '/components/calendar'); await ready(page, true); await awake();
   const first = await now();
-  t('English has no note about its translation', !(await note.count()));
-  t('the examples are in English until another language is picked, in an Arabic browser too', !first.lang && first.dir === 'ltr' && /January|February|March|April|May|June|July|August|September|October|November|December/.test(first.text) && !packs.length,
+  t('the top of a page fetches no language, in an Arabic browser too', !first.lang && first.dir === 'ltr' && /January|February|March|April|May|June|July|August|September|October|November|December/.test(first.text) && !packs.length,
     JSON.stringify({ ...first, text: first.text.slice(0, 80), packs }));
-  const turned = await pick('ar').then(() => stage.and(page.locator('[lang="ar"]')).waitFor({ timeout: 10000 })).then(() => '', said);
+  const turned = await page.locator(SECTION).scrollIntoViewIfNeeded().then(() => stage.and(page.locator('[lang="ar"]')).waitFor({ timeout: 10000 })).then(() => '', said);
   const arabic = await now();
-  t('Arabic picked: that one example speaks it and reads right to left, and the rest of the page stays English', !turned && arabic.others === 1 && arabic.dir === 'rtl' && /[\u0600-\u06ff]/.test(arabic.text) && arabic.page === 'en ltr' && packs.length === 1,
+  t('near the screen, that one example turns to Arabic and reads right to left, and the rest of the page stays English', !turned && arabic.others === 1 && arabic.dir === 'rtl' && /[\u0600-\u06ff]/.test(arabic.text) && arabic.page === 'en ltr' && packs.length === 1,
     turned || JSON.stringify({ ...arabic, text: arabic.text.slice(0, 80), packs }));
   // The words were translated by a machine, which the note says in English and then in the language, each marked as its own.
   await note.click();
   const told = await page.getByRole('dialog', { name: 'About this translation' }).evaluate((e) => [...e.querySelectorAll('p')].map((p) => [p.closest('[lang]')?.getAttribute('lang'), getComputedStyle(p).direction, p.textContent])).catch((e) => [[said(e)]]);
   t('the note says a machine translated it, in English and in Arabic', told.length === 2 && /^AI translated/.test(String(told[0][2])) && String(told[1][0]).startsWith('ar') && told[1][1] === 'rtl' && /[\u0600-\u06ff]/.test(String(told[1][2])), JSON.stringify(told));
   await page.keyboard.press('Escape');
-  await openUrl(page, base + '/components/pagination'); await ready(page, true); await awake();
-  const kept = await stage.and(page.locator('[lang="ar"]')).waitFor({ timeout: 10000 }).then(() => '', said);
-  t('the picked language is kept on the next page', !kept, kept);
   const japanese = await pick('ja').then(() => stage.and(page.locator('[lang="ja"]')).waitFor({ timeout: 10000 })).then(() => '', said);
   t('Japanese picked after Arabic reads left to right again', !japanese && (await now()).dir === 'ltr', japanese);
+  await openUrl(page, base + '/components/pagination'); await ready(page, true); await awake();
+  const kept = await stage.and(page.locator('[lang="ja"]')).waitFor({ timeout: 10000 }).then(() => '', said);
+  t('the picked language is kept on the next page', !kept, kept);
   // A whole screen is a page of its own in a frame: its document takes the language.
   await openUrl(page, base + '/showcase'); await ready(page, false);
   const screen = page.frameLocator('iframe.site-screen__page');
@@ -1024,8 +1047,10 @@ if (!only || only.has('Accordion')) {
   t('/showcase shows its screen in the picked language, right to left', !framed, framed);
   await page.getByLabel('Example language', { exact: true }).selectOption('en');
   await openUrl(page, base + '/components/pagination'); await ready(page, true); await awake();
+  await page.locator(SECTION).scrollIntoViewIfNeeded(); await page.waitForTimeout(500);
   const back = await now();
-  t('English picked again is kept too', !back.lang && back.dir === 'ltr', JSON.stringify({ lang: back.lang, dir: back.dir }));
+  t('English has no note about its translation', !(await note.count()));
+  t('English picked again is kept too, not turned to Arabic', !back.lang && back.dir === 'ltr', JSON.stringify({ lang: back.lang, dir: back.dir }));
   t('the language picker works with no error', !errors.length, errors.slice(0, 3).join(' | '));
   await context.close();
 }

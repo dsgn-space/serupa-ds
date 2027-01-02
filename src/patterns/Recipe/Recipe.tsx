@@ -36,7 +36,10 @@ export interface RecipeData {
   ingredients: Ingredient[]; steps: string[];
 }
 
-export interface RecipeProps { recipe?: RecipeData | undefined }
+export interface RecipeProps {
+  /** The recipe: its picture, times, ingredients for how many people, and steps. */
+  recipe?: RecipeData | undefined;
+}
 
 const demo: RecipeData = {
   title: 'Red lentil soup', about: 'A thick, warming soup from the cupboard, ready in under an hour.', image: SOUP,

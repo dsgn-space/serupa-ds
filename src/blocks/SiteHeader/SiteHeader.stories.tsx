@@ -13,7 +13,7 @@ import { SiteHeader } from './SiteHeader';
 const meta = {
   title: 'Blocks/Site header',
   component: SiteHeader,
-  parameters: { layout: 'fullscreen' },
+  parameters: { layout: 'fullscreen', docs: { story: { height: '12rem' } } },
   decorators: [(Story) => <div className="bg-bg text-fg"><SkipLink /><Story /><Container as="main" size="lg" id="main" className="py-8 outline-none"><Heading level={1}>Clothes</Heading></Container></div>],
 } satisfies Meta<typeof SiteHeader>;
 export default meta;

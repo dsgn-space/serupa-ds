@@ -115,6 +115,7 @@ export interface AuthCardProps {
   more?: React.ReactNode;
   /** No edge and no padding of its own, for a page that holds nothing else, such as AuthLayout. Default: false. */
   bare?: boolean | undefined;
+  /** The block's own words, for another language. Leave out the ones you don't change. */
   labels?: Partial<AuthCardLabels> | undefined;
 }
 

@@ -37,6 +37,7 @@ export interface TableToolbarProps {
   noun: string;
   /** The search text. */
   query: string;
+  /** The search changed. Filter the rows with it. */
   onQueryChange: (query: string) => void;
   /** The filters beside the search field. */
   filters?: TableFilter[] | undefined;

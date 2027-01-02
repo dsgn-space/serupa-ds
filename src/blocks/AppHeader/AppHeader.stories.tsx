@@ -12,7 +12,7 @@ import { AppHeader } from './AppHeader';
 const meta = {
   title: 'Blocks/App header',
   component: AppHeader,
-  parameters: { layout: 'fullscreen' },
+  parameters: { layout: 'fullscreen', docs: { story: { height: '10rem' } } },
   decorators: [(Story) => <div className="bg-bg text-fg"><SkipLink /><Story /><main id="main" className="px-4 py-6 outline-none"><Heading level={1}>Projects</Heading></main></div>],
 } satisfies Meta<typeof AppHeader>;
 export default meta;

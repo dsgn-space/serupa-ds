@@ -44,6 +44,7 @@ export interface FooterLabels {
 const english: FooterLabels = { language: 'Language', changeLanguage: 'Change', theme: 'Theme', system: 'Match my device', light: 'Light', dark: 'Dark' };
 
 export interface FooterProps {
+  /** The links, in columns with a heading each. */
   groups: readonly FooterLinkGroup[];
   /** The languages the site is in. With fewer than two, there's no language picker. */
   languages?: readonly FooterLanguage[] | undefined;
@@ -53,6 +54,7 @@ export interface FooterProps {
   onLanguageChange?: ((value: string) => void) | undefined;
   /** The theme now: 'system', 'light' or 'dark', or one of your `themes`. Without onThemeChange, there's no theme picker. */
   theme?: string | undefined;
+  /** Another theme was chosen. Gets its value. */
   onThemeChange?: ((value: string) => void) | undefined;
   /** Your own themes, in place of Match my device, Light and Dark. */
   themes?: readonly { value: string; label: string }[] | undefined;
@@ -60,6 +62,7 @@ export interface FooterProps {
   legal: React.ReactNode;
   /** The groups' headings. Default: 2. */
   headingLevel?: 2 | 3 | 4 | undefined;
+  /** The block's own words, for another language. Leave out the ones you don't change. */
   labels?: Partial<FooterLabels> | undefined;
 }
 

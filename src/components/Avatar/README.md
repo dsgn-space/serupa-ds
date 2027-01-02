@@ -1,6 +1,6 @@
 # Avatar
 
-A small picture of a person (a circle) or of a team, project or organization (a square). When there's no picture, or it fails to load (also one rendered on the server that failed before the page hydrated), it shows the initials, or a person icon when there's no name either. A picture that is slow to arrive (more than a quarter of a second) shows them too while it loads, then fades in over them, so a slow connection never shows an empty disc.
+A small picture of a person (a circle) or of a team, project or organization (a square). With no picture, or one that fails to load, it shows the initials, or a person icon when there's no name either.
 
 **Also called:** profile picture, user image.
 
@@ -37,6 +37,7 @@ Drawn from the `Status` story.
 
 ## How to use
 
+- A picture that takes more than a quarter of a second shows the initials while it loads, then fades in over them, so a slow connection never shows an empty disc. One that failed before the page hydrated shows them too.
 - Pass `name` even when there's a `src`: it gives the accessible name, and the initials if the picture fails to load.
 - Next to the written name, pass `alt=""` so screen readers don't read it twice.
 - Use circles for people and squares for everything else.
