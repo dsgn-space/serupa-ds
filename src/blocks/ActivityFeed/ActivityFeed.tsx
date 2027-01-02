@@ -103,7 +103,9 @@ export function ActivityFeed({ events, onLoadMore, hasMore, total, title = 'Acti
             // The time and the detail sit in the avatar's text column, so a sentence that wraps, its time and its
             // detail all start at one edge rather than the time and detail falling back under the avatar. Where that
             // column would be under 10rem (320px at 200% zoom), it goes under the avatar instead, and the time wraps.
-            <TimelineItem key={e.id} tone={e.status} icon={<Avatar size="xs" name={e.actor.name} src={e.actor.avatar} alt="" />}
+            <TimelineItem key={e.id} tone={e.status}
+              // on the card's own background, so initials keep their contrast whatever the event's tone
+              icon={<span className="inline-flex rounded-full bg-bg-raised"><Avatar size="xs" name={e.actor.name} src={e.actor.avatar} alt="" /></span>}
               title={<span className="flex flex-wrap items-start gap-2 font-normal">
                 <span className="flex min-w-0 grow basis-40 flex-col">
                   <span><strong className="font-semibold">{e.actor.name}</strong> {line(e)}</span>
