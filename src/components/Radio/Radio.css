@@ -56,7 +56,7 @@
 .srp-radio__input:user-invalid { --srp-radio-bd: var(--radio-invalid, var(--danger)); --srp-radio-ring: var(--radio-invalid, var(--danger)); }
 @media (hover: hover) { .srp-radio:hover .srp-radio__input:user-invalid { --srp-radio-bd: var(--radio-invalid, var(--danger)); --srp-radio-ring: var(--radio-invalid, var(--danger)); } }
 /* icon: as big as the circle, centered on the label's first line, in a column of its own beside the text. */
-.srp-radio__lead { display: inline-flex; flex-shrink: 0; align-items: center; min-height: var(--srp-radio-lh); }
+.srp-radio__lead { display: inline-flex; flex-shrink: 0; align-items: center; color: var(--radio-lead-color, var(--fg-secondary)); min-height: var(--srp-radio-lh); }
 .srp-radio__lead .srp-icon { font-size: var(--srp-radio-box); }
 .srp-radio__text { display: flex; flex-direction: column; min-width: var(--spacing-0); overflow-wrap: anywhere; }
 .srp-radio__description { color: var(--radio-description-color, var(--fg-secondary)); }
@@ -64,6 +64,7 @@
 .srp-radio:where([data-readonly]) { cursor: default; }
 /* Disabled, by its own prop, the group's or a disabled fieldset (Field group). */
 .srp-radio:has(.srp-radio__input:disabled) { color: var(--radio-text-disabled, var(--fg-tertiary)); cursor: var(--cursor-disabled); }
+.srp-radio:has(.srp-radio__input:disabled) .srp-radio__lead { color: var(--radio-text-disabled, var(--fg-tertiary)); }
 .srp-radio:has(.srp-radio__input:disabled) .srp-radio__description { color: var(--radio-text-disabled, var(--fg-tertiary)); }
 /* Neutral, not faded (foundations.md, States): a chosen radio is a disabled-surface fill in a disabled-border edge, with a disabled-text dot. */
 .srp-radio__input:disabled { --srp-radio-bd: var(--radio-border-disabled, var(--border)); --srp-radio-fill: var(--radio-fill-disabled, var(--fill-secondary)); }
@@ -102,15 +103,14 @@
 .srp-radio--card .srp-radio__input:is(:focus-visible, [data-key-focus]) { outline: none; }
 .srp-radio--card.srp-radio:where([data-invalid]):not(:has(.srp-radio__input:checked)) { border-color: var(--radio-invalid, var(--danger)); }
 .srp-radio--card.srp-radio:where([data-invalid]):has(.srp-radio__input:is(:focus-visible, [data-key-focus])) { outline-color: var(--radio-invalid, var(--danger)); }
-/* Tile: a card for a short answer, its contents centered and no circle: the input lies over the whole tile, unseen. Checked, the
-   edge is twice as thick as well as primary, so the choice isn't color alone. */
+/* Tile: a card for a short answer, its contents centered and no circle: the input lies over the whole tile, unseen. Checked,
+   it has a checked card's primary edge and tint. */
 .srp-radio-group--tile { gap: var(--radio-tile-group-gap, var(--spacing-2)); }
 .srp-radio-group--tile.srp-radio-group--horizontal > .srp-radio { flex: none; min-width: var(--radio-tile-min-width, var(--spacing-12)); }
 .srp-radio--tile { justify-content: center; align-items: center; padding: var(--radio-tile-padding-block, var(--spacing-2\.5)) var(--radio-tile-padding-inline, var(--spacing-4)); text-align: center; }
 .srp-radio--tile .srp-radio__control { position: absolute; inset: var(--spacing-0); height: auto; }
 .srp-radio--tile .srp-radio__control > * { opacity: 0; }
 .srp-radio--tile .srp-radio__input { width: var(--sizing-full); height: var(--sizing-full); }
-.srp-radio--tile:has(.srp-radio__input:checked) { box-shadow: inset 0 0 0 var(--radio-border-width, var(--border-width-1)) var(--srp-radio-card-on); }
 @media (forced-colors: active) { .srp-radio--card:has(.srp-radio__input:checked) { --srp-radio-card-on: Highlight; } }
 @media (forced-colors: active) { .srp-radio__dot { background: CanvasText; } }
 /* At least 24px to press (WCAG 2.5.8) without moving anything: when the row is shorter or narrower, a box behind

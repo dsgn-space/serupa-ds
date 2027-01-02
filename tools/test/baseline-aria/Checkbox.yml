@@ -31,13 +31,16 @@
     - text: Insurance Not for this shipping method
 
 # CardsWithIcon
-- group "Notify me by":
-  - text: Notify me by
-  - group:
-    - checkbox "Email" [checked]
-    - text: Email A summary every morning
-    - checkbox "Phone"
-    - text: Phone Only when something needs you
+- group "Notify me by, label at the end":
+  - checkbox "Email" [checked]
+  - text: Email A summary every morning
+  - checkbox "Phone"
+  - text: Phone Only when something needs you
+- group "Notify me by, label at the start":
+  - checkbox "Email" [checked]
+  - text: Email A summary every morning
+  - checkbox "Phone"
+  - text: Phone Only when something needs you
 
 # DoCardsWithDetails
 - group "Add-ons":

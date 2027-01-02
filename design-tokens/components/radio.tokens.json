@@ -72,6 +72,16 @@
           }
         }
       },
+      "lead-color": {
+        "$type": "color",
+        "$value": "{color.fg-secondary}",
+        "$description": "The `icon` beside the label, a step quieter than the label.",
+        "$extensions": {
+          "com.serupa": {
+            "cssVar": "--radio-lead-color"
+          }
+        }
+      },
       "description-color": {
         "$type": "color",
         "$value": "{color.fg-secondary}",

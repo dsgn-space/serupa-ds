@@ -62,6 +62,16 @@
           }
         }
       },
+      "item-bg-checked": {
+        "$type": "color",
+        "$value": "{color.accent-subtle}",
+        "$description": "A checked item's background (MenuCheckboxItem, MenuRadioItem), laid once more while it's highlighted and twice more while it's held.",
+        "$extensions": {
+          "com.serupa": {
+            "cssVar": "--menu-item-bg-checked"
+          }
+        }
+      },
       "muted": {
         "$type": "color",
         "$value": "{color.fg-secondary}",

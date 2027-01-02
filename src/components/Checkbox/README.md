@@ -184,6 +184,7 @@ Each is an optional override: set it on the page, a container or one checkbox. T
 | `--checkbox-border-hover` | `border-strong` | The unchecked box's border under the pointer: border-strong, as a field's, with no fill laid over it. An invalid box keeps its danger border. |
 | `--checkbox-icon-color` | `fg-on-accent` | The check and the dash |
 | `--checkbox-label-color` | `fg` | The label |
+| `--checkbox-lead-color` | `fg-secondary` | The `icon` beside the label, a step quieter than the label. |
 | `--checkbox-description-color` | `fg-secondary` | The description |
 | `--checkbox-focus-ring` | `fg-accent` | The focus ring |
 | `--checkbox-invalid` | `danger` | Border and focus ring when invalid |

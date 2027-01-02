@@ -172,14 +172,11 @@
 </div>
 
 <!-- CardsWithIcon -->
-<div class="max-w-sm">
-<fieldset id="srp-f_R_0_-control" class="srp-field srp-field--group" data-component="field">
-<legend class="srp-field__label">Notify me by</legend>
-<div class="srp-field__control">
-<div role="group" class="srp-checkbox-group srp-checkbox-group--vertical srp-checkbox-group--card" data-component="checkbox-group" data-orientation="vertical">
+<div class="grid gap-6 sm:grid-cols-2">
+<div aria-label="Notify me by, label at the end" role="group" class="srp-checkbox-group srp-checkbox-group--vertical srp-checkbox-group--card" data-component="checkbox-group" data-orientation="vertical">
 <label class="srp-checkbox srp-checkbox--size-md srp-checkbox--card" data-component="checkbox" data-size="md">
 <span class="srp-checkbox__control">
-<input aria-describedby="srp-cb_R_3l_-desc" aria-labelledby="srp-cb_R_3l_-label" type="checkbox" class="srp-checkbox__input" name="channels" checked="" value="mail"/>
+<input aria-describedby="srp-cb_R_d_-desc" aria-labelledby="srp-cb_R_d_-label" type="checkbox" class="srp-checkbox__input" name="channels-end" checked="" value="mail"/>
 <span class="srp-checkbox__icon" aria-hidden="true">
 <span aria-hidden="true" data-icon="check" class="srp-icon">
 <svg width="1em" height="1em" viewBox="0 -960 960 960" fill="currentColor" aria-hidden="true" focusable="false">
@@ -198,13 +195,13 @@
 </span>
 </span>
 <span class="srp-checkbox__text">
-<span class="srp-checkbox__label" id="srp-cb_R_3l_-label">Email</span>
-<span class="srp-checkbox__description" id="srp-cb_R_3l_-desc">A summary every morning</span>
+<span class="srp-checkbox__label" id="srp-cb_R_d_-label">Email</span>
+<span class="srp-checkbox__description" id="srp-cb_R_d_-desc">A summary every morning</span>
 </span>
 </label>
 <label class="srp-checkbox srp-checkbox--size-md srp-checkbox--card" data-component="checkbox" data-size="md">
 <span class="srp-checkbox__control">
-<input aria-describedby="srp-cb_R_5l_-desc" aria-labelledby="srp-cb_R_5l_-label" type="checkbox" class="srp-checkbox__input" name="channels" value="phone"/>
+<input aria-describedby="srp-cb_R_l_-desc" aria-labelledby="srp-cb_R_l_-label" type="checkbox" class="srp-checkbox__input" name="channels-end" value="phone"/>
 <span class="srp-checkbox__icon" aria-hidden="true">
 <span aria-hidden="true" data-icon="check" class="srp-icon">
 <svg width="1em" height="1em" viewBox="0 -960 960 960" fill="currentColor" aria-hidden="true" focusable="false">
@@ -223,13 +220,63 @@
 </span>
 </span>
 <span class="srp-checkbox__text">
-<span class="srp-checkbox__label" id="srp-cb_R_5l_-label">Phone</span>
-<span class="srp-checkbox__description" id="srp-cb_R_5l_-desc">Only when something needs you</span>
+<span class="srp-checkbox__label" id="srp-cb_R_l_-label">Phone</span>
+<span class="srp-checkbox__description" id="srp-cb_R_l_-desc">Only when something needs you</span>
 </span>
 </label>
 </div>
+<div aria-label="Notify me by, label at the start" role="group" class="srp-checkbox-group srp-checkbox-group--vertical srp-checkbox-group--card srp-checkbox-group--label-start" data-component="checkbox-group" data-orientation="vertical">
+<label class="srp-checkbox srp-checkbox--size-md srp-checkbox--card srp-checkbox--label-start" data-component="checkbox" data-size="md">
+<span class="srp-checkbox__control">
+<input aria-describedby="srp-cb_R_e_-desc" aria-labelledby="srp-cb_R_e_-label" type="checkbox" class="srp-checkbox__input" name="channels-start" checked="" value="mail"/>
+<span class="srp-checkbox__icon" aria-hidden="true">
+<span aria-hidden="true" data-icon="check" class="srp-icon">
+<svg width="1em" height="1em" viewBox="0 -960 960 960" fill="currentColor" aria-hidden="true" focusable="false">
+<path d="m382-354 339-339q12-12 28-12t28 12 12 28.5-12 28.5l-367 368q-12 12-28 12t-28-12l-172-172q-12-12-11.5-28.5t12.5-28.5 28.5-12 28.5 12z">
+</path>
+</svg>
+</span>
+</span>
+</span>
+<span class="srp-checkbox__lead" aria-hidden="true">
+<span aria-hidden="true" data-icon="mail" class="srp-icon">
+<svg width="1em" height="1em" viewBox="0 -960 960 960" fill="currentColor" aria-hidden="true" focusable="false">
+<path d="m160-160q-33 0-56.5-23.5t-23.5-56.5v-480q0-33 23.5-56.5t56.5-23.5h640q33 0 56.5 23.5t23.5 56.5v480q0 33-23.5 56.5t-56.5 23.5zm320-287q5 0 10.5-1.5t10.5-4.5l283-177q8-5 12-12.5t4-16.5q0-20-17-30t-35 1l-268 168-268-168q-18-11-35-.5t-17 29.5q0 10 4 17.5t12 11.5l283 177q5 3 10.5 4.5t10.5 1.5z">
+</path>
+</svg>
+</span>
+</span>
+<span class="srp-checkbox__text">
+<span class="srp-checkbox__label" id="srp-cb_R_e_-label">Email</span>
+<span class="srp-checkbox__description" id="srp-cb_R_e_-desc">A summary every morning</span>
+</span>
+</label>
+<label class="srp-checkbox srp-checkbox--size-md srp-checkbox--card srp-checkbox--label-start" data-component="checkbox" data-size="md">
+<span class="srp-checkbox__control">
+<input aria-describedby="srp-cb_R_m_-desc" aria-labelledby="srp-cb_R_m_-label" type="checkbox" class="srp-checkbox__input" name="channels-start" value="phone"/>
+<span class="srp-checkbox__icon" aria-hidden="true">
+<span aria-hidden="true" data-icon="check" class="srp-icon">
+<svg width="1em" height="1em" viewBox="0 -960 960 960" fill="currentColor" aria-hidden="true" focusable="false">
+<path d="m382-354 339-339q12-12 28-12t28 12 12 28.5-12 28.5l-367 368q-12 12-28 12t-28-12l-172-172q-12-12-11.5-28.5t12.5-28.5 28.5-12 28.5 12z">
+</path>
+</svg>
+</span>
+</span>
+</span>
+<span class="srp-checkbox__lead" aria-hidden="true">
+<span aria-hidden="true" data-icon="call" class="srp-icon">
+<svg width="1em" height="1em" viewBox="0 -960 960 960" fill="currentColor" aria-hidden="true" focusable="false">
+<path d="m798-120q-125 0-247-54.5t-222-154.5-154.5-222-54.5-247q0-18 12-30t30-12h162q14 0 25 9.5t13 22.5l26 140q2 16-1 27t-11 19l-97 98q20 37 47.5 71.5t60.5 66.5q31 31 65 57.5t72 48.5l94-94q9-9 23.5-13.5t28.5-2.5l138 28q14 4 23 14.5t9 23.5v162q0 18-12 30t-30 12z">
+</path>
+</svg>
+</span>
+</span>
+<span class="srp-checkbox__text">
+<span class="srp-checkbox__label" id="srp-cb_R_m_-label">Phone</span>
+<span class="srp-checkbox__description" id="srp-cb_R_m_-desc">Only when something needs you</span>
+</span>
+</label>
 </div>
-</fieldset>
 </div>
 
 <!-- DoCardsWithDetails -->

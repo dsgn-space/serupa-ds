@@ -164,6 +164,7 @@ Each is an optional override: set it on the page, a container or one radio. The 
 | `--radio-border-hover` | `border-strong` | The unchecked circle's border under the pointer: border-strong, as a field's, with no fill laid over it. An invalid circle keeps its danger border. |
 | `--radio-dot-color` | `fg-on-accent` | The dot |
 | `--radio-label-color` | `fg` | The label |
+| `--radio-lead-color` | `fg-secondary` | The `icon` beside the label, a step quieter than the label. |
 | `--radio-description-color` | `fg-secondary` | The description |
 | `--radio-focus-ring` | `fg-accent` | The focus ring |
 | `--radio-invalid` | `danger` | Border and focus ring when invalid |

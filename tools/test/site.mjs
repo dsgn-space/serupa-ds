@@ -805,6 +805,15 @@ await inParallel(opened, workers, async (p, w) => {
     links: [...document.querySelectorAll('.site-prevnext a')].map((a) => [a.textContent, Math.round(a.getBoundingClientRect().height)]) }));
   t('at the end of the page the side menu still starts at the header, not under it', end.side !== undefined && end.side >= (end.bar ?? 0) - 1, JSON.stringify(end));
   t('the header\'s Search and the previous and next links are 32px tall, and the links say which is which', end.search === 32 && end.links.length === 2 && /^Previous: /.test(String(end.links[0]?.[0])) && /^Next: /.test(String(end.links[1]?.[0])) && end.links.every(([, h]) => h === 32), JSON.stringify(end));
+  // The palette: a press on a shade copies its hex value and shows a check, and each family is one Tab stop.
+  await openUrl(page, base + '/foundations/colors-and-themes'); await ready(page, true);
+  const shade = page.getByRole('button', { name: 'Copy blue-500 #3b82f6' });
+  await shade.click();
+  const hex = await page.evaluate(() => navigator.clipboard.readText());
+  const [done, size] = await shade.evaluate((e) => [e.hasAttribute('data-copied'), Math.min(e.getBoundingClientRect().width, e.getBoundingClientRect().height)]);
+  await page.keyboard.press('ArrowRight');
+  const at = await page.evaluate(() => [document.activeElement?.getAttribute('aria-label'), document.activeElement?.parentElement?.querySelectorAll('[tabindex="0"]').length]);
+  t('a palette shade is 44px or more, copies its hex value and shows a check; → goes to the next one', hex === '#3b82f6' && done && Number(size) >= 44 && at[0] === 'Copy blue-600 #2563eb' && at[1] === 1, JSON.stringify([hex, done, size, at]));
   await context.close();
 }
 
