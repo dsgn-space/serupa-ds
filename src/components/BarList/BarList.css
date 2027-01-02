@@ -1,7 +1,7 @@
 /* ---------------------------------------------------------------
    BarList: two small muted headings, then a row per item: a pale bar from the start edge, as long as its share of the
-   largest, the label over it and the number at the end in tabular figures. No axis, no gridlines. A linked row's bar
-   darkens under the pointer. A long label ends in an ellipsis. Every value reads one of its own tokens
+   largest, the label over it and the number at the end in tabular figures. No axis, no gridlines. A linked row's label
+   is underlined under the pointer and its bar darkens while pressed. A long label ends in an ellipsis. Every value reads one of its own tokens
    (bar-list.tokens.json).
    --------------------------------------------------------------- */
 @layer srp.components {
@@ -16,7 +16,8 @@
 .srp-bar-list__label { flex: auto; min-inline-size: var(--spacing-0); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; text-align: start; }
 .srp-bar-list__value { flex: none; padding-inline: var(--spacing-2); font-weight: var(--font-medium); font-variant-numeric: tabular-nums; }
 a.srp-bar-list__main { cursor: var(--cursor-interactive); }
-@media (hover: hover) { a.srp-bar-list__main:hover .srp-bar-list__bar { background: var(--bar-list-bar-hover, var(--fill)); } a.srp-bar-list__main:hover .srp-bar-list__label { text-decoration: underline; } }
+@media (hover: hover) { a.srp-bar-list__main:hover .srp-bar-list__label { text-decoration: underline; } }
+a.srp-bar-list__main:active .srp-bar-list__bar { background: var(--bar-list-bar-pressed, var(--fill)); }
 .srp-bar-list__main:focus-visible { outline: var(--focus-ring-width) solid var(--bar-list-focus-ring, var(--srp-focus-ring, var(--fg-accent))); outline-offset: var(--focus-ring-offset); }
 @media (pointer: coarse) { a.srp-bar-list__main { min-block-size: var(--spacing-11); } }
 @media (forced-colors: active) { .srp-bar-list__bar { border: var(--border-width-1) solid GrayText; } }

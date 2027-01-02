@@ -74,7 +74,7 @@ export const Settings: Story = {
     children: [
       <ListItem key="a" leading="person" title="Profile" description="Name, photo and email" href="#profile" indicator="next" />,
       <ListItem key="b" leading="language" title="Language" detail="English" indicator="choose" onClick={() => {}} />,
-      <ListItem key="c" leading="lock" title="Security" description="Password and two-step sign-in" disabled href="#" indicator="next" />,
+      <ListItem key="c" leading="lock" title="Security" description="Password and two-step sign-in" trailing={<Badge>New</Badge>} disabled href="#" indicator="next" />,
       <ListItem key="d" leading="help" title="Help center" href="#help" indicator="external" />,
     ],
   },

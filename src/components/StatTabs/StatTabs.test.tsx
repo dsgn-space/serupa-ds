@@ -37,6 +37,18 @@ describe('StatTabs', () => {
     expect(changed.mock.calls).toEqual([['views'], ['signups']]);
   });
 
+  test('Tab goes to the chosen number, then on; the arrows, Home and End choose, and ArrowLeft goes back', async () => {
+    await show({ defaultValue: 'views', children: (v) => <button type="button">Open {v}</button> });
+    await userEvent.keyboard('{Tab}');
+    await expect.element(tab('Page views 3,960 Down 3%')).toHaveFocus();
+    for (const [key, shown] of [['{ArrowLeft}', 'visitors'], ['{End}', 'signups'], ['{Home}', 'visitors']] as const) {
+      await userEvent.keyboard(key);
+      await expect.element(page.getByRole('tabpanel')).toHaveTextContent('Open ' + shown);
+    }
+    await userEvent.keyboard('{Tab}');
+    await expect.element(page.getByRole('button', { name: 'Open visitors' })).toHaveFocus();
+  });
+
   test('controlled, it shows what value says', async () => {
     const changed = vi.fn();
     await show({ value: 'views', onValueChange: changed });

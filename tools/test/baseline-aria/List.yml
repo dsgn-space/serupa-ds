@@ -163,7 +163,7 @@
       - /url: "#profile"
   - listitem:
     - button "Language English"
-  - listitem: Security Password and two-step sign-in
+  - listitem: Security Password and two-step sign-in New
   - listitem:
     - link "Help center":
       - /url: "#help"

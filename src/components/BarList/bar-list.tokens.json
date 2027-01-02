@@ -12,13 +12,13 @@
           }
         }
       },
-      "bar-hover": {
+      "bar-pressed": {
         "$type": "color",
         "$value": "{color.fill}",
-        "$description": "A linked row's bar under the pointer.",
+        "$description": "A linked row's bar while it's pressed.",
         "$extensions": {
           "com.serupa": {
-            "cssVar": "--bar-list-bar-hover"
+            "cssVar": "--bar-list-bar-pressed"
           }
         }
       },

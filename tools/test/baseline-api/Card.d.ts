@@ -21,5 +21,6 @@ type CardBodyProps = React.HTMLAttributes<HTMLDivElement>;
 declare const CardBody: React.FC<CardBodyProps & React.RefAttributes<HTMLDivElement>>;
 interface CardFooterProps extends React.HTMLAttributes<HTMLDivElement> {
     justify?: "between" | "end" | "start" | undefined;
+    band?: boolean | undefined;
 }
 declare const CardFooter: React.FC<CardFooterProps & React.RefAttributes<HTMLDivElement>>;
