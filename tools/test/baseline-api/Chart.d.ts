@@ -9,6 +9,7 @@ interface ChartLabels {
     chartShare: (value: string, percent: string) => string;
     chartTotal: (total: string) => string;
     chartCategory: string;
+    chartSoFar: (category: string) => string;
     chartShowTable: string;
     chartShowChart: string;
 }
@@ -29,6 +30,7 @@ interface ChartProps extends Omit<React.HTMLAttributes<HTMLElement>, "children" 
     series: ReadonlyArray<ChartSeries>;
     formatValue?: ((value: number) => string) | undefined;
     categoryLabel?: string | undefined;
+    unfinished?: boolean | undefined;
     height?: number | undefined;
     hideLegend?: boolean | undefined;
     view?: ChartView | undefined;

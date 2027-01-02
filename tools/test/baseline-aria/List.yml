@@ -64,6 +64,49 @@
   - listitem: Linus Torvalds linus@example.com Viewer
   - listitem: Margaret Hamilton margaret@example.com Editor
 
+# Sections
+- list "Transactions":
+  - listitem:
+    - text: October $38.25
+    - list "October":
+      - listitem:
+        - link "Metro card October 6 $2.90":
+          - /url: "#a"
+      - listitem:
+        - link "Mokafe October 5 $9.98":
+          - /url: "#b"
+      - listitem:
+        - link "City parking October 2 $25.37":
+          - /url: "#c"
+  - listitem:
+    - text: September $12.40
+    - list "September":
+      - listitem:
+        - link "Heytea September 30 $7.45":
+          - /url: "#d"
+      - listitem:
+        - link "Metro card September 29 $4.95":
+          - /url: "#e"
+
+# SectionsInCards
+- list "Settings":
+  - listitem:
+    - text: Account
+    - list "Account":
+      - listitem:
+        - link "Profile":
+          - /url: "#profile"
+      - listitem:
+        - link "Security":
+          - /url: "#security"
+  - listitem:
+    - text: App
+    - list "App":
+      - listitem:
+        - button "Language English"
+      - listitem:
+        - button "Appearance Same as device"
+
 # Selectable
 - checkbox "Select all" [checked=mixed]
 - text: Select all
@@ -116,11 +159,14 @@
 # Settings
 - list "Settings":
   - listitem:
-    - button "Profile Name, photo and email"
-    - text: ›
+    - link "Profile Name, photo and email":
+      - /url: "#profile"
   - listitem:
-    - button "Notifications Email and push"
+    - button "Language English"
   - listitem: Security Password and two-step sign-in
+  - listitem:
+    - link "Help center":
+      - /url: "#help"
 
 # Virtual
 - list "Members":

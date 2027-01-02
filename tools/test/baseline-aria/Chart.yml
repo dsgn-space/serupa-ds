@@ -601,3 +601,35 @@
       - 'img "Sign-ups, Nov: 110"'
       - 'img "Sign-ups, Dec: 142"'
 
+# Unfinished
+- figure "Visitors":
+  - text: Visitors
+  - button "Show as table"
+  - group "Line chart":
+    - group:
+      - 'img "Jan: 120"'
+      - 'img "Feb: 132"'
+      - 'img "Mar: 101"'
+      - 'img "Apr: 134"'
+      - 'img "May: 190"'
+      - 'img "Jun: 230"'
+      - 'img "Jul (so far): 96"'
+
+# UnfinishedBar
+- figure "Visitors and sign-ups":
+  - text: Visitors and sign-ups
+  - button "Show as table"
+  - group "Bar chart":
+    - group "Visitors":
+      - 'img "Visitors, Jan: 120"'
+      - 'img "Visitors, Feb: 132"'
+      - 'img "Visitors, Mar: 101"'
+      - 'img "Visitors, Apr: 134"'
+      - 'img "Visitors, May (so far): 60"'
+    - group "Sign-ups":
+      - 'img "Sign-ups, Jan: 40"'
+      - 'img "Sign-ups, Feb: 42"'
+      - 'img "Sign-ups, Mar: 31"'
+      - 'img "Sign-ups, Apr: 54"'
+      - 'img "Sign-ups, May (so far): 22"'
+

@@ -1,4 +1,4 @@
-// exports: List, ListItem, type ListItemOwnProps, type ListItemProps, ListLoadingItems, type ListLoadingItemsProps, type ListProps, ListSelectAll, type ListSelectAllProps, ListVirtualItems, type ListVirtualItemsProps
+// exports: List, ListItem, type ListItemOwnProps, type ListItemProps, ListLoadingItems, type ListLoadingItemsProps, type ListProps, ListSection, type ListSectionProps, ListSelectAll, type ListSelectAllProps, ListVirtualItems, type ListVirtualItemsProps
 interface ListLabels {
     listSelectAll: string;
 }
@@ -19,6 +19,8 @@ interface ListItemOwnProps extends Omit<React.LiHTMLAttributes<HTMLLIElement>, "
     description?: React.ReactNode | undefined;
     leading?: IconSource | undefined;
     trailing?: React.ReactNode | undefined;
+    detail?: React.ReactNode | undefined;
+    indicator?: "choose" | "external" | "next" | undefined;
     href?: string | undefined;
     onClick?: ((event: React.MouseEvent<HTMLElement>) => void) | undefined;
     selected?: boolean | undefined;
@@ -36,6 +38,13 @@ declare const ListItem: {
     <C extends React.ElementType = "a">(props: ListItemProps<C> & React.RefAttributes<HTMLLIElement>): null | React.ReactElement;
     displayName?: string | undefined;
 };
+interface ListSectionProps extends Omit<React.LiHTMLAttributes<HTMLLIElement>, "title" | "value"> {
+    title: React.ReactNode;
+    detail?: React.ReactNode | undefined;
+    headingLevel?: 2 | 3 | 4 | 5 | 6 | undefined;
+    children?: React.ReactNode | undefined;
+}
+declare const ListSection: React.FC<ListSectionProps & React.RefAttributes<HTMLLIElement>>;
 interface ListLoadingItemsProps {
     rows?: number | undefined;
     showDescription?: boolean | undefined;

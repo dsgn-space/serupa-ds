@@ -1,0 +1,140 @@
+# Default
+- tablist "Traffic this week":
+  - tab "Visitors 6,847 Up 12%" [selected]
+  - tab "Page views 17,970 Up 9%"
+  - tab "Sign-ups 344 Down 3%"
+- tabpanel "Visitors 6,847 Up 12%":
+  - figure "Visitors":
+    - button "Show as table"
+    - group "Line chart":
+      - group:
+        - 'img "Apr 16: 820"'
+        - 'img "Apr 17: 932"'
+        - 'img "Apr 18: 901"'
+        - 'img "Apr 19: 934"'
+        - 'img "Apr 20: 1,290"'
+        - 'img "Apr 21: 1,330"'
+        - 'img "Apr 22 (so far): 640"'
+
+# Disabled
+- tablist "Traffic this week":
+  - tab "Visitors 6,847" [selected]
+  - tab "Page views 17,970"
+  - tab "Sign-ups –" [disabled]
+- tabpanel "Visitors 6,847":
+  - figure "Visitors":
+    - button "Show as table"
+    - group "Line chart":
+      - group:
+        - 'img "Apr 16: 820"'
+        - 'img "Apr 17: 932"'
+        - 'img "Apr 18: 901"'
+        - 'img "Apr 19: 934"'
+        - 'img "Apr 20: 1,290"'
+        - 'img "Apr 21: 1,330"'
+        - 'img "Apr 22 (so far): 640"'
+
+# DoShortLabels
+- tablist "Traffic this week":
+  - tab "Visitors 6,847 Up 12%" [selected]
+  - tab "Page views 17,970 Up 9%"
+  - tab "Sign-ups 344 Down 3%"
+- tabpanel "Visitors 6,847 Up 12%":
+  - figure "Visitors":
+    - button "Show as table"
+    - group "Line chart":
+      - group:
+        - 'img "Apr 16: 820"'
+        - 'img "Apr 17: 932"'
+        - 'img "Apr 18: 901"'
+        - 'img "Apr 19: 934"'
+        - 'img "Apr 20: 1,290"'
+        - 'img "Apr 21: 1,330"'
+        - 'img "Apr 22 (so far): 640"'
+
+# DontOneNumber
+- tablist "Traffic this week":
+  - tab "Visitors 6,847" [selected]
+- tabpanel "Visitors 6,847":
+  - figure "Visitors":
+    - button "Show as table"
+    - group "Line chart":
+      - group:
+        - 'img "Apr 16: 820"'
+        - 'img "Apr 17: 932"'
+        - 'img "Apr 18: 901"'
+        - 'img "Apr 19: 934"'
+        - 'img "Apr 20: 1,290"'
+        - 'img "Apr 21: 1,330"'
+        - 'img "Apr 22 (so far): 640"'
+
+# LongText
+- tablist "Traffic this week":
+  - tab "Donaudampfschifffahrtsgesellschaft Rp1.204.500.000 Up 1.204%" [selected]
+  - tab "Average time on page 12 min 48 s No change"
+- tabpanel "Donaudampfschifffahrtsgesellschaft Rp1.204.500.000 Up 1.204%":
+  - figure "Visitors":
+    - button "Show as table"
+    - group "Line chart":
+      - group:
+        - 'img "Apr 16: 820"'
+        - 'img "Apr 17: 932"'
+        - 'img "Apr 18: 901"'
+        - 'img "Apr 19: 934"'
+        - 'img "Apr 20: 1,290"'
+        - 'img "Apr 21: 1,330"'
+        - 'img "Apr 22 (so far): 640"'
+
+# Narrow
+- tablist "Traffic this week":
+  - tab "Visitors 6,847 Up 12%" [selected]
+  - tab "Page views 17,970 Up 9%"
+  - tab "Sign-ups 344 Down 3%"
+- tabpanel "Visitors 6,847 Up 12%":
+  - figure "Visitors":
+    - button "Show as table"
+    - group "Line chart":
+      - group:
+        - 'img "Apr 16: 820"'
+        - 'img "Apr 17: 932"'
+        - 'img "Apr 18: 901"'
+        - 'img "Apr 19: 934"'
+        - 'img "Apr 20: 1,290"'
+        - 'img "Apr 21: 1,330"'
+        - 'img "Apr 22 (so far): 640"'
+
+# NumbersOnly
+- tablist "Traffic this week":
+  - tab "Visitors 6,847" [selected]
+  - tab "Page views 17,970"
+- tabpanel "Visitors 6,847":
+  - figure "Visitors":
+    - button "Show as table"
+    - group "Line chart":
+      - group:
+        - 'img "Apr 16: 820"'
+        - 'img "Apr 17: 932"'
+        - 'img "Apr 18: 901"'
+        - 'img "Apr 19: 934"'
+        - 'img "Apr 20: 1,290"'
+        - 'img "Apr 21: 1,330"'
+        - 'img "Apr 22 (so far): 640"'
+
+# Playground
+- tablist "Traffic this week":
+  - tab "Visitors 6,847 Up 12%" [selected]
+  - tab "Page views 17,970 Up 9%"
+  - tab "Sign-ups 344 Down 3%"
+- tabpanel "Visitors 6,847 Up 12%":
+  - figure "Visitors":
+    - button "Show as table"
+    - group "Line chart":
+      - group:
+        - 'img "Apr 16: 820"'
+        - 'img "Apr 17: 932"'
+        - 'img "Apr 18: 901"'
+        - 'img "Apr 19: 934"'
+        - 'img "Apr 20: 1,290"'
+        - 'img "Apr 21: 1,330"'
+        - 'img "Apr 22 (so far): 640"'
+

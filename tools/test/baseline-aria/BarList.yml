@@ -1,0 +1,69 @@
+# Default
+- text: Pages Visitors
+- list "Pages Visitors":
+  - listitem: / 4,210
+  - listitem: /pricing 2,380
+  - listitem: /docs/getting-started 1,204
+  - listitem: /blog 640
+  - listitem: /careers 38
+
+# DoLargestFirst
+- text: Pages Visitors
+- list "Pages Visitors":
+  - listitem: / 4,210
+  - listitem: /pricing 2,380
+  - listitem: /docs/getting-started 1,204
+  - listitem: /blog 640
+  - listitem: /careers 38
+
+# DontMixedOrder
+- text: Pages Visitors
+- list "Pages Visitors":
+  - listitem: /blog 640
+  - listitem: / 4,210
+  - listitem: /careers 38
+  - listitem: /pricing 2,380
+
+# Links
+- text: Pages Visitors
+- list "Pages Visitors":
+  - listitem:
+    - link "/ 4,210":
+      - /url: "#home"
+  - listitem:
+    - link "/pricing 2,380":
+      - /url: "#pricing"
+  - listitem:
+    - link "/blog 640":
+      - /url: "#blog"
+
+# LongText
+- text: Pages Visitors
+- list "Pages Visitors":
+  - listitem: Donaudampfschifffahrtsgesellschaftskapitänswitwenrentenversicherung 1,204,500
+  - listitem: /a/path/long/enough/to/run/past/the/end/of/the/row 903
+  - listitem: /none 0
+
+# Playground
+- text: Pages Visitors
+- list "Pages Visitors":
+  - listitem: / 4,210
+  - listitem: /pricing 2,380
+  - listitem: /docs/getting-started 1,204
+  - listitem: /blog 640
+  - listitem: /careers 38
+
+# Shares
+- text: Countries Share
+- list "Countries Share":
+  - listitem: Indonesia 62%
+  - listitem: Singapore 21%
+  - listitem: Malaysia 17%
+
+# WithIcons
+- text: Devices Visitors
+- list "Devices Visitors":
+  - listitem: Phone 5,120
+  - listitem: Computer 3,044
+  - listitem: Tablet 308
+
