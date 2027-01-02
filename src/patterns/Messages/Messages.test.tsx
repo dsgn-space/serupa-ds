@@ -130,7 +130,8 @@ describe('Patterns/Messages', () => {
     const thread = screen.getByRole('region', { name: 'Ana Lima' });
     await expect.element(thread).toBeVisible();
     expect(thread.element().textContent).toContain('Here now');
-    expect(thread.getByText(/Mar.*2025/).elements()).toHaveLength(2);   // a day above each group
+    // A day above each group, in the browser's language.
+    for (const d of ['3', '4']) expect(thread.getByText(new Intl.DateTimeFormat(undefined, { dateStyle: 'medium' }).format(new Date(at(d, '09:00'))), { exact: true }).elements()).toHaveLength(1);
     expect(thread.getByText('AL', { exact: true }).elements()).toHaveLength(3);   // the header's, and one for each run
   });
 

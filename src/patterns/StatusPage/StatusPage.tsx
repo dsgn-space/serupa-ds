@@ -85,10 +85,10 @@ const demoIncidents: Incident[] = [
     { at: '2026-02-06T14:34', status: 'Investigating', text: 'The API is returning errors. The dashboard can’t sign people in.' },
   ] },
 ];
-const STATE: Record<ServiceState, { word: string; tone: 'success' | 'warning' | 'danger'; icon: string }> = {
-  up: { word: 'Working', tone: 'success', icon: 'check' },
-  degraded: { word: 'Slow or partly working', tone: 'warning', icon: 'warning' },
-  down: { word: 'Not working', tone: 'danger', icon: 'close' },
+const STATE: Record<ServiceState, { word: string; tone: 'success' | 'warning' | 'danger' }> = {
+  up: { word: 'Working', tone: 'success' },
+  degraded: { word: 'Slow or partly working', tone: 'warning' },
+  down: { word: 'Not working', tone: 'danger' },
 };
 const TITLE: Record<ServiceState, string> = {
   up: 'Everything is working',
@@ -141,7 +141,7 @@ export function StatusPage({ services = demoServices, incidents = demoIncidents,
   );
 
   return (
-    <div className="min-h-screen bg-bg-sunken text-fg">
+    <div className="min-h-screen bg-bg text-fg">
       <SkipLink />
       <SiteHeader product="Acme status" links={LINKS} current="Status" search={false} person={null} />
       <Container as="main" size="md" className="py-8 outline-none" id="main" aria-busy={loading && !loadFailed ? true : undefined}>
@@ -150,45 +150,43 @@ export function StatusPage({ services = demoServices, incidents = demoIncidents,
           <PageHeader title="Acme status" description="How our services are doing now and over the last 90 days." />
           {loadFailed ? <div className="pt-6"><EmptyLoadFailed title="Couldn’t load the status" onRetry={onRetry} headingLevel={2} /></div>
             : loading ? <Card className="mt-6"><Skeleton shape="text" lines={6} label="Loading the status" /></Card> : (<>
-          <div className="flex flex-col gap-8 pt-6">
+          <div className="flex flex-col gap-12 pt-6">
             <Alert tone={STATE[overall].tone} title={TITLE[overall]}>
               {open.length ? `${open.length === 1 ? 'An incident is' : `${formatNumber(open.length, locale)} incidents are`} open; the latest updates are below.` : 'No open incidents.'}
             </Alert>
             {open.length ? (
-              <section aria-labelledby="status-now" className="flex flex-col gap-4">
-                <h2 id="status-now" className="m-0 text-lg font-semibold">Open incidents</h2>
-                {open.map((i) => <Card key={i.id}>{incident(i)}</Card>)}
+              <section aria-labelledby="status-now" className="flex flex-col gap-2">
+                <h2 id="status-now" className="m-0 text-xl font-semibold">Open incidents</h2>
+                <div className="divide-y divide-separator">{open.map((i) => <div key={i.id} className="py-5">{incident(i)}</div>)}</div>
               </section>
             ) : null}
             <section aria-labelledby="status-services" className="flex flex-col gap-4">
-              <h2 id="status-services" className="m-0 text-lg font-semibold">Services</h2>
-              <Card padding="none">
-              <ul role="list" className="m-0 flex list-none flex-col divide-y divide-separator p-0">
+              <h2 id="status-services" className="m-0 text-xl font-semibold">Services</h2>
+              <ul role="list" className="m-0 flex list-none flex-col divide-y divide-separator border-y border-separator p-0">
                 {services.map((s, n) => (
-                  <li key={s.id} className="flex flex-col gap-3 p-5">
+                  <li key={s.id} className="flex flex-col gap-3 py-5">
                     <div className="flex flex-wrap items-center justify-between gap-2">
                       <h3 className="m-0 text-base font-semibold">{s.name}</h3>
-                      <Badge tone={STATE[s.state].tone} startIcon={STATE[s.state].icon}>{STATE[s.state].word}</Badge>
+                      <Badge tone={STATE[s.state].tone}>{STATE[s.state].word}</Badge>
                     </div>
                     <StatusTracker label={s.name} days={s.days} legend={n === services.length - 1} />
                   </li>
                 ))}
               </ul>
-              </Card>
             </section>
             {past.length ? (
-              <section aria-labelledby="status-past" className="flex flex-col gap-4">
-                <h2 id="status-past" className="m-0 text-lg font-semibold">Past incidents</h2>
-                {past.map((i) => <Card key={i.id}>{incident(i)}</Card>)}
+              <section aria-labelledby="status-past" className="flex flex-col gap-2">
+                <h2 id="status-past" className="m-0 text-xl font-semibold">Past incidents</h2>
+                <div className="divide-y divide-separator">{past.map((i) => <div key={i.id} className="py-5">{incident(i)}</div>)}</div>
               </section>
             ) : null}
             <section aria-labelledby="status-updates" className="flex flex-col gap-4">
-              <h2 id="status-updates" className="m-0 text-lg font-semibold">Get updates by email</h2>
+              <h2 id="status-updates" className="m-0 text-xl font-semibold">Get updates by email</h2>
               <form onSubmit={subscribe} noValidate className="flex max-w-md flex-col items-start gap-3" aria-labelledby="status-updates">
                 <Field label="Email" id="status-email" hint="We email when an incident starts, changes or ends. Unsubscribe from any email." error={problem || undefined} className="w-full">
                   <Input type="email" autoComplete="email" value={email} onChange={(e) => { setEmail(e.target.value); setProblem(''); }} />
                 </Field>
-                <Button type="submit" startIcon="notifications" loading={busy}>Subscribe</Button>
+                <Button type="submit" loading={busy}>Subscribe</Button>
               </form>
               <p role="status" id="status-subscribed" className="m-0">{done}</p>
             </section>

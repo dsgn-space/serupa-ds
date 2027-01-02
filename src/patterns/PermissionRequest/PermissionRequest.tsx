@@ -84,7 +84,7 @@ export function PermissionRequest({ initial = 'before', request = demo, onAnswer
           <OfflineBanner online={online} placement="inline">Asking the browser works offline. What it lets the app do may need a connection.</OfflineBanner>
           <div className="flex flex-col gap-2">
             <Heading level={1}>Weekly design review</Heading>
-            <p className="m-0 flex flex-wrap items-center gap-2 text-fg-secondary"><Icon name="schedule" size="sm" />Today, {callTime(locale)} · 6 people invited</p>
+            <p className="m-0 text-fg-secondary">Today, {callTime(locale)} · 6 people invited</p>
           </div>
           <div className="grid items-start gap-6 lg:grid-cols-3">
             <Card as="section" aria-labelledby="camera-title" padding="none" className="overflow-hidden lg:col-span-2">
@@ -100,7 +100,7 @@ export function PermissionRequest({ initial = 'before', request = demo, onAnswer
                   <p className="m-0 flex items-center gap-2"><Icon name="check_circle" className="text-fg-success" />Your camera is on. Others see you when you join.</p>
                 ) : step === 'denied' ? (
                   <Alert tone="warning" title="Your browser is blocking the camera"
-                    actions={<Button variant="outline" startIcon="refresh" onClick={ask}>Try again</Button>}>
+                    actions={<Button variant="outline" onClick={ask}>Try again</Button>}>
                     To use it, allow the camera for this site in your browser’s site settings (the icon beside the address), then try again. You can still join with audio only.
                   </Alert>
                 ) : step === 'unsupported' ? (
@@ -111,7 +111,7 @@ export function PermissionRequest({ initial = 'before', request = demo, onAnswer
                   <>
                     <p className="m-0 text-sm">Turn on your camera so others in the call can see you. Your browser will ask first, and you can turn it off at any time during the call.</p>
                     <div>
-                      <Button startIcon="videocam" onClick={ask} loading={step === 'asking'} loadingLabel="Waiting for your browser…">Turn on camera</Button>
+                      <Button onClick={ask} loading={step === 'asking'} loadingLabel="Waiting for your browser…">Turn on camera</Button>
                     </div>
                   </>
                 )}
@@ -126,7 +126,7 @@ export function PermissionRequest({ initial = 'before', request = demo, onAnswer
                   </li>
                 ))}
               </ul>
-              <Button ref={join} startIcon={step === 'granted' ? 'videocam' : 'mic'} variant={step === 'granted' ? 'primary' : 'secondary'} onClick={() => { setJoined(true); announce('You joined the call.'); }} disabled={joined} disabledReason="You’re in the call">
+              <Button ref={join} variant={step === 'granted' ? 'primary' : 'secondary'} onClick={() => { setJoined(true); announce('You joined the call.'); }} disabled={joined} disabledReason="You’re in the call">
                 {step === 'granted' ? 'Join call' : 'Join with audio only'}
               </Button>
               {joined ? <span className="text-sm text-fg-secondary">You’re in the call.</span> : null}

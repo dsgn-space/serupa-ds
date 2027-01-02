@@ -16,7 +16,6 @@ import { Skeleton } from '../../components/Skeleton/Skeleton';
 import { Duration } from '../../components/Duration/Duration';
 import { PageHeader } from '../../blocks/PageHeader/PageHeader';
 import { OfflineBanner } from '../../components/OfflineBanner/OfflineBanner';
-import { IconTile } from '../../components/IconTile/IconTile';
 import { Stack } from '../../components/Stack/Stack';
 import { LENA } from './courseOverviewPictures';
 import { Workspace, type WorkspaceGroup } from '../../blocks/Workspace/Workspace';
@@ -114,7 +113,7 @@ export function CourseOverview({ title = 'Typography for the screen', descriptio
   };
 
   return (
-    <Workspace current="Your courses" product="Acme Learning" nav={PLACES} size="md" busy={loading && !loadFailed}>
+    <Workspace current="Your courses" product="Acme Learning" nav={PLACES} busy={loading && !loadFailed}>
         <Stack gap={0}>
           <OfflineBanner online={online} placement="inline" className="mb-6">This is your progress as it was when the page loaded. Lessons need a connection.</OfflineBanner>
           <PageHeader breadcrumb={[{ label: 'Your courses', href: '#courses' }, { label: title }]} title={title} description={description} />
@@ -133,18 +132,16 @@ export function CourseOverview({ title = 'Typography for the screen', descriptio
               {p.next ? (
                 <div className="flex flex-wrap items-center justify-between gap-3">
                   <div className="flex min-w-0 items-center gap-3">
-                    <IconTile icon="play_arrow" tone="primary" />
                     <p className="m-0 min-w-0"><span className="block text-sm text-fg-secondary">Up next</span><span className="text-lg font-semibold">{p.next.title}</span></p>
                   </div>
-                  <Button endIcon="arrow_forward" href={`#lesson-${p.next.id}`} aria-label={`Continue: ${p.next.title}`}>Continue</Button>
+                  <Button href={`#lesson-${p.next.id}`} aria-label={`Continue: ${p.next.title}`}>Continue</Button>
                 </div>
               ) : (
                 <div className="flex flex-wrap items-center justify-between gap-3">
                   <div className="flex min-w-0 items-center gap-3">
-                    <IconTile icon="workspace_premium" tone="success" />
                     <p className="m-0 font-semibold">You’ve finished every lesson.</p>
                   </div>
-                  <Button startIcon="workspace_premium" href="#certificate">Get your certificate</Button>
+                  <Button href="#certificate">Get your certificate</Button>
                 </div>
               )}
             </Card>
@@ -159,8 +156,6 @@ export function CourseOverview({ title = 'Typography for the screen', descriptio
                     <ol role="list" className="m-0 flex list-none flex-col divide-y divide-separator p-0">
                       {m.lessons.map((l) => (
                         <li key={l.id} className="flex items-center gap-3 py-3">
-                          <IconTile size="sm" shape="circle" icon={isDone.has(l.id) ? 'check' : l.id === p.next?.id ? 'play_arrow' : 'menu_book'}
-                            tone={isDone.has(l.id) ? 'success' : l.id === p.next?.id ? 'primary' : 'neutral'} />
                           <span className="min-w-0 grow">
                             <Link href={`#lesson-${l.id}`} className="font-medium">{l.title}</Link>
                             <span className="block text-sm text-fg-secondary"><Duration value={l.minutes} unit="minute" />{l.id === p.next?.id ? ' · Up next' : ''}</span>

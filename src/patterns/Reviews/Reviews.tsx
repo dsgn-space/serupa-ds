@@ -1,7 +1,6 @@
 'use client';
 import * as React from 'react';
 import { SkipLink } from '../../components/SkipLink/SkipLink';
-import { Badge } from '../../components/Badge/Badge';
 import { Button } from '../../components/Button/Button';
 import { Field } from '../../components/Field/Field';
 import { Meter } from '../../components/Meter/Meter';
@@ -116,9 +115,9 @@ export function Reviews({ product = 'Featherlight jacket', reviews = demo, pageS
           <PageHeader breadcrumb={[{ label: product, href: '#product' }, { label: 'Reviews' }]} title={`Reviews of the ${product}`} />
           {loadFailed ? <div className="pt-6"><EmptyLoadFailed title="Couldn’t load the reviews" onRetry={onRetry} headingLevel={2} /></div>
             : loading ? <Card className="mt-6"><Skeleton shape="text" lines={6} label="Loading reviews" /></Card> : (<>
-          <div className="grid grid-cols-1 gap-8 pt-6 md:grid-cols-3">
+          <div className="grid grid-cols-1 gap-x-16 gap-y-8 pt-6 md:grid-cols-3">
             <section aria-labelledby="reviews-summary" className="flex flex-col gap-4 top-6 md:sticky md:self-start">
-              <h2 id="reviews-summary" className="m-0 text-lg font-semibold">Overall</h2>
+              <h2 id="reviews-summary" className="m-0 text-xl font-semibold">Overall</h2>
               <div className="flex flex-wrap items-center gap-4">
                 <span aria-hidden="true" className="text-6xl font-semibold tabular-nums">{formatNumber(average, locale, { minimumFractionDigits: 1 })}</span>
                 <div className="flex flex-col gap-1">
@@ -134,10 +133,10 @@ export function Reviews({ product = 'Featherlight jacket', reviews = demo, pageS
                   </li>
                 ))}
               </ul>
-              <Button href="#write" variant="secondary" startIcon="edit" className="self-start">Write a review</Button>
+              <Button href="#write" variant="secondary" className="self-start">Write a review</Button>
             </section>
-            <section aria-labelledby="reviews-list" className="flex flex-col gap-4 md:col-span-2">
-              <h2 id="reviews-list" className="m-0 text-lg font-semibold">What people say</h2>
+            <section aria-labelledby="reviews-list" className="flex flex-col gap-6 md:col-span-2">
+              <h2 id="reviews-list" className="m-0 text-xl font-semibold">What people say</h2>
               <div className="flex flex-wrap items-end gap-3">
                 <Field label="Show">
                   <Select value={stars} onChange={(e) => { setStars(e.target.value); setPages(1); }}
@@ -152,11 +151,11 @@ export function Reviews({ product = 'Featherlight jacket', reviews = demo, pageS
               {visible.map((r) => {
                 const on = pressed.includes(r.id);
                 return (
-                  <article key={r.id} aria-labelledby={`review-${r.id}`} className="flex flex-col gap-3 rounded-lg border border-separator p-5">
+                  <article key={r.id} aria-labelledby={`review-${r.id}`} className="flex flex-col gap-3 border-t border-separator pt-8">
                     <Rating readOnly value={r.stars} size="sm" />
-                    <h3 id={`review-${r.id}`} tabIndex={-1} className="m-0 text-base font-semibold outline-none">{r.title}</h3>
+                    <h3 id={`review-${r.id}`} tabIndex={-1} className="m-0 text-lg font-semibold outline-none">{r.title}</h3>
                     <p className="m-0 flex flex-wrap items-center gap-2 text-sm text-fg-secondary">
-                      <Avatar size="sm" name={r.author} src={r.photo} alt="" /><span className="font-medium text-fg">{r.author}</span>·<FormattedDate value={r.date} dateStyle="long" />{r.bought ? <Badge tone="success" startIcon="verified">Bought it</Badge> : null}
+                      <Avatar size="sm" name={r.author} src={r.photo} alt="" /><span className="font-medium text-fg">{r.author}</span>·<FormattedDate value={r.date} dateStyle="long" />{r.bought ? <span>· Bought it</span> : null}
                     </p>
                     <p className="m-0">{r.body}</p>
                     <div className="flex flex-wrap items-center gap-3">

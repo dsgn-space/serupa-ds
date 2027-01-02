@@ -62,7 +62,7 @@ export interface SettingsFormProps {
 }
 
 const demo: SettingsValues = {
-  profile: { name: 'Ada Lovelace', email: 'ada@example.com', bio: '', timeZone: 'Europe/London', color: '#1d4ed8' },
+  profile: { name: 'Ana Lima', email: 'ana@example.com', bio: '', timeZone: 'Europe/London', color: '#1d4ed8' },
   notifications: { comments: true, summary: true, news: false },
 };
 const ZONES = [
@@ -132,7 +132,7 @@ export function SettingsForm({ loading = false, loadFailed = false, onRetry, onl
 // they failed to load: the page says so in the sections' place, with Try again.
 function Loading({ failed, onRetry, online }: { failed: boolean; onRetry: SettingsFormProps['onRetry']; online: boolean | undefined }) {
   return (
-    <Workspace current="Settings" size="md" busy={!failed}>
+    <Workspace current="Settings" busy={!failed}>
         <Stack gap={6}>
           <OfflineBanner online={online} placement="inline">Saving needs a connection.</OfflineBanner>
         <PageHeader title="Settings" description="Fields marked * are required." />
@@ -161,7 +161,7 @@ function Loaded({ initial = demo, onSave, onLeave, online }: Omit<SettingsFormPr
   };
 
   return (
-    <Workspace current="Settings" size="md">
+    <Workspace current="Settings">
         <OfflineBanner online={online} placement="inline" className="mb-6">Your changes stay here. Saving them needs a connection.</OfflineBanner>
         <Link underline="hover" href="#dashboard" onClick={(e) => void leave(e)} className="mb-4 inline-flex items-center gap-1 text-sm"><Icon name="arrow_back" size="sm" />Back to the dashboard</Link>
         <PageHeader title="Settings" description="Fields marked * are required." />
@@ -186,9 +186,9 @@ function Loaded({ initial = demo, onSave, onLeave, online }: Omit<SettingsFormPr
         </SettingsSection>
         <SettingsSection title="Notifications" description="What reaches you by email. Everything is in the app either way."
           onSave={notes.save} status={notes.status} savedAt={notes.savedAt} onRetry={notes.save} saveLabel="Save notifications">
-          <Switch checked={n.comments} onCheckedChange={(on) => notes.set({ comments: on })} description="When someone replies to you or mentions you.">Comments</Switch>
-          <Switch checked={n.summary} onCheckedChange={(on) => notes.set({ summary: on })} description="Every Monday: what changed in your projects.">Weekly summary</Switch>
-          <Switch checked={n.news} onCheckedChange={(on) => notes.set({ news: on })} description="New features, at most once a month.">Product news</Switch>
+          <Switch labelPlacement="start" className="w-full justify-between" checked={n.comments} onCheckedChange={(on) => notes.set({ comments: on })} description="When someone replies to you or mentions you.">Comments</Switch>
+          <Switch labelPlacement="start" className="w-full justify-between" checked={n.summary} onCheckedChange={(on) => notes.set({ summary: on })} description="Every Monday: what changed in your projects.">Weekly summary</Switch>
+          <Switch labelPlacement="start" className="w-full justify-between" checked={n.news} onCheckedChange={(on) => notes.set({ news: on })} description="New features, at most once a month.">Product news</Switch>
         </SettingsSection>
         {dialog}
     </Workspace>

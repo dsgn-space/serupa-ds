@@ -2,7 +2,6 @@
 import * as React from 'react';
 import { Heading } from '../../components/Heading/Heading';
 import { Button } from '../../components/Button/Button';
-import { Card } from '../../components/Card/Card';
 import { Link } from '../../components/Link/Link';
 import { Field } from '../../components/Field/Field';
 import { Input } from '../../components/Input/Input';
@@ -15,7 +14,6 @@ import { ErrorSummary, type ErrorSummaryItem } from '../../components/ErrorSumma
 import { Alert } from '../../components/Alert/Alert';
 import { announce } from '../../internal/announce';
 import { OfflineBanner } from '../../components/OfflineBanner/OfflineBanner';
-import { IconTile } from '../../components/IconTile/IconTile';
 import { AuthLayout } from '../../blocks/AuthLayout/AuthLayout';
 
 /* Sign-up: name, email, an optional phone, a password whose rules are shown before typing, and the terms; then a
@@ -144,13 +142,13 @@ export function SignUp({ start = 'form', initial, onSubmit, failed: startFailed,
   return (
     <AuthLayout>
           <OfflineBanner online={online} placement="inline">Your details stay here. Creating the account needs a connection.</OfflineBanner>
-        <Card className="flex flex-col gap-4">
+        <div className="flex flex-col gap-5">
           {step === 'form' ? (
             <>
-              <Heading level={1} size="xl" ref={heading} tabIndex={-1} className="outline-none">Create your account</Heading>
+              <Heading level={1} size="3xl" ref={heading} tabIndex={-1} className="outline-none">Create your account</Heading>
               {errors.length ? <ErrorSummary key={tries} errors={errors} headingLevel={2} /> : null}
               <form noValidate onSubmit={submit} className="flex flex-col gap-4">
-                <p className="m-0 text-fg-secondary">Fields marked * are required.</p>
+                <p className="m-0 text-sm text-fg-secondary">Fields marked * are required.</p>
                 <Field label="Name" error={error('sign-up-name')} required>
                   <Input id="sign-up-name" name="name" autoComplete="name" value={v.name} onChange={(e) => set('name')(e.target.value)} />
                 </Field>
@@ -185,8 +183,7 @@ export function SignUp({ start = 'form', initial, onSubmit, failed: startFailed,
             </>
           ) : step === 'code' ? (
             <>
-              <IconTile icon="mail" tone="primary" />
-              <Heading level={1} size="xl" ref={heading} tabIndex={-1} className="outline-none">Check your email</Heading>
+              <Heading level={1} size="3xl" ref={heading} tabIndex={-1} className="outline-none">Check your email</Heading>
               <p className="m-0">We sent a 6-digit code to <strong>{v.email || 'your email'}</strong>. It works for 10 minutes.</p>
               <form noValidate onSubmit={check} className="flex flex-col gap-4">
                 <Field label="Code" error={codeError || undefined}>
@@ -205,13 +202,12 @@ export function SignUp({ start = 'form', initial, onSubmit, failed: startFailed,
             </>
           ) : (
             <>
-              <IconTile icon="check" tone="success" />
-              <Heading level={1} size="xl" ref={heading} tabIndex={-1} className="outline-none">Your account is ready</Heading>
+              <Heading level={1} size="3xl" ref={heading} tabIndex={-1} className="outline-none">Your account is ready</Heading>
               <p className="m-0">Welcome, {v.name.trim() || 'there'}. You can change your details later in Settings.</p>
               <Link href="#dashboard">Go to your dashboard</Link>
             </>
           )}
-        </Card>
+        </div>
     </AuthLayout>
   );
 }

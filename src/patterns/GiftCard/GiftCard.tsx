@@ -21,7 +21,6 @@ import { formatDate } from '../../components/FormattedDate/FormattedDate';
 import { OfflineBanner } from '../../components/OfflineBanner/OfflineBanner';
 import { SiteHeader } from '../../blocks/SiteHeader/SiteHeader';
 import { Container } from '../../components/Container/Container';
-import { Icon } from '../../components/Icon/Icon';
 import { IconTile } from '../../components/IconTile/IconTile';
 import { Stack } from '../../components/Stack/Stack';
 import { CONFETTI, LEAVES, PLAIN } from './giftCardPictures';
@@ -77,7 +76,6 @@ type Draft = Omit<Gift, 'amount'> & { amount: string; other: number | null };
 const iso = (d: Date) => `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
 const MESSAGE = 200;
 // Amounts and designs sit side by side on a phone too, each at least this wide.
-const SIDE_BY_SIDE = { '--radio-card-min-width': 'var(--spacing-32)' } as React.CSSProperties;
 
 /** What's wrong with a gift card, by field, in the order of the form, or {} when it can be added. */
 export function giftProblems(d: Draft, today: string, min: number, max: number, money: (n: number) => string = String): Problems {
@@ -154,12 +152,12 @@ export function GiftCard({ currency = 'USD', amounts = [25, 50, 100], min = 10, 
               </div>
             </section>
           ) : (
-            <div className="grid gap-8 pt-6 md:grid-cols-2">
-              <form onSubmit={add} noValidate aria-label="Gift card" className="flex flex-col gap-4">
+            <div className="grid gap-x-16 gap-y-8 pt-6 md:grid-cols-2">
+              <form onSubmit={add} noValidate aria-label="Gift card" className="flex flex-col gap-6">
                 <ErrorSummary key={tries} errors={errors} />
-                <p className="m-0 text-fg-secondary">Fields marked * are required.</p>
+                <p className="m-0 text-sm text-fg-secondary">Fields marked * are required.</p>
                 <Field label="Amount" hint={`From ${money(min)} to ${money(max)}.`} group error={problems.amount} required>
-                  <RadioGroup id="gift-amount" name="gift-amount" variant="card" orientation="horizontal" style={SIDE_BY_SIDE} value={d.amount} onValueChange={(v: string) => edit({ amount: v })}>
+                  <RadioGroup id="gift-amount" name="gift-amount" variant="tile" orientation="horizontal" value={d.amount} onValueChange={(v: string) => edit({ amount: v })}>
                     {amounts.map((a) => <Radio key={a} value={String(a)}>{money(a)}</Radio>)}
                     <Radio value="other">Another amount</Radio>
                   </RadioGroup>
@@ -170,8 +168,8 @@ export function GiftCard({ currency = 'USD', amounts = [25, 50, 100], min = 10, 
                   </Field>
                 ) : null}
                 <Field label="Design" group>
-                  <RadioGroup name="gift-design" variant="card" orientation="horizontal" style={SIDE_BY_SIDE} value={d.design} onValueChange={(v: string) => edit({ design: v })}>
-                    {GIFT_DESIGNS.map((g) => <Radio key={g.id} value={g.id}><span className="flex flex-col gap-2"><img src={g.image} alt="" className="block h-12 w-20 rounded-sm object-cover" />{g.label}</span></Radio>)}
+                  <RadioGroup name="gift-design" variant="tile" orientation="horizontal" value={d.design} onValueChange={(v: string) => edit({ design: v })}>
+                    {GIFT_DESIGNS.map((g) => <Radio key={g.id} value={g.id}><span className="flex flex-col gap-2"><img src={g.image} alt="" className="block h-12 w-20 rounded-md object-cover" />{g.label}</span></Radio>)}
                   </RadioGroup>
                 </Field>
                 <Field label="Who it’s for" id="gift-to" error={problems.to} required>
@@ -191,18 +189,18 @@ export function GiftCard({ currency = 'USD', amounts = [25, 50, 100], min = 10, 
                 </Field>
                 <div className="flex flex-col items-start gap-3">
                   {failed ? <Alert tone="danger">Couldn’t add it to your bag. Try again; everything is still here.</Alert> : null}
-                  <Button type="submit" size="lg" startIcon="shopping_bag" loading={busy}>Add to bag</Button>
+                  <Button type="submit" size="lg" loading={busy}>Add to bag</Button>
                 </div>
               </form>
               <section aria-labelledby="gift-preview" className="flex flex-col gap-4 top-6 md:sticky md:self-start">
-                <h2 id="gift-preview" className="m-0 text-lg font-semibold">What they’ll get</h2>
+                <h2 id="gift-preview" className="sr-only">What they’ll get</h2>
                 <Card padding="none" variant="elevated" className="overflow-hidden">
                   <Image src={design.image} alt={`The ${design.label} design`} ratio={1.6} />
                   <div className="flex flex-col gap-1 p-4">
                     <p className="m-0 text-3xl font-semibold tabular-nums">{amount ? money(amount) : 'Choose an amount'}</p>
                     <p className="m-0">For {d.to.trim() || 'them'}, from {d.from.trim() || 'you'}</p>
                     {d.message.trim() ? <p className="m-0 text-fg-secondary wrap-break-word">{d.message.trim()}</p> : null}
-                    <p className="m-0 flex items-center gap-2 pt-2 text-sm text-fg-secondary"><Icon name="schedule" size="sm" />{d.send ? `Sent on ${day(d.send)}` : 'Choose a day to send it'}</p>
+                    <p className="m-0 pt-2 text-sm text-fg-secondary">{d.send ? `Sent on ${day(d.send)}` : 'Choose a day to send it'}</p>
                   </div>
                 </Card>
               </section>

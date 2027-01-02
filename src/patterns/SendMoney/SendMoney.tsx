@@ -16,7 +16,6 @@ import { PageHeader } from '../../blocks/PageHeader/PageHeader';
 import { OfflineBanner } from '../../components/OfflineBanner/OfflineBanner';
 import { Avatar } from '../../components/Avatar/Avatar';
 import { IconTile } from '../../components/IconTile/IconTile';
-import { Icon } from '../../components/Icon/Icon';
 import { Stack } from '../../components/Stack/Stack';
 import { CHEN, DEWI, LENA } from './sendMoneyPictures';
 import { Workspace, type WorkspaceGroup } from '../../blocks/Workspace/Workspace';
@@ -146,7 +145,7 @@ export function SendMoney({ defaultTo = '', defaultAmount, account = { currency:
                 <div className="flex min-w-0 flex-col gap-5 lg:col-span-3">
                 <h2 id="send-form" ref={heading} tabIndex={-1} className={h2}>Who and how much</h2>
                 <ErrorSummary key={tries} errors={errors} />
-                <p className="m-0 text-fg-secondary">Fields marked * are required.</p>
+                <p className="m-0 text-sm text-fg-secondary">Fields marked * are required.</p>
                 <Field label="Send to" group error={problems.to} required>
                   <RadioGroup id="send-to" name="send-to" variant="card" value={to} onValueChange={(v: string) => { setTo(v); setFailed(false); }}>
                     {recipients.map((r) => <Radio key={r.id} value={r.id} description={r.bank}><span className="flex items-center gap-2"><Avatar size="xs" name={r.name} src={r.photo} alt="" />{r.name}</span></Radio>)}
@@ -179,8 +178,8 @@ export function SendMoney({ defaultTo = '', defaultAmount, account = { currency:
                     {who && amount ? <>{who.name} gets <strong>{money(q.receives, who.currency)}</strong>. Fee {money(q.fee)}; {money(q.total)} leaves your account. 1 {account.currency} = {formatNumber(who.rate, locale)} {who.currency}.</>
                       : 'Choose who and how much to see what they get.'}
                   </p>
-                  {who ? <p className="m-0 flex items-center gap-2 text-sm text-fg-secondary"><Icon name="schedule" size="sm" />{who.arrives}</p> : null}
-                  <Button type="submit" endIcon="arrow_forward" className="w-full">Review</Button>
+                  {who ? <p className="m-0 text-sm text-fg-secondary">{who.arrives}</p> : null}
+                  <Button type="submit" className="w-full">Review</Button>
                 </Card>
               </form>
             ) : view === 'review' && who ? (
@@ -198,7 +197,7 @@ export function SendMoney({ defaultTo = '', defaultAmount, account = { currency:
                 </DescriptionList>
                 {failed ? <Alert tone="danger">Couldn’t send it, and nothing has moved. Try again in a moment.</Alert> : null}
                 <div className="flex flex-wrap gap-3">
-                  <Button startIcon="send" onClick={send} loading={busy}>Send {money(q.total)}</Button>
+                  <Button onClick={send} loading={busy}>Send {money(q.total)}</Button>
                   <Button variant="secondary" onClick={() => { setFailed(false); go('form'); }} disabled={busy} disabledReason="Your money is being sent">Change</Button>
                 </div>
               </section>

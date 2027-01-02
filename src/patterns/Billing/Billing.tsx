@@ -163,7 +163,7 @@ export function Billing({ plan = demoPlan, usage = demoUsage, card = demoCard, p
   const resumeButton = React.useRef<HTMLButtonElement>(null);
 
   return (
-    <Workspace current="Billing" background="muted" busy={loading && !loadFailed}>
+    <Workspace current="Billing" busy={loading && !loadFailed}>
         <Stack gap={6}>
           <OfflineBanner online={online} placement="inline">This is your plan as it was when the page loaded. Changes and payments need a connection.</OfflineBanner>
           <PageHeader title="Billing" description="Your plan, what it costs, and what you’ve paid." />

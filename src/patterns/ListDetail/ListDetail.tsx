@@ -166,7 +166,7 @@ export function ListDetail({ messages = demo, defaultSelected, onSelect, loading
   ) : null;
 
   return (
-    <Workspace current="Inbox" size="full" background="muted">
+    <Workspace current="Inbox" size="full">
         <Stack gap={6}>
           <OfflineBanner online={online} placement="inline">These are the messages loaded before you went offline. New ones show when you’re back.</OfflineBanner>
         <PageHeader title="Inbox" />

@@ -16,15 +16,12 @@ describe('Patterns/Settings form', () => {
   test('the profile rules, in the order of the fields', () => {
     expect(profileProblems({ name: ' ', email: 'ada', bio: 'x'.repeat(161), timeZone: '' }).map((e) => e.field))
       .toEqual(['profile-name', 'profile-email', 'profile-bio']);
-    expect(profileProblems({ name: 'Ada', email: 'ada@example.com', bio: '', timeZone: '' })).toEqual([]);
+    expect(profileProblems({ name: 'Ana', email: 'ana@example.com', bio: '', timeZone: '' })).toEqual([]);
   });
 
   test('one main and one h1, the skip link first, and a named region per section', async () => {
     const screen = await render(<SettingsForm />);
     expect([document.querySelectorAll('main').length, document.querySelectorAll('h1').length]).toEqual([1, 1]);
-    // The page's title is set off from what's under it by the page header's line, as on the other app pages.
-    const ruled = (e: Element | null): boolean => !!e && e.tagName !== 'MAIN' && (getComputedStyle(e).borderBottomWidth !== '0px' || ruled(e.parentElement));
-    expect(ruled(document.querySelector('h1'))).toBe(true);
     await userEvent.tab();
     expect(active().getAttribute('href')).toBe('#main');
     await expect.element(screen.getByRole('region', { name: 'Profile' })).toBeVisible();
@@ -59,9 +56,9 @@ describe('Patterns/Settings form', () => {
     expect(onSave).toHaveBeenCalledWith('notifications', { comments: true, summary: true, news: true });
     await vi.waitFor(() => expect(said()).toContain('Saved'));
     await screen.getByRole('switch', { name: 'Weekly summary' }).click();
-    await userEvent.fill(screen.getByLabelText('Bio', { exact: false }), 'Writes the first programs.');
+    await userEvent.fill(screen.getByLabelText('Bio', { exact: false }), 'Draws maps and the odd cat.');
     await screen.getByRole('button', { name: 'Save profile' }).click();
-    expect(onSave).toHaveBeenLastCalledWith('profile', { name: 'Ada Lovelace', email: 'ada@example.com', bio: 'Writes the first programs.', timeZone: 'Asia/Jakarta', color: '#1d4ed8' });
+    expect(onSave).toHaveBeenLastCalledWith('profile', { name: 'Ana Lima', email: 'ana@example.com', bio: 'Draws maps and the odd cat.', timeZone: 'Asia/Jakarta', color: '#1d4ed8' });
   });
 
   test('the initials color is picked from named swatches by keyboard, saved with the profile, and a color of one\'s own is checked against white', async () => {

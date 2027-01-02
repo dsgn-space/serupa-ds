@@ -47,6 +47,7 @@ Drawn from the `Playground` story.
 - Pick a default when one is safe, so the group never starts empty; leave it empty when the choice has to be deliberate.
 - Stack options; use a row only for short labels that fit on one line.
 - `variant="card"` makes each radio a bordered card, pressed as a whole: for a few choices that each need a sentence, a price or a delivery time (plans, shipping methods, onboarding questions). The radios stay native, so the arrow keys and the form value work as in a plain group. Keep cards to about two to five options; past that, a plain group or a Select scans faster.
+- `variant="tile"` is a small centered card with no circle, for short answers people know at a glance: a size, an amount, a face. In a horizontal group each tile is as wide as its words; give the group a grid (`className="grid grid-cols-5"`) for tiles of one width. The radios stay native.
 
 ```tsx
 <Field label="Delivery" group>
@@ -70,6 +71,7 @@ Drawn from the `Playground` story.
 | Read-only | Looks as it is, with a default cursor and no hover or press change |
 | Disabled | Neutral colors at full opacity: a `border` circle with a `fg-tertiary` dot when chosen, and a `fg-tertiary` label; `not-allowed` cursor; also inside a disabled fieldset (`Field group disabled`) |
 | Card | A `bg-raised` card with a 1px `border` edge and 16px padding, the label in `font-medium`; `border-strong` under the pointer; checked, an `accent-subtle` fill and a `fg-accent` border; disabled, a `border-subtle` border, with a `fill-secondary` fill when checked (the dot shows it too); the focus ring goes around the whole card; invalid, a `danger` border while unchecked; in forced colors, a checked card's border is Highlight |
+| Tile | A card with its contents centered, 10px above and below and 16px at the sides, and no circle; checked, the edge is 2px as well as `fg-accent`, so the choice isn't color alone |
 
 ### Do and don't
 
@@ -109,7 +111,7 @@ Drawn from the `Playground` story.
 | `name` | string | generated | The radios' name, for forms |
 | `orientation` | `'vertical'` \| `'horizontal'` | `'vertical'` | A stack 8px apart, or a wrapping row 16px apart |
 | `size` | `'sm'` \| `'md'` \| `'lg'` | a `SerupaProvider`'s, or `'md'` | Every radio's size, unless one sets its own |
-| `variant` | `'plain'` \| `'card'` | `'plain'` | Every radio's look, unless one sets its own. Cards fill the column, or share a wrapping row (each at least 192px) with `orientation="horizontal"`, 12px apart |
+| `variant` | `'plain'` \| `'card'` \| `'tile'` | `'plain'` | Every radio's look, unless one sets its own. Cards fill the column, or share a wrapping row (each at least 192px) with `orientation="horizontal"`, 12px apart |
 | `invalid` | boolean | `false` | `aria-invalid` on the group, and a danger border on each unchecked radio. Field sets it from its error |
 | `disabled` | boolean | `false` | Disables every radio (and sets `aria-disabled` on the group) |
 | `required` | boolean | `false` | `aria-required` on the group, `required` on each radio |
@@ -128,7 +130,7 @@ Other props (`aria-label`, `aria-labelledby`, `className`…) and `ref` go to th
 | `description` | node | | A muted second line under the label, linked with `aria-describedby` (and kept out of the name) |
 | `size` | `'sm'` \| `'md'` \| `'lg'` | the group's, a `SerupaProvider`'s, or `'md'` | A 14px circle with `text-xs`, 16px with `text-sm`, 20px with `text-base` |
 | `invalid` | boolean | `false` | A danger border and `aria-invalid`. In a group, set `invalid` on the RadioGroup instead |
-| `variant` | `'plain'` \| `'card'` | the group's, or `'plain'` | `'card'`: the radio, label and description in a bordered card pressed as a whole |
+| `variant` | `'plain'` \| `'card'` \| `'tile'` | the group's, or `'plain'` | `'card'`: the radio, label and description in a bordered card pressed as a whole |
 
 Other props (`id`, `disabled`, `aria-*`, `onChange`…) and `ref` go to the `<input type="radio">`. `className` and `style` go to the `<label>`, which has `data-component="radio"` and `data-size`. In a group, the group sets `name` and `checked` (a radio's own are ignored). Outside one, a Radio is a plain radio: pass `name` and `checked` or `defaultChecked` yourself.
 
@@ -182,6 +184,7 @@ Each is an optional override: set it on the page, a container or one radio. The 
 | `--radio-dot-size-md` | `spacing-1.5` | Dot size, md (6px). |
 | `--radio-dot-size-lg` | `spacing-2` | Dot size, lg (8px). |
 | `--radio-card-min-width` | `spacing-48` | The narrowest a card gets in a horizontal group before the row wraps (192px). |
+| `--radio-tile-min-width` | `spacing-12` | The narrowest a tile gets in a horizontal group (48px). |
 
 **Spacing**
 
@@ -193,6 +196,9 @@ Each is an optional override: set it on the page, a container or one radio. The 
 | `--radio-card-padding` | `spacing-4` | Space inside a card (16px). |
 | `--radio-card-gap` | `spacing-3` | Space between a card's radio and its text (12px). |
 | `--radio-card-group-gap` | `spacing-3` | Space between cards in a group (12px). |
+| `--radio-tile-group-gap` | `spacing-2` | Space between tiles in a group (8px). |
+| `--radio-tile-padding-block` | `spacing-2.5` | Space above and below a tile’s contents (10px). |
+| `--radio-tile-padding-inline` | `spacing-4` | Space at a tile’s sides (16px). |
 
 **Type**
 

@@ -22,7 +22,6 @@ import { EmptyLoadFailed } from '../../blocks/EmptyStates/EmptyStates';
 import { OfflineBanner } from '../../components/OfflineBanner/OfflineBanner';
 import { SiteHeader } from '../../blocks/SiteHeader/SiteHeader';
 import { Container } from '../../components/Container/Container';
-import { IconTile } from '../../components/IconTile/IconTile';
 import { Stack } from '../../components/Stack/Stack';
 
 /* Address book: the addresses you've saved for delivery, one of them the default, each edited, removed or made the
@@ -85,8 +84,6 @@ const SAY: Record<(typeof REQUIRED)[number], string> = {
   label: 'Give the address a name, like Home.', name: 'Enter the name of who it’s for.', line1: 'Enter the street and number.',
   city: 'Enter the town or city.', postalCode: 'Enter the postal code.', country: 'Choose the country.',
 };
-/** The icon for an address by its name: a house, an office, or a pin for any other. */
-const placeIcon = (label: string) => (/home|house/i.test(label) ? 'home' : /office|work/i.test(label) ? 'apartment' : 'location_on');
 type Draft = Omit<SavedAddress, 'id'> & { id?: string | undefined };
 const blank: Draft = { label: '', name: '', line1: '', line2: '', city: '', postalCode: '', country: '', phone: '' };
 
@@ -164,7 +161,7 @@ export function AddressBook({ addresses: start = demo, defaultId, countries = CO
   };
 
   return (
-    <div className="min-h-screen bg-bg-sunken text-fg">
+    <div className="min-h-screen bg-bg text-fg">
       <SkipLink />
       <SiteHeader bag={2} />
       <Container as="main" size="lg" className="py-8 outline-none" id="main" aria-busy={loading && !loadFailed ? true : undefined}>
@@ -186,9 +183,8 @@ export function AddressBook({ addresses: start = demo, defaultId, countries = CO
                       <li key={a.id} className="flex">
                         <Card className="flex w-full min-w-0 flex-col gap-3 wrap-anywhere">
                           <div className="flex flex-wrap items-center gap-3">
-                            <IconTile icon={placeIcon(a.label)} tone={isDef ? 'primary' : 'neutral'} />
                             <h3 className="m-0 text-lg font-semibold">{a.label}</h3>
-                            {isDef ? <Badge tone="info" startIcon="check">Default</Badge> : null}
+                            {isDef ? <Badge tone="info">Default</Badge> : null}
                           </div>
                           <address className="text-fg-secondary not-italic">
                             <div className="font-medium text-fg">{a.name}</div><div>{a.line1}</div>{a.line2 ? <div>{a.line2}</div> : null}
@@ -197,9 +193,9 @@ export function AddressBook({ addresses: start = demo, defaultId, countries = CO
                           </address>
                           {isDef && shown.length > 1 ? <p className="m-0 text-sm text-fg-secondary">To remove it, make another address the default first.</p> : null}
                           <div className="mt-auto flex flex-wrap gap-2">
-                            <Button id={`edit-${a.id}`} size="sm" variant="outline" startIcon="edit" aria-label={`Edit ${a.label}`} onClick={() => open(a)}>Edit</Button>
+                            <Button id={`edit-${a.id}`} size="sm" variant="outline" aria-label={`Edit ${a.label}`} onClick={() => open(a)}>Edit</Button>
                             {isDef && shown.length > 1 ? null : <Button id={`remove-${a.id}`} size="sm" variant="ghost" startIcon="delete" aria-label={`Remove ${a.label}`} onClick={() => remove(a)}>Remove</Button>}
-                            {isDef ? null : <Button size="sm" variant="ghost" startIcon="push_pin" aria-label={`Make default: ${a.label}`} onClick={() => makeDef(a)}>Make default</Button>}
+                            {isDef ? null : <Button size="sm" variant="ghost" aria-label={`Make default: ${a.label}`} onClick={() => makeDef(a)}>Make default</Button>}
                           </div>
                         </Card>
                       </li>
@@ -215,7 +211,7 @@ export function AddressBook({ addresses: start = demo, defaultId, countries = CO
               <form onSubmit={save} noValidate className="flex flex-col gap-4">
                 <ErrorSummary key={tries} errors={errors} headingLevel={3} />
                 {failed ? <Alert tone="danger">Couldn’t save the address. Try again; everything you entered is still here.</Alert> : null}
-                <p className="m-0 text-fg-secondary">Fields marked * are required.</p>
+                <p className="m-0 text-sm text-fg-secondary">Fields marked * are required.</p>
                 <Field label="Name for this address" id="address-label" hint="Like Home or Office." error={problems.label} required>
                   <Input autoComplete="off" value={draft.label} onChange={(e) => edit({ label: e.target.value })} />
                 </Field>

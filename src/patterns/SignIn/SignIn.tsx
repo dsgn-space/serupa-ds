@@ -46,7 +46,7 @@ export function SignIn({ start = 'password', failed, check = demoCheck, verify =
   return (
     <AuthLayout>
           <OfflineBanner online={online} placement="inline">Signing in needs a connection.</OfflineBanner>
-        <AuthCard idPrefix="sign-in" start={start} failed={failed} check={check} verify={verify} forgotHref="#forgot" doneHref="#dashboard"
+        <AuthCard bare idPrefix="sign-in" start={start} failed={failed} check={check} verify={verify} forgotHref="#forgot" doneHref="#dashboard"
           defaultEmail={failed === 'wrong' ? 'ada@example.com' : ''} defaultPassword={failed === 'wrong' ? 'correct hose' : ''}
           labels={{ title: 'Sign in to Acme' }} more={more} />
     </AuthLayout>

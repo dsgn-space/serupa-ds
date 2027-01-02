@@ -18,7 +18,6 @@ import { PageHeader } from '../../blocks/PageHeader/PageHeader';
 import { OfflineBanner } from '../../components/OfflineBanner/OfflineBanner';
 import { SiteHeader } from '../../blocks/SiteHeader/SiteHeader';
 import { Container } from '../../components/Container/Container';
-import { Icon } from '../../components/Icon/Icon';
 import { IconTile } from '../../components/IconTile/IconTile';
 import { Stack } from '../../components/Stack/Stack';
 
@@ -102,9 +101,6 @@ export function applicationProblems(a: JobApplicationAnswers): Problems {
   return out;
 }
 
-// A fact's name with its icon.
-const fact = (icon: string, term: string) => <span className="flex items-center gap-2"><Icon name={icon} size="sm" />{term}</span>;
-
 /** The job's page: a skip link, a header, then main with the h1, what the job is, and the form, or the answer once sent. */
 export function JobApplication({ job = demoJob, onApply, online }: JobApplicationProps) {
   const [a, setA] = React.useState<JobApplicationAnswers>(blank);
@@ -145,16 +141,16 @@ export function JobApplication({ job = demoJob, onApply, online }: JobApplicatio
         <Stack gap={0}>
           <OfflineBanner online={online} placement="inline" className="mb-6">Your answers stay here. Sending the application needs a connection.</OfflineBanner>
           <PageHeader breadcrumb={[{ label: 'Jobs', href: '#jobs' }, { label: job.title }]} title={job.title}
-            description="Applying takes about 5 minutes. All fields are needed unless they say they’re optional." />
-          <div className="grid items-start gap-8 pt-6 lg:grid-cols-5">
+            description="Applying takes about 5 minutes." />
+          <div className="grid items-start gap-x-16 gap-y-8 pt-6 lg:grid-cols-5">
             <Card className="top-6 lg:sticky lg:order-2 lg:col-span-2">
               <section aria-labelledby="about-job" className="flex flex-col gap-4">
                 <h2 id="about-job" className="m-0 text-lg font-semibold">About the job</h2>
                 <DescriptionList>
-                  <DescriptionItem term={fact('group', 'Team')}>{job.team}</DescriptionItem>
-                  <DescriptionItem term={fact('location_on', 'Where')}>{job.place}</DescriptionItem>
-                  <DescriptionItem term={fact('schedule', 'Hours')}>{job.hours}</DescriptionItem>
-                  <DescriptionItem term={fact('payments', 'Pay')}>{job.pay}</DescriptionItem>
+                  <DescriptionItem term="Team">{job.team}</DescriptionItem>
+                  <DescriptionItem term="Where">{job.place}</DescriptionItem>
+                  <DescriptionItem term="Hours">{job.hours}</DescriptionItem>
+                  <DescriptionItem term="Pay">{job.pay}</DescriptionItem>
                 </DescriptionList>
               </section>
             </Card>
@@ -172,10 +168,10 @@ export function JobApplication({ job = demoJob, onApply, online }: JobApplicatio
                 <Link href="#jobs">See other jobs</Link>
               </section>
             ) : (
-              <form onSubmit={apply} noValidate aria-labelledby="apply" className="flex flex-col gap-4">
-                <h2 id="apply" className="m-0 text-lg font-semibold">Apply</h2>
+              <form onSubmit={apply} noValidate aria-labelledby="apply" className="flex flex-col gap-6">
+                <h2 id="apply" className="m-0 text-xl font-semibold">Apply</h2>
                 <ErrorSummary key={tries} errors={errors} />
-                <p className="m-0 text-fg-secondary">Fields marked * are required.</p>
+                <p className="m-0 text-sm text-fg-secondary">Fields marked * are required.</p>
                 <Field label="Full name" id="job-name" error={problems.name} required>
                   <Input autoComplete="name" value={a.name} onChange={(e) => edit({ name: e.target.value })} />
                 </Field>
@@ -214,7 +210,7 @@ export function JobApplication({ job = demoJob, onApply, online }: JobApplicatio
                 </Field>
                 <div className="flex flex-col items-start gap-3">
                   {failed ? <Alert tone="danger">Couldn’t send your application. Try again; everything, your CV too, is still here.</Alert> : null}
-                  <Button type="submit" size="lg" startIcon="send" loading={busy}>Send application</Button>
+                  <Button type="submit" size="lg" loading={busy}>Send application</Button>
                 </div>
               </form>
             )}

@@ -1,5 +1,6 @@
 'use client';
 import * as React from 'react';
+import { DescriptionList, DescriptionItem } from '../../components/DescriptionList/DescriptionList';
 import { SkipLink } from '../../components/SkipLink/SkipLink';
 import { Button } from '../../components/Button/Button';
 import { Card } from '../../components/Card/Card';
@@ -9,7 +10,6 @@ import { Link } from '../../components/Link/Link';
 import { NumberInput } from '../../components/NumberInput/NumberInput';
 import { RadioGroup, Radio } from '../../components/Radio/Radio';
 import { Switch } from '../../components/Switch/Switch';
-import { Table, TableBody, TableFoot, TableRow, TableHeaderCell, TableCell } from '../../components/Table/Table';
 import { formatNumber } from '../../components/FormattedNumber/formatNumber';
 import { useLocale } from '../../internal/provider';
 import { PageHeader } from '../../blocks/PageHeader/PageHeader';
@@ -28,7 +28,7 @@ const shownDigits = (currency: string) => (formatNumber(0, 'en-US', { format: 'c
    For an app to copy. What it carries (WCAG 2.2):
    - 1.3.1: the plans and the extras are groups named by their question; each says its price as its description.
    - 3.3.2: the number of people says the plan's lowest and highest before you type.
-   - 1.3.1: the estimate is a table, a line for each thing you pay for, with the total in its foot.
+   - 1.3.1: the estimate is a description list, a line for each thing you pay for, with the total last.
    - 4.1.3: the total is said when it changes, with how often it's billed.
    - 1.4.1: the yearly saving is said in words, not only by a struck-through price.
    Billing is the app's job: Start trial links on with the choices in the address. */
@@ -120,33 +120,16 @@ export function PriceEstimate({ currency = 'USD', plans = demoPlans, extras = de
               <Card className="flex flex-col gap-4">
                 <h2 id="estimate-title" className="m-0 text-lg font-semibold">Your estimate</h2>
                 <p aria-hidden="true" className="m-0 flex items-baseline gap-2"><span className="text-5xl font-semibold tabular-nums">{money(e.monthly)}</span><span className="text-fg-secondary">a month</span></p>
-                <Table caption="Your estimate, a month at a time" hideCaption size="sm">
-                  <TableBody>
-                    {e.lines.map((l) => (
-                      <TableRow key={l.id}>
-                        <TableHeaderCell scope="row" className="font-normal">{l.name}</TableHeaderCell>
-                        <TableCell align="end">{money(l.amount)}</TableCell>
-                      </TableRow>
-                    ))}
-                    {e.off ? (
-                      <TableRow>
-                        <TableHeaderCell scope="row" className="font-normal">Paying yearly, {pct} off</TableHeaderCell>
-                        <TableCell align="end">−{money(e.off)}</TableCell>
-                      </TableRow>
-                    ) : null}
-                  </TableBody>
-                  <TableFoot>
-                    <TableRow>
-                      <TableHeaderCell scope="row">A month</TableHeaderCell>
-                      <TableCell align="end" className="font-semibold">{money(e.monthly)}</TableCell>
-                    </TableRow>
-                  </TableFoot>
-                </Table>
+                <DescriptionList layout="split">
+                  {e.lines.map((l) => <DescriptionItem key={l.id} term={l.name}>{money(l.amount)}</DescriptionItem>)}
+                  {e.off ? <DescriptionItem term={`Paying yearly, ${pct} off`}>−{money(e.off)}</DescriptionItem> : null}
+                  <DescriptionItem term="A month" emphasis>{money(e.monthly)}</DescriptionItem>
+                </DescriptionList>
                 <p className="m-0" id="estimate-total" aria-live="polite">
                   {yearly ? `${money(e.monthly)} a month, billed as ${money(e.yearlyTotal)} once a year. You save ${money(e.off * 12)} a year.` : `${money(e.monthly)} a month, billed monthly.`}
                 </p>
-                <div className="flex flex-wrap items-center gap-3">
-                  <Button size="lg" endIcon="arrow_forward" href={`${trialHref}?${query.toString()}`}>Start a 14-day trial</Button>
+                <div className="flex flex-col items-center gap-3">
+                  <Button size="lg" className="w-full" href={`${trialHref}?${query.toString()}`}>Start a 14-day trial</Button>
                   <Link href="#sales">Talk to sales</Link>
                 </div>
                 <p className="m-0 text-sm text-fg-secondary">The trial is free and needs no card. You choose the plan when it ends.</p>

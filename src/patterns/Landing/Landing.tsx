@@ -5,7 +5,6 @@ import { Navbar, NavbarLink } from '../../components/Navbar/Navbar';
 import { Heading } from '../../components/Heading/Heading';
 import { Button } from '../../components/Button/Button';
 import { Link } from '../../components/Link/Link';
-import { IconTile } from '../../components/IconTile/IconTile';
 import { PageSection } from '../../components/PageSection/PageSection';
 import { Grid } from '../../components/Grid/Grid';
 import { AvatarGroup } from '../../components/AvatarGroup/AvatarGroup';
@@ -42,7 +41,7 @@ export interface LandingFeature {
   title: string;
   /** What that means for the person, in a sentence. */
   description: string;
-  icon: React.ComponentProps<typeof IconTile>['icon'];
+  icon: React.ComponentProps<typeof Icon>['icon'];
 }
 
 export interface LandingQuote { id: string; text: string; author: string; source: string;
@@ -162,7 +161,7 @@ export function Landing({ product = 'Acme', logo, headline = 'Plan the work, and
   return (
     <div className="min-h-screen bg-bg text-fg">
       <SkipLink />
-      <Navbar brand={<a href="#top" aria-label={logo ? product : undefined} className="flex min-w-0 text-base font-semibold text-fg no-underline">
+      <Navbar size="lg" brand={<a href="#top" aria-label={logo ? product : undefined} className="flex min-w-0 text-base font-semibold text-fg no-underline">
         {logo ? <Logo {...logo} alt="" variant="auto" /> : <Brand product={product} />}
       </a>} actions={<>
         {/* Side by side on a phone the two push Start past the bar's edge: there, Sign in goes in the menu. */}
@@ -192,13 +191,13 @@ export function Landing({ product = 'Acme', logo, headline = 'Plan the work, and
           <Heading level={2} size="2xl" id="landing-features">What it does</Heading>
           <Grid as="ul" columns={{ base: 1, sm: 2 }} gap={6}>
             {features.map((f) => (
-              <Card as="li" key={f.id} padding="lg" className="flex flex-col gap-4">
-                <IconTile icon={f.icon} tone="primary" size="lg" />
+              <li key={f.id} className="flex flex-col gap-3">
+                <Icon icon={f.icon} className="text-fg-secondary" />
                 <Stack gap={1}>
                   <Heading level={3} size="lg">{f.title}</Heading>
                   <p className="m-0 text-fg-secondary">{f.description}</p>
                 </Stack>
-              </Card>
+              </li>
             ))}
           </Grid>
         </PageSection>

@@ -85,9 +85,9 @@ export function contactProblems(m: ContactMessage): Problems {
 
 // Faster ways to an answer, beside the form. Yours go here.
 const WAYS = [
-  { icon: 'menu_book', title: 'Help center', text: 'Most answers are already here.', href: '#help' },
-  { icon: 'call', title: 'Call +62 21 555 0142', text: 'Monday to Friday, 9:00 to 18:00.', href: 'tel:+62215550142' },
-  { icon: 'storefront', title: 'Visit a shop', text: 'Four in Jakarta, open every day.', href: '#shops' },
+  { title: 'Help center', text: 'Most answers are already here.', href: '#help' },
+  { title: 'Call +62 21 555 0142', text: 'Monday to Friday, 9:00 to 18:00.', href: 'tel:+62215550142' },
+  { title: 'Visit a shop', text: 'Four in Jakarta, open every day.', href: '#shops' },
 ];
 
 /** The contact page: a skip link, a header, then main with the h1 and the form, or the answer once sent. */
@@ -141,7 +141,7 @@ export function ContactForm({ onSend, replyTime = 'within 2 working days', onlin
             ) : (
               <form onSubmit={send} noValidate aria-label="Contact us" className="flex flex-col gap-4">
                 <ErrorSummary key={tries} errors={errors} />
-                <p className="m-0 text-fg-secondary">Fields marked * are required.</p>
+                <p className="m-0 text-sm text-fg-secondary">Fields marked * are required.</p>
                 <Field label="Name" id="contact-name" error={problems.name} required>
                   <Input autoComplete="name" value={m.name} onChange={(e) => edit({ name: e.target.value })} />
                 </Field>
@@ -162,7 +162,7 @@ export function ContactForm({ onSend, replyTime = 'within 2 working days', onlin
                 <Checkbox checked={m.copy} onCheckedChange={(on) => edit({ copy: on })}>Send me a copy</Checkbox>
                 <div className="flex flex-col items-start gap-3">
                   {failed ? <Alert tone="danger">Couldn’t send your message. Try again; everything you wrote is still here.</Alert> : null}
-                  <Button type="submit" startIcon="send" loading={busy}>Send message</Button>
+                  <Button type="submit" loading={busy}>Send message</Button>
                 </div>
               </form>
             )}
@@ -171,8 +171,7 @@ export function ContactForm({ onSend, replyTime = 'within 2 working days', onlin
               <Heading level={2} size="lg" id="contact-other">Other ways to reach us</Heading>
               <ul role="list" className="m-0 flex list-none flex-col gap-5 p-0">
                 {WAYS.map((w) => (
-                  <li key={w.icon} className="flex items-start gap-3">
-                    <IconTile icon={w.icon} tone="primary" />
+                  <li key={w.title}>
                     <div className="min-w-0"><Link href={w.href} className="font-medium">{w.title}</Link><p className="m-0 text-sm text-fg-secondary">{w.text}</p></div>
                   </li>
                 ))}

@@ -2,9 +2,7 @@
 import * as React from 'react';
 import { Heading } from '../../components/Heading/Heading';
 import { Button } from '../../components/Button/Button';
-import { IconTile } from '../../components/IconTile/IconTile';
 import { Badge } from '../../components/Badge/Badge';
-import { Card } from '../../components/Card/Card';
 import { Dialog } from '../../components/Dialog/Dialog';
 import { Field } from '../../components/Field/Field';
 import { Input } from '../../components/Input/Input';
@@ -203,14 +201,14 @@ export function ApiKeys({ keys = demo, onCreate, onRevoke, loading = false, load
   );
 
   return (
-    <Workspace current="Settings" background="muted">
+    <Workspace current="Settings">
         <Stack gap={6}>
           <OfflineBanner online={online} placement="inline">These are the keys loaded before you went offline. Creating or revoking one needs a connection.</OfflineBanner>
           <PageHeader title="API keys" description="Keys let your scripts and tools use this workspace. Keep each one secret, like a password."
             primary={loading || loadFailed ? undefined : { label: 'Create key', icon: 'add', onSelect: () => openCreate(true) }} />
 
           {loadFailed ? <EmptyLoadFailed title="Couldn’t load your API keys" onRetry={onRetry} headingLevel={2} /> : (
-            <Card className="flex flex-col gap-4">
+            <div className="flex flex-col gap-4">
               <Heading level={2} size="lg" ref={listHeading} tabIndex={-1} className="outline-none">
                 {loading ? 'Keys' : `Keys (${formatNumber(shown.length, locale)})`}
               </Heading>
@@ -224,9 +222,9 @@ export function ApiKeys({ keys = demo, onCreate, onRevoke, loading = false, load
                   {head}
                   <TableBody>{shown.map((k) => (
                     <TableRow key={k.id}>
-                      <TableCell className="font-medium"><span className="flex items-center gap-3"><IconTile icon="key" size="sm" tone={k.access === 'write' ? 'primary' : 'neutral'} />{k.name}</span></TableCell>
+                      <TableCell className="font-medium">{k.name}</TableCell>
                       <TableCell className="whitespace-nowrap font-mono"><MaskedValue value={HIDDEN + k.ends} label={`${k.name} key`} /></TableCell>
-                      <TableCell><Badge startIcon={k.access === 'write' ? 'edit' : 'visibility'} tone={k.access === 'write' ? 'primary' : 'neutral'}>{accessLabel(k.access)}</Badge></TableCell>
+                      <TableCell><Badge tone={k.access === 'write' ? 'primary' : 'neutral'}>{accessLabel(k.access)}</Badge></TableCell>
                       <TableCell className="whitespace-nowrap">{date(k.created)}</TableCell>
                       <TableCell className="whitespace-nowrap">{k.lastUsed == null ? 'Never' : date(k.lastUsed)}</TableCell>
                       <TableCell className="whitespace-nowrap">{k.expires == null ? 'Never' : date(k.expires)}</TableCell>
@@ -237,7 +235,7 @@ export function ApiKeys({ keys = demo, onCreate, onRevoke, loading = false, load
                   ))}</TableBody>
                 </Table>
               )}
-            </Card>
+            </div>
           )}
 
           <Dialog open={creating} onOpenChange={openCreate}
@@ -258,7 +256,7 @@ export function ApiKeys({ keys = demo, onCreate, onRevoke, loading = false, load
             ) : (
               <form onSubmit={create} noValidate className="flex flex-col gap-4">
                 {createFailed ? <Alert tone="danger">Couldn’t create the key. Try again.</Alert> : null}
-                <p className="m-0 text-fg-secondary">Fields marked * are required.</p>
+                <p className="m-0 text-sm text-fg-secondary">Fields marked * are required.</p>
                 <Field label="Name" id="key-name" hint="What uses it, like “Deploy bot”." error={nameProblem ?? undefined} required>
                   <Input value={draft.name} autoComplete="off" onChange={(e) => { setDraft({ ...draft, name: e.target.value }); if (nameProblem) setNameProblem(null); }} />
                 </Field>

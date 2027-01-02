@@ -26,7 +26,6 @@ import { formatDate } from '../../components/FormattedDate/FormattedDate';
 import { OfflineBanner } from '../../components/OfflineBanner/OfflineBanner';
 import { Stack } from '../../components/Stack/Stack';
 import { Workspace } from '../../blocks/Workspace/Workspace';
-import { IconTile } from '../../components/IconTile/IconTile';
 
 /* Account security: changing the password, turning two-step verification on and off, and the devices signed in, each
    with Sign out. For an app to copy. What it carries (WCAG 2.2):
@@ -116,7 +115,6 @@ const demoDevices: SignedInDevice[] = [
   { id: 'd2', name: 'Safari on an iPhone', kind: 'phone', place: 'Jakarta, Indonesia', lastActive: now - 3 * 3600_000 },
   { id: 'd3', name: 'Firefox on a Windows PC', kind: 'computer', place: 'Bandung, Indonesia', lastActive: now - 6 * 86400_000 },
 ];
-const DEVICE_ICON = { computer: 'computer', phone: 'smartphone', tablet: 'tablet' } as const;
 const demoCodes = ['4f7k-2m9q', 'x8p3-n6tz', 'h2c5-w7rb', 'q9d4-j3vy', 'm6s8-k2fe', 't3g7-r5xa'];
 
 // The day `days` from now as "2026-11-28", in the reader's calendar.
@@ -315,7 +313,6 @@ export function AccountSecurity({ twoStep: on0 = false, setupKey = 'JBSW Y3DP EH
             </div>
             <div className="flex flex-wrap items-center justify-between gap-3 self-start md:col-span-2">
               <div className="flex items-center gap-3">
-                <IconTile icon={on ? 'verified_user' : 'shield'} tone={on ? 'success' : 'neutral'} />
                 <p className="m-0">{on ? <><Badge tone="success">On</Badge> With an authenticator app.</> : <><Badge>Off</Badge> Only your password protects this account.</>}</p>
               </div>
               {on ? <Button ref={twoStepButton} variant="outline" onClick={() => setAsking(true)}>Turn off</Button>
@@ -338,7 +335,6 @@ export function AccountSecurity({ twoStep: on0 = false, setupKey = 'JBSW Y3DP EH
               <ul role="list" className="m-0 flex list-none flex-col divide-y divide-separator p-0">
                 {shown.map((d) => (
                   <li key={d.id} className="flex flex-wrap items-center gap-3 py-3">
-                    <IconTile icon={d.kind ? DEVICE_ICON[d.kind] : 'devices'} />
                     <div className="flex min-w-0 grow basis-40 flex-col">
                       <span className="font-medium">{d.name}{d.current ? <Badge tone="primary" className="ms-2">This device</Badge> : null}</span>
                       <span className="text-sm text-fg-secondary">{d.place}, {d.current ? 'active now' : <>last active <RelativeTime date={d.lastActive} /></>}</span>

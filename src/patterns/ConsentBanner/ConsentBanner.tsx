@@ -10,7 +10,6 @@ import { RadioGroup, Radio } from '../../components/Radio/Radio';
 import { announce } from '../../internal/announce';
 import { SiteHeader } from '../../blocks/SiteHeader/SiteHeader';
 import { Container } from '../../components/Container/Container';
-import { Icon } from '../../components/Icon/Icon';
 import { Stack } from '../../components/Stack/Stack';
 
 /* Consent banner: asks once whether optional cookies may be set, and lets the answer be changed at any time.
@@ -103,7 +102,7 @@ export function ConsentBanner({ initial, saveKey, onChange }: ConsentBannerProps
           <div className="mx-auto flex max-w-3xl flex-col gap-3">
             {banner === 'ask' ? (
               <>
-                <Heading level={2} size="lg" id="consent-title"><span className="flex items-center gap-2"><Icon name="cookie" className="text-fg-secondary" />Cookies on Acme</span></Heading>
+                <Heading level={2} size="lg" id="consent-title">Cookies on Acme</Heading>
                 <p className="m-0 text-sm">We use essential cookies to make the site work. We’d also like to set analytics cookies to learn how the site is used, so we can make it better. We won’t set them unless you accept.</p>
                 <div className="flex flex-wrap items-center gap-3">
                   <Button onClick={() => answer('accepted')}>Accept analytics cookies</Button>

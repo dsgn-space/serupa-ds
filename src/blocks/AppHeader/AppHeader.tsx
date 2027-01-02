@@ -1,4 +1,5 @@
 import * as React from 'react';
+import { Container, type ContainerSize } from '../../components/Container/Container';
 import { Stack } from '../../components/Stack/Stack';
 
 /* App header: the bar at the top of a page, with the product's mark and name, and what belongs beside them, built
@@ -13,6 +14,8 @@ export interface AppHeaderProps {
   product?: string | undefined;
   /** Its mark, in a small accent tile: your own SVG in currentColor. null shows the name alone. Default: Acme's. */
   mark?: React.ReactNode;
+  /** The page's own Container size, so the mark starts at the same edge as the page under it. Default: "lg". */
+  size?: ContainerSize | undefined;
   /** What sits at the other end: a link back, a button, the person's avatar. */
   children?: React.ReactNode;
 }
@@ -31,11 +34,15 @@ export function Brand({ product = 'Acme', mark = ACME }: Pick<AppHeaderProps, 'p
 }
 
 /** The bar at the top of a page: the product's mark and name, and what belongs beside them. */
-export function AppHeader({ product, mark, children }: AppHeaderProps) {
+export function AppHeader({ product, mark, size = 'lg', children }: AppHeaderProps) {
   return (
-    <Stack as="header" direction="row" wrap align="center" justify="between" gap={3} className="border-b border-separator bg-bg-raised px-4 py-3">
-      <p className="m-0 flex min-w-0 text-base font-semibold"><Brand product={product} mark={mark} /></p>
-      {children}
-    </Stack>
+    <header className="border-b border-separator bg-bg-raised">
+      <Container size={size}>
+        <Stack direction="row" wrap align="center" justify="between" gap={3} className="min-h-14 py-2">
+          <p className="m-0 flex min-w-0 text-base font-semibold"><Brand product={product} mark={mark} /></p>
+          {children}
+        </Stack>
+      </Container>
+    </header>
   );
 }

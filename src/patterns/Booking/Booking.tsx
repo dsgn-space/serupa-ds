@@ -19,7 +19,6 @@ import { SiteHeader } from '../../blocks/SiteHeader/SiteHeader';
 import { Container } from '../../components/Container/Container';
 import { NOON, SEA, SUNSET } from './bookingPictures';
 import { IconTile } from '../../components/IconTile/IconTile';
-import { Badge } from '../../components/Badge/Badge';
 import { Stack } from '../../components/Stack/Stack';
 
 // The pages of this site. Yours go here.
@@ -191,7 +190,7 @@ export function Booking({ place = demo, currency = 'USD', today = '2026-11-05', 
   // Booked, focus goes to the confirmation; "Book other dates" takes it to the form's first heading, not <body>.
   React.useEffect(() => { if (booked) done.current?.focus(); else if (again.current) { again.current = false; datesHeading.current?.focus(); } }, [booked]);
 
-  const h2 = 'm-0 text-lg font-semibold';
+  const h2 = 'm-0 text-xl font-semibold';
   return (
     <div className="min-h-screen bg-bg text-fg">
       <SkipLink />
@@ -200,7 +199,7 @@ export function Booking({ place = demo, currency = 'USD', today = '2026-11-05', 
         <Stack gap={0}>
           <OfflineBanner online={online} placement="inline" className="mb-6">These dates are from when the page loaded and may have gone. Reserving needs a connection.</OfflineBanner>
           <PageHeader breadcrumb={[{ label: 'Stays', href: '#stays' }, { label: place.name }]} title={place.name}
-            description={loading || loadFailed ? undefined : <>{place.where} · {money(place.price)} a night · Sleeps {formatNumber(place.maxGuests, locale)}</>} />
+            description={loading || loadFailed ? undefined : <>{place.where} · Sleeps {formatNumber(place.maxGuests, locale)}</>} />
 
           <div className="pt-6">
             {loadFailed ? <EmptyLoadFailed title="Couldn’t load the place" onRetry={onRetry} headingLevel={2} />
@@ -208,67 +207,71 @@ export function Booking({ place = demo, currency = 'USD', today = '2026-11-05', 
               : booked ? (
                 <section aria-labelledby="booked" className="flex flex-col items-start gap-3">
                   <IconTile icon="check_circle" tone="success" size="lg" />
-                <h2 id="booked" ref={done} tabIndex={-1} className="m-0 text-2xl font-semibold outline-none">You’re booked</h2>
+                  <h2 id="booked" ref={done} tabIndex={-1} className="m-0 text-2xl font-semibold outline-none">You’re booked</h2>
                   <p className="m-0">{words(locale, booked.start, booked.end)}, {nightWords(nightsBetween(booked.start, booked.end))}, for {formatNumber(booked.guests, locale)} {booked.guests === 1 ? 'guest' : 'guests'}. We’ve sent the details to your email.</p>
                   <Button variant="outline" onClick={() => { again.current = true; setBooked(null); setStay(null); setAsked(false); }}>Book other dates</Button>
                 </section>
               ) : (
-                <div className="flex flex-col gap-8">
-                {place.pictures?.length ? (
-                  <div className={place.pictures.length > 1 ? 'grid gap-3 sm:grid-cols-3' : 'grid'}>
-                    <img src={place.pictures[0]!.src} alt={place.pictures[0]!.alt} className="block h-64 w-full rounded-lg object-cover sm:col-span-2" />
-                    {place.pictures.length > 1 ? (
-                      <div className="hidden h-64 flex-col gap-3 sm:flex">
-                        {place.pictures.slice(1, 3).map((p) => <img key={p.src} src={p.src} alt={p.alt} className="block min-h-0 w-full flex-1 rounded-lg object-cover" />)}
-                      </div>
-                    ) : null}
-                  </div>
-                ) : null}
-                <div className="grid items-start gap-6 md:grid-cols-3">
-                  <div className="flex flex-col gap-8 md:col-span-2">
-                    <section aria-labelledby="dates" className="flex flex-col gap-4">
-                      <h2 id="dates" ref={datesHeading} tabIndex={-1} className={`${h2} outline-none`}>Your dates</h2>
-                      <p className="m-0 text-sm text-fg-secondary">Choose the day you arrive, then the day you leave. Stays are {formatNumber(place.minNights, locale)} nights at least.</p>
-                      <RangeCalendar ref={calendar} aria-labelledby="dates" aria-describedby={shownProblem ? 'stay-problem' : undefined} months={2}
-                        defaultMonth={day(today)} min={today} isDateDisabled={closed} value={stay}
-                        onValueChange={(_, { iso }) => { setFailed(false); setStay(iso); }} />
-                      {shownProblem ? <Alert id="stay-problem" tone="danger">{shownProblem}</Alert> : null}
-                      {place.taken.length ? (
-                        <div className="flex flex-col gap-1">
-                          <h3 id="taken" className="m-0 text-base font-semibold">Already booked</h3>
-                          <ul aria-labelledby="taken" role="list" className="m-0 flex list-none flex-wrap gap-2 p-0">
-                            {bookedStays(place.taken).map((b) => <li key={b.start}><Badge startIcon="event_busy">{words(locale, b.start, b.end)}</Badge></li>)}
-                          </ul>
-                          <p className="m-0 text-sm text-fg-secondary">A stay can end on the day one of these starts, and start on the day one ends.</p>
+                <div className="flex flex-col gap-10">
+                  {place.pictures?.length ? (
+                    <div className={`grid gap-2 overflow-hidden rounded-xl ${place.pictures.length > 1 ? 'sm:grid-cols-3' : ''}`}>
+                      <div className="relative sm:col-span-2"><img src={place.pictures[0]!.src} alt={place.pictures[0]!.alt} className="inset-0 block h-64 w-full object-cover sm:absolute sm:h-full" /></div>
+                      {place.pictures.length > 1 ? (
+                        <div className="hidden h-96 flex-col gap-2 sm:flex">
+                          {place.pictures.slice(1, 3).map((p) => <img key={p.src} src={p.src} alt={p.alt} className="block min-h-0 w-full flex-1 object-cover" />)}
                         </div>
                       ) : null}
-                    </section>
-                    <section aria-labelledby="who" className="flex flex-col gap-4" ref={who}>
-                      <h2 id="who" className={h2}>Who’s coming</h2>
-                      <Field label="Guests" hint={`Up to ${formatNumber(place.maxGuests, locale)}.`} required error={asked && !guests ? 'Enter how many guests.' : undefined}>
-                        <NumberInput value={guests} onValueChange={setGuests} min={1} max={place.maxGuests} />
-                      </Field>
-                    </section>
+                    </div>
+                  ) : null}
+                  <div className="grid items-start gap-x-16 gap-y-10 lg:grid-cols-3">
+                    <div className="min-w-0 lg:col-span-2">
+                      <section aria-labelledby="dates" className="flex flex-col gap-5">
+                        <div className="flex flex-col gap-1">
+                          <h2 id="dates" ref={datesHeading} tabIndex={-1} className={`${h2} outline-none`}>Your dates</h2>
+                          <p className="m-0 text-fg-secondary">{stay && !problem ? <>{words(locale, stay.start, stay.end)}, {nightWords(nights)}</> : <>Choose the day you arrive, then the day you leave. Stays are {formatNumber(place.minNights, locale)} nights at least.</>}</p>
+                        </div>
+                        <RangeCalendar ref={calendar} style={{ '--calendar-day-size': 'var(--spacing-11)' } as React.CSSProperties} aria-labelledby="dates" aria-describedby={shownProblem ? 'stay-problem' : undefined} months={2}
+                          defaultMonth={day(today)} min={today} isDateDisabled={closed} value={stay}
+                          onValueChange={(_, { iso }) => { setFailed(false); setStay(iso); }} />
+                        {shownProblem ? <Alert id="stay-problem" tone="danger">{shownProblem}</Alert> : null}
+                        {place.taken.length ? (
+                          <div className="flex flex-col gap-2">
+                            <h3 id="taken" className="m-0 text-base font-semibold">Already booked</h3>
+                            <ul aria-labelledby="taken" role="list" className="m-0 flex list-none flex-wrap gap-x-5 gap-y-1 p-0 text-fg-secondary">
+                              {bookedStays(place.taken).map((b) => <li key={b.start}>{words(locale, b.start, b.end)}</li>)}
+                            </ul>
+                            <p className="m-0 text-sm text-fg-secondary">A stay can end on the day one of these starts, and start on the day one ends.</p>
+                          </div>
+                        ) : null}
+                      </section>
+                    </div>
+                    <Card className="top-6 shadow-lg lg:sticky">
+                      <section aria-labelledby="price" className="flex flex-col gap-5">
+                        <h2 id="price" className="sr-only">Your stay</h2>
+                        <p className="m-0"><span className="text-2xl font-semibold tabular-nums">{money(place.price)}</span> <span className="text-fg-secondary">a night</span></p>
+                        <div className="grid grid-cols-2 gap-px overflow-hidden rounded-md border border-border bg-border">
+                          {([['Arrive', stay?.start], ['Leave', stay?.end]] as const).map(([label, d]) => (
+                            <div key={label} className="flex flex-col bg-bg-raised px-3 py-2"><span className="text-xs font-semibold">{label}</span><span className={`text-sm ${d ? '' : 'text-fg-secondary'}`}>{d ? words(locale, d) : 'Choose a day'}</span></div>
+                          ))}
+                        </div>
+                        <div ref={who}>
+                          <Field label="Guests" hint={`Up to ${formatNumber(place.maxGuests, locale)}.`} required error={asked && !guests ? 'Enter how many guests.' : undefined}>
+                            <NumberInput value={guests} onValueChange={setGuests} min={1} max={place.maxGuests} />
+                          </Field>
+                        </div>
+                        {failed ? <Alert tone="danger">Couldn’t book these dates. Try again.</Alert> : null}
+                        <Button size="lg" loading={busy} onClick={reserve} className="w-full">Reserve</Button>
+                        <p className="m-0 text-center text-sm text-fg-secondary">You won’t pay until the host confirms.</p>
+                        {stay && !problem ? (
+                          <DescriptionList layout="split">
+                            <DescriptionItem term={<>{money(place.price)} × {nightWords(nights)}</>}>{money(place.price * nights)}</DescriptionItem>
+                            {place.cleaning ? <DescriptionItem term="Cleaning">{money(place.cleaning)}</DescriptionItem> : null}
+                            <DescriptionItem term="Total" emphasis>{money(place.price * nights + place.cleaning)}</DescriptionItem>
+                          </DescriptionList>
+                        ) : null}
+                      </section>
+                    </Card>
                   </div>
-                  <Card className="top-6 md:sticky">
-                    <section aria-labelledby="price" className="flex flex-col gap-4">
-                      <h2 id="price" className={h2}>Your stay</h2>
-                      <p className="m-0"><span className="text-3xl font-semibold tabular-nums">{money(place.price)}</span> <span className="text-fg-secondary">a night</span></p>
-                      {stay && !problem ? (
-                        <DescriptionList layout="split">
-                          <DescriptionItem term="Arrive">{words(locale, stay.start)}</DescriptionItem>
-                          <DescriptionItem term="Leave">{words(locale, stay.end)}</DescriptionItem>
-                          <DescriptionItem term={<>{money(place.price)} × {nightWords(nights)}</>}>{money(place.price * nights)}</DescriptionItem>
-                          {place.cleaning ? <DescriptionItem term="Cleaning">{money(place.cleaning)}</DescriptionItem> : null}
-                          <DescriptionItem term="Total" emphasis>{money(place.price * nights + place.cleaning)}</DescriptionItem>
-                        </DescriptionList>
-                      ) : <p className="m-0 text-fg-secondary">Choose your dates to see the price.</p>}
-                      {failed ? <Alert tone="danger">Couldn’t book these dates. Try again.</Alert> : null}
-                      <Button size="lg" startIcon="event_available" loading={busy} onClick={reserve} className="w-full">Reserve</Button>
-                      <p className="m-0 text-sm text-fg-secondary">You won’t pay until the host confirms.</p>
-                    </section>
-                  </Card>
-                </div>
                 </div>
               )}
           </div>

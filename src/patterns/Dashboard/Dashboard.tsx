@@ -72,6 +72,8 @@ export interface DashboardProps {
   onRetry?: (() => void | Promise<unknown>) | undefined;
   /** The person's name, for the greeting. */
   name?: string | undefined;
+  /** Their whole name, at the bottom of the sidebar. */
+  fullName?: string | undefined;
   /** Their photo, in the Navbar. Without one, their initials. */
   avatar?: string | undefined;
   /** "New project" was pressed: in the header, or the first-run state. */
@@ -133,7 +135,7 @@ const PAGE = 4;
 const gb = (n: number, locale: string) => `${formatNumber(n, locale, { maximumFractionDigits: 1 })} GB`;
 
 /** The dashboard page: the app’s frame, then main with the h1 and its parts. */
-export function Dashboard({ data = demo, loading = false, loadFailed = false, onRetry, name = 'Ana', avatar = ANA, onCreateProject, onInvite, onUpload, onLoadMoreActivity, hasMoreActivity = false, activityFailed = false, online }: DashboardProps) {
+export function Dashboard({ data = demo, loading = false, loadFailed = false, onRetry, name = 'Ana', fullName = 'Ana Lima', avatar = ANA, onCreateProject, onInvite, onUpload, onLoadMoreActivity, hasMoreActivity = false, activityFailed = false, online }: DashboardProps) {
   const locale = useLocale();
   const [shown, setShown] = React.useState(PAGE);
   const firstRun = !loading && !loadFailed && data.projects.length === 0;
@@ -143,7 +145,7 @@ export function Dashboard({ data = demo, loading = false, loadFailed = false, on
   const staffed = data.projects.some((p) => p.people?.length);
 
   return (
-    <Workspace current="Dashboard" person={{ name, detail: 'Acme Design', src: avatar }} size="xl" background="muted" busy={loading && !loadFailed}>
+    <Workspace current="Dashboard" person={{ name: fullName, detail: 'Acme Design', src: avatar }} busy={loading && !loadFailed}>
         <Stack gap={6}>
           <OfflineBanner online={online} placement="inline">These numbers are from when the page loaded. They update when you’re back.</OfflineBanner>
           <PageHeader title={`Good morning, ${name}`} primary={firstRun ? undefined : { label: 'New project', icon: 'add', onSelect: () => onCreateProject?.() }} />
@@ -169,7 +171,7 @@ export function Dashboard({ data = demo, loading = false, loadFailed = false, on
             </Card>
           ) : (
             <>
-              <StatsRow title="This month" period="vs last month" stats={data.stats} loading={loading} />
+              <StatsRow title="This month, compared with last" stats={data.stats} loading={loading} />
 
               {/* Two columns from lg: the work on one side, what surrounds it on the other, so neither leaves a gap. */}
               <div className="grid grid-cols-1 items-start gap-6 lg:grid-cols-3">

@@ -19,7 +19,6 @@ import { PageHeader } from '../../blocks/PageHeader/PageHeader';
 import { EmptyLoadFailed } from '../../blocks/EmptyStates/EmptyStates';
 import { OfflineBanner } from '../../components/OfflineBanner/OfflineBanner';
 import { Icon } from '../../components/Icon/Icon';
-import { IconTile } from '../../components/IconTile/IconTile';
 import { Stack } from '../../components/Stack/Stack';
 
 // The decimals a currency is shown in (none for yen or rupiah), as formatNumber writes it in every engine.
@@ -131,8 +130,6 @@ const BADGE: Record<'paid' | 'due' | 'overdue', { label: string; tone: BadgeTone
   paid: { label: 'Paid', tone: 'success' }, due: { label: 'Due', tone: 'warning' }, overdue: { label: 'Overdue', tone: 'danger' },
 };
 
-const LOOK = { paid: { icon: 'check', tone: 'success' }, due: { icon: 'schedule', tone: 'warning' }, overdue: { icon: 'priority_high', tone: 'danger' } } as const;
-
 /** The invoice page: the app's frame, then main with the invoice's h1, where it stands, its lines and totals. */
 export function Invoice({ invoice: start = demo, currency = 'USD', today = '2025-03-20', onPay, loading = false, loadFailed = false, onRetry, online }: InvoiceProps) {
   const locale = useLocale(undefined);
@@ -170,7 +167,7 @@ export function Invoice({ invoice: start = demo, currency = 'USD', today = '2025
 
   const h2 = 'm-0 text-lg font-semibold';
   return (
-    <Workspace current="Billing" background="muted" size="md" busy={loading && !loadFailed}>
+    <Workspace current="Billing" busy={loading && !loadFailed}>
         <Stack gap={0}>
           <OfflineBanner online={online} placement="inline" className="mb-6">This is the invoice as it was when the page loaded. Paying needs a connection.</OfflineBanner>
           <PageHeader breadcrumb={[{ label: 'Invoices', href: '#invoices' }, { label: inv.number }]} title={name} headingRef={heading} />
@@ -180,7 +177,6 @@ export function Invoice({ invoice: start = demo, currency = 'USD', today = '2025
               : loading ? <Card><Skeleton shape="text" lines={6} label="Loading invoice" /></Card> : <>
                 <Card as="section" aria-labelledby="standing" className="flex flex-col gap-4">
                   <div className="flex flex-wrap items-center gap-4">
-                    <IconTile icon={LOOK[where.state].icon} tone={LOOK[where.state].tone} size="lg" />
                     <div className="flex min-w-0 grow basis-60 flex-col gap-1">
                       <h2 id="standing" className="m-0 flex flex-wrap items-center gap-3 text-2xl font-semibold tabular-nums">
                         {money(sums.total)} {inv.paid ? 'paid' : 'to pay'}
@@ -190,7 +186,7 @@ export function Invoice({ invoice: start = demo, currency = 'USD', today = '2025
                     </div>
                     <div data-print="hide" className="flex flex-wrap items-center gap-4">
                       <Link href={inv.pdf} download className="inline-flex items-center gap-1"><Icon name="download" size="sm" />Download PDF<VisuallyHidden> of invoice {inv.number}</VisuallyHidden></Link>
-                      {onPay && !inv.paid ? <Button startIcon="credit_card" loading={busy} onClick={pay}>Pay {money(sums.total)}</Button> : null}
+                      {onPay && !inv.paid ? <Button loading={busy} onClick={pay}>Pay {money(sums.total)}</Button> : null}
                     </div>
                   </div>
                   {failed ? <Alert tone="danger">The payment didn’t go through. Nothing was taken; try again, or use another card.</Alert> : null}

@@ -1,8 +1,7 @@
 'use client';
 import * as React from 'react';
+import { Avatar } from '../../components/Avatar/Avatar';
 import { SkipLink } from '../../components/SkipLink/SkipLink';
-import { Alert } from '../../components/Alert/Alert';
-import { Badge } from '../../components/Badge/Badge';
 import { Card } from '../../components/Card/Card';
 import { Field } from '../../components/Field/Field';
 import { Select } from '../../components/Select/Select';
@@ -21,8 +20,6 @@ import { SiteHeader } from '../../blocks/SiteHeader/SiteHeader';
 import { Container } from '../../components/Container/Container';
 import { Button } from '../../components/Button/Button';
 import { ANA, CHEN, DEWI, EKO, KOFI, LENA, SARA, TOMAS } from './agendaPictures';
-import { Avatar } from '../../components/Avatar/Avatar';
-import { Icon } from '../../components/Icon/Icon';
 import { Stack } from '../../components/Stack/Stack';
 
 // The pages of this site. Yours go here.
@@ -114,36 +111,29 @@ export function Agenda({ sessions = demo, defaultSaved = [], onSavedChange, load
   };
 
   const list = (items: Session[], scope: string) => byStart(items).map((g) => (
-    <section key={`${items[0]?.day}-${g.start}`} aria-labelledby={`${scope}-slot-${g.sessions[0]!.id}`} className="flex flex-col gap-3">
-      <h3 id={`${scope}-slot-${g.sessions[0]!.id}`} className="m-0 text-base font-semibold text-fg-secondary"><time dateTime={`${g.sessions[0]!.day}T${g.start}`}>{time(g.sessions[0]!.day, g.start)}</time></h3>
+    <section key={`${items[0]?.day}-${g.start}`} aria-labelledby={`${scope}-slot-${g.sessions[0]!.id}`} className="grid gap-x-6 gap-y-2 border-t border-separator py-6 sm:grid-cols-4">
+      <h3 id={`${scope}-slot-${g.sessions[0]!.id}`} className="m-0 text-base font-medium text-fg-secondary"><time dateTime={`${g.sessions[0]!.day}T${g.start}`}>{time(g.sessions[0]!.day, g.start)}</time></h3>
+      <div className="flex min-w-0 flex-col gap-8 sm:col-span-3">
       {g.sessions.map((s) => {
         const on = saved.includes(s.id);
         return (
-          <Card key={s.id} padding="sm">
-            <article aria-labelledby={`${scope}-session-${s.id}`} className="flex flex-col gap-2">
-              <div className="flex flex-wrap items-start justify-between gap-3">
-                <div className="flex min-w-0 grow basis-60 items-start gap-4">
-                <span className="hidden shrink-0 gap-1 sm:flex">{s.speakers.split(', ').map((n) => <Avatar key={n} name={n} src={PHOTOS[n]} alt="" size="lg" />)}</span>
-                <div className="flex min-w-0 flex-col gap-1">
-                  <h4 id={`${scope}-session-${s.id}`} className="m-0 text-base font-semibold wrap-anywhere">{s.title}</h4>
-                  <p className="m-0 text-sm wrap-anywhere">{s.speakers}</p>
-                  <p className="m-0 flex flex-wrap items-center gap-2 text-sm text-fg-secondary">
-                    <span className="min-w-0 wrap-anywhere">{time(s.day, s.start)} to {time(s.day, s.end)} · {s.room}</span><Badge>{s.track}</Badge>
-                  </p>
-                </div>
-                </div>
-                <ToggleButton id={`${scope}-save-${s.id}`} size="sm" pressed={on} onPressedChange={(v) => toggle(s.id, v, scope)} aria-label={`Save: ${s.title}`}><Icon name={on ? 'bookmark' : 'bookmark_add'} size="sm" />Save</ToggleButton>
-              </div>
-              {clash[s.id]?.length ? <Alert tone="warning">Clashes with {clash[s.id]!.join(' and ')}.</Alert> : null}
-            </article>
-          </Card>
+          <article key={s.id} aria-labelledby={`${scope}-session-${s.id}`} className="flex items-start justify-between gap-4">
+            <div className="flex min-w-0 flex-col gap-1">
+              <h4 id={`${scope}-session-${s.id}`} className="m-0 text-lg font-semibold wrap-anywhere">{s.title}</h4>
+              <p className="m-0 flex flex-wrap items-center gap-x-4 gap-y-1">{s.speakers.split(', ').map((n) => <span key={n} className="flex min-w-0 items-center gap-2"><Avatar name={n} src={PHOTOS[n]} alt="" size="xs" /><span className="min-w-0 wrap-anywhere">{n}</span></span>)}</p>
+              <p className="m-0 text-sm text-fg-secondary wrap-anywhere">{s.room} · Until {time(s.day, s.end)} · {s.track}</p>
+              {clash[s.id]?.length ? <p className="m-0 pt-1 text-sm font-medium text-fg-warning">Clashes with {clash[s.id]!.join(' and ')}.</p> : null}
+            </div>
+            <ToggleButton className="shrink-0" id={`${scope}-save-${s.id}`} size="sm" pressed={on} onPressedChange={(v) => toggle(s.id, v, scope)} aria-label={`Save: ${s.title}`}>{on ? 'Saved' : 'Save'}</ToggleButton>
+          </article>
         );
       })}
+      </div>
     </section>
   ));
 
   return (
-    <div className="min-h-screen bg-bg-sunken text-fg">
+    <div className="min-h-screen bg-bg text-fg">
       <SkipLink />
       <SiteHeader product="Acme Design Days" links={LINKS} current="Agenda" search={false} person={null}>
         <Button href="#tickets" size="sm">Tickets</Button>

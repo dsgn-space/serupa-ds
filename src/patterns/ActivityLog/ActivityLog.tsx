@@ -107,7 +107,7 @@ export function ActivityLog({ events = demo, pageSize = 8, onExport, loading = f
   const count = loading ? 'Loading activity' : `${formatNumber(found.length, locale)} ${found.length === 1 ? 'event' : 'events'}`;
 
   return (
-    <Workspace current="Settings" background="muted">
+    <Workspace current="Settings">
         <Stack gap={6}>
           <OfflineBanner online={online} placement="inline">These are the events loaded before you went offline. New ones show when you’re back.</OfflineBanner>
           <PageHeader title="Activity log" description="What people did in this workspace, newest first. Kept for a year."
@@ -152,7 +152,7 @@ export function ActivityLog({ events = demo, pageSize = 8, onExport, loading = f
                         <span className="min-w-0"><span className="font-medium">{e.actor}</span> {e.action}</span>
                       </span>
                     </TableCell>
-                    <TableCell><Badge startIcon={kindOf(e.kind).icon}>{kindLabel(e.kind)}</Badge></TableCell>
+                    <TableCell><Badge>{kindLabel(e.kind)}</Badge></TableCell>
                     <TableCell className="text-fg-secondary"><FormattedDate value={e.time} timeStyle="short" /></TableCell>
                   </TableRow>
                 ))}</TableBody>

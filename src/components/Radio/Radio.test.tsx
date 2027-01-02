@@ -289,6 +289,18 @@ describe('Radio', () => {
     await expect.poll(() => css(b!).borderTopColor).toBe(color('var(--border-strong)'));   // an unchecked one still answers
   });
 
+  test('variant tile: no circle to see, the whole tile to press, and a thicker primary edge once checked', async () => {
+    await render(<RadioGroup aria-label="Pick" variant="tile" orientation="horizontal" defaultValue="s"><Radio value="s">S</Radio><Radio value="m">M</Radio></RadioGroup>);
+    const input = (name: string) => page.getByRole('radio', { name, exact: true }).element() as HTMLInputElement;
+    const tile = (name: string) => input(name).closest('label') as HTMLElement;
+    expect(getComputedStyle(input('M')).opacity).toBe('0');
+    expect(input('M').getBoundingClientRect().width).toBeGreaterThan(40);
+    expect(getComputedStyle(tile('S')).boxShadow).not.toBe('none');
+    expect(getComputedStyle(tile('M')).boxShadow).toBe('none');
+    await page.getByRole('radio', { name: 'M', exact: true }).click();
+    await expect.poll(() => getComputedStyle(tile('M')).boxShadow).not.toBe('none');
+  });
+
   test('variant card, disabled: a fainter edge, and a checked one a neutral fill in place of the tint', async () => {
     await render(<RadioGroup aria-label="Add-ons" variant="card" disabled defaultValue="a">
       <Radio value="a">Gift wrap</Radio>

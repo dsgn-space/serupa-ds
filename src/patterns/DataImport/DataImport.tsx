@@ -2,7 +2,6 @@
 import * as React from 'react';
 import { Heading } from '../../components/Heading/Heading';
 import { Button } from '../../components/Button/Button';
-import { Card } from '../../components/Card/Card';
 import { Link } from '../../components/Link/Link';
 import { Field } from '../../components/Field/Field';
 import { Select } from '../../components/Select/Select';
@@ -221,7 +220,7 @@ export function DataImport({ start = 'upload', file: given, existing = DEMO_EXIS
           <OfflineBanner online={online} placement="inline">Your file and columns stay here. Importing needs a connection.</OfflineBanner>
           <PageHeader title="Import customers" />
           <Stepper current={ORDER.indexOf(step) + (step === 'done' ? 1 : 0)} steps={STEPS} size="sm" />
-          <Card className="flex flex-col gap-4" style={{ viewTransitionName: 'data-import-step', viewTransitionClass: 'step' }}>
+          <div className="flex flex-col gap-4" style={{ viewTransitionName: 'data-import-step', viewTransitionClass: 'step' }}>
             {step === 'upload' ? (
               <>
                 {h2('Choose a file')}
@@ -313,7 +312,7 @@ export function DataImport({ start = 'upload', file: given, existing = DEMO_EXIS
                 </div>
               </>
             )}
-          </Card>
+          </div>
         </Stack>
     </Workspace>
   );

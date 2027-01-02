@@ -61,6 +61,7 @@ Drawn from the `WithDescription` story.
 - For a set whose answer is a list of values, use `CheckboxGroup`. It holds the list, gives every box one `name`, and passes `size`, `variant`, `invalid`, `disabled`, `readOnly` and `required` down.
 - Put a `selectAll` box first when people often want all or none. It needs no `value`.
 - `variant="card"` makes each box a bordered card, pressed as a whole: for a few choices that each need a sentence or a price (add-ons, features, interests during onboarding). The boxes stay native, so Space, the form value and `selectAll` work as in a plain group. Keep cards to a handful; a long list scans faster as plain boxes.
+- `variant="tile"` is a small centered card with no box, for short answers people know at a glance: a topic, a day, a filter. In a horizontal group each tile is as wide as its words; give the group a grid (`className="grid grid-cols-5"`) for tiles of one width. The checkboxes stay native.
 
 ```tsx
 <Field label="Add-ons" group>
@@ -85,6 +86,7 @@ Drawn from the `WithDescription` story.
 | Read-only | Looks as it is, with a default cursor and no hover change |
 | Disabled | Neutral colors at full opacity: a `border` box, filled `fill-secondary` with a `fg-tertiary` tick when checked, and a `fg-tertiary` label; `not-allowed` cursor; also when a parent fieldset (`Field group disabled`) is disabled |
 | Card | A `bg-raised` card with a 1px `border` edge and 16px padding, the label in `font-medium`; `border-strong` under the pointer; checked, an `accent-subtle` fill and a `fg-accent` border (the tick shows it too); disabled, a `border-subtle` border, or a `fill-secondary` fill with a `border` edge when checked; the focus ring goes around the whole card; invalid, a `danger` border while unchecked; in forced colors, a checked card's border is Highlight |
+| Tile | A card with its contents centered, 10px above and below and 16px at the sides, and no box; checked, the edge is 2px as well as `fg-accent`, so the choice isn't color alone |
 
 ### Do and don't
 
@@ -124,7 +126,7 @@ Drawn from the `WithDescription` story.
 | `description` | node | | A muted second line under the label, linked with `aria-describedby` (and kept out of the name) |
 | `indeterminate` | boolean | `false` | A dash, announced as "mixed". Set it from your state: a click clears it natively, and the next render puts it back if the prop is still true |
 | `invalid` | boolean | `false` | A danger border (while unchecked) and focus ring, and `aria-invalid` |
-| `variant` | `'plain'` \| `'card'` | the group's, or `'plain'` | `'card'`: the box, label and description in a bordered card pressed as a whole |
+| `variant` | `'plain'` \| `'card'` \| `'tile'` | the group's, or `'plain'` | `'card'`: the box, label and description in a bordered card pressed as a whole |
 | `readOnly` | boolean | `false` | Focusable and read out (`aria-readonly`), but clicks and Space don't change it; a checked box is still submitted |
 | `selectAll` | boolean | `false` | In a `CheckboxGroup`: checks or clears every other box; checked when all are, indeterminate when some are |
 
@@ -144,7 +146,7 @@ Everything else (`checked`, `defaultChecked`, `onChange`, `name`, `value`, `disa
 | `name` | `string` | generated | Every box's name, so each checked one is submitted with its value |
 | `orientation` | `'vertical'` \| `'horizontal'` | `'vertical'` | Stacked, or a wrapping row |
 | `size` | `'sm'` \| `'md'` \| `'lg'` | | The boxes' size, unless a Checkbox sets its own |
-| `variant` | `'plain'` \| `'card'` | `'plain'` | Every box's look, unless one sets its own. Cards fill the column, or share a wrapping row (each at least 192px) with `orientation="horizontal"`, 12px apart |
+| `variant` | `'plain'` \| `'card'` \| `'tile'` | `'plain'` | Every box's look, unless one sets its own. Cards fill the column, or share a wrapping row (each at least 192px) with `orientation="horizontal"`, 12px apart |
 | `invalid` | boolean | `false` | A danger border on every unchecked box, and `aria-invalid` on each box. Field's `error` sets it |
 | `disabled` | boolean | `false` | Disables every box |
 | `required` | boolean | `false` | At least one box must be checked |
@@ -202,6 +204,7 @@ Each is an optional override: set it on the page, a container or one checkbox. T
 | `--checkbox-icon-size-md` | `spacing-3.5` | Check size, md (14px). |
 | `--checkbox-icon-size-lg` | `spacing-4` | Check size, lg (16px). |
 | `--checkbox-card-min-width` | `spacing-48` | The narrowest a card gets in a horizontal group before the row wraps (192px). |
+| `--checkbox-tile-min-width` | `spacing-12` | The narrowest a tile gets in a horizontal group (48px). |
 
 **Spacing**
 
@@ -213,6 +216,9 @@ Each is an optional override: set it on the page, a container or one checkbox. T
 | `--checkbox-card-padding` | `spacing-4` | Space inside a card (16px). |
 | `--checkbox-card-gap` | `spacing-3` | Space between a card's box and its text (12px). |
 | `--checkbox-card-group-gap` | `spacing-3` | Space between cards in a group (12px). |
+| `--checkbox-tile-group-gap` | `spacing-2` | Space between tiles in a group (8px). |
+| `--checkbox-tile-padding-block` | `spacing-2.5` | Space above and below a tile’s contents (10px). |
+| `--checkbox-tile-padding-inline` | `spacing-4` | Space at a tile’s sides (16px). |
 
 **Type**
 

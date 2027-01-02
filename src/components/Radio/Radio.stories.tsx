@@ -7,7 +7,7 @@ const meta = {
   component: RadioGroup,
   subcomponents: { Radio },
   args: { 'aria-label': 'Plan', defaultValue: 'pro', orientation: 'vertical', size: 'md' },
-  argTypes: { variant: { control: 'inline-radio', options: ['plain', 'card'] }, orientation: { control: 'inline-radio', options: ['vertical', 'horizontal'] }, size: { control: 'inline-radio', options: ['sm', 'md', 'lg'] } },
+  argTypes: { variant: { control: 'inline-radio', options: ['plain', 'card', 'tile'] }, orientation: { control: 'inline-radio', options: ['vertical', 'horizontal'] }, size: { control: 'inline-radio', options: ['sm', 'md', 'lg'] } },
   render: (args) => <RadioGroup {...args}>
     <Radio value="free">Free</Radio>
     <Radio value="pro" description="Everything in Free, plus unlimited projects">Pro</Radio>
@@ -38,6 +38,14 @@ export const Cards: Story = {
     <Radio value="pickup" description="Collect from the Bandung store today" disabled>Pick up</Radio>
   </RadioGroup>,
 };
+/** Small centered cards with no circle, for answers people know at a glance. */
+export const Tiles: Story = {
+  args: { 'aria-label': 'Size', variant: 'tile', orientation: 'horizontal', defaultValue: 'm' },
+  render: (args) => <RadioGroup {...args}>
+    {['XS', 'S', 'M', 'L', 'XL'].map((v) => <Radio key={v} value={v.toLowerCase()} disabled={v === 'XL'}>{v}</Radio>)}
+  </RadioGroup>,
+};
+
 /** The error turns every card's edge red. */
 export const CardsInvalid: Story = { args: { variant: 'card', invalid: true, defaultValue: undefined } };
 /** Short choices in a row. They wrap when there's no room. */

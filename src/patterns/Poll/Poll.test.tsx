@@ -9,8 +9,8 @@ const alertText = () => [...document.querySelectorAll('[role="alert"]')].map((e)
 const opts = [{ id: 'a', label: 'A' }, { id: 'b', label: 'B' }, { id: 'c', label: 'C' }];
 const meters = () => [...document.querySelectorAll('[role="meter"]')].map((m) => m.getAttribute('aria-valuetext'));
 
-// Poll: the answers a group named by the question, results as a list of meters whose values are in words, yours
-// marked, a summary when nothing's chosen, the results' heading taking focus, and changing a vote.
+// Poll: the answers a group named by the question, results as a list of meters whose values are in words, your
+// answer named, a summary when nothing's chosen, the results' heading taking focus, and changing a vote.
 describe('Patterns/Poll', () => {
   test('shares add up to 100, and a change moves a vote', () => {
     expect(pollResults(opts, { a: 1, b: 1, c: 1 }).rows.map((r) => r.percent)).toEqual([34, 33, 33]);
@@ -41,7 +41,7 @@ describe('Patterns/Poll', () => {
     expect(onVote).not.toHaveBeenCalled();
   });
 
-  test('a vote that fails keeps the answer; sent, the results take focus with yours marked, and it can be changed', async () => {
+  test('a vote that fails keeps the answer; sent, the results take focus with your answer named, and it can be changed', async () => {
     const onVote = vi.fn().mockRejectedValueOnce(new Error('offline')).mockImplementation((id: string, prev?: string) => recount({ beach: 9, boat: 14, garden: 5, escape: 2 }, id, prev));
     const screen = await render(<Poll onVote={onVote} />);
     await screen.getByRole('radio', { name: 'A boat trip on the river' }).click();
@@ -54,7 +54,6 @@ describe('Patterns/Poll', () => {
     expect(document.body.textContent).toMatch(/You voted for “A boat trip on the river”/);
     expect(meters()).toHaveLength(4);
     expect(meters()[1]).toMatch(/^(15|١٥) votes, /);
-    expect(screen.getByText('Your vote').element().closest('li')?.textContent).toContain('A boat trip on the river');
     await screen.getByRole('button', { name: 'Change your vote' }).click();
     expect((screen.getByRole('radio', { name: 'A boat trip on the river' }).element() as HTMLInputElement).checked).toBe(true);
     await screen.getByRole('radio', { name: 'A day at the beach' }).click();

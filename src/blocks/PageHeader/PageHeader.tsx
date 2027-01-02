@@ -69,8 +69,7 @@ const button = (a: PageHeaderAction, variant: 'primary' | 'secondary', i = 0) =>
 /** The top of a page: where it is, what it's called, what it's for, and what you can do there. */
 export function PageHeader({ breadcrumb, title, description, primary, secondary = [], sections, sectionsLabel = 'Sections', moreLabel = 'More actions', headingRef }: PageHeaderProps) {
   return (
-    // With sections, the tab row's own line is the header's bottom edge, so the two don't draw one line twice.
-    <div className={sections?.length ? 'flex flex-col gap-4' : 'flex flex-col gap-4 border-b border-separator pb-4'}>
+    <div className={sections?.length ? 'flex flex-col gap-4' : 'flex flex-col gap-4 pb-2'}>
       {breadcrumb?.length ? (
         <Breadcrumb>
           {breadcrumb.map((b, i) => <BreadcrumbItem key={i} href={i < breadcrumb.length - 1 ? b.href : undefined}>{b.label}</BreadcrumbItem>)}

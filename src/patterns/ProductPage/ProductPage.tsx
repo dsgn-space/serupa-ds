@@ -25,7 +25,6 @@ import { EmptyLoadFailed } from '../../blocks/EmptyStates/EmptyStates';
 import { OfflineBanner } from '../../components/OfflineBanner/OfflineBanner';
 import { SiteHeader } from '../../blocks/SiteHeader/SiteHeader';
 import { Container } from '../../components/Container/Container';
-import { Icon } from '../../components/Icon/Icon';
 import { Avatar } from '../../components/Avatar/Avatar';
 import { Stack } from '../../components/Stack/Stack';
 import { ANA, CHEN, LINEN, LINEN_BACK, LINEN_NAVY } from './productPagePictures';
@@ -98,8 +97,8 @@ export interface ProductInfo {
   details: readonly { term: string; value: string }[];
   /** Delivery and returns, in a sentence or two. */
   delivery: string;
-  /** A few short reasons to buy, each with an icon: delivery, returns, care. Left out, none show. */
-  perks?: { icon: string; label: string }[] | undefined;
+  /** A few short reasons to buy: delivery, returns, care. Left out, none show. */
+  perks?: string[] | undefined;
   reviews: readonly ProductReview[];
 }
 /** What goes in the bag: the choice made for each option, by the option's id, and how many. */
@@ -147,7 +146,7 @@ const demo: ProductInfo = {
     { term: 'Care', value: 'Machine wash at 30 °C, dry on a line' },
     { term: 'Made in', value: 'Bandung, Indonesia' },
   ],
-  perks: [{ icon: 'local_shipping', label: 'Free delivery, 3 to 5 working days' }, { icon: 'undo', label: 'Free returns for 30 days' }, { icon: 'eco', label: 'Washed linen, made in Bandung' }],
+  perks: ['Free delivery, 3 to 5 working days', 'Free returns for 30 days', 'Washed linen, made in Bandung'],
   delivery: 'Free delivery in 3 to 5 working days. Send it back within 30 days, unworn, and the return is free.',
   reviews: [
     { id: 'r1', author: 'Ana Lima', photo: ANA, rating: 5, date: '2025-02-18', title: 'Soft from the first wear', body: 'Lighter than I expected and it doesn’t cling. The M fits like my other shirts.' },
@@ -155,8 +154,6 @@ const demo: ProductInfo = {
   ],
 };
 
-// Options this short sit side by side on a phone too, each at least this wide.
-const CHIPS = { '--radio-card-min-width': 'var(--spacing-20)', '--radio-card-padding': 'var(--spacing-3)' } as React.CSSProperties;
 
 /** The saving on a sale price as a whole percentage, or null when it isn't a sale: saving(39, 52) is 25. */
 export const saving = (price: number, was?: number): number | null => (was != null && was > price ? Math.round((1 - price / was) * 100) : null);
@@ -255,7 +252,7 @@ export function ProductPage({ product = demo, currency = 'USD', cartCount = 0, o
           </ul>
         ) : null}
         {product.pictures.length ? <>
-          <Button variant="outline" size="sm" startIcon="zoom_in" onClick={() => setViewing(true)}>View full size</Button>
+          <Button variant="ghost" size="sm" onClick={() => setViewing(true)}>View full size</Button>
           <Lightbox items={product.pictures} open={viewing} onOpenChange={setViewing} index={picture} onIndexChange={setPicture} />
         </> : null}
       </div>
@@ -282,7 +279,7 @@ export function ProductPage({ product = demo, currency = 'USD', cartCount = 0, o
           <form onSubmit={add} noValidate className="flex flex-col gap-5">
             {product.options.map((o) => (
               <Field key={o.id} group label={o.label} required error={missing.includes(o.id) ? `Choose a ${o.label.toLowerCase()}.` : undefined}>
-                <RadioGroup name={`option-${o.id}`} variant="card" size="sm" orientation="horizontal" style={CHIPS} value={picked[o.id] ?? null} onValueChange={(v) => pick(o.id, String(v))}>
+                <RadioGroup name={`option-${o.id}`} variant="tile" orientation="horizontal" value={picked[o.id] ?? null} onValueChange={(v) => pick(o.id, String(v))}>
                   {o.choices.map((c) => <Radio key={c.value} value={c.value} disabled={!!c.soldOut} description={c.soldOut ? 'Sold out' : undefined}>
                     {c.swatch ? <span aria-hidden="true" className="inline-block size-4 me-2 align-text-bottom rounded-full border border-border" style={{ backgroundColor: c.swatch }} /> : null}{c.label}
                   </Radio>)}
@@ -293,19 +290,19 @@ export function ProductPage({ product = demo, currency = 'USD', cartCount = 0, o
               <NumberInput name="quantity" value={quantity} onValueChange={setQuantity} min={1} max={max} steppers="split" />
             </Field>
             {failed ? <Alert tone="danger">Couldn’t add it to your bag. Try again.</Alert> : null}
-            <Button type="submit" size="lg" startIcon="shopping_bag" loading={busy} className="w-full">Add to bag</Button>
+            <Button type="submit" size="lg" loading={busy} className="w-full">Add to bag</Button>
           </form>
         )}
         {product.perks?.length ? (
-          <ul role="list" className="m-0 flex list-none flex-col gap-3 border-t border-separator p-0 pt-5">
-            {product.perks.map((p) => <li key={p.label} className="flex items-center gap-3 text-sm"><Icon name={p.icon} className="shrink-0 text-fg-secondary" />{p.label}</li>)}
+          <ul role="list" className="m-0 flex list-none flex-col gap-2 border-t border-separator p-0 pt-5 text-sm text-fg-secondary">
+            {product.perks.map((p) => <li key={p}>{p}</li>)}
           </ul>
         ) : null}
       </div>
     </div>
 
     <section aria-labelledby={aboutId} className="flex flex-col gap-4">
-      <h2 id={aboutId} className="m-0 text-lg font-semibold">About this product</h2>
+      <h2 id={aboutId} className="m-0 text-xl font-semibold">About this product</h2>
       <Accordion selectionMode="multiple" defaultValue={['details']} headingLevel={3}>
         <AccordionItem value="details" title="Details">
           <DescriptionList layout="inline">
@@ -317,11 +314,11 @@ export function ProductPage({ product = demo, currency = 'USD', cartCount = 0, o
     </section>
 
     <section aria-labelledby={reviewsId} className="flex flex-col gap-4">
-      <h2 id={reviewsId} tabIndex={-1} className="m-0 text-lg font-semibold outline-none">Reviews</h2>
+      <h2 id={reviewsId} tabIndex={-1} className="m-0 text-xl font-semibold outline-none">Reviews</h2>
       {product.reviews.length ? (
-        <ul className="m-0 grid list-none gap-4 p-0 md:grid-cols-2" role="list">
+        <ul className="m-0 grid list-none gap-x-16 gap-y-10 p-0 md:grid-cols-2" role="list">
           {product.reviews.map((r) => (
-            <li key={r.id} className="flex flex-col gap-2 rounded-lg border border-separator p-5">
+            <li key={r.id} className="flex flex-col gap-2">
               <Rating readOnly value={r.rating} size="sm" aria-label="Rating" />
               <h3 className="m-0 text-base font-semibold">{r.title}</h3>
               <p className="m-0">{r.body}</p>

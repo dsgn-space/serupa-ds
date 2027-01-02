@@ -50,9 +50,11 @@ export interface WorkspaceProps {
   nav?: readonly WorkspaceGroup[] | undefined;
   /** The label of the page people are on, or of the one it sits under. */
   current?: string | undefined;
+  /** Beside the product's name, on a phone too: a bell, a search button. */
+  actions?: React.ReactNode;
   /** Who is signed in, at the bottom. null for nobody. Default: a demo person. */
   person?: WorkspacePerson | null | undefined;
-  /** The widest the page's content gets, as Container's. Default: "lg". */
+  /** The widest the page's content gets, as Container's. Default: "xl". */
   size?: ContainerSize | undefined;
   /** "plain" (default) for a page people read or fill in, "muted" for one built from Cards. */
   background?: 'muted' | 'plain' | undefined;
@@ -82,7 +84,7 @@ const NAV: WorkspaceGroup[] = [
 const PERSON: WorkspacePerson = { name: 'Ana Lima', detail: 'Acme Design', src: ANA };
 
 /** The frame of a signed-in app: its places down the side, or in a menu on a phone, and the page in main. */
-export function Workspace({ product = PRODUCT, mark, nav = NAV, current, person = PERSON, size = 'lg', background = 'plain', busy = false, children }: WorkspaceProps) {
+export function Workspace({ product = PRODUCT, mark, nav = NAV, current, actions, person = PERSON, size = 'xl', background = 'plain', busy = false, children }: WorkspaceProps) {
   const [open, setOpen] = React.useState(false);
   const places = nav.map((g, i) => (
     <SidebarSection key={g.title ?? i} title={g.title}>
@@ -104,7 +106,10 @@ export function Workspace({ product = PRODUCT, mark, nav = NAV, current, person 
       header={(<>
         <header className="flex items-center justify-between gap-3 border-b border-separator bg-bg-raised px-4 py-2 lg:hidden">
           <p className="m-0 flex min-w-0 text-base font-semibold">{brand}</p>
-          <IconButton icon="menu" label="Menu" variant="ghost" aria-haspopup="dialog" aria-expanded={open} onClick={() => setOpen(true)} />
+          <div className="flex items-center gap-1">
+            {actions}
+            <IconButton icon="menu" label="Menu" variant="ghost" aria-haspopup="dialog" aria-expanded={open} onClick={() => setOpen(true)} />
+          </div>
         </header>
         <Drawer open={open} onOpenChange={setOpen} placement="start" size="sm" title={product} footer={who}>
           <Sidebar aria-label={product} className="w-full border-0">{places}</Sidebar>
@@ -112,7 +117,12 @@ export function Workspace({ product = PRODUCT, mark, nav = NAV, current, person 
       </>)}
       sidebar={(
         <Sidebar aria-label={product} className="sticky top-0 h-dvh" footer={who}
-          header={<p className="m-0 flex min-w-0 px-2 py-1 text-base font-semibold">{brand}</p>}>{places}</Sidebar>
+          header={(
+            <div className="flex items-center justify-between gap-2">
+              <p className="m-0 flex min-w-0 px-2 py-1 text-base font-semibold">{brand}</p>
+              {actions}
+            </div>
+          )}>{places}</Sidebar>
       )}>
       <Container size={size} className="py-6 lg:py-8" aria-busy={busy || undefined}>{children}</Container>
     </AppShell>

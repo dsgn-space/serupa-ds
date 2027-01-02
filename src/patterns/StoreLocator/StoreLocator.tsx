@@ -19,7 +19,6 @@ import { PageHeader } from '../../blocks/PageHeader/PageHeader';
 import { OfflineBanner } from '../../components/OfflineBanner/OfflineBanner';
 import { SiteHeader } from '../../blocks/SiteHeader/SiteHeader';
 import { Container } from '../../components/Container/Container';
-import { Icon } from '../../components/Icon/Icon';
 import { Stack } from '../../components/Stack/Stack';
 
 /* Store locator: find a shop by town or postcode, or by where you are, with each one's distance, whether it's open
@@ -158,7 +157,7 @@ export function StoreLocator({ stores = demo, now, locate = fromBrowser, loading
   };
 
   return (
-    <div className="min-h-screen bg-bg-sunken text-fg">
+    <div className="min-h-screen bg-bg text-fg">
       <SkipLink />
       <SiteHeader bag={2} />
       <Container as="main" size="lg" className="py-8 outline-none" id="main" aria-busy={loading && !loadFailed ? true : undefined}>
@@ -173,7 +172,7 @@ export function StoreLocator({ stores = demo, now, locate = fromBrowser, loading
                 <Field label="Town or postcode" className="min-w-0 flex-1">
                   <SearchInput value={q} onChange={(e) => setQ(e.target.value)} onClear={() => setQ('')} />
                 </Field>
-                <Button variant="secondary" startIcon="my_location" loading={locating} onClick={findMe}>Use my location</Button>
+                <Button variant="secondary" loading={locating} onClick={findMe}>Use my location</Button>
               </div>
               {noLocation ? <Alert tone="warning">Couldn’t get your location. Your browser may have been asked not to share it; search by town or postcode instead.</Alert> : null}
               <Switch checked={openOnly} onCheckedChange={setOpenOnly}>Open now only</Switch>
@@ -182,21 +181,21 @@ export function StoreLocator({ stores = demo, now, locate = fromBrowser, loading
               {`${formatNumber(shown.length, locale)} ${shown.length === 1 ? 'shop' : 'shops'}`}{here && shown.length ? ', nearest first' : ''}
             </p>
             {shown.length ? (
-              <div className="grid items-start gap-6 lg:grid-cols-2">
-              <ol role="list" className="m-0 flex list-none flex-col gap-4 p-0">
+              <div className="grid items-start gap-x-12 gap-y-6 lg:grid-cols-2">
+              <ol role="list" className="m-0 flex list-none flex-col divide-y divide-separator border-t border-separator p-0">
                 {shown.map((s, i) => {
                   const st = at ? openState(s, at) : null;
                   return (
-                    <Card as="li" key={s.id} aria-labelledby={`store-${s.id}`} className="flex flex-col gap-3">
+                    <li key={s.id} aria-labelledby={`store-${s.id}`} className="flex flex-col gap-3 py-6">
                       <div className="flex flex-wrap items-center gap-3">
                         <span className="flex size-8 shrink-0 items-center justify-center rounded-full bg-accent text-sm font-semibold text-fg-on-accent" aria-hidden="true">{formatNumber(i + 1, locale)}</span>
                         <h2 id={`store-${s.id}`} className="m-0 min-w-0 grow text-lg font-semibold">{s.name}</h2>
                         {here ? <span className="text-fg-secondary">{km(s)} km away</span> : null}
                       </div>
-                      <p className="m-0 flex items-start gap-2"><Icon name="location_on" size="sm" className="mt-1 shrink-0 text-fg-secondary" />{s.address}</p>
+                      <p className="m-0">{s.address}</p>
                       {st ? (
                         <p className="m-0 flex flex-wrap items-center gap-2">
-                          <Badge tone={st.open ? 'success' : 'neutral'} startIcon={st.open ? 'check' : 'schedule'}>{st.open ? 'Open now' : 'Closed now'}</Badge>
+                          <Badge tone={st.open ? 'success' : 'neutral'}>{st.open ? 'Open now' : 'Closed now'}</Badge>
                           <span className="text-fg-secondary">{st.words}</span>
                         </p>
                       ) : null}
@@ -213,10 +212,10 @@ export function StoreLocator({ stores = demo, now, locate = fromBrowser, loading
                         </AccordionItem>
                       </Accordion>
                       <div className="flex flex-wrap gap-2">
-                        <Button size="sm" variant="secondary" startIcon="directions" href={`https://www.openstreetmap.org/directions?to=${s.lat}%2C${s.lng}`} aria-label={`Directions: ${s.name}`}>Directions</Button>
-                        <Button size="sm" variant="outline" startIcon="call" href={`tel:${s.phone.replace(/\s/g, '')}`} aria-label={`Call ${s.phone}: ${s.name}`}>Call {s.phone}</Button>
+                        <Button size="sm" variant="outline" href={`https://www.openstreetmap.org/directions?to=${s.lat}%2C${s.lng}`} aria-label={`Directions: ${s.name}`}>Directions</Button>
+                        <Button size="sm" variant="outline" href={`tel:${s.phone.replace(/\s/g, '')}`} aria-label={`Call ${s.phone}: ${s.name}`}>Call {s.phone}</Button>
                       </div>
-                    </Card>
+                    </li>
                   );
                 })}
               </ol>

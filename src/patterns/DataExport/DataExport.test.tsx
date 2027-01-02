@@ -28,9 +28,9 @@ describe('Patterns/Download your data', () => {
     expect([document.querySelectorAll('main').length, document.querySelector('h1')?.textContent]).toEqual([1, 'Download your data']);
     expect(screen.getByRole('group', { name: /What should it include/ }).elements()).toHaveLength(1);
     await expect.element(screen.getByRole('checkbox', { name: 'Everything' })).toBeChecked();
-    expect(sizeText()).toMatch(/about 1[.,]4\s?\S+\.$/);
+    expect(sizeText()).toMatch(/about 1[.,]4\s?\S+$/);
     await screen.getByRole('checkbox', { name: 'Files' }).click();
-    await expect.poll(sizeText).toMatch(/about 105\s?\S+\.$/);
+    await expect.poll(sizeText).toMatch(/about 105\s?\S+$/);
     expect(screen.getByRole('checkbox', { name: 'Everything' }).element()).toHaveProperty('indeterminate', true);
     await expect.element(screen.getByRole('radio', { name: 'CSV' })).toHaveAccessibleDescription(/spreadsheet/);
   });

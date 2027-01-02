@@ -1,6 +1,5 @@
 'use client';
 import * as React from 'react';
-import { SkipLink } from '../../components/SkipLink/SkipLink';
 import { Heading } from '../../components/Heading/Heading';
 import { Card } from '../../components/Card/Card';
 import { Button } from '../../components/Button/Button';
@@ -12,11 +11,10 @@ import { EmptyState } from '../../components/EmptyState/EmptyState';
 import { formatNumber } from '../../components/FormattedNumber/formatNumber';
 import { useLocale } from '../../internal/provider';
 import { announce } from '../../internal/announce';
-import { AppHeader } from '../../blocks/AppHeader/AppHeader';
+import { Workspace } from '../../blocks/Workspace/Workspace';
 import { PageHeader } from '../../blocks/PageHeader/PageHeader';
 import { EmptyLoadFailed } from '../../blocks/EmptyStates/EmptyStates';
 import { OfflineBanner } from '../../components/OfflineBanner/OfflineBanner';
-import { Container } from '../../components/Container/Container';
 import { Stack } from '../../components/Stack/Stack';
 import { Tour, type TourStep } from '../../components/Tour/Tour';
 
@@ -112,7 +110,7 @@ const TOUR: TourStep[] = [
   { title: 'That’s the tour', content: 'Take it again any time from Take a quick tour at the top of this page.' },
 ];
 
-export function Onboarding({ name = 'Ada', steps = demoSteps, initial, saveKey, onChange, dashboardHref = '#dashboard', loading = false, loadFailed = false, onRetry, online }: OnboardingProps) {
+export function Onboarding({ name = 'Ana', steps = demoSteps, initial, saveKey, onChange, dashboardHref = '#dashboard', loading = false, loadFailed = false, onRetry, online }: OnboardingProps) {
   const locale = useLocale();
   const start = (stored = true): OnboardingState => {
     const saved = (stored ? load(saveKey) : null) ?? initial ?? {};
@@ -156,10 +154,7 @@ export function Onboarding({ name = 'Ada', steps = demoSteps, initial, saveKey, 
   const setHidden = (hidden: boolean) => { moved.current = true; update({ ...state, hidden }); };
 
   return (
-    <div className="min-h-screen bg-bg text-fg">
-      <SkipLink />
-      <AppHeader />
-      <Container as="main" size="md" className="py-8 outline-none" id="main" aria-busy={loading && !loadFailed ? true : undefined}>
+    <Workspace current="Dashboard" busy={loading && !loadFailed}>
         <Stack gap={6}>
           <OfflineBanner online={online} placement="inline">Your progress is kept on this device. Some steps need a connection.</OfflineBanner>
           <PageHeader title={`Welcome to Acme, ${name}`} description="A few steps, in any order. We keep your place."
@@ -226,7 +221,6 @@ export function Onboarding({ name = 'Ada', steps = demoSteps, initial, saveKey, 
             </Card>
           </section>
         </Stack>
-      </Container>
-    </div>
+    </Workspace>
   );
 }

@@ -21,7 +21,6 @@ import { EmptyState } from '../../components/EmptyState/EmptyState';
 import { SiteHeader } from '../../blocks/SiteHeader/SiteHeader';
 import { Container } from '../../components/Container/Container';
 import { SARI } from './appointmentPictures';
-import { Icon } from '../../components/Icon/Icon';
 import { IconTile } from '../../components/IconTile/IconTile';
 import { Avatar } from '../../components/Avatar/Avatar';
 import { Stack } from '../../components/Stack/Stack';
@@ -146,9 +145,6 @@ export function detailProblems(d: Pick<AppointmentRequest, 'name' | 'email'>): P
   return out;
 }
 
-// A fact's name with its icon.
-const fact = (icon: string, term: string) => <span className="flex items-center gap-2"><Icon name={icon} size="sm" />{term}</span>;
-
 /** The booking page: a skip link, a header, then main with the service's h1, the day and time, your details and Book. */
 export function Appointment({ service = demoService, slots = demoSlots, today = '2025-03-03', onBook, loading = false, loadFailed = false, onRetry, online }: AppointmentProps) {
   const locale = useLocale(undefined);
@@ -233,57 +229,65 @@ export function Appointment({ service = demoService, slots = demoSlots, today = 
                   <Button variant="outline" onClick={() => { again.current = true; setBooked(null); setPicked(null); setTime(null); }}>Book another time</Button>
                 </section>
               ) : (
-                <form onSubmit={book} noValidate className="grid items-start gap-6 md:grid-cols-3">
-                  <div className="flex flex-col gap-8 md:col-span-2">
-                    <p className="m-0 text-fg-secondary">Fields marked * are required.</p>
-                    <section aria-labelledby="day" className="flex flex-col gap-4">
-                      <h2 id="day" ref={dayHeading} tabIndex={-1} className={`${h2} outline-none`}>Day</h2>
-                      <p className="m-0 text-sm text-fg-secondary">Days with no free times are struck through.</p>
-                      <Calendar ref={calendar} className="self-start" aria-labelledby="day" value={picked} onValueChange={pickDay} min={today}
-                        defaultMonth={day(first ?? today)} isDateDisabled={closed} />
-                      {picked ? <p id="free-times" className="m-0">{freeWords(freeCount, picked)}</p> : null}
-                    </section>
-                    {picked ? (
-                      <Field label={`Times on ${dayName(picked)}`} group required>
-                        <RadioGroup ref={times} name="appointment-time" value={time} orientation="horizontal" variant="card"
-                          onValueChange={(v: string) => { setTime(v); setPickProblem(null); setFailed(false); }}>
-                          {daySlots.map((s) => (
-                            <Radio key={s.time} value={s.time} disabled={!s.free} aria-label={s.free ? undefined : `${timeWords(s.time, locale)}, taken`}>
-                              {s.free ? timeWords(s.time, locale) : <span className="line-through">{timeWords(s.time, locale)}</span>}
-                            </Radio>
-                          ))}
-                        </RadioGroup>
-                      </Field>
-                    ) : null}
+                <form onSubmit={book} noValidate className="grid items-start gap-8 lg:grid-cols-3">
+                  <div className="flex flex-col gap-10 lg:col-span-2">
+                    <div className="flex flex-col gap-px overflow-hidden rounded-lg border border-separator bg-separator sm:flex-row">
+                      <section aria-labelledby="day" className="flex flex-col gap-3 bg-bg p-5">
+                        <h2 id="day" ref={dayHeading} tabIndex={-1} className={`${h2} outline-none`}>Day</h2>
+                        <Calendar ref={calendar} style={{ '--calendar-day-size': 'var(--spacing-10)' } as React.CSSProperties} className="mx-auto" aria-labelledby="day" aria-describedby="day-hint" value={picked} onValueChange={pickDay} min={today}
+                          defaultMonth={day(first ?? today)} isDateDisabled={closed} />
+                        <p id="day-hint" className="m-0 text-sm text-fg-secondary">Days with no free times are struck through.</p>
+                      </section>
+                      <div className="flex min-w-0 flex-1 flex-col gap-4 bg-bg p-5">
+                        {picked ? (<>
+                          <Field label={`Times on ${dayName(picked)}`} group required>
+                            <RadioGroup ref={times} name="appointment-time" value={time} variant="tile" className="grid grid-cols-2"
+                              onValueChange={(v: string) => { setTime(v); setPickProblem(null); setFailed(false); }}>
+                              {daySlots.map((s) => (
+                                <Radio key={s.time} value={s.time} disabled={!s.free} aria-label={s.free ? undefined : `${timeWords(s.time, locale)}, taken`}>
+                                  {s.free ? timeWords(s.time, locale) : <span className="line-through">{timeWords(s.time, locale)}</span>}
+                                </Radio>
+                              ))}
+                            </RadioGroup>
+                          </Field>
+                          <p id="free-times" className="m-0 text-sm text-fg-secondary">{freeWords(freeCount, picked)}</p>
+                        </>) : first ? (
+                          <div className="my-auto flex flex-col items-center gap-3 text-center">
+                            <p className="m-0 text-fg-secondary">Choose a day to see its free times.</p>
+                            <Button variant="secondary" size="sm" onClick={() => pickDay(day(first), { iso: first })}>First free: {dayName(first)}</Button>
+                          </div>
+                        ) : null}
+                      </div>
+                    </div>
                     {pickProblem ? <Alert tone="danger">{pickProblem}</Alert> : null}
                     <section aria-labelledby="you" className="flex flex-col gap-4">
                       <h2 id="you" className={h2}>Your details</h2>
+                      <div className="grid gap-4 sm:grid-cols-2">
                       <Field label="Name" id="appointment-name" error={problems.name} required>
                         <Input autoComplete="name" value={details.name} onChange={(e) => edit({ name: e.target.value })} />
                       </Field>
                       <Field label="Email" id="appointment-email" hint="We send the details and a reminder here." error={problems.email} required>
                         <Input type="email" autoComplete="email" value={details.email} onChange={(e) => edit({ email: e.target.value })} />
                       </Field>
+                      </div>
                       <Field label="Anything we should know?" optional>
                         <Textarea rows={3} value={details.note} onChange={(e) => edit({ note: e.target.value })} />
                       </Field>
                     </section>
                   </div>
-                  <Card className="top-6 md:sticky">
+                  <Card className="top-6 lg:sticky">
                     <section aria-labelledby="summary" className="flex flex-col gap-4">
                       <h2 id="summary" className={h2}>Your appointment</h2>
                       <div className="flex items-center gap-3">
                         <Avatar size="lg" name={service.with} src={service.photo} alt="" />
-                        <p className="m-0 min-w-0"><span className="block font-semibold">{service.with}</span><span className="text-sm text-fg-secondary">{service.name}</span></p>
+                        <p className="m-0 min-w-0"><span className="block font-semibold">{service.with}</span><span className="text-sm text-fg-secondary">{service.name}, {formatNumber(service.minutes, locale)} minutes</span></p>
                       </div>
                       <DescriptionList>
-                        <DescriptionItem term={fact('medical_services', 'What')}>{service.name}, {formatNumber(service.minutes, locale)} minutes</DescriptionItem>
-                        <DescriptionItem term={fact('person', 'With')}>{service.with}</DescriptionItem>
-                        <DescriptionItem term={fact('schedule', 'When')}>{picked && time ? slotWords(picked, time, locale) : picked ? `${dayName(picked)}, time to choose` : 'Choose a day and a time'}</DescriptionItem>
-                        <DescriptionItem term={fact('location_on', 'Where')}>{service.where}</DescriptionItem>
+                        <DescriptionItem term="When">{picked && time ? slotWords(picked, time, locale) : picked ? `${dayName(picked)}, time to choose` : 'Choose a day and a time'}</DescriptionItem>
+                        <DescriptionItem term="Where">{service.where}</DescriptionItem>
                       </DescriptionList>
                       {failed ? <Alert tone="danger">Couldn’t book this time. Try again, or choose another.</Alert> : null}
-                      <Button type="submit" size="lg" startIcon="event_available" loading={busy}>Book</Button>
+                      <Button type="submit" size="lg" loading={busy}>Book</Button>
                     </section>
                   </Card>
                 </form>

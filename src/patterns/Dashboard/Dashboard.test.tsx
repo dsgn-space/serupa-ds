@@ -18,10 +18,7 @@ describe('Patterns/Dashboard', () => {
   test('one main and one h1, the skip link first, and each part a region named by its h2', async () => {
     await render(<Dashboard />);
     expect([document.querySelectorAll('main').length, document.querySelectorAll('h1').length]).toEqual([1, 1]);
-    // The page's title is set off from what's under it by the page header's line, as on the other app pages.
-    const ruled = (e: Element | null): boolean => !!e && e.tagName !== 'MAIN' && (getComputedStyle(e).borderBottomWidth !== '0px' || ruled(e.parentElement));
-    expect(ruled(document.querySelector('h1'))).toBe(true);
-    expect(regions()).toEqual(['This month', 'Tasks each week', 'Recent projects', 'Usage', 'Activity']);
+    expect(regions()).toEqual(['This month, compared with last', 'Tasks each week', 'Recent projects', 'Usage', 'Activity']);
     const levels = [...document.querySelectorAll('main h1, main h2, main h3')].map((h) => Number(h.tagName[1]));
     levels.forEach((l, i) => { if (i > 0) expect(l - (levels[i - 1] ?? 1)).toBeLessThanOrEqual(1); });
     await userEvent.tab();
@@ -81,9 +78,9 @@ describe('Patterns/Dashboard', () => {
     expect(document.querySelector('main > div')?.getAttribute('aria-busy')).toBe('true');
     // A skeleton waits a moment before it shows (Loader's delay), so a fast load never flashes.
     const names = () => [...document.querySelectorAll('main [aria-label^="Loading"]')].map((e) => e.getAttribute('aria-label'));
-    await expect.poll(names).toEqual(['Loading: This month', 'Loading: Recent projects', 'Loading: Usage', 'Loading: Activity']);
+    await expect.poll(names).toEqual(['Loading: This month, compared with last', 'Loading: Recent projects', 'Loading: Usage', 'Loading: Activity']);
     expect(screen.getByRole('table').elements()).toHaveLength(0);
-    expect(regions()).toEqual(['This month', 'Tasks each week', 'Recent projects', 'Usage', 'Activity']);
+    expect(regions()).toEqual(['This month, compared with last', 'Tasks each week', 'Recent projects', 'Usage', 'Activity']);
   });
 
   test('the week chart: bars of tasks done and opened, named, with the numbers as a table one press away', async () => {
@@ -109,7 +106,7 @@ describe('Patterns/Dashboard', () => {
     const data: DashboardData = { ...empty, projects: [{ name: 'Website redesign', href: '#w', status: 'Active', updated: '2026-11-06' }] };
     const screen = await render(<Dashboard data={data} />);
     await expect.element(screen.getByRole('heading', { level: 2, name: 'Recent projects' })).toBeVisible();
-    expect([screen.getByRole('figure').elements().length, regions()]).toEqual([0, ['This month', 'Recent projects', 'Usage', 'Activity']]);
+    expect([screen.getByRole('figure').elements().length, regions()]).toEqual([0, ['This month, compared with last', 'Recent projects', 'Usage', 'Activity']]);
   });
 
   test('first run: says what a project is and offers the one button that starts one', async () => {
@@ -155,7 +152,7 @@ describe('Patterns/Dashboard', () => {
     const onRetry = vi.fn();
     const screen = await render(<Dashboard loadFailed onRetry={onRetry} />);
     await expect.element(screen.getByRole('heading', { name: 'Couldn’t load your dashboard' })).toBeVisible();
-    expect(screen.getByRole('heading', { name: 'This month' }).elements()).toHaveLength(0);
+    expect(screen.getByRole('heading', { name: 'This month, compared with last' }).elements()).toHaveLength(0);
     expect(screen.getByRole('heading', { name: 'No projects yet' }).elements()).toHaveLength(0);
     await userEvent.click(screen.getByRole('button', { name: 'Try again' }));
     expect(onRetry).toHaveBeenCalledTimes(1);

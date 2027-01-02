@@ -99,6 +99,15 @@ export const Cards: Story = {
     </CheckboxGroup>
   </Field>,
 };
+/** Small centered cards with no box, for answers people know at a glance. */
+export const Tiles: Story = {
+  render: () => (
+    <CheckboxGroup aria-label="Remind me on" variant="tile" orientation="horizontal" defaultValue={['mon', 'wed']}>
+      {['Mon', 'Tue', 'Wed', 'Thu', 'Fri'].map((d) => <Checkbox key={d} value={d.toLowerCase()}>{d}</Checkbox>)}
+    </CheckboxGroup>
+  ),
+};
+
 /** The error turns every card's edge red, since any of them would fix it. */
 export const CardsInvalid: Story = {
   render: () => <Field group label="Interests" error="Choose at least one.">

@@ -301,7 +301,7 @@ export function Checkout({
   const country = COUNTRIES.find((c) => c.value === d.country)?.label;
 
   return (
-    <div className="min-h-screen bg-bg-sunken text-fg">
+    <div className="min-h-screen bg-bg text-fg">
       <SkipLink />
       <AppHeader />
       <Container as="main" size="lg" className="py-8 outline-none" id="main">
@@ -318,8 +318,8 @@ export function Checkout({
               {step === 'details' ? (
                 <form noValidate onSubmit={review} className="flex flex-col gap-6">
                   {errors.length ? <ErrorSummary key={tries} errors={errors} headingLevel={3} /> : null}
-                  <p className="m-0 text-fg-secondary">Fields marked * are required.</p>
-                  <Card className="flex flex-col gap-4">
+                  <p className="m-0 text-sm text-fg-secondary">Fields marked * are required.</p>
+                  <div className="flex flex-col gap-4 border-t border-separator pt-8">
                     <Heading level={3}>Delivery address</Heading>
                     {text('name', 'Full name', 'shipping name')}
                     {text('line1', 'Address line 1', 'shipping address-line1')}
@@ -334,9 +334,9 @@ export function Checkout({
                     </Field>
                     {text('email', 'Email', 'email', { type: 'email', spellCheck: false, autoCapitalize: 'none' }, 'For the receipt and the delivery updates.')}
                     {text('phone', 'Phone', 'tel', { type: 'tel' }, 'Only for the courier, if they can’t find the address.')}
-                  </Card>
+                  </div>
 
-                  <Card className="flex flex-col gap-4">
+                  <div className="flex flex-col gap-4 border-t border-separator pt-8">
                     <Heading level={3}>Delivery</Heading>
                     <Field label="Delivery speed" group>
                       <RadioGroup name="delivery" variant="card" value={d.delivery} onValueChange={(v) => setD({ ...d, delivery: v })}>
@@ -348,9 +348,9 @@ export function Checkout({
                       <NumberInput id={id('tip')} name="tip" currency={currency} minorUnits min={0} max={10000} step={50} value={d.tip}
                         onValueChange={(tip) => setD({ ...d, tip })} className="max-w-48" />
                     </Field>
-                  </Card>
+                  </div>
 
-                  <Card className="flex flex-col gap-4">
+                  <div className="flex flex-col gap-4 border-t border-separator pt-8">
                     <Heading level={3}>Payment</Heading>
                     <MethodList methods={methods} value={d.method} onChange={(m) => setPayment({ method: m })} error={fieldError('method')} />
                     <MethodDetails method={method} a={answers} set={setPayment} error={(k) => fieldError(k)} card={(
@@ -366,35 +366,35 @@ export function Checkout({
                         </div>
                       </>
                     )} />
-                  </Card>
+                  </div>
                   <div><Button type="submit">Review your order</Button></div>
                 </form>
               ) : step === 'review' ? (
                 <div className="flex flex-col gap-4">
                   {failed ? <p className="m-0 text-fg-danger">Your order wasn’t placed. Nothing was charged. Try again, or {method?.kind === 'card' ? 'use another card' : 'choose another way to pay'}.</p> : null}
-                  <Card className="flex flex-row flex-wrap items-start justify-between gap-3">
+                  <div className="flex flex-row flex-wrap items-start justify-between gap-3 border-t border-separator pt-6">
                     <div className="flex min-w-0 flex-col gap-1 wrap-anywhere">
                       <Heading level={3}>Delivery address</Heading>
                       <p className="m-0 whitespace-pre-line text-sm">{[d.name, d.line1, d.line2, `${d.city} ${d.postcode}`, country].filter(Boolean).join('\n')}</p>
                       <p className="m-0 text-sm text-fg-secondary">{[d.email, d.phone].filter(Boolean).join(' · ')}</p>
                     </div>
                     {change('address', 'the delivery address')}
-                  </Card>
-                  <Card className="flex flex-row flex-wrap items-start justify-between gap-3">
+                  </div>
+                  <div className="flex flex-row flex-wrap items-start justify-between gap-3 border-t border-separator pt-6">
                     <div className="flex min-w-0 flex-col gap-1 wrap-anywhere">
                       <Heading level={3}>Delivery</Heading>
                       <p className="m-0 text-sm">{d.delivery === 'express' ? 'Express, next working day' : 'Standard, 3 to 5 working days'}</p>
                       {d.tip ? <p className="m-0 text-sm">Tip for the courier: {money(d.tip)}</p> : null}
                     </div>
                     {change('delivery', 'the delivery')}
-                  </Card>
-                  <Card className="flex flex-row flex-wrap items-start justify-between gap-3">
+                  </div>
+                  <div className="flex flex-row flex-wrap items-start justify-between gap-3 border-t border-separator pt-6">
                     <div className="flex min-w-0 flex-col gap-1 wrap-anywhere">
                       <Heading level={3}>Payment</Heading>
                       <p className="m-0 text-sm">{methodSummary(method, answers, { last4, expiry: d.cardExpiry })}</p>
                     </div>
                     {change('payment', 'how you pay')}
-                  </Card>
+                  </div>
                 </div>
               ) : (
                 <div className="flex flex-col gap-4">

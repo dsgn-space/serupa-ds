@@ -15,7 +15,6 @@ import { Skeleton } from '../../components/Skeleton/Skeleton';
 import { PageHeader } from '../../blocks/PageHeader/PageHeader';
 import { formatDate } from '../../components/FormattedDate/FormattedDate';
 import { OfflineBanner } from '../../components/OfflineBanner/OfflineBanner';
-import { IconTile } from '../../components/IconTile/IconTile';
 import { Stack } from '../../components/Stack/Stack';
 import { Workspace, type WorkspaceGroup } from '../../blocks/Workspace/Workspace';
 
@@ -65,8 +64,6 @@ const demo: Transaction[] = [
   T('t2', '2026-10-01', 'Salary, Acme Ltd', 'Income', 3420),
 ];
 
-/** Each category's icon, beside its word; any other gets a receipt. */
-const CATEGORY_ICON: Record<string, string> = { 'Eating out': 'restaurant', Transport: 'directions_bus', Groceries: 'shopping_cart', Shopping: 'shopping_bag', Home: 'home', Income: 'payments' };
 
 /** The months that have transactions, as YYYY-MM, newest first. */
 export function monthsOf(tx: Transaction[]) {
@@ -132,15 +129,15 @@ export function Transactions({ transactions = demo, currency = 'USD', account = 
                 <Select value={month} onChange={(e) => { setMonth(e.target.value); setCategory(''); }} options={months.map((m) => ({ value: m, label: monthName(m) }))} />
               </Field>
             </div>
-            <dl className="m-0 grid grid-cols-1 gap-4 sm:grid-cols-3">
+            <dl className="m-0 grid grid-cols-1 gap-px overflow-hidden rounded-lg border border-separator bg-separator sm:grid-cols-3">
               {[
-                { term: 'Money in', value: sum.into, icon: 'south_west', tone: 'success' as const },
-                { term: 'Money out', value: sum.out, icon: 'north_east', tone: 'neutral' as const },
-                { term: sum.into >= sum.out ? 'You kept' : 'You spent more by', value: Math.abs(sum.into - sum.out), icon: 'savings', tone: sum.into >= sum.out ? 'primary' as const : 'warning' as const },
+                { term: 'Money in', value: sum.into },
+                { term: 'Money out', value: sum.out },
+                { term: sum.into >= sum.out ? 'You kept' : 'You spent more by', value: Math.abs(sum.into - sum.out) },
               ].map((x) => (
-                <div key={x.term} className="relative rounded-lg border border-separator bg-bg-raised py-4 ps-16 pe-4">
-                  <dt className="text-sm text-fg-secondary"><IconTile icon={x.icon} tone={x.tone} className="absolute inset-s-3 top-1/2 -translate-y-1/2" />{x.term}</dt>
-                  <dd className="m-0 text-xl font-semibold tabular-nums">{money(x.value)}</dd>
+                <div key={x.term} className="bg-bg p-5">
+                  <dt className="text-sm text-fg-secondary">{x.term}</dt>
+                  <dd className="m-0 text-2xl font-semibold tabular-nums">{money(x.value)}</dd>
                 </div>
               ))}
             </dl>
@@ -177,11 +174,10 @@ export function Transactions({ transactions = demo, currency = 'USD', account = 
                       <TableCell className="hidden whitespace-nowrap sm:table-cell">{day(t.date)}</TableCell>
                       <TableHeaderCell scope="row" className="font-normal">
                         <span className="flex items-center gap-3">
-                          <IconTile icon={CATEGORY_ICON[t.category] ?? 'receipt'} size="sm" shape="circle" className="hidden sm:inline-flex" />
                           <span className="min-w-0">
                             <span className="flex flex-wrap items-center gap-2">
                               <span className="min-w-0 font-medium wrap-break-word">{t.description}</span>
-                              {t.pending ? <Badge tone="warning" startIcon="schedule">Pending</Badge> : null}
+                              {t.pending ? <Badge tone="warning">Pending</Badge> : null}
                             </span>
                             <span className="block text-sm text-fg-secondary sm:hidden">{day(t.date)} · {t.category}</span>
                           </span>

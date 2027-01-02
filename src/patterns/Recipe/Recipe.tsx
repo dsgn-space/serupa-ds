@@ -70,9 +70,6 @@ export function scaleAmount(amount: number, from: number, to: number) {
 }
 
 
-// A fact's name with its icon.
-const fact = (icon: string, term: string) => <span className="flex items-center gap-2"><Icon name={icon} size="sm" />{term}</span>;
-
 /** The recipe page: a skip link, a header, then main with the h1, the facts, the ingredients and the steps. */
 export function Recipe({ recipe = demo }: RecipeProps) {
   const locale = useLocale();
@@ -99,18 +96,18 @@ export function Recipe({ recipe = demo }: RecipeProps) {
       <Container as="main" size="lg" className="py-8 outline-none" id="main">
         <Stack gap={0}>
           <PageHeader breadcrumb={[{ label: 'Recipes', href: '#recipes' }, { label: recipe.title }]} title={recipe.title} description={recipe.about} />
-          <div className="flex flex-col gap-8 pt-6">
+          <div className="flex flex-col gap-12 pt-6">
             <div className="grid items-center gap-8 md:grid-cols-5">
             <div className="md:col-span-3"><Image src={recipe.image} alt={recipe.imageAlt} ratio="video" rounded /></div>
-            <DescriptionList layout="split" className="rounded-lg bg-bg-sunken p-5 md:col-span-2">
-              <DescriptionItem term={fact('skillet', 'Prep')}><Duration value={recipe.prep} unit="minute" /></DescriptionItem>
-              <DescriptionItem term={fact('local_fire_department', 'Cook')}><Duration value={recipe.cook} unit="minute" /></DescriptionItem>
-              <DescriptionItem term={fact('schedule', 'Ready in')}><Duration value={recipe.prep + recipe.cook} unit="minute" /></DescriptionItem>
+            <DescriptionList layout="split" className="md:col-span-2">
+              <DescriptionItem term="Prep"><Duration value={recipe.prep} unit="minute" /></DescriptionItem>
+              <DescriptionItem term="Cook"><Duration value={recipe.cook} unit="minute" /></DescriptionItem>
+              <DescriptionItem term="Ready in"><Duration value={recipe.prep + recipe.cook} unit="minute" /></DescriptionItem>
             </DescriptionList>
             </div>
-            <div className="grid grid-cols-1 items-start gap-8 md:grid-cols-3">
-              <section aria-labelledby="recipe-ingredients" className="top-6 flex flex-col gap-4 rounded-lg border border-separator p-5 md:sticky">
-                <h2 id="recipe-ingredients" className="m-0 text-lg font-semibold">Ingredients</h2>
+            <div className="grid grid-cols-1 items-start gap-x-16 gap-y-10 md:grid-cols-3">
+              <section aria-labelledby="recipe-ingredients" className="top-6 flex flex-col gap-4 md:sticky">
+                <h2 id="recipe-ingredients" className="m-0 text-xl font-semibold">Ingredients</h2>
                 <Field label="Servings" hint={`From ${num(1)} to ${num(24)}.`} id="recipe-serves">
                   <NumberInput min={1} max={24} value={serves} onValueChange={setServes} className="max-w-32" />
                 </Field>
@@ -125,11 +122,11 @@ export function Recipe({ recipe = demo }: RecipeProps) {
                 </ul>
               </section>
               <section aria-labelledby="recipe-steps" className="flex flex-col gap-4 md:col-span-2">
-                <h2 id="recipe-steps" className="m-0 text-lg font-semibold">Method</h2>
+                <h2 id="recipe-steps" className="m-0 text-xl font-semibold">Method</h2>
                 <p className="m-0 text-fg-secondary">{done.length === recipe.steps.length ? 'Every step done. Enjoy!' : `${num(done.length)} of ${num(recipe.steps.length)} ${recipe.steps.length === 1 ? 'step' : 'steps'} done.`}</p>
-                <ol role="list" className="m-0 flex list-none flex-col gap-4 p-0">
+                <ol role="list" className="m-0 flex list-none flex-col p-0">
                   {recipe.steps.map((s, n) => (
-                    <li key={n} className="flex items-start gap-4 rounded-lg border border-separator p-4">
+                    <li key={n} className="flex items-start gap-4 border-t border-separator py-6">
                       <span aria-hidden="true" className={`flex size-8 shrink-0 items-center justify-center rounded-full text-sm font-semibold ${done.includes(n) ? 'bg-success-subtle text-success' : 'bg-accent-subtle text-fg-accent'}`}>{done.includes(n) ? <Icon name="check" size="sm" /> : num(n + 1)}</span>
                       <div className="flex min-w-0 flex-col gap-2">
                       <h3 className="m-0 text-base font-semibold">Step {num(n + 1)}{done.includes(n) ? ', done' : ''}</h3>

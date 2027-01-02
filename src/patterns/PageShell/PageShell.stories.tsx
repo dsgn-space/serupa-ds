@@ -14,12 +14,11 @@ import { Text } from '../../components/Text/Text';
 import { Badge } from '../../components/Badge/Badge';
 import { AvatarGroup } from '../../components/AvatarGroup/AvatarGroup';
 import { Grid } from '../../components/Grid/Grid';
-import { IconTile } from '../../components/IconTile/IconTile';
 import { Link } from '../../components/Link/Link';
 import { Progress } from '../../components/Progress/Progress';
 import { Brand } from '../../blocks/AppHeader/AppHeader';
 import { useName, useNameMap } from '../../../.storybook/content';
-import { ADA, ANA, BUDI, CHEN, DEWI } from './pageShellPictures';
+import { ANA, BUDI, CHEN, DEWI } from './pageShellPictures';
 
 /* Patterns are whole screens built from the components, for apps to copy (FEC1). Unlike a component's stories they
    are pages, so tools/test/storybook.mjs also runs the page rules on them: one main landmark, everything inside a
@@ -43,12 +42,12 @@ const commands: Command[] = [
 ];
 
 const PROJECTS = [
-  { name: 'Website redesign', icon: 'web', about: 'New home page, help center and pricing.', done: 70, state: 'On track', tone: 'success', due: 'Due 14 March', team: ['Ana Lima', 'Chen Wei', 'Dewi Lestari'] },
-  { name: 'Mobile app', icon: 'phone_iphone', about: 'Sign in with a passkey, and work offline.', done: 45, state: 'At risk', tone: 'warning', due: 'Due 2 April', team: ['Budi Santoso', 'Chen Wei'] },
-  { name: 'Billing migration', icon: 'credit_card', about: 'Every customer on the new invoices.', done: 80, state: 'On track', tone: 'success', due: 'Due 21 March', team: ['Dewi Lestari', 'Ana Lima'] },
-  { name: 'Design tokens v2', icon: 'palette', about: 'One set of names across web, iOS and Android.', done: 25, state: 'On track', tone: 'success', due: 'Due 30 May', team: ['Ana Lima', 'Budi Santoso'] },
-  { name: 'Onboarding emails', icon: 'mail', about: 'Five short emails in the first two weeks.', done: 10, state: 'Just started', tone: 'neutral', due: 'Due 18 April', team: ['Dewi Lestari'] },
-  { name: 'Status page', icon: 'monitor_heart', about: 'What’s up, what’s down, and since when.', done: 95, state: 'In review', tone: 'info', due: 'Due 8 March', team: ['Chen Wei', 'Budi Santoso'] },
+  { name: 'Website redesign', about: 'New home page, help center and pricing.', done: 70, state: 'On track', tone: 'success', due: 'Due 14 March', team: ['Ana Lima', 'Chen Wei', 'Dewi Lestari'] },
+  { name: 'Mobile app', about: 'Sign in with a passkey, and work offline.', done: 45, state: 'At risk', tone: 'warning', due: 'Due 2 April', team: ['Budi Santoso', 'Chen Wei'] },
+  { name: 'Billing migration', about: 'Every customer on the new invoices.', done: 80, state: 'On track', tone: 'success', due: 'Due 21 March', team: ['Dewi Lestari', 'Ana Lima'] },
+  { name: 'Design tokens v2', about: 'One set of names across web, iOS and Android.', done: 25, state: 'On track', tone: 'success', due: 'Due 30 May', team: ['Ana Lima', 'Budi Santoso'] },
+  { name: 'Onboarding emails', about: 'Five short emails in the first two weeks.', done: 10, state: 'Just started', tone: 'neutral', due: 'Due 18 April', team: ['Dewi Lestari'] },
+  { name: 'Status page', about: 'What’s up, what’s down, and since when.', done: 95, state: 'In review', tone: 'info', due: 'Due 8 March', team: ['Chen Wei', 'Budi Santoso'] },
 ] as const;
 const PEOPLE = ['Ana Lima', 'Budi Santoso', 'Chen Wei', 'Dewi Lestari'];
 const PHOTOS: Record<string, string> = { 'Ana Lima': ANA, 'Budi Santoso': BUDI, 'Chen Wei': CHEN, 'Dewi Lestari': DEWI };
@@ -57,7 +56,7 @@ const PHOTOS: Record<string, string> = { 'Ana Lima': ANA, 'Budi Santoso': BUDI, 
    and the Sidebar are both navigation landmarks, so the Sidebar gets its own name ("Workspace"), told apart from the
    Navbar's "Main navigation". main takes the SkipLink's focus, and the Navbar's scroll-padding keeps
    it below the bar. The signed-in person follows Storybook's Content menu (.storybook/content.ts). */
-const Me = () => <Avatar name={useName('Ada Lovelace')} src={ADA} size="sm" />;
+const Me = () => <Avatar name={useName('Ana Lima')} src={ANA} size="sm" />;
 /* Whether the window is at least this wide now, following it as it resizes. */
 function useWide(query: string) {
   const subscribe = React.useCallback((done: () => void) => { const m = window.matchMedia(query); m.addEventListener('change', done); return () => m.removeEventListener('change', done); }, [query]);
@@ -75,7 +74,6 @@ function Shell({ collapsed = false, adaptive = false }: { collapsed?: boolean; a
   // bar, gone on a phone, where the Navbar's menu has the same links under "Workspace"), main and the footer.
   return (
     <AppShell
-      background="muted"
       sidebarFrom={adaptive ? 'md' : 'sm'}
       header={<Navbar sticky
         brand={<a href="#home" className="text-base font-semibold text-fg no-underline"><Brand /></a>}
@@ -119,12 +117,9 @@ function Shell({ collapsed = false, adaptive = false }: { collapsed?: boolean; a
           <Grid as="ul" columns={{ base: 1, md: 2, lg: 3 }} gap={4}>
             {PROJECTS.map((p) => (
               <Card as="li" key={p.name} className="flex flex-col gap-4">
-                <div className="flex items-start gap-3">
-                  <IconTile icon={p.icon} tone="primary" />
-                  <div className="flex min-w-0 flex-1 flex-col gap-1">
+                <div className="flex flex-col gap-1">
                     <Heading level={3} size="base"><Link tone="neutral" underline="hover" href={`#projects/${p.name.toLowerCase().replaceAll(' ', '-')}`}>{p.name}</Link></Heading>
                     <Text tone="muted" size="sm">{p.about}</Text>
-                  </div>
                 </div>
                 <Progress size="sm" value={p.done} showValue label="Done so far" />
                 <div className="mt-auto flex flex-wrap items-center justify-between gap-2">

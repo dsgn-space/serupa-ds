@@ -194,14 +194,14 @@ export function ShareDialog({ name = 'Q3 plan', url = 'https://acme.example/d/q3
   return (
     <div className="min-h-screen bg-bg text-fg">
       <SkipLink />
-      <AppHeader product="Acme Docs">
+      <AppHeader size="prose" product="Acme Docs">
         <div className="flex items-center gap-3">
           {others.length ? (
             <AvatarGroup size="sm" max={3} aria-label={sharedWith(others.length, locale)}>
               {others.map((p) => <Avatar key={p.id} name={p.name} src={p.avatar} />)}
             </AvatarGroup>
           ) : null}
-          <Button startIcon="share" onClick={() => close(true)}>Share</Button>
+          <Button onClick={() => close(true)}>Share</Button>
         </div>
       </AppHeader>
       <Container as="main" size="prose" className="py-8 outline-none" id="main" tabIndex={-1}>

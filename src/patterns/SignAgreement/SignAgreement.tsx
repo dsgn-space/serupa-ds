@@ -116,7 +116,7 @@ export function SignAgreement({ title = 'Design work agreement', children = demo
             </section>
           ) : (
             <>
-              <ScrollArea aria-label={title} fade className="max-h-96 rounded-lg border border-separator bg-bg-raised p-6 shadow-sm">
+              <ScrollArea aria-label={title} fade className="max-h-96 rounded-lg border border-separator bg-bg-raised p-6">
                 <Prose>{children}</Prose>
               </ScrollArea>
               <form onSubmit={sign} noValidate aria-label="Sign" className="flex flex-col gap-4">
@@ -132,7 +132,7 @@ export function SignAgreement({ title = 'Design work agreement', children = demo
                 <div className="flex flex-col items-start gap-3">
                   {failed ? <Alert tone="danger">Couldn’t send your signature. Try again; nothing is lost.</Alert> : null}
                   <p className="m-0 text-sm text-fg-secondary">Signing here is the same as signing on paper.</p>
-                  <Button type="submit" size="lg" startIcon="draw" loading={busy}>Sign the agreement</Button>
+                  <Button type="submit" size="lg" loading={busy}>Sign the agreement</Button>
                 </div>
               </form>
             </>

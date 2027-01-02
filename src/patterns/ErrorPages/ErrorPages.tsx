@@ -1,13 +1,12 @@
 'use client';
 import * as React from 'react';
+import { Link } from '../../components/Link/Link';
 import { SkipLink } from '../../components/SkipLink/SkipLink';
 import { EmptyState } from '../../components/EmptyState/EmptyState';
 import { Button } from '../../components/Button/Button';
 import { Illustration } from '../../components/Illustration/Illustration';
 import { Container } from '../../components/Container/Container';
-import { Card } from '../../components/Card/Card';
 import { Heading } from '../../components/Heading/Heading';
-import { Icon } from '../../components/Icon/Icon';
 import { Brand } from '../../blocks/AppHeader/AppHeader';
 import { Stack } from '../../components/Stack/Stack';
 
@@ -63,7 +62,7 @@ export function ErrorPage({ kind, onRetry, home = '/', reference }: ErrorPagePro
     return () => { window.removeEventListener('online', on); window.removeEventListener('offline', off); };
   }, [kind]);
   const retry = onRetry || (() => window.location.reload());
-  const toHome = <Button startIcon="home" href={home} variant={kind === 'offline' || kind === 'server' ? 'secondary' : 'primary'}>Go to the home page</Button>;
+  const toHome = <Button href={home} variant={kind === 'offline' || kind === 'server' ? 'secondary' : 'primary'}>Go to the home page</Button>;
 
   const body = {
     'not-found': {
@@ -74,12 +73,12 @@ export function ErrorPage({ kind, onRetry, home = '/', reference }: ErrorPagePro
     offline: {
       picture: 'offline' as const,
       why: 'This page needs the internet to load. Check your connection, then try again.',
-      actions: <><Button startIcon="refresh" onClick={retry}>Try again</Button>{toHome}</>,
+      actions: <><Button onClick={retry}>Try again</Button>{toHome}</>,
     },
     server: {
       picture: 'error' as const,
       why: <>It isn’t something you did. Try again in a moment, and if it keeps happening, contact support{reference ? <> and give them this reference: <span className="font-mono">{reference}</span></> : null}.</>,
-      actions: <><Button startIcon="refresh" onClick={retry}>Try again</Button>{toHome}</>,
+      actions: <><Button onClick={retry}>Try again</Button>{toHome}</>,
     },
     'no-access': {
       picture: 'no-access' as const,
@@ -91,18 +90,18 @@ export function ErrorPage({ kind, onRetry, home = '/', reference }: ErrorPagePro
   return (
     <div className="min-h-screen bg-bg text-fg">
       <SkipLink />
-      <header className="flex flex-wrap items-center justify-between gap-3 border-b border-separator bg-bg-raised px-4 py-3">
-        <a href={home} className="flex min-w-0 rounded-md text-base font-semibold text-fg no-underline"><Brand product={SITE} /></a>
+      <header className="border-b border-separator bg-bg-raised">
+        <Container size="lg" className="flex min-h-14 items-center"><a href={home} className="flex min-w-0 rounded-md text-base font-semibold text-fg no-underline"><Brand product={SITE} /></a></Container>
       </header>
       <Container as="main" size="prose" className="py-12 outline-none" id="main">
         <Stack gap={4}>
           <EmptyState icon={<Illustration name={body.picture} size="lg" />} headingLevel={1} title={title} description={body.why} actions={body.actions} />
           {kind === 'not-found' ? (
-            <nav aria-labelledby="popular" className="flex flex-col gap-3 pt-6">
+            <nav aria-labelledby="popular" className="flex flex-col items-center gap-3 pt-6">
               <Heading level={2} size="base" id="popular">Popular pages</Heading>
-              <ul role="list" className="m-0 grid list-none gap-3 p-0 sm:grid-cols-3">
+              <ul role="list" className="m-0 flex list-none flex-wrap justify-center gap-x-6 gap-y-2 p-0">
                 {POPULAR.map((p) => (
-                  <li key={p.label} className="flex"><Card href={p.href} padding="sm" className="flex-row flex-1 items-center gap-3"><Icon name={p.icon} className="text-fg-secondary" /><span className="font-medium">{p.label}</span></Card></li>
+                  <li key={p.label} className="flex"><Link href={p.href}>{p.label}</Link></li>
                 ))}
               </ul>
             </nav>

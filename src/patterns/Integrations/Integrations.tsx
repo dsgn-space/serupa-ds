@@ -153,7 +153,7 @@ export function Integrations({ apps = demo, onConnect, onDisconnect, loading = f
           </div>
           {connectedNow ? (
             <div className="flex flex-wrap items-center gap-3">
-              <Badge tone="success" startIcon="check">Connected</Badge>
+              <Badge tone="success">Connected</Badge>
               <Button id={`disconnect-${a.id}`} size="sm" variant="outline" aria-label={`Disconnect ${a.name}`} onClick={() => ask(a)}>Disconnect</Button>
             </div>
           ) : (
@@ -175,7 +175,7 @@ export function Integrations({ apps = demo, onConnect, onDisconnect, loading = f
   );
 
   return (
-    <Workspace current="Integrations" background="muted">
+    <Workspace current="Integrations">
         <Stack gap={6}>
           <OfflineBanner online={online} placement="inline">These are the apps loaded before you went offline. Connecting or disconnecting needs a connection.</OfflineBanner>
           <PageHeader title="Integrations" description="Connect the other apps your team uses. Only admins can connect or disconnect them." />

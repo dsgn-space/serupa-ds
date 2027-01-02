@@ -7,12 +7,10 @@ import { Dialog } from '../../components/Dialog/Dialog';
 import { Field } from '../../components/Field/Field';
 import { Input } from '../../components/Input/Input';
 import { Textarea } from '../../components/Textarea/Textarea';
-import { Card } from '../../components/Card/Card';
 import { Alert } from '../../components/Alert/Alert';
 import { formatNumber } from '../../components/FormattedNumber/formatNumber';
 import { useLocale } from '../../internal/provider';
 import { announce } from '../../internal/announce';
-import { IconTile } from '../../components/IconTile/IconTile';
 import { Progress } from '../../components/Progress/Progress';
 import { PageHeader } from '../../blocks/PageHeader/PageHeader';
 import { OfflineBanner } from '../../components/OfflineBanner/OfflineBanner';
@@ -235,28 +233,27 @@ export function SessionTimeout({ duration = 1200, warnBefore = 120, activityEver
   return (
     <div className="min-h-screen bg-bg text-fg">
       <SkipLink />
-      <AppHeader product="Acme" />
+      <AppHeader size="prose" product="Acme" />
       <Container as="main" size="prose" className="py-8 outline-none" id="main">
         <Stack gap={6}>
           <OfflineBanner online={online} placement="inline">Your work stays here. Staying signed in needs a connection.</OfflineBanner>
           {expired ? (
-            <Card className="flex flex-col items-start gap-3">
-              <IconTile icon="lock" tone="neutral" />
+            <div className="flex flex-col items-start gap-3">
               <Heading level={1} ref={signedOut} tabIndex={-1} className="outline-none">{byChoice ? 'You’ve signed out' : 'You’ve been signed out'}</Heading>
               <p className="m-0">{byChoice
                 ? 'What you typed is cleared from this computer, so nobody else finds it.'
                 : `We signed you out because nothing happened for ${timeLeft(duration, locale)}. What you typed is kept: sign in again to carry on where you left off.`}</p>
-              <div className="pt-2"><Button startIcon="login" onClick={restart}>Sign in again</Button></div>
-            </Card>
+              <div className="pt-2"><Button onClick={restart}>Sign in again</Button></div>
+            </div>
           ) : (
             <>
               <PageHeader title="Contact support"
                 description={<>For your security, you’re signed out after {timeLeft(duration, locale)} with nothing happening: typing counts. We’ll warn you first, and keep what you’ve typed.</>} />
-              <Card as="section" aria-labelledby="message-title">
+              <section aria-labelledby="message-title">
                 <form className="flex flex-col gap-4" noValidate onSubmit={(e) => void send(e)}>
-                  <Heading level={2} size="lg" id="message-title">Your message</Heading>
+                  <Heading level={2} className="sr-only" id="message-title">Your message</Heading>
                   {outcome === 'sent' ? <Alert ref={sentRef} tabIndex={-1} tone="success" className="outline-none">Message sent. We’ll reply by email.</Alert> : null}
-                  <p className="m-0 text-fg-secondary">Fields marked * are required.</p>
+                  <p className="m-0 text-sm text-fg-secondary">Fields marked * are required.</p>
                   <Field label="Subject" error={missing.subject} required>
                     <Input name="subject" value={draft.subject} onChange={type('subject')} />
                   </Field>
@@ -264,9 +261,9 @@ export function SessionTimeout({ duration = 1200, warnBefore = 120, activityEver
                     <Textarea name="message" rows={6} value={draft.message} onChange={type('message')} />
                   </Field>
                   {outcome === 'failed' ? <Alert tone="danger">The message wasn’t sent. What you typed is kept: try again.</Alert> : null}
-                  <div><Button type="submit" startIcon="send" loading={sending}>Send message</Button></div>
+                  <div><Button type="submit" loading={sending}>Send message</Button></div>
                 </form>
-              </Card>
+              </section>
             </>
           )}
         </Stack>
@@ -277,10 +274,7 @@ export function SessionTimeout({ duration = 1200, warnBefore = 120, activityEver
           <Button variant="secondary" onClick={signOut}>Sign out</Button>
           <Button data-autofocus loading={extending} onClick={() => void extend()}>Stay signed in</Button>
         </>}>
-        <div className="flex items-start gap-4">
-          <IconTile icon="timer" tone="warning" />
-          <p className="m-0 min-w-0 flex-1">You’ll be signed out in <strong>{timeLeft(left, locale)}</strong> because nothing has happened for a while.</p>
-        </div>
+        <p className="m-0">You’ll be signed out in <strong>{timeLeft(left, locale)}</strong> because nothing has happened for a while.</p>
         <Progress className="mt-4" value={left} max={warnBefore} tone="warning" aria-label={REMAINING} />
         <p className="m-0 mt-2 text-sm text-fg-secondary">If the time runs out, what you’ve typed is kept. Signing out clears it.</p>
         {extendFailed ? <p className="m-0 mt-2 text-sm text-fg-danger">Couldn’t keep you signed in. Check your connection and try again.</p> : null}

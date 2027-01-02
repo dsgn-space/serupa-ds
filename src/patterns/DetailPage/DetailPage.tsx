@@ -172,7 +172,7 @@ export function DetailPage({ project = demo, onRename, onTaskDone, onRemoveTask,
     : 'its files';
 
   return (
-    <Workspace current="Projects" size={aside ? 'xl' : 'lg'} background="muted" busy={loading && !loadFailed}>
+    <Workspace current="Projects" busy={loading && !loadFailed}>
         <Stack gap={6}>
           <OfflineBanner online={online} placement="inline">This is the project as it was when the page loaded. Changes need a connection.</OfflineBanner>
           {loadFailed || loading ? (

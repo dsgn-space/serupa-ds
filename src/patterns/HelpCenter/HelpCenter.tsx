@@ -33,7 +33,7 @@ const LINKS = [{ label: 'Product', href: '#product' }, { label: 'Pricing', href:
      field and moves focus to the first, and a send that fails says so and keeps every word.
    Sending the message is the app's job: onSend gets it. */
 
-export interface HelpTopic { id: string; title: string; description: string; href: string; icon?: string | undefined }
+export interface HelpTopic { id: string; title: string; description: string; href: string }
 export interface HelpMessage { topic: string; message: string }
 
 export interface HelpCenterProps {
@@ -65,10 +65,10 @@ export interface HelpCenterProps {
 }
 
 const demoTopics: HelpTopic[] = [
-  { id: 'start', title: 'Getting started', description: 'Set up a workspace, invite your team and make a first project.', href: '#help-start', icon: 'rocket_launch' },
-  { id: 'account', title: 'Your account', description: 'Sign-in, two-step verification, and changing your email.', href: '#help-account', icon: 'person' },
-  { id: 'billing', title: 'Billing', description: 'Plans, invoices, refunds and canceling.', href: '#help-billing', icon: 'credit_card' },
-  { id: 'data', title: 'Your data', description: 'Exports, imports, and where your data is kept.', href: '#help-data', icon: 'database' },
+  { id: 'start', title: 'Getting started', description: 'Set up a workspace, invite your team and make a first project.', href: '#help-start' },
+  { id: 'account', title: 'Your account', description: 'Sign-in, two-step verification, and changing your email.', href: '#help-account' },
+  { id: 'billing', title: 'Billing', description: 'Plans, invoices, refunds and canceling.', href: '#help-billing' },
+  { id: 'data', title: 'Your data', description: 'Exports, imports, and where your data is kept.', href: '#help-data' },
 ];
 const demoQuestions: FaqGroup[] = [
   { id: 'q-account', title: 'Your account', questions: [
@@ -121,23 +121,22 @@ export function HelpCenter({ topics = demoTopics, questions = demoQuestions, ema
   };
 
   return (
-    <div className="min-h-screen bg-bg-sunken text-fg">
+    <div className="min-h-screen bg-bg text-fg">
       <SkipLink />
       <SiteHeader links={LINKS} current="Help" />
       <Container as="main" size="lg" className="py-8 outline-none" id="main" aria-busy={loading && !loadFailed ? true : undefined}>
-        <Stack gap={6}>
+        <Stack gap={10}>
           <OfflineBanner online={online} placement="inline">You can read the answers already loaded. Searching for more and sending a question need a connection.</OfflineBanner>
           <PageHeader title="Help" description={<>Find an answer, or <Link href="#contact">write to us</Link>. We answer {replyTime}.</>} />
           {loadFailed ? <div><EmptyLoadFailed title="Couldn’t load the help articles" onRetry={onRetry} headingLevel={2} /></div>
             : loading ? <Card><Skeleton shape="text" lines={6} label="Loading help articles" /></Card> : (<>
 
           <section aria-labelledby="help-topics" className="flex flex-col gap-4">
-            <Heading level={2} size="lg" id="help-topics">Topics</Heading>
+            <Heading level={2} size="xl" id="help-topics">Topics</Heading>
             <ul role="list" className="m-0 grid list-none grid-cols-1 gap-6 p-0 sm:grid-cols-2 lg:grid-cols-4">
               {topics.map((t) => (
                 <li key={t.id} className="flex">
                   <Card href={t.href} className="w-full">
-                    <IconTile icon={t.icon ?? 'help'} tone="primary" />
                     <CardHeader title={t.title} description={t.description} headingLevel={3} />
                   </Card>
                 </li>
@@ -145,23 +144,22 @@ export function HelpCenter({ topics = demoTopics, questions = demoQuestions, ema
             </ul>
           </section>
 
-          <Faq groups={questions} headingLevel={2}
-            contact={<p className="m-0"><Link href="#contact">Write to us</Link>. We answer {replyTime}.</p>} />
+          <Faq groups={questions} headingLevel={2} />
 
           <section id="contact" aria-labelledby="help-contact" className="flex flex-col gap-4">
             {state === 'sent' ? (
               <>
                 <IconTile icon="check_circle" tone="success" size="lg" />
-                <Heading level={2} size="lg" id="help-contact" ref={sentHeading} tabIndex={-1} className="outline-none">We got your message</Heading>
+                <Heading level={2} size="xl" id="help-contact" ref={sentHeading} tabIndex={-1} className="outline-none">We got your message</Heading>
                 <p className="m-0">We answer {replyTime}, by email to <strong>{email}</strong>. You don’t need to do anything else.</p>
               </>
             ) : (
               <>
-                <Heading level={2} size="lg" id="help-contact">Write to us</Heading>
+                <Heading level={2} size="xl" id="help-contact">Write to us</Heading>
                 <p className="m-0 text-fg-secondary">A person reads every message and answers {replyTime}, by email to {email}.</p>
                 <form noValidate onSubmit={send} className="flex max-w-xl flex-col gap-4">
                   {state === 'failed' ? <Alert tone="danger">Couldn’t send your message. Try again: your words are still here.</Alert> : null}
-                  <p className="m-0 text-fg-secondary">Fields marked * are required.</p>
+                  <p className="m-0 text-sm text-fg-secondary">Fields marked * are required.</p>
                   <Field label="What is it about?" error={problem('topic')} required>
                     <Select id="help-topic" placeholder="Choose one" value={value.topic} options={TOPICS.map((t) => ({ value: t, label: t }))}
                       onChange={(e) => set({ topic: e.target.value })} />
@@ -169,7 +167,7 @@ export function HelpCenter({ topics = demoTopics, questions = demoQuestions, ema
                   <Field label="Your message" hint="What happened, and what you expected. Add the page or project name if it helps." error={problem('message')} required>
                     <Textarea id="help-message" rows={5} value={value.message} onChange={(e) => set({ message: e.target.value })} />
                   </Field>
-                  <Button type="submit" startIcon="send" className="self-start" loading={state === 'sending'}>Send</Button>
+                  <Button type="submit" className="self-start" loading={state === 'sending'}>Send</Button>
                 </form>
               </>
             )}

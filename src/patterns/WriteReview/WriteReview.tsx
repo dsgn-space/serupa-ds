@@ -3,7 +3,6 @@ import * as React from 'react';
 import { SkipLink } from '../../components/SkipLink/SkipLink';
 import { Button } from '../../components/Button/Button';
 import { Alert } from '../../components/Alert/Alert';
-import { Card } from '../../components/Card/Card';
 import { Field } from '../../components/Field/Field';
 import { FileUpload } from '../../components/FileUpload/FileUpload';
 import { Image } from '../../components/Image/Image';
@@ -18,14 +17,13 @@ import { PageHeader } from '../../blocks/PageHeader/PageHeader';
 import { OfflineBanner } from '../../components/OfflineBanner/OfflineBanner';
 import { SiteHeader } from '../../blocks/SiteHeader/SiteHeader';
 import { Container } from '../../components/Container/Container';
-import { Icon } from '../../components/Icon/Icon';
 import { IconTile } from '../../components/IconTile/IconTile';
 import { Stack } from '../../components/Stack/Stack';
 import { LINEN } from './writeReviewPictures';
 
 /* Write a review: stars, a few words and, if you like, photos, for something you bought; then a thank-you that says
    when it will show. For an app to copy. What it carries (WCAG 2.2):
-   - 1.3.1: what's being reviewed is named first, with its picture; the stars are a group of radios named by the
+   - 1.3.1: what's being reviewed is named first; the stars are a group of radios named by the
      question, each star named by its number.
    - 3.3.2: the review says how long it needs to be and what helps others; the name says how it will show.
    - 3.3.1, 2.4.3: sending with problems shows a summary at the top that takes focus, each problem a link to its field
@@ -111,13 +109,13 @@ export function WriteReview({ product = demo, defaultName = 'Ana L.', onSend, on
           <OfflineBanner online={online} placement="inline" className="mb-6">Your review stays here. Sending it needs a connection.</OfflineBanner>
           <PageHeader breadcrumb={[{ label: 'Your orders', href: '#orders' }, { label: 'Write a review' }]} title="Write a review" />
           <div className="flex flex-col gap-6 pt-6">
-            <Card padding="sm" className="flex flex-row items-center gap-4">
+            <div className="flex items-center gap-4">
               <Image src={product.image} alt="" ratio="square" rounded className="w-24 shrink-0" />
               <div className="min-w-0">
                 <p className="m-0 text-lg font-semibold wrap-break-word">{product.name}</p>
                 <p className="m-0 text-sm text-fg-secondary">Bought <FormattedDate value={product.bought} dateStyle="long" /></p>
               </div>
-            </Card>
+            </div>
             {sent ? (
               <section aria-labelledby="review-sent" className="flex flex-col items-start gap-3">
                 <IconTile icon="check_circle" tone="success" size="lg" />
@@ -126,9 +124,9 @@ export function WriteReview({ product = demo, defaultName = 'Ana L.', onSend, on
                 <Link href="#orders">Back to your orders</Link>
               </section>
             ) : (
-              <form onSubmit={send} noValidate aria-label="Your review" className="flex flex-col gap-4">
+              <form onSubmit={send} noValidate aria-label="Your review" className="flex flex-col gap-6">
                 <ErrorSummary key={tries} errors={errors} />
-                <p className="m-0 text-fg-secondary">Fields marked * are required.</p>
+                <p className="m-0 text-sm text-fg-secondary">Fields marked * are required.</p>
                 <Field label="How many stars?" error={problems.stars} required>
                   <Rating id="review-stars" size="lg" value={r.stars} onValueChange={(v) => edit({ stars: v })} />
                 </Field>
@@ -139,9 +137,9 @@ export function WriteReview({ product = demo, defaultName = 'Ana L.', onSend, on
                   <Textarea rows={6} maxLength={MAX} showCount value={r.body} onChange={(e) => edit({ body: e.target.value })} />
                 </Field>
                 <Field label="Would you recommend it?" group optional>
-                  <RadioGroup name="review-recommend" variant="card" orientation="horizontal" style={{ '--radio-card-min-width': 'var(--spacing-32)' } as React.CSSProperties} value={r.recommend} onValueChange={(v: string) => edit({ recommend: v })}>
-                    <Radio value="yes"><span className="flex items-center gap-2"><Icon name="thumb_up" size="sm" />Yes</span></Radio>
-                    <Radio value="no"><span className="flex items-center gap-2"><Icon name="thumb_down" size="sm" />No</span></Radio>
+                  <RadioGroup name="review-recommend" variant="tile" orientation="horizontal" value={r.recommend} onValueChange={(v: string) => edit({ recommend: v })}>
+                    <Radio value="yes">Yes</Radio>
+                    <Radio value="no">No</Radio>
                   </RadioGroup>
                 </Field>
                 <Field label="Photos" optional>
@@ -153,7 +151,7 @@ export function WriteReview({ product = demo, defaultName = 'Ana L.', onSend, on
                 </Field>
                 <div className="flex flex-col items-start gap-3">
                   {failed ? <Alert tone="danger">Couldn’t send your review. Try again; everything, the photos too, is still here.</Alert> : null}
-                  <Button type="submit" startIcon="send" loading={busy}>Send review</Button>
+                  <Button type="submit" loading={busy}>Send review</Button>
                 </div>
               </form>
             )}

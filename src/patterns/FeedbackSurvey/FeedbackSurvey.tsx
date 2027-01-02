@@ -1,15 +1,14 @@
 'use client';
 import * as React from 'react';
+import { Heading } from '../../components/Heading/Heading';
 import { SkipLink } from '../../components/SkipLink/SkipLink';
 import { Button } from '../../components/Button/Button';
 import { Alert } from '../../components/Alert/Alert';
 import { Field } from '../../components/Field/Field';
 import { Input } from '../../components/Input/Input';
 import { Textarea } from '../../components/Textarea/Textarea';
-import { Rating } from '../../components/Rating/Rating';
 import { RadioGroup, Radio } from '../../components/Radio/Radio';
 import { Checkbox, CheckboxGroup } from '../../components/Checkbox/Checkbox';
-import { PageHeader } from '../../blocks/PageHeader/PageHeader';
 import { OfflineBanner } from '../../components/OfflineBanner/OfflineBanner';
 import { AppHeader } from '../../blocks/AppHeader/AppHeader';
 import { Container } from '../../components/Container/Container';
@@ -19,8 +18,8 @@ import { Stack } from '../../components/Stack/Stack';
 
 /* Feedback survey: a few questions after something happened (a visit, an order, a call): a rating, what you came to
    do, what could be better, your words, and whether we may write back. For an app to copy. What it carries (WCAG 2.2):
-   - 1.3.1, 4.1.2: the rating is a named group of radios, one per star, each named with its number ("3 stars"), so
-     it's chosen with the arrow keys and read as a choice, not a picture.
+   - 1.3.1, 4.1.2: the rating is a named group of radios, one per face, each with its word ("Good") under it, so it's
+     chosen with the arrow keys and read as a choice, not a picture (1.1.1).
    - 3.3.2: the page says how many questions there are and which one is needed; each optional one says so.
    - 1.3.1: the choices are named groups, radios for one answer and checkboxes for several.
    - 3.3.1: a missing rating, or an email asked for and not given, is said next to its question when you send, and
@@ -55,24 +54,31 @@ export interface FeedbackSurveyProps {
   online?: boolean | undefined;
 }
 
+const FACES = [
+  { value: 1, label: 'Terrible', icon: 'sentiment_very_dissatisfied' },
+  { value: 2, label: 'Bad', icon: 'sentiment_dissatisfied' },
+  { value: 3, label: 'Okay', icon: 'sentiment_neutral' },
+  { value: 4, label: 'Good', icon: 'sentiment_satisfied' },
+  { value: 5, label: 'Great', icon: 'sentiment_very_satisfied' },
+];
 const REASONS = [
-  { value: 'buy', label: 'To buy something', icon: 'shopping_bag' },
-  { value: 'return', label: 'To return or change something', icon: 'undo' },
-  { value: 'ask', label: 'To ask a question', icon: 'help' },
-  { value: 'browse', label: 'Just to look around', icon: 'visibility' },
+  { value: 'buy', label: 'To buy something' },
+  { value: 'return', label: 'To return or change something' },
+  { value: 'ask', label: 'To ask a question' },
+  { value: 'browse', label: 'Just to look around' },
 ];
 const BETTER = [
-  { value: 'wait', label: 'Waiting time', icon: 'schedule' },
-  { value: 'staff', label: 'Help from staff', icon: 'group' },
-  { value: 'stock', label: 'What was in stock', icon: 'inventory_2' },
-  { value: 'price', label: 'Prices', icon: 'sell' },
+  { value: 'wait', label: 'Waiting time' },
+  { value: 'staff', label: 'Help from staff' },
+  { value: 'stock', label: 'What was in stock' },
+  { value: 'price', label: 'Prices' },
 ];
 const empty: SurveyAnswers = { rating: null, reason: '', better: [], comments: '', contact: false, email: '' };
 
 /** What's missing from the answers, by question, or {} when they can be sent. */
 export function surveyProblems(a: SurveyAnswers): Partial<Record<'rating' | 'email', string>> {
   const out: Partial<Record<'rating' | 'email', string>> = {};
-  if (!a.rating) out.rating = 'Choose a rating from 1 to 5 stars.';
+  if (!a.rating) out.rating = 'Choose how it was.';
   if (a.contact) {
     if (!a.email.trim()) out.email = 'Enter your email address, or untick “You may write back to me”.';
     else if (!/^[^\s@]+@[^\s@.]+(\.[^\s@.]+)+$/.test(a.email.trim())) out.email = 'Enter an email address like name@example.com.';
@@ -111,32 +117,38 @@ export function FeedbackSurvey({ about = 'your visit', onSend, online }: Feedbac
   return (
     <div className="min-h-screen bg-bg text-fg">
       <SkipLink />
-      <AppHeader />
+      <AppHeader size="prose" />
       <Container as="main" size="prose" className="py-8 outline-none" id="main">
         <Stack gap={0}>
           <OfflineBanner online={online} placement="inline" className="mb-6">Your answers stay here. Sending them needs a connection.</OfflineBanner>
-          <PageHeader title={`How was ${about}?`} description="Four questions. Only the first is needed, and it takes a few seconds." />
-          <div className="pt-6">
+          <div className="pt-4">
             {sent ? (
-              <section aria-labelledby="thanks" className="flex flex-col items-start gap-3">
-                <IconTile icon="check_circle" tone="success" size="lg" />
-                <h2 id="thanks" ref={thanks} tabIndex={-1} className="m-0 text-2xl font-semibold outline-none">Thank you</h2>
-                <p className="m-0">We read every answer. {sent.contact ? 'If we write back, it’ll be to the address you gave.' : 'You won’t hear from us about this.'}</p>
+              <section aria-labelledby="thanks" className="flex flex-col items-start gap-5">
+                <IconTile icon="check" tone="success" size="lg" />
+                <div className="flex flex-col gap-2">
+                  <h1 id="thanks" ref={thanks} tabIndex={-1} className="m-0 text-3xl font-semibold tracking-tight outline-none">Thank you</h1>
+                  <p className="m-0 text-lg text-fg-secondary">We read every answer. {sent.contact ? 'If we write back, it’ll be to the address you gave.' : 'You won’t hear from us about this.'}</p>
+                </div>
               </section>
             ) : (
-              <form onSubmit={send} noValidate aria-label="Survey" className="flex flex-col gap-6">
-                <p className="m-0 text-fg-secondary">Fields marked * are required.</p>
-                <Field label="How would you rate it?" error={problems.rating} required>
-                  <Rating ref={rating} value={answers.rating} onValueChange={(v) => { edit({ rating: v }); setProblems((p) => ({ ...p, rating: undefined })); }} invalid={!!problems.rating} size="lg" />
+              <form onSubmit={send} noValidate aria-label="Survey" className="flex flex-col gap-10">
+                <div className="flex flex-col gap-2">
+                  <Heading level={1} size="3xl">{`How was ${about}?`}</Heading>
+                  <p className="m-0 text-fg-secondary">Four quick questions. Only the first is needed.</p>
+                </div>
+                <Field label="How would you rate it?" error={problems.rating} required group>
+                  <RadioGroup ref={rating} name="survey-rating" variant="tile" size="lg" className="grid grid-cols-5" value={answers.rating} onValueChange={(v: number) => { edit({ rating: v }); setProblems((p) => ({ ...p, rating: undefined })); }} invalid={!!problems.rating}>
+                    {FACES.map((f) => <Radio key={f.value} value={f.value} className="px-1"><span className="flex flex-col items-center gap-2 text-sm"><Icon name={f.icon} size="xl" />{f.label}</span></Radio>)}
+                  </RadioGroup>
                 </Field>
                 <Field label="What did you come to do?" optional group>
-                  <RadioGroup name="survey-reason" variant="card" orientation="horizontal" value={answers.reason || null} onValueChange={(v: string) => edit({ reason: v })}>
-                    {REASONS.map((r) => <Radio key={r.value} value={r.value}><span className="flex items-center gap-2"><Icon name={r.icon} size="sm" />{r.label}</span></Radio>)}
+                  <RadioGroup name="survey-reason" variant="tile" orientation="horizontal" value={answers.reason || null} onValueChange={(v: string) => edit({ reason: v })}>
+                    {REASONS.map((r) => <Radio key={r.value} value={r.value}>{r.label}</Radio>)}
                   </RadioGroup>
                 </Field>
                 <Field label="What could be better?" hint="Choose any." optional group>
-                  <CheckboxGroup name="survey-better" value={answers.better} onValueChange={(v: string[]) => edit({ better: v })}>
-                    {BETTER.map((b) => <Checkbox key={b.value} value={b.value}><span className="flex items-center gap-2"><Icon name={b.icon} size="sm" />{b.label}</span></Checkbox>)}
+                  <CheckboxGroup name="survey-better" variant="tile" orientation="horizontal" value={answers.better} onValueChange={(v: string[]) => edit({ better: v })}>
+                    {BETTER.map((b) => <Checkbox key={b.value} value={b.value}>{b.label}</Checkbox>)}
                   </CheckboxGroup>
                 </Field>
                 <Field label="Anything else?" optional>
@@ -151,7 +163,7 @@ export function FeedbackSurvey({ about = 'your visit', onSend, online }: Feedbac
                 ) : null}
                 <div className="flex flex-col items-start gap-3">
                   {failed ? <Alert tone="danger">Couldn’t send your answers. Try again; they’re all still here.</Alert> : null}
-                  <Button type="submit" startIcon="send" loading={busy}>Send</Button>
+                  <Button type="submit" size="lg" loading={busy}>Send</Button>
                 </div>
               </form>
             )}

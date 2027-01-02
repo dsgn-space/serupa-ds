@@ -139,7 +139,7 @@ export function Leaderboard({ players = demo, me = 'ana', top = 5, loading = fal
   );
 
   return (
-    <Workspace current="Challenges" product="Acme Steps" nav={PLACES} size="md" busy={loading && !loadFailed}>
+    <Workspace current="Challenges" product="Acme Steps" nav={PLACES} busy={loading && !loadFailed}>
         <Stack gap={0}>
           <OfflineBanner online={online} placement="inline" className="mb-6">These scores are from when the page loaded. They update when you’re back.</OfflineBanner>
           <PageHeader breadcrumb={[{ label: 'Challenges', href: '#challenges' }, { label: 'Leaderboard' }]} title="Leaderboard"
@@ -159,7 +159,7 @@ export function Leaderboard({ players = demo, me = 'ana', top = 5, loading = fal
                   <Avatar name={r.name} src={r.photo} alt="" size="xl" />
                   <span className="max-w-full font-semibold wrap-break-word">{r.name}</span>
                   <span className="text-2xl font-semibold tabular-nums">{num(r.points[period])}</span>
-                  <Badge tone={r.place === 1 ? 'primary' : 'neutral'} startIcon="trophy">{placeWords(r)}</Badge>
+                  <Badge tone={r.place === 1 ? 'primary' : 'neutral'}>{placeWords(r)}</Badge>
                 </li>
               ))}
             </ol>

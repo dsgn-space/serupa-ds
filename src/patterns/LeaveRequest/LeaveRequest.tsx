@@ -16,7 +16,6 @@ import { useLocale } from '../../internal/provider';
 import { PageHeader } from '../../blocks/PageHeader/PageHeader';
 import { EmptyLoadFailed } from '../../blocks/EmptyStates/EmptyStates';
 import { OfflineBanner } from '../../components/OfflineBanner/OfflineBanner';
-import { Icon } from '../../components/Icon/Icon';
 import { Progress } from '../../components/Progress/Progress';
 import { Stack } from '../../components/Stack/Stack';
 import { Workspace, type WorkspaceGroup } from '../../blocks/Workspace/Workspace';
@@ -95,12 +94,12 @@ const demoRequests: LeaveRequestItem[] = [
   { id: 'r2', kind: 'annual', start: '2025-05-12', end: '2025-05-16', days: 5, status: 'waiting' },
   { id: 'r1', kind: 'annual', start: '2025-02-03', end: '2025-02-04', days: 2, status: 'approved' },
 ];
-const KINDS: { value: LeaveKind; label: string; hint: string; icon: string }[] = [
-  { value: 'annual', label: 'Annual leave', hint: 'Paid, and taken from what you have left.', icon: 'beach_access' },
-  { value: 'unpaid', label: 'Unpaid leave', hint: 'Not paid, and doesn’t touch what you have left.', icon: 'event_busy' },
+const KINDS: { value: LeaveKind; label: string; hint: string }[] = [
+  { value: 'annual', label: 'Annual leave', hint: 'Paid, and taken from what you have left.' },
+  { value: 'unpaid', label: 'Unpaid leave', hint: 'Not paid, and doesn’t touch what you have left.' },
 ];
-const STATUS: Record<LeaveRequestItem['status'], { label: string; tone: BadgeTone; icon: string }> = {
-  waiting: { label: 'Waiting', tone: 'warning', icon: 'schedule' }, approved: { label: 'Approved', tone: 'success', icon: 'check' }, declined: { label: 'Declined', tone: 'danger', icon: 'close' },
+const STATUS: Record<LeaveRequestItem['status'], { label: string; tone: BadgeTone }> = {
+  waiting: { label: 'Waiting', tone: 'warning' }, approved: { label: 'Approved', tone: 'success' }, declined: { label: 'Declined', tone: 'danger' },
 };
 
 // A "yyyy-mm-dd" day at local midnight, the day n days on from d, and a day as "yyyy-mm-dd".
@@ -222,40 +221,42 @@ export function LeaveRequest({ balance = 12, holidays = demoHolidays, weekend = 
           <div className="pt-6">
             {loadFailed ? <EmptyLoadFailed title="Couldn’t load your leave" onRetry={onRetry} headingLevel={2} />
               : loading ? <Card><Skeleton shape="text" lines={6} label="Loading leave" /></Card> : (
-                <div className="grid items-start gap-6 md:grid-cols-3">
-                  <div className="flex min-w-0 flex-col gap-8 md:col-span-2">
+                <div className="grid items-start gap-8 lg:grid-cols-3">
+                  <div className="flex min-w-0 flex-col gap-10 lg:col-span-2">
                     <Field label="Kind of leave" group>
                       <RadioGroup name={kindName} variant="card" orientation="horizontal" value={kind} onValueChange={(v: LeaveKind) => { setKind(v); setFailed(false); }}>
-                        {KINDS.map((k) => <Radio key={k.value} value={k.value} description={k.hint}><span className="flex items-center gap-2"><Icon name={k.icon} size="sm" />{k.label}</span></Radio>)}
+                        {KINDS.map((k) => <Radio key={k.value} value={k.value} description={k.hint}>{k.label}</Radio>)}
                       </RadioGroup>
                     </Field>
                     <section aria-labelledby={ids.dates} className="flex flex-col gap-4">
                       <h2 id={ids.dates} className={h2}>Dates</h2>
                       <p className="m-0 text-sm text-fg-secondary">Choose your first day away, then your last. Weekends and holidays are struck through and aren’t counted.</p>
-                      <RangeCalendar ref={calendar} aria-labelledby={ids.dates} aria-describedby={shownProblem ? ids.problem : undefined} months={2}
+                      <div className="flex flex-col gap-5 rounded-lg border border-separator p-5">
+                      <RangeCalendar ref={calendar} style={{ '--calendar-day-size': 'var(--spacing-10)' } as React.CSSProperties} className="mx-auto" aria-labelledby={ids.dates} aria-describedby={shownProblem ? ids.problem : undefined} months={2}
                         month={month} onMonthChange={setMonth} min={today} isDateDisabled={closed} value={range}
                         onValueChange={(_, { iso }) => { edited.current = true; setFailed(false); setRange(iso); }} />
+                        {inView.length ? (
+                          <div className="flex flex-col gap-2 border-t border-separator pt-4">
+                            <h3 id={ids.holidays} className="m-0 text-sm font-semibold">Holidays</h3>
+                            <ul aria-labelledby={ids.holidays} role="list" className="m-0 flex list-none flex-wrap gap-x-6 gap-y-2 p-0 text-sm">
+                              {inView.map((h) => <li key={h.date} className="wrap-anywhere"><span><time dateTime={h.date}>{dayWords(locale, h.date, undefined, true)}</time>: {h.name}</span></li>)}
+                            </ul>
+                          </div>
+                        ) : null}
+                      </div>
                       {range ? (
                         <p className="m-0 font-semibold">
                           {formatNumber(days, locale)} working {days === 1 ? 'day' : 'days'}{inside.length ? <span className="font-normal">, without {inside.map((h) => `${h.name} (${dayWords(locale, h.date)})`).join(', ')}</span> : null}
                         </p>
                       ) : null}
                       {shownProblem ? <Alert id={ids.problem} tone="danger">{shownProblem}</Alert> : null}
-                      {inView.length ? (
-                        <div className="flex flex-col gap-1">
-                          <h3 id={ids.holidays} className="m-0 text-base font-semibold">Holidays</h3>
-                          <ul aria-labelledby={ids.holidays} role="list" className="m-0 flex list-none flex-col gap-2 p-0">
-                            {inView.map((h) => <li key={h.date} className="flex items-start gap-2 wrap-anywhere"><Icon name="celebration" size="sm" className="shrink-0 text-fg-secondary" /><span><time dateTime={h.date}>{dayWords(locale, h.date, undefined, true)}</time>: {h.name}</span></li>)}
-                          </ul>
-                        </div>
-                      ) : null}
                     </section>
                     <Field label="Note for your manager" optional>
                       <Textarea rows={3} value={note} onChange={(e) => { edited.current = true; setNote(e.target.value); }} />
                     </Field>
                     <div className="flex flex-col items-start gap-3">
                       {failed ? <Alert tone="danger">Couldn’t send the request. Try again.</Alert> : null}
-                      <Button startIcon="send" loading={busy} onClick={send}>Send request</Button>
+                      <Button size="lg" loading={busy} onClick={send}>Send request</Button>
                     </div>
                   </div>
                   <div className="flex flex-col gap-6">
@@ -279,7 +280,7 @@ export function LeaveRequest({ balance = 12, holidays = demoHolidays, weekend = 
                             <li key={r.id} tabIndex={-1} className="flex flex-col gap-1 rounded-md border border-separator p-3">
                               <span className="flex flex-wrap items-center justify-between gap-2">
                                 <span className="font-medium">{dayWords(locale, r.start, r.end)}</span>
-                                <Badge tone={STATUS[r.status].tone} startIcon={STATUS[r.status].icon}>{STATUS[r.status].label}</Badge>
+                                <Badge tone={STATUS[r.status].tone}>{STATUS[r.status].label}</Badge>
                               </span>
                               <span className="text-sm text-fg-secondary">{KINDS.find((k) => k.value === r.kind)!.label}, {count(r.days)}</span>
                             </li>

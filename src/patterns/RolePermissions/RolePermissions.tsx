@@ -2,7 +2,6 @@
 import * as React from 'react';
 import { Alert } from '../../components/Alert/Alert';
 import { Button } from '../../components/Button/Button';
-import { IconTile } from '../../components/IconTile/IconTile';
 import { Checkbox } from '../../components/Checkbox/Checkbox';
 import { Table, TableHead, TableBody, TableRow, TableHeaderCell, TableCell } from '../../components/Table/Table';
 import { formatNumber } from '../../components/FormattedNumber/formatNumber';
@@ -167,7 +166,6 @@ export function RolePermissions({ roles = demoRoles, permissions = demoPerms, gr
                   <TableRow key={p.id}>
                     <TableHeaderCell scope="row" className="min-w-40 font-normal whitespace-normal">
                       <span className="flex items-start gap-3">
-                        {p.icon ? <IconTile icon={p.icon} size="sm" className="hidden sm:inline-flex" /> : null}
                         <span className="min-w-0">
                           <span className="block font-semibold">{p.label}</span>
                           <span className="block text-sm text-fg-secondary">{p.allows}{p.needs?.length ? `. Needs ${p.needs.map(label).join(' and ')}` : ''}.</span>

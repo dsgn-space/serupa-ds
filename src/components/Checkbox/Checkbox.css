@@ -80,6 +80,7 @@
   border: var(--checkbox-border-width, var(--border-width-1)) solid var(--checkbox-card-border, var(--border)); border-radius: var(--checkbox-card-radius, var(--radius-surface));
   background: var(--checkbox-card-bg, var(--bg-raised));
 }
+.srp-checkbox--card .srp-checkbox__text { flex: auto; }   /* to the card's far edge, so a price, a picture or a check can sit there */
 .srp-checkbox--card .srp-checkbox__label { font-weight: var(--checkbox-card-label-weight, var(--font-medium)); }
 @media (hover: hover) { .srp-checkbox--card:hover:not([data-readonly], :has(.srp-checkbox__input:disabled), :has(.srp-checkbox__input:checked)) { border-color: var(--checkbox-card-border-hover, var(--border-strong)); } }
 .srp-checkbox--card:has(.srp-checkbox__input:checked) { --srp-checkbox-card-on: var(--checkbox-card-border-checked, var(--fg-accent)); border-color: var(--srp-checkbox-card-on); background: var(--checkbox-card-bg-checked, var(--accent-subtle)); }
@@ -93,6 +94,15 @@
 .srp-checkbox--card .srp-checkbox__input:is(:focus-visible, [data-key-focus]) { outline: none; }
 .srp-checkbox--card.srp-checkbox:where([data-invalid]):not(:has(.srp-checkbox__input:checked)) { border-color: var(--checkbox-invalid, var(--danger)); }
 .srp-checkbox--card.srp-checkbox:where([data-invalid]):has(.srp-checkbox__input:is(:focus-visible, [data-key-focus])) { outline-color: var(--checkbox-invalid, var(--danger)); }
+/* Tile: a card for a short answer, its contents centered and no box: the input lies over the whole tile, unseen. Checked, the
+   edge is twice as thick as well as primary, so the choice isn't color alone. */
+.srp-checkbox-group--tile { gap: var(--checkbox-tile-group-gap, var(--spacing-2)); }
+.srp-checkbox-group--tile.srp-checkbox-group--horizontal > .srp-checkbox { flex: none; min-width: var(--checkbox-tile-min-width, var(--spacing-12)); }
+.srp-checkbox--tile { justify-content: center; align-items: center; padding: var(--checkbox-tile-padding-block, var(--spacing-2\.5)) var(--checkbox-tile-padding-inline, var(--spacing-4)); text-align: center; }
+.srp-checkbox--tile .srp-checkbox__control { position: absolute; inset: var(--spacing-0); height: auto; }
+.srp-checkbox--tile .srp-checkbox__control > * { opacity: 0; }
+.srp-checkbox--tile .srp-checkbox__input { width: var(--sizing-full); height: var(--sizing-full); }
+.srp-checkbox--tile:has(.srp-checkbox__input:checked) { box-shadow: inset 0 0 0 var(--checkbox-border-width, var(--border-width-1)) var(--srp-checkbox-card-on); }
 @media (forced-colors: active) { .srp-checkbox--card:has(.srp-checkbox__input:checked) { --srp-checkbox-card-on: Highlight; } }
 @media (forced-colors: active) { .srp-checkbox__icon { color: CanvasText; } }
 /* At least 24px to press (WCAG 2.5.8) without moving anything: when the row is shorter or narrower, a box behind

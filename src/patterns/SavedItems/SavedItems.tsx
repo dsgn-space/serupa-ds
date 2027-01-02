@@ -92,8 +92,6 @@ export function sortSaved(items: readonly SavedItem[], sort: SavedSort): SavedIt
   return newest;
 }
 
-const CHANGE_ICON = { success: 'trending_down', warning: 'schedule', neutral: 'block' };
-
 /** What changed since it was saved, in words, or null. */
 export function savedChange(item: SavedItem): { label: string; tone: 'success' | 'warning' | 'neutral' } | null {
   if (item.left === 0) return { label: 'Sold out', tone: 'neutral' };
@@ -146,7 +144,7 @@ export function SavedItems({ items = demo, currency = 'USD', onMoveToCart, onRem
   };
 
   return (
-    <div className="min-h-screen bg-bg-sunken text-fg">
+    <div className="min-h-screen bg-bg text-fg">
       <SkipLink />
       <SiteHeader bag={2} />
       <Container as="main" size="lg" className="py-8 outline-none" id="main" aria-busy={loading && !loadFailed ? true : undefined}>
@@ -181,11 +179,11 @@ export function SavedItems({ items = demo, currency = 'USD', onMoveToCart, onRem
                       <p className="m-0 flex flex-wrap items-baseline gap-x-2 gap-y-1">
                         <span className="text-lg font-semibold">{money(item.price)}</span>
                         {item.price < item.savedPrice ? <span className="text-sm text-fg-secondary">Was <del>{money(item.savedPrice)}</del></span> : null}
-                        {change ? <Badge tone={change.tone} startIcon={CHANGE_ICON[change.tone]}>{change.label}</Badge> : null}
+                        {change ? <Badge tone={change.tone}>{change.label}</Badge> : null}
                       </p>
                       <div className="mt-auto flex items-center justify-between gap-2">
                         {out ? <span /> : (
-                          <Button startIcon="shopping_bag" size="sm" loading={busy.has(item.id)} onClick={() => move(item)} aria-label={`Move to bag: ${item.name}`}>Move to bag</Button>
+                          <Button size="sm" variant="outline" loading={busy.has(item.id)} onClick={() => move(item)} aria-label={`Move to bag: ${item.name}`}>Move to bag</Button>
                         )}
                         <IconButton id={`remove-${item.id}`} icon="delete" variant="ghost" size="sm" onClick={() => remove(item)} label={`Remove: ${item.name}`} />
                       </div>

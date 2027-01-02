@@ -192,8 +192,8 @@ export function ProductCompare({ products = demo, features = demoFeatures, curre
                       {list.map((p) => (
                         <TableCell key={p.id}>
                           <span className="flex flex-col items-start gap-2">
-                            <Button size="sm" startIcon="shopping_bag" loading={adding.has(p.id)} onClick={() => add(p)} aria-label={`Add to bag: ${p.name}`}>Add to bag</Button>
-                            <Button id={`compare-remove-${p.id}`} size="sm" variant="ghost" startIcon="close" onClick={() => remove(p)} aria-label={`Remove: ${p.name}`}>Remove</Button>
+                            <Button size="sm" loading={adding.has(p.id)} onClick={() => add(p)} aria-label={`Add to bag: ${p.name}`}>Add to bag</Button>
+                            <Button id={`compare-remove-${p.id}`} size="sm" variant="ghost" onClick={() => remove(p)} aria-label={`Remove: ${p.name}`}>Remove</Button>
                           </span>
                         </TableCell>
                       ))}

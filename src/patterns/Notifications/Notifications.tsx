@@ -1,13 +1,11 @@
 'use client';
 import * as React from 'react';
-import { SkipLink } from '../../components/SkipLink/SkipLink';
 import { Avatar } from '../../components/Avatar/Avatar';
 import { Button } from '../../components/Button/Button';
 import { IconButton } from '../../components/IconButton/IconButton';
 import { IconTile } from '../../components/IconTile/IconTile';
 import { Badge } from '../../components/Badge/Badge';
 import { List, ListItem, ListVirtualItems } from '../../components/List/List';
-import { Navbar, NavbarLink } from '../../components/Navbar/Navbar';
 import { NotificationCenter, type NotificationItem } from '../../components/NotificationCenter/NotificationCenter';
 import { RelativeTime } from '../../components/RelativeTime/RelativeTime';
 import { SegmentedControl } from '../../components/SegmentedControl/SegmentedControl';
@@ -16,14 +14,13 @@ import { Skeleton } from '../../components/Skeleton/Skeleton';
 import { EmptyLoadFailed } from '../../blocks/EmptyStates/EmptyStates';
 import { formatNumber } from '../../components/FormattedNumber/formatNumber';
 import { useLocale } from '../../internal/provider';
-import { Brand } from '../../blocks/AppHeader/AppHeader';
 import { PageHeader } from '../../blocks/PageHeader/PageHeader';
+import { Workspace } from '../../blocks/Workspace/Workspace';
 import { OfflineBanner } from '../../components/OfflineBanner/OfflineBanner';
-import { Container } from '../../components/Container/Container';
 import { Stack } from '../../components/Stack/Stack';
 import { ANA, BUDI } from './notificationsPictures';
 
-/* Notifications: a bell in the Navbar that opens the recent ones in a drawer, and a full inbox page with a filter,
+/* Notifications: a bell beside the app's name that opens the recent ones in a drawer, and a full inbox page with a filter,
    mark as read and mark all as read. Both read the same list. For an app to copy. What it carries (WCAG 2.2):
    - 4.1.2, 1.3.1: the bell is named with its count ("Notifications, 3 unread"), so the number is heard, not only seen.
    - 1.4.1: an unread notification says "Unread" in words to a screen reader, besides the dot before it and its bolder
@@ -85,7 +82,7 @@ const ICONS = { neutral: 'notifications', info: 'info', success: 'check_circle',
 
 type Filter = 'all' | 'unread';
 
-/** The notifications page: a skip link, a Navbar with the bell, then main with the inbox. */
+/** The notifications page: the app's frame with the bell, then main with the inbox. */
 const ROW = 72;   // a notification's height in px, about: for the rows not drawn yet
 const FEW = 30;   // up to this many, the page shows them all and scrolls itself
 
@@ -151,20 +148,12 @@ export function Notifications({ items = demo, onMarkRead, onMarkAllRead, setting
   const bellName = unread ? `Notifications, ${formatNumber(unread, locale)} unread` : 'Notifications';
 
   return (
-    <div className="min-h-screen bg-bg-sunken text-fg">
-      <SkipLink />
-      <Navbar brand={<Brand />} actions={
-        <Button variant="ghost" startIcon="notifications" aria-label={bellName} onClick={() => setOpen(true)}>
-          {unread ? <Badge count={unread} /> : null}
-        </Button>
-      }>
-        <NavbarLink href="#dashboard">Dashboard</NavbarLink>
-        <NavbarLink href="#projects">Projects</NavbarLink>
-        <NavbarLink href="#notifications" current>Notifications</NavbarLink>
-      </Navbar>
+    <Workspace actions={(
+      <Button variant="ghost" startIcon="notifications" aria-label={bellName} onClick={() => setOpen(true)}>
+        {unread ? <Badge count={unread} /> : null}
+      </Button>
+    )}>
       <NotificationCenter items={all.slice(0, 5)} open={open} onOpenChange={setOpen} onMarkRead={(id) => markRead(id)} onMarkAllRead={() => markAll()} />
-
-      <Container as="main" size="md" className="py-8 outline-none" id="main">
         <Stack gap={6}>
           <OfflineBanner online={online} placement="inline">These are the notifications loaded before you went offline. New ones show when you’re back.</OfflineBanner>
           <PageHeader title="Notifications" headingRef={heading}
@@ -188,7 +177,7 @@ export function Notifications({ items = demo, onMarkRead, onMarkAllRead, setting
           ) : !items.length ? (
             <EmptyState icon="notifications" title="No notifications yet" headingLevel={2}
               description="When someone mentions you, an export finishes or a payment needs you, it shows up here."
-              actions={<Button variant="outline" startIcon="settings" href={settingsHref}>Choose what you hear about</Button>} />
+              actions={<Button variant="outline" href={settingsHref}>Choose what you hear about</Button>} />
           ) : shown.length ? (
             // A few show whole. ListVirtualItems: a year of them draws only the rows in view, in a box that scrolls by
             // keyboard, and each row still says where it is ("5 of 1,200").
@@ -199,7 +188,6 @@ export function Notifications({ items = demo, onMarkRead, onMarkAllRead, setting
             <p className="m-0 rounded-lg border border-separator bg-bg-raised p-6 text-center text-fg-secondary">No unread notifications. You’re all caught up.</p>
           )}
         </Stack>
-      </Container>
-    </div>
+    </Workspace>
   );
 }

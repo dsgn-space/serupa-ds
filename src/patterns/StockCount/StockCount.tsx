@@ -155,7 +155,7 @@ export function StockCount({ items: initial = demo, place = 'Main Street shop', 
   };
 
   return (
-    <Workspace current="Counts" product="Acme Stock" nav={PLACES} size="xl">
+    <Workspace current="Counts" product="Acme Stock" nav={PLACES}>
         <Stack gap={6}>
           <OfflineBanner online={online} placement="inline">Keep counting: every count stays here. Saving them needs a connection.</OfflineBanner>
           <PageHeader breadcrumb={[{ label: 'All counts', href: '#counts' }, { label: place }]} title={`Stock count: ${place}`}
@@ -197,7 +197,7 @@ export function StockCount({ items: initial = demo, place = 'Main Street shop', 
               <div className="flex flex-col items-start gap-3">
                 {result === 'failed' ? <Alert tone="danger">Couldn’t save the counts. Try again; every count is still here.</Alert>
                   : result === 'saved' ? <Alert tone="success">Counts saved.</Alert> : null}
-                <Button startIcon="check" onClick={save} loading={busy}>Save counts</Button>
+                <Button onClick={save} loading={busy}>Save counts</Button>
               </div>
             ) : null}
           </>)}

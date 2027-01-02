@@ -181,7 +181,7 @@ export function Timesheet({ weekStart = '2026-02-09', projects = demoProjects, d
   const range = formatDate(weekStart, locale, { to: lastDay, dateStyle: 'long' }).replace(/[\u2009\u202f]/g, ' ');
 
   return (
-    <Workspace current="Timesheets" product="Acme People" nav={PLACES} size="xl" busy={loading && !loadFailed}>
+    <Workspace current="Timesheets" product="Acme People" nav={PLACES} busy={loading && !loadFailed}>
         <Stack gap={0}>
           <OfflineBanner online={online} placement="inline" className="mb-6">Your hours stay here. Sending the timesheet needs a connection.</OfflineBanner>
           <PageHeader breadcrumb={[{ label: 'Timesheets', href: '#timesheets' }, { label: range }]} title={`Week of ${range}`}
@@ -198,22 +198,19 @@ export function Timesheet({ weekStart = '2026-02-09', projects = demoProjects, d
           ) : (
             <form onSubmit={send} noValidate aria-label="Timesheet" className="flex flex-col gap-4 pt-6">
               <ErrorSummary key={tries} errors={errors} />
-              <Card className="flex flex-col gap-3">
-                <div className="flex items-center gap-3">
-                  <IconTile icon="schedule" tone={totals.week >= expected ? 'success' : 'primary'} />
-                  <p className="m-0 font-medium" id="ts-total">
+              <div className="flex flex-col gap-3">
+                <p className="m-0 font-medium" id="ts-total">
                     {hoursWords(totals.week)} this week{totals.week < expected ? `, ${hoursWords(roundHours(expected - totals.week))} under the ${num(expected)} expected.` : '.'}
                   </p>
-                </div>
                 <Progress aria-labelledby="ts-total" value={Math.min(totals.week, expected)} max={expected} tone={totals.week >= expected ? 'success' : 'primary'} />
-              </Card>
+              </div>
               <div className="flex flex-wrap items-end gap-3">
                 <Field label="Add a project" className="min-w-56">
                   <Select id="ts-add" placeholder={left.length ? 'Choose one' : 'All added'} disabled={!left.length}
                     options={left.map((p) => ({ value: p.id, label: p.name }))} value={adding} onChange={(e) => setAdding(e.target.value)} />
                 </Field>
                 <Button variant="secondary" startIcon="add" onClick={add} disabled={!adding} disabledReason="Choose a project first">Add</Button>
-                <Button variant="ghost" startIcon="content_copy" onClick={copy}>Copy last week</Button>
+                <Button variant="ghost" onClick={copy}>Copy last week</Button>
               </div>
               <Table caption={`Hours by project and day, ${range}, with the totals`} hideCaption size="sm" pinStart>
                 <TableHead><TableRow>
@@ -256,7 +253,7 @@ export function Timesheet({ weekStart = '2026-02-09', projects = demoProjects, d
               </Field>
               <div className="flex flex-col items-start gap-3">
                 {failed ? <Alert tone="danger">Couldn’t send your timesheet. Try again; every hour is still here.</Alert> : null}
-                <Button type="submit" startIcon="send" loading={busy} disabled={!ids.length && !left.length} disabledReason="There are no projects to log hours on">Send for approval</Button>
+                <Button type="submit" loading={busy} disabled={!ids.length && !left.length} disabledReason="There are no projects to log hours on">Send for approval</Button>
               </div>
             </form>
           )}

@@ -19,7 +19,6 @@ import { OfflineBanner } from '../../components/OfflineBanner/OfflineBanner';
 import { SiteHeader } from '../../blocks/SiteHeader/SiteHeader';
 import { Container } from '../../components/Container/Container';
 import { ANA, CHEN, COVER, DEWI, KOFI } from './eventRegistrationPictures';
-import { Icon } from '../../components/Icon/Icon';
 import { IconTile } from '../../components/IconTile/IconTile';
 import { Avatar } from '../../components/Avatar/Avatar';
 import { AvatarGroup } from '../../components/AvatarGroup/AvatarGroup';
@@ -137,9 +136,6 @@ export function icsFor(e: EventDetails): string {
     'END:VEVENT', 'END:VCALENDAR'].join('\r\n');
 }
 
-// A fact's name with its icon.
-const fact = (icon: string, term: string) => <span className="flex items-center gap-2"><Icon name={icon} size="sm" />{term}</span>;
-
 /** The event's page: a skip link, a header, then main with the h1, when and where, places left, and the form, or the answer. */
 export function EventRegistration({ event = demo, currency = 'USD', onRegister, online }: EventRegistrationProps) {
   const locale = useLocale();
@@ -186,10 +182,10 @@ export function EventRegistration({ event = demo, currency = 'USD', onRegister, 
       <Container as="main" size="lg" className="py-8 outline-none" id="main">
         <Stack gap={0}>
           <OfflineBanner online={online} placement="inline" className="mb-6">Your details stay here. Registering needs a connection, and the places left may have changed.</OfflineBanner>
-          {event.cover ? <img src={event.cover} alt="" className="mb-6 block h-48 w-full rounded-lg object-cover" /> : null}
           <PageHeader breadcrumb={[{ label: 'Events', href: '#events' }, { label: event.title }]} title={event.title}
             description="An evening of short talks on design systems, then dinner. Talks are in English, with live captions on the screen." />
-          <div className="grid items-start gap-8 pt-6 lg:grid-cols-5">
+          {event.cover ? <img src={event.cover} alt="" className="mt-6 block h-64 w-full rounded-xl object-cover" /> : null}
+          <div className="grid items-start gap-x-16 gap-y-8 pt-8 lg:grid-cols-5">
             <Card className="top-6 lg:sticky lg:order-2 lg:col-span-2">
               <section aria-labelledby="event-facts" className="flex flex-col gap-4">
                 <h2 id="event-facts" className="m-0 text-lg font-semibold">When and where</h2>
@@ -201,8 +197,8 @@ export function EventRegistration({ event = demo, currency = 'USD', onRegister, 
                   <p className="m-0 font-medium"><time dateTime={event.start}>{when}</time>, {event.zone}</p>
                 </div>
                 <DescriptionList>
-                  <DescriptionItem term={fact('location_on', 'Where')}>{event.place}</DescriptionItem>
-                  <DescriptionItem term={fact('accessible', 'Getting in')}>Step-free, with a lift to the 5th floor</DescriptionItem>
+                  <DescriptionItem term="Where">{event.place}</DescriptionItem>
+                  <DescriptionItem term="Getting in">Step-free, with a lift to the 5th floor</DescriptionItem>
                 </DescriptionList>
                 <Meter label="Places" value={event.taken} max={event.capacity} high={event.capacity * 0.8} optimum={0}
                   formatValue={() => placesWords(left, locale)} showValue />
@@ -222,14 +218,14 @@ export function EventRegistration({ event = demo, currency = 'USD', onRegister, 
                 {done.waitlist
                   ? <p className="m-0">We’ll email {done.email} as soon as a place comes free, and hold it for you for 24 hours.</p>
                   : <p className="m-0">{`${formatNumber(done.count, locale)} ${ticket!.label} ${done.count === 1 ? 'ticket' : 'tickets'}`}, {money(ticket!.price * done.count)} in all. The tickets are on their way to {done.email}; show them on your phone at the door.</p>}
-                {done.waitlist ? null : <Button variant="secondary" startIcon="event" href={`data:text/calendar;charset=utf-8,${encodeURIComponent(icsFor(event))}`} download="event.ics">Add to your calendar</Button>}
+                {done.waitlist ? null : <Button variant="secondary" href={`data:text/calendar;charset=utf-8,${encodeURIComponent(icsFor(event))}`} download="event.ics">Add to your calendar</Button>}
               </section>
             ) : (
-              <form onSubmit={register} noValidate aria-labelledby="register" className="flex flex-col gap-4">
-                <h2 id="register" className="m-0 text-lg font-semibold">{full ? 'Join the waiting list' : 'Get tickets'}</h2>
+              <form onSubmit={register} noValidate aria-labelledby="register" className="flex flex-col gap-6">
+                <h2 id="register" className="m-0 text-xl font-semibold">{full ? 'Join the waiting list' : 'Get tickets'}</h2>
                 {full ? <p className="m-0">It’s full. Leave your name, and we’ll email you if a place comes free.</p> : null}
                 <ErrorSummary key={tries} errors={errors} />
-                <p className="m-0 text-fg-secondary">Fields marked * are required.</p>
+                <p className="m-0 text-sm text-fg-secondary">Fields marked * are required.</p>
                 {full ? null : (
                   <>
                     <Field label="Ticket" error={problems.ticket} group required>
@@ -240,9 +236,7 @@ export function EventRegistration({ event = demo, currency = 'USD', onRegister, 
                     <Field label="How many tickets?" id="event-count" hint={`Up to ${formatNumber(Math.min(MOST, left), locale)}.`} error={problems.count} required>
                       <NumberInput min={1} max={Math.min(MOST, left)} value={r.count} onValueChange={(n) => edit({ count: n ?? 0 })} className="max-w-36" />
                     </Field>
-                    <Card padding="sm" variant="filled">
-                      <p id="event-total" className="m-0" aria-live="polite">{ticket && r.count > 0 ? <>Total: <strong>{money(ticket.price * r.count)}</strong></> : 'Choose a ticket to see your total.'}</p>
-                    </Card>
+                    <p id="event-total" className="m-0" aria-live="polite">{ticket && r.count > 0 ? <>Total: <strong>{money(ticket.price * r.count)}</strong></> : 'Choose a ticket to see your total.'}</p>
                   </>
                 )}
                 <Field label="Your name" id="event-name" error={problems.name} required>
@@ -256,7 +250,7 @@ export function EventRegistration({ event = demo, currency = 'USD', onRegister, 
                 </Field>
                 <div className="flex flex-col items-start gap-3">
                   {failed ? <Alert tone="danger">Couldn’t register you. Try again; everything you entered is still here.</Alert> : null}
-                  <Button type="submit" size="lg" startIcon="confirmation_number" loading={busy}>{full ? 'Join the waiting list' : 'Register'}</Button>
+                  <Button type="submit" size="lg" loading={busy}>{full ? 'Join the waiting list' : 'Register'}</Button>
                 </div>
               </form>
             )}

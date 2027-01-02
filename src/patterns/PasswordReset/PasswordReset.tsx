@@ -2,7 +2,6 @@
 import * as React from 'react';
 import { Heading } from '../../components/Heading/Heading';
 import { Button } from '../../components/Button/Button';
-import { Card } from '../../components/Card/Card';
 import { Link } from '../../components/Link/Link';
 import { Field } from '../../components/Field/Field';
 import { Input } from '../../components/Input/Input';
@@ -10,7 +9,6 @@ import { PasswordInput } from '../../components/PasswordInput/PasswordInput';
 import { Icon } from '../../components/Icon/Icon';
 import { Alert } from '../../components/Alert/Alert';
 import { OfflineBanner } from '../../components/OfflineBanner/OfflineBanner';
-import { IconTile } from '../../components/IconTile/IconTile';
 import { AuthLayout } from '../../blocks/AuthLayout/AuthLayout';
 
 /* Password reset: asking for a link by email, then choosing a new password from it. For an app to copy. What it
@@ -126,16 +124,15 @@ export function PasswordReset({ start = 'request', email: email0 = '', onRequest
     if (found) { document.getElementById('reset-password')?.focus(); return; }
     run(() => onReset?.(password), () => go('done'));
   };
-  const title = (text: string) => <Heading level={1} size="xl" ref={heading} tabIndex={-1} className="outline-none">{text}</Heading>;
+  const title = (text: string) => <Heading level={1} size="3xl" ref={heading} tabIndex={-1} className="outline-none">{text}</Heading>;
   const back = <p className="m-0 text-sm"><Link href={signInHref}>Back to sign in</Link></p>;
 
   return (
     <AuthLayout>
           <OfflineBanner online={online} placement="inline">Sending the link and choosing a new password need a connection.</OfflineBanner>
-        <Card className="flex flex-col gap-4">
+        <div className="flex flex-col gap-5">
           {step === 'request' ? (
             <>
-              <IconTile icon="lock_reset" tone="primary" />
               {title('Reset your password')}
               <p className="m-0">Enter the email you sign in with. We’ll send a link to choose a new password.</p>
               <form noValidate onSubmit={request} className="flex flex-col gap-4">
@@ -150,7 +147,6 @@ export function PasswordReset({ start = 'request', email: email0 = '', onRequest
             </>
           ) : step === 'sent' ? (
             <>
-              <IconTile icon="mail" tone="primary" />
               {title('Check your email')}
               <p className="m-0">If an account uses <strong className="wrap-break-word">{email.trim()}</strong>, we sent it a link to choose a new password. It works for {linkLife}.</p>
               <p className="m-0 text-sm text-fg-secondary">Nothing there after a few minutes? Check your spam folder, or send it again.</p>
@@ -192,7 +188,6 @@ export function PasswordReset({ start = 'request', email: email0 = '', onRequest
             </>
           ) : step === 'expired' ? (
             <>
-              <IconTile icon="timer_off" tone="warning" />
               {title('This link has expired')}
               <p className="m-0">A link works for {linkLife}, and only once. Send a new one to choose your password.</p>
               <Button className="self-start" onClick={() => go('request')}>Send a new link</Button>
@@ -200,13 +195,12 @@ export function PasswordReset({ start = 'request', email: email0 = '', onRequest
             </>
           ) : (
             <>
-              <IconTile icon="check" tone="success" />
               {title('Your password is changed')}
               <p className="m-0">We signed you out on your other devices. Sign in with your new password.</p>
               <Button href={signInHref} className="self-start">Sign in</Button>
             </>
           )}
-        </Card>
+        </div>
     </AuthLayout>
   );
 }

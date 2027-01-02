@@ -17,7 +17,6 @@ import { OfflineBanner } from '../../components/OfflineBanner/OfflineBanner';
 import { SiteHeader } from '../../blocks/SiteHeader/SiteHeader';
 import { Container } from '../../components/Container/Container';
 import { BEANIE, LINEN, TOTE } from './returnRequestPictures';
-import { Icon } from '../../components/Icon/Icon';
 import { IconTile } from '../../components/IconTile/IconTile';
 import { Stack } from '../../components/Stack/Stack';
 
@@ -148,7 +147,7 @@ export function ReturnRequest({ order = 'A-10432', items = demo, currency = 'USD
     <div className="min-h-screen bg-bg text-fg">
       <SkipLink />
       <SiteHeader bag={2} />
-      <Container as="main" size="md" className="py-8 outline-none" id="main">
+      <Container as="main" size="lg" className="py-8 outline-none" id="main">
         <Stack gap={0}>
           <OfflineBanner online={online} placement="inline" className="mb-6">Your choices stay here. Sending the request needs a connection.</OfflineBanner>
           <PageHeader breadcrumb={[{ label: 'Orders', href: '#orders' }, { label: `Order ${order}`, href: `#order-${order}` }, { label: 'Return' }]}
@@ -166,15 +165,15 @@ export function ReturnRequest({ order = 'A-10432', items = demo, currency = 'USD
                 <Link href={`#order-${order}`}>Back to order {order}</Link>
               </section>
             ) : (
-              <form onSubmit={send} noValidate aria-label="Return" className="grid items-start gap-6 md:grid-cols-3">
+              <form onSubmit={send} noValidate aria-label="Return" className="grid items-start gap-x-12 gap-y-8 md:grid-cols-3">
                 <ErrorSummary key={tries} errors={errors} {...(editedAt === tries ? { autoFocus: false } : null)} className="md:col-span-3" />
-                <div className="flex flex-col gap-6 md:col-span-2">
-                  <p className="m-0 text-fg-secondary">Fields marked * are required.</p>
+                <div className="flex flex-col gap-10 md:col-span-2">
+                  <p className="m-0 text-sm text-fg-secondary">Fields marked * are required.</p>
                   <Field label="What are you returning?" id="return-items" error={problems['return-items']} group required>
-                    <div id="return-items" className="flex flex-col gap-4">
+                    <div id="return-items" className="flex flex-col divide-y divide-separator border-y border-separator">
                       {items.map((i) => (
-                        <div key={i.id} className="flex items-start gap-4 rounded-lg border border-separator p-4">
-                          {i.picture ? <img src={i.picture} alt="" className="size-16 shrink-0 rounded-md border border-separator object-cover" /> : null}
+                        <div key={i.id} className="flex items-start gap-4 py-5">
+                          {i.picture ? <img src={i.picture} alt="" className="size-20 shrink-0 rounded-md object-cover" /> : null}
                           <div className="flex min-w-0 grow flex-col gap-3">
                           <Checkbox value={i.id} checked={chosen.includes(i.id)} disabled={!!i.notReturnable}
                             onCheckedChange={(on) => toggle(on ? [...chosen, i.id] : chosen.filter((x) => x !== i.id))}
@@ -194,16 +193,16 @@ export function ReturnRequest({ order = 'A-10432', items = demo, currency = 'USD
                   </Field>
                   <Field label="How will you send it back?" group>
                     <RadioGroup name="return-method" variant="card" value={method} onValueChange={(v: string) => setMethod(v as ReturnChoice['method'])}>
-                      <Radio value="dropoff" description="At any post office or parcel locker."><span className="flex items-center gap-2"><Icon name="package_2" size="sm" />Drop it off, free</span></Radio>
+                      <Radio value="dropoff" description="At any post office or parcel locker.">Drop it off, free</Radio>
                       <Radio value="pickup" description="Free when it arrived damaged or wasn’t what you ordered.">
-                        <span className="flex items-center gap-2"><Icon name="local_shipping" size="sm" /><span>Have it picked up, {money(pickupFee)} off the refund</span></span>
+                        Have it picked up, {money(pickupFee)} off the refund
                       </Radio>
                     </RadioGroup>
                   </Field>
                   <Field label="Where should the money go?" group>
                     <RadioGroup name="return-refund" variant="card" value={refundTo} onValueChange={(v: string) => setRefundTo(v as ReturnChoice['refund'])}>
-                      <Radio value="original" description="Up to 5 working days after it’s back."><span className="flex items-center gap-2"><Icon name="credit_card" size="sm" />Back to how you paid</span></Radio>
-                      <Radio value="credit" description="The same day it’s back, to spend here."><span className="flex items-center gap-2"><Icon name="redeem" size="sm" />Store credit</span></Radio>
+                      <Radio value="original" description="Up to 5 working days after it’s back.">Back to how you paid</Radio>
+                      <Radio value="credit" description="The same day it’s back, to spend here.">Store credit</Radio>
                     </RadioGroup>
                   </Field>
                 </div>
@@ -218,7 +217,7 @@ export function ReturnRequest({ order = 'A-10432', items = demo, currency = 'USD
                       </DescriptionList>
                     ) : <p className="m-0 text-fg-secondary">Choose an item to see what comes back.</p>}
                     {failed ? <Alert tone="danger">Couldn’t start the return. Try again; your choices are still here.</Alert> : null}
-                    <Button type="submit" startIcon="undo" loading={busy}>Start return</Button>
+                    <Button type="submit" size="lg" className="w-full" loading={busy}>Start return</Button>
                   </section>
                 </Card>
               </form>

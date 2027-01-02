@@ -3,8 +3,6 @@ import * as React from 'react';
 import { SkipLink } from '../../components/SkipLink/SkipLink';
 import { Button } from '../../components/Button/Button';
 import { Heading } from '../../components/Heading/Heading';
-import { Icon } from '../../components/Icon/Icon';
-import { IconTile } from '../../components/IconTile/IconTile';
 import { Dialog } from '../../components/Dialog/Dialog';
 import { Alert } from '../../components/Alert/Alert';
 import { Card } from '../../components/Card/Card';
@@ -119,7 +117,6 @@ const demo: OrderInfo = {
 };
 
 const STAGES: readonly OrderStage[] = ['placed', 'packed', 'shipped', 'delivered'];
-const STAGE_ICONS: Record<OrderStage, string> = { placed: 'receipt_long', packed: 'package_2', shipped: 'local_shipping', delivered: 'check_circle' };
 const STEPS = [{ title: 'Placed' }, { title: 'Packed' }, { title: 'Shipped' }, { title: 'Delivered' }];
 
 /** The day it arrives first, as that's what people come to check, then the stage: { title: "Arriving Tuesday, March 4",
@@ -176,7 +173,7 @@ export function OrderStatus({ order: start = demo, currency = 'USD', onCancel, l
   // The courier's page, once the parcel has left.
   const track = !order.cancelled && !canCancel(order) ? order.carrier : undefined;
   return (
-    <div className="min-h-screen bg-bg-sunken text-fg">
+    <div className="min-h-screen bg-bg text-fg">
       <SkipLink />
       <SiteHeader bag={2} />
       <Container as="main" size="lg" className="py-8 outline-none" id="main" aria-busy={loading && !loadFailed ? true : undefined}>
@@ -191,7 +188,6 @@ export function OrderStatus({ order: start = demo, currency = 'USD', onCancel, l
                   <Card>
                     <section aria-labelledby="stage" className="flex flex-col gap-5">
                       <div className="flex flex-wrap items-start gap-4">
-                        <IconTile icon={order.cancelled ? 'cancel' : STAGE_ICONS[order.stage]} tone={order.cancelled ? 'danger' : order.stage === 'delivered' ? 'success' : 'primary'} size="lg" />
                         <div className="flex min-w-0 grow basis-48 flex-col gap-1">
                           <Heading level={2} size="2xl" id="stage">{words.title}</Heading>
                           <p className="m-0 text-fg-secondary">{words.detail}</p>
@@ -201,7 +197,7 @@ export function OrderStatus({ order: start = demo, currency = 'USD', onCancel, l
                       {order.cancelled ? null : <Stepper aria-label="Order progress" steps={STEPS} current={order.stage === 'delivered' ? STEPS.length : STAGES.indexOf(order.stage)} />}
                       {track || (onCancel && canCancel(order)) ? (
                         <div className="flex flex-wrap items-center gap-3">
-                          {track ? <Button href={track.href} target="_blank" startIcon="local_shipping" endIcon="open_in_new">Track the parcel with {track.name}</Button> : null}
+                          {track ? <Button href={track.href} target="_blank" endIcon="open_in_new">Track the parcel with {track.name}</Button> : null}
                           {onCancel && canCancel(order) ? <Button variant="outline" destructive onClick={() => ask(true)} data-print="hide">Cancel order</Button> : null}
                         </div>
                       ) : null}
@@ -247,10 +243,7 @@ export function OrderStatus({ order: start = demo, currency = 'USD', onCancel, l
                   <Card>
                     <section aria-labelledby="address" className={section}>
                       <Heading level={2} size="lg" id="address">Delivery address</Heading>
-                      <div className="flex gap-3">
-                        <Icon name="location_on" className="mt-1 shrink-0 text-fg-secondary" />
-                        <address className="text-sm not-italic">{order.address.map((line, i) => <div key={i}>{line}</div>)}</address>
-                      </div>
+                      <address className="text-sm not-italic">{order.address.map((line, i) => <div key={i}>{line}</div>)}</address>
                     </section>
                   </Card>
                 </div>

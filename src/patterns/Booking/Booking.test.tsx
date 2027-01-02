@@ -36,10 +36,10 @@ describe('Patterns/Booking', () => {
     const screen = await render(<Booking place={place} />);
     expect([document.querySelectorAll('main').length, document.querySelector('h1')?.textContent]).toEqual([1, 'Garden cabin']);
     await expect.element(screen.getByRole('group', { name: 'Your dates' })).toBeVisible();
-    expect(screen.getByRole('heading', { name: 'Who’s coming' }).elements()).toHaveLength(1);
+    await expect.element(screen.getByRole('spinbutton', { name: /Guests/ })).toBeVisible();
     expect(screen.getByRole('heading', { name: 'Your stay' }).elements()).toHaveLength(1);
     expect(screen.getByRole('list', { name: 'Already booked' }).getByRole('listitem').elements()).toHaveLength(1);
-    expect(document.body.textContent).toContain('Choose your dates to see the price.');
+    expect(document.body.textContent).toContain('Choose the day you arrive, then the day you leave.');
     await userEvent.tab();
     expect(active().getAttribute('href')).toBe('#main');
   });
@@ -53,11 +53,9 @@ describe('Patterns/Booking', () => {
     const screen = await render(<Booking place={place} />);
     await pick('2026-11-09', '2026-11-12');
     const terms = [...document.querySelectorAll('dt')].map((d) => d.textContent);
-    expect(terms[0]).toBe('Arrive');
-    expect(terms[1]).toBe('Leave');
-    expect(terms[2]).toContain('× ');
-    expect(terms[2]).toContain('nights');
-    expect(terms.slice(3)).toEqual(['Cleaning', 'Total']);
+    expect(terms[0]).toContain('× ');
+    expect(terms[0]).toContain('nights');
+    expect(terms.slice(1)).toEqual(['Cleaning', 'Total']);
     expect(alertText()).toBe('');
     expect(screen.getByRole('group', { name: 'Your dates' }).element().getAttribute('aria-describedby')).toBeNull();
   });
@@ -93,7 +91,7 @@ describe('Patterns/Booking', () => {
     expect(document.body.textContent).toMatch(/for \S+ guest\./);
     await screen.getByRole('button', { name: 'Book other dates' }).click();
     await expect.element(screen.getByRole('group', { name: 'Your dates' })).toBeVisible();
-    expect(document.body.textContent).toContain('Choose your dates to see the price.');
+    expect(document.body.textContent).toContain('Choose the day you arrive, then the day you leave.');
   });
 
   test('a place that sleeps one starts at one guest, and Reserve books one', async () => {
@@ -112,7 +110,7 @@ describe('Patterns/Booking', () => {
     await pick('2026-11-05', '2026-11-09');
     await screen.getByRole('button', { name: 'Reserve' }).click();
     await expect.poll(alertText).toBe('Couldn’t book these dates. Try again.');
-    expect(document.querySelectorAll('dt')).toHaveLength(5);
+    expect(document.querySelectorAll('dt')).toHaveLength(3);
     // Picking again takes the message away.
     await pick('2026-11-05', '2026-11-08');
     await expect.poll(alertText).toBe('');

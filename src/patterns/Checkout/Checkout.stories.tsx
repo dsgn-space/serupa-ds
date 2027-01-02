@@ -5,9 +5,9 @@ import { Checkout, type CheckoutDetails, type PaymentMethod } from './Checkout';
    step and a confirmation. Checkout.mdx says why each part is there and what stays the app's job. Placing the order
    succeeds here, without charging anything. */
 const filled: Partial<CheckoutDetails> = {
-  name: 'Ada Lovelace', line1: '12 St James’s Square', city: 'London', postcode: 'SW1Y 4JH', country: 'GB',
-  email: 'ada@example.com', delivery: 'express', tip: 250,
-  cardNumber: '4242 4242 4242 4242', cardName: 'A Lovelace', cardExpiry: '08/27', cardCode: '123',
+  name: 'Ana Lima', line1: '12 St James’s Square', city: 'London', postcode: 'SW1Y 4JH', country: 'GB',
+  email: 'ana@example.com', delivery: 'express', tip: 250,
+  cardNumber: '4242 4242 4242 4242', cardName: 'A Lima', cardExpiry: '08/27', cardCode: '123',
 };
 
 const meta = {

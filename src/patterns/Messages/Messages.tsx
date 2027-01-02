@@ -230,7 +230,7 @@ export function Messages({ conversations: start = demo, defaultOpen, onOpen, onS
   ) : null;
 
   return (
-    <Workspace current="Inbox" size="full" background="muted" busy={loading && !loadFailed}>
+    <Workspace current="Inbox" size="full" busy={loading && !loadFailed}>
         <Stack gap={0}>
           <OfflineBanner online={online} placement="inline" className="mb-6">These are the conversations loaded before you went offline. Sending needs a connection.</OfflineBanner>
           <PageHeader title="Messages" />

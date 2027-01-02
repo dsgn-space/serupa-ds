@@ -3,14 +3,12 @@ import * as React from 'react';
 import { SkipLink } from '../../components/SkipLink/SkipLink';
 import { Alert } from '../../components/Alert/Alert';
 import { Button } from '../../components/Button/Button';
-import { Card } from '../../components/Card/Card';
 import { Checkbox } from '../../components/Checkbox/Checkbox';
 import { Field } from '../../components/Field/Field';
 import { Input } from '../../components/Input/Input';
 import { Link } from '../../components/Link/Link';
 import { NumberInput } from '../../components/NumberInput/NumberInput';
 import { Heading } from '../../components/Heading/Heading';
-import { IconTile } from '../../components/IconTile/IconTile';
 import { RadioGroup, Radio } from '../../components/Radio/Radio';
 import { SegmentedControl } from '../../components/SegmentedControl/SegmentedControl';
 import { ErrorSummary, type ErrorSummaryItem } from '../../components/ErrorSummary/ErrorSummary';
@@ -121,7 +119,7 @@ export function Donation({ currency = 'USD', amounts = demoAmounts, min = 2, fee
   return (
     <div className="min-h-screen bg-bg text-fg">
       <SkipLink />
-      <AppHeader product="Acme Schools">
+      <AppHeader size="prose" product="Acme Schools">
         <Link underline="hover" href="#about">About us</Link>
       </AppHeader>
       <Container as="main" size="prose" className="py-8 outline-none" id="main">
@@ -130,7 +128,6 @@ export function Donation({ currency = 'USD', amounts = demoAmounts, min = 2, fee
           <PageHeader title="Give to Acme Schools" description="Every gift goes to schools in the villages we work in. We’re a registered charity; your gift may be tax-deductible." />
           {given ? (
             <section aria-labelledby="donate-thanks" className="flex flex-col items-start gap-3 pt-6">
-              <IconTile icon="favorite" tone="primary" size="lg" shape="circle" />
               <Heading level={2} size="2xl" id="donate-thanks" ref={answer} tabIndex={-1} className="outline-none">Thank you, {given.name}</Heading>
               <p className="m-0">
                 We’ve taken {money(given.amount + given.fee)}{given.monthly ? ', and will take it on this day each month' : ''}. Your receipt is on its way to {given.email}.
@@ -139,9 +136,9 @@ export function Donation({ currency = 'USD', amounts = demoAmounts, min = 2, fee
               <Link href="#about">See what your gift does</Link>
             </section>
           ) : (
-            <form onSubmit={give} noValidate aria-label="Your gift" className="flex flex-col gap-6 pt-6">
+            <form onSubmit={give} noValidate aria-label="Your gift" className="flex flex-col gap-8 pt-6">
               <ErrorSummary key={tries} errors={errors} />
-              <p className="m-0 text-fg-secondary">Fields marked * are required.</p>
+              <p className="m-0 text-sm text-fg-secondary">Fields marked * are required.</p>
               <Field label="How often?">
                 <SegmentedControl name="donate-often" fullWidth value={d.monthly} onValueChange={(v) => edit({ monthly: v })}
                   options={[{ value: 'once', label: 'Once' }, { value: 'monthly', label: 'Every month' }]} />
@@ -169,13 +166,13 @@ export function Donation({ currency = 'USD', amounts = demoAmounts, min = 2, fee
                 <Input type="email" autoComplete="email" value={d.email} onChange={(e) => edit({ email: e.target.value })} />
               </Field>
               </div>
-              <Card variant="filled" className="flex flex-col gap-4">
+              <div className="flex flex-col gap-4">
                 <p className="m-0" aria-live="polite" id="donate-total">
                   {amount ? <>You’ll give <strong>{money(amount + added)}{every}</strong>{added ? `, ${money(added)} of it for the card fee` : ''}.</> : 'Choose an amount to see your total.'}
                 </p>
                 {failed ? <Alert tone="danger">Couldn’t take your gift, and nothing was charged. Try again; everything is still here.</Alert> : null}
-                <Button type="submit" size="lg" startIcon="favorite" loading={busy}>{amount ? `Give ${money(amount + added)}${every}` : 'Give'}</Button>
-              </Card>
+                <Button type="submit" size="lg" loading={busy}>{amount ? `Give ${money(amount + added)}${every}` : 'Give'}</Button>
+              </div>
             </form>
           )}
         </Stack>

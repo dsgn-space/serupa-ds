@@ -23,7 +23,6 @@ import { OfflineBanner } from '../../components/OfflineBanner/OfflineBanner';
 import { Container } from '../../components/Container/Container';
 import { Stack } from '../../components/Stack/Stack';
 import { Heading } from '../../components/Heading/Heading';
-import { Icon } from '../../components/Icon/Icon';
 import { BEANIE, DENIM, FLANNEL, HEADPHONES, LINEN, OXFORD, POUR_OVER, TOTE } from './orderHistoryPictures';
 
 /* Order history: every order you've placed, newest first, found by what was in it or by where it's got to, each with a
@@ -84,15 +83,14 @@ export interface OrderHistoryProps {
   online?: boolean | undefined;
 }
 
-export const STATES: Record<OrderState, { label: string; tone: BadgeTone; icon: string }> = {
-  processing: { label: 'Being packed', tone: 'neutral', icon: 'package_2' },
-  shipped: { label: 'On the way', tone: 'info', icon: 'local_shipping' },
-  delivered: { label: 'Delivered', tone: 'success', icon: 'check_circle' },
-  cancelled: { label: 'Canceled', tone: 'danger', icon: 'cancel' },
-  returned: { label: 'Returned', tone: 'warning', icon: 'undo' },
+export const STATES: Record<OrderState, { label: string; tone: BadgeTone }> = {
+  processing: { label: 'Being packed', tone: 'neutral' },
+  shipped: { label: 'On the way', tone: 'info' },
+  delivered: { label: 'Delivered', tone: 'success' },
+  cancelled: { label: 'Canceled', tone: 'danger' },
+  returned: { label: 'Returned', tone: 'warning' },
 };
 const GOING: readonly OrderState[] = ['processing', 'shipped'];
-const TONES: Partial<Record<BadgeTone, string>> = { success: 'text-fg-success', danger: 'text-fg-danger', warning: 'text-fg-warning', info: 'text-fg-info' };
 // What the demo shop sells, with its price and picture.
 const SHOP: [name: string, price: number, picture: string][] = [
   ['Linen shirt', 48, LINEN], ['Canvas tote', 18, TOTE], ['Calm 300 headphones', 129, HEADPHONES], ['Flannel shirt', 52, FLANNEL],
@@ -173,7 +171,7 @@ export function OrderHistory({ orders = demo, currency = 'USD', pageSize = 5, on
   };
 
   return (
-    <div className="min-h-screen bg-bg-sunken text-fg">
+    <div className="min-h-screen bg-bg text-fg">
       <SkipLink />
       <SiteHeader bag={2} />
       <Container as="main" size="lg" className="py-8 outline-none" ref={mainRef} id="main" aria-busy={loading && !loadFailed ? true : undefined}>
@@ -209,9 +207,8 @@ export function OrderHistory({ orders = demo, currency = 'USD', pageSize = 5, on
                           <div className="flex items-start justify-between gap-4">
                             <div className="flex min-w-0 flex-1 flex-col gap-1">
                               <div className="flex flex-wrap items-center gap-2">
-                                {GOING.includes(o.state) ? null : <Icon name={STATES[o.state].icon} className={TONES[STATES[o.state].tone]} />}
                                 <Heading level={2} size="lg" data-order-heading tabIndex={-1} className="outline-none">{headline(o)}<span className="sr-only">, order {o.number}</span></Heading>
-                                {GOING.includes(o.state) && o.arrives ? <Badge tone={STATES[o.state].tone} startIcon={STATES[o.state].icon}>{STATES[o.state].label}</Badge> : null}
+                                {GOING.includes(o.state) && o.arrives ? <Badge tone={STATES[o.state].tone}>{STATES[o.state].label}</Badge> : null}
                               </div>
                               <p className="m-0 flex flex-wrap gap-x-3 text-sm text-fg-secondary">
                                 <span>Order {o.number}</span><span>Placed <FormattedDate value={o.placed} /></span>
@@ -230,8 +227,8 @@ export function OrderHistory({ orders = demo, currency = 'USD', pageSize = 5, on
                             </div>
                             <div className="flex flex-wrap items-center gap-2">
                               <Button href={o.href ?? '#'} size="sm" variant="outline" aria-label={`View order ${o.number}`}>View order</Button>
-                              {o.trackHref ? <Button href={o.trackHref} size="sm" startIcon="local_shipping" aria-label={`Track order ${o.number}`}>Track</Button> : o.state === 'cancelled' ? null : (
-                                <Button size="sm" variant="outline" startIcon="replay" loading={buying.has(o.number)} aria-label={`Buy again: order ${o.number}`} onClick={() => buyAgain(o)}>Buy again</Button>
+                              {o.trackHref ? <Button href={o.trackHref} size="sm" aria-label={`Track order ${o.number}`}>Track</Button> : o.state === 'cancelled' ? null : (
+                                <Button size="sm" variant="outline" loading={buying.has(o.number)} aria-label={`Buy again: order ${o.number}`} onClick={() => buyAgain(o)}>Buy again</Button>
                               )}
                             </div>
                           </div>

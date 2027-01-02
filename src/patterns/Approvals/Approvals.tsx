@@ -173,7 +173,7 @@ export function Approvals({ requests = demo, currency = 'USD', onDecide, loading
   );
 
   return (
-    <Workspace current="Approvals" product="Acme People" nav={PLACES} size="md" background="muted" busy={loading && !loadFailed}>
+    <Workspace current="Approvals" product="Acme People" nav={PLACES} busy={loading && !loadFailed}>
         <Stack gap={0}>
           <OfflineBanner online={online} placement="inline" className="mb-6">These are the requests loaded before you went offline. Approving or declining needs a connection.</OfflineBanner>
           <PageHeader title="Approvals" description={loading || loadFailed ? undefined : waiting.length ? `${formatNumber(waiting.length, locale)} ${waiting.length === 1 ? 'request is' : 'requests are'} waiting on you.` : 'Nothing is waiting on you.'} />
@@ -193,8 +193,8 @@ export function Approvals({ requests = demo, currency = 'USD', onDecide, loading
               waiting.length ? waiting.map((r) => (
                 <Card key={r.id} as="article" aria-labelledby={`approval-${r.id}`}>
                   {summary(r, <div className="flex flex-wrap gap-2 pt-2">
-                    <Button size="sm" startIcon="check" onClick={() => approve(r)} aria-label={`Approve ${title(r)}`}>Approve</Button>
-                    <Button size="sm" variant="outline" startIcon="close" onClick={() => { after.current = null; setReason(''); setReasonError(''); setDeclining(r); }} aria-label={`Decline ${title(r)}`}>Decline</Button>
+                    <Button size="sm" onClick={() => approve(r)} aria-label={`Approve ${title(r)}`}>Approve</Button>
+                    <Button size="sm" variant="outline" onClick={() => { after.current = null; setReason(''); setReasonError(''); setDeclining(r); }} aria-label={`Decline ${title(r)}`}>Decline</Button>
                   </div>)}
                 </Card>
               )) : <p className="m-0 text-fg-secondary">You’re all caught up. New requests show here.</p>
@@ -202,7 +202,7 @@ export function Approvals({ requests = demo, currency = 'USD', onDecide, loading
               done.length ? done.map(({ d, r }) => (
                 <Card key={r.id} as="article" aria-labelledby={`approval-${r.id}`}>
                   {summary(r, d.reason ? <p className="m-0 text-sm wrap-anywhere">Your reason: {d.reason}</p> : null,
-                    <Badge tone={d.approved ? 'success' : 'danger'} startIcon={d.approved ? 'check' : 'close'}>{d.approved ? 'Approved' : 'Declined'}</Badge>)}
+                    <Badge tone={d.approved ? 'success' : 'danger'}>{d.approved ? 'Approved' : 'Declined'}</Badge>)}
                 </Card>
               )) : <p className="m-0 text-fg-secondary">You haven’t decided anything yet.</p>
             )}

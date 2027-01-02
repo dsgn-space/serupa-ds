@@ -81,8 +81,6 @@ export interface ExpenseReportProps {
   online?: boolean | undefined;
 }
 
-/** Each category's icon, beside its word. */
-const CATEGORY_ICON: Record<string, string> = { travel: 'train', hotel: 'hotel', meals: 'restaurant', other: 'receipt' };
 const CATEGORIES = [
   { value: 'travel', label: 'Travel' },
   { value: 'hotel', label: 'Hotel' },
@@ -229,7 +227,6 @@ export function ExpenseReport({ title = 'Trip to Bandung, February', expenses = 
                             <TableCell className="hidden whitespace-nowrap sm:table-cell"><FormattedDate value={x.date} /></TableCell>
                             <TableCell className="wrap-break-word">
                               <span className="flex items-center gap-3">
-                                <IconTile icon={CATEGORY_ICON[x.category] ?? 'receipt'} size="sm" className="hidden sm:inline-flex" />
                                 <span className="min-w-0"><span className="font-medium">{x.what}</span><span className="block text-sm text-fg-secondary">{label(x.category)}<span className="whitespace-nowrap sm:hidden"> · <FormattedDate value={x.date} /></span></span></span>
                               </span>
                             </TableCell>
@@ -254,7 +251,7 @@ export function ExpenseReport({ title = 'Trip to Bandung, February', expenses = 
                   <form onSubmit={add} noValidate aria-labelledby="add-expense" className="flex flex-col gap-4">
                     <h2 id="add-expense" className="m-0 text-lg font-semibold">Add an expense</h2>
                     <ErrorSummary key={tries} errors={errors} headingLevel={3} />
-                    <p className="m-0 text-fg-secondary">Fields marked * are required.</p>
+                    <p className="m-0 text-sm text-fg-secondary">Fields marked * are required.</p>
                     <div className="grid gap-4 sm:grid-cols-2">
                       <Field label="Date" error={problems.date} required>
                         <DateField id="expense-date" value={d.date} max={today} onValueChange={(v) => edit({ date: v })} />
@@ -279,14 +276,13 @@ export function ExpenseReport({ title = 'Trip to Bandung, February', expenses = 
                 </div>
                 <Card className="top-6 lg:sticky">
                   <div className="flex items-center gap-3">
-                    <IconTile icon="receipt_long" tone="primary" />
                     <p className="m-0"><span className="block text-sm text-fg-secondary">To be paid back</span><span className="text-2xl font-semibold tabular-nums">{money(total)}</span></p>
                   </div>
                   <div data-print="hide" className="flex flex-col items-start gap-3">
                   {reportProblem ? <Alert tone="danger">{reportProblem}</Alert> : null}
                   {failed ? <Alert tone="danger">Couldn’t send the report. Try again; nothing is lost.</Alert> : null}
                   {draftFailed ? <Alert tone="danger">Couldn’t save the draft. Try again; nothing is lost.</Alert> : null}
-                  <SplitButton startIcon="send" loading={busy} onClick={send} menuLabel="More ways to save the report"
+                  <SplitButton loading={busy} onClick={send} menuLabel="More ways to save the report"
                     menu={<MenuItem icon="draft" onSelect={saveDraft}>Save as draft</MenuItem>}>Send for approval</SplitButton>
                   </div>
                 </Card>

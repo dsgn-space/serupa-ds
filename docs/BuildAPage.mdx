@@ -53,11 +53,7 @@ The components bring their own roles, names, focus and keyboard. The page around
 
 ## The page's background
 
-The page is `bg-bg` unless its content is built from Cards or panels. Then it's `bg-bg-sunken`, a step below, so each Card's edge and its `bg-raised` fill stand off the page. A dashboard, settings made of Card sections, a grid or list of Cards, a checkout made of Cards and a list beside its detail all take the muted page. A page you read or fill in keeps the plain `bg-bg`, even when one Card sits in it: a form or a flow of steps, sign-in, an article, a table or a list of rows, and an error page. So does a `Kanban` board: its columns are already `bg-sunken` wells, and a muted page would wash their edges out. The header, sidebar and footer around it stay `bg-bg-raised` either way.
-
-{/* muted-pages: ActivityLog, AddressBook, Agenda, ApiKeys, Approvals, Billing, Checkout, Dashboard, DetailPage, EmailPreferences, HelpCenter, Integrations, Invoice, ListDetail, Messages, Notifications, OrderHistory, OrderStatus, Quiz, SavedItems, StatusPage, StoreLocator, TeamMembers */}
-
-The patterns follow this rule: the ones built from Cards are `bg-bg-sunken`, and the reading and form screens are `bg-bg`.
+The page is `bg-bg`, on every screen, whatever it's built from. A Card or a table stands on it by its border and its `bg-raised` fill, and a part that steps back, such as a well, a total or a Kanban column, is `bg-bg-sunken`. One page color means nothing flashes from white to gray as people move between a list, a form and a dashboard. On a `Workspace`, an `AppHeader` or a `SiteHeader` page, the title, the content and the product's mark start at the same edge too.
 
 </InStorybook>
 
@@ -67,9 +63,9 @@ Layout components build the structure of every common page, so a page needs no C
 
 | Template | Built from | Background | Pattern |
 | --- | --- | --- | --- |
-| App shell | AppShell with a sticky Navbar and a Sidebar | plain, or muted for Cards | [Page shell](?path=/docs/patterns-page-shell--docs) |
+| App shell | AppShell with a sticky Navbar and a Sidebar | plain | [Page shell](?path=/docs/patterns-page-shell--docs) |
 | Settings | AppShell, Center (`container-4xl`), a SettingsSection per group | plain | [Settings form](?path=/docs/patterns-settings-form--docs) |
-| List and detail | AppShell, Center (`container-6xl`), a Splitter that becomes one pane at a time on a phone | muted | [List and detail](?path=/docs/patterns-list-and-detail--docs) |
+| List and detail | AppShell, Center (`container-6xl`), a Splitter that becomes one pane at a time on a phone | plain | [List and detail](?path=/docs/patterns-list-and-detail--docs) |
 | Sign-in | Center with `vertical`, as main, around the Auth card | plain | [Sign in](?path=/docs/patterns-sign-in--docs) |
 | Marketing | Navbar, PageSections (a `lg` hero, then plain and muted bands), Footer | plain, bands muted in turn | [Landing](?path=/docs/patterns-landing-page--docs) |
 

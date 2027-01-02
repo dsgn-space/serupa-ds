@@ -4,7 +4,6 @@ import { Heading } from '../../components/Heading/Heading';
 import { Button } from '../../components/Button/Button';
 import { Avatar } from '../../components/Avatar/Avatar';
 import { Badge } from '../../components/Badge/Badge';
-import { Card } from '../../components/Card/Card';
 import { Dialog } from '../../components/Dialog/Dialog';
 import { Field } from '../../components/Field/Field';
 import { Select } from '../../components/Select/Select';
@@ -21,7 +20,6 @@ import { OfflineBanner } from '../../components/OfflineBanner/OfflineBanner';
 import { Stack } from '../../components/Stack/Stack';
 import { Workspace } from '../../blocks/Workspace/Workspace';
 import { IconButton } from '../../components/IconButton/IconButton';
-import { IconTile } from '../../components/IconTile/IconTile';
 import { ANA, BUDI, CHEN, DEWI } from './teamMembersPictures';
 
 /* Team members: who is on the team, what each may do, inviting more people, and removing someone. For an app to copy.
@@ -201,25 +199,25 @@ export function TeamMembers({ members = demoMembers, invites = demoInvites, onIn
   };
 
   return (
-    <Workspace current="Team" background="muted">
-        <Stack gap={6}>
+    <Workspace current="Team">
+        <Stack gap={8}>
           <OfflineBanner online={online} placement="inline">These are the members loaded before you went offline. Inviting and changing roles need a connection.</OfflineBanner>
           <PageHeader title="Team" description="Who can see and change this workspace."
             primary={{ label: 'Invite people', icon: 'person_add', onSelect: () => ask(true) }} />
 
           {loadFailed ? <EmptyLoadFailed title="Couldn’t load your team" onRetry={onRetry} headingLevel={2} /> : loading ? (
-            <Card className="flex flex-col gap-4">
-              <Heading level={2} size="lg">Members</Heading>
+            <section className="flex flex-col gap-4">
+              <Heading level={2} size="xl">Members</Heading>
               <ul role="list" aria-busy="true" className="m-0 flex list-none flex-col gap-4 p-0">
                 {/* One name for all of them: the first row is named, the others are only pictures. */}
                 {[0, 1, 2].map((i) => <li key={i}><Skeleton shape="text" size="sm" lines={2} label={i === 0 ? 'Loading members' : ''} /></li>)}
               </ul>
-            </Card>
+            </section>
           ) : <>
-          <Card className="flex flex-col gap-4">
-            <Heading level={2} size="lg" ref={membersHeading} tabIndex={-1} className="outline-none">Members ({formatNumber(shown.length, locale)})</Heading>
+          <section className="flex flex-col gap-4">
+            <Heading level={2} size="xl" ref={membersHeading} tabIndex={-1} className="outline-none">Members ({formatNumber(shown.length, locale)})</Heading>
             <p className="-mt-3 mb-0 text-sm text-fg-secondary">Admins can invite and remove people, members can edit projects, and viewers can only look.</p>
-            <ul role="list" className="m-0 flex list-none flex-col divide-y divide-separator p-0">
+            <ul role="list" className="m-0 flex list-none flex-col divide-y divide-separator border-y border-separator p-0">
               {shown.map((m) => {
                 const mine = roles[m.id];
                 const r = m.role === 'owner' ? 'owner' : mine && mine.from === m.role ? mine.to : m.role;
@@ -243,36 +241,35 @@ export function TeamMembers({ members = demoMembers, invites = demoInvites, onIn
                 );
               })}
             </ul>
-          </Card>
+          </section>
 
-          <Card className="flex flex-col gap-4">
-            <Heading level={2} size="lg" ref={invitesHeading} tabIndex={-1} className="outline-none">{invitesFailed ? 'Invites' : `Invites (${formatNumber(open.length, locale)})`}</Heading>
+          <section className="flex flex-col gap-4">
+            <Heading level={2} size="xl" ref={invitesHeading} tabIndex={-1} className="outline-none">{invitesFailed ? 'Invites' : `Invites (${formatNumber(open.length, locale)})`}</Heading>
             {invitesFailed ? <EmptyLoadFailed size="sm" headingLevel={3} title="Couldn’t load the invites" description="The members above are up to date." onRetry={onRetry} />
             : open.length ? (
-              <ul role="list" className="m-0 flex list-none flex-col divide-y divide-separator p-0">
+              <ul role="list" className="m-0 flex list-none flex-col divide-y divide-separator border-y border-separator p-0">
                 {open.map((i) => (
                   <li key={i.email} className="flex flex-wrap items-center gap-3 py-3">
-                    <IconTile icon="mail" shape="circle" />
                     <div className="flex min-w-0 grow basis-40 flex-col">
                       <span className="font-medium wrap-break-word">{i.email}</span>
                       <span className="text-sm text-fg-secondary">Invited as {roleName(i.role)}, not joined yet</span>
                     </div>
                     <div className="flex items-center gap-3">
-                      <Button size="sm" variant="outline" startIcon="send" aria-label={`Resend the invite to ${i.email}`} onClick={() => resend(i)}>Resend</Button>
+                      <Button size="sm" variant="outline" aria-label={`Resend the invite to ${i.email}`} onClick={() => resend(i)}>Resend</Button>
                       <Button id={`revoke-${i.email}`} size="sm" variant="ghost" aria-label={`Revoke the invite to ${i.email}`} onClick={() => revoke(i)}>Revoke</Button>
                     </div>
                   </li>
                 ))}
               </ul>
             ) : <p className="m-0 text-fg-secondary">No invites waiting.</p>}
-          </Card>
+          </section>
 
           </>}
 
           <Dialog open={inviting} onOpenChange={ask} title="Invite people" description="They get an email with a link to join. It works for 7 days.">
             <form onSubmit={send} noValidate className="flex flex-col gap-4">
               {failed ? <Alert tone="danger">Couldn’t send the invites. Try again.</Alert> : null}
-              <p className="m-0 text-fg-secondary">Fields marked * are required.</p>
+              <p className="m-0 text-sm text-fg-secondary">Fields marked * are required.</p>
               <Field label="Email addresses" id="invite-emails" hint="Separate them with commas or new lines." error={problem ?? undefined} required>
                 <Textarea rows={3} value={text} onChange={(e) => { setText(e.target.value); if (problem) setProblem(null); }} autoComplete="off" inputMode="email" autoCapitalize="off" autoCorrect="off" spellCheck={false} />
               </Field>

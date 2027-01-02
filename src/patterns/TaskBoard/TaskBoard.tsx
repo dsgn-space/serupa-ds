@@ -172,7 +172,7 @@ export function TaskBoard({ title = 'Sprint 42', columns: start = demo, onMove, 
       <span className="font-medium">{t.title}</span>
       {t.assignee || t.tag || t.due ? (
         <span className="flex flex-wrap items-center gap-2 text-sm text-fg-secondary">
-          {t.tag ? <Badge tone={t.tag === 'Bug' ? 'danger' : 'info'} startIcon={t.tag === 'Bug' ? 'bug_report' : undefined}>{t.tag}</Badge> : null}
+          {t.tag ? <Badge tone={t.tag === 'Bug' ? 'danger' : 'info'}>{t.tag}</Badge> : null}
           {t.due ? <span className="inline-flex items-center gap-1"><Icon name="event" size="sm" /><FormattedDate value={t.due} options={{ month: 'short', day: 'numeric', timeZone: 'UTC' }} /></span> : null}
           {t.assignee ? <Avatar size="xs" name={t.assignee} src={t.photo} className="ms-auto" /> : null}
         </span>
@@ -192,7 +192,7 @@ export function TaskBoard({ title = 'Sprint 42', columns: start = demo, onMove, 
               {!loading && over.length ? (
                 <Alert tone="warning" role="status" title={over.join(' ')}>Finish or move a task before starting another.</Alert>
               ) : null}
-              <Kanban aria-label={title} headingLevel={2} dragFrom="item" loading={loading} loadingLabel="Loading tasks"
+              <Kanban style={{ '--kanban-column-width': 'var(--spacing-56)' } as React.CSSProperties} aria-label={title} headingLevel={2} dragFrom="item" loading={loading} loadingLabel="Loading tasks"
                 columns={loading ? columns.map((c) => ({ ...c, items: [] })) : columns}
                 getKey={(t) => t.id} getLabel={(t) => t.title} renderCard={card} onMove={move} />
             </>}
@@ -201,7 +201,7 @@ export function TaskBoard({ title = 'Sprint 42', columns: start = demo, onMove, 
           <Dialog open={adding} onOpenChange={ask} title="New task">
             <form onSubmit={add} noValidate className="flex flex-col gap-4">
               {addFailed ? <Alert tone="danger">Couldn’t add the task. Try again.</Alert> : null}
-              <p className="m-0 text-fg-secondary">Fields marked * are required.</p>
+              <p className="m-0 text-sm text-fg-secondary">Fields marked * are required.</p>
               <Field label="Title" id="task-title" hint="A few words that say what’s to be done." error={titleError ?? undefined} required>
                 <Input name="title" value={draft.title} autoComplete="off" onChange={(e) => { setDraft({ ...draft, title: e.target.value }); if (titleError) setTitleError(null); }} />
               </Field>
