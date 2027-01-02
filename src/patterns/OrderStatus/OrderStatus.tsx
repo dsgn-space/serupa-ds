@@ -1,5 +1,6 @@
 'use client';
 import * as React from 'react';
+import { MaskedValue } from '../../components/MaskedValue/MaskedValue';
 import { SkipLink } from '../../components/SkipLink/SkipLink';
 import { Button } from '../../components/Button/Button';
 import { Heading } from '../../components/Heading/Heading';
@@ -74,8 +75,8 @@ export interface OrderInfo {
   delay?: string | undefined;
   /** Who carries it, its page for this parcel, and the tracking number. */
   carrier?: { name: string; href: string; tracking?: string | undefined } | undefined;
-  /** How it was paid: "Visa ending in 4242". */
-  payment?: string | undefined;
+  /** The card it was paid with: its brand and last four digits. */
+  payment?: { brand: string; last4: string } | undefined;
   /** What happened so far, newest first. */
   events: readonly OrderEvent[];
   items: readonly OrderItem[];
@@ -109,7 +110,7 @@ export interface OrderStatusProps {
 const demo: OrderInfo = {
   number: '1042', stage: 'shipped', arriving: 'Tuesday, March 4',
   carrier: { name: 'JNE', href: '#jne', tracking: 'JP4410928375' },
-  payment: 'Visa ending in 4242',
+  payment: { brand: 'Visa', last4: '4242' },
   events: [
     { id: 'e4', at: '2025-03-02T08:15:00', title: 'Arrived at sorting center', detail: 'Jakarta' },
     { id: 'e3', at: '2025-03-01T16:40:00', title: 'Left warehouse', detail: 'Bandung' },
@@ -186,7 +187,7 @@ export function OrderStatus({ order: start = demo, currency = 'USD', onCancel, l
   return (
     <div className="min-h-screen bg-bg text-fg">
       <SkipLink />
-      <SiteHeader bag={2} />
+      <SiteHeader cart={2} />
       <Container as="main" size="lg" className="py-8 outline-none" id="main" aria-busy={loading && !loadFailed ? true : undefined}>
         <Stack gap={0}>
           <OfflineBanner online={online} placement="inline" className="mb-6">This may not be the latest status. Canceling needs a connection.</OfflineBanner>
@@ -239,9 +240,9 @@ export function OrderStatus({ order: start = demo, currency = 'USD', onCancel, l
                   </section>
                 </div>
 
-                <div className="flex min-w-0 flex-col gap-6 text-sm">
+                <Card className="flex min-w-0 flex-col gap-6 text-sm">
                   <section aria-labelledby="sums" className="flex flex-col gap-3">
-                    <Heading level={2} size="base" id="sums">Order summary</Heading>
+                    <Heading level={2} size="lg" id="sums">Order summary</Heading>
                     <DescriptionList layout="split" className="gap-2">
                       <DescriptionItem term="Subtotal">{money(sum)}</DescriptionItem>
                       <DescriptionItem term="Shipping">{order.delivery ? money(order.delivery) : 'Free'}</DescriptionItem>
@@ -251,23 +252,23 @@ export function OrderStatus({ order: start = demo, currency = 'USD', onCancel, l
                   </section>
                   {order.payment ? (
                     <section aria-labelledby="payment" className={part}>
-                      <Heading level={2} size="base" id="payment">Payment method</Heading>
-                      <p className="m-0 text-fg-secondary">{order.payment}</p>
+                      <Heading level={2} size="lg" id="payment">Payment method</Heading>
+                      <p className="m-0 text-fg-secondary">{order.payment.brand} <MaskedValue label="card" value={`••••${order.payment.last4}`} /></p>
                     </section>
                   ) : null}
                   <section aria-labelledby="address" className={part}>
-                    <Heading level={2} size="base" id="address">Shipping address</Heading>
+                    <Heading level={2} size="lg" id="address">Shipping address</Heading>
                     <address className="text-fg-secondary not-italic">{order.address.map((line, i) => <div key={i}>{line}</div>)}</address>
                   </section>
                   <section aria-labelledby="help" className={part}>
-                    <Heading level={2} size="base" id="help">Need help?</Heading>
+                    <Heading level={2} size="lg" id="help">Need help?</Heading>
                     {order.stage === 'shipped' && !order.cancelled ? <p className="m-0 text-fg-secondary">Shipped orders can’t be canceled. You can return items after delivery.</p> : null}
                     <div className="flex flex-col items-start gap-2">
                       <Link href="#returns">{order.stage === 'delivered' && !order.cancelled ? 'Return items' : 'Return policy'}</Link>
                       <Link href="#contact">Contact us</Link>
                     </div>
                   </section>
-                </div>
+                </Card>
               </>}
           </div>
 

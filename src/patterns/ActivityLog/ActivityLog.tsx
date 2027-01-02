@@ -1,8 +1,7 @@
 'use client';
 import * as React from 'react';
-import { CreditCard, Folder, Group, Shield } from '../../material/outlined';
+import { CreditCard, Folder, Group, Shield } from '../../material/icons';
 import type { IconData } from '../../material/types';
-import { Field } from '../../components/Field/Field';
 import { Select } from '../../components/Select/Select';
 import { SearchInput } from '../../components/SearchInput/SearchInput';
 import { LoadMore } from '../../components/LoadMore/LoadMore';
@@ -81,7 +80,7 @@ const demo: ActivityEvent[] = [
   { id: 'e6', time: at(30), actor: 'Dewi Lestari', avatar: DEWI, action: 'signed out of Firefox on a Windows PC', kind: 'security' },
   { id: 'e7', time: at(49), actor: 'Budi Santoso', avatar: BUDI, action: 'deleted the project Old landing page', kind: 'projects' },
   { id: 'e8', time: at(52), actor: 'Ana Lima', avatar: ANA, action: 'removed Eko Prasetyo from the team', kind: 'members' },
-  { id: 'e9', time: at(75), actor: 'Ana Lima', avatar: ANA, action: 'updated the card to Visa ending 4242', kind: 'billing' },
+  { id: 'e9', time: at(75), actor: 'Ana Lima', avatar: ANA, action: 'updated the payment card', kind: 'billing' },
   { id: 'e10', time: at(98), actor: 'Chen Wei', avatar: CHEN, action: 'renamed the project Brand refresh to Website redesign', kind: 'projects' },
   { id: 'e11', time: at(120), actor: 'Dewi Lestari', avatar: DEWI, action: 'changed their password', kind: 'security' },
 ];
@@ -112,17 +111,15 @@ export function ActivityLog({ events = demo, pageSize = 8, onExport, loading = f
     <Workspace current="Settings">
         <Stack gap={6}>
           <OfflineBanner online={online} placement="inline">These are the events loaded before you went offline. New ones show when you’re back.</OfflineBanner>
-          <PageHeader title="Activity log" description="Events are kept for 12 months."
+          <PageHeader title="Activity log"
             primary={onExport && !loading && !loadFailed ? { label: 'Export', icon: 'download', variant: 'secondary', onSelect: () => onExport(found) } : undefined} />
           {loadFailed ? <EmptyLoadFailed title="Couldn’t load the activity log" onRetry={onRetry} headingLevel={2} /> : <>
             <div className="flex flex-wrap items-end gap-3">
-              <Field label="Search events" className="min-w-0 grow basis-60">
-                <SearchInput ref={search} value={query} onChange={(e) => refine(() => setQuery(e.target.value))} onClear={() => refine(() => setQuery(''))} clearLabel="Clear the search" />
-              </Field>
-              <Field label="Type" className="w-44">
-                <Select value={kind} onChange={(e) => refine(() => setKind(e.target.value as ActivityKind | 'all'))}
+              <div className="min-w-0 grow basis-60">
+                <SearchInput aria-label="Search events" placeholder="Search events" ref={search} value={query} onChange={(e) => refine(() => setQuery(e.target.value))} onClear={() => refine(() => setQuery(''))} clearLabel="Clear the search" />
+              </div>
+              <Select aria-label="Type" className="w-40" value={kind} onChange={(e) => refine(() => setKind(e.target.value as ActivityKind | 'all'))}
                   options={[{ value: 'all', label: 'All types' }, ...KINDS.map(({ value, label }) => ({ value, label }))]} />
-              </Field>
             </div>
             <p role="status" className="m-0 text-sm text-fg-secondary">{count}</p>
 

@@ -1,13 +1,12 @@
 'use client';
 import * as React from 'react';
-import { Call, Directions, MyLocation } from '../../material/outlined';
+import { Call, Directions, MyLocation } from '../../material/icons';
 import { SkipLink } from '../../components/SkipLink/SkipLink';
 import { Button } from '../../components/Button/Button';
 import { Alert } from '../../components/Alert/Alert';
 import { Badge } from '../../components/Badge/Badge';
 import { Card } from '../../components/Card/Card';
 import { DescriptionList, DescriptionItem } from '../../components/DescriptionList/DescriptionList';
-import { Field } from '../../components/Field/Field';
 import { SearchInput } from '../../components/SearchInput/SearchInput';
 import { Switch } from '../../components/Switch/Switch';
 import { EmptyState } from '../../components/EmptyState/EmptyState';
@@ -182,7 +181,7 @@ export function StoreLocator({ stores = demo, now, locate = fromBrowser, loading
   return (
     <div className="min-h-screen bg-bg text-fg">
       <SkipLink />
-      <SiteHeader bag={2} />
+      <SiteHeader cart={2} />
       <Container as="main" size="lg" className="py-8 outline-none" id="main" aria-busy={loading && !loadFailed ? true : undefined}>
         <Stack gap={0}>
           <OfflineBanner online={online} placement="inline" className="mb-6">These stores and hours are from when the page loaded. Finding stores near you needs a connection.</OfflineBanner>
@@ -193,9 +192,9 @@ export function StoreLocator({ stores = demo, now, locate = fromBrowser, loading
             <div className="flex min-w-0 flex-col gap-4 lg:col-span-2">
             <div role="search" aria-label="Shops" className="flex flex-col gap-3">
               <div className="flex flex-wrap items-end gap-3">
-                <Field label="City or postcode" className="min-w-0 flex-1">
-                  <SearchInput value={q} onChange={(e) => setQ(e.target.value)} onClear={() => setQ('')} />
-                </Field>
+                <div className="min-w-0 flex-1">
+                  <SearchInput aria-label="City or postcode" placeholder="City or postcode" value={q} onChange={(e) => setQ(e.target.value)} onClear={() => setQ('')} />
+                </div>
                 <Button variant="secondary" startIcon={MyLocation} loading={locating} onClick={findMe}>Use my location</Button>
               </div>
               {noLocation ? <Alert tone="warning">Couldn’t get your location. Your browser may have been asked not to share it; search by town or postcode instead.</Alert> : null}

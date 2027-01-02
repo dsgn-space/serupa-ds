@@ -83,7 +83,6 @@ export function SignUpPage() {
   return (
     <Form aria-labelledby="sign-up-title" schema={SignUp} checks={checks} onSubmit={signUp}>
       <h1 id="sign-up-title">Create an account</h1>
-      <p>Fields marked * are required.</p>
       <Field label="Full name" required><Input name="name" autoComplete="name" /></Field>
       <Field label="Username" required hint="Lowercase letters, numbers and _"><Input name="username" autoComplete="username" spellCheck={false} /></Field>
       <Field label="Email" required><Input name="email" type="email" autoComplete="email" /></Field>
@@ -246,7 +245,7 @@ These apply whichever schema library you use.
 
 ### Required and optional
 
-Mark both, even when most fields are one kind: `required` shows a `*`, and `optional` shows "(optional)". Say once before the form what the `*` means: "Fields marked * are required." A choice that starts with an answer needs neither mark, and neither does a sign-in form or a form of one field.
+Mark both, even when most fields are one kind: `required` shows a `*`, and `optional` shows "(optional)". The `*` needs no sentence to explain it: people know it, and a screen reader says "required" on the field itself. A choice that starts with an answer needs neither mark, and neither does a sign-in form or a form of one field.
 
 ### When to check
 

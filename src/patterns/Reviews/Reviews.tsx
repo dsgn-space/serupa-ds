@@ -1,9 +1,8 @@
 'use client';
 import * as React from 'react';
-import { ThumbUp } from '../../material/outlined';
+import { ThumbUp, Verified } from '../../material/icons';
 import { SkipLink } from '../../components/SkipLink/SkipLink';
 import { Button } from '../../components/Button/Button';
-import { Field } from '../../components/Field/Field';
 import { Meter } from '../../components/Meter/Meter';
 import { Rating } from '../../components/Rating/Rating';
 import { Select } from '../../components/Select/Select';
@@ -30,14 +29,14 @@ import { Stack } from '../../components/Stack/Stack';
    - 1.3.1, 2.4.6: each review is an article named by its title, with its stars, who wrote it, when, and "Verified purchase"
      as a word.
    - 4.1.3: changing the filter or the order says how many reviews it shows.
-   - 4.1.2: Helpful is a toggle button named by the review it's for, pressed or not; the count beside it follows.
+   - 4.1.2: Helpful is a toggle button named by its count and the review it's for, pressed or not.
    - 2.4.3: Show more reviews moves focus to the first one it adds.
    Loading and counting are the app's job: pass the reviews; onHelpful hears each press. */
 
 export interface Review { id: string; stars: number; title: string; body: string; author: string; photo?: string | undefined; date: string; bought: boolean; helpful: number }
 
 export interface ReviewsProps {
-  /** The product's name, for the title and the way back to it. */
+  /** The product's name, for the way back to it. */
   product?: string | undefined;
   /** The reviews, each with its stars, words and who wrote it. */
   reviews?: Review[] | undefined;
@@ -83,7 +82,7 @@ export function pickReviews(reviews: Review[], stars: number, sort: Sort) {
   return reviews.filter((r) => !stars || r.stars === stars).sort(by[sort]);
 }
 
-/** The reviews page: a skip link, a header, then main with the h1, the summary, the filters and the reviews. */
+/** The reviews page: a skip link, a header, then main with the h1, the ratings, the filters and the reviews. */
 export function Reviews({ product = 'Featherlight jacket', reviews = demo, pageSize = 3, onHelpful, loading = false, loadFailed = false, onRetry, online }: ReviewsProps) {
   const locale = useLocale();
   const num = (n: number) => formatNumber(n, locale);
@@ -98,7 +97,7 @@ export function Reviews({ product = 'Featherlight jacket', reviews = demo, pageS
   const list = pickReviews(reviews, Number(stars), sort);
   const visible = list.slice(0, shown);
   const reviewsWords = (n: number) => `${num(n)} ${n === 1 ? 'review' : 'reviews'}`;
-  const helpfulWords = (n: number) => (!n ? 'No one has marked this helpful yet' : `${num(n)} ${n === 1 ? 'person found this helpful' : 'people found this helpful'}`);
+  const starsWords = (n: number) => `${num(n)} ${n === 1 ? 'star' : 'stars'}`;
 
   const more = () => { firstAdded.current = list[shown]?.id ?? null; setPages((p) => p + 1); };
   React.useEffect(() => {
@@ -111,64 +110,68 @@ export function Reviews({ product = 'Featherlight jacket', reviews = demo, pageS
   return (
     <div className="min-h-screen bg-bg text-fg">
       <SkipLink />
-      <SiteHeader current="Clothes" product="Acme Outdoors" bag={2} person={null} />
+      <SiteHeader current="Clothes" product="Acme Outdoors" cart={2} />
       <Container as="main" size="lg" className="py-8 outline-none" id="main" aria-busy={loading && !loadFailed ? true : undefined}>
         <Stack gap={0}>
           <OfflineBanner online={online} placement="inline" className="mb-6">These are the reviews loaded before you went offline. Marking one helpful needs a connection.</OfflineBanner>
-          <PageHeader breadcrumb={[{ label: product, href: '#product' }, { label: 'Reviews' }]} title={`Reviews of the ${product}`} />
+          <PageHeader breadcrumb={[{ label: product, href: '#product' }, { label: 'Reviews' }]} title="Customer reviews" />
           {loadFailed ? <div className="pt-6"><EmptyLoadFailed title="Couldn’t load the reviews" onRetry={onRetry} headingLevel={2} /></div>
             : loading ? <Card className="mt-6"><Skeleton shape="text" lines={6} label="Loading reviews" /></Card> : (<>
           <div className="grid grid-cols-1 gap-x-16 gap-y-8 pt-6 md:grid-cols-3">
-            <section aria-labelledby="reviews-summary" className="flex flex-col gap-4 top-6 md:sticky md:self-start">
-              <h2 id="reviews-summary" className="m-0 text-lg font-semibold">Overall</h2>
+            <section aria-label="Ratings" className="flex flex-col gap-5 top-6 md:sticky md:self-start">
               <div className="flex flex-wrap items-center gap-4">
-                <span aria-hidden="true" className="text-6xl font-semibold tabular-nums">{formatNumber(average, locale, { minimumFractionDigits: 1 })}</span>
+                <span aria-hidden="true" className="text-5xl font-semibold tabular-nums">{formatNumber(average, locale, { minimumFractionDigits: 1 })}</span>
                 <div className="flex flex-col gap-1">
                   <Rating readOnly value={average} allowHalf />
-                  <p className="m-0 text-sm text-fg-secondary"><span className="sr-only">{formatNumber(average, locale, { minimumFractionDigits: 1 })} </span>from {reviewsWords(reviews.length)}</p>
+                  <p className="m-0 text-sm text-fg-secondary">{reviewsWords(reviews.length)}</p>
                 </div>
               </div>
-              <ul role="list" className="m-0 flex list-none flex-col gap-2 p-0">
-                {counts.map((c) => (
-                  <li key={c.stars}>
-                    <Meter label={`${num(c.stars)} ${c.stars === 1 ? 'star' : 'stars'}`} showValue size="sm" value={c.count} max={Math.max(1, reviews.length)}
-                      formatValue={(v) => `${reviewsWords(v)}, ${formatNumber(reviews.length ? v / reviews.length : 0, locale, { style: 'percent' })}`} />
-                  </li>
-                ))}
+              <ul role="list" className="m-0 flex list-none flex-col gap-2 p-0 text-sm">
+                {counts.map((c) => {
+                  const share = formatNumber(reviews.length ? c.count / reviews.length : 0, locale, { style: 'percent' });
+                  return (
+                    <li key={c.stars} className="flex items-center gap-3">
+                      <span aria-hidden="true" className="w-12 shrink-0">{starsWords(c.stars)}</span>
+                      <Meter className="flex-1" style={{ '--meter-fill': 'var(--rating-fill, var(--yellow))', '--meter-fill-edge': 'var(--rating-fill, var(--yellow))' } as React.CSSProperties} aria-label={starsWords(c.stars)}
+                        value={c.count} max={Math.max(1, reviews.length)} formatValue={(v) => `${reviewsWords(v)}, ${share}`} />
+                      <span aria-hidden="true" className="w-10 shrink-0 text-end tabular-nums text-fg-secondary">{share}</span>
+                    </li>
+                  );
+                })}
               </ul>
-              <Button href="#write" variant="secondary" className="self-start">Write a review</Button>
+              <Button href="#write" variant="secondary">Write a review</Button>
             </section>
-            <section aria-labelledby="reviews-list" className="flex flex-col gap-6 md:col-span-2">
-              <h2 id="reviews-list" className="m-0 text-lg font-semibold">Customer reviews</h2>
-              <div className="flex flex-wrap items-end gap-3">
-                <Field label="Show">
-                  <Select value={stars} onChange={(e) => { setStars(e.target.value); setPages(1); }}
-                    options={[{ value: '0', label: 'All stars' }, ...[5, 4, 3, 2, 1].map((s) => ({ value: String(s), label: `${num(s)} ${s === 1 ? 'star only' : 'stars only'}` }))]} />
-                </Field>
-                <Field label="Sort by">
-                  <Select value={sort} onChange={(e) => { setSort(e.target.value as Sort); setPages(1); }}
-                    options={[{ value: 'recent', label: 'Most recent' }, { value: 'helpful', label: 'Most helpful' }, { value: 'high', label: 'Highest stars' }, { value: 'low', label: 'Lowest stars' }]} />
-                </Field>
+            <section aria-label="Reviews" className="flex flex-col md:col-span-2">
+              <div className="flex flex-wrap items-center justify-between gap-3 pb-6">
+                <p role="status" id="reviews-count" className="m-0 text-sm text-fg-secondary">{list.length ? `Showing ${num(visible.length)} of ${reviewsWords(list.length)}` : 'No reviews with these stars yet.'}</p>
+                <div className="flex flex-wrap gap-3">
+                  <Select className="w-36" aria-label="Stars" value={stars} onChange={(e) => { setStars(e.target.value); setPages(1); }}
+                    options={[{ value: '0', label: 'All ratings' }, ...[5, 4, 3, 2, 1].map((s) => ({ value: String(s), label: starsWords(s) }))]} />
+                  <Select className="w-36" aria-label="Sort by" value={sort} onChange={(e) => { setSort(e.target.value as Sort); setPages(1); }}
+                    options={[{ value: 'recent', label: 'Most recent' }, { value: 'helpful', label: 'Most helpful' }, { value: 'high', label: 'Highest rated' }, { value: 'low', label: 'Lowest rated' }]} />
+                </div>
               </div>
-              <p role="status" id="reviews-count" className="m-0 text-sm text-fg-secondary">{list.length ? `Showing ${num(visible.length)} of ${reviewsWords(list.length)}` : 'No reviews with these stars yet.'}</p>
               {visible.map((r) => {
-                const on = pressed.includes(r.id);
+                const on = pressed.includes(r.id), helpful = r.helpful + (on ? 1 : 0);
                 return (
-                  <article key={r.id} aria-labelledby={`review-${r.id}`} className="flex flex-col gap-3 border-t border-separator pt-8">
-                    <Rating readOnly value={r.stars} size="sm" />
-                    <h3 id={`review-${r.id}`} tabIndex={-1} className="m-0 text-lg font-semibold outline-none">{r.title}</h3>
-                    <p className="m-0 flex flex-wrap items-center gap-2 text-sm text-fg-secondary">
-                      <Avatar size="sm" name={r.author} src={r.photo} alt="" /><span className="font-medium text-fg">{r.author}</span>·<FormattedDate value={r.date} dateStyle="long" />{r.bought ? <span>· Verified purchase</span> : null}
-                    </p>
+                  <article key={r.id} aria-labelledby={`review-${r.id}`} className="flex flex-col gap-3 border-t border-separator py-6">
+                    <div className="flex flex-wrap items-center justify-between gap-2">
+                      <Rating readOnly value={r.stars} size="sm" />
+                      <FormattedDate value={r.date} dateStyle="medium" className="text-sm text-fg-secondary" />
+                    </div>
+                    <h2 id={`review-${r.id}`} tabIndex={-1} className="m-0 text-base font-semibold outline-none">{r.title}</h2>
                     <p className="m-0">{r.body}</p>
-                    <div className="flex flex-wrap items-center gap-3">
-                      <ToggleButton size="sm" variant="outline" pressed={on} onPressedChange={(v) => press(r.id, v)} aria-label={`Helpful: ${r.title}`}><Icon icon={ThumbUp} size="sm" />Helpful</ToggleButton>
-                      <span className="text-sm text-fg-secondary">{helpfulWords(r.helpful + (on ? 1 : 0))}</span>
+                    <div className="flex flex-wrap items-center justify-between gap-3 text-sm">
+                      <span className="flex flex-wrap items-center gap-2">
+                        <Avatar size="sm" name={r.author} src={r.photo} alt="" /><span className="font-medium">{r.author}</span>
+                        {r.bought ? <span className="flex items-center gap-1 text-fg-secondary"><Icon icon={Verified} size="sm" />Verified purchase</span> : null}
+                      </span>
+                      <ToggleButton size="sm" variant="outline" pressed={on} onPressedChange={(v) => press(r.id, v)} aria-label={`Helpful${helpful ? `, ${num(helpful)}` : ''}: ${r.title}`}><Icon icon={ThumbUp} size="sm" />{helpful ? `Helpful (${num(helpful)})` : 'Helpful'}</ToggleButton>
                     </div>
                   </article>
                 );
               })}
-              {list.length > shown ? <div><Button variant="outline" onClick={more}>Show more reviews</Button></div> : null}
+              {list.length > shown ? <div className="border-t border-separator pt-6"><Button variant="secondary" onClick={more}>Show more reviews</Button></div> : null}
             </section>
           </div>
           </>)}

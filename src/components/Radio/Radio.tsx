@@ -64,6 +64,10 @@ export interface RadioProps extends Omit<React.InputHTMLAttributes<HTMLInputElem
   /** An icon before the label, in a column of its own, so the label and description share one edge: an Icon's icon,
    *  or any element, such as a logo. Decoration only: the label says it too. */
   icon?: IconSource | undefined;
+  /** Why this choice can't be had now ("Out of stock"): a tile or card gets a line across it, and a screen reader
+   *  hears the words with its name. It can still be picked, so the page can offer a way on, such as "Notify me";
+   *  use disabled for one that can't. */
+  unavailable?: string | undefined;
 }
 
 interface RadioContextValue {
@@ -145,7 +149,7 @@ export const RadioGroup = /* @__PURE__ */ named('RadioGroup', RadioGroupRender) 
    size, invalid, disabled and required; on its own, pass name and checked yourself. size "sm", "md" (default) or
    "lg"; children (the label); description; invalid. className and style go to the <label>, every other prop
    (value, checked, onChange, disabled, aria-*…) and ref to the <input type="radio">. */
-const OWN = { size: 1, icon: 1, variant: 1, labelPlacement: 1, invalid: 1, description: 1, children: 1, className: 1, style: 1, type: 1 } as const;
+const OWN = { size: 1, icon: 1, unavailable: 1, variant: 1, labelPlacement: 1, invalid: 1, description: 1, children: 1, className: 1, style: 1, type: 1 } as const;
 
 function RadioRender({ ref, ...props }: RadioProps & React.RefAttributes<HTMLInputElement>) {
   const nameRef = useNameCheck('Radio', NAME_HOW.label, ref);   // warns when it has no accessible name
@@ -184,9 +188,11 @@ function RadioRender({ ref, ...props }: RadioProps & React.RefAttributes<HTMLInp
   const hasLabel = props.children != null && props.children !== false && props.children !== '';
   const hasDesc = props.description != null && props.description !== false && props.description !== '';
   if (hasDesc) rest['aria-describedby'] = cn(rest['aria-describedby'], descId);
-  if (hasDesc && hasLabel && rest['aria-label'] == null && rest['aria-labelledby'] == null) rest['aria-labelledby'] = labelId;   // the description stays out of the name
+  const gone = props.unavailable;
+  if (gone) rest['aria-describedby'] = cn(rest['aria-describedby'], base + '-gone');
+  if ((hasDesc || gone) && hasLabel && rest['aria-label'] == null && rest['aria-labelledby'] == null) rest['aria-labelledby'] = labelId;   // the description stays out of the name
   return (
-    <label className={cn('srp-radio', 'srp-radio--size-' + size, card && 'srp-radio--card', variant === 'tile' && 'srp-radio--tile', labelFirst && 'srp-radio--label-start', (invalid || (ctx && ctx.invalid)) && 'srp-radio--invalid', rest.disabled && 'srp-radio--disabled', readOnly && 'srp-radio--readonly', !hasLabel && !hasDesc && 'srp-radio--bare', props.className)} data-invalid={(invalid || (ctx && ctx.invalid)) ? '' : undefined} data-readonly={readOnly ? '' : undefined} style={props.style} data-component="radio" data-size={size as string}>
+    <label className={cn('srp-radio', 'srp-radio--size-' + size, card && 'srp-radio--card', variant === 'tile' && 'srp-radio--tile', labelFirst && 'srp-radio--label-start', (invalid || (ctx && ctx.invalid)) && 'srp-radio--invalid', rest.disabled && 'srp-radio--disabled', readOnly && 'srp-radio--readonly', !hasLabel && !hasDesc && 'srp-radio--bare', props.className)} data-invalid={(invalid || (ctx && ctx.invalid)) ? '' : undefined} data-readonly={readOnly ? '' : undefined} data-unavailable={gone ? '' : undefined} style={props.style} data-component="radio" data-size={size as string}>
       <span className="srp-radio__control" key="control">
         <input {...rest} ref={nameRef} type="radio" className="srp-radio__input" key="input" />
         <span className="srp-radio__dot" aria-hidden key="dot" />
@@ -196,6 +202,7 @@ function RadioRender({ ref, ...props }: RadioProps & React.RefAttributes<HTMLInp
         {hasLabel ? <span className="srp-radio__label" id={labelId} key="label">{props.children}</span> : null}
         {hasDesc ? <span className="srp-radio__description" id={descId} key="desc">{props.description}</span> : null}
       </span> : null}
+      {gone ? <span className="srp-visually-hidden" id={base + '-gone'} key="gone">{gone}</span> : null}
     </label>
   );
 }

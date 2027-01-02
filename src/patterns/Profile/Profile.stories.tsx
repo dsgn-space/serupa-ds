@@ -12,7 +12,7 @@ const meta = {
 export default meta;
 type Story = StoryObj<typeof meta>;
 
-/** The form beside a preview of what others see; Discard changes shows once something has changed. */
+/** The photo and the form; Discard changes shows once something has changed. */
 export const Default: Story = {};
 
 /** Saving fails. Change something and press Save profile: the status says so with Try again, and the changes stay. */

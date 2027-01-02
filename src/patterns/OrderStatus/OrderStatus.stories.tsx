@@ -9,7 +9,7 @@ const placed: OrderInfo = {
   events: [{ id: 'e1', at: '2025-03-02T09:30:00', title: 'Order placed' }],
   items: [{ id: 'i1', name: 'Canvas tote', options: 'Natural', quantity: 1, price: 18, picture: TOTE }],
   delivery: 4,
-  payment: 'Visa ending in 4242',
+  payment: { brand: 'Visa', last4: '4242' },
   address: ['Ana Lima', 'Jl. Braga No. 12', 'Bandung 40111', 'Indonesia'],
 };
 const meta = {

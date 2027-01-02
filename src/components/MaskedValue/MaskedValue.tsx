@@ -53,7 +53,7 @@ function MaskedValueRender({ ref, ...props }: MaskedValueProps & React.RefAttrib
   const { masked, kept } = mask(props.value, props.start, props.end);
   const said = kept ? sds.labels.maskedEnding(props.label, kept) : sds.labels.maskedHidden(props.label);
   return (
-    <span {...rest} ref={ref} className={cn('srp-masked-value', shown && 'srp-masked-value--revealed', props.className)} data-component="masked-value">
+    <span {...rest} ref={ref} className={cn('srp-masked-value', props.revealable && 'srp-masked-value--revealable', shown && 'srp-masked-value--revealed', props.className)} data-component="masked-value">
       {/* Show comes first, so it stays where it was as the value appears and a second press hides it again. After the
           value it moved as far as the value grew; the value's width isn't kept free while masked, as that would give
           the secret's length away. */}

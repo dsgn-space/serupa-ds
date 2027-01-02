@@ -89,13 +89,13 @@ export function MembershipChange({ plans = demoPlans, current = 'anytime', nextP
           </div>
           {done ? null : (
             <div className="flex flex-col items-start gap-6">
-              <SegmentedControl size="lg" aria-label="What would you like to do?" value={tab} onValueChange={(v) => { setTab(v); setFailed(false); }} options={[{ value: 'pause', label: 'Pause' }, { value: 'plan', label: 'Change plan' }, { value: 'cancel', label: 'Cancel' }]} />
+              <SegmentedControl size="lg" aria-label="Membership options" value={tab} onValueChange={(v) => { setTab(v); setFailed(false); }} options={[{ value: 'pause', label: 'Pause' }, { value: 'plan', label: 'Change plan' }, { value: 'cancel', label: 'Cancel' }]} />
               {tab === 'pause' ? (
                 <Field group label="Pause for" className="w-full">
                   <RadioGroup variant="card" orientation="horizontal" value={String(months)} onValueChange={(v) => setMonths(Number(v))}>{Array.from({ length: longestPause }, (_, i) => i + 1).map((n) => <Radio key={n} value={String(n)} description={`Back on ${date(addMonths(nextPayment, n))}`}>{`${n} ${n === 1 ? 'month' : 'months'}`}</Radio>)}</RadioGroup>
                 </Field>
               ) : tab === 'plan' ? (
-                <Field group label="Which plan?" className="w-full">
+                <Field group label="Plan" className="w-full">
                   <RadioGroup variant="card" orientation="horizontal" value={other.id} onValueChange={(v) => setTo(v)}>{others.map((p) => <Radio key={p.id} value={p.id} description={`${money(p.price)} a month. ${p.what}.`}>{p.name}</Radio>)}</RadioGroup>
                 </Field>
               ) : null}
@@ -109,7 +109,7 @@ export function MembershipChange({ plans = demoPlans, current = 'anytime', nextP
                   <p className="m-0">{says}</p>
                   <p role="status" className="m-0 text-fg-secondary">{tab === 'cancel' ? `You keep ${money(less)} over the next 12 months.` : `The next 12 months come to ${money(total)}${less ? `, ${money(Math.abs(less))} ${less > 0 ? 'less' : 'more'} than now` : ''}.`}</p>
                 </div>
-                <Button size="lg" loading={busy} onClick={() => save(change)}>{tab === 'pause' ? `Pause until ${date(back)}` : tab === 'plan' ? `Change to ${other.name}` : 'Cancel my membership'}</Button>
+                <Button size="lg" loading={busy} onClick={() => save(change)}>{tab === 'pause' ? `Pause until ${date(back)}` : tab === 'plan' ? `Change to ${other.name}` : 'Cancel membership'}</Button>
               </>
             )}
           </div>

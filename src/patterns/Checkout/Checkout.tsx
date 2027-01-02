@@ -10,7 +10,7 @@ import { RadioGroup, Radio } from '../../components/Radio/Radio';
 import { NumberInput } from '../../components/NumberInput/NumberInput';
 import { FormattedNumber } from '../../components/FormattedNumber/FormattedNumber';
 import { formatNumber } from '../../components/FormattedNumber/formatNumber';
-import { SerupaProvider, useLocale } from '../../internal/provider';
+import { useLocale } from '../../internal/provider';
 import { DescriptionList, DescriptionItem } from '../../components/DescriptionList/DescriptionList';
 import { ErrorSummary, type ErrorSummaryItem } from '../../components/ErrorSummary/ErrorSummary';
 import { announce } from '../../internal/announce';
@@ -134,7 +134,7 @@ export interface CheckoutProps {
   /** Whether the app can reach its server. Left out, it follows the browser; false shows “You’re offline” at the top of
       the page, with what still works. */
   online?: boolean | undefined;
-  /** Where Close leads: the bag they came from. Default: "#bag". */
+  /** Where Close leads: the cart they came from. Default: "#cart". */
   closeHref?: string | undefined;
 }
 
@@ -201,7 +201,7 @@ const later = (m: PaymentMethod | undefined) => m?.kind === 'bank' || m?.kind ==
 /** The checkout page: a skip link, a header, then main with the form (or the review, or the confirmation) and the order summary. */
 export function Checkout({
   lines = demoLines, currency = 'USD', expressPrice = 900, initial, startAtReview, failed: startFailed, placed, onPlaceOrder,
-  methods = demoMethods, instructions: startInstructions, onApplyPromo = demoPromo, promo: startPromo, online, closeHref = '#bag' }: CheckoutProps) {
+  methods = demoMethods, instructions: startInstructions, onApplyPromo = demoPromo, promo: startPromo, online, closeHref = '#cart' }: CheckoutProps) {
   // The first method that can be used is chosen at first, and a saved card's first one that hasn't expired.
   const start = (): CheckoutDetails => {
     const s = { ...blank, ...initial };
@@ -309,10 +309,8 @@ export function Checkout({
               <Heading level={2} size="lg" id="checkout-step" ref={stepHeading} tabIndex={-1} className="outline-none">{titles[step]}</Heading>
 
               {step === 'details' ? (
-                <SerupaProvider size="lg">
-<form noValidate onSubmit={review} className="flex flex-col gap-6">
+                <form noValidate onSubmit={review} className="flex flex-col gap-6">
                   {errors.length ? <ErrorSummary key={tries} errors={errors} headingLevel={3} /> : null}
-                  <p className="m-0 text-sm text-fg-secondary">Fields marked * are required.</p>
                   <div className="flex flex-col gap-4">
                     <Heading level={3}>Contact</Heading>
                     {text('email', 'Email', 'email', { type: 'email', spellCheck: false, autoCapitalize: 'none' }, 'For your receipt and delivery updates.')}
@@ -336,7 +334,7 @@ export function Checkout({
                   <div className="flex flex-col gap-4 border-t border-separator pt-8">
                     <Heading level={3}>Delivery</Heading>
                     <Field label="Delivery method" group>
-                      <RadioGroup name="delivery" variant="card" labelPlacement="start" value={d.delivery} onValueChange={(v) => setD({ ...d, delivery: v })}>
+                      <RadioGroup name="delivery" variant="card" value={d.delivery} onValueChange={(v) => setD({ ...d, delivery: v })}>
                         <Radio value="standard" description="3 to 5 working days">Standard, free</Radio>
                         <Radio value="express" description="Next working day if you order by 2 pm">Express, {money(expressPrice)}</Radio>
                       </RadioGroup>
@@ -364,9 +362,8 @@ export function Checkout({
                       </>
                     )} />
                   </div>
-                  <div><Button type="submit">Review order</Button></div>
+                  <div><Button type="submit" size="lg">Review order</Button></div>
                 </form>
-</SerupaProvider>
               ) : step === 'review' ? (
                 <div className="flex flex-col gap-4">
                   {failed ? <p className="m-0 text-fg-danger">Your order wasn’t placed. Nothing was charged. Try again, or {method?.kind === 'card' ? 'use another card' : 'choose another way to pay'}.</p> : null}

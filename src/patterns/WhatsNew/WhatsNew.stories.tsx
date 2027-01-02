@@ -1,7 +1,7 @@
 import type { Meta, StoryObj } from '@storybook/react-vite';
 import { WhatsNew } from './WhatsNew';
 
-/* What's new: changes by month, what's new since your last visit marked, a filter by kind, and older months on
+/* What's new: changes by month, what's new since your last visit marked, a picture for the bigger ones, and older months on
    request. WhatsNew.mdx says why each part is there and what stays the app's job. */
 const meta = {
   title: 'Patterns/What’s new',

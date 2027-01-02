@@ -12,7 +12,7 @@ import { RadioGroup, Radio } from '../../components/Radio/Radio';
 import { SegmentedControl } from '../../components/SegmentedControl/SegmentedControl';
 import { ErrorSummary, type ErrorSummaryItem } from '../../components/ErrorSummary/ErrorSummary';
 import { formatNumber } from '../../components/FormattedNumber/formatNumber';
-import { SerupaProvider, useLocale } from '../../internal/provider';
+import { useLocale } from '../../internal/provider';
 import { FlowLayout } from '../../blocks/FlowLayout/FlowLayout';
 import { PageHeader } from '../../blocks/PageHeader/PageHeader';
 import { OfflineBanner } from '../../components/OfflineBanner/OfflineBanner';
@@ -131,10 +131,8 @@ export function Donation({ currency = 'USD', amounts = demoAmounts, defaultAmoun
               <Link href="#about">See how donations are used</Link>
             </section>
           ) : (
-            <SerupaProvider size="lg">
-<form onSubmit={give} noValidate aria-label="Your donation" className="flex flex-col gap-8 pt-6">
+            <form onSubmit={give} noValidate aria-label="Your donation" className="flex flex-col gap-8 pt-6">
               <ErrorSummary key={tries} errors={errors} />
-              <p className="m-0 text-sm text-fg-secondary">Fields marked * are required.</p>
               <Field label="Frequency">
                 <SegmentedControl name="donate-often" fullWidth value={d.monthly} onValueChange={(v) => edit({ monthly: v })}
                   options={[{ value: 'once', label: 'Once' }, { value: 'monthly', label: 'Monthly' }]} />
@@ -173,7 +171,6 @@ export function Donation({ currency = 'USD', amounts = demoAmounts, defaultAmoun
                 <Button type="submit" size="lg" className="w-full" loading={busy}>{amount ? `Donate ${money(amount + added)}${every}` : 'Donate'}</Button>
               </div>
             </form>
-</SerupaProvider>
           )}
         </Stack>
     </FlowLayout>

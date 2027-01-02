@@ -1,5 +1,6 @@
 'use client';
 import * as React from 'react';
+import { MaskedValue } from '../../components/MaskedValue/MaskedValue';
 import { Field } from '../../components/Field/Field';
 import { Input } from '../../components/Input/Input';
 import { Select } from '../../components/Select/Select';
@@ -126,13 +127,14 @@ export function expired(expiry: string, now = new Date()): boolean {
 export const methodOf = (methods: readonly PaymentMethod[], id: string) => methods.find((m) => m.id === id);
 export const providerName = (list: readonly PaymentProvider[], id: string) => list.find((p) => p.id === id)?.name ?? '';
 
-/** The method in the review: "Visa ending in 4242, expires 08/27", "Bank transfer to a BCA virtual account". */
-export function methodSummary(m: PaymentMethod | undefined, a: PaymentAnswers, card: { last4: string; expiry: string }): string {
-  if (!m) return '';
+/** The method in the review: "Visa •••• 4242, expires 08/27", "Bank transfer to a BCA virtual account". */
+export function methodSummary(m: PaymentMethod | undefined, a: PaymentAnswers, card: { last4: string; expiry: string }): React.ReactNode {
+  if (!m) return null;
   switch (m.kind) {
     case 'card': {
       const saved = m.savedCards?.find((c) => c.id === a.savedCard);
-      return saved ? `${saved.brand} ending in ${saved.last4}, expires ${saved.expiry}` : `Card ending in ${card.last4}, expires ${card.expiry}`;
+      const { brand, last4, expiry } = saved ?? { brand: 'Card', ...card };
+      return <>{brand} <MaskedValue label="number" value={`••••${last4}`} />, expires {expiry}</>;
     }
     case 'bank': return `Bank transfer to a ${providerName(m.banks, a.bank)} virtual account`;
     case 'ewallet': return `${providerName(m.providers, a.ewallet)}, on ${a.walletPhone}`;
@@ -151,7 +153,7 @@ export function MethodList({ methods, value, onChange, error }: {
 }) {
   return (
     <Field label="Payment method" group required error={error}>
-      <RadioGroup id="checkout-method" name="method" variant="card" labelPlacement="start" value={value} onValueChange={(v) => onChange(String(v))}>
+      <RadioGroup id="checkout-method" name="method" variant="card" value={value} onValueChange={(v) => onChange(String(v))}>
         {methods.map((m) => (
           <Radio key={m.id} value={m.id} disabled={!!m.unavailable} description={m.unavailable ?? m.description}
             icon={m.logo ? <Mark>{m.logo}</Mark> : <span className={`${TILE} bg-bg-sunken`}><Icon icon={m.icon ?? ICONS[m.kind]} size="sm" /></span>}>
@@ -185,7 +187,7 @@ export function MethodDetails({ method, a, set, error, card }: {
                 const gone = expired(c.expiry);
                 return (
                   <Radio key={c.id} value={c.id} disabled={gone} description={gone ? `Expired ${c.expiry}` : `Expires ${c.expiry}`}>
-                    {c.brand} ending in <bdi>{c.last4}</bdi>
+                    {c.brand} <MaskedValue label="card" value={`••••${c.last4}`} />
                   </Radio>
                 );
               })}

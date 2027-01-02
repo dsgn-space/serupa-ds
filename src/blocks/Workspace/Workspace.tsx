@@ -1,6 +1,6 @@
 'use client';
 import * as React from 'react';
-import { CalendarMonth, CreditCard, Dashboard, Description, Extension, Folder, Group, Inbox, Settings, ViewKanban } from '../../material/outlined';
+import { CalendarMonth, CreditCard, Dashboard, Description, Extension, Folder, Group, Inbox, Settings, ViewKanban } from '../../material/icons';
 import { AppShell } from '../../components/AppShell/AppShell';
 import { Avatar } from '../../components/Avatar/Avatar';
 import { Container, type ContainerSize } from '../../components/Container/Container';
@@ -57,6 +57,10 @@ export interface WorkspaceProps {
   person?: WorkspacePerson | null | undefined;
   /** The widest the page's content gets, as Container's. Default: "xl". */
   size?: ContainerSize | undefined;
+  /** "page" (default): the content has the page's padding and width, and the page scrolls. "panes": the content fills
+      the space beside the sidebar edge to edge, as tall as the screen from lg up, for panes that scroll on their own:
+      an inbox, a map beside its list. */
+  layout?: 'page' | 'panes' | undefined;
   /** "plain" (default), as every pattern has it, or "muted" for a page that is only Cards. */
   background?: 'muted' | 'plain' | undefined;
   /** The page's content is on its way: main says it's busy. Default: false. */
@@ -85,7 +89,7 @@ const NAV: WorkspaceGroup[] = [
 const PERSON: WorkspacePerson = { name: 'Ana Lima', detail: 'Acme Design', src: ANA };
 
 /** The frame of a signed-in app: its places down the side, or in a menu on a phone, and the page in main. */
-export function Workspace({ product = PRODUCT, mark, nav = NAV, current, actions, person = PERSON, size = 'xl', background = 'plain', busy = false, children }: WorkspaceProps) {
+export function Workspace({ product = PRODUCT, mark, nav = NAV, current, actions, person = PERSON, size = 'xl', layout = 'page', background = 'plain', busy = false, children }: WorkspaceProps) {
   const [open, setOpen] = React.useState(false);
   const places = nav.map((g, i) => (
     <SidebarSection key={g.title ?? i} title={g.title}>
@@ -125,7 +129,8 @@ export function Workspace({ product = PRODUCT, mark, nav = NAV, current, actions
             </div>
           )}>{places}</Sidebar>
       )}>
-      <Container size={size} className="py-6 lg:py-8" aria-busy={busy || undefined}>{children}</Container>
+      {layout === 'panes' ? <div className="flex min-w-0 flex-col lg:h-dvh" aria-busy={busy || undefined}>{children}</div>
+        : <Container size={size} className="py-6 lg:py-8" aria-busy={busy || undefined}>{children}</Container>}
     </AppShell>
   );
 }

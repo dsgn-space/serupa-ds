@@ -53,10 +53,10 @@ describe('Patterns/Member check-in', () => {
     await userEvent.keyboard('{Enter}');
     await expect.element(page.getByText('The card ran out on March 20.')).toBeInTheDocument();
     expect(onChange).not.toHaveBeenCalled();
-    await button(/^They paid Rp\s450,000/).click();
+    await button(/^Record payment: Rp\s450,000/).click();
     await expect.element(heading('Andi Wijaya is in')).toBeInTheDocument();
     await field().fill('anisa');
-    await button('Check in this once').click();
+    await button('Check in anyway').click();
     await expect.element(heading('Anisa Rahman is in')).toBeInTheDocument();
     expect(onChange.mock.calls).toEqual([[{ kind: 'paid', member: part({ name: 'Andi Wijaya', stop: undefined }) }], [part({ kind: 'once' })]]);
   });

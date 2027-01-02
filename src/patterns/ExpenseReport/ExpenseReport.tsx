@@ -1,6 +1,6 @@
 'use client';
 import * as React from 'react';
-import { BeachAccess, Delete, Draft as DraftIcon, Group, Home, ReceiptLong, Schedule } from '../../material/outlined';
+import { BeachAccess, Delete, Draft as DraftIcon, Group, Home, ReceiptLong, Schedule } from '../../material/icons';
 import { Button } from '../../components/Button/Button';
 import { SplitButton } from '../../components/SplitButton/SplitButton';
 import { MenuItem } from '../../components/Menu/Menu';
@@ -252,7 +252,6 @@ export function ExpenseReport({ title = 'Trip to Bandung, February', expenses = 
                   <form onSubmit={add} noValidate aria-labelledby="add-expense" className="flex flex-col gap-4">
                     <h2 id="add-expense" className="m-0 text-lg font-semibold">Add an expense</h2>
                     <ErrorSummary key={tries} errors={errors} headingLevel={3} />
-                    <p className="m-0 text-sm text-fg-secondary">Fields marked * are required.</p>
                     <div className="grid gap-4 sm:grid-cols-2">
                       <Field label="Date" error={problems.date} required>
                         <DateField id="expense-date" value={d.date} max={today} onValueChange={(v) => edit({ date: v })} />

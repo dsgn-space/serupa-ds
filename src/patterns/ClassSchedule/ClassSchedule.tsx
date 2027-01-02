@@ -1,6 +1,6 @@
 'use client';
 import * as React from 'react';
-import { EventBusy } from '../../material/outlined';
+import { EventBusy } from '../../material/icons';
 import { Badge } from '../../components/Badge/Badge';
 import { Button } from '../../components/Button/Button';
 import { Card } from '../../components/Card/Card';
@@ -101,9 +101,9 @@ export function ClassSchedule({ classes = DEMO, defaultMine = demoMine, now = NO
   return (
     <div className="min-h-screen bg-bg text-fg">
       <SkipLink />
-      <SiteHeader product="Acme Gym" links={LINKS} current="Classes" search={false} size="xl" />
+      <SiteHeader product="Acme Gym" links={LINKS} current="Classes" search={false} size="lg" />
       <main id="main" className="outline-none" aria-busy={loading && !loadFailed ? true : undefined}>
-        <Container size="xl" className="flex flex-col gap-8 py-8">
+        <Container size="lg" className="flex flex-col gap-8 py-8">
           <OfflineBanner online={online} placement="inline">You can look at the week. Taking or giving up a place needs a connection.</OfflineBanner>
           <Heading level={1}>Class schedule</Heading>
           {waitingToLoad ? (loadFailed ? <EmptyLoadFailed title="Couldn’t load the classes" onRetry={onRetry} headingLevel={2} /> : <Card><Skeleton shape="text" lines={8} label="Loading the classes" /></Card>)
@@ -147,7 +147,7 @@ export function ClassSchedule({ classes = DEMO, defaultMine = demoMine, now = NO
                                 </div>
                                 <div className="flex w-full items-center justify-between gap-4 sm:w-auto">
                                   <p className={`m-0 text-sm ${!place && free > 0 && free <= 3 ? 'font-semibold' : 'text-fg-secondary'}`}>{place === 'line' ? `${c.waiting ?? 0} ahead of you on the waitlist` : place ? `Cancel free until ${time(before(c.start, freeUntil))}` : clash ? `Conflicts with ${clash.name}` : free ? `${free} ${free === 1 ? 'spot' : 'spots'} left` : 'Full'}</p>
-                                  {place ? <Button variant="secondary" aria-label={`${place === 'in' ? 'Cancel' : 'Leave the line'}: ${which}`} onClick={() => leave(c)}>{place === 'in' ? 'Cancel' : 'Leave the line'}</Button>
+                                  {place ? <Button variant="secondary" aria-label={`${place === 'in' ? 'Cancel' : 'Leave waitlist'}: ${which}`} onClick={() => leave(c)}>{place === 'in' ? 'Cancel' : 'Leave waitlist'}</Button>
                                     : <Button variant={free ? 'primary' : 'secondary'} disabled={!!clash} disabledReason={clash ? `Reserved ${clash.name} then` : undefined} aria-label={`${free ? 'Reserve' : 'Join waitlist'}: ${which}`} onClick={() => change(c, free ? 'in' : 'line')}>{free ? 'Reserve' : 'Join waitlist'}</Button>}
                                 </div>
                               </li>
@@ -176,7 +176,7 @@ export function ClassSchedule({ classes = DEMO, defaultMine = demoMine, now = NO
         </Container>
       </main>
       {asking ? (
-        <Dialog open={asking.open} onOpenChange={(open) => setAsking({ ...asking, open })} title={`Give up ${asking.item.name}?`} description={`It starts ${short(asking.item.start)}, and it was free to cancel until ${time(before(asking.item.start, freeUntil))}. Now it costs ${fee}.`}
+        <Dialog open={asking.open} onOpenChange={(open) => setAsking({ ...asking, open })} title={`Cancel ${asking.item.name}?`} description={`It starts ${short(asking.item.start)}, and it was free to cancel until ${time(before(asking.item.start, freeUntil))}. Now it costs ${fee}.`}
           footer={<><Button variant="secondary" onClick={() => setAsking({ ...asking, open: false })}>Keep my place</Button><Button onClick={() => { setAsking({ ...asking, open: false }); change(asking.item, null, lateFee); }}>{`Give it up for ${fee}`}</Button></>} />
       ) : null}
       <Toaster />

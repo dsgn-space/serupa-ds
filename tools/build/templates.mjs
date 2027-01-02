@@ -18,7 +18,6 @@ const PUBLIC = {
   'material/types': { from: PKG, names: ['IconData'] },
   // Every Material Symbol: serupa-ds/icons exports each by its name.
   'material/icons': { from: `${PKG}/icons`, names: '*' },
-  'material/outlined': { from: `${PKG}/icons/outlined`, names: '*' },
 };
 const KINDS = { patterns: 'pattern', blocks: 'block' };
 

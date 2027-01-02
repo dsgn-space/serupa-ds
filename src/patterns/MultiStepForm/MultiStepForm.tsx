@@ -1,7 +1,5 @@
 'use client';
 import * as React from 'react';
-import { SerupaProvider } from '../../internal/provider';
-import { Group, Person } from '../../material/outlined';
 import { SkipLink } from '../../components/SkipLink/SkipLink';
 import { Heading } from '../../components/Heading/Heading';
 import { Button } from '../../components/Button/Button';
@@ -76,7 +74,7 @@ const COUNTRIES = [
 ];
 const CURRENCIES = [{ value: 'IDR', label: 'Indonesian rupiah (IDR)' }, { value: 'SGD', label: 'Singapore dollar (SGD)' }, { value: 'USD', label: 'US dollar (USD)' }];
 const TYPES: Record<BusinessType, string> = { sole: 'Sole trader', company: 'Limited company', partnership: 'Partnership' };
-const PAYMENTS = { few: 'Fewer than 50 a month', some: '50 to 500 a month', many: 'More than 500 a month' } as const;
+const PAYMENTS = { few: 'Fewer than 50', some: '50 to 500', many: 'More than 500' } as const;
 const STEPS = [{ title: 'Your business' }, { title: 'Contact person' }, { title: 'Account' }, { title: 'Review' }];
 const REVIEW = STEPS.length - 1;
 const EMAIL = /^[^\s@]+@[^\s@.]+(\.[^\s@.]+)+$/;
@@ -190,7 +188,7 @@ export function MultiStepForm({ initial, start = 0, failed: startFailed, sent: s
       <Container as="main" size="md" className="py-8 outline-none" id="main">
         <Stack gap={6}>
           <OfflineBanner online={online} placement="inline">Your answers stay here. Sending them needs a connection.</OfflineBanner>
-          <PageHeader title="Open a business account" description={sent ? undefined : 'Fields marked * are required.'} />
+          <PageHeader title="Open a business account" />
           <Stepper {...s.stepperProps} current={sent ? STEPS.length : s.current} onStepClick={sent || busy ? undefined : s.stepperProps.onStepClick} size="sm" aria-label="Application steps" />
           {sent ? (
             <div className="flex flex-col gap-4">
@@ -205,18 +203,17 @@ export function MultiStepForm({ initial, start = 0, failed: startFailed, sent: s
               <Link href="#home">Go to the home page</Link>
             </div>
           ) : (
-            <SerupaProvider size="lg">
-<form noValidate onSubmit={submit}>
+            <form noValidate onSubmit={submit}>
               <div className="flex flex-col gap-6">
                 <section {...s.panelProps(0)} className="flex flex-col gap-4">
                   {h2(0)}
                   {summary(0)}
-                  {text(0, 'business', 'Business name', 'organization', {}, 'Your registered business name.')}
+                  {text(0, 'business', 'Business name', 'organization')}
                   <Field label="Type of business" group required error={fieldError(0, 'apply-type-sole')}>
-                    <RadioGroup name="type" variant="card" labelPlacement="start" value={a.type} onValueChange={(v) => set('type')(v)} invalid={!!fieldError(0, 'apply-type-sole')}>
-                      <Radio id="apply-type-sole" value="sole" icon={Person} description="Owned and run by one person">{TYPES.sole}</Radio>
-                      <Radio value="company" icon="apartment" description="A registered company">{TYPES.company}</Radio>
-                      <Radio value="partnership" icon={Group} description="Owned by two or more people">{TYPES.partnership}</Radio>
+                    <RadioGroup name="type" variant="card" value={a.type} onValueChange={(v) => set('type')(v)} invalid={!!fieldError(0, 'apply-type-sole')}>
+                      <Radio id="apply-type-sole" value="sole" description="Owned and run by one person">{TYPES.sole}</Radio>
+                      <Radio value="company" description="A registered company">{TYPES.company}</Radio>
+                      <Radio value="partnership" description="Owned by two or more people">{TYPES.partnership}</Radio>
                     </RadioGroup>
                   </Field>
                   {a.type === 'company' ? text(0, 'registration', 'Company registration number', 'off', { spellCheck: false, autoCapitalize: 'characters', className: 'max-w-64' }, 'On the certificate of registration, like 8120001234567.') : null}
@@ -240,7 +237,7 @@ export function MultiStepForm({ initial, start = 0, failed: startFailed, sent: s
                   {text(1, 'role', 'Role in the business', 'organization-title', {}, 'Such as owner, director or finance manager.', true)}
                   {text(1, 'email', 'Email', 'email', { type: 'email', spellCheck: false, autoCapitalize: 'none' }, 'We send the account details here.')}
                   {text(1, 'phone', 'Phone', 'tel', { type: 'tel', className: 'max-w-64' }, 'Only for when we need to check something quickly.')}
-                  <Heading level={3} size="base">Where to post the cards</Heading>
+                  <Heading level={3} size="base">Card delivery</Heading>
                   <Checkbox id={id('sameAddress')} checked={a.sameAddress} onCheckedChange={set('sameAddress')}
                     description={a.line1 ? [a.line1, a.city].filter((p) => p.trim()).join(', ') : undefined}>
                     Post the cards to the business address
@@ -266,8 +263,8 @@ export function MultiStepForm({ initial, start = 0, failed: startFailed, sent: s
                   <Field label="Currency" hint="You can add more currencies later.">
                     <Select id={id('currency')} name="currency" value={a.currency} onChange={(e) => set('currency')(e.target.value)} options={CURRENCIES} />
                   </Field>
-                  <Field label="About how many payments will the business make?" group required error={fieldError(2, 'apply-payments-few')}>
-                    <RadioGroup name="payments" variant="card" labelPlacement="start" value={a.payments} onValueChange={(v) => set('payments')(v)} invalid={!!fieldError(2, 'apply-payments-few')}>
+                  <Field label="Expected payments per month" group required error={fieldError(2, 'apply-payments-few')}>
+                    <RadioGroup name="payments" variant="card" value={a.payments} onValueChange={(v) => set('payments')(v)} invalid={!!fieldError(2, 'apply-payments-few')}>
                       <Radio id="apply-payments-few" value="few">{PAYMENTS.few}</Radio>
                       <Radio value="some">{PAYMENTS.some}</Radio>
                       <Radio value="many">{PAYMENTS.many}</Radio>
@@ -311,7 +308,6 @@ export function MultiStepForm({ initial, start = 0, failed: startFailed, sent: s
                 {nav}
               </div>
             </form>
-</SerupaProvider>
           )}
           {/* The same help, in the same place, on every step (3.2.6). */}
           <aside aria-labelledby="apply-help" className="flex flex-col gap-1 rounded-lg bg-bg-sunken p-4 text-sm">

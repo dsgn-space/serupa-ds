@@ -1,6 +1,6 @@
 'use client';
 import * as React from 'react';
-import { BeachAccess, Group, Home, ReceiptLong, Schedule } from '../../material/outlined';
+import { BeachAccess, Group, Home, ReceiptLong, Schedule } from '../../material/icons';
 import { Button } from '../../components/Button/Button';
 import { Alert } from '../../components/Alert/Alert';
 import { Badge, type BadgeTone } from '../../components/Badge/Badge';

@@ -51,14 +51,14 @@ describe('Patterns/Product compare', () => {
     expect(document.getElementById('compare-rows')!.textContent.replace(/[٠-٩]/g, (c) => String(c.charCodeAt(0) - 0x660))).toBe(`All ${features.length} features`);
   });
 
-  test('Add to bag says so; Remove moves focus to the next product\'s Remove, then the heading and an empty state', async () => {
+  test('Add to cart says so; Remove moves focus to the next product\'s Remove, then the heading and an empty state', async () => {
     const onAddToCart = vi.fn().mockRejectedValueOnce(new Error('offline')).mockResolvedValue(undefined);
     const onRemove = vi.fn();
     const screen = await render(<ProductCompare products={products} features={features} onAddToCart={onAddToCart} onRemove={onRemove} />);
-    await screen.getByRole('button', { name: 'Add to bag: Street One' }).click();
-    await expect.poll(() => document.body.textContent).toContain('Couldn’t add Street One to your bag.');
-    await screen.getByRole('button', { name: 'Add to bag: Street One' }).click();
-    await expect.poll(() => document.body.textContent).toContain('Added Street One to your bag');
+    await screen.getByRole('button', { name: 'Add to cart: Street One' }).click();
+    await expect.poll(() => document.body.textContent).toContain('Couldn’t add Street One to your cart.');
+    await screen.getByRole('button', { name: 'Add to cart: Street One' }).click();
+    await expect.poll(() => document.body.textContent).toContain('Added Street One to your cart');
     await screen.getByRole('button', { name: 'Remove: Calm 300' }).click();
     await expect.poll(() => active().id).toBe('compare-remove-b');
     expect(screen.getByRole('switch').elements()).toHaveLength(0);
@@ -87,16 +87,16 @@ describe('Patterns/Product compare', () => {
 });
 
 describe('Patterns/Product compare: a second press (Audit 5)', () => {
-  test('Add to bag asks once while the bag answers, and Remove removes once', async () => {
+  test('Add to cart asks once while the cart answers, and Remove removes once', async () => {
     const onAddToCart = vi.fn(() => new Promise<void>(() => {}));
     const onRemove = vi.fn();
     const screen = await render(<ProductCompare onAddToCart={onAddToCart} onRemove={onRemove} />);
     const press = (name: string) => { const b = screen.getByRole('button', { name }).element() as HTMLButtonElement; b.click(); b.click(); };
-    press('Add to bag: Calm 300');
+    press('Add to cart: Calm 300');
     press('Remove: Calm 200');
     await new Promise((r) => setTimeout(r, 50));
     expect([onAddToCart.mock.calls.length, onRemove.mock.calls.length]).toEqual([1, 1]);
-    expect(screen.getByRole('button', { name: 'Add to bag: Calm 300' }).element().getAttribute('aria-busy')).toBe('true');
+    expect(screen.getByRole('button', { name: 'Add to cart: Calm 300' }).element().getAttribute('aria-busy')).toBe('true');
   });
 
   test('a product removed, then back in the list the app loads again, can be removed again', async () => {

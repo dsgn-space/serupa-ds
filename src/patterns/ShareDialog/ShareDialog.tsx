@@ -1,6 +1,6 @@
 'use client';
 import * as React from 'react';
-import { Lock, Public } from '../../material/outlined';
+import { Lock, Public } from '../../material/icons';
 import { SkipLink } from '../../components/SkipLink/SkipLink';
 import { Heading } from '../../components/Heading/Heading';
 import { Button } from '../../components/Button/Button';

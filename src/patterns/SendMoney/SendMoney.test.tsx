@@ -28,7 +28,7 @@ describe('Patterns/Send money', () => {
     const screen = await render(<SendMoney />);
     await userEvent.tab();
     expect(active().getAttribute('href')).toBe('#main');
-    expect([document.querySelectorAll('main').length, h1()]).toEqual([1, 'Who are you sending money to?']);
+    expect([document.querySelectorAll('main').length, h1()]).toEqual([1, 'Recipient']);
     const list = screen.getByRole('list', { name: 'Recipients' });
     expect(list.getByRole('button').elements()).toHaveLength(3);
     const search = screen.getByRole('searchbox', { name: 'Search recipients' });
@@ -51,7 +51,7 @@ describe('Patterns/Send money', () => {
     await fill(screen, '2000');
     await next(screen);
     await expect.element(screen.getByText(/The total with fees is more than your/)).toBeVisible();
-    expect(h1()).toBe('Send money to Lena Vogel');
+    expect(h1()).toBe('Amount');
     expect(onSend).not.toHaveBeenCalled();
   });
 
@@ -59,18 +59,18 @@ describe('Patterns/Send money', () => {
     const onSend = vi.fn().mockRejectedValueOnce(new Error('offline')).mockResolvedValueOnce(undefined);
     const screen = await render(<SendMoney onSend={onSend} />);
     await screen.getByRole('button', { name: /^Lena Vogel/ }).click();
-    await expect.poll(() => active().textContent).toBe('Send money to Lena Vogel');
+    await expect.poll(() => active().textContent).toBe('Amount');
     await fill(screen, '100');
     await expect.poll(() => norm(document.getElementById('send-quote')!.textContent)).toMatch(/Lena Vogel gets .*92/);
     await screen.getByRole('textbox', { name: /^Reference/ }).fill('Rent');
     await next(screen);
-    await expect.poll(() => active().textContent).toBe('Review your transfer');
+    await expect.poll(() => active().textContent).toBe('Review');
     expect(norm(document.body.textContent)).toMatch(/Lena Vogel gets.*92/);
     await screen.getByRole('button', { name: 'Edit amount' }).click();
-    await expect.poll(() => active().textContent).toBe('Send money to Lena Vogel');
+    await expect.poll(() => active().textContent).toBe('Amount');
     expect((screen.getByRole('textbox', { name: /^Reference/ }).element() as HTMLInputElement).value).toBe('Rent');
     await screen.getByRole('button', { name: /Recipient/ }).click();
-    await expect.poll(h1).toBe('Who are you sending money to?');
+    await expect.poll(h1).toBe('Recipient');
     await screen.getByRole('button', { name: /^Lena Vogel/ }).click();
     await next(screen);
     await screen.getByRole('button', { name: 'Change recipient' }).click();
@@ -78,12 +78,13 @@ describe('Patterns/Send money', () => {
     await next(screen);
     await screen.getByRole('button', { name: /^Send / }).click();
     await expect.poll(alertText).toContain('No money was sent.');
-    expect(h1()).toBe('Review your transfer');
+    expect(h1()).toBe('Review');
     await screen.getByRole('button', { name: /^Send / }).click();
-    await expect.poll(() => norm(active().textContent)).toMatch(/92.* is on its way to Lena Vogel/);
+    await expect.poll(() => active().textContent).toBe('Transfer sent');
+    expect(norm(document.querySelector('main')!.textContent)).toMatch(/92.* to Lena Vogel/);
     expect(onSend).toHaveBeenLastCalledWith({ to: 'lena', amount: 100, fee: 1, receives: 92, reference: 'Rent' });
     await screen.getByRole('button', { name: 'Make another transfer' }).click();
-    await expect.poll(() => active().textContent).toBe('Who are you sending money to?');
+    await expect.poll(() => active().textContent).toBe('Recipient');
   });
 
   test('a double press of Send sends one transfer', async () => {
@@ -103,9 +104,9 @@ describe('Patterns/Send money', () => {
     ];
     const screen = await render(<SendMoney recipients={all} defaultTo="lena" defaultAmount={100} />);
     await next(screen);
-    await expect.poll(h1).toBe('Review your transfer');
+    await expect.poll(h1).toBe('Review');
     await screen.rerender(<SendMoney recipients={[all[0]!]} defaultTo="lena" defaultAmount={100} />);
-    await expect.poll(h1).toBe('Who are you sending money to?');
+    await expect.poll(h1).toBe('Recipient');
   });
 
   test('to rupiah, what arrives is whole rupiah, as it is shown (rupiah isn\'t paid in cents)', async () => {

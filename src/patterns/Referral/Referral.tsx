@@ -1,6 +1,6 @@
 'use client';
 import * as React from 'react';
-import { Savings, Sell, Send as SendIcon } from '../../material/outlined';
+import { Savings, Sell, Send as SendIcon } from '../../material/icons';
 import { SkipLink } from '../../components/SkipLink/SkipLink';
 import { Button } from '../../components/Button/Button';
 import { Alert } from '../../components/Alert/Alert';
@@ -124,7 +124,7 @@ export function Referral({ link = 'https://acme.example/r/ana-7k2', reward = 10,
   return (
     <div className="min-h-screen bg-bg text-fg">
       <SkipLink />
-      <SiteHeader bag={2} />
+      <SiteHeader cart={2} />
       <Container as="main" size="lg" className="py-8 outline-none" id="main">
         <Stack gap={0}>
           <OfflineBanner online={online} placement="inline" className="mb-6">You can copy your link. Sending invites needs a connection.</OfflineBanner>

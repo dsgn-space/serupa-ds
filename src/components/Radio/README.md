@@ -59,6 +59,7 @@ Drawn from the `Playground` story.
 </Field>
 ```
 
+- Use `unavailable="Out of stock"` for a card or tile that can't be had now: a line crosses it, a screen reader hears the words, and it can still be picked, so the page can offer a way on ("Notify me"). Use `disabled` for one that can't be picked at all.
 - Pass an option's icon as `icon`, not inside the label: it gets its own column, and the description starts under the label rather than under the icon.
 - `labelPlacement="start"` puts the circle at the end of each card, so the titles line up at the card's edge. Use it when the text leads, such as plans with a price, and keep one side for the whole group.
 
@@ -144,6 +145,7 @@ Other props (`aria-label`, `aria-labelledby`, `className`…) and `ref` go to th
 | `invalid` | boolean | `false` | A danger border and `aria-invalid`. In a group, set `invalid` on the RadioGroup instead |
 | `variant` | `'plain'` \| `'card'` \| `'tile'` | the group's, or `'plain'` | `'card'`: the radio, label and description in a bordered card pressed as a whole |
 | `labelPlacement` | `'end'` \| `'start'` | the group's, or `'end'` | The label after the circle, or before it, which puts the circle at the end of the row or card |
+| `unavailable` | string | | Why a card or tile can't be had now ("Out of stock"): a line across it, and the words for screen readers. It can still be picked |
 | `icon` | icon \| node | | An icon, or a logo, before the label in a column of its own, so the label and description share one edge. Hidden from screen readers |
 
 Other props (`id`, `disabled`, `aria-*`, `onChange`…) and `ref` go to the `<input type="radio">`. `className` and `style` go to the `<label>`, which has `data-component="radio"` and `data-size`. In a group, the group sets `name` and `checked` (a radio's own are ignored). Outside one, a Radio is a plain radio: pass `name` and `checked` or `defaultChecked` yourself.
@@ -165,6 +167,7 @@ Each is an optional override: set it on the page, a container or one radio. The 
 | `--radio-dot-color` | `fg-on-accent` | The dot |
 | `--radio-label-color` | `fg` | The label |
 | `--radio-lead-color` | `fg-secondary` | The `icon` beside the label, a step quieter than the label. |
+| `--radio-unavailable-color` | `fg-secondary` | The label of a card or tile that's `unavailable`. |
 | `--radio-description-color` | `fg-secondary` | The description |
 | `--radio-focus-ring` | `fg-accent` | The focus ring |
 | `--radio-invalid` | `danger` | Border and focus ring when invalid |

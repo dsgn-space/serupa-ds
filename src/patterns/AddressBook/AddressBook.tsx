@@ -1,6 +1,6 @@
 'use client';
 import * as React from 'react';
-import { Delete, LocationOn } from '../../material/outlined';
+import { Delete, LocationOn } from '../../material/icons';
 import { SkipLink } from '../../components/SkipLink/SkipLink';
 import { Button } from '../../components/Button/Button';
 import { ErrorSummary, type ErrorSummaryItem } from '../../components/ErrorSummary/ErrorSummary';
@@ -166,15 +166,14 @@ export function AddressBook({ addresses: start = demo, defaultId, countries = CO
   return (
     <div className="min-h-screen bg-bg text-fg">
       <SkipLink />
-      <SiteHeader bag={2} />
+      <SiteHeader cart={2} />
       <Container as="main" size="lg" className="py-8 outline-none" id="main" aria-busy={loading && !loadFailed ? true : undefined}>
         <Stack gap={0}>
           <OfflineBanner online={online} placement="inline" className="mb-6">These are your saved addresses. Saving a change needs a connection.</OfflineBanner>
           <PageHeader breadcrumb={[{ label: 'Account', href: '#account' }, { label: 'Addresses' }]} title="Addresses"
-            description="Your default address is preselected at checkout."
             primary={loading || loadFailed ? undefined : { label: 'Add address', icon: 'add', onSelect: () => open(blank) }} />
           <section aria-labelledby="saved" className="flex flex-col gap-4 pt-6">
-            <h2 id="saved" ref={heading} tabIndex={-1} className="m-0 text-lg font-semibold outline-none">Saved addresses ({formatNumber(shown.length, locale)})</h2>
+            <h2 id="saved" ref={heading} tabIndex={-1} className="sr-only">Saved addresses ({formatNumber(shown.length, locale)})</h2>
             {loadFailed ? <EmptyLoadFailed title="Couldn’t load your addresses" onRetry={onRetry} headingLevel={3} />
               : loading ? <Card><Skeleton shape="text" lines={5} label="Loading addresses" /></Card>
               : !shown.length ? <EmptyState icon={LocationOn} title="No addresses yet" description="Save an address for faster checkout." headingLevel={3} />
@@ -194,7 +193,6 @@ export function AddressBook({ addresses: start = demo, defaultId, countries = CO
                             <div>{a.city} {a.postalCode}</div><div>{a.country}</div>
                             {a.phone ? <div>{a.phone}</div> : null}
                           </address>
-                          {isDef && shown.length > 1 ? <p className="m-0 text-sm text-fg-secondary">Set another default address to remove this one.</p> : null}
                           <div className="mt-auto flex flex-wrap gap-2">
                             <Button id={`edit-${a.id}`} variant="outline" aria-label={`Edit ${a.label}`} onClick={() => open(a)}>Edit</Button>
                             {isDef && shown.length > 1 ? null : <Button id={`remove-${a.id}`} variant="ghost" startIcon={Delete} aria-label={`Remove ${a.label}`} onClick={() => remove(a)}>Remove</Button>}
@@ -208,7 +206,7 @@ export function AddressBook({ addresses: start = demo, defaultId, countries = CO
               )}
           </section>
 
-          <Dialog open={!!draft} onOpenChange={(o) => { if (!o && !busy) setDraft(null); }} title={draft?.id ? `Edit ${draft.label || 'address'}` : 'Add an address'} description="Fields marked * are required.">
+          <Dialog open={!!draft} onOpenChange={(o) => { if (!o && !busy) setDraft(null); }} title={draft?.id ? `Edit ${draft.label || 'address'}` : 'Add an address'}>
             {draft ? (
               <form onSubmit={save} noValidate className="flex flex-col gap-4">
                 <ErrorSummary key={tries} errors={errors} headingLevel={3} />

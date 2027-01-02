@@ -62,11 +62,9 @@ describe('Patterns/Profile', () => {
     expect(onSave).not.toHaveBeenCalled();
   });
 
-  test('editing shows the preview at once and offers Discard changes, which puts back what was saved', async () => {
+  test('editing offers Discard changes, which puts back what was saved', async () => {
     const screen = await render(<Profile profile={me} />);
     await screen.getByRole('textbox', { name: /^Bio/ }).fill('Maps and cats.');
-    const preview = screen.getByRole('region', { name: 'Preview' });
-    await expect.poll(() => preview.element().textContent).toContain('Maps and cats.');
     await screen.getByRole('button', { name: 'Discard changes' }).click();
     expect((screen.getByRole('textbox', { name: /^Bio/ }).element() as HTMLTextAreaElement).value).toBe('Designer.');
     expect(screen.getByRole('button', { name: 'Discard changes' }).elements()).toHaveLength(0);
@@ -135,11 +133,21 @@ describe('Patterns/Profile', () => {
     expect(onSave.mock.calls[0]![0]).toEqual({ ...me, timeZone: 'Asia/Tokyo' });
   });
 
+  test('a photo that’s too big, or isn’t one, is said beside the buttons and not taken', async () => {
+    const screen = await render(<Profile profile={me} />);
+    const input = document.getElementById('profile-photo') as HTMLInputElement;
+    await userEvent.upload(input, [new File([new Uint8Array(3 * 1024 * 1024)], 'big.png', { type: 'image/png' })]);
+    await expect.element(screen.getByText('Choose a photo up to 2 MB.')).toBeVisible();
+    await userEvent.upload(input, [new File(['a'], 'notes.txt', { type: 'text/plain' })]);
+    await expect.element(screen.getByText('Choose a JPEG, PNG or WebP image.')).toBeVisible();
+    expect(document.querySelector('[role="img"][aria-label="Photo of Ana Lima"] img')).toBeNull();
+  });
+
   test('a photo can be removed, and a save that fails says so, keeps the changes and saves again from Try again', async () => {
     let fail = true;
     const onSave = vi.fn(() => (fail ? Promise.reject(new Error('offline')) : Promise.resolve()));
     const screen = await render(<Profile profile={{ ...me, photo: 'https://example.com/ana.png' }} onSave={onSave} />);
-    await screen.getByRole('button', { name: 'Remove photo' }).click();
+    await screen.getByRole('button', { name: 'Remove', exact: true }).click();
     expect(document.querySelector('[role="img"][aria-label="Photo of Ana Lima"] img')).toBeNull();
     await screen.getByRole('button', { name: 'Save profile' }).click();
     await expect.poll(alertText).toContain('Couldn’t save your profile. Your changes are still here.');

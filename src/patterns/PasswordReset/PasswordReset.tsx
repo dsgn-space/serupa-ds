@@ -162,7 +162,7 @@ export function PasswordReset({ start = 'request', email: email0 = '', onRequest
             </>
           ) : step === 'choose' ? (
             <>
-              {title('Choose a new password')}
+              {title('Create new password')}
               <form noValidate onSubmit={choose} className="flex flex-col gap-4">
                 {/* Tells a password manager which account the new password is for. */}
                 <Field label="Account">
@@ -195,7 +195,7 @@ export function PasswordReset({ start = 'request', email: email0 = '', onRequest
             </>
           ) : (
             <>
-              {title('Your password is changed')}
+              {title('Password changed')}
               <p className="m-0">We signed you out on your other devices. Sign in with your new password.</p>
               <Button href={signInHref} className="self-start">Sign in</Button>
             </>

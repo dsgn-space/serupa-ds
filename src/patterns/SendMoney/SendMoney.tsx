@@ -1,5 +1,6 @@
 'use client';
 import * as React from 'react';
+import { MaskedValue } from '../../components/MaskedValue/MaskedValue';
 import { Alert } from '../../components/Alert/Alert';
 import { Avatar } from '../../components/Avatar/Avatar';
 import { Button } from '../../components/Button/Button';
@@ -15,7 +16,7 @@ import { OfflineBanner } from '../../components/OfflineBanner/OfflineBanner';
 import { SearchInput } from '../../components/SearchInput/SearchInput';
 import { Stack } from '../../components/Stack/Stack';
 import { formatNumber } from '../../components/FormattedNumber/formatNumber';
-import { SerupaProvider, useLocale } from '../../internal/provider';
+import { useLocale } from '../../internal/provider';
 import { FlowLayout } from '../../blocks/FlowLayout/FlowLayout';
 import { CHEN, DEWI, LENA } from './sendMoneyPictures';
 
@@ -35,7 +36,7 @@ const shownDigits = (currency: string) => (formatNumber(0, 'en-US', { format: 'c
    - 3.3.4, 4.1.3: Send shows it's busy; a transfer that can't be sent says nothing was sent and stays on the review.
    Moving the money is the app's job: onSend gets the transfer; reject when it can't be sent. */
 
-export interface Recipient { id: string; name: string; bank: string; photo?: string | undefined; currency: string; rate: number; arrives: string }
+export interface Recipient { id: string; name: string; bank: string; /** The last four digits of their account. */ last4?: string | undefined; photo?: string | undefined; currency: string; rate: number; arrives: string }
 export interface Transfer { to: string; amount: number; fee: number; receives: number; reference: string }
 
 export interface SendMoneyProps {
@@ -57,10 +58,12 @@ export interface SendMoneyProps {
 }
 
 const demoRecipients: Recipient[] = [
-  { id: 'dewi', photo: DEWI, name: 'Dewi Lestari', bank: 'Bank Mandiri, •••• 4821', currency: 'IDR', rate: 15890, arrives: 'Within an hour' },
-  { id: 'chen', photo: CHEN, name: 'Chen Wei', bank: 'Bank of China, •••• 0037', currency: 'CNY', rate: 7.12, arrives: 'In 1 to 2 business days' },
-  { id: 'lena', photo: LENA, name: 'Lena Vogel', bank: 'Sparkasse, •••• 3104', currency: 'EUR', rate: 0.92, arrives: 'Tomorrow' },
+  { id: 'dewi', photo: DEWI, name: 'Dewi Lestari', bank: 'Bank Mandiri', last4: '4821', currency: 'IDR', rate: 15890, arrives: 'Within an hour' },
+  { id: 'chen', photo: CHEN, name: 'Chen Wei', bank: 'Bank of China', last4: '0037', currency: 'CNY', rate: 7.12, arrives: 'In 1 to 2 business days' },
+  { id: 'lena', photo: LENA, name: 'Lena Vogel', bank: 'Sparkasse', last4: '3104', currency: 'EUR', rate: 0.92, arrives: 'Tomorrow' },
 ];
+const BankName = ({ of }: { of: Recipient }) => <>{of.bank}{of.last4 ? <> <MaskedValue label="account" value={`••••${of.last4}`} /></> : null}</>;
+
 /** The fee, what leaves your account and what arrives, for an amount at a rate: each rounded to the cent, or to the
     decimals each currency has (`digits`: 0 for yen or rupiah, which aren't paid in cents). */
 export function transferQuote(amount: number, rate: number, fee: { rate: number; min: number }, digits = { from: 2, to: 2 }) {
@@ -102,7 +105,7 @@ export function SendMoney({ defaultTo = '', defaultAmount, account = { currency:
   const view = step < 3 && step > 0 && !who ? 0 : step;
   const q = transferQuote(amount ?? 0, who?.rate ?? 1, fee, { from: shownDigits(account.currency), to: shownDigits(who?.currency ?? account.currency) });
   const go = (next: Step) => { moved.current = true; setFailed(false); setStep(next); };
-  const found = recipients.filter((r) => `${r.name} ${r.bank}`.toLocaleLowerCase(locale).includes(query.trim().toLocaleLowerCase(locale)));
+  const found = recipients.filter((r) => `${r.name} ${r.bank} ${r.last4 ?? ''}`.toLocaleLowerCase(locale).includes(query.trim().toLocaleLowerCase(locale)));
 
   const review = (e: React.FormEvent) => {
     e.preventDefault();
@@ -122,7 +125,7 @@ export function SendMoney({ defaultTo = '', defaultAmount, account = { currency:
   const again = () => { setAmount(null); setReference(''); setTo(''); setQuery(''); setProblem(undefined); go(0); };
   React.useEffect(() => { if (moved.current) heading.current?.focus(); }, [view]);
 
-  const title = (words: React.ReactNode) => <Heading level={1} size="2xl" ref={heading} tabIndex={-1} className="text-balance outline-none">{words}</Heading>;
+  const title = (words: React.ReactNode) => <Heading level={1} size="3xl" ref={heading} tabIndex={-1} className="text-balance outline-none">{words}</Heading>;
   const costs = who && amount ? (
     <>
       <DescriptionItem term={`${who.name} gets`} emphasis>{money(q.receives, who.currency)}</DescriptionItem>
@@ -134,18 +137,17 @@ export function SendMoney({ defaultTo = '', defaultAmount, account = { currency:
   return (
     <FlowLayout product="Acme Bank" steps={STEPS} current={view} stepsLabel="Transfer steps" closeHref="#accounts"
       onStepClick={view === 3 || busy ? undefined : (i) => go(i as Step)}>
-      <SerupaProvider size="lg">
         <Stack gap={6}>
           <OfflineBanner online={online} placement="inline">You can prepare a transfer now and send it once you’re back online.</OfflineBanner>
           {view === 0 ? (
             <>
-              {title('Who are you sending money to?')}
+              {title('Recipient')}
               <SearchInput aria-label="Search recipients" placeholder="Name or bank" value={query} onChange={(e) => setQuery(e.target.value)} onClear={() => setQuery('')} />
               <p role="status" className="sr-only">{query.trim() ? `${formatNumber(found.length, locale)} ${found.length === 1 ? 'recipient' : 'recipients'}` : ''}</p>
               {found.length ? (
                 <List aria-label="Recipients" divided="inset">
                   {found.map((r) => (
-                    <ListItem key={r.id} leading={<Avatar size="lg" name={r.name} src={r.photo} alt="" />} title={r.name} description={r.bank}
+                    <ListItem key={r.id} leading={<Avatar size="lg" name={r.name} src={r.photo} alt="" />} title={r.name} description={<BankName of={r} />}
                       trailing={<span className="text-sm text-fg-secondary">{r.currency}</span>} onClick={() => { setTo(r.id); go(1); }} />
                   ))}
                 </List>
@@ -153,16 +155,13 @@ export function SendMoney({ defaultTo = '', defaultAmount, account = { currency:
             </>
           ) : view === 1 && who ? (
             <form onSubmit={review} noValidate className="flex flex-col gap-6">
-              <div className="flex flex-col gap-2">
-                {title(`Send money to ${who.name}`)}
-                <p className="m-0 text-sm text-fg-secondary">Fields marked * are required.</p>
-              </div>
+              {title('Amount')}
               <Field label="You send" id="send-amount" hint={`${money(account.balance)} available`} error={problem} required>
                 <NumberInput variant="display" currency={account.currency} min={0} value={amount} placeholder={money(0)}
                   onValueChange={(v) => { setAmount(v); setProblem(undefined); }} />
               </Field>
               {costs ? (
-                <DescriptionList layout="split">
+                <DescriptionList layout="split" className="text-sm">
                   {costs}
                   <DescriptionItem term="Total" emphasis>{money(q.total)}</DescriptionItem>
                 </DescriptionList>
@@ -173,16 +172,16 @@ export function SendMoney({ defaultTo = '', defaultAmount, account = { currency:
               <Field label="Reference" id="send-reference" hint={`${who.name} will see this.`} optional>
                 <Input maxLength={35} value={reference} onChange={(e) => setReference(e.target.value)} />
               </Field>
-              <Button type="submit" className="w-full">Continue</Button>
+              <Button type="submit" size="lg" className="w-full">Continue</Button>
             </form>
           ) : view === 2 && who ? (
             <>
-              {title('Review your transfer')}
+              {title('Review')}
               <List aria-label="Recipient" divided={false}>
-                <ListItem className="px-0" leading={<Avatar size="lg" name={who.name} src={who.photo} alt="" />} title={who.name} description={who.bank}
+                <ListItem className="px-0" leading={<Avatar size="lg" name={who.name} src={who.photo} alt="" />} title={who.name} description={<BankName of={who} />}
                   trailing={<Button size="sm" variant="secondary" aria-label="Change recipient" disabled={busy} disabledReason="Your transfer is being sent" onClick={() => go(0)}>Change</Button>} />
               </List>
-              <DescriptionList layout="split" className="border-t border-separator pt-6">
+              <DescriptionList layout="split" className="border-t border-separator pt-6 text-sm">
                 <DescriptionItem term="You send">{money(amount!)}</DescriptionItem>
                 {costs}
                 {reference.trim() ? <DescriptionItem term="Reference">{reference.trim()}</DescriptionItem> : null}
@@ -190,8 +189,8 @@ export function SendMoney({ defaultTo = '', defaultAmount, account = { currency:
               </DescriptionList>
               {failed ? <Alert tone="danger" title="Transfer failed">No money was sent. Please try again.</Alert> : null}
               <div className="flex flex-col gap-3">
-                <Button className="w-full" onClick={send} loading={busy}>Send {money(q.total)}</Button>
-                <Button className="w-full" variant="ghost" onClick={() => go(1)} disabled={busy} disabledReason="Your transfer is being sent">Edit amount</Button>
+                <Button size="lg" className="w-full" onClick={send} loading={busy}>Send {money(q.total)}</Button>
+                <Button size="lg" className="w-full" variant="ghost" onClick={() => go(1)} disabled={busy} disabledReason="Your transfer is being sent">Edit amount</Button>
               </div>
               <p className="m-0 text-center text-sm text-fg-secondary">Transfers can’t be canceled once sent.</p>
             </>
@@ -199,17 +198,16 @@ export function SendMoney({ defaultTo = '', defaultAmount, account = { currency:
             <div className="flex flex-col items-center gap-6 py-8 text-center">
               <IconTile icon="check" tone="success" size="xl" shape="circle" />
               <div className="flex flex-col gap-2">
-                {title(`${money(done.receives, done.who.currency)} is on its way to ${done.who.name}`)}
-                <p className="m-0 text-fg-secondary">Arrives {done.who.arrives.replace(/^./, (c) => c.toLocaleLowerCase(locale))}. We’ve emailed your receipt.</p>
+                {title('Transfer sent')}
+                <p className="m-0 text-fg-secondary"><span className="font-semibold text-fg">{money(done.receives, done.who.currency)}</span> to {done.who.name}. Arrives {done.who.arrives.replace(/^./, (c) => c.toLocaleLowerCase(locale))}.</p>
               </div>
               <div className="flex w-full flex-col gap-3">
-                <Button className="w-full" href="#accounts">Done</Button>
-                <Button className="w-full" variant="ghost" onClick={again}>Make another transfer</Button>
+                <Button size="lg" className="w-full" href="#accounts">Done</Button>
+                <Button size="lg" className="w-full" variant="ghost" onClick={again}>Make another transfer</Button>
               </div>
             </div>
           ) : null}
         </Stack>
-      </SerupaProvider>
     </FlowLayout>
   );
 }

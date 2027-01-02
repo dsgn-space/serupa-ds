@@ -1,6 +1,6 @@
 'use client';
 import * as React from 'react';
-import { BeachAccess, ContentCopy, Delete, Group, Home, ReceiptLong, Schedule } from '../../material/outlined';
+import { BeachAccess, ContentCopy, Delete, Group, Home, ReceiptLong, Schedule } from '../../material/icons';
 import { Alert } from '../../components/Alert/Alert';
 import { Button } from '../../components/Button/Button';
 import { Field } from '../../components/Field/Field';
@@ -201,7 +201,7 @@ export function Timesheet({ weekStart = '2026-02-09', projects = demoProjects, d
               <ErrorSummary key={tries} errors={errors} />
               <div className="flex flex-col gap-3">
                 <p className="m-0 font-medium" id="ts-total">
-                    {hoursWords(totals.week)} this week{totals.week < expected ? `, ${hoursWords(roundHours(expected - totals.week))} under the ${num(expected)} expected.` : '.'}
+                    {num(totals.week)} of {hoursWords(expected)}
                   </p>
                 <Progress aria-labelledby="ts-total" value={Math.min(totals.week, expected)} max={expected} tone={totals.week >= expected ? 'success' : 'primary'} />
               </div>

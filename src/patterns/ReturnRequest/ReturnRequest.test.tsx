@@ -14,7 +14,7 @@ const items: ReturnItem[] = [{ id: 'a', name: 'A', price: 30 }, { id: 'b', name:
 describe('Patterns/Return request', () => {
   test('what\'s missing, and what comes back', () => {
     expect(returnProblems([], {})).toEqual({ 'return-items': 'Select at least one item to return.' });
-    expect(returnProblems(['a', 'b'], { a: 'size' })).toEqual({ 'reason-b': 'Choose why you’re returning it.' });
+    expect(returnProblems(['a', 'b'], { a: 'size' })).toEqual({ 'reason-b': 'Choose a reason.' });
     expect(returnProblems(['a'], { a: 'size' })).toEqual({});
     expect(refundOf(items, ['a'], { a: 'size' }, false, 5)).toEqual({ value: 30, cost: 0, refund: 30 });
     expect(refundOf(items, ['a'], { a: 'size' }, true, 5)).toEqual({ value: 30, cost: 5, refund: 25 });
@@ -48,11 +48,11 @@ describe('Patterns/Return request', () => {
     expect(described(screen.getByRole('group', { name: /Select items to return/ }).element())).not.toContain('Select at least one');
     await screen.getByRole('button', { name: 'Submit return' }).click();
     await expect.poll(() => active().textContent).toMatch(/^There is a problem/);
-    expect(screen.getByRole('link', { name: 'Choose why you’re returning it.' }).element().getAttribute('href')).toBe('#reason-i1');
-    await screen.getByRole('link', { name: 'Choose why you’re returning it.' }).click();
+    expect(screen.getByRole('link', { name: 'Choose a reason.' }).element().getAttribute('href')).toBe('#reason-i1');
+    await screen.getByRole('link', { name: 'Choose a reason.' }).click();
     await expect.poll(() => active().id).toBe('reason-i1');
-    expect(screen.getByRole('combobox', { name: /^Why are you returning the Linen shirt/ }).elements()).toHaveLength(1);
-    expect(described(active())).toContain('Choose why you’re returning it.');
+    expect(screen.getByRole('combobox', { name: /^Reason for returning Linen shirt/ }).elements()).toHaveLength(1);
+    expect(described(active())).toContain('Choose a reason.');
     expect(onSend).not.toHaveBeenCalled();
   });
 
@@ -107,9 +107,9 @@ describe('Patterns/Return request', () => {
     await screen.getByRole('checkbox', { name: /Linen shirt/ }).click();
     await screen.getByRole('checkbox', { name: /Canvas tote/ }).click();
     await screen.getByRole('button', { name: 'Submit return' }).click();
-    await expect.poll(() => screen.getByRole('link', { name: 'Choose why you’re returning it.' }).elements().length).toBe(2);
+    await expect.poll(() => screen.getByRole('link', { name: 'Choose a reason.' }).elements().length).toBe(2);
     await screen.getByRole('checkbox', { name: /Canvas tote/ }).click();
-    await expect.poll(() => screen.getByRole('link', { name: 'Choose why you’re returning it.' }).elements().map((e) => e.getAttribute('href'))).toEqual(['#reason-i1']);
+    await expect.poll(() => screen.getByRole('link', { name: 'Choose a reason.' }).elements().map((e) => e.getAttribute('href'))).toEqual(['#reason-i1']);
   });
 });
 

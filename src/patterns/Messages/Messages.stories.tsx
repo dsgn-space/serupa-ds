@@ -12,7 +12,7 @@ export default meta;
 type Story = StoryObj<typeof meta>;
 
 /** A conversation open beside the others, one of them unread. Write a message and press Enter to send it. */
-export const Default: Story = { args: { defaultOpen: 'ana' } };
+export const Default: Story = { args: { defaultOpen: 'dewi' } };
 
 /** Nothing open yet, as the page starts: no message is marked read before someone sees it. */
 export const NoneOpen: Story = {};

@@ -1,6 +1,6 @@
 'use client';
 import * as React from 'react';
-import { Explore, FolderOpen } from '../../material/outlined';
+import { Explore, FolderOpen } from '../../material/icons';
 import { Heading } from '../../components/Heading/Heading';
 import { Card } from '../../components/Card/Card';
 import { Button } from '../../components/Button/Button';

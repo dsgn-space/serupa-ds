@@ -340,6 +340,16 @@ describe('Radio', () => {
     await expect.poll(() => edge('M')).toEqual(['1px', color('var(--fg-accent)'), 'none']);
   });
 
+  test('unavailable: a line across the tile, said after its name, and still a choice that can be picked', async () => {
+    await render(<RadioGroup aria-label="Size" variant="tile" orientation="horizontal"><Radio value="m">M</Radio><Radio value="xl" unavailable="Out of stock">XL</Radio></RadioGroup>);
+    const xl = page.getByRole('radio', { name: 'XL', exact: true });
+    await expect.element(xl).toHaveAccessibleDescription('Out of stock');
+    const line = (name: string) => getComputedStyle(page.getByRole('radio', { name, exact: true }).element().closest('label')!, '::before').backgroundImage;
+    expect([line('XL').includes('linear-gradient'), line('M')]).toEqual([true, 'none']);
+    await xl.click();
+    await expect.element(xl).toBeChecked();
+  });
+
   test('variant card, disabled: a fainter edge, and a checked one a neutral fill in place of the tint', async () => {
     await render(<RadioGroup aria-label="Add-ons" variant="card" disabled defaultValue="a">
       <Radio value="a">Gift wrap</Radio>

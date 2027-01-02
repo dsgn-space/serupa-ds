@@ -39,7 +39,7 @@ describe('Patterns/Class schedule', () => {
     await expect.element(page.getByText('Conflicts with Barbell basics')).toBeInTheDocument();
     await button('Join waitlist: Slow yoga').click();
     await expect.element(page.getByText(/ahead of you/)).toBeInTheDocument();
-    await button('Leave the line: Slow yoga').click();
+    await button('Leave waitlist: Slow yoga').click();
     await expect.element(button('Join waitlist: Slow yoga')).toBeInTheDocument();
   });
 
@@ -57,7 +57,7 @@ describe('Patterns/Class schedule', () => {
     const onChange = vi.fn<(change: unknown) => unknown>();
     await show(<ClassSchedule now="2026-03-25T15:00" onChange={onChange} />);
     await button('Cancel: Barbell basics').click();
-    const dialog = page.getByRole('dialog', { name: 'Give up Barbell basics?' });
+    const dialog = page.getByRole('dialog', { name: 'Cancel Barbell basics?' });
     await dialog.getByRole('button', { name: 'Keep my place' }).click();
     await expect.element(dialog).not.toBeInTheDocument();
     await button('Cancel: Barbell basics').click();

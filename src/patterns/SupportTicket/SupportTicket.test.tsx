@@ -30,8 +30,7 @@ describe('Patterns/Support ticket', () => {
     await userEvent.tab();
     expect(active().getAttribute('href')).toBe('#main');
     expect([document.querySelectorAll('main').length, document.querySelector('h1')?.textContent]).toEqual([1, 'Refund missing']);
-    expect(document.body.textContent).toContain('Waiting for your reply');
-    expect(document.body.textContent).toContain('Our support team needs more information from you.');
+    expect(document.body.textContent).toContain('Waiting for you');
     expect(screen.getByRole('article').elements()).toHaveLength(2);
     expect(screen.getByRole('article').elements()[1]!.getAttribute('aria-labelledby')).toBe('msg-b');
     expect(document.getElementById('msg-b')?.textContent).toMatch(/^Rina WijayaSupport, /);
@@ -59,9 +58,25 @@ describe('Patterns/Support ticket', () => {
     await screen.getByRole('button', { name: 'Send reply' }).click();
     await expect.poll(() => screen.getByRole('article').elements()).toHaveLength(3);
     expect(onReply).toHaveBeenLastCalledWith({ body: 'Photo attached.', files: [expect.objectContaining({ name: 'statement.png' })] });
-    expect(document.body.textContent).toContain('Attached: statement.png');
-    expect(document.body.textContent).toContain('We’re looking into it');
+    expect(document.body.textContent).toContain('statement.png');
+    expect(screen.getByText('Open', { exact: true }).elements()).toHaveLength(1);
     expect((document.getElementById('ticket-reply') as HTMLTextAreaElement).value).toBe('');
+  });
+
+  test('files attach as chips that come off again; a wrong kind, a big one or one too many is said by the box', async () => {
+    const screen = await render(<SupportTicket ticket={ticket} />);
+    const input = document.getElementById('ticket-files') as HTMLInputElement;
+    const png = (n: string, bytes = 1) => new File([new Uint8Array(bytes)], n, { type: 'image/png' });
+    await userEvent.upload(input, [png('a.png')]);
+    await expect.poll(() => screen.getByRole('list', { name: 'Files to send' }).element().textContent).toContain('a.png');
+    await userEvent.upload(input, [png('b.png'), png('c.png'), png('d.png')]);
+    await expect.element(screen.getByText('Attach up to 3 files.').first()).toBeVisible();
+    await userEvent.upload(input, [png('big.png', 11 * 1024 * 1024)]);
+    await expect.element(screen.getByText('Attach files up to 10 MB each.').first()).toBeVisible();
+    await userEvent.upload(input, [new File(['x'], 'notes.txt', { type: 'text/plain' })]);
+    await expect.element(screen.getByText('Attach photos or PDFs only.').first()).toBeVisible();
+    await screen.getByRole('button', { name: 'Remove a.png' }).click();
+    expect(screen.getByRole('list', { name: 'Files to send' }).elements()).toHaveLength(0);
   });
 
   test('Mark as solved focuses the heading that says so; Reopen brings the reply box back and focuses it', async () => {

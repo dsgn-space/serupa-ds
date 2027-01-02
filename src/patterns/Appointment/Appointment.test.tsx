@@ -39,7 +39,7 @@ describe('Patterns/Appointment', () => {
     expect(['2025-03-04', '2025-03-05', '2025-03-06', '2025-03-02'].map((d) => day(d).getAttribute('aria-disabled'))).toEqual([null, 'true', 'true', 'true']);
     expect(screen.getByRole('textbox', { name: /^Name/ }).element().getAttribute('autocomplete')).toBe('name');
     expect(screen.getByRole('textbox', { name: /^Email/ }).element().getAttribute('autocomplete')).toBe('email');
-    expect([...document.querySelectorAll('dt')].map((d) => d.textContent)).toEqual(['When', 'Where']);
+    expect(['When', 'Where'].map((name) => screen.getByRole('img', { name }).elements().length)).toEqual([1, 1]);
     await userEvent.tab();
     expect(active().getAttribute('href')).toBe('#main');
   });
@@ -54,7 +54,7 @@ describe('Patterns/Appointment', () => {
     expect(radio('09:30').getAttribute('aria-label')).toMatch(/, taken$/);
     expect(screen.getByRole('group', { name: /^Times on/ }).elements()).toHaveLength(1);
     await userEvent.click(radio('10:00'));
-    expect([...document.querySelectorAll('dd')][0]!.textContent).toContain(' at ');
+    expect(screen.getByRole('img', { name: 'When' }).element().parentElement!.textContent).toContain(' at ');
   });
 
   test('Next available picks the first day with a free time and lists its times', async () => {

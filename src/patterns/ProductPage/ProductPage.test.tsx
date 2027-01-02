@@ -25,7 +25,7 @@ describe('Patterns/Product page', () => {
   test('the words for a saving, the options still to choose, what was added, and counts', () => {
     expect([saving(39, 52), saving(39), saving(39, 39), saving(40, 30)]).toEqual([25, null, null, null]);
     expect(missingOptions(mug.options, {})).toEqual(['color', 'size']);
-    expect(missingOptions(mug.options, { color: 'red', size: 'l' })).toEqual(['size']);   // sold out doesn't count
+    expect(missingOptions(mug.options, { color: 'red', size: 'l' })).toEqual([]);   // out of stock still counts as picked: the page offers Notify me
     expect(missingOptions(mug.options, { color: 'red', size: 'm' })).toEqual([]);
     expect(lineName(mug, { options: { color: 'blue', size: 'm' }, quantity: 2 })).toBe('2 × Mug, Blue, Medium');
     expect(lineName(mug, { options: {}, quantity: 1 }, '١')).toBe('١ × Mug');
@@ -40,7 +40,7 @@ describe('Patterns/Product page', () => {
     await expect.element(screen.getByRole('region', { name: 'Pictures of Mug' })).toBeVisible();
     expect(document.body.textContent).toContain('Was ');
     expect(document.body.textContent).toMatch(/\S+% off/);
-    expect(document.body.textContent).toMatch(/Only .+ left\./);
+    expect(document.body.textContent).toMatch(/Only .+ left/);
     await userEvent.tab();
     expect(active().getAttribute('href')).toBe('#main');
   });
@@ -58,66 +58,79 @@ describe('Patterns/Product page', () => {
     await userEvent.keyboard('{Escape}');
     await expect.poll(() => viewer()?.open ?? false).toBe(false);
     expect(active().textContent).toBe('View full size');
-    expect(screen.getByRole('region', { name: 'Pictures of Mug' }).element().querySelector('button[aria-current="true"]')?.getAttribute('aria-label')).toMatch(/2/);
+    expect(document.querySelector('[aria-roledescription="slide"]:not([inert])')?.getAttribute('aria-label')).toMatch(/2|٢|२/);
   });
 
-  test('each choice is a named group of radios, and a sold-out one says so and can\'t be picked', async () => {
-    const screen = await render(<ProductPage product={mug} />);
+  test('a size out of stock stays in its group, says so, and picking it offers Notify me in place of Add to cart', async () => {
+    const onNotify = vi.fn(() => Promise.resolve()), onAdd = vi.fn();
+    const screen = await render(<ProductPage product={mug} onNotify={onNotify} onAddToCart={onAdd} />);
     const size = screen.getByRole('group', { name: /Size/ });
     expect(size.getByRole('radio').elements()).toHaveLength(3);
-    const large = size.getByRole('radio', { name: /Large/ }).element() as HTMLInputElement;
-    expect(large.disabled).toBe(true);
-    expect(size.element().textContent).toContain('Sold out');
     expect(size.getByRole('radio', { checked: true }).elements()).toHaveLength(0);
+    await expect.element(size.getByRole('radio', { name: 'Large' })).toHaveAccessibleDescription('Out of stock');
+    await screen.getByRole('radio', { name: 'Red' }).click();
+    await size.getByRole('radio', { name: 'Large' }).click();
+    await expect.element(screen.getByRole('status').filter({ hasText: 'Out of stock' })).toBeVisible();
+    expect(screen.getByRole('button', { name: 'Add to cart' }).elements()).toHaveLength(0);
+    expect((screen.getByRole('spinbutton', { name: 'Quantity' }).element() as HTMLInputElement).disabled).toBe(true);
+    await screen.getByRole('button', { name: 'Notify me' }).click();
+    await expect.poll(() => toasted('Mug, Red, Large')).toBe(true);
+    expect(onNotify).toHaveBeenCalledWith({ color: 'red', size: 'l' });
+    expect(onAdd).not.toHaveBeenCalled();
+    await expect.element(screen.getByRole('link', { name: 'Cart, empty' })).toBeVisible();
   });
 
-  test('a color choice with a swatch shows a 16px dot before its name, centred on the text and hidden from the name', async () => {
-    const screen = await render(<ProductPage product={{ ...mug, options: [{ id: 'color', label: 'Color', choices: [{ value: 'sand', label: 'Sand', swatch: '#e9dfc8' }, { value: 'navy', label: 'Navy' }] }] }} />);
-    const sand = screen.getByRole('radio', { name: 'Sand', exact: true }).element();
-    const dot = sand.closest('label')!.querySelector('span[style]') as HTMLElement;
-    const words = document.createRange();
-    words.selectNodeContents(dot.nextSibling!);
-    const d = dot.getBoundingClientRect(), text = words.getBoundingClientRect();
-    expect([getComputedStyle(dot).backgroundColor, d.width, d.height]).toEqual(['rgb(233, 223, 200)', 16, 16]);
-    expect(Math.abs((d.top + d.bottom) / 2 - (text.top + text.bottom) / 2)).toBeLessThanOrEqual(1);
-    expect(screen.getByRole('radio', { name: 'Navy', exact: true }).element().closest('label')!.querySelector('span[style]')).toBeNull();
+  test('a request to be notified that fails says so; without onNotify there is no button', async () => {
+    const screen = await render(<ProductPage product={{ ...mug, options: [mug.options[1]!] }} onNotify={() => Promise.reject(new Error('offline'))} />);
+    await screen.getByRole('radio', { name: 'Large' }).click();
+    await screen.getByRole('button', { name: 'Notify me' }).click();
+    await expect.element(screen.getByRole('alert').filter({ hasText: 'Couldn’t save your request. Try again.' })).toBeVisible();
+    await screen.rerender(<ProductPage product={{ ...mug, options: [mug.options[1]!] }} />);
+    expect(screen.getByRole('button', { name: 'Notify me' }).elements()).toHaveLength(0);
   });
 
-  test('Add to bag with a choice missing says which next to its group, focuses its first radio, and sends nothing', async () => {
+  test('colors are swatches named by their color, and the label says which is picked', async () => {
+    const screen = await render(<ProductPage product={{ ...mug, options: [{ id: 'color', label: 'Color', choices: [{ value: 'sand', label: 'Sand', swatch: '#e9dfc8' }, { value: 'navy', label: 'Navy', swatch: '#2F55A4' }, { value: 'moss', label: 'Moss', swatch: '#556b2f', soldOut: true }] }] }} />);
+    expect(screen.getByRole('radio').elements().map((e) => e.getAttribute('aria-label'))).toEqual(['Sand', 'Navy', 'Moss, out of stock']);
+    await screen.getByRole('radio', { name: 'Navy' }).click();
+    await expect.element(screen.getByText('Color: Navy')).toBeVisible();
+  });
+
+  test('Add to cart with a choice missing says which next to its group, focuses its first radio, and sends nothing', async () => {
     const onAdd = vi.fn();
     const screen = await render(<ProductPage product={mug} onAddToCart={onAdd} />);
     await screen.getByRole('radio', { name: 'Red' }).click();
-    await screen.getByRole('button', { name: 'Add to bag' }).click();
+    await screen.getByRole('button', { name: 'Add to cart' }).click();
     // Scoped to the group: the page's live announcer can hold the same words for a moment.
-    await expect.element(screen.getByRole('group', { name: /Size/ }).getByText('Choose a size.')).toBeVisible();
-    expect(screen.getByRole('group', { name: /Color/ }).element().textContent).not.toContain('Choose a color.');
-    expect((active() as HTMLInputElement).name).toBe('option-size');
+    await expect.element(screen.getByRole('group', { name: /Size/ }).getByText('Select a size.')).toBeVisible();
+    expect(screen.getByRole('group', { name: /Color/ }).element().textContent).not.toContain('Select a color.');
+    expect(active().closest('[data-option]')?.getAttribute('data-option')).toBe('size');
     expect(active().getAttribute('value')).toBe('s');
     expect(onAdd).not.toHaveBeenCalled();
     // Picking clears the message.
     await screen.getByRole('radio', { name: 'Medium' }).click();
-    expect(screen.getByRole('group', { name: /Size/ }).element().textContent).not.toContain('Choose a size.');
+    expect(screen.getByRole('group', { name: /Size/ }).element().textContent).not.toContain('Select a size.');
   });
 
   test('two on one page: a missing choice focuses the radio in the form that was sent', async () => {
     const screen = await render(<><ProductPage product={mug} /><ProductPage product={mug} /></>);
-    const second = screen.getByRole('button', { name: 'Add to bag' }).nth(1);
+    const second = screen.getByRole('button', { name: 'Add to cart' }).nth(1);
     await second.click();
-    await expect.element(screen.getByText('Choose a color.').first()).toBeVisible();
+    await expect.element(screen.getByText('Select a color.').first()).toBeVisible();
     expect(active().closest('form')).toBe(second.element().closest('form'));
   });
 
-  test('adding sends the choices and the quantity, says what was added, and the bag link carries the new count', async () => {
+  test('adding sends the choices and the quantity, says what was added, and the cart link carries the new count', async () => {
     const onAdd = vi.fn(() => Promise.resolve());
     const screen = await render(<ProductPage product={mug} cartCount={1} onAddToCart={onAdd} />);
-    await expect.element(screen.getByRole('link', { name: /^Bag, .+ item$/ })).toBeVisible();
+    await expect.element(screen.getByRole('link', { name: /^Cart, .+ item$/ })).toBeVisible();
     await screen.getByRole('radio', { name: 'Blue' }).click();
     await screen.getByRole('radio', { name: 'Medium' }).click();
     await screen.getByRole('button', { name: 'Increase' }).click();
-    await screen.getByRole('button', { name: 'Add to bag' }).click();
+    await screen.getByRole('button', { name: 'Add to cart' }).click();
     await expect.poll(() => toasted('× Mug, Blue, Medium')).toBe(true);
     expect(onAdd).toHaveBeenCalledWith({ options: { color: 'blue', size: 'm' }, quantity: 2 });
-    await expect.element(screen.getByRole('link', { name: /^Bag, .+ items$/ })).toBeVisible();
+    await expect.element(screen.getByRole('link', { name: /^Cart, .+ items$/ })).toBeVisible();
   });
 
   test('the quantity keeps to what\'s in stock', async () => {
@@ -126,7 +139,7 @@ describe('Patterns/Product page', () => {
     const more = screen.getByRole('button', { name: 'Increase' });
     await more.click();
     expect((more.element() as HTMLButtonElement).disabled).toBe(true);
-    await screen.getByRole('button', { name: 'Add to bag' }).click();
+    await screen.getByRole('button', { name: 'Add to cart' }).click();
     await expect.poll(() => onAdd.mock.calls.length).toBe(1);
     expect(onAdd).toHaveBeenCalledWith({ options: {}, quantity: 2 });
   });
@@ -135,16 +148,16 @@ describe('Patterns/Product page', () => {
     const screen = await render(<ProductPage product={mug} onAddToCart={() => Promise.reject(new Error('offline'))} />);
     await screen.getByRole('radio', { name: 'Red' }).click();
     await screen.getByRole('radio', { name: 'Small' }).click();
-    await screen.getByRole('button', { name: 'Add to bag' }).click();
-    await expect.element(screen.getByRole('alert').filter({ hasText: 'Couldn’t add it to your bag. Try again.' })).toBeVisible();
+    await screen.getByRole('button', { name: 'Add to cart' }).click();
+    await expect.element(screen.getByRole('alert').filter({ hasText: 'Couldn’t add it to your cart. Try again.' })).toBeVisible();
     expect((screen.getByRole('radio', { name: 'Red' }).element() as HTMLInputElement).checked).toBe(true);
     expect((screen.getByRole('radio', { name: 'Small' }).element() as HTMLInputElement).checked).toBe(true);
-    await expect.element(screen.getByRole('link', { name: 'Bag, empty' })).toBeVisible();
+    await expect.element(screen.getByRole('link', { name: 'Cart, empty' })).toBeVisible();
   });
 
   test('the color in the first picture is picked to start with, and picking another shows its picture; the size guide is a link', async () => {
     const screen = await render(<ProductPage />);
-    expect((screen.getByRole('radio', { name: 'Sand' }).element() as HTMLInputElement).checked).toBe(true);
+    await expect.element(screen.getByRole('radio', { name: 'Sand' })).toBeChecked();
     await screen.getByRole('radio', { name: 'Navy' }).click();
     await expect.poll(() => document.querySelector('li button[aria-current]')?.getAttribute('aria-label')).toBe('The front of the shirt in Navy');
     expect(screen.getByRole('link', { name: 'Size guide' }).element().getAttribute('href')).toBe('#size-guide');
@@ -155,7 +168,7 @@ describe('Patterns/Product page', () => {
     const one: ProductInfo = { ...mug, options: [{ id: 'size', label: 'Size', choices: [{ value: 's', label: 'Small' }, { value: 'l', label: 'Large', soldOut: true }] }] };
     const screen = await render(<ProductPage product={one} onAddToCart={onAdd} />);
     expect((screen.getByRole('radio', { name: 'Small' }).element() as HTMLInputElement).checked).toBe(true);
-    await screen.getByRole('button', { name: 'Add to bag' }).click();
+    await screen.getByRole('button', { name: 'Add to cart' }).click();
     await expect.poll(() => onAdd.mock.calls.length).toBe(1);
     expect(onAdd).toHaveBeenCalledWith({ options: { size: 's' }, quantity: 1 });
   });
@@ -163,7 +176,7 @@ describe('Patterns/Product page', () => {
   test('none left says "Sold out" in place of the form; no reviews says so', async () => {
     const screen = await render(<ProductPage product={{ ...mug, left: 0, was: undefined, rating: undefined, reviews: [] }} />);
     expect(document.body.textContent).toContain('Sold out');
-    expect(screen.getByRole('button', { name: 'Add to bag' }).elements()).toHaveLength(0);
+    expect(screen.getByRole('button', { name: 'Add to cart' }).elements()).toHaveLength(0);
     expect(screen.getByRole('radio').elements()).toHaveLength(0);
     expect(document.body.textContent).toContain('No reviews yet.');
     expect(document.body.textContent).not.toContain('% off');
@@ -182,7 +195,7 @@ describe('Patterns/Product page', () => {
     const screen = await render(<ProductPage loading />);
     expect(document.querySelectorAll('h1')).toHaveLength(1);
     await expect.poll(() => screen.getByRole('progressbar').elements().map((e) => e.getAttribute('aria-label'))).toEqual(['Loading product']);
-    expect(screen.getByRole('button', { name: 'Add to bag' }).elements()).toHaveLength(0);
+    expect(screen.getByRole('button', { name: 'Add to cart' }).elements()).toHaveLength(0);
     await screen.rerender(<ProductPage loadFailed onRetry={onRetry} />);
     await expect.element(screen.getByRole('heading', { level: 2, name: 'Couldn’t load the product' })).toBeVisible();
     await screen.getByRole('button', { name: 'Try again' }).click();
@@ -192,12 +205,12 @@ describe('Patterns/Product page', () => {
 
 describe('ProductPage: a second press before the first send settles sends nothing', () => {
   const twice = (l: { element: () => Element }) => { const b = l.element() as HTMLElement; b.click(); b.click(); };
-  test('pressing Add to bag twice adds once', async () => {
+  test('pressing Add to cart twice adds once', async () => {
     const onAdd = vi.fn((..._a: unknown[]) => new Promise<never>(() => {}));
     const screen = await render(<ProductPage product={mug} onAddToCart={onAdd} />);
     await screen.getByRole('radio', { name: 'Blue' }).click();
     await screen.getByRole('radio', { name: 'Medium' }).click();
-    twice(screen.getByRole('button', { name: 'Add to bag' }));
+    twice(screen.getByRole('button', { name: 'Add to cart' }));
     await expect.poll(() => onAdd.mock.calls.length).toBe(1);
     await new Promise((r) => setTimeout(r, 50));
     expect(onAdd).toHaveBeenCalledTimes(1);
@@ -209,14 +222,14 @@ describe('ProductPage: Gemini, 25 December', () => {
     const gone: ProductInfo = { ...mug, options: [mug.options[0]!, { id: 'size', label: 'Size', choices: mug.options[1]!.choices.map((c) => ({ ...c, soldOut: true })) }] };
     const screen = await render(<ProductPage product={gone} />);
     await expect.element(screen.getByText('Sold out', { exact: true }).first()).toBeVisible();
-    expect(screen.getByRole('button', { name: 'Add to bag' }).elements()).toHaveLength(0);
+    expect(screen.getByRole('button', { name: 'Add to cart' }).elements()).toHaveLength(0);
   });
 
   test('BUG-002: a new cartCount from the app shows in the header', async () => {
     const screen = await render(<ProductPage product={mug} cartCount={1} />);
-    await expect.element(screen.getByRole('link', { name: /^Bag, .+ item$/ })).toBeVisible();
+    await expect.element(screen.getByRole('link', { name: /^Cart, .+ item$/ })).toBeVisible();
     await screen.rerender(<ProductPage product={mug} cartCount={3} />);
-    await expect.element(screen.getByRole('link', { name: /^Bag, .+ items$/ })).toBeVisible();
+    await expect.element(screen.getByRole('link', { name: /^Cart, .+ items$/ })).toBeVisible();
   });
 
   test('BUG-003: two on one page use no id twice', async () => {

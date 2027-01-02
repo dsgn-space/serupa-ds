@@ -1,6 +1,6 @@
 'use client';
 import * as React from 'react';
-import { Dashboard, FactCheck, Group, Payments } from '../../material/outlined';
+import { Dashboard, FactCheck, Group, Payments } from '../../material/icons';
 import { Badge } from '../../components/Badge/Badge';
 import { Button } from '../../components/Button/Button';
 import { Card } from '../../components/Card/Card';

@@ -1,6 +1,6 @@
 'use client';
 import * as React from 'react';
-import { CalendarMonth, Group, HowToReg, Payments, PersonSearch } from '../../material/outlined';
+import { CalendarMonth, Group, HowToReg, Payments, PersonSearch } from '../../material/icons';
 import { Avatar } from '../../components/Avatar/Avatar';
 import { Alert } from '../../components/Alert/Alert';
 import { Button } from '../../components/Button/Button';
@@ -118,8 +118,8 @@ export function MemberCheckIn({ members: start = demoMembers, defaultSearch = ''
             <div className="grid grid-cols-1 items-start gap-8 lg:grid-cols-3">
               <div className="flex min-w-0 flex-col gap-5 lg:col-span-2">
                 <form role="search" onSubmit={(e) => { e.preventDefault(); if (shown && !shown.stop && !shown.cameIn) save(shown, 'in'); }}>
-                  <Field label="Scan a card, or type a name or phone number">
-                    <SearchInput ref={field} size="lg" autoComplete="off" value={text} onChange={(e) => type(e.target.value)} />
+                  <Field label="Find a member">
+                    <SearchInput ref={field} size="lg" placeholder="Name, phone or card number" autoComplete="off" value={text} onChange={(e) => type(e.target.value)} />
                   </Field>
                 </form>
                 <p role="status" className="sr-only">{welcome ? `${welcome.name} is in` : !text.trim() ? '' : shown ? `${shown.name}. ${shown.cameIn ? 'Already in' : shown.stop ? shown.stop.title : 'Active. Press Enter to check in.'}${others.length ? ` ${others.length} more found` : ''}` : 'Nobody found'}</p>
@@ -139,8 +139,8 @@ export function MemberCheckIn({ members: start = demoMembers, defaultSearch = ''
                       {shown.cameIn ? <Button size="lg" variant="secondary" onClick={() => save(shown, 'undo')}>Undo the check-in</Button>
                         : !shown.stop ? <Button size="lg" onClick={() => save(shown, 'in')}>Check in</Button> : (
                           <>
-                            {shown.stop.owes ? <Button size="lg" onClick={() => save(shown, 'paid')}>{`They paid ${money(shown.stop.owes)}`}</Button> : null}
-                            <Button size="lg" variant="secondary" onClick={() => save(shown, 'once')}>Check in this once</Button>
+                            {shown.stop.owes ? <Button size="lg" onClick={() => save(shown, 'paid')}>{`Record payment: ${money(shown.stop.owes)}`}</Button> : null}
+                            <Button size="lg" variant="secondary" onClick={() => save(shown, 'once')}>Check in anyway</Button>
                           </>
                         )}
                     </div>

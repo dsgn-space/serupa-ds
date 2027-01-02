@@ -1,6 +1,5 @@
 'use client';
 import * as React from 'react';
-import { SerupaProvider } from '../../internal/provider';
 import { SkipLink } from '../../components/SkipLink/SkipLink';
 import { Button } from '../../components/Button/Button';
 import { Alert } from '../../components/Alert/Alert';
@@ -147,7 +146,7 @@ export function JobApplication({ job = demoJob, onApply, online }: JobApplicatio
   return (
     <div className="min-h-screen bg-bg text-fg">
       <SkipLink />
-      <SiteHeader product="Acme careers" links={LINKS} current="All jobs" person={null} />
+      <SiteHeader product="Acme careers" links={LINKS} current="All jobs" />
       <Container as="main" size="lg" className="py-8 outline-none" id="main">
         <Stack gap={0}>
           <OfflineBanner online={online} placement="inline" className="mb-6">Your answers stay here. Sending the application needs a connection.</OfflineBanner>
@@ -191,11 +190,9 @@ export function JobApplication({ job = demoJob, onApply, online }: JobApplicatio
                 <Link href="#jobs">See other jobs</Link>
               </section>
             ) : (
-              <SerupaProvider size="lg">
-<form onSubmit={apply} noValidate aria-labelledby="apply" className="flex flex-col gap-6 border-t border-separator pt-8">
+              <form onSubmit={apply} noValidate aria-labelledby="apply" className="flex flex-col gap-6 border-t border-separator pt-8">
                 <h2 id="apply" tabIndex={-1} className="m-0 text-lg font-semibold outline-none">Apply for this job</h2>
                 <ErrorSummary key={tries} errors={errors} />
-                <p className="m-0 text-sm text-fg-secondary">Fields marked * are required.</p>
                 <Field label="Full name" id="job-name" error={problems.name} required>
                   <Input autoComplete="name" value={a.name} onChange={(e) => edit({ name: e.target.value })} />
                 </Field>
@@ -218,7 +215,7 @@ export function JobApplication({ job = demoJob, onApply, online }: JobApplicatio
                     </Field>
                   )}
                 </FieldList>
-                <Field label="Cover letter" id="job-letter" hint={`Up to ${LETTER} characters.`} error={problems.letter} optional>
+                <Field label="Cover letter" id="job-letter" error={problems.letter} optional>
                   <Textarea rows={5} maxLength={LETTER} showCount value={a.letter} onChange={(e) => edit({ letter: e.target.value })} />
                 </Field>
                 <Field label="Are you legally authorized to work in this location?" error={problems.rightToWork} group required>
@@ -237,7 +234,6 @@ export function JobApplication({ job = demoJob, onApply, online }: JobApplicatio
                   <Button type="submit" size="lg" loading={busy}>Submit application</Button>
                 </div>
               </form>
-</SerupaProvider>
             )}
             </div>
           </div>

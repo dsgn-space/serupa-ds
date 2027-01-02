@@ -1,6 +1,7 @@
 'use client';
 import * as React from 'react';
-import { AccountBalance, AccountBalanceWallet, CreditCard } from '../../material/outlined';
+import { MaskedValue } from '../../components/MaskedValue/MaskedValue';
+import { AccountBalance, AccountBalanceWallet, CreditCard } from '../../material/icons';
 import { Heading } from '../../components/Heading/Heading';
 import { Button } from '../../components/Button/Button';
 import { Badge } from '../../components/Badge/Badge';
@@ -122,10 +123,10 @@ export function money(amount: number, currency: string, locale: string): string 
   return /^[a-z]{3}$/i.test(currency) ? formatNumber(amount, locale, { format: 'currency', currency }) : `${amount} ${currency}`;
 }
 
-/** The method in words: "Visa ending in 4242", "Direct debit from BCA, account ending in 7781", "GoPay, phone ending in 4410". */
-export function methodText(m: BillingPaymentMethod): string {
-  return m.kind === 'card' ? `${m.brand} ending in ${m.last4}`
-    : m.kind === 'bank' ? `Direct debit from ${m.bank}, account ending in ${m.last4}` : `${m.provider}, phone ending in ${m.phoneLast4}`;
+/** The method, its number masked: "Visa •••• 4242", "BCA •••• 7781", "GoPay •••• 4410". */
+export function MethodName({ method: m }: { method: BillingPaymentMethod }) {
+  return m.kind === 'card' ? <>{m.brand} <MaskedValue label="card" value={`••••${m.last4}`} /></>
+    : m.kind === 'bank' ? <>{m.bank} <MaskedValue label="account" value={`••••${m.last4}`} /></> : <>{m.provider} <MaskedValue label="phone" value={`••••${m.phoneLast4}`} /></>;
 }
 
 const STATUS = { paid: ['Paid', 'success'], due: ['Due', 'warning'], failed: ['Failed', 'danger'] } as const;
@@ -176,7 +177,7 @@ export function Billing({ plan = demoPlan, usage = demoUsage, card = demoCard, p
     <Workspace current="Billing" busy={loading && !loadFailed}>
         <Stack gap={6}>
           <OfflineBanner online={online} placement="inline">This is your plan as it was when the page loaded. Changes and payments need a connection.</OfflineBanner>
-          <PageHeader title="Billing" description="Manage your plan, payment method and invoices." />
+          <PageHeader title="Billing" />
           {loadFailed ? <EmptyLoadFailed title="Couldn’t load billing" onRetry={onRetry} headingLevel={2} /> : loading ? (
             ['Plan', 'Usage', 'Invoices'].map((t, i) => (
               <section key={t} aria-labelledby={`billing-loading-${i}`} className="flex flex-col gap-4">
@@ -234,7 +235,7 @@ export function Billing({ plan = demoPlan, usage = demoUsage, card = demoCard, p
                 {mark ? <span aria-hidden="true" className="inline-flex h-10 w-14 shrink-0 items-center justify-center rounded-md border border-separator bg-white p-2">{mark}</span>
                   : <IconTile icon={method?.kind === 'bank' ? AccountBalance : method?.kind === 'ewallet' ? AccountBalanceWallet : CreditCard} />}
                 <div className="flex min-w-0 grow basis-40 flex-col gap-0.5">
-                  <p className="m-0 font-medium wrap-anywhere">{method ? methodText(method) : 'No payment method'}{runsOut ? <Badge tone="warning" className="ms-2">Expires soon</Badge> : null}</p>
+                  <p className="m-0 font-medium wrap-anywhere">{method ? <MethodName method={method} /> : 'No payment method'}{runsOut ? <Badge tone="warning" className="ms-2">Expires soon</Badge> : null}</p>
                   {method?.kind === 'card' ? <p className="m-0 text-sm text-fg-secondary">Expires {date(method.expires)}</p> : null}
                   {runsOut ? <p className="m-0 text-sm text-fg-secondary">This card expires before your next payment on {date(plan.renews)}.</p>
                     : !method && !cancelled ? <p className="m-0 text-sm text-fg-secondary">Add one by {date(plan.renews)} to keep {plan.name}.</p> : null}

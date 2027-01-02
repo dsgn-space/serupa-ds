@@ -1,6 +1,6 @@
 'use client';
 import * as React from 'react';
-import { Event as EventIcon } from '../../material/outlined';
+import { Event as EventIcon } from '../../material/icons';
 import { Avatar } from '../../components/Avatar/Avatar';
 import { FormattedDate } from '../../components/FormattedDate/FormattedDate';
 import { Icon } from '../../components/Icon/Icon';
@@ -202,7 +202,6 @@ export function TaskBoard({ title = 'Sprint 42', columns: start = demo, onMove, 
           <Dialog open={adding} onOpenChange={ask} title="New task">
             <form onSubmit={add} noValidate className="flex flex-col gap-4">
               {addFailed ? <Alert tone="danger">Couldn’t add the task. Try again.</Alert> : null}
-              <p className="m-0 text-sm text-fg-secondary">Fields marked * are required.</p>
               <Field label="Title" id="task-title" error={titleError ?? undefined} required>
                 <Input name="title" value={draft.title} autoComplete="off" onChange={(e) => { setDraft({ ...draft, title: e.target.value }); if (titleError) setTitleError(null); }} />
               </Field>

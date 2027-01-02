@@ -37,7 +37,7 @@ const meta = {
 export default meta;
 type Story = StoryObj<typeof meta>;
 
-/** Six products: two on sale, with the old price after "Was" and the saving in words; one sold out, saying so in place of its button. */
+/** Six products: two on sale, with the old price struck through and the saving in words; one sold out, saying so in place of its button. */
 export const Default: Story = {};
 
 /** Press Add to cart to see it fail: the button is busy while it tries, then a toast says it couldn't add it and to try again. */

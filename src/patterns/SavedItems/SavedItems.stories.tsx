@@ -1,7 +1,7 @@
 import type { Meta, StoryObj } from '@storybook/react-vite';
 import { SavedItems } from './SavedItems';
 
-/* Saved items: things kept for later, what changed since in words, Add to bag, and Remove with Undo.
+/* Saved items: things kept for later, what changed since in words, Add to cart, and Remove with Undo.
    SavedItems.mdx says why each part is there and what stays the app's job. */
 const meta = {
   title: 'Patterns/Saved items',

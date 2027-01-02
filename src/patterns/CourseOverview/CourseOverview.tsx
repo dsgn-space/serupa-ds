@@ -1,6 +1,6 @@
 'use client';
 import * as React from 'react';
-import { Home, MenuBook, School, WorkspacePremium } from '../../material/outlined';
+import { Home, MenuBook, School, WorkspacePremium } from '../../material/icons';
 import { Accordion, AccordionItem } from '../../components/Accordion/Accordion';
 import { Badge } from '../../components/Badge/Badge';
 import { Avatar } from '../../components/Avatar/Avatar';

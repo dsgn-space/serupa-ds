@@ -93,9 +93,9 @@ export function TableToolbar({ noun, query, onQueryChange, filters = [], filterB
   return (
     <div className="flex flex-col gap-3">
       <form role="search" aria-label={w.landmark(noun)} onSubmit={(e) => e.preventDefault()} className="flex flex-col gap-3 sm:flex-row sm:flex-wrap sm:items-end">
-        <Field label={w.search} className="sm:flex-1">
-          <SearchInput ref={search} value={query} onChange={(e) => onQueryChange(e.target.value)} />
-        </Field>
+        <div className="sm:flex-1">
+          <SearchInput aria-label={w.search} placeholder={w.search} ref={search} value={query} onChange={(e) => onQueryChange(e.target.value)} />
+        </div>
         {filters.map((f, i) => (
           <Field key={i} label={f.label}>
             <Select value={f.value} options={f.options} onChange={(e) => f.onChange(e.target.value)} />

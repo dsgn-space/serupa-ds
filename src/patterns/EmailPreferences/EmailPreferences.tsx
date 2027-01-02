@@ -112,7 +112,7 @@ export function EmailPreferences({ email = 'ana@example.com', topics = demo, onS
   return (
     <div className="min-h-screen bg-bg text-fg">
       <SkipLink />
-      <SiteHeader bag={2} />
+      <SiteHeader cart={2} />
       <Container as="main" size="prose" className="py-8 outline-none" ref={page} id="main">
         <Stack gap={0}>
           <OfflineBanner online={online} placement="inline" className="mb-6">Your choices stay here. Saving them needs a connection.</OfflineBanner>

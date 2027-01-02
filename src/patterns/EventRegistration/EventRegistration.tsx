@@ -1,6 +1,6 @@
 'use client';
 import * as React from 'react';
-import { LocationOn } from '../../material/outlined';
+import { LocationOn } from '../../material/icons';
 import { SkipLink } from '../../components/SkipLink/SkipLink';
 import { Button } from '../../components/Button/Button';
 import { Alert } from '../../components/Alert/Alert';
@@ -14,7 +14,7 @@ import { Textarea } from '../../components/Textarea/Textarea';
 import { RadioGroup, Radio } from '../../components/Radio/Radio';
 import { ErrorSummary, type ErrorSummaryItem } from '../../components/ErrorSummary/ErrorSummary';
 import { formatNumber } from '../../components/FormattedNumber/formatNumber';
-import { SerupaProvider, useLocale } from '../../internal/provider';
+import { useLocale } from '../../internal/provider';
 import { PageHeader } from '../../blocks/PageHeader/PageHeader';
 import { OfflineBanner } from '../../components/OfflineBanner/OfflineBanner';
 import { SiteHeader } from '../../blocks/SiteHeader/SiteHeader';
@@ -237,23 +237,21 @@ export function EventRegistration({ event = demo, currency = 'USD', onRegister, 
                 {done.waitlist ? null : <Button variant="secondary" href={`data:text/calendar;charset=utf-8,${encodeURIComponent(icsFor(event))}`} download="event.ics">Add to your calendar</Button>}
               </section>
             ) : (
-              <SerupaProvider size="lg">
-<form onSubmit={register} noValidate aria-labelledby="register" className="flex flex-col gap-6">
+              <form onSubmit={register} noValidate aria-labelledby="register" className="flex flex-col gap-6">
                 <div className="flex flex-wrap items-baseline justify-between gap-x-4 gap-y-1">
                   <h2 id="register" className="m-0 text-lg font-semibold">{full ? 'Join the waitlist' : 'Get tickets'}</h2>
                   <p id="event-left" className="m-0 text-sm text-fg-secondary">{placesWords(left, locale)}</p>
                 </div>
                 {full ? <p className="m-0">This event is full. We’ll email you if a spot opens up.</p> : null}
                 <ErrorSummary key={tries} errors={errors} />
-                <p className="m-0 text-sm text-fg-secondary">Fields marked * are required.</p>
                 {full ? null : (
                   <>
-                    <Field label="Ticket" error={problems.ticket} group required>
+                    <Field label="Ticket" error={problems.ticket} group>
                       <RadioGroup id="event-ticket" name="event-ticket" variant="card" value={r.ticket} onValueChange={(v: string) => edit({ ticket: v })}>
                         {event.tickets.map((t) => <Radio key={t.value} value={t.value} description={t.who}>{t.label}: {money(t.price)}</Radio>)}
                       </RadioGroup>
                     </Field>
-                    <Field label="Quantity" id="event-count" hint={`Up to ${formatNumber(Math.min(MOST, left), locale)}.`} error={problems.count} required>
+                    <Field label="Quantity" id="event-count" hint={`Up to ${formatNumber(Math.min(MOST, left), locale)}.`} error={problems.count}>
                       <NumberInput min={1} max={Math.min(MOST, left)} value={r.count} onValueChange={(n) => edit({ count: n ?? 0 })} className="max-w-36" />
                     </Field>
                     
@@ -279,7 +277,6 @@ export function EventRegistration({ event = demo, currency = 'USD', onRegister, 
                   <Button type="submit" size="lg" className="w-full" loading={busy}>{full ? 'Join waitlist' : 'Register'}</Button>
                 </div>
               </form>
-</SerupaProvider>
             )}
             </Card>
             <div className="flex min-w-0 flex-col gap-8 lg:col-span-3">

@@ -24,7 +24,7 @@ Product cards in a grid that fits the screen, for a shop's category, search or "
 
 - **A list of cards** (1.3.1). The products are a list, each card is named by its product, and each name is a heading, so a screen reader can count them and jump from one to the next. Pick `headingLevel` to fit the page: the names sit under its h2 by default.
 - **The name is the link** (2.4.4). It's the one link to the product's page. The picture beside it is decorative, so each product is heard once, not twice.
-- **A sale is said in words** (1.4.1). The old price comes after "Was", and the saving is in a Badge ("20% off"). A strike-through alone isn't read out and is easy to miss.
+- **A sale is said in words** (1.4.1). The old price is struck through beside the new one, and the saving is in a Badge ("20% off"). A strike-through isn't read out, so a screen reader hears "Was" before the old price.
 - **The rating is one image** (1.1.1), named by its value ("Rating, 4.5 out of 5"), with the number of reviews in text beside it.
 - **Add to cart names its product** (2.4.6, 2.5.3). Each button reads "Add to cart, Linen shirt": it starts with the words people see, so voice control finds it, and a list of buttons still says which is which.
 - **Adding says how it went** (4.1.3). The button is busy until `onAddToCart` settles, then a toast says the product is in the cart, or that it couldn't be added and to try again.

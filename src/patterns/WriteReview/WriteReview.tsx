@@ -4,7 +4,8 @@ import { SkipLink } from '../../components/SkipLink/SkipLink';
 import { Button } from '../../components/Button/Button';
 import { Alert } from '../../components/Alert/Alert';
 import { Field } from '../../components/Field/Field';
-import { FileUpload } from '../../components/FileUpload/FileUpload';
+import { IconButton } from '../../components/IconButton/IconButton';
+import { AddAPhoto } from '../../material/icons';
 import { Image } from '../../components/Image/Image';
 import { Input } from '../../components/Input/Input';
 import { Link } from '../../components/Link/Link';
@@ -57,6 +58,7 @@ export interface WriteReviewProps {
 
 const demo = { name: 'Linen shirt, sand, size M', image: LINEN, bought: '2026-02-02' };
 const MIN = 30, MAX = 2000;
+const MAX_PHOTOS = 4, MAX_BYTES = 10 * 1024 * 1024;
 const FIELDS = ['stars', 'body', 'name'] as const;
 type Problems = Partial<Record<(typeof FIELDS)[number], string>>;
 
@@ -69,6 +71,49 @@ export function reviewProblems(r: ReviewDraft): Problems {
   else if (n > MAX) out.body = `Shorten your review to ${MAX} characters.`;
   if (!r.name.trim()) out.name = 'Enter the name to show with your review.';
   return out;
+}
+
+/** The photos as square tiles, each with its own remove button, and one more tile that adds: up to 4, 10 MB each. */
+function PhotoTiles({ files, onChange }: { files: File[]; onChange: (files: File[]) => void }) {
+  const [wrong, setWrong] = React.useState('');
+  const chooser = React.useRef<HTMLInputElement>(null);
+  // Removing a photo takes its button away: focus moves to Add, there again once the tile is gone.
+  const adder = React.useRef<HTMLButtonElement>(null);
+  const toAdd = React.useRef(false);
+  React.useEffect(() => { if (toAdd.current) { toAdd.current = false; adder.current?.focus(); } }, [files]);
+  const add = (added: File[]) => {
+    const all = [...files, ...added];
+    const problem = added.some((f) => !f.type.startsWith('image/')) ? 'Choose images only.' : added.some((f) => f.size > MAX_BYTES) ? 'Choose photos up to 10 MB each.' : all.length > MAX_PHOTOS ? `Choose up to ${MAX_PHOTOS} photos.` : '';
+    setWrong(problem);
+    if (!problem) onChange(all);
+  };
+  return (
+    <div className="flex flex-col gap-2">
+      <div className="flex flex-wrap gap-3">
+        {files.map((f, i) => (
+          <div key={`${f.name}-${i}`} className="relative">
+            <Photo file={f} />
+            <IconButton icon="close" size="sm" variant="secondary" label={`Remove ${f.name}`} className="absolute end-1 top-1" onClick={() => { setWrong(''); onChange(files.filter((x) => x !== f)); toAdd.current = true; }} />
+          </div>
+        ))}
+        {files.length < MAX_PHOTOS ? (
+          <Button ref={adder} variant="outline" startIcon={AddAPhoto} aria-describedby="review-photos-note" className="h-24 w-24 flex-col" onClick={() => chooser.current?.click()}>Add</Button>
+        ) : null}
+      </div>
+      <input ref={chooser} id="review-photos" type="file" multiple accept="image/*" aria-label="Photos" tabIndex={-1} className="hidden" onChange={(e) => { add([...(e.target.files ?? [])]); e.target.value = ''; }} />
+      <p id="review-photos-note" role="status" className={`m-0 text-sm ${wrong ? 'text-fg-danger' : 'text-fg-secondary'}`}>{wrong || `Up to ${MAX_PHOTOS}, 10 MB each`}</p>
+    </div>
+  );
+}
+
+function Photo({ file }: { file: File }) {
+  const img = React.useRef<HTMLImageElement>(null);
+  React.useEffect(() => {
+    const url = URL.createObjectURL(file);
+    if (img.current) img.current.src = url;
+    return () => URL.revokeObjectURL(url);
+  }, [file]);
+  return <img ref={img} alt={file.name} className="h-24 w-24 rounded-md object-cover" />;
 }
 
 /** The review page: a skip link, a header, then main with the h1, what's reviewed, and the form or the thank-you. */
@@ -103,7 +148,7 @@ export function WriteReview({ product = demo, defaultName = 'Ana L.', onSend, on
   return (
     <div className="min-h-screen bg-bg text-fg">
       <SkipLink />
-      <SiteHeader bag={2} />
+      <SiteHeader cart={2} />
       <Container as="main" size="prose" className="py-8 outline-none" id="main">
         <Stack gap={0}>
           <OfflineBanner online={online} placement="inline" className="mb-6">Your review stays here. Sending it needs a connection.</OfflineBanner>
@@ -120,20 +165,19 @@ export function WriteReview({ product = demo, defaultName = 'Ana L.', onSend, on
               <section aria-labelledby="review-sent" className="flex flex-col items-start gap-3">
                 <IconTile icon="check_circle" tone="success" size="lg" />
                 <h2 id="review-sent" ref={answer} tabIndex={-1} className="m-0 text-2xl font-semibold outline-none">Thank you for your review</h2>
-                <p className="m-0">We read every review before it shows, usually within 2 days. It will show as {sent.name}; we’ll email you if we can’t show it, and why.</p>
+                <p className="m-0">We’ll publish it as {sent.name} within 2 days.</p>
                 <Link href="#orders">Back to your orders</Link>
               </section>
             ) : (
               <form onSubmit={send} noValidate aria-label="Your review" className="flex flex-col gap-6">
                 <ErrorSummary key={tries} errors={errors} />
-                <p className="m-0 text-sm text-fg-secondary">Fields marked * are required.</p>
                 <Field label="Overall rating" error={problems.stars} required>
                   <Rating id="review-stars" size="lg" value={r.stars} onValueChange={(v) => edit({ stars: v })} />
                 </Field>
                 <Field label="Title" id="review-title" optional>
                   <Input maxLength={80} value={r.title} onChange={(e) => edit({ title: e.target.value })} />
                 </Field>
-                <Field label="Your review" id="review-body" hint={`At least ${MIN} characters. Mention fit, quality and comfort.`} error={problems.body} required>
+                <Field label="Your review" id="review-body" hint={`At least ${MIN} characters`} error={problems.body} required>
                   <Textarea rows={6} maxLength={MAX} showCount value={r.body} onChange={(e) => edit({ body: e.target.value })} />
                 </Field>
                 <Field label="Would you recommend this product?" group optional>
@@ -142,9 +186,8 @@ export function WriteReview({ product = demo, defaultName = 'Ana L.', onSend, on
                     <Radio value="no">No</Radio>
                   </RadioGroup>
                 </Field>
-                <Field label="Photos" optional>
-                  <FileUpload id="review-photos" multiple maxFiles={4} maxSize={10 * 1024 * 1024} accept="image/*" thumbnails hint="Up to 4, 10 MB each. "
-                    files={r.photos} onFilesChange={(f) => edit({ photos: f })} />
+                <Field label="Photos" group optional>
+                  <PhotoTiles files={r.photos} onChange={(f) => edit({ photos: f })} />
                 </Field>
                 <Field label="Display name" id="review-name" hint="Shown publicly with your review." error={problems.name} required>
                   <Input autoComplete="nickname" value={r.name} onChange={(e) => edit({ name: e.target.value })} className="max-w-64" />

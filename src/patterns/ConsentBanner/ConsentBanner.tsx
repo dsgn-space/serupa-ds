@@ -120,7 +120,7 @@ export function ConsentBanner({ initial, saveKey, onChange }: ConsentBannerProps
           </div>
         </section>
       )}
-      <SiteHeader bag={0} person={null} />
+      <SiteHeader cart={0} person={null} />
       <Container as="main" size="md" className="py-8 outline-none" id="main" tabIndex={-1}>
         <Stack gap={6}>
           <div className="flex flex-col gap-2">

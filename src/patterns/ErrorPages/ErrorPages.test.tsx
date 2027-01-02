@@ -23,7 +23,7 @@ describe('Patterns/Error pages', () => {
     expect(seen).toEqual([
       ['Page not found – Acme', 'Page not found'],
       ['You’re offline – Acme', 'You’re offline'],
-      ['We couldn’t load this page – Acme', 'We couldn’t load this page'],
+      ['Something went wrong – Acme', 'Something went wrong'],
       ['You don’t have access to this page – Acme', 'You don’t have access to this page'],
     ]);
   });
@@ -74,7 +74,7 @@ describe('Patterns/Error pages', () => {
         <Page />
       </ErrorBoundary>,
     );
-    expect(document.querySelector('main')!.textContent).toContain('It isn’t something you did. Try again in a moment, and if it keeps happening, contact support and give them this reference: ERR-1.');
+    expect(document.querySelector('main')!.textContent).toContain('Try again in a moment. If it keeps happening, contact support with this reference: ERR-1.');
     broken = false;
     await screen.getByRole('button', { name: 'Try again' }).click();
     await expect.poll(() => document.querySelector('h1')?.textContent).toBe('Dashboard');

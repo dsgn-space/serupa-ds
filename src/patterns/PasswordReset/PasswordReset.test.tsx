@@ -104,7 +104,7 @@ describe('Patterns/Password reset', () => {
     fail = false;
     await screen.getByRole('button', { name: 'Change password' }).click();
     expect(onReset).toHaveBeenLastCalledWith('correct horse battery');
-    await expect.poll(() => h1()?.textContent).toBe('Your password is changed');
+    await expect.poll(() => h1()?.textContent).toBe('Password changed');
     await expect.poll(() => active()).toBe(h1());
     expect(screen.getByRole('link', { name: 'Sign in' }).element().getAttribute('href')).toBe('#sign-in');
   });

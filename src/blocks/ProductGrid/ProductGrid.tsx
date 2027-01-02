@@ -5,6 +5,7 @@ import { Button } from '../../components/Button/Button';
 import { Card } from '../../components/Card/Card';
 import { Heading } from '../../components/Heading/Heading';
 import { Image } from '../../components/Image/Image';
+import { VisuallyHidden } from '../../components/VisuallyHidden/VisuallyHidden';
 import { Link } from '../../components/Link/Link';
 import { Skeleton } from '../../components/Skeleton/Skeleton';
 import { Rating } from '../../components/Rating/Rating';
@@ -127,7 +128,7 @@ export function ProductCard({ product: p, currency, onAddToCart, headingLevel = 
       <Heading level={headingLevel} size="base" id={nameId}><Link href={p.href}>{p.name}</Link></Heading>
       <p className="flex flex-wrap items-baseline gap-x-2 gap-y-1">
         <span className="text-lg font-semibold">{money(p.price)}</span>
-        {sale && <span className="text-sm text-fg-secondary">{l.was} <del>{money(p.was!)}</del></span>}
+        {sale && <del className="text-sm text-fg-secondary"><VisuallyHidden>{l.was} </VisuallyHidden>{money(p.was!)}</del>}
         {/* A saving under 1% shows no badge: "0% off" would say there's none. */}
         {pct > 0 && <Badge tone="danger">{l.off(pct, formatNumber(pct, locale))}</Badge>}
       </p>

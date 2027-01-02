@@ -1,6 +1,8 @@
 'use client';
 import * as React from 'react';
 import { SkipLink } from '../../components/SkipLink/SkipLink';
+import { Breadcrumb, BreadcrumbItem } from '../../components/Breadcrumb/Breadcrumb';
+import { Heading } from '../../components/Heading/Heading';
 import { Checkbox } from '../../components/Checkbox/Checkbox';
 import { DescriptionList, DescriptionItem } from '../../components/DescriptionList/DescriptionList';
 import { Field } from '../../components/Field/Field';
@@ -10,7 +12,6 @@ import { formatNumber } from '../../components/FormattedNumber/formatNumber';
 import { Duration } from '../../components/Duration/Duration';
 import { useLocale } from '../../internal/provider';
 import { announce } from '../../internal/announce';
-import { PageHeader } from '../../blocks/PageHeader/PageHeader';
 import { SiteHeader } from '../../blocks/SiteHeader/SiteHeader';
 import { Container } from '../../components/Container/Container';
 import { Stack } from '../../components/Stack/Stack';
@@ -20,12 +21,12 @@ import { SOUP } from './recipePictures';
 const LINKS = [{ label: 'Recipes', href: '#recipes' }, { label: 'Meal plans', href: '#plans' }, { label: 'Techniques', href: '#techniques' }];
 
 /* Recipe: what it is and how long it takes, the ingredients for as many people as you're cooking for, ticked off as
-   you gather them, and the steps in order, ticked off as you go. For an app to copy. What it carries (WCAG 2.2):
+   you gather them, and the steps in order. For an app to copy. What it carries (WCAG 2.2):
    - 1.3.1: the times and servings are a description list; the ingredients a list and the steps an ordered list, each
      under its heading; the picture has a text alternative that says what's in it.
    - 3.3.2, 4.1.3: Servings says its range; changing it rescales every amount and says so.
-   - 1.3.1, 4.1.2: each ingredient and each step is a checkbox named by its own text, so ticking is read with what's ticked.
-   - 1.4.1: a ticked step has its tick and is struck through, never only greyed out.
+   - 1.3.1, 4.1.2: each ingredient is a checkbox named by its own text, so ticking is read with what's ticked.
+   - 1.4.1: a ticked ingredient has its tick and is struck through, never only greyed out.
    Saving what's ticked is the app's job: pass the recipe; ticks live while the page is open. */
 
 export interface Ingredient { id: string; amount: number | null; unit: string; name: string }
@@ -78,10 +79,9 @@ export function Recipe({ recipe = demo }: RecipeProps) {
   const num = (n: number) => formatNumber(n, locale, { maximumFractionDigits: 2 });
   const [serves, setServes] = React.useState<number | null>(recipe.serves);
   const [got, setGot] = React.useState<string[]>([]);
-  const [done, setDone] = React.useState<number[]>([]);
-  // Another recipe in the same place (a router that changes only `recipe`) starts afresh: nothing got, no step done.
+  // Another recipe in the same place (a router that changes only `recipe`) starts afresh: nothing ticked.
   const [was, setWas] = React.useState(recipe.title);
-  if (was !== recipe.title) { setWas(recipe.title); setServes(recipe.serves); setGot([]); setDone([]); }
+  if (was !== recipe.title) { setWas(recipe.title); setServes(recipe.serves); setGot([]); }
   const people = serves && serves > 0 ? serves : recipe.serves;
   const amountOf = (i: Ingredient) => (i.amount === null ? '' : `${num(scaleAmount(i.amount, recipe.serves, people))}${i.unit ? ` ${i.unit}` : ''} `);
   const peopleWords = `${num(people)} ${people === 1 ? 'person' : 'people'}`;
@@ -97,20 +97,24 @@ export function Recipe({ recipe = demo }: RecipeProps) {
       <SiteHeader product="Acme Kitchen" links={LINKS} current="Recipes" />
       <Container as="main" size="lg" className="py-8 outline-none" id="main">
         <Stack gap={0}>
-          <PageHeader breadcrumb={[{ label: 'Recipes', href: '#recipes' }, { label: recipe.title }]} title={recipe.title} description={recipe.about} />
+          <Breadcrumb><BreadcrumbItem href="#recipes">Recipes</BreadcrumbItem><BreadcrumbItem>{recipe.title}</BreadcrumbItem></Breadcrumb>
           <div className="flex flex-col gap-12 pt-6">
-            <div className="grid items-center gap-8 md:grid-cols-5">
-            <div className="md:col-span-3"><Image src={recipe.image} alt={recipe.imageAlt} ratio="video" rounded /></div>
-            <DescriptionList layout="split" className="md:col-span-2">
-              <DescriptionItem term="Prep"><Duration value={recipe.prep} unit="minute" /></DescriptionItem>
-              <DescriptionItem term="Cook"><Duration value={recipe.cook} unit="minute" /></DescriptionItem>
-              <DescriptionItem term="Total"><Duration value={recipe.prep + recipe.cook} unit="minute" /></DescriptionItem>
-            </DescriptionList>
+            <div className="grid items-center gap-x-12 gap-y-6 md:grid-cols-2">
+              <Image src={recipe.image} alt={recipe.imageAlt} ratio="4:3" rounded />
+              <div className="flex flex-col gap-4">
+                <Heading level={1}>{recipe.title}</Heading>
+                <p className="m-0 text-lg text-fg-secondary">{recipe.about}</p>
+                <DescriptionList layout="stacked" className="grid grid-cols-3 gap-4 border-t border-separator pt-6">
+                  <DescriptionItem term="Prep"><Duration value={recipe.prep} unit="minute" /></DescriptionItem>
+                  <DescriptionItem term="Cook"><Duration value={recipe.cook} unit="minute" /></DescriptionItem>
+                  <DescriptionItem term="Total"><Duration value={recipe.prep + recipe.cook} unit="minute" /></DescriptionItem>
+                </DescriptionList>
+              </div>
             </div>
             <div className="grid grid-cols-1 items-start gap-x-16 gap-y-10 md:grid-cols-3">
               <section aria-labelledby="recipe-ingredients" className="top-6 flex flex-col gap-4 md:sticky">
-                <h2 id="recipe-ingredients" className="m-0 text-lg font-semibold">Ingredients</h2>
-                <Field label="Servings" hint={`From ${num(1)} to ${num(24)}.`} id="recipe-serves">
+                <h2 id="recipe-ingredients" className="m-0 text-2xl font-semibold">Ingredients</h2>
+                <Field label="Servings" id="recipe-serves">
                   <NumberInput min={1} max={24} value={serves} onValueChange={setServes} className="max-w-32" />
                 </Field>
                 <ul role="list" className="m-0 flex list-none flex-col gap-3 p-0">
@@ -126,17 +130,12 @@ export function Recipe({ recipe = demo }: RecipeProps) {
                 </ul>
               </section>
               <section aria-labelledby="recipe-steps" className="flex flex-col gap-4 md:col-span-2">
-                <div className="flex flex-wrap items-baseline justify-between gap-x-4 gap-y-1">
-                  <h2 id="recipe-steps" className="m-0 text-lg font-semibold">Method</h2>
-                  <p className="m-0 text-sm text-fg-secondary">{done.length === recipe.steps.length ? 'Every step done. Enjoy!' : `${num(done.length)} of ${num(recipe.steps.length)} ${recipe.steps.length === 1 ? 'step' : 'steps'} done.`}</p>
-                </div>
-                <ol role="list" className="m-0 flex list-none flex-col divide-y divide-separator p-0">
+                <h2 id="recipe-steps" className="m-0 text-2xl font-semibold">Method</h2>
+                <ol role="list" className="m-0 flex list-none flex-col gap-8 p-0">
                   {recipe.steps.map((s, n) => (
-                    <li key={n} className="flex gap-4 py-5 text-lg">
-                      {/* The list says the number to a screen reader ("2 of 4"). */}
-                      <span aria-hidden="true" className={`w-5 shrink-0 font-semibold tabular-nums ${done.includes(n) ? 'text-fg-secondary' : ''}`}>{num(n + 1)}</span>
-                      <label htmlFor={`recipe-step-${n}`} className={`min-w-0 flex-1 cursor-pointer ${done.includes(n) ? 'text-fg-secondary line-through' : ''}`}>{s}</label>
-                      <Checkbox size="lg" id={`recipe-step-${n}`} checked={done.includes(n)} onCheckedChange={(on) => setDone((d) => (on ? [...d, n] : d.filter((x) => x !== n)))} />
+                    <li key={n} className="flex flex-col gap-1">
+                      <h3 className="m-0 text-sm font-semibold text-fg-accent">Step {num(n + 1)}</h3>
+                      <p className="m-0 text-lg">{s}</p>
                     </li>
                   ))}
                 </ol>

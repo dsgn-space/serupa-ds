@@ -5,9 +5,11 @@ import { Button } from '../../components/Button/Button';
 import { Alert } from '../../components/Alert/Alert';
 import { Avatar } from '../../components/Avatar/Avatar';
 import { Badge, type BadgeTone } from '../../components/Badge/Badge';
+import { Card } from '../../components/Card/Card';
 import { DescriptionList, DescriptionItem } from '../../components/DescriptionList/DescriptionList';
 import { Field } from '../../components/Field/Field';
-import { FileUpload } from '../../components/FileUpload/FileUpload';
+import { AttachFile } from '../../material/icons';
+import { Attachment } from '../../components/Attachment/Attachment';
 import { Textarea } from '../../components/Textarea/Textarea';
 import { Toaster, toast } from '../../components/Toast/Toast';
 import { FormattedDate } from '../../components/FormattedDate/FormattedDate';
@@ -24,8 +26,8 @@ const LINKS = [{ label: 'Help center', href: '#help' }, { label: 'Your requests'
 /* Support ticket: one request to a support team, as the person who asked sees it. Status, the
    conversation so far, and a reply box; or a way to reopen it once solved. For an app to copy. What it carries
    (WCAG 2.2):
-   - 1.4.1, 1.3.1: where it's got to is a word in a badge ("Waiting for your reply"), with what that means in a sentence, not
-     a color alone. The reference, opened and priority are named facts.
+   - 1.4.1, 1.3.1: where it's got to is a word in a badge ("Waiting for you"), not a
+     color alone. The reference, opened and priority are named facts.
    - 1.3.1: the conversation is a list, oldest first; each message is an article named by who wrote it and when, and
      says "Support" or "You" in words, besides its picture.
    - 3.3.1, 3.3.2: the reply says what it takes; an empty one is named next to the box, which takes focus.
@@ -82,12 +84,13 @@ const demo: Ticket = {
     { id: 'm2', from: 'Rina Wijaya', photo: RINA, body: 'Thanks for writing. I can see the parcel arrived on 6 February. Could you send a photo of the bank statement where the refund should be, so I can check it with our payments team?', at: '2026-02-10T13:40:00Z' },
   ],
 };
-const STATE: Record<TicketState, { label: string; tone: BadgeTone; means: string }> = {
-  open: { label: 'Open', tone: 'info', means: 'We’re looking into it, and will reply here.' },
-  waiting: { label: 'Waiting for your reply', tone: 'warning', means: 'Our support team needs more information from you.' },
-  solved: { label: 'Solved', tone: 'success', means: 'Closed. Reopen it within 30 days if it isn’t sorted.' },
+const STATE: Record<TicketState, { label: string; tone: BadgeTone }> = {
+  open: { label: 'Open', tone: 'info' },
+  waiting: { label: 'Waiting for you', tone: 'warning' },
+  solved: { label: 'Solved', tone: 'success' },
 };
 const LIMIT = 4000;
+const MAX_FILES = 3, MAX_BYTES = 10 * 1024 * 1024;
 
 /** What's wrong with a reply, in words, or null when it can be sent. */
 export function replyProblem(body: string, files: readonly File[]): string | null {
@@ -105,6 +108,7 @@ export function SupportTicket({ ticket = demo, onReply, onSolve, onReopen, onlin
   const [problem, setProblem] = React.useState<string | null>(null);
   const [busy, setBusy] = React.useState(false);
   const [failed, setFailed] = React.useState(false);
+  const chooser = React.useRef<HTMLInputElement>(null);
   const solvedHeading = React.useRef<HTMLHeadingElement>(null);
   const reply = React.useRef<HTMLTextAreaElement>(null);
   const focusNext = React.useRef<'solved' | 'reply' | null>(null);
@@ -133,6 +137,13 @@ export function SupportTicket({ ticket = demo, onReply, onSolve, onReopen, onlin
       toast({ title: 'Reply sent', tone: 'success' });
     }, () => setFailed(true)).finally(() => { sending.current = false; setBusy(false); });
   };
+  const attach = (added: File[]) => {
+    const all = [...files, ...added];
+    const wrong = added.some((f) => !f.type.startsWith('image/') && f.type !== 'application/pdf') ? 'Attach photos or PDFs only.'
+      : added.some((f) => f.size > MAX_BYTES) ? 'Attach files up to 10 MB each.' : all.length > MAX_FILES ? `Attach up to ${MAX_FILES} files.` : null;
+    setProblem(wrong);
+    if (!wrong) setFiles(all);
+  };
   const solve = () => { if (live.current === 'solved') return; onSolve?.(); focusNext.current = 'solved'; move('solved'); };
   const reopen = () => { if (live.current !== 'solved') return; onReopen?.(); focusNext.current = 'reply'; move('open'); };
   React.useEffect(() => {
@@ -150,16 +161,15 @@ export function SupportTicket({ ticket = demo, onReply, onSolve, onReopen, onlin
           <OfflineBanner online={online} placement="inline" className="mb-6">Your reply stays here. Sending it needs a connection.</OfflineBanner>
           <PageHeader breadcrumb={[{ label: 'Your requests', href: '#tickets' }, { label: ticket.reference }]} title={ticket.subject} />
           <div className="grid items-start gap-x-16 gap-y-8 pt-6 lg:grid-cols-3">
-            <section aria-labelledby="ticket-state" className="flex flex-col items-start gap-4 lg:order-last">
-              <h2 id="ticket-state" className="sr-only">Status</h2>
-              <Badge tone={STATE[state].tone}>{STATE[state].label}</Badge>
-              <p className="m-0 text-fg-secondary">{STATE[state].means}</p>
-              <DescriptionList layout="split" className="w-full">
+            <Card as="section" aria-labelledby="ticket-state" className="flex flex-col items-start gap-4 lg:order-last">
+              <h2 id="ticket-state" className="m-0 text-lg font-semibold">Details</h2>
+              <DescriptionList layout="split" className="w-full text-sm">
+                <DescriptionItem term="Status"><Badge tone={STATE[state].tone}>{STATE[state].label}</Badge></DescriptionItem>
                 <DescriptionItem term="Reference">{ticket.reference}</DescriptionItem>
                 <DescriptionItem term="Opened"><FormattedDate value={ticket.opened} timeStyle="short" /></DescriptionItem>
                 <DescriptionItem term="Priority">{ticket.priority}</DescriptionItem>
               </DescriptionList>
-            </section>
+            </Card>
             <div className="flex min-w-0 flex-col gap-10 lg:col-span-2">
             <section aria-labelledby="conversation" className="flex flex-col gap-4">
               <h2 id="conversation" className="sr-only">Conversation</h2>
@@ -178,7 +188,7 @@ export function SupportTicket({ ticket = demo, onReply, onSolve, onReopen, onlin
                             <span className="font-normal text-fg-secondary">{mine ? null : 'Support, '}<FormattedDate value={m.at} timeStyle="short" /></span>
                           </h3>
                           <p className="m-0 whitespace-pre-line wrap-break-word">{m.body}</p>
-                          {m.files?.length ? <p className="m-0 text-sm text-fg-secondary">Attached: {m.files.join(', ')}</p> : null}
+                          {m.files?.length ? <ul role="list" aria-label="Files" className="m-0 mt-2 flex list-none flex-wrap gap-2 p-0">{m.files.map((f) => <li key={f}><Attachment name={f} /></li>)}</ul> : null}
                         </div>
                       </article>
                     </li>
@@ -195,17 +205,26 @@ export function SupportTicket({ ticket = demo, onReply, onSolve, onReopen, onlin
               </section>
             ) : (
               <form onSubmit={send} noValidate aria-labelledby="reply-heading" className="flex flex-col gap-5 border-t border-separator pt-8">
-                <h2 id="reply-heading" className="m-0 text-lg font-semibold">Reply</h2>
-                <Field label="Your reply" id="ticket-reply" hint="We usually reply within 1 business day." error={problem ?? undefined}>
-                  <Textarea ref={reply} rows={5} maxLength={LIMIT} value={body} onChange={(e) => { setBody(e.target.value); setProblem(null); setFailed(false); }} />
-                </Field>
-                <Field label="Files">
-                  <FileUpload id="ticket-files" multiple maxFiles={3} maxSize={10 * 1024 * 1024} accept="image/*,.pdf" hint="Photos or PDFs, up to 3, 10 MB each" files={files} onFilesChange={(f) => { setFiles(f); setProblem(null); }} />
-                </Field>
+                <h2 id="reply-heading" className="sr-only">Reply</h2>
+                <div className="flex flex-col gap-3">
+                  <Field label="Your reply" id="ticket-reply" error={problem ?? undefined}>
+                    <Textarea ref={reply} rows={5} maxLength={LIMIT} value={body} onChange={(e) => { setBody(e.target.value); setProblem(null); setFailed(false); }} />
+                  </Field>
+                  {files.length ? (
+                    <ul role="list" aria-label="Files to send" className="m-0 flex list-none flex-wrap gap-2 p-0">
+                      {files.map((f, i) => <li key={`${f.name}-${i}`}><Attachment name={f.name} bytes={f.size} type={f.type} onRemove={() => setFiles((all) => all.filter((x) => x !== f))} /></li>)}
+                    </ul>
+                  ) : null}
+                </div>
                 {failed ? <Alert tone="danger">Couldn’t send your reply. Try again; your words and files are still here.</Alert> : null}
-                <div className="flex flex-wrap gap-2">
-                  <Button type="submit" loading={busy}>Send reply</Button>
-                  <Button variant="ghost" disabled={busy} disabledReason="Your reply is being sent" onClick={solve}>Mark as solved</Button>
+                <div className="flex flex-wrap items-center gap-2">
+                  <Button variant="ghost" startIcon={AttachFile} aria-describedby="ticket-files-note" onClick={() => chooser.current?.click()}>Attach files</Button>
+                  <span id="ticket-files-note" className="sr-only">Photos or PDFs, up to {MAX_FILES}, 10 MB each</span>
+                  <input ref={chooser} id="ticket-files" type="file" multiple accept="image/*,.pdf" aria-label="Files" tabIndex={-1} className="hidden" onChange={(e) => { attach([...(e.target.files ?? [])]); e.target.value = ''; }} />
+                  <div className="ms-auto flex flex-wrap gap-2">
+                    <Button variant="outline" disabled={busy} disabledReason="Your reply is being sent" onClick={solve}>Mark as solved</Button>
+                    <Button type="submit" loading={busy}>Send reply</Button>
+                  </div>
                 </div>
               </form>
             )}

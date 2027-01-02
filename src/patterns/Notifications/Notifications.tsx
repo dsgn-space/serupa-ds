@@ -1,6 +1,6 @@
 'use client';
 import * as React from 'react';
-import { CreditCardOff, Database, Notifications as NotificationsIcon, Settings } from '../../material/outlined';
+import { CreditCardOff, Database, Notifications as NotificationsIcon, Settings } from '../../material/icons';
 import { Avatar } from '../../components/Avatar/Avatar';
 import { Button } from '../../components/Button/Button';
 import { IconButton } from '../../components/IconButton/IconButton';
@@ -76,7 +76,7 @@ const ago = (minutes: number) => now - minutes * 60_000;
 const demo: InboxItem[] = [
   { id: 'n1', title: 'Ana Lima mentioned you in Website redesign', description: '“Can you check the new pricing copy?”', tone: 'info', time: ago(5), person: { name: 'Ana Lima', photo: ANA } },
   { id: 'n2', title: 'Your export is ready', description: 'projects-october.csv, 2.4 MB', tone: 'success', time: ago(42), icon: 'file_download_done', action: { label: 'Download', href: '#export' } },
-  { id: 'n3', title: 'A payment failed', description: 'The card ending 4242 was declined. Update it to keep your plan.', tone: 'danger', time: ago(180), icon: CreditCardOff, action: { label: 'Update card', href: '#billing' } },
+  { id: 'n3', title: 'A payment failed', description: 'Update your card to keep your plan.', tone: 'danger', time: ago(180), icon: CreditCardOff, action: { label: 'Update card', href: '#billing' } },
   { id: 'n4', title: 'Budi Santoso joined the team', tone: 'info', time: ago(60 * 20), read: true, person: { name: 'Budi Santoso', photo: BUDI } },
   { id: 'n5', title: 'Storage is almost full', description: '8.6 GB of 10 GB used.', tone: 'warning', time: ago(60 * 23), read: true, icon: Database },
 ];

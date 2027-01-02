@@ -27,7 +27,7 @@ describe('Patterns/Address book', () => {
     expect([document.querySelectorAll('main').length, document.querySelector('h1')?.textContent]).toEqual([1, 'Addresses']);
     expect(document.querySelectorAll('main address')).toHaveLength(2);
     expect(card('Home').textContent).toContain('Default');
-    expect(card('Home').textContent).toContain('Set another default address to remove this one.');
+    expect(card('Home').textContent).not.toContain('Remove');
     expect(screen.getByRole('button', { name: 'Remove Home' }).elements()).toHaveLength(0);
     expect(screen.getByRole('button', { name: 'Remove Office' }).elements()).toHaveLength(1);
   });

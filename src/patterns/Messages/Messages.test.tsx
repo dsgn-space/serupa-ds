@@ -76,6 +76,19 @@ describe('Patterns/Messages', () => {
     await expect.poll(() => document.body.textContent).not.toContain('Not sent');
   });
 
+  test('searching narrows the list by name or last message, and no match says so', async () => {
+    await page.viewport(1000, 800);
+    const screen = await render(<Messages conversations={talks()} />);
+    const search = screen.getByRole('searchbox', { name: 'Search conversations' });
+    await search.fill('invoice');
+    await expect.poll(() => screen.getByRole('link', { name: /Ana Lima/ }).elements().length).toBe(0);
+    expect(screen.getByRole('link', { name: /Budi Santoso/ }).elements()).toHaveLength(1);
+    await search.fill('zebra');
+    await expect.element(screen.getByText('No results for “zebra”')).toBeVisible();
+    await screen.getByRole('button', { name: /^Clear/ }).click();
+    await expect.poll(() => screen.getByRole('link', { name: /Ana Lima/ }).elements().length).toBe(1);
+  });
+
   test('a blank message isn\'t sent', async () => {
     await page.viewport(1000, 800);
     const onSend = vi.fn();
@@ -129,7 +142,7 @@ describe('Patterns/Messages', () => {
     ] }]} />);
     const thread = screen.getByRole('region', { name: 'Ana Lima' });
     await expect.element(thread).toBeVisible();
-    expect(thread.element().textContent).toContain('Here now');
+    expect(thread.element().textContent).toContain('Active now');
     // A day above each group, in the reader's language (the locale runs have the browser in ar-EG and ja).
     const dayName = (d: number) => new Intl.DateTimeFormat(navigator.language, { dateStyle: 'medium' }).format(new Date(2025, 2, d));
     expect([dayName(3), dayName(4)].map((day) => thread.getByText(day, { exact: true }).elements().length)).toEqual([1, 1]);

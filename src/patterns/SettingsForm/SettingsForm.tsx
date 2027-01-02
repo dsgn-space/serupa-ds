@@ -135,7 +135,7 @@ function Loading({ failed, onRetry, online }: { failed: boolean; onRetry: Settin
     <Workspace current="Settings" busy={!failed}>
         <Stack gap={6}>
           <OfflineBanner online={online} placement="inline">Saving needs a connection.</OfflineBanner>
-        <PageHeader title="Settings" description="Fields marked * are required." />
+        <PageHeader title="Settings" />
         {failed ? <EmptyLoadFailed title="Couldn’t load your settings" onRetry={onRetry} headingLevel={2} /> : ['Profile', 'Notifications'].map((t, i) => (
           <Stack as="section" key={t} aria-labelledby={'settings-loading-' + i} gap={4}>
             <Heading level={2} size="lg" id={'settings-loading-' + i}>{t}</Heading>
@@ -164,8 +164,8 @@ function Loaded({ initial = demo, onSave, onLeave, online }: Omit<SettingsFormPr
     <Workspace current="Settings">
         <OfflineBanner online={online} placement="inline" className="mb-6">Your changes stay here. Saving them needs a connection.</OfflineBanner>
         <Link underline="hover" href="#dashboard" onClick={(e) => void leave(e)} className="mb-4 inline-flex items-center gap-1 text-sm"><Icon name="arrow_back" size="sm" />Back to the dashboard</Link>
-        <PageHeader title="Settings" description="Fields marked * are required." />
-        <SettingsSection title="Profile" description="This information is visible to your team." onSave={profile.save}
+        <PageHeader title="Settings" />
+        <SettingsSection title="Profile" description="Visible to your team." onSave={profile.save}
           errors={profile.errors} status={profile.status} savedAt={profile.savedAt} onRetry={profile.save} saveLabel="Save profile">
           <Field label="Name" error={err('name')} required>
             <Input id={id('name')} name="name" autoComplete="name" value={p.name} onChange={(e) => profile.set({ name: e.target.value })} />
@@ -174,13 +174,13 @@ function Loaded({ initial = demo, onSave, onLeave, online }: Omit<SettingsFormPr
             <Input id={id('email')} name="email" type="email" autoComplete="email" spellCheck={false} value={p.email}
               onChange={(e) => profile.set({ email: e.target.value })} />
           </Field>
-          <Field label="Bio" hint={`Up to ${BIO_MAX} characters.`} error={err('bio')} optional>
+          <Field label="Bio" error={err('bio')} optional>
             <Textarea id={id('bio')} name="bio" rows={3} showCount maxLength={BIO_MAX} value={p.bio} onChange={(e) => profile.set({ bio: e.target.value })} />
           </Field>
           <Field label="Time zone">
             <Select id={id('timeZone')} name="timeZone" value={p.timeZone} options={ZONES} onChange={(e) => profile.set({ timeZone: e.target.value })} />
           </Field>
-          <Field label="Avatar color" hint="Shown when you don’t have a photo.">
+          <Field label="Avatar color">
             <ColorPicker swatches={COLORS} value={p.color ?? null} onValueChange={(color) => profile.set({ color })} custom={false} />
           </Field>
         </SettingsSection>

@@ -35,14 +35,14 @@ describe('Patterns/Timesheet', () => {
     expect(screen.getByRole('rowheader', { name: 'Website redesign' }).elements()).toHaveLength(1);
     expect(screen.getByRole('spinbutton', { name: /^Website redesign, / }).elements()).toHaveLength(7);
     expect(cell('web', 0).getAttribute('aria-label')).toMatch(/^Website redesign, \S.*(9|٩)/);
-    expect(total()).toMatch(/^(16|١٦) hours this week, (24|٢٤) hours under/);
+    expect(total()).toMatch(/^(16|١٦) of (40|٤٠) hours$/);
   });
 
   test('the totals follow each hour, and the week\'s total is said', async () => {
     await render(<Timesheet />);
     await userEvent.fill(cell('web', 2), '8');
     await userEvent.tab();
-    await expect.poll(total).toMatch(/^(24|٢٤) hours this week/);
+    await expect.poll(total).toMatch(/^(24|٢٤) of (40|٤٠) hours$/);
     await expect.poll(() => document.body.textContent).toMatch(/Week total (24|٢٤) hours/);
   });
 
@@ -72,7 +72,7 @@ describe('Patterns/Timesheet', () => {
   test('Copy last week fills in last week\'s hours', async () => {
     const screen = await render(<Timesheet />);
     await screen.getByRole('button', { name: 'Copy last week' }).click();
-    await expect.poll(total).toMatch(/^(40|٤٠) hours this week\.$/);
+    await expect.poll(total).toMatch(/^(40|٤٠) of (40|٤٠) hours$/);
     expect(screen.getByRole('rowheader', { name: 'Mobile app' }).elements()).toHaveLength(1);
   });
 

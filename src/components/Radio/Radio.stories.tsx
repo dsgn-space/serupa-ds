@@ -46,6 +46,13 @@ export const Tiles: Story = {
     {['XS', 'S', 'M', 'L', 'XL'].map((v) => <Radio key={v} value={v.toLowerCase()} disabled={v === 'XL'}>{v}</Radio>)}
   </RadioGroup>,
 };
+/** `unavailable`: a line across a choice that can't be had now. It can still be picked, so the page can offer a way on. */
+export const Unavailable: Story = {
+  args: { 'aria-label': 'Size', variant: 'tile', orientation: 'horizontal', defaultValue: 'm' },
+  render: (args) => <RadioGroup {...args}>
+    {['XS', 'S', 'M', 'L', 'XL', 'XXL'].map((v) => <Radio key={v} value={v.toLowerCase()} unavailable={v.length > 1 && v !== 'XS' ? 'Out of stock' : undefined}>{v}</Radio>)}
+  </RadioGroup>,
+};
 /** The radio at the end of each card, with the titles lined up at the edge. */
 export const CardsLabelFirst: Story = {
   args: { 'aria-label': 'Delivery', variant: 'card', labelPlacement: 'start', defaultValue: 'standard' },

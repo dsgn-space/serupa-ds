@@ -189,3 +189,18 @@
   - radio "XL" [disabled]
   - text: XL
 
+# Unavailable
+- radiogroup "Size":
+  - radio "XS"
+  - text: XS
+  - radio "S"
+  - text: S
+  - radio "M" [checked]
+  - text: M
+  - radio "L"
+  - text: L
+  - radio "XL"
+  - text: XL Out of stock
+  - radio "XXL"
+  - text: XXL Out of stock
+

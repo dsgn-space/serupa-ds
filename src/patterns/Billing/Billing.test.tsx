@@ -2,7 +2,7 @@ import * as React from 'react';
 import { describe, expect, test, vi } from 'vitest';
 import { render } from 'vitest-browser-react';
 import { page, userEvent } from 'vitest/browser';
-import { Billing, billingDate, methodText, money } from './Billing';
+import { Billing, billingDate, money } from './Billing';
 import { SerupaProvider } from '../../internal/provider';
 
 const active = () => document.activeElement as HTMLElement;
@@ -27,7 +27,7 @@ describe('Patterns/Billing', () => {
     expect(main().textContent).toContain('4 seats at US$6.00 each. Renews on 1 December 2026.');
     await expect.element(screen.getByRole('meter', { name: 'Seats' })).toHaveAttribute('aria-valuetext', '4 of 10 seats');
     await expect.element(screen.getByRole('meter', { name: 'Storage' })).toHaveAttribute('aria-valuetext', '8.6 GB of 10 GB, almost full');
-    expect(main().textContent).toContain('Visa ending in 4242Expires April 2028');
+    expect(main().textContent).toContain('Visa •••• 4242card ending in 4242Expires April 2028');
     await expect.element(screen.getByRole('table', { name: 'Invoices' })).toBeVisible();
     expect(screen.getByRole('link', { name: /^Download the invoice of/ }).elements().map((e) => e.getAttribute('aria-label')))
       .toEqual(['Download the invoice of 1 November 2026', 'Download the invoice of 1 October 2026', 'Download the invoice of 1 September 2026']);
@@ -61,15 +61,14 @@ describe('Patterns/Billing', () => {
   });
 
   test('each way to pay is said in words, with the way to change it', async () => {
-    expect(methodText({ kind: 'card', brand: 'Visa', last4: '4242', expires: '2028-04' })).toBe('Visa ending in 4242');
     const screen = await render(<Billing updateCardHref="#pay" paymentMethod={{ kind: 'bank', bank: 'BCA', last4: '7781' }} />);
     const section = screen.getByRole('region', { name: 'Payment method' });
-    await expect.element(section.getByText('Direct debit from BCA, account ending in 7781')).toBeVisible();
+    await expect.element(section.getByText('account ending in 7781')).toBeVisible();
     await expect.element(section.getByRole('link', { name: 'Change payment method' })).toHaveAttribute('href', '#pay');
     expect(section.getByRole('link', { name: 'Update' }).elements()).toHaveLength(0);
     await screen.rerender(<Billing paymentMethod={{ kind: 'ewallet', provider: 'GoPay', phoneLast4: '4410' }}
       invoices={[{ id: 'x', number: 'INV-0031', date: '2026-11-01', amount: 24, status: 'failed', href: '#x' }]} />);
-    await expect.element(section.getByText('GoPay, phone ending in 4410')).toBeVisible();
+    await expect.element(section.getByText('phone ending in 4410')).toBeVisible();
     const alert = screen.getByRole('alert');
     await expect.element(alert.getByRole('link', { name: 'Change payment method' })).toBeVisible();
     expect(alert.element().textContent).toContain('Change your payment method to keep Team.');

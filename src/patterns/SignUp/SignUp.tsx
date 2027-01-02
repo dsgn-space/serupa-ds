@@ -148,7 +148,6 @@ export function SignUp({ start = 'form', initial, onSubmit, failed: startFailed,
               <Heading level={1} size="3xl" ref={heading} tabIndex={-1} className="outline-none">Create your account</Heading>
               {errors.length ? <ErrorSummary key={tries} errors={errors} headingLevel={2} /> : null}
               <form noValidate onSubmit={submit} className="flex flex-col gap-4">
-                <p className="m-0 text-sm text-fg-secondary">Fields marked * are required.</p>
                 <Field label="Name" error={error('sign-up-name')} required>
                   <Input id="sign-up-name" name="name" autoComplete="name" value={v.name} onChange={(e) => set('name')(e.target.value)} />
                 </Field>

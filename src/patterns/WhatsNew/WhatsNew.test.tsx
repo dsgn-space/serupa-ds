@@ -5,8 +5,6 @@ import { userEvent } from 'vitest/browser';
 import { WhatsNew, byMonth } from './WhatsNew';
 
 const active = () => document.activeElement as HTMLElement;
-const norm = (t: string | null | undefined) => (t ?? '').replace(/[٠-٩]/g, (c) => String(c.charCodeAt(0) - 0x660));
-const status = () => norm(document.getElementById('changes-count')?.textContent);
 const articles = () => [...document.querySelectorAll('article h3')].map((h) => h.textContent);
 
 // What's new: months as headings, each change an article named by its heading, kinds in words, what's new since your
@@ -25,20 +23,11 @@ describe('Patterns/What’s new', () => {
     expect([document.querySelectorAll('main').length, document.querySelector('h1')?.textContent]).toEqual([1, 'What’s new']);
     expect(document.querySelectorAll('h2')).toHaveLength(2);
     expect(screen.getByRole('article', { name: 'Dark mode' }).elements()).toHaveLength(1);
-    expect(screen.getByText('New to you').elements()).toHaveLength(2);
-    expect(norm(document.body.textContent)).toContain('2 updates since your last visit');
+    expect(screen.getByRole('img', { name: 'New since your last visit' }).elements()).toHaveLength(2);
+    // The pictures show what the words say: nothing in them is read or focused.
+    expect(document.querySelectorAll('article [aria-hidden="true"][inert]')).toHaveLength(2);
+    expect(screen.getByRole('button', { name: 'Copy link' }).elements()).toHaveLength(0);
     expect(screen.getByRole('link', { name: 'Try it: Dark mode' }).elements()).toHaveLength(1);
-  });
-
-  test('the filter says how many it shows', async () => {
-    const screen = await render(<WhatsNew />);
-    expect(status()).toBe('5 updates');
-    await screen.getByRole('radio', { name: 'New' }).click();
-    await expect.poll(status).toBe('2 updates');
-    expect(articles()).toEqual(['Share a board with people outside your team', 'Dark mode']);
-    await screen.getByRole('button', { name: 'Show older updates' }).click();
-    await expect.poll(() => active().textContent).toBe('Recurring cards');
-    expect(status()).toBe('3 updates');
   });
 
   test('Show older updates moves focus to the first change it adds, and goes once there are none left', async () => {
@@ -49,12 +38,9 @@ describe('Patterns/What’s new', () => {
     expect(screen.getByRole('button', { name: 'Show older updates' }).elements()).toHaveLength(0);
   });
 
-  test('all seen, and a kind with nothing in it', async () => {
-    const screen = await render(<WhatsNew lastSeen="2026-03-31" changes={[{ id: 'x', date: '2026-03-01', kind: 'new', title: 'X', body: 'Y' }]} />);
-    expect(document.body.textContent).toContain('You’re all caught up.');
-    expect(status()).toBe('1 update');
-    await screen.getByRole('radio', { name: 'Fixed' }).click();
-    await expect.poll(() => document.body.textContent).toContain('No changes of this kind yet.');
+  test('all seen marks nothing', async () => {
+    const screen = await render(<WhatsNew lastSeen="2026-03-31" />);
+    expect(screen.getByRole('img', { name: 'New since your last visit' }).elements()).toHaveLength(0);
   });
 
   test('while loading, one placeholder; a failed load says so, with Try again', async () => {
@@ -79,10 +65,10 @@ describe('WhatsNew: Gemini, 25 December', () => {
     await expect.poll(months).toBe(2);
   });
 
-  test('BUG-012: no changes at all says so, with no filter and no "seen every change"', async () => {
+  test('BUG-012: no changes at all says so', async () => {
     const screen = await render(<WhatsNew changes={[]} />);
     await expect.element(screen.getByText('No updates yet.')).toBeVisible();
-    expect([screen.getByText(/all caught up/).elements().length, screen.getByRole('radiogroup').elements().length, screen.getByText(/^Showing /).elements().length]).toEqual([0, 0, 0]);
+    expect(screen.getByRole('article').elements()).toHaveLength(0);
   });
 
   test('BUG-013: a new months prop shows that many months at once', async () => {
@@ -94,7 +80,7 @@ describe('WhatsNew: Gemini, 25 December', () => {
 
   test('BUG-014: a change from later on the day of the last visit is not new', async () => {
     const screen = await render(<WhatsNew lastSeen="2026-03-12" changes={[{ id: 'x', date: '2026-03-12T15:30:00Z', kind: 'new', title: 'Same day', body: 'A change.' }]} />);
-    await expect.element(screen.getByText(/all caught up/)).toBeVisible();
-    expect(screen.getByText('New to you').elements()).toHaveLength(0);
+    await expect.element(screen.getByRole('article', { name: 'Same day' })).toBeVisible();
+    expect(screen.getByRole('img', { name: 'New since your last visit' }).elements()).toHaveLength(0);
   });
 });

@@ -77,7 +77,7 @@ describe('Patterns/Checkout', () => {
     await screen.getByRole('button', { name: 'Review order' }).click();
     await vi.waitFor(() => expect(active().textContent).toBe('Review your order'));
     const main = document.querySelector('main')!.textContent;
-    for (const text of ['Flat 3', 'Canada', 'Express, next working day', 'Courier tip: ', 'Card ending in 4242']) expect(main).toContain(text);
+    for (const text of ['Flat 3', 'Canada', 'Express, next working day', 'Courier tip: ', 'Card •••• 4242']) expect(main).toContain(text);
   });
 
   test('"Change" goes back with every answer kept and focus on that part', async () => {
@@ -307,9 +307,9 @@ describe('Patterns/Checkout: ways to pay', () => {
     expect(document.getElementById('checkout-cardNumber')).toBeNull();
     await screen.getByRole('radio', { name: 'A new card' }).click();
     await expect.element(screen.getByLabelText('Card number', { exact: false })).toBeVisible();
-    await screen.getByRole('radio', { name: /Visa ending in 4242/ }).click();
+    await screen.getByRole('radio', { name: /Visa card ending in 4242/ }).click();
     await toReview(screen);
-    expect(document.querySelector('main')!.textContent).toContain('Visa ending in 4242, expires 08/39');
+    expect(document.querySelector('main')!.textContent).toContain('Visa •••• 4242number ending in 4242, expires 08/39');
   });
 
   test('a saved card that has expired, or that\'s no longer in the list, stops at the details with a message, even from startAtReview', async () => {

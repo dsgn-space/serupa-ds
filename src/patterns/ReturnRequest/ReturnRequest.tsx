@@ -23,8 +23,8 @@ import { Stack } from '../../components/Stack/Stack';
 /* Return request: sending back some of an order, with why, how it goes back and where the money goes, and what
    happens next. For an app to copy. What it carries (WCAG 2.2):
    - 1.3.1: the items are a named group of checkboxes; one that can't be returned is disabled and says why next to it.
-   - 3.3.2: the reason is asked for only for an item you've chosen, and labelled with its name ("Why are you returning
-     the Linen shirt?").
+   - 3.3.2: the reason is asked for only for an item you've chosen, and labelled with its name for a
+     screen reader ("Reason for returning Linen shirt").
    - 3.3.1, 2.4.3: sending with nothing chosen, or a reason missing, shows a summary that takes focus, each problem a
      link to its item or reason, which says it too.
    - 1.3.1: how it goes back and where the money goes are named radio groups; a cost is said in the choice's words.
@@ -87,7 +87,7 @@ const REASONS = [
 export function returnProblems(chosen: readonly string[], reasons: Readonly<Record<string, string>>): Record<string, string> {
   if (!chosen.length) return { 'return-items': 'Select at least one item to return.' };
   const out: Record<string, string> = {};
-  for (const id of chosen) if (!reasons[id]) out[`reason-${id}`] = 'Choose why you’re returning it.';
+  for (const id of chosen) if (!reasons[id]) out[`reason-${id}`] = 'Choose a reason.';
   return out;
 }
 
@@ -146,7 +146,7 @@ export function ReturnRequest({ order = 'A-10432', items = demo, currency = 'USD
   return (
     <div className="min-h-screen bg-bg text-fg">
       <SkipLink />
-      <SiteHeader bag={2} />
+      <SiteHeader cart={2} />
       <Container as="main" size="lg" className="py-8 outline-none" id="main">
         <Stack gap={0}>
           <OfflineBanner online={online} placement="inline" className="mb-6">Your choices stay here. Sending the request needs a connection.</OfflineBanner>
@@ -168,7 +168,6 @@ export function ReturnRequest({ order = 'A-10432', items = demo, currency = 'USD
               <form onSubmit={send} noValidate aria-label="Return" className="grid items-start gap-x-12 gap-y-8 md:grid-cols-3">
                 <ErrorSummary key={tries} errors={errors} {...(editedAt === tries ? { autoFocus: false } : null)} className="md:col-span-3" />
                 <div className="flex flex-col gap-10 md:col-span-2">
-                  <p className="m-0 text-sm text-fg-secondary">Fields marked * are required.</p>
                   <Field label="Select items to return" id="return-items" error={problems['return-items']} group required>
                     <div id="return-items" className="flex flex-col divide-y divide-separator border-y border-separator">
                       {items.map((i) => (
@@ -181,7 +180,7 @@ export function ReturnRequest({ order = 'A-10432', items = demo, currency = 'USD
                             {i.name} <span className="text-fg-secondary">· {money(i.price)}</span>
                           </Checkbox>
                           {chosen.includes(i.id) ? (
-                            <Field label={`Why are you returning the ${i.name}?`} id={`reason-${i.id}`} error={problems[`reason-${i.id}`]} required >
+                            <Field label={<>Reason<span className="sr-only"> for returning {i.name}</span></>} id={`reason-${i.id}`} error={problems[`reason-${i.id}`]} required >
                               <Select placeholder="Choose a reason" options={REASONS} value={reasons[i.id] ?? ''}
                                 onChange={(e) => { setReasons((r) => ({ ...r, [i.id]: e.target.value })); clear(`reason-${i.id}`); setFailed(false); }} />
                             </Field>

@@ -82,6 +82,16 @@
           }
         }
       },
+      "unavailable-color": {
+        "$type": "color",
+        "$value": "{color.fg-secondary}",
+        "$description": "The label of a card or tile that's `unavailable`.",
+        "$extensions": {
+          "com.serupa": {
+            "cssVar": "--radio-unavailable-color"
+          }
+        }
+      },
       "description-color": {
         "$type": "color",
         "$value": "{color.fg-secondary}",

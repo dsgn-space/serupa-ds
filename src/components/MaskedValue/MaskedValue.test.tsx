@@ -95,3 +95,11 @@ describe('MaskedValue (audit, 19 December)', () => {
     expect(maskValue('12345678🇮🇩', 0, 1)).toBe('•••• 🇮🇩');
   });
 });
+
+describe('MaskedValue beside words', () => {
+  test('without a button its number sits on the same line as the words before it', async () => {
+    await render(<p style={{ lineHeight: 1.5 }}><span id="brand">Visa</span> <MaskedValue id="beside" value="4111111111111208" label="card" /></p>);
+    const bottom = (n: Node) => { const r = document.createRange(); r.selectNodeContents(n); return r.getBoundingClientRect().bottom; };
+    expect(Math.abs(bottom(el('beside').firstElementChild!.firstChild!) - bottom(el('brand').firstChild!))).toBeLessThan(1);
+  });
+});

@@ -1,6 +1,6 @@
 'use client';
 import * as React from 'react';
-import { AddCircle, CloudOff, Lock } from '../../material/outlined';
+import { AddCircle, CloudOff, Lock } from '../../material/icons';
 import { Button } from '../../components/Button/Button';
 import { EmptyState } from '../../components/EmptyState/EmptyState';
 import { Link } from '../../components/Link/Link';

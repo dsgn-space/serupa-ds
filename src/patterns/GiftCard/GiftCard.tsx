@@ -15,7 +15,7 @@ import { RadioGroup, Radio } from '../../components/Radio/Radio';
 import { Textarea } from '../../components/Textarea/Textarea';
 import { ErrorSummary, type ErrorSummaryItem } from '../../components/ErrorSummary/ErrorSummary';
 import { formatNumber } from '../../components/FormattedNumber/formatNumber';
-import { SerupaProvider, useLocale } from '../../internal/provider';
+import { useLocale } from '../../internal/provider';
 import { PageHeader } from '../../blocks/PageHeader/PageHeader';
 import { formatDate } from '../../components/FormattedDate/FormattedDate';
 import { OfflineBanner } from '../../components/OfflineBanner/OfflineBanner';
@@ -26,14 +26,14 @@ import { Stack } from '../../components/Stack/Stack';
 import { CONFETTI, LEAVES, PLAIN } from './giftCardPictures';
 
 /* Gift card: choose an amount and a design, say who it's for and when to send it, see what they'll get, and add it to
-   the bag. For an app to copy. What it carries (WCAG 2.2):
+   the cart. For an app to copy. What it carries (WCAG 2.2):
    - 1.3.1: the amounts and the designs are groups of radios named by their question; Other amount brings a number
      field right after it.
    - 3.3.2, 1.3.5: each field says what it's for and which are optional; the amounts say the lowest and highest; the
      email says it's where the card goes.
    - 1.3.1, 4.1.3: the preview is a named region that shows the card as they'll get it, in words as well as the picture.
    - 3.3.1, 2.4.3: adding with problems shows a summary at the top that takes focus, each problem a link to its field.
-   - 3.3.4, 4.1.3: Add to bag shows it's busy; one that can't be added says so and keeps everything.
+   - 3.3.4, 4.1.3: Add to cart shows it's busy; one that can't be added says so and keeps everything.
    - 2.4.3: once added, the answer's heading takes focus, with what was added and when it's sent.
    Paying and sending are the app's job: onAdd gets the gift; reject when it can't be added. */
 
@@ -59,7 +59,7 @@ export interface GiftCardProps {
   max?: number | undefined;
   /** Today, as YYYY-MM-DD: the first day it can be sent. Default: today. */
   today?: string | undefined;
-  /** Adds the gift card to the bag. Reject when it can't be added. */
+  /** Adds the gift card to the cart. Reject when it can't be added. */
   onAdd?: ((gift: Gift) => unknown) | undefined;
   /** Whether the app can reach its server. Left out, it follows the browser; false shows “You’re offline” at the top of
       the page, with what still works. */
@@ -132,32 +132,30 @@ export function GiftCard({ currency = 'USD', amounts = [25, 50, 100], min = 10, 
   return (
     <div className="min-h-screen bg-bg text-fg">
       <SkipLink />
-      <SiteHeader current="Gift cards" bag={2} />
+      <SiteHeader current="Gift cards" cart={2} />
       <Container as="main" size="lg" className="py-8 outline-none" id="main">
         <Stack gap={0}>
-          <OfflineBanner online={online} placement="inline" className="mb-6">Your choices stay here. Adding the card to your bag needs a connection.</OfflineBanner>
+          <OfflineBanner online={online} placement="inline" className="mb-6">Your choices stay here. Adding the card to your cart needs a connection.</OfflineBanner>
           <PageHeader breadcrumb={[{ label: 'Shop', href: '#shop' }, { label: 'Gift cards' }]} title="Send a gift card"
             description="Delivered by email. No expiry date, and valid online and in stores." />
           {added ? (
             <section aria-labelledby="gift-added" className="flex flex-col items-start gap-4 pt-6">
               <IconTile icon="check_circle" tone="success" size="lg" />
-              <h2 id="gift-added" ref={answer} tabIndex={-1} className="m-0 text-2xl font-semibold outline-none">Gift card added to your bag</h2>
-              <DescriptionList layout="split" className="max-w-md">
+              <h2 id="gift-added" ref={answer} tabIndex={-1} className="m-0 text-2xl font-semibold outline-none">Gift card added to your cart</h2>
+              <DescriptionList layout="split" className="max-w-md text-sm">
                 <DescriptionItem term="Amount">{money(added.amount)}</DescriptionItem>
                 <DescriptionItem term="For">{added.to}, {added.email}</DescriptionItem>
                 <DescriptionItem term="Delivers">{added.send === today ? 'Today, once you’ve paid' : day(added.send)}</DescriptionItem>
               </DescriptionList>
               <div className="flex flex-wrap gap-3">
-                <Link href="#bag">Go to your bag</Link>
+                <Link href="#cart">Go to your cart</Link>
                 <Link href="#shop">Keep shopping</Link>
               </div>
             </section>
           ) : (
             <div className="grid gap-x-16 gap-y-8 pt-6 md:grid-cols-2">
-              <SerupaProvider size="lg">
-<form onSubmit={add} noValidate aria-label="Gift card" className="flex flex-col gap-6">
+              <form onSubmit={add} noValidate aria-label="Gift card" className="flex flex-col gap-6">
                 <ErrorSummary key={tries} errors={errors} />
-                <p className="m-0 text-sm text-fg-secondary">Fields marked * are required.</p>
                 <Field label="Amount" hint={`From ${money(min)} to ${money(max)}.`} group error={problems.amount} required>
                   <RadioGroup id="gift-amount" name="gift-amount" variant="tile" orientation="horizontal" value={d.amount} onValueChange={(v: string) => edit({ amount: v })}>
                     {amounts.map((a) => <Radio key={a} value={String(a)}>{money(a)}</Radio>)}
@@ -190,11 +188,10 @@ export function GiftCard({ currency = 'USD', amounts = [25, 50, 100], min = 10, 
                   <Input autoComplete="name" value={d.from} onChange={(e) => edit({ from: e.target.value })} />
                 </Field>
                 <div className="flex flex-col items-start gap-3">
-                  {failed ? <Alert tone="danger">Couldn’t add it to your bag. Try again; everything is still here.</Alert> : null}
-                  <Button type="submit" size="lg" loading={busy}>Add to bag</Button>
+                  {failed ? <Alert tone="danger">Couldn’t add it to your cart. Try again; everything is still here.</Alert> : null}
+                  <Button type="submit" size="lg" loading={busy}>Add to cart</Button>
                 </div>
               </form>
-</SerupaProvider>
               <section aria-labelledby="gift-preview" className="flex flex-col gap-4 top-6 md:sticky md:self-start">
                 <h2 id="gift-preview" className="sr-only">Preview</h2>
                 <Card padding="none" variant="elevated" className="overflow-hidden">

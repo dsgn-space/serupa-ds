@@ -48,8 +48,8 @@ describe('Patterns/Order history', () => {
     await expect.element(screen.getByRole('heading', { level: 2, name: 'No orders match “linen”' })).toBeVisible();
     await screen.getByRole('button', { name: /^Clear filters/ }).click();
     await expect.poll(headings).toEqual(['Order A-1', 'Order A-2', 'Order A-3']);
-    expect((document.querySelector('input[type="search"]') as HTMLInputElement).value).toBe('');
-    expect(active()).toBe(document.querySelector('input[type="search"]'));   // not lost with the button
+    expect((document.querySelector('main input[type="search"]') as HTMLInputElement).value).toBe('');
+    expect(active()).toBe(document.querySelector('main input[type="search"]'));   // not lost with the button
   });
 
   test('an order on its way says when it arrives, and Track takes the place of Buy again; its items\u2019 pictures aren\u2019t read', async () => {

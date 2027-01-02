@@ -1,6 +1,6 @@
 'use client';
 import * as React from 'react';
-import { AddCircle, Archive } from '../../material/outlined';
+import { AddCircle, Archive } from '../../material/icons';
 import { Avatar } from '../../components/Avatar/Avatar';
 import { Badge, type BadgeTone } from '../../components/Badge/Badge';
 import { Button } from '../../components/Button/Button';

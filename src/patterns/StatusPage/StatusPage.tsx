@@ -145,7 +145,7 @@ export function StatusPage({ services = demoServices, incidents = demoIncidents,
   return (
     <div className="min-h-screen bg-bg text-fg">
       <SkipLink />
-      <SiteHeader product="Acme status" links={LINKS} current="Status" search={false} person={null} />
+      <SiteHeader product="Acme status" links={LINKS} current="Status" search={false} />
       <Container as="main" size="md" className="py-8 outline-none" id="main" aria-busy={loading && !loadFailed ? true : undefined}>
         <Stack gap={0}>
           <OfflineBanner online={online} placement="inline" className="mb-6">This is the status from when the page loaded. It may have changed.</OfflineBanner>

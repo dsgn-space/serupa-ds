@@ -24,6 +24,7 @@ interface RadioProps extends Omit<React.InputHTMLAttributes<HTMLInputElement>, "
     variant?: "card" | "plain" | "tile" | undefined;
     labelPlacement?: "end" | "start" | undefined;
     icon?: IconSource | undefined;
+    unavailable?: string | undefined;
 }
 declare const RadioGroup: (<V extends number | string = number | string>(props: RadioGroupProps<V> & React.RefAttributes<HTMLDivElement>) => null | React.ReactElement) & {
     displayName?: string;

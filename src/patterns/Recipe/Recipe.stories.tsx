@@ -1,7 +1,7 @@
 import type { Meta, StoryObj } from '@storybook/react-vite';
 import { Recipe } from './Recipe';
 
-/* Recipe: the facts, ingredients that rescale for how many you're cooking for, and steps to tick off. Recipe.mdx says
+/* Recipe: the facts, ingredients that rescale for how many you're cooking for, and the steps. Recipe.mdx says
    why each part is there and what stays the app's job. */
 const meta = {
   title: 'Patterns/Recipe',

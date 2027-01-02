@@ -1,6 +1,6 @@
 'use client';
 import * as React from 'react';
-import { SerupaProvider } from '../../internal/provider';
+import { Call, Help, Storefront } from '../../material/icons';
 import { SkipLink } from '../../components/SkipLink/SkipLink';
 import { Button } from '../../components/Button/Button';
 import { Alert } from '../../components/Alert/Alert';
@@ -17,6 +17,7 @@ import { SiteHeader } from '../../blocks/SiteHeader/SiteHeader';
 import { Container } from '../../components/Container/Container';
 import { IconTile } from '../../components/IconTile/IconTile';
 import { Heading } from '../../components/Heading/Heading';
+import { Card } from '../../components/Card/Card';
 import { Stack } from '../../components/Stack/Stack';
 
 /* Contact form: a message to the people behind a product, with what they need to answer it, and an answer to say it
@@ -86,9 +87,9 @@ export function contactProblems(m: ContactMessage): Problems {
 
 // Faster ways to an answer, beside the form. Yours go here.
 const WAYS = [
-  { title: 'Help center', text: 'Browse guides and answers.', href: '#help' },
-  { title: 'Call +62 21 555 0142', text: 'Monday to Friday, 9 AM to 6 PM', href: 'tel:+62215550142' },
-  { title: 'Visit a store', text: '4 locations in Jakarta, open daily', href: '#shops' },
+  { icon: Help, title: 'Help center', text: 'Guides and answers', href: '#help' },
+  { icon: Call, title: '+62 21 555 0142', text: 'Mon to Fri, 9 AM to 6 PM', href: 'tel:+62215550142' },
+  { icon: Storefront, title: 'Visit a store', text: '4 stores in Jakarta', href: '#shops' },
 ];
 
 /** The contact page: a skip link, a header, then main with the h1 and the form, or the answer once sent. */
@@ -124,7 +125,7 @@ export function ContactForm({ onSend, replyTime = 'within 2 business days', onli
   return (
     <div className="min-h-screen bg-bg text-fg">
       <SkipLink />
-      <SiteHeader bag={2} />
+      <SiteHeader cart={2} />
       <Container as="main" size="lg" className="py-8 outline-none" id="main">
         <Stack gap={0}>
           <OfflineBanner online={online} placement="inline" className="mb-6">Your message stays here. Sending it needs a connection.</OfflineBanner>
@@ -140,10 +141,8 @@ export function ContactForm({ onSend, replyTime = 'within 2 business days', onli
                 <Link href="#help">Back to the help center</Link>
               </section>
             ) : (
-              <SerupaProvider size="lg">
-<form onSubmit={send} noValidate aria-label="Contact us" className="flex flex-col gap-4">
+              <form onSubmit={send} noValidate aria-label="Contact us" className="flex flex-col gap-4">
                 <ErrorSummary key={tries} errors={errors} />
-                <p className="m-0 text-sm text-fg-secondary">Fields marked * are required.</p>
                 <Field label="Name" id="contact-name" error={problems.name} required>
                   <Input autoComplete="name" value={m.name} onChange={(e) => edit({ name: e.target.value })} />
                 </Field>
@@ -158,28 +157,28 @@ export function ContactForm({ onSend, replyTime = 'within 2 business days', onli
                     <Input autoComplete="off" spellCheck={false} value={m.order} onChange={(e) => edit({ order: e.target.value })} className="max-w-48" />
                   </Field>
                 ) : null}
-                <Field label="Message" id="contact-message" hint={`Up to ${LIMIT} characters.`} error={problems.message} required>
+                <Field label="Message" id="contact-message" error={problems.message} required>
                   <Textarea rows={6} maxLength={LIMIT} showCount value={m.message} onChange={(e) => edit({ message: e.target.value })} />
                 </Field>
                 <Checkbox checked={m.copy} onCheckedChange={(on) => edit({ copy: on })}>Email me a copy</Checkbox>
                 <div className="flex flex-col items-start gap-3">
                   {failed ? <Alert tone="danger">Couldn’t send your message. Try again; everything you wrote is still here.</Alert> : null}
-                  <Button type="submit" loading={busy}>Send message</Button>
+                  <Button type="submit" size="lg" loading={busy}>Send message</Button>
                 </div>
               </form>
-</SerupaProvider>
             )}
             </div>
-            <section aria-labelledby="contact-other" className="flex flex-col gap-4 rounded-lg bg-bg-sunken p-5">
+            <Card><section aria-labelledby="contact-other" className="flex flex-col gap-4">
               <Heading level={2} size="lg" id="contact-other">Other ways to get help</Heading>
               <ul role="list" className="m-0 flex list-none flex-col gap-5 p-0">
                 {WAYS.map((w) => (
-                  <li key={w.title}>
+                  <li key={w.title} className="flex items-center gap-3">
+                    <IconTile icon={w.icon} />
                     <div className="min-w-0"><Link href={w.href} className="font-medium">{w.title}</Link><p className="m-0 text-sm text-fg-secondary">{w.text}</p></div>
                   </li>
                 ))}
               </ul>
-            </section>
+            </section></Card>
           </div>
         </Stack>
       </Container>

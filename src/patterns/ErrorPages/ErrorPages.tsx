@@ -1,6 +1,6 @@
 'use client';
 import * as React from 'react';
-import { Folder, Help as HelpIcon, MonitorHeart } from '../../material/outlined';
+import { Folder, Help as HelpIcon, MonitorHeart } from '../../material/icons';
 import { Link } from '../../components/Link/Link';
 import { SkipLink } from '../../components/SkipLink/SkipLink';
 import { EmptyState } from '../../components/EmptyState/EmptyState';
@@ -40,7 +40,7 @@ const POPULAR = [{ label: 'Projects', href: '#projects', icon: Folder }, { label
 const TITLES: Record<ErrorPageKind, string> = {
   'not-found': 'Page not found',
   offline: 'You’re offline',
-  server: 'We couldn’t load this page',
+  server: 'Something went wrong',
   'no-access': 'You don’t have access to this page',
 };
 
@@ -78,12 +78,12 @@ export function ErrorPage({ kind, onRetry, home = '/', reference }: ErrorPagePro
     },
     server: {
       picture: 'error' as const,
-      why: <>It isn’t something you did. Try again in a moment, and if it keeps happening, contact support{reference ? <> and give them this reference: <span className="font-mono">{reference}</span></> : null}.</>,
+      why: <>Try again in a moment. If it keeps happening, contact support{reference ? <> with this reference: <span className="font-mono">{reference}</span></> : null}.</>,
       actions: <><Button onClick={retry}>Try again</Button>{toHome}</>,
     },
     'no-access': {
       picture: 'no-access' as const,
-      why: 'This page belongs to a team or a person you aren’t signed in as. Ask whoever shared the link for access, or sign in with another account.',
+      why: 'Ask the owner for access, or sign in with a different account.',
       actions: <>{toHome}<Button href="#sign-in" variant="secondary">Sign in as someone else</Button></>,
     },
   }[kind];

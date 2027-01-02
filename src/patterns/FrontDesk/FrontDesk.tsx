@@ -1,6 +1,6 @@
 'use client';
 import * as React from 'react';
-import { CalendarMonth, CleaningServices, Concierge, Group, StickyNote2 } from '../../material/outlined';
+import { CalendarMonth, CleaningServices, Concierge, Group, StickyNote2 } from '../../material/icons';
 import { Badge } from '../../components/Badge/Badge';
 import { Button } from '../../components/Button/Button';
 import { Card } from '../../components/Card/Card';

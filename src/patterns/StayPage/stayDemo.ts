@@ -1,5 +1,5 @@
 import { BATHROOM, GARDEN, PAVILION, POOL, PORCH, REEF, SEA, SEA_BED, SUITE, TERRACE } from './stayPagePhotos';
-import { AcUnit, BeachAccess, ChildCare, FreeBreakfast, Landscape, LocalLaundryService, LocalParking, Pool, Restaurant, ScubaDiving, Sunny, TwoWheeler, Wifi } from '../../material/outlined';
+import { AcUnit, BeachAccess, ChildCare, FreeBreakfast, Landscape, LocalLaundryService, LocalParking, Pool, Restaurant, ScubaDiving, Sunny, TwoWheeler, Wifi } from '../../material/icons';
 import type { StayPlace } from './stayRates';
 
 /* A demo villa: its photos, prices and words. Pass your own as `place`. */

@@ -1,6 +1,6 @@
 'use client';
 import * as React from 'react';
-import { Chat as ChatIcon, Forum } from '../../material/outlined';
+import { Chat as ChatIcon, Forum } from '../../material/icons';
 import { Heading } from '../../components/Heading/Heading';
 import { Button } from '../../components/Button/Button';
 import { Avatar, type AvatarStatus } from '../../components/Avatar/Avatar';
@@ -12,13 +12,12 @@ import { Chat, ChatDivider, ChatMessage, ChatComposer } from '../../components/C
 import { formatNumber } from '../../components/FormattedNumber/formatNumber';
 import { useLocale } from '../../internal/provider';
 import { announce } from '../../internal/announce';
-import { PageHeader } from '../../blocks/PageHeader/PageHeader';
+import { SearchInput } from '../../components/SearchInput/SearchInput';
 import { EmptyLoadFailed } from '../../blocks/EmptyStates/EmptyStates';
 import { OfflineBanner } from '../../components/OfflineBanner/OfflineBanner';
-import { Stack } from '../../components/Stack/Stack';
 import { Workspace } from '../../blocks/Workspace/Workspace';
 import { RelativeTime } from '../../components/RelativeTime/RelativeTime';
-import { ANA, BUDI, CHEN, DEWI, LENA } from './messagesPictures';
+import { BUDI, CHEN, DEWI, LENA } from './messagesPictures';
 
 /* Messages: one-to-one conversations, the list beside the open one, with a field to write in. For an app to copy.
    What it carries (WCAG 2.2):
@@ -78,7 +77,7 @@ export interface MessagesProps {
 }
 
 const demo: Conversation[] = [
-  { id: 'ana', name: 'Ana Lima', avatar: ANA, status: 'online', unread: 2, messages: [
+  { id: 'dewi', name: 'Dewi Lestari', avatar: DEWI, status: 'online', unread: 2, messages: [
     { id: 'a0', text: 'Morning! The launch moved to Thursday.', at: '2025-03-03T08:40:00' },
     { id: 'a1', own: true, text: 'Is the launch checklist ready for review?', at: '2025-03-04T09:12:00' },
     { id: 'a2', text: 'Nearly. The pricing page and the forms are still to check.', at: '2025-03-04T09:20:00' },
@@ -89,7 +88,7 @@ const demo: Conversation[] = [
     { id: 'b2', own: true, text: 'Thanks, I’ll pay it this week.', at: '2025-03-03T16:30:00' },
   ] },
   { id: 'chen', name: 'Chen Wei', avatar: CHEN, unread: 1, messages: [{ id: 'c1', text: 'Twelve photos from the shoot are in the shared folder.', at: '2025-03-01T11:45:00' }] },
-  { id: 'dewi', name: 'Dewi Lestari', avatar: DEWI, messages: [{ id: 'd1', own: true, text: 'The new logo files are on the brand page.', at: '2025-02-27T14:10:00' }] },
+  { id: 'sofia', name: 'Sofia Reyes', messages: [{ id: 's1', own: true, text: 'The new logo files are on the brand page.', at: '2025-02-27T14:10:00' }] },
   { id: 'lena', name: 'Lena Vogel', avatar: LENA, messages: [{ id: 'l1', text: 'Thanks for the walkthrough, that helped.', at: '2025-02-26T10:25:00' }] },
 ];
 
@@ -102,7 +101,7 @@ export const lastLine = (c: Conversation): string => {
   return m ? (m.own ? `You: ${m.text}` : m.text) : 'No messages yet';
 };
 
-const PRESENCE: Record<AvatarStatus, string> = { online: 'Here now', away: 'Away', busy: 'Busy', offline: 'Not here now' };
+const PRESENCE: Record<AvatarStatus, string> = { online: 'Active now', away: 'Away', busy: 'Busy', offline: 'Offline' };
 const dayOf = (at: string) => new Date(at).toDateString();
 
 const WIDE = '(min-width: 48rem)';
@@ -114,6 +113,7 @@ export function Messages({ conversations: start = demo, defaultOpen, onOpen, onS
   const locale = useLocale(undefined);
   const wide = useWide();
   const [picked, setPicked] = React.useState<string | undefined>(defaultOpen);
+  const [query, setQuery] = React.useState('');
   const [showing, setShowing] = React.useState(!!defaultOpen);
   // What's shown is the app's conversations, as they come, with what happened here on top: the messages sent from
   // here, and the conversations read here. A message sent here shows until the app's copy of it (yours, the same
@@ -185,35 +185,46 @@ export function Messages({ conversations: start = demo, defaultOpen, onOpen, onS
     deliver(open.id, mid, text);
   };
 
+  const words = query.trim().toLocaleLowerCase(locale);
+  const found = words ? list.filter((c) => `${c.name} ${lastLine(c)}`.toLocaleLowerCase(locale).includes(words)) : list;
+  const title = <Heading level={1} size="2xl">Messages</Heading>;
   const rows = (
-    <section aria-labelledby="conversations-title" className={`flex min-w-0 flex-col gap-2 md:p-3${wide ? ' border-e border-separator' : ''}`}>
-      <Heading level={2} size="base" id="conversations-title" className="md:px-3 md:py-2">Conversations</Heading>
-      <List divided={false}>
-        {list.map((c) => {
-          const unread = unreadWords(c.unread, locale), last = c.messages[c.messages.length - 1];
+    <section aria-labelledby="conversations-title" className={`flex min-h-0 min-w-0 flex-col${wide ? ' border-e border-separator' : ''}`}>
+      <div className="flex flex-col gap-3 p-4">
+        {title}
+        <h2 id="conversations-title" className="sr-only">Conversations</h2>
+        <SearchInput aria-label="Search conversations" placeholder="Search" value={query} onChange={(e) => setQuery(e.target.value)} onClear={() => setQuery('')} />
+      </div>
+      <p role="status" className={found.length ? 'sr-only' : 'm-0 px-4 text-sm text-fg-secondary'}>{words && !found.length ? `No results for “${query.trim()}”` : ''}</p>
+      <List divided={false} className="min-h-0 flex-1 overflow-y-auto px-2 pb-2">
+        {found.map((c) => {
+          const last = c.messages[c.messages.length - 1];
           return (
             <ListItem key={c.id} href={`#${c.id}`} selected={open?.id === c.id} linkProps={{ id: `conversation-${c.id}`, onClick: choose(c) }}
-              leading={<Avatar name={c.name} src={c.avatar} status={c.status} alt="" />}
-              title={unread ? <span className="flex flex-wrap items-center gap-2 font-semibold">{c.name}<Badge tone="primary" variant="solid">{unread}</Badge></span> : c.name}
-              description={<span className="line-clamp-1">{lastLine(c)}</span>}
-              trailing={last ? <RelativeTime date={last.at} format="narrow" className="text-xs text-fg-secondary" /> : null} />
+              leading={<Avatar size="lg" name={c.name} src={c.avatar} status={c.status} alt="" />}
+              title={<span className={c.unread ? 'font-semibold' : undefined}>{c.name}{c.unread ? <span className="sr-only">, {unreadWords(c.unread, locale)}</span> : null}</span>}
+              description={<span className={`line-clamp-1${c.unread ? ' font-medium text-fg' : ''}`}>{lastLine(c)}</span>}
+              trailing={<span className="flex flex-col items-end gap-1 self-start">
+                {last ? <RelativeTime date={last.at} format="narrow" className="text-xs text-fg-secondary" /> : null}
+                {c.unread ? <Badge tone="primary" variant="solid" count={c.unread} max={99} aria-hidden="true" /> : null}
+              </span>} />
           );
         })}
       </List>
     </section>
   );
   const thread = open ? (
-    <section aria-labelledby="thread-title" className="flex min-h-0 min-w-0 flex-col gap-3 md:col-span-2 md:gap-0">
+    <section aria-labelledby="thread-title" className="flex min-h-0 min-w-0 flex-col md:col-span-2">
       {/* Pulled back by a ghost button's padding, so its arrow lines up with the name under it. */}
-      {wide ? null : <div className="-ms-3"><Button variant="ghost" startIcon="arrow_back" onClick={back}>Back to conversations</Button></div>}
-      <div className="flex items-center gap-3 border-b border-separator pb-3 md:px-5 md:py-3">
-        <Avatar name={open.name} src={open.avatar} status={open.status} alt="" />
+      {wide ? null : <div className="px-1 pt-2"><h1 className="sr-only">Messages</h1><Button variant="ghost" startIcon="arrow_back" onClick={back}>Back to conversations</Button></div>}
+      <div className="flex items-center gap-3 border-b border-separator px-4 py-3">
+        <Avatar size="lg" name={open.name} src={open.avatar} status={open.status} alt="" />
         <div className="flex min-w-0 flex-col">
           <Heading level={2} size="base" id="thread-title" ref={heading} tabIndex={-1} className="outline-none">{open.name}</Heading>
           {open.status ? <p className="m-0 text-sm text-fg-secondary">{PRESENCE[open.status]}</p> : null}
         </div>
       </div>
-      <Chat aria-labelledby="thread-title" className="min-h-96 flex-1 md:px-5 md:py-4">
+      <Chat aria-labelledby="thread-title" className={`flex-1 ${wide ? 'min-h-0 p-6' : 'min-h-96 p-4'}`}>
         {open.messages.map((m, i) => {
           const before = open.messages[i - 1], newDay = !before || dayOf(before.at) !== dayOf(m.at);
           return (
@@ -226,25 +237,25 @@ export function Messages({ conversations: start = demo, defaultOpen, onOpen, onS
         })}
       </Chat>
       {/* Keyed to the conversation: another person's thread starts with an empty field, never the text typed to someone else. */}
-      <div className={`md:p-4${wide ? ' border-t border-separator' : ''}`}><ChatComposer key={open.id} aria-label={`Message to ${open.name}`} placeholder={`Write to ${open.name}`} onSend={send} /></div>
+      <div className="p-4"><ChatComposer key={open.id} aria-label={`Message to ${open.name}`} placeholder={`Message ${open.name}`} onSend={send} /></div>
     </section>
   ) : null;
 
   return (
-    <Workspace current="Inbox" size="full" busy={loading && !loadFailed}>
-        <Stack gap={0}>
-          <OfflineBanner online={online} placement="inline" className="mb-6">These are the conversations loaded before you went offline. Sending needs a connection.</OfflineBanner>
-          <PageHeader title="Messages" />
-          <div className="pt-6">
-            {loadFailed ? <EmptyLoadFailed title="Couldn’t load your messages" onRetry={onRetry} headingLevel={2} />
-              : loading ? <Skeleton shape="text" lines={6} label="Loading conversations" />
-              : !list.length ? <EmptyState icon={ChatIcon} title="No messages yet" headingLevel={2} description="New conversations will appear here." />
-              : wide ? <div className="grid min-h-96 grid-cols-3 rounded-lg border border-separator bg-bg-raised">{rows}{thread ?? (
-                <div className="col-span-2 grid place-items-center"><EmptyState icon={Forum} title="Choose a conversation" headingLevel={2} description="Select a conversation to read and reply." /></div>
-              )}</div>
-              : showing && thread ? thread : rows}
-          </div>
-        </Stack>
+    <Workspace current="Inbox" layout="panes" busy={loading && !loadFailed}>
+      <OfflineBanner online={online} placement="inline" className="m-4">These are the conversations loaded before you went offline. Sending needs a connection.</OfflineBanner>
+      {loadFailed || loading || !list.length ? (
+        <div className="flex flex-col gap-6 p-4 lg:p-8">
+          {title}
+          {loadFailed ? <EmptyLoadFailed title="Couldn’t load your messages" onRetry={onRetry} headingLevel={2} />
+            : loading ? <Skeleton shape="text" lines={6} label="Loading conversations" />
+            : <EmptyState icon={ChatIcon} title="No messages yet" headingLevel={2} description="New conversations will appear here." />}
+        </div>
+      ) : wide ? (
+        <div className="grid min-h-0 flex-1 grid-cols-3">{rows}{thread ?? (
+          <div className="col-span-2 grid place-items-center"><EmptyState icon={Forum} title="Choose a conversation" headingLevel={2} description="Select a conversation to read and reply." /></div>
+        )}</div>
+      ) : showing && thread ? thread : rows}
     </Workspace>
   );
 }

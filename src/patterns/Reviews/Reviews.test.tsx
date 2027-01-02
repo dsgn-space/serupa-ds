@@ -9,7 +9,7 @@ const latin = (t: string | null | undefined) => (t ?? '').replace(/[٠-٩]/g, (c
 const active = () => document.activeElement as HTMLElement;
 const norm = (t: string | null | undefined) => (t ?? '').replace(/[٠-٩]/g, (c) => String(c.charCodeAt(0) - 0x660)).replace(/٫/g, '.');
 const count = () => norm(document.getElementById('reviews-count')!.textContent);
-const titles = () => [...document.querySelectorAll('article h3')].map((h) => h.textContent);
+const titles = () => [...document.querySelectorAll('article h2')].map((h) => h.textContent);
 const r = (id: string, stars: number, date: string, helpful = 0): Review => ({ id, stars, title: id, body: '', author: 'A', date, bought: true, helpful });
 
 // Reviews: the average as stars named in words, the split as named meters with values in words, each review a named
@@ -30,8 +30,8 @@ describe('Patterns/Reviews', () => {
     const screen = await render(<Reviews />);
     await userEvent.tab();
     expect(active().getAttribute('href')).toBe('#main');
-    expect([document.querySelectorAll('main').length, document.querySelector('h1')?.textContent]).toEqual([1, 'Reviews of the Featherlight jacket']);
-    expect(norm(screen.getByRole('img').first().element().getAttribute('aria-label'))).toMatch(/3[.,]8/);
+    expect([document.querySelectorAll('main').length, document.querySelector('h1')?.textContent]).toEqual([1, 'Customer reviews']);
+    expect(norm(screen.getByRole('main').getByRole('img').first().element().getAttribute('aria-label'))).toMatch(/3[.,]8/);
     expect(screen.getByRole('meter').elements()).toHaveLength(5);
     expect(norm(screen.getByRole('meter').first().element().getAttribute('aria-valuetext'))).toMatch(/^2 reviews, 40/);
     expect(screen.getByRole('article', { name: 'Great, but runs small' }).elements()).toHaveLength(1);
@@ -40,11 +40,11 @@ describe('Patterns/Reviews', () => {
 
   test('the filter and the order say how many they show', async () => {
     const screen = await render(<Reviews />);
-    await screen.getByRole('combobox', { name: 'Show' }).selectOptions('5');
+    await screen.getByRole('combobox', { name: 'Stars' }).selectOptions('5');
     await expect.poll(count).toBe('Showing 2 of 2 reviews');
-    await screen.getByRole('combobox', { name: 'Show' }).selectOptions('1');
+    await screen.getByRole('combobox', { name: 'Stars' }).selectOptions('1');
     await expect.poll(count).toBe('No reviews with these stars yet.');
-    await screen.getByRole('combobox', { name: 'Show' }).selectOptions('0');
+    await screen.getByRole('combobox', { name: 'Stars' }).selectOptions('0');
     await screen.getByRole('combobox', { name: 'Sort by' }).selectOptions('helpful');
     await expect.poll(titles).toEqual(['Great, but runs small', 'Warm without the bulk', 'Zip broke in a month']);
     await screen.getByRole('combobox', { name: 'Sort by' }).selectOptions('low');
@@ -54,10 +54,10 @@ describe('Patterns/Reviews', () => {
   test('Helpful is a toggle named by its review, and Show more moves focus to the first one it adds', async () => {
     const onHelpful = vi.fn();
     const screen = await render(<Reviews onHelpful={onHelpful} />);
-    const helpful = screen.getByRole('button', { name: 'Helpful: Warm without the bulk' });
+    const helpful = screen.getByRole('button', { name: /^Helpful.*: Warm without the bulk$/ });
     await helpful.click();
     expect(helpful.element().getAttribute('aria-pressed')).toBe('true');
-    expect(norm(helpful.element().closest('article')?.textContent)).toContain('15 people found this helpful');
+    expect(norm(helpful.element().textContent)).toBe('Helpful (15)');
     expect(onHelpful).toHaveBeenLastCalledWith('r1', true);
     await helpful.click();
     expect(onHelpful).toHaveBeenLastCalledWith('r1', false);
@@ -68,10 +68,10 @@ describe('Patterns/Reviews', () => {
 
   test('one person, one star and no reviews at all', async () => {
     await render(<Reviews reviews={[{ ...r('only', 1, '2026-01-01', 0), title: 'Only one' }]} />);
-    expect(document.body.textContent).toContain('No one has marked this helpful yet');
+    expect(document.querySelector('article button')?.textContent).toBe('Helpful');
     expect(norm(document.body.textContent)).toContain('Showing 1 of 1 review');
     await userEvent.click(document.querySelector<HTMLElement>('article button')!);
-    expect(latin(document.body.textContent)).toContain('1 person found this helpful');
+    await expect.poll(() => latin(document.querySelector('article button')?.textContent)).toBe('Helpful (1)');
   });
 
   test('while loading, one placeholder; a failed load says so, with Try again', async () => {

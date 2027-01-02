@@ -65,7 +65,7 @@ describe('Blocks/Product grid', () => {
   test('a sale says "Was" before the old price and the saving in words, not with a strike-through alone', async () => {
     await render(grid());
     expect(text('Oxford shirt')).toContain('$32Was $4020% off');
-    expect(card('Oxford shirt').querySelector('del')!.textContent).toBe('$40');
+    expect(card('Oxford shirt').querySelector('del')!.textContent).toBe('Was $40');
     expect(text('Linen shirt')).not.toContain('Was');
   });
 

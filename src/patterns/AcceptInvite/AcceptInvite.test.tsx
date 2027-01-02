@@ -28,7 +28,7 @@ describe('Patterns/Accept invite', () => {
     expect(active().getAttribute('href')).toBe('#main');
     expect([document.querySelectorAll('main').length, document.querySelector('h1')?.textContent]).toEqual([1, 'Dewi Lestari invited you to join Acme Design']);
     expect(document.body.textContent).toContain('You’ll join as Editor');
-    expect(document.body.textContent).toContain('Invitation expires March 20, 2026');
+    expect(document.body.textContent).toContain(`Invitation expires ${new Intl.DateTimeFormat(navigator.language, { dateStyle: 'long' }).format(new Date(invite.expires))}`);
     expect(screen.getByRole('group', { name: 'Members of Acme Design' }).elements()).toHaveLength(1);
     expect(document.body.textContent).toContain('Joining as ana@example.com.');
     expect(alertText()).toBe('');

@@ -111,6 +111,14 @@
 .srp-radio--tile .srp-radio__control { position: absolute; inset: var(--spacing-0); height: auto; }
 .srp-radio--tile .srp-radio__control > * { opacity: 0; }
 .srp-radio--tile .srp-radio__input { width: var(--sizing-full); height: var(--sizing-full); }
+/* Unavailable: a line from corner to corner, in the edge's color, over a card or tile that can still be picked. */
+.srp-radio--card:where([data-unavailable]) { --srp-radio-line: var(--radio-card-border, var(--border)); color: var(--radio-unavailable-color, var(--fg-secondary)); }
+.srp-radio--card:where([data-unavailable]):has(.srp-radio__input:checked) { --srp-radio-line: var(--srp-radio-card-on); }
+.srp-radio--card:where([data-unavailable])::before {
+  content: ""; position: absolute; inset: var(--spacing-0); border-radius: inherit; pointer-events: none;
+  background: linear-gradient(to top left, transparent calc(var(--sizing-1-2) - var(--border-width-1)), var(--srp-radio-line) calc(var(--sizing-1-2) - var(--border-width-1)), var(--srp-radio-line) var(--sizing-1-2), transparent var(--sizing-1-2));
+}
+@media (forced-colors: active) { .srp-radio--card:where([data-unavailable]) { --srp-radio-line: CanvasText; } }
 @media (forced-colors: active) { .srp-radio--card:has(.srp-radio__input:checked) { --srp-radio-card-on: Highlight; } }
 @media (forced-colors: active) { .srp-radio__dot { background: CanvasText; } }
 /* At least 24px to press (WCAG 2.5.8) without moving anything: when the row is shorter or narrower, a box behind

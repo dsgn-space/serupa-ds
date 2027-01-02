@@ -15,8 +15,8 @@ const active = () => document.activeElement as HTMLElement;
 const norm = (t: string | null | undefined) => (t ?? '').replace(/[٠-٩]/g, (c) => String(c.charCodeAt(0) - 0x660)).replace(/٫/g, '.');
 const ingredients = () => [...document.querySelectorAll('[aria-labelledby="recipe-ingredients"] li')].map((l) => norm(l.textContent));
 
-// Recipe: the facts as a description list, ingredients that rescale and say so, and each ingredient and step a checkbox
-// named by its text, a ticked one struck through and its step saying "done".
+// Recipe: the facts as a description list, ingredients that rescale and say so, and each ingredient a checkbox
+// named by its text, a ticked one struck through.
 describe('Patterns/Recipe', () => {
   test('amounts for more or fewer people', () => {
     expect([scaleAmount(2, 4, 2), scaleAmount(1.5, 4, 6), scaleAmount(250, 4, 6), scaleAmount(1, 4, 3), scaleAmount(0.5, 4, 1)]).toEqual([1, 2.25, 375, 0.75, 0.25]);
@@ -48,21 +48,14 @@ describe('Patterns/Recipe', () => {
     await expect.poll(() => norm(document.body.textContent)).toContain('Amounts now for 6 people.');
   });
 
-  test('ticking an ingredient or a step is named by its text, and the count says how many are done', async () => {
+  test('ticking an ingredient is named by its text and strikes it through', async () => {
     const screen = await render(<Recipe />);
     const lentils = screen.getByRole('checkbox', { name: /red lentils, rinsed/ });
     await lentils.click();
     expect((lentils.element() as HTMLInputElement).checked).toBe(true);
     await lentils.click();
     expect((lentils.element() as HTMLInputElement).checked).toBe(false);
-    const step = screen.getByRole('checkbox', { name: /^Add the garlic and cumin/ });
-    await step.click();
-    expect(norm(document.body.textContent)).toContain('1 of 4 steps done.');
-    expect(getComputedStyle(document.querySelectorAll('ol label[for^="recipe-step"]')[1]!).textDecorationLine).toBe('line-through');
-    for (const n of [0, 2, 3]) await userEvent.click(document.querySelectorAll<HTMLInputElement>('ol input[type="checkbox"]')[n]!);
-    expect(document.body.textContent).toContain('Every step done. Enjoy!');
-    await step.click();
-    expect(norm(document.body.textContent)).toContain('3 of 4 steps done.');
+    expect(screen.getByRole('heading', { level: 3 }).elements()).toHaveLength(4);
   });
 
   test('amounts for the recipe’s own number of people are shown as written', () => {
@@ -71,28 +64,19 @@ describe('Patterns/Recipe', () => {
     expect(scaleAmount(1.2, 4, 8)).toBe(2.5);
   });
 
-  test('a recipe of one step counts it as one step', async () => {
-    const one: RecipeData = { title: 'Toast', about: 'Bread, toasted.', image: '', imageAlt: '', prep: 1, cook: 2, serves: 1, ingredients: [{ id: 'b', amount: 1, unit: '', name: 'slice of bread' }], steps: ['Toast the bread.'] };
-    const screen = await render(<Recipe recipe={one} />);
-    expect(norm(document.querySelector('main')!.textContent)).toContain('0 of 1 step done.');
-    await screen.unmount();
-  });
-
-  test('another recipe in the same place starts with none of its steps done', async () => {
+  test('another recipe in the same place starts with nothing ticked and its own servings', async () => {
     const a: RecipeData = { title: 'Toast', about: 'Bread, toasted.', image: '', imageAlt: '', serves: 2, prep: 1, cook: 2, ingredients: [{ id: 'b', amount: 2, unit: 'slices', name: 'bread' }], steps: ['Slice', 'Toast', 'Butter'] };
-    const b: RecipeData = { ...a, title: 'Tea', serves: 1, ingredients: [{ id: 't', amount: 1, unit: 'bag', name: 'tea' }], steps: ['Boil', 'Steep'] };
+    const b: RecipeData = { ...a, title: 'Tea', serves: 1, ingredients: [{ id: 'b', amount: 1, unit: 'bag', name: 'tea' }], steps: ['Boil', 'Steep'] };
     const screen = await render(<SerupaProvider locale="en-US"><Recipe recipe={a} /></SerupaProvider>);
-    for (const s of a.steps) await screen.getByRole('checkbox', { name: s }).click();
-    await expect.element(screen.getByText('Every step done. Enjoy!')).toBeVisible();
+    await screen.getByRole('checkbox', { name: /bread/ }).click();
     await screen.rerender(<SerupaProvider locale="en-US"><Recipe recipe={b} /></SerupaProvider>);
-    await expect.element(screen.getByText('0 of 2 steps done.')).toBeVisible();
-    expect([screen.getByRole('checkbox', { name: 'Boil' }).element().matches(':checked'), screen.getByRole('spinbutton', { name: 'Servings' }).element().getAttribute('aria-valuenow')]).toEqual([false, '1']);
+    await expect.element(screen.getByRole('heading', { level: 1, name: 'Tea' })).toBeVisible();
+    expect([screen.getByRole('checkbox', { name: /tea/ }).element().matches(':checked'), screen.getByRole('spinbutton', { name: 'Servings' }).element().getAttribute('aria-valuenow')]).toEqual([false, '1']);
   });
 
-  test('on a page with its own digits, one person and the servings hint are in them too', async () => {
+  test('on a page with its own digits, one person is in them too', async () => {
     const one: RecipeData = { title: 'Toast', about: 'Bread, toasted.', image: '', imageAlt: '', prep: 1, cook: 2, serves: 1, ingredients: [], steps: ['Toast the bread.'] };
-    const screen = await render(<SerupaProvider locale="ar-EG"><Recipe recipe={one} /></SerupaProvider>);
-    await expect.element(screen.getByText('From ١ to ٢٤.')).toBeVisible();
+    await render(<SerupaProvider locale="ar-EG"><Recipe recipe={one} /></SerupaProvider>);
     expect(document.body.textContent).not.toMatch(/[0-9]/);
   });
 });

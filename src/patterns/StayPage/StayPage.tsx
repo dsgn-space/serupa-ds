@@ -102,9 +102,9 @@ export function StayPage({ place = demoPlace, today = '2026-03-11', defaultDates
     return (
       <div className="min-h-screen bg-bg text-fg">
         <SkipLink />
-        <SiteHeader product="Acme Stays" links={LINKS} current="Stays" search={false} size="xl" />
+        <SiteHeader product="Acme Stays" links={LINKS} current="Stays" search={false} size="lg" />
         <main id="main" className="outline-none" aria-busy={loading && !loadFailed ? true : undefined}>
-          <Container size="xl" className="py-8">
+          <Container size="lg" className="py-8">
             <Heading level={1} className="sr-only">A place to stay</Heading>
             {loadFailed ? <EmptyLoadFailed title="Couldn’t load this place" onRetry={onRetry} headingLevel={2} /> : <Skeleton shape="text" lines={10} label="Loading the place" />}
           </Container>
@@ -115,9 +115,9 @@ export function StayPage({ place = demoPlace, today = '2026-03-11', defaultDates
   return (
     <div className="min-h-screen bg-bg text-fg">
       <SkipLink />
-      <SiteHeader product="Acme Stays" links={LINKS} current="Stays" search={false} size="xl" />
+      <SiteHeader product="Acme Stays" links={LINKS} current="Stays" search={false} size="lg" />
       <main id="main" className="outline-none">
-        <Container size="xl" className="flex flex-col gap-6 py-8">
+        <Container size="lg" className="flex flex-col gap-6 py-8">
           <OfflineBanner online={online} placement="inline">This is the place as it was when the page loaded. Reserving it needs a connection.</OfflineBanner>
           <div className="flex flex-col gap-2">
             <Heading level={1} className="text-balance">{place.name}</Heading>
@@ -129,7 +129,7 @@ export function StayPage({ place = demoPlace, today = '2026-03-11', defaultDates
           </div>
           <StayGallery photos={place.photos} />
         </Container>
-        <Container size="xl" className="flex flex-col gap-10 pb-12 lg:flex-row-reverse lg:gap-16">
+        <Container size="lg" className="flex flex-col gap-10 pb-12 lg:flex-row-reverse lg:gap-16">
           <div className="lg:w-1/3 lg:shrink-0">
             <Card as="section" variant="elevated" aria-label="Your stay" ref={card} className="top-8 flex flex-col gap-5 lg:sticky">
               <p role="status" className="m-0 text-lg"><span className={dates && !free ? 'font-semibold' : 'text-2xl font-semibold tabular-nums'}>{amount}</span>{note ? ` ${note}` : null}</p>
@@ -161,9 +161,9 @@ export function StayPage({ place = demoPlace, today = '2026-03-11', defaultDates
           </div>
           <div className="flex min-w-0 flex-col gap-12 lg:flex-1"><StayInside place={place} /></div>
         </Container>
-        <div className="border-t border-separator"><Container size="xl" className="flex flex-col gap-16 py-16"><StayOutside place={place} /></Container></div>
+        <div className="border-t border-separator"><Container size="lg" className="flex flex-col gap-16 py-16"><StayOutside place={place} /></Container></div>
         {away ? (
-          <ActionBar label="Price" sticky size="xl" action={<Button size="lg" onClick={free ? reserve : toDates}>{free ? 'Reserve' : dates ? 'Change dates' : 'Choose dates'}</Button>}>
+          <ActionBar label="Price" sticky size="lg" action={<Button size="lg" onClick={free ? reserve : toDates}>{free ? 'Reserve' : dates ? 'Change dates' : 'Choose dates'}</Button>}>
             <p className="m-0"><span className="block text-lg font-semibold tabular-nums">{amount}</span><span className="text-sm text-fg-secondary">{note || range(dates ?? { start: today, end: today })}</span></p>
           </ActionBar>
         ) : null}

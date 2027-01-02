@@ -1,5 +1,6 @@
 'use client';
 import * as React from 'react';
+import { Computer, Smartphone, TabletMac } from '../../material/icons';
 import { Heading } from '../../components/Heading/Heading';
 import { Button } from '../../components/Button/Button';
 import { Badge } from '../../components/Badge/Badge';
@@ -24,6 +25,7 @@ import { formatNumber } from '../../components/FormattedNumber/formatNumber';
 import { useLocale } from '../../internal/provider';
 import { formatDate } from '../../components/FormattedDate/FormattedDate';
 import { OfflineBanner } from '../../components/OfflineBanner/OfflineBanner';
+import { IconTile } from '../../components/IconTile/IconTile';
 import { Stack } from '../../components/Stack/Stack';
 import { Workspace } from '../../blocks/Workspace/Workspace';
 
@@ -288,7 +290,7 @@ export function AccountSecurity({ twoStep: on0 = false, setupKey = 'JBSW Y3DP EH
               <Link href="#home">Go to the home page</Link>
             </div>
           ) : <>
-          <PageHeader title="Security" description="Fields marked * are required." headingRef={titleRef} />
+          <PageHeader title="Security" headingRef={titleRef} />
           {scheduled ? (
             <Alert tone="warning" role="status" className="mt-6" title={<span id="deletion-scheduled">Your account will be deleted on {when}</span>}
               actions={<Button ref={keepButton} variant="outline" loading={keeping} aria-describedby="deletion-scheduled" onClick={keepAccount}>Keep my account</Button>}>
@@ -296,7 +298,7 @@ export function AccountSecurity({ twoStep: on0 = false, setupKey = 'JBSW Y3DP EH
             </Alert>
           ) : null}
 
-          <SettingsSection title="Password" description={`Use at least ${MIN} characters.`}
+          <SettingsSection title="Password"
             onSave={save} errors={errors} status={status} savedAt={savedAt} onRetry={save} saveLabel="Change password">
             <Field label="Current password" id="password-current" error={err('password-current')} required>
               <PasswordInput name="current-password" autoComplete="current-password" value={current} onChange={(e) => setCurrent(e.target.value)} />
@@ -309,11 +311,11 @@ export function AccountSecurity({ twoStep: on0 = false, setupKey = 'JBSW Y3DP EH
           <section aria-labelledby="two-step" className={part}>
             <div className="flex flex-col gap-1">
               <Heading level={2} size="lg" id="two-step">Two-factor authentication</Heading>
-              <p className="m-0 text-sm text-fg-secondary">Require a code from an authenticator app when you sign in on a new device.</p>
+              <p className="m-0 text-sm text-fg-secondary">Ask for a code when you sign in on a new device.</p>
             </div>
             <div className="flex flex-wrap items-center justify-between gap-3 self-start md:col-span-2">
               <div className="flex items-center gap-3">
-                <p className="m-0">{on ? <><Badge tone="success">On</Badge> With an authenticator app.</> : <><Badge>Off</Badge> Your account is protected by a password only.</>}</p>
+                <p className="m-0">{on ? <><Badge tone="success">On</Badge> Authenticator app</> : <Badge>Off</Badge>}</p>
               </div>
               {on ? <Button ref={twoStepButton} variant="outline" onClick={() => setAsking(true)}>Turn off</Button>
                 : <Button ref={twoStepButton} onClick={() => openSetup(true)}>Turn on</Button>}
@@ -323,7 +325,7 @@ export function AccountSecurity({ twoStep: on0 = false, setupKey = 'JBSW Y3DP EH
           <section aria-labelledby="devices" className={part}>
             <div className="flex flex-col gap-1">
               <Heading level={2} size="lg" id="devices" ref={devicesHeading} tabIndex={-1} className="outline-none">Active sessions</Heading>
-              <p className="m-0 text-sm text-fg-secondary">Sign out of any device you don’t recognize, then change your password.</p>
+              <p className="m-0 text-sm text-fg-secondary">Devices signed in to your account.</p>
             </div>
             <div className="flex min-w-0 flex-col gap-3 md:col-span-2">
               {loadFailed ? <EmptyLoadFailed title="Couldn’t load where you’re signed in" onRetry={onRetry} headingLevel={3} /> : loading ? (
@@ -335,6 +337,7 @@ export function AccountSecurity({ twoStep: on0 = false, setupKey = 'JBSW Y3DP EH
               <ul role="list" className="m-0 flex list-none flex-col divide-y divide-separator p-0">
                 {shown.map((d) => (
                   <li key={d.id} className="flex flex-wrap items-center gap-3 py-3">
+                    <IconTile icon={d.kind === 'phone' ? Smartphone : d.kind === 'tablet' ? TabletMac : Computer} />
                     <div className="flex min-w-0 grow basis-40 flex-col">
                       <span className="font-medium">{d.name}{d.current ? <Badge tone="primary" className="ms-2">This device</Badge> : null}</span>
                       <span className="text-sm text-fg-secondary">{d.place}, {d.current ? 'active now' : <>last active <RelativeTime date={d.lastActive} /></>}</span>
@@ -357,7 +360,7 @@ export function AccountSecurity({ twoStep: on0 = false, setupKey = 'JBSW Y3DP EH
             <div className="flex min-w-0 max-w-full flex-col items-start gap-3 md:col-span-2">
               {scheduled
                 ? <p className="m-0 max-w-prose">Your account will be deleted on {when}. Keep it from the message at the top of this page.</p>
-                : <p className="m-0 max-w-prose">Deleting removes your projects, files and settings for good, and signs you out everywhere.{planGoes} Download your data first if you want to keep a copy.</p>}
+                : <p className="m-0 max-w-prose">Permanently delete your projects, files and settings.{planGoes}</p>}
               <div className="flex min-w-0 max-w-full flex-wrap gap-2">
                 <Button href={dataHref} variant="outline" startIcon="download">Download your data</Button>
                 {scheduled ? null : <Button variant="outline" destructive onClick={() => askDelete(true)}>Delete account</Button>}

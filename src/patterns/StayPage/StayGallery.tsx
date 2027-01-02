@@ -1,6 +1,6 @@
 'use client';
 import * as React from 'react';
-import { GridView } from '../../material/outlined';
+import { GridView } from '../../material/icons';
 import { Button } from '../../components/Button/Button';
 import { Lightbox } from '../../components/Lightbox/Lightbox';
 import type { StayPhoto } from './stayRates';

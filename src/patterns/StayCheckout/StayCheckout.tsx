@@ -21,7 +21,7 @@ import { Stack } from '../../components/Stack/Stack';
 import { Textarea } from '../../components/Textarea/Textarea';
 import { FlowLayout } from '../../blocks/FlowLayout/FlowLayout';
 import { SiteHeader } from '../../blocks/SiteHeader/SiteHeader';
-import { SerupaProvider, useLocale } from '../../internal/provider';
+import { useLocale } from '../../internal/provider';
 import { SEA_BED } from './stayCheckoutPhotos';
 
 /* Booking checkout: the last page before a stay is booked, and the page after. The site's menu gives way to Back and
@@ -190,8 +190,7 @@ export function StayCheckout({ stay = demoStay, currency = 'IDR', prepaidDiscoun
               </div>
             </Card>
           </div>
-            <SerupaProvider size="lg">
-<form onSubmit={book} noValidate className="flex min-w-0 flex-col gap-8 lg:flex-1">
+            <form onSubmit={book} noValidate className="flex min-w-0 flex-col gap-8 lg:flex-1">
               <ErrorSummary key={attempt} errors={(['name', 'email'] as const).flatMap((k) => (problems[k] ? [{ field: `${ids}-${k}`, message: problems[k] }] : []))} />
               <section aria-labelledby={`${ids}-pay`} className="flex flex-col gap-4">
                 <Heading level={2} size="lg" id={`${ids}-pay`}>When to pay</Heading>
@@ -201,10 +200,7 @@ export function StayCheckout({ stay = demoStay, currency = 'IDR', prepaidDiscoun
                 </RadioGroup>
               </section>
               <section aria-labelledby={`${ids}-guest`} className="flex flex-col gap-5">
-                <div className="flex flex-col gap-1">
-                  <Heading level={2} size="lg" id={`${ids}-guest`}>Guest details</Heading>
-                  <p className="m-0 text-sm text-fg-secondary">Fields marked * are required.</p>
-                </div>
+                <Heading level={2} size="lg" id={`${ids}-guest`}>Guest details</Heading>
                 <Field label="Full name" id={`${ids}-name`} error={problems.name} required hint="As it appears on your ID.">
                   <Input autoComplete="name" value={form.name} onChange={(e) => edit({ name: e.target.value })} />
                 </Field>
@@ -225,7 +221,6 @@ export function StayCheckout({ stay = demoStay, currency = 'IDR', prepaidDiscoun
                 <Button type="submit" size="lg" className="w-full" loading={sending}>{rate === 'prepaid' ? `Confirm and pay ${money(total)}` : 'Confirm booking'}</Button>
               </div>
             </form>
-            </SerupaProvider>
         </div>
       </Stack>
     </FlowLayout>

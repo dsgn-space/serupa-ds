@@ -37,7 +37,7 @@ describe('Patterns/Housekeeping', () => {
     const onChange = vi.fn<(room: CleanRoom) => unknown>();
     await render(<Housekeeping onChange={onChange} />);
     await button('Report a problem in 205').click();
-    const dialog = page.getByRole('dialog', { name: 'What’s wrong in 205?' });
+    const dialog = page.getByRole('dialog', { name: 'Report an issue in 205' });
     await dialog.getByRole('button', { name: 'Report it' }).click();
     await expect.element(dialog.getByRole('textbox')).toHaveAccessibleDescription(/Say what’s wrong/);
     await dialog.getByRole('textbox').fill('The lamp is out');

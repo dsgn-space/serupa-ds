@@ -40,7 +40,7 @@ export const PICTURES = {
   'src/patterns/Dashboard': { ANA: people.ana, BUDI: people.budi, CHEN: people.mei, DEWI: people.siti },
   'src/patterns/TeamMembers': { ANA: people.ana, BUDI: people.budi, CHEN: people.mei, DEWI: people.siti },
   'src/patterns/ActivityLog': { ANA: people.ana, BUDI: people.budi, CHEN: people.mei, DEWI: people.siti },
-  'src/patterns/Messages': { ANA: people.ana, BUDI: people.budi, CHEN: people.mei, DEWI: people.siti, LENA: people.lena },
+  'src/patterns/Messages': { BUDI: people.budi, CHEN: people.mei, DEWI: people.siti, LENA: people.lena },
   'src/patterns/ListSearch': { ANA: people.ana, BUDI: people.budi, CHEN: people.mei, DEWI: people.siti },
   'src/patterns/DetailPage': { ANA: people.ana, BUDI: people.budi, CHEN: people.mei },
   'src/patterns/TaskBoard': { ANA: people.ana, BUDI: people.budi, CHEN: people.mei },

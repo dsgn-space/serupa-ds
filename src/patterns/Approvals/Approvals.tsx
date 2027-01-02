@@ -1,6 +1,6 @@
 'use client';
 import * as React from 'react';
-import { BeachAccess, Event as EventIcon, Group, Home, ReceiptLong, Schedule, ShoppingBag } from '../../material/outlined';
+import { BeachAccess, Event as EventIcon, Group, Home, ReceiptLong, Schedule, ShoppingBag } from '../../material/icons';
 import type { IconData } from '../../material/types';
 import { Badge } from '../../components/Badge/Badge';
 import { Button } from '../../components/Button/Button';
@@ -138,7 +138,7 @@ export function Approvals({ requests = demo, currency = 'USD', onDecide, loading
   const approve = (r: ApprovalRequest) => { const next = decide(r, { id: r.id, approved: true }); if (next !== undefined) setFocusTo({ id: next }); };
   const decline = () => {
     if (!declining) return;
-    if (!reason.trim()) { setReasonError(`Say why, so ${declining.who} knows what to change.`); document.getElementById('approval-reason')?.focus(); return; }
+    if (!reason.trim()) { setReasonError('Enter a reason.'); document.getElementById('approval-reason')?.focus(); return; }
     const next = decide(declining, { id: declining.id, approved: false, reason: reason.trim() });
     if (next === undefined) return;
     after.current = heading(next);
@@ -179,7 +179,7 @@ export function Approvals({ requests = demo, currency = 'USD', onDecide, loading
     <Workspace current="Approvals" product="Acme People" nav={PLACES} busy={loading && !loadFailed}>
         <Stack gap={0}>
           <OfflineBanner online={online} placement="inline" className="mb-6">These are the requests loaded before you went offline. Approving or declining needs a connection.</OfflineBanner>
-          <PageHeader title="Approvals" description={loading || loadFailed ? undefined : waiting.length ? `${formatNumber(waiting.length, locale)} ${waiting.length === 1 ? 'request is' : 'requests are'} waiting on you.` : 'Nothing is waiting on you.'} />
+          <PageHeader title="Approvals" />
           {loadFailed ? <div className="pt-6"><EmptyLoadFailed title="Couldn’t load your requests" onRetry={onRetry} headingLevel={2} /></div>
             : loading ? <Card className="mt-6"><Skeleton shape="text" lines={6} label="Loading requests" /></Card> : (<>
           <div className="flex flex-wrap items-center justify-between gap-3 pt-6">
@@ -214,7 +214,7 @@ export function Approvals({ requests = demo, currency = 'USD', onDecide, loading
             title={declining ? `Decline ${declining.who}’s ${KIND[declining.kind].toLowerCase()}?` : 'Decline this request?'}
             description={declining ? `${declining.what}. ${declining.who} will read your reason.` : ''}>
             <div className="flex flex-col gap-4">
-              <Field label="Why are you declining it?" id="approval-reason" error={reasonError || undefined} required>
+              <Field label="Reason" id="approval-reason" error={reasonError || undefined} required>
                 <Textarea value={reason} onChange={(e) => { setReason(e.target.value); setReasonError(''); }} />
               </Field>
               <div className="flex flex-wrap gap-2">

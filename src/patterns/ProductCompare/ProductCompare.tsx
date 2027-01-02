@@ -29,7 +29,7 @@ import { CALM_200, CALM_300, STREET_ONE } from './productComparePictures';
    - 4.1.3: "Show differences only" says how many rows are shown in a status line.
    - 2.5.3, 2.4.3: each Remove button's name ends with its product ("Remove: Linen shirt"); removing one moves focus to
      the next product's Remove, or the heading once none are left, and the empty state links back to the shop.
-   - Add to bag says what was added in a toast (4.1.3).
+   - Add to cart says what was added in a toast (4.1.3).
    What's compared is the app's: pass the products and the features to show. */
 
 export type CompareValue = string | number | boolean | null;
@@ -58,7 +58,7 @@ export interface ProductCompareProps {
   features?: CompareFeature[] | undefined;
   /** ISO 4217 currency. Default: "USD". */
   currency?: string | undefined;
-  /** Adds a product to the bag. Reject when it can't. */
+  /** Adds a product to the cart. Reject when it can't. */
   onAddToCart?: ((id: string) => unknown) | undefined;
   /** Told when a product leaves the comparison. */
   onRemove?: ((id: string) => void) | undefined;
@@ -115,7 +115,7 @@ export function ProductCompare({ products = demo, features = demoFeatures, curre
   const rows = showDiff ? differingFeatures(list, features) : features;
 
   // Each product is removed once and added once at a time: a second press before the page draws again does nothing,
-  // and Add to bag shows it's busy while the bag answers. A product the app brings back can be removed again.
+  // and Add to cart shows it's busy while the cart answers. A product the app brings back can be removed again.
   const removed = React.useRef(new Set<string>()), asked = React.useRef(new Set<string>());
   React.useEffect(() => { removed.current.clear(); }, [list]);
   const [adding, setAdding] = React.useState<ReadonlySet<string>>(new Set());
@@ -132,20 +132,19 @@ export function ProductCompare({ products = demo, features = demoFeatures, curre
     asked.current.add(p.id);
     setAdding((s) => new Set(s).add(p.id));
     void Promise.resolve().then(() => onAddToCart?.(p.id)).then(
-      () => toast({ title: `Added ${p.name} to your bag`, tone: 'success' }),
-      () => toast({ title: `Couldn’t add ${p.name} to your bag. Try again.`, tone: 'danger' }))
+      () => toast({ title: `Added ${p.name} to your cart`, tone: 'success' }),
+      () => toast({ title: `Couldn’t add ${p.name} to your cart. Try again.`, tone: 'danger' }))
       .finally(() => { asked.current.delete(p.id); setAdding((s) => { const n = new Set(s); n.delete(p.id); return n; }); });
   };
 
   return (
     <div className="min-h-screen bg-bg text-fg">
       <SkipLink />
-      <SiteHeader bag={2} />
+      <SiteHeader cart={2} />
       <Container as="main" size="lg" className="py-8 outline-none" id="main" aria-busy={loading && !loadFailed ? true : undefined}>
         <Stack gap={0}>
-          <OfflineBanner online={online} placement="inline" className="mb-6">These prices are from when the page loaded. Adding to your bag needs a connection.</OfflineBanner>
-          <PageHeader breadcrumb={[{ label: 'Headphones', href: '#shop' }, { label: 'Compare' }]} title="Compare headphones"
-            description="Compare up to four products." />
+          <OfflineBanner online={online} placement="inline" className="mb-6">These prices are from when the page loaded. Adding to your cart needs a connection.</OfflineBanner>
+          <PageHeader breadcrumb={[{ label: 'Headphones', href: '#shop' }, { label: 'Compare' }]} title="Compare headphones" />
           {loadFailed ? <div className="pt-6"><EmptyLoadFailed title="Couldn’t load the products" onRetry={onRetry} headingLevel={2} /></div>
             : loading ? <Card className="mt-6"><Skeleton shape="text" lines={6} label="Loading the products" /></Card> : (
           <section aria-labelledby="compare-table" className="flex flex-col gap-4 pt-6">
@@ -157,7 +156,7 @@ export function ProductCompare({ products = demo, features = demoFeatures, curre
             </div>
             {list.length ? (
               <>
-                <p id="compare-rows" role="status" className="m-0 text-sm text-fg-secondary">
+                <p id="compare-rows" role="status" className="sr-only">
                   {showDiff ? `${formatNumber(rows.length, locale)} of ${formatNumber(features.length, locale)} features differ` : `All ${formatNumber(features.length, locale)} features`}
                 </p>
                 <Table caption="The products side by side, a feature in each row" hideCaption layout="fixed" pinStart>
@@ -182,7 +181,7 @@ export function ProductCompare({ products = demo, features = demoFeatures, curre
                         {list.map((p) => {
                           const v = p.values[f.key];
                           return <TableCell key={p.id} className={v === null || v === undefined ? 'text-fg-secondary' : undefined}>{typeof v === 'boolean'
-                            ? <span className="flex items-center gap-2"><Icon name={v ? 'check_circle' : 'cancel'} size="sm" className={v ? 'text-success' : 'text-fg-secondary'} />{valueWords(v, f, locale)}</span>
+                            ? <Icon name={v ? 'check' : 'remove'} aria-label={valueWords(v, f, locale)} className={v ? 'text-success' : 'text-fg-secondary'} />
                             : valueWords(v, f, locale)}</TableCell>;
                         })}
                       </TableRow>
@@ -192,7 +191,7 @@ export function ProductCompare({ products = demo, features = demoFeatures, curre
                       {list.map((p) => (
                         <TableCell key={p.id}>
                           <span className="flex flex-col items-start gap-2">
-                            <Button loading={adding.has(p.id)} onClick={() => add(p)} aria-label={`Add to bag: ${p.name}`}>Add to bag</Button>
+                            <Button loading={adding.has(p.id)} onClick={() => add(p)} aria-label={`Add to cart: ${p.name}`}>Add to cart</Button>
                             <Button id={`compare-remove-${p.id}`} variant="ghost" onClick={() => remove(p)} aria-label={`Remove: ${p.name}`}>Remove</Button>
                           </span>
                         </TableCell>

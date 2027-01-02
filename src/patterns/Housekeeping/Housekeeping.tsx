@@ -1,6 +1,6 @@
 'use client';
 import * as React from 'react';
-import { CalendarMonth, CleaningServices, Concierge, Group, StickyNote2 } from '../../material/outlined';
+import { CalendarMonth, CleaningServices, Concierge, Group, StickyNote2 } from '../../material/icons';
 import { Badge } from '../../components/Badge/Badge';
 import { Button } from '../../components/Button/Button';
 import { Card } from '../../components/Card/Card';
@@ -163,7 +163,7 @@ export function Housekeeping({ rooms: startRooms = demoRooms, onChange, loading 
           </>
         )}
       </Stack>
-      <Dialog open={reporting !== null} onOpenChange={(o) => { if (!o) setReporting(null); }} finalFocus={afterReport} title={`What’s wrong in ${reporting ?? 'this room'}?`} unsaved={reporting !== null && problem.trim() !== ''}>
+      <Dialog open={reporting !== null} onOpenChange={(o) => { if (!o) setReporting(null); }} finalFocus={afterReport} title={`Report an issue in ${reporting ?? 'this room'}`} unsaved={reporting !== null && problem.trim() !== ''}>
         <form onSubmit={report} noValidate className="flex flex-col gap-4">
           <Field label="What’s broken or missing" hint="The room is marked out of service and the front desk is notified." error={tried && !problem.trim() ? 'Say what’s wrong, so it can be fixed.' : undefined} required>
             <Textarea rows={3} value={problem} onChange={(e) => setProblem(e.target.value)} />

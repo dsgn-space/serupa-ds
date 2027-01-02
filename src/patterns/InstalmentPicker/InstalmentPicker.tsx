@@ -93,14 +93,14 @@ export function InstalmentPicker({ purchase = { item: 'Washing machine, 8 kg', s
             <OfflineBanner online={online} placement="inline">You can compare the choices. Ordering needs a connection.</OfflineBanner>
             <div className="flex flex-col gap-2">
               <Heading level={1} className="text-balance">Choose a payment plan</Heading>
-              <p className="m-0 text-fg-secondary">{`${purchase.item} from ${purchase.shop}, ${money(purchase.price)}. Nothing due today.`}</p>
+              <p className="m-0 text-fg-secondary">{`${purchase.item} from ${purchase.shop}`}</p>
             </div>
             <div className="grid grid-cols-1 items-start gap-8 lg:grid-cols-5">
               <Field group label="Payment plan" className="lg:col-span-3">
                 <RadioGroup variant="card" value={String(months)} onValueChange={(v) => setMonths(Number(v))}>
                   {choices.map((n) => {
                     const o = quote(purchase.price, n);
-                    return <Radio key={n} value={String(n)} description={n === 1 ? 'No interest' : `Total ${money(o.total)}, including ${money(o.cost)} in interest and fees`}>{n === 1 ? `Pay in full on ${day(payDays(today, 1)[0] ?? today)}` : `${n} monthly payments of ${money(o.each)}`}</Radio>;
+                    return <Radio key={n} value={String(n)} description={n === 1 ? `${money(o.total)} on ${day(payDays(today, 1)[0] ?? today)}` : `${money(o.each)} a month, ${money(o.total)} in total`}>{n === 1 ? 'Pay in full' : `${n} months`}</Radio>;
                   })}
                 </RadioGroup>
               </Field>
@@ -109,11 +109,12 @@ export function InstalmentPicker({ purchase = { item: 'Washing machine, 8 kg', s
                   <DescriptionItem term="Price">{money(purchase.price)}</DescriptionItem>
                   <DescriptionItem term="Interest and fees">{money(q.cost)}</DescriptionItem>
                   <DescriptionItem term="Total" emphasis>{money(q.total)}</DescriptionItem>
+                  <DescriptionItem term="Due today">{money(0)}</DescriptionItem>
                   <DescriptionItem term={months === 1 ? 'Due' : 'First and last payment'}>{months === 1 ? day(first) : `${day(first)}, ${day(last)}`}</DescriptionItem>
                 </DescriptionList>
                 {owedFirst ? <p role="status" className="m-0 border-t border-separator pt-5">{`Including your other plans, you’ll pay ${money(owedFirst + q.each)} in ${formatDate(first, locale, { options: { month: 'long' } })}.`}</p> : null}
                 {failed ? <Alert tone="danger" title="The order didn’t go through">Something went wrong on our side, and you owe nothing new. Try again.</Alert> : null}
-                <Button size="lg" className="w-full" loading={busy} onClick={agree}>{'Confirm plan'}</Button>
+                <Button size="lg" className="w-full" loading={busy} onClick={agree}>Confirm plan</Button>
                 <p className="m-0 text-sm text-fg-secondary">{`Late payments cost ${money(lateFee.perDay)} a day, up to ${money(lateFee.atMost)}. You can pay early at any time.`}</p>
               </Card>
             </div>

@@ -1,12 +1,11 @@
 'use client';
 import * as React from 'react';
-import { ReceiptLong } from '../../material/outlined';
+import { ReceiptLong } from '../../material/icons';
 import { SkipLink } from '../../components/SkipLink/SkipLink';
 import { Button } from '../../components/Button/Button';
 import { Link } from '../../components/Link/Link';
 import { Badge, type BadgeTone } from '../../components/Badge/Badge';
 import { Card } from '../../components/Card/Card';
-import { Field } from '../../components/Field/Field';
 import { SearchInput } from '../../components/SearchInput/SearchInput';
 import { Select } from '../../components/Select/Select';
 import { LoadMore } from '../../components/LoadMore/LoadMore';
@@ -175,11 +174,11 @@ export function OrderHistory({ orders = demo, currency = 'USD', pageSize = 5, on
   return (
     <div className="min-h-screen bg-bg text-fg">
       <SkipLink />
-      <SiteHeader bag={2} />
+      <SiteHeader cart={2} />
       <Container as="main" size="lg" className="py-8 outline-none" ref={mainRef} id="main" aria-busy={loading && !loadFailed ? true : undefined}>
         <Stack gap={0}>
           <OfflineBanner online={online} placement="inline" className="mb-6">These are the orders loaded before you went offline. Buying again needs a connection.</OfflineBanner>
-          <PageHeader breadcrumb={[{ label: 'Account', href: '#account' }, { label: 'Orders' }]} title="Orders" description="View, track and return your orders." />
+          <PageHeader breadcrumb={[{ label: 'Account', href: '#account' }, { label: 'Orders' }]} title="Orders" />
           <div className="flex flex-col gap-5 pt-6">
             {loadFailed ? <EmptyLoadFailed title="Couldn’t load your orders" onRetry={onRetry} headingLevel={2} />
               : loading ? <Card><Skeleton shape="text" lines={6} label="Loading orders" /></Card>
@@ -187,13 +186,11 @@ export function OrderHistory({ orders = demo, currency = 'USD', pageSize = 5, on
                   actions={<Link href="#shop">Start shopping</Link>} />
               : <>
                 <div role="search" aria-label="Orders" className="flex flex-wrap items-start gap-3">
-                  <Field label="Search orders" hint="Order number or product" className="min-w-0 flex-1">
-                    <SearchInput ref={search} value={q} onChange={(e) => filter({ q: e.target.value })} onClear={() => filter({ q: '' })} />
-                  </Field>
-                  <Field label="Show">
-                    <Select value={state} onChange={(e) => filter({ state: e.target.value as OrderState | '' })}
+                  <div className="min-w-0 flex-1">
+                    <SearchInput aria-label="Search orders" placeholder="Search orders" ref={search} value={q} onChange={(e) => filter({ q: e.target.value })} onClear={() => filter({ q: '' })} />
+                  </div>
+                  <Select aria-label="Show" className="w-36" value={state} onChange={(e) => filter({ state: e.target.value as OrderState | '' })}
                       options={[{ value: '', label: 'All orders' }, ...(Object.keys(STATES) as OrderState[]).map((k) => ({ value: k, label: STATES[k].label }))]} />
-                  </Field>
                 </div>
                 <p id="order-count" role="status" className="m-0 text-sm text-fg-secondary">
                   {found.length === orders.length ? `${n(orders.length)} ${orders.length === 1 ? 'order' : 'orders'}` : `${n(found.length)} of ${n(orders.length)} ${orders.length === 1 ? 'order' : 'orders'}`}

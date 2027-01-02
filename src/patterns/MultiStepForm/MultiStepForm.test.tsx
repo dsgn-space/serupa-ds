@@ -90,12 +90,12 @@ describe('Patterns/Multi-step form', () => {
     await userEvent.click(page.getByRole('button', { name: 'Continue' }));
     await expect.poll(() => active().textContent).toBe('Account');
     await userEvent.selectOptions(input('apply-currency'), 'US dollar (USD)');
-    await userEvent.click(page.getByRole('radio', { name: '50 to 500 a month' }));
+    await userEvent.click(page.getByRole('radio', { name: '50 to 500' }));
     await userEvent.fill(input('apply-cards'), '5');
     await userEvent.click(page.getByRole('button', { name: 'Continue' }));
     await expect.poll(() => active().textContent).toBe('Review');
     const review = latin(page.getByRole('region', { name: 'Review' }).element().textContent);
-    for (const said of ['Malaysia', 'Orchard Road 1', 'Singapore', 'US dollar (USD)', '50 to 500 a month']) expect(review).toContain(said);
+    for (const said of ['Malaysia', 'Orchard Road 1', 'Singapore', 'US dollar (USD)', '50 to 500']) expect(review).toContain(said);
     expect(review).toMatch(/Debit cards\s*5/);
   });
 

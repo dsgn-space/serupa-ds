@@ -23,7 +23,7 @@ describe('Patterns/Instalment picker', () => {
     const onAgree = vi.fn<(plan: InstalmentPlan) => unknown>();
     await show(<InstalmentPicker onAgree={onAgree} />);
     await expect.element(page.getByText(/^Including your other plans, you’ll pay Rp\s5,795,000 in April/)).toBeInTheDocument();
-    await page.getByRole('radio', { name: /3 monthly payments of Rp\s1,484,000/ }).click();
+    await page.getByRole('radio', { name: /3 months/ }).click();
     await expect.element(page.getByText(/you’ll pay Rp\s3,079,000 in April/)).toBeInTheDocument();
     await agree(/^Confirm plan$/).click();
     await expect.element(page.getByRole('heading', { level: 1, name: 'Your order is confirmed' })).toHaveFocus();

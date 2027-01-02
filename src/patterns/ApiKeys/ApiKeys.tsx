@@ -1,6 +1,6 @@
 'use client';
 import * as React from 'react';
-import { Key } from '../../material/outlined';
+import { Key } from '../../material/icons';
 import { Heading } from '../../components/Heading/Heading';
 import { Button } from '../../components/Button/Button';
 import { Badge } from '../../components/Badge/Badge';
@@ -205,12 +205,12 @@ export function ApiKeys({ keys = demo, onCreate, onRevoke, loading = false, load
     <Workspace current="Settings">
         <Stack gap={6}>
           <OfflineBanner online={online} placement="inline">These are the keys loaded before you went offline. Creating or revoking one needs a connection.</OfflineBanner>
-          <PageHeader title="API keys" description="Use API keys to access your workspace from scripts and integrations. Keep them secret."
+          <PageHeader title="API keys" description="Access your workspace from scripts and integrations."
             primary={loading || loadFailed ? undefined : { label: 'Create key', icon: 'add', onSelect: () => openCreate(true) }} />
 
           {loadFailed ? <EmptyLoadFailed title="Couldn’t load your API keys" onRetry={onRetry} headingLevel={2} /> : (
             <div className="flex flex-col gap-4">
-              <Heading level={2} size="lg" ref={listHeading} tabIndex={-1} className="outline-none">
+              <Heading level={2} size="lg" ref={listHeading} tabIndex={-1} className="sr-only">
                 {loading ? 'Keys' : `Keys (${formatNumber(shown.length, locale)})`}
               </Heading>
               {loading ? (
@@ -257,7 +257,6 @@ export function ApiKeys({ keys = demo, onCreate, onRevoke, loading = false, load
             ) : (
               <form onSubmit={create} noValidate className="flex flex-col gap-4">
                 {createFailed ? <Alert tone="danger">Couldn’t create the key. Try again.</Alert> : null}
-                <p className="m-0 text-sm text-fg-secondary">Fields marked * are required.</p>
                 <Field label="Name" id="key-name" hint="For example, “Deploy bot”." error={nameProblem ?? undefined} required>
                   <Input value={draft.name} autoComplete="off" onChange={(e) => { setDraft({ ...draft, name: e.target.value }); if (nameProblem) setNameProblem(null); }} />
                 </Field>

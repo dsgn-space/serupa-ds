@@ -2,7 +2,7 @@ import type { Meta, StoryObj } from '@storybook/react-vite';
 import { ProductPage } from './ProductPage';
 import { FLANNEL } from '../../blocks/ProductGrid/productGridPictures';
 
-/* Product page: one product with its pictures, price, choices and Add to bag. ProductPage.mdx says why each part
+/* Product page: one product with its pictures, price, choices and Add to cart. ProductPage.mdx says why each part
    is there and what stays the app's job. The links go nowhere here. */
 const meta = {
   title: 'Patterns/Product page',
@@ -12,13 +12,13 @@ const meta = {
 export default meta;
 type Story = StoryObj<typeof meta>;
 
-/** A shirt on sale, in two colors and four sizes, one of them sold out. Add to bag with no size to see what it asks for. */
-export const Default: Story = {};
+/** A shirt on sale, in two colors and six sizes, two of them out of stock. Pick XL to be notified, or Add to cart with no size to see what it asks for. */
+export const Default: Story = { args: { onNotify: () => {} } };
 
-/** Adding fails: pick a color and a size, then Add to bag. The page says so above the button and keeps every choice. */
+/** Adding fails: pick a color and a size, then Add to cart. The page says so above the button and keeps every choice. */
 export const AddFails: Story = { tags: ['!visual'], args: { onAddToCart: () => new Promise((_, no) => setTimeout(() => no(new Error('offline')), 600)) } };
 
-/** None left: the page says "Sold out" in words where the choices and Add to bag would be. */
+/** None left: the page says "Sold out" in words where the choices and Add to cart would be. */
 export const SoldOut: Story = {
   args: {
     product: {

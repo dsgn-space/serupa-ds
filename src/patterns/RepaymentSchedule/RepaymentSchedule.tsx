@@ -1,6 +1,7 @@
 'use client';
 import * as React from 'react';
-import { Savings } from '../../material/outlined';
+import { MaskedValue } from '../../components/MaskedValue/MaskedValue';
+import { Savings } from '../../material/icons';
 import { Button } from '../../components/Button/Button';
 import { Card } from '../../components/Card/Card';
 import { Container } from '../../components/Container/Container';
@@ -32,8 +33,8 @@ export type { PayPlan } from './payPlans';
 export interface RepaymentScheduleProps {
   /** The plans being paid back. Default: a demo of three. */
   plans?: readonly PayPlan[] | undefined;
-  /** The account payments come from, as the bank writes it. Default: the demo's. */
-  bank?: string | undefined;
+  /** The account payments come from: its bank and last four digits. Default: the demo's. */
+  bank?: { name: string; last4: string } | undefined;
   /** An ISO 4217 code. Default: "IDR". */
   currency?: string | undefined;
   /** Takes the next payment, or everything left. Return a promise: a rejection says nothing was paid. */
@@ -53,7 +54,7 @@ export interface RepaymentScheduleProps {
 const LINKS = [{ label: 'Payments', href: '#payments' }, { label: 'Shops', href: '#shops' }, { label: 'Help', href: '#help' }];
 
 /** What's owed, as months that get shorter until it's done. */
-export function RepaymentSchedule({ plans: startPlans = demoPlans, bank = 'BCA, ending in 4021', currency = 'IDR', onPay, loading = false, loadFailed = false, onRetry, online }: RepaymentScheduleProps) {
+export function RepaymentSchedule({ plans: startPlans = demoPlans, bank = { name: 'BCA', last4: '4021' }, currency = 'IDR', onPay, loading = false, loadFailed = false, onRetry, online }: RepaymentScheduleProps) {
   const locale = useLocale(), id = React.useId();
   const money = (n: number) => formatNumber(n, locale, { style: 'currency', currency, currencyDisplay: 'narrowSymbol', maximumFractionDigits: currency === 'IDR' ? 0 : undefined });
   const day = (iso: string) => formatDate(iso, locale, { options: { weekday: 'short', month: 'short', day: 'numeric' } });
@@ -93,7 +94,8 @@ export function RepaymentSchedule({ plans: startPlans = demoPlans, bank = 'BCA, 
                     <Heading level={2} size="base" id={id + 'next'}>Next payment</Heading>
                     <p className="m-0 text-4xl font-semibold tabular-nums">{money(next.amount)}</p>
                     <p className="m-0 text-fg-secondary">{`Due ${formatDate(next.day, locale, { options: { weekday: 'long', month: 'long', day: 'numeric' } })}`}</p>
-                    <p className="m-0 text-sm text-fg-secondary">{`${next.plan.item}, payment ${next.n} of ${next.plan.of}. Autopay from ${bank}.`}</p>
+                    <p className="m-0 text-sm text-fg-secondary">{`${next.plan.item}, payment ${next.n} of ${next.plan.of}`}</p>
+                    <p className="m-0 text-sm text-fg-secondary">Autopay from {bank.name} <MaskedValue label="account" value={`••••${bank.last4}`} /></p>
                   </div>
                   <Button size="lg" aria-haspopup="dialog" onClick={() => question(next.plan, false)}>Pay now</Button>
                 </Card>

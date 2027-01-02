@@ -32,7 +32,7 @@ describe('Patterns/Roles and permissions', () => {
     await userEvent.tab();
     expect(active().getAttribute('href')).toBe('#main');
     expect([document.querySelectorAll('main').length, document.querySelector('h1')?.textContent]).toEqual([1, 'Roles and permissions']);
-    expect(screen.getByRole('rowheader', { name: /Delete projects/ }).element().textContent).toContain('Requires Edit projects.');
+    expect(screen.getByRole('rowheader', { name: /Delete projects/ }).element().textContent).toContain('Permanently delete projects');
     expect(screen.getByRole('columnheader', { name: 'Guest' }).elements()).toHaveLength(1);
     await expect.element(screen.getByRole('checkbox', { name: 'Member: Edit projects' })).toBeChecked();
     await expect.element(screen.getByRole('checkbox', { name: 'Guest: Edit projects' })).not.toBeChecked();

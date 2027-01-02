@@ -1,6 +1,6 @@
 'use client';
 import * as React from 'react';
-import { CreateNewFolder, PersonAdd } from '../../material/outlined';
+import { CreateNewFolder, PersonAdd } from '../../material/icons';
 import { Heading } from '../../components/Heading/Heading';
 import { Avatar } from '../../components/Avatar/Avatar';
 import { AvatarGroup } from '../../components/AvatarGroup/AvatarGroup';

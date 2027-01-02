@@ -1,6 +1,6 @@
 'use client';
 import * as React from 'react';
-import { AccountCircle, CreditCard, Database, RocketLaunch } from '../../material/outlined';
+import { AccountCircle, CreditCard, Database, RocketLaunch } from '../../material/icons';
 import { SkipLink } from '../../components/SkipLink/SkipLink';
 import { Heading } from '../../components/Heading/Heading';
 import { Button } from '../../components/Button/Button';
@@ -16,7 +16,6 @@ import { Alert } from '../../components/Alert/Alert';
 import { Faq, type FaqGroup } from '../../blocks/Faq/Faq';
 import { EmptyLoadFailed } from '../../blocks/EmptyStates/EmptyStates';
 import { Skeleton } from '../../components/Skeleton/Skeleton';
-import { PageHeader } from '../../blocks/PageHeader/PageHeader';
 import { OfflineBanner } from '../../components/OfflineBanner/OfflineBanner';
 import { SiteHeader } from '../../blocks/SiteHeader/SiteHeader';
 import { Container } from '../../components/Container/Container';
@@ -150,20 +149,21 @@ export function HelpCenter({ topics = demoTopics, questions = demoQuestions, ema
   return (
     <div className="min-h-screen bg-bg text-fg">
       <SkipLink />
-      <SiteHeader links={LINKS} current="Help" />
+      <SiteHeader links={LINKS} current="Help" search={false} />
       <Container as="main" size="lg" className="py-8 outline-none" id="main" aria-busy={loading && !loadFailed ? true : undefined}>
         <Stack gap={10}>
           <OfflineBanner online={online} placement="inline">You can read the answers already loaded. Searching for more and sending a question need a connection.</OfflineBanner>
-          <PageHeader title="How can we help?" description={<>Search our guides, or <Link href="#contact">contact support</Link>.</>} />
+          <div className="mx-auto flex w-full max-w-xl flex-col gap-6 pt-4 text-center lg:pt-8">
+            <Heading level={1}>How can we help?</Heading>
+            {loading || loadFailed ? null : (
+              <div role="search" aria-label="Help" className="flex flex-col gap-2">
+                <SearchInput id="help-search" size="lg" aria-label="Search help articles" placeholder="Search help articles" value={query} onChange={(e) => setQuery(e.target.value)} onClear={() => setQuery('')} />
+                <p role="status" className={searching ? 'm-0 text-sm text-fg-secondary' : 'sr-only'}>{!searching ? '' : count ? `${formatNumber(count, locale)} ${count === 1 ? 'result' : 'results'}` : <>Nothing matches “{query.trim()}”. Try different words, or <Link href="#contact">contact support</Link>.</>}</p>
+              </div>
+            )}
+          </div>
           {loadFailed ? <div><EmptyLoadFailed title="Couldn’t load the help articles" onRetry={onRetry} headingLevel={2} /></div>
             : loading ? <Card><Skeleton shape="text" lines={6} label="Loading help articles" /></Card> : (<>
-
-          <div role="search" aria-label="Help" className="-mt-4 flex max-w-xl flex-col gap-2">
-            <Field label="Search help articles" id="help-search">
-              <SearchInput size="lg" placeholder="Try “cancel plan”" value={query} onChange={(e) => setQuery(e.target.value)} onClear={() => setQuery('')} />
-            </Field>
-            <p role="status" className={searching ? 'm-0 text-sm text-fg-secondary' : 'sr-only'}>{!searching ? '' : count ? `${formatNumber(count, locale)} ${count === 1 ? 'result' : 'results'}` : <>Nothing matches “{query.trim()}”. Try different words, or <Link href="#contact">contact support</Link>.</>}</p>
-          </div>
 
           {found.topics.length ? <section aria-labelledby="help-topics" className="flex flex-col gap-4">
             <Heading level={2} size="lg" id="help-topics">Topics</Heading>
@@ -194,12 +194,11 @@ export function HelpCenter({ topics = demoTopics, questions = demoQuestions, ema
                 <p className="m-0 text-fg-secondary">We reply to {email} {replyTime}.</p>
                 <form noValidate onSubmit={send} className="flex max-w-xl flex-col gap-4">
                   {state === 'failed' ? <Alert tone="danger">We couldn’t send your message. Try again.</Alert> : null}
-                  <p className="m-0 text-sm text-fg-secondary">Fields marked * are required.</p>
                   <Field label="Topic" error={problem('topic')} required>
                     <Select id="help-topic" placeholder="Choose one" value={value.topic} options={TOPICS.map((t) => ({ value: t, label: t }))}
                       onChange={(e) => set({ topic: e.target.value })} />
                   </Field>
-                  <Field label="Message" hint="Describe the issue and what you expected to happen." error={problem('message')} required>
+                  <Field label="Message" error={problem('message')} required>
                     <Textarea id="help-message" rows={5} value={value.message} onChange={(e) => set({ message: e.target.value })} />
                   </Field>
                   <Button type="submit" className="self-start" loading={state === 'sending'}>Send message</Button>

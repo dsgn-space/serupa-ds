@@ -1,12 +1,12 @@
 'use client';
 import * as React from 'react';
-import { Delete, Favorite } from '../../material/outlined';
+import { Delete, Favorite } from '../../material/icons';
 import { SkipLink } from '../../components/SkipLink/SkipLink';
 import { Button } from '../../components/Button/Button';
 import { Badge } from '../../components/Badge/Badge';
 import { Card, CardHeader } from '../../components/Card/Card';
-import { Field } from '../../components/Field/Field';
 import { Image } from '../../components/Image/Image';
+import { VisuallyHidden } from '../../components/VisuallyHidden/VisuallyHidden';
 import { Link } from '../../components/Link/Link';
 import { Select } from '../../components/Select/Select';
 import { EmptyState } from '../../components/EmptyState/EmptyState';
@@ -24,11 +24,11 @@ import { Stack } from '../../components/Stack/Stack';
 import { BEANIE, LINEN, POUR_OVER, TOTE } from './savedItemsPictures';
 
 /* Saved items: things kept for later, with what changed since (a lower price, few left, sold out), and a way to move
-   each to the bag or let it go. For an app to copy. What it carries (WCAG 2.2):
+   each to the cart or let it go. For an app to copy. What it carries (WCAG 2.2):
    - 1.3.1, 2.4.6: each item is a list item named by its heading, a link to the product that the whole card follows.
    - 1.4.1: what changed is said in words in a badge ("Price dropped", "Only 2 left", "Sold out"), and a lower price
-     shows the old one struck through with "Was" in words.
-   - 2.5.3, 2.4.6: each button's name starts with its visible words and ends with the item it acts on ("Add to bag:
+     shows the old one struck through, which a screen reader hears after "Was".
+   - 2.5.3, 2.4.6: each button's name starts with its visible words and ends with the item it acts on ("Add to cart:
      Linen shirt"), so a list of buttons read alone still says which is which.
    - 3.3.4: Remove acts at once and offers Undo in a toast, rather than "Are you sure?"; focus moves to the next
      item's button, or the heading when none is left (2.4.3).
@@ -56,7 +56,7 @@ export interface SavedItemsProps {
   items?: SavedItem[] | undefined;
   /** ISO 4217 currency. Default: "USD". */
   currency?: string | undefined;
-  /** Moves an item to the bag. Reject when it can't. */
+  /** Moves an item to the cart. Reject when it can't. */
   onMoveToCart?: ((id: string) => unknown) | undefined;
   /** Removes an item for good, once its toast closes without Undo. */
   onRemove?: ((id: string) => void) | undefined;
@@ -73,7 +73,7 @@ export interface SavedItemsProps {
 
 const demo: SavedItem[] = [
   { id: 's1', name: 'Linen shirt', href: '#linen-shirt', image: LINEN, price: 39, savedPrice: 52, saved: '2026-02-12' },
-  { id: 's2', name: 'Canvas tote bag', href: '#tote', image: TOTE, price: 24, savedPrice: 24, left: 2, saved: '2026-02-08' },
+  { id: 's2', name: 'Canvas tote', href: '#tote', image: TOTE, price: 24, savedPrice: 24, left: 2, saved: '2026-02-08' },
   { id: 's3', name: 'Ceramic pour-over set', href: '#pour-over', image: POUR_OVER, price: 68, savedPrice: 68, left: 0, saved: '2026-01-30' },
   { id: 's4', name: 'Wool beanie', href: '#beanie', image: BEANIE, price: 18, savedPrice: 18, saved: '2026-01-21' },
 ];
@@ -115,7 +115,7 @@ export function SavedItems({ items = demo, currency = 'USD', onMoveToCart, onRem
   if (wasLoading !== loading) { setWasLoading(loading); if (!loading) { setList(items); } }
   const [gone, setGone] = React.useState<ReadonlySet<string>>(new Set());
   const [sort, setSort] = React.useState<SavedSort>('newest');
-  // The items on their way to the bag: each shows it's busy until its own answer, however many are moving.
+  // The items on their way to the cart: each shows it's busy until its own answer, however many are moving.
   const [busy, setBusy] = React.useState<ReadonlySet<string>>(() => new Set());
   // What's being sent, per item: a second press before its button shows it's busy sends nothing.
   const inFlight = React.useRef(new Set<string>());
@@ -145,17 +145,17 @@ export function SavedItems({ items = demo, currency = 'USD', onMoveToCart, onRem
     void Promise.resolve().then(() => onMoveToCart?.(item.id)).then(() => {
       focusAfter(item);
       setList((l) => l.filter((i) => i.id !== item.id));
-      toast({ title: `Moved ${item.name} to your bag`, tone: 'success' });
-    }, () => toast({ title: `Couldn’t move ${item.name} to your bag. Try again.`, tone: 'danger' })).finally(() => { inFlight.current.delete(item.id); setBusy((b) => { const n = new Set(b); n.delete(item.id); return n; }); });
+      toast({ title: `Moved ${item.name} to your cart`, tone: 'success' });
+    }, () => toast({ title: `Couldn’t move ${item.name} to your cart. Try again.`, tone: 'danger' })).finally(() => { inFlight.current.delete(item.id); setBusy((b) => { const n = new Set(b); n.delete(item.id); return n; }); });
   };
 
   return (
     <div className="min-h-screen bg-bg text-fg">
       <SkipLink />
-      <SiteHeader bag={2} />
+      <SiteHeader cart={2} />
       <Container as="main" size="lg" className="py-8 outline-none" id="main" aria-busy={loading && !loadFailed ? true : undefined}>
         <Stack gap={0}>
-          <OfflineBanner online={online} placement="inline" className="mb-6">These prices are from when the page loaded. Moving items to your bag needs a connection.</OfflineBanner>
+          <OfflineBanner online={online} placement="inline" className="mb-6">These prices are from when the page loaded. Moving items to your cart needs a connection.</OfflineBanner>
           <PageHeader breadcrumb={[{ label: 'Account', href: '#account' }, { label: 'Saved items' }]} title="Saved items" headingRef={heading} />
           {loadFailed ? <div className="pt-6"><EmptyLoadFailed title="Couldn’t load your saved items" onRetry={onRetry} headingLevel={2} /></div>
             : loading ? <Card className="mt-6"><Skeleton shape="text" lines={6} label="Loading saved items" /></Card> : (<>
@@ -163,9 +163,7 @@ export function SavedItems({ items = demo, currency = 'USD', onMoveToCart, onRem
             {shown.length ? <div className="flex flex-wrap items-end justify-between gap-3">
               <h2 id="saved-list" className="m-0 text-lg font-semibold">{`${formatNumber(shown.length, locale)} ${shown.length === 1 ? 'item' : 'items'}`}</h2>
               {shown.length > 1 ? (
-                <Field label="Sort by" id="saved-sort">
-                  <Select options={SORTS} value={sort} onChange={(e) => setSort(e.target.value as SavedSort)} />
-                </Field>
+                <Select id="saved-sort" aria-label="Sort by" className="w-40" options={SORTS} value={sort} onChange={(e) => setSort(e.target.value as SavedSort)} />
               ) : null}
             </div> : null}
             <p id="saved-count" role="status" className="sr-only">
@@ -183,12 +181,12 @@ export function SavedItems({ items = demo, currency = 'USD', onMoveToCart, onRem
                       <div className="flex grow flex-col gap-4 px-3 pb-3 sm:px-4 sm:pb-4">
                       <p className="m-0 flex flex-wrap items-baseline gap-x-2 gap-y-1">
                         <span className="text-base">{money(item.price)}</span>
-                        {item.price < item.savedPrice ? <span className="text-sm text-fg-secondary">Was <del>{money(item.savedPrice)}</del></span> : null}
+                        {item.price < item.savedPrice ? <del className="text-sm text-fg-secondary"><VisuallyHidden>Was </VisuallyHidden>{money(item.savedPrice)}</del> : null}
                         {change ? <Badge tone={change.tone}>{change.label}</Badge> : null}
                       </p>
                       <div className="mt-auto flex flex-wrap items-center justify-between gap-2">
                         {out ? <span /> : (
-                          <Button variant="outline" loading={busy.has(item.id)} onClick={() => move(item)} aria-label={`Add to bag: ${item.name}`}>Add to bag</Button>
+                          <Button variant="outline" loading={busy.has(item.id)} onClick={() => move(item)} aria-label={`Add to cart: ${item.name}`}>Add to cart</Button>
                         )}
                         <IconButton id={`remove-${item.id}`} icon={Delete} variant="ghost" onClick={() => remove(item)} label={`Remove: ${item.name}`} />
                       </div>

@@ -16,51 +16,51 @@ describe('Patterns/Late payment', () => {
   test('it says how late and what it costs, and paying it ends it', async () => {
     const onSettle = vi.fn<(answer: LateAnswer) => unknown>();
     await show(<LatePayment onSettle={onSettle} />);
-    await expect.element(title('Your phone payment is 4 days late')).toBeInTheDocument();
+    await expect.element(title('Phone payment overdue')).toBeInTheDocument();
     await button(/^Pay Rp\s649,000/).click();
-    await expect.element(title('Paid, and you’re back on track')).toHaveFocus();
+    await expect.element(title('Payment received')).toHaveFocus();
     expect(onSettle).toHaveBeenCalledWith({ kind: 'now', today: 649_000 });
   });
 
   test('half today says when the other half is', async () => {
     const onSettle = vi.fn<(answer: LateAnswer) => unknown>();
     await show(<LatePayment onSettle={onSettle} />);
-    await choose('Pay half today');
+    await choose('Split in two');
     await expect.element(page.getByRole('region', { name: 'Payment plan' }).getByText('April 16')).toBeInTheDocument();
     await button(/^Pay Rp\s324,500/).click();
-    await expect.element(title('You’re set until April 16')).toBeInTheDocument();
+    await expect.element(title('First half received')).toBeInTheDocument();
     expect(onSettle).toHaveBeenCalledWith({ kind: 'split', today: 324_500, later: { amount: 324_500, day: '2026-04-16' } });
   });
 
   test('another day has to be chosen, and the button says which', async () => {
     const onSettle = vi.fn<(answer: LateAnswer) => unknown>();
     await show(<LatePayment onSettle={onSettle} />);
-    await choose('Pay on another day');
-    await button('Move it').click();
-    const day = page.getByRole('textbox', { name: 'Which day?' });
+    await choose('Change due date');
+    await button('Change due date').click();
+    const day = page.getByRole('textbox', { name: 'New due date' });
     await expect.element(day).toHaveFocus();
     await expect.element(day).toHaveAccessibleDescription(/Choose a day/);
     expect(onSettle).not.toHaveBeenCalled();
     await day.fill('4/10/2026');
     await userEvent.tab();
-    await button('Move it to April 10').click();
+    await button('Change to April 10').click();
     expect(onSettle).toHaveBeenCalledWith({ kind: 'later', today: 0, later: { amount: 649_000, day: '2026-04-10' } });
   });
 
   test('someone who can’t pay gets a call, and a failure changes nothing', async () => {
     const onSettle = vi.fn<(answer: LateAnswer) => unknown>().mockRejectedValueOnce(new Error('offline'));
     await show(<LatePayment defaultChoice="help" onSettle={onSettle} />);
-    await button('Call me').click();
-    await expect.element(page.getByText('Nothing has changed')).toBeInTheDocument();
-    await button('Call me').click();
-    await expect.element(title('We’ll call you tomorrow')).toBeInTheDocument();
+    await button('Request a call').click();
+    await expect.element(page.getByText('Request failed')).toBeInTheDocument();
+    await button('Request a call').click();
+    await expect.element(title('Call scheduled')).toBeInTheDocument();
   });
 
   test('the fee stops at its most, and one day is one day', async () => {
     const screen = await show(<LatePayment payment={{ item: 'Phone', amount: 100_000, due: '2026-01-02' }} />);
     await expect.element(button(/^Pay Rp\s130,000/)).toBeInTheDocument();
-    await expect.element(page.getByText(/The late fee is Rp\s30,000, and won’t go up\./)).toBeInTheDocument();
+    await expect.element(page.getByText(/Late fee: Rp\s30,000\.$/)).toBeInTheDocument();
     await screen.rerender(<LatePayment payment={{ item: 'Phone', amount: 100_000, due: '2026-04-01' }} />);
-    await expect.element(title('Your phone payment is 1 day late')).toBeInTheDocument();
+    await expect.element(page.getByText(/April 1, 1 day ago/)).toBeInTheDocument();
   });
 });

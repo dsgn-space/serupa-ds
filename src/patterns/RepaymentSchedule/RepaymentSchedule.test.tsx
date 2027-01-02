@@ -34,7 +34,7 @@ describe('Patterns/Repayment schedule', () => {
     await show(<RepaymentSchedule onPay={onPay} />);
     await button('Pay now').click();
     const dialog = page.getByRole('dialog', { name: 'Pay for the phone' });
-    await expect.element(dialog.getByText('BCA, ending in 4021')).toBeInTheDocument();
+    await expect.element(dialog.getByText('account ending in 4021')).toBeInTheDocument();
     await dialog.getByRole('button', { name: /^Pay Rp/ }).click();
     await expect.element(title(/^Payments$/)).toHaveFocus();
     await expect.element(page.getByText('Due Sunday, April 5')).toBeInTheDocument();

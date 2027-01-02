@@ -7,7 +7,6 @@ import { Card } from '../../components/Card/Card';
 import { Field } from '../../components/Field/Field';
 import { Input } from '../../components/Input/Input';
 import { Textarea } from '../../components/Textarea/Textarea';
-import { FileUpload } from '../../components/FileUpload/FileUpload';
 import { SaveStatus, type SaveState } from '../../components/SaveStatus/SaveStatus';
 import { Skeleton } from '../../components/Skeleton/Skeleton';
 import { ErrorSummary, type ErrorSummaryItem } from '../../components/ErrorSummary/ErrorSummary';
@@ -26,13 +25,13 @@ import { ImageCropper, type CropArea } from '../../components/ImageCropper/Image
    - 3.3.2, 1.3.5: each field says what it's for and its limits: the bio counts what's left as you type, the photo
      says which files and how big; name and link say what they are for autofill.
    - 3.3.1, 2.4.3: a missing name, or a link that isn't one, is said in a summary that takes focus when you save, each
-     a link to its field, which says it too. A photo that's too big or not an image is said by the upload itself.
+     a link to its field, which says it too. A photo that's too big or not an image is said beside the photo's buttons.
    - 4.1.3: Save says where it's got to (Saving, Saved, or a failure with Try again) in a status that's read out.
    - 3.3.4: Discard changes is there only once something has changed, and puts back what was saved.
-   - 2.4.6: the form's heading says whose profile it is, and its preview shows the result as others will see it.
+   - 2.4.6: the form's heading says whose profile it is.
    - 4.1.3, 3.3.1: while the profile loads, a placeholder named once; a failed load says so, with Try again.
    Saving is the app's job: onSave gets the profile, the new photo, if any, and the part of it to keep, from the
-   ImageCropper under the upload (cropImage draws it); reject its promise when it fails. */
+   ImageCropper under the photo (cropImage draws it); reject its promise when it fails. */
 
 export interface ProfileInfo {
   name: string;
@@ -83,10 +82,11 @@ export function profileProblems(p: Pick<ProfileInfo, 'name' | 'website' | 'bio'>
 export const profileChanged = (a: ProfileInfo, b: ProfileInfo): boolean =>
   a.name !== b.name || a.bio !== b.bio || a.location !== b.location || a.website !== b.website || a.photo !== b.photo || (a.timeZone ?? '') !== (b.timeZone ?? '');
 
-/** The profile page: the app’s frame, then main with the h1, the form and a preview. */
+const MAX_PHOTO = 2 * 1024 * 1024;
 /** The fields that can have a problem, in the order they show. */
 const PARTS = ['name', 'bio', 'website'] as const;
 
+/** The profile page: the app’s frame, then main with the h1 and the form. */
 export function Profile({ profile: start = demo, bioLimit = 160, onSave, loading = false, loadFailed = false, onRetry, online }: ProfileProps) {
   const [saved, setSaved] = React.useState(start);
   const [draft, setDraft] = React.useState(start);
@@ -94,6 +94,8 @@ export function Profile({ profile: start = demo, bioLimit = 160, onSave, loading
   const [wasLoading, setWasLoading] = React.useState(loading);
   if (wasLoading !== loading) { setWasLoading(loading); if (!loading) { setSaved(start); setDraft(start); } }
   const [files, setFiles] = React.useState<File[]>([]);
+  const chooser = React.useRef<HTMLInputElement>(null);
+  const [photoProblem, setPhotoProblem] = React.useState('');
   const [crop, setCrop] = React.useState<CropArea | null>(null);
   const [problems, setProblems] = React.useState<ReturnType<typeof profileProblems>>({});
   const [tries, setTries] = React.useState(0);
@@ -120,7 +122,15 @@ export function Profile({ profile: start = demo, bioLimit = 160, onSave, loading
     editedSince.current = true;
     if (status !== 'saving') setStatus('idle');
   };
-  const discard = () => { setDraft(saved); setFiles([]); setProblems({}); setStatus('idle'); };
+  const choose = (file?: File) => {
+    if (!file) return;
+    const problem = !file.type.startsWith('image/') ? 'Choose a JPEG, PNG or WebP image.' : file.size > MAX_PHOTO ? 'Choose a photo up to 2 MB.' : '';
+    setPhotoProblem(problem);
+    if (problem) return;
+    setFiles([file]); setCrop(null);
+    if (status !== 'saving') setStatus('idle');
+  };
+  const discard = () => { setDraft(saved); setFiles([]); setPhotoProblem(''); setProblems({}); setStatus('idle'); };
   const errors: ErrorSummaryItem[] = PARTS.filter((k) => problems[k]).map((k) => ({ field: `profile-${k}`, message: problems[k] }));
   // One save at a time; what's typed while it saves stays in the form, rather than being put back to what was sent.
   const inFlight = React.useRef(false), editedSince = React.useRef(false);
@@ -152,23 +162,25 @@ export function Profile({ profile: start = demo, bioLimit = 160, onSave, loading
         <Stack gap={0}>
           <OfflineBanner online={online} placement="inline" className="mb-6">Your changes stay here. Saving them needs a connection.</OfflineBanner>
           <PageHeader breadcrumb={[{ label: 'Settings', href: '#settings' }, { label: 'Profile' }]} title="Profile"
-            description="This information is visible to your team." />
+            description="Visible to your team." />
 
           <div className="pt-6">
             {loadFailed ? <EmptyLoadFailed title="Couldn’t load your profile" onRetry={onRetry} headingLevel={2} />
               : loading ? <Card><Skeleton shape="text" lines={6} label="Loading profile" /></Card> : (
-                <div className="grid items-start gap-8 lg:grid-cols-3">
-                  <form onSubmit={save} noValidate aria-labelledby="edit" className="flex flex-col gap-4 lg:col-span-2">
-                    <h2 id="edit" className="m-0 text-lg font-semibold">Edit {saved.name ? `${saved.name}’s` : 'your'} profile</h2>
+                  <form onSubmit={save} noValidate aria-labelledby="edit" className="flex max-w-xl flex-col gap-5">
+                    <h2 id="edit" className="sr-only">Edit {saved.name ? `${saved.name}’s` : 'your'} profile</h2>
                     <ErrorSummary key={tries} errors={errors} headingLevel={3} />
-                    <p className="m-0 text-sm text-fg-secondary">Fields marked * are required.</p>
                     <div className="flex flex-wrap items-center gap-4">
                       <Avatar size="xl" name={draft.name || saved.name} src={photo || undefined} alt={photo ? `Photo of ${draft.name || saved.name}` : undefined} />
-                      {draft.photo && !files.length ? <Button variant="outline" onClick={() => edit({ photo: '' })}>Remove photo</Button> : null}
+                      <div className="flex flex-col gap-2">
+                        <div className="flex flex-wrap gap-2">
+                          <Button variant="outline" aria-describedby="photo-note" onClick={() => chooser.current?.click()}>{photo ? 'Change photo' : 'Upload photo'}</Button>
+                          <input ref={chooser} id="profile-photo" type="file" accept="image/png,image/jpeg,image/webp" aria-label="Photo" tabIndex={-1} className="hidden" onChange={(e) => { choose(e.target.files?.[0]); e.target.value = ''; }} />
+                          {photo ? <Button variant="ghost" onClick={() => { setFiles([]); setPhotoProblem(''); edit({ photo: '' }); }}>Remove</Button> : null}
+                        </div>
+                        <p id="photo-note" role="status" className={`m-0 text-sm ${photoProblem ? 'text-danger' : 'text-fg-secondary'}`}>{photoProblem || 'JPEG, PNG or WebP, up to 2 MB.'}</p>
+                      </div>
                     </div>
-                    <Field label="Photo" hint="Square JPEG or PNG, up to 2 MB." optional>
-                      <FileUpload id="profile-photo" accept="image/png,image/jpeg,image/webp" maxSize={2 * 1024 * 1024} files={files} onFilesChange={(f) => { setFiles(f.slice(-1)); setCrop(null); if (status !== 'saving') setStatus('idle'); }} />
-                    </Field>
                     {preview ? (
                       <Field label="Frame your photo" hint="Drag to reposition and use the slider to zoom.">
                         <ImageCropper key={preview} src={preview} aspect={1} shape="circle" onCropChange={setCrop} />
@@ -177,7 +189,7 @@ export function Profile({ profile: start = demo, bioLimit = 160, onSave, loading
                     <Field label="Name" id="profile-name" error={problems.name} required>
                       <Input autoComplete="name" value={draft.name} onChange={(e) => edit({ name: e.target.value })} />
                     </Field>
-                    <Field label="Bio" id="profile-bio" hint={`Up to ${bioLimit} characters.`} error={problems.bio} optional>
+                    <Field label="Bio" id="profile-bio" error={problems.bio} optional>
                       <Textarea rows={3} maxLength={bioLimit} showCount value={draft.bio} onChange={(e) => edit({ bio: e.target.value })} />
                     </Field>
                     <Field label="Location" optional>
@@ -196,17 +208,6 @@ export function Profile({ profile: start = demo, bioLimit = 160, onSave, loading
                     </div>
                     {status === 'error' ? <Alert tone="danger">Couldn’t save your profile. Your changes are still here.</Alert> : null}
                   </form>
-                  <Card>
-                    <section aria-labelledby="preview" className="flex flex-col items-start gap-4">
-                      <h2 id="preview" className="m-0 text-lg font-semibold">Preview</h2>
-                      <Avatar size="xl" name={draft.name || saved.name} src={photo || undefined} alt="" />
-                      <p className="m-0 text-base font-semibold">{draft.name.trim() || 'Your name'}</p>
-                      {draft.bio ? <p className="m-0 wrap-break-word">{draft.bio}</p> : null}
-                      {draft.location.trim() ? <p className="m-0 text-sm text-fg-secondary">{draft.location.trim()}</p> : null}
-                      {draft.website.trim() && !profileProblems(draft, bioLimit).website ? <p className="m-0 text-sm text-fg-secondary wrap-break-word">{draft.website.trim().replace(/^https?:\/\//, '')}</p> : null}
-                    </section>
-                  </Card>
-                </div>
               )}
           </div>
         </Stack>

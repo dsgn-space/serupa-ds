@@ -1,6 +1,6 @@
 'use client';
 import * as React from 'react';
-import { EventBusy } from '../../material/outlined';
+import { CalendarMonth, EventBusy, LocationOn } from '../../material/icons';
 import { SkipLink } from '../../components/SkipLink/SkipLink';
 import { Button } from '../../components/Button/Button';
 import { Alert } from '../../components/Alert/Alert';
@@ -10,7 +10,6 @@ import { Input } from '../../components/Input/Input';
 import { Textarea } from '../../components/Textarea/Textarea';
 import { Calendar } from '../../components/Calendar/Calendar';
 import { RadioGroup, Radio } from '../../components/Radio/Radio';
-import { DescriptionList, DescriptionItem } from '../../components/DescriptionList/DescriptionList';
 import { Skeleton } from '../../components/Skeleton/Skeleton';
 import { formatNumber } from '../../components/FormattedNumber/formatNumber';
 import { useLocale } from '../../internal/provider';
@@ -24,6 +23,7 @@ import { Container } from '../../components/Container/Container';
 import { SARI } from './appointmentPictures';
 import { IconTile } from '../../components/IconTile/IconTile';
 import { Avatar } from '../../components/Avatar/Avatar';
+import { Icon } from '../../components/Icon/Icon';
 import { Stack } from '../../components/Stack/Stack';
 
 // The pages of this site. Yours go here.
@@ -239,7 +239,7 @@ export function Appointment({ service = demoService, slots = demoSlots, today = 
                           <Calendar ref={calendar} style={{ '--calendar-day-size': 'var(--spacing-10)' } as React.CSSProperties} className="mx-auto" aria-labelledby="day" aria-describedby="day-hint" value={picked} onValueChange={pickDay} min={today}
                             defaultMonth={day(first ?? today)} isDateDisabled={closed} />
                         </div>
-                        <p id="day-hint" className="m-0 text-sm text-fg-secondary">Crossed-out days are fully booked.</p>
+                        <p id="day-hint" className="sr-only">Crossed-out days are fully booked.</p>
                       </section>
                       <div className="flex min-w-0 flex-1 flex-col gap-4 bg-bg p-5">
                         {picked ? (<>
@@ -265,7 +265,6 @@ export function Appointment({ service = demoService, slots = demoSlots, today = 
                     {pickProblem ? <Alert tone="danger">{pickProblem}</Alert> : null}
                     <section aria-labelledby="you" className="flex flex-col gap-4">
                       <h2 id="you" className={h2}>Contact details</h2>
-                      <p className="m-0 text-sm text-fg-secondary">Fields marked * are required.</p>
                       <div className="grid gap-4 sm:grid-cols-2">
                       <Field label="Name" id="appointment-name" error={problems.name} required>
                         <Input autoComplete="name" value={details.name} onChange={(e) => edit({ name: e.target.value })} />
@@ -286,10 +285,10 @@ export function Appointment({ service = demoService, slots = demoSlots, today = 
                         <Avatar size="lg" name={service.with} src={service.photo} alt="" />
                         <p className="m-0 min-w-0"><span className="block font-semibold">{service.with}</span><span className="text-sm text-fg-secondary">{service.name}, {formatNumber(service.minutes, locale)} minutes</span></p>
                       </div>
-                      <DescriptionList>
-                        <DescriptionItem term="When">{picked && time ? slotWords(picked, time, locale) : picked ? `${dayName(picked)}, time to choose` : 'Choose a day and a time'}</DescriptionItem>
-                        <DescriptionItem term="Where">{service.where}</DescriptionItem>
-                      </DescriptionList>
+                      <ul role="list" className="m-0 flex list-none flex-col gap-2 p-0 text-sm">
+                        <li className="flex gap-2"><Icon icon={CalendarMonth} aria-label="When" className="shrink-0 text-fg-secondary" />{picked && time ? slotWords(picked, time, locale) : picked ? dayName(picked) : 'Select a date'}</li>
+                        <li className="flex gap-2"><Icon icon={LocationOn} aria-label="Where" className="shrink-0 text-fg-secondary" />{service.where}</li>
+                      </ul>
                       {failed ? <Alert tone="danger">Couldn’t book this time. Try again, or choose another.</Alert> : null}
                       <Button type="submit" size="lg" loading={busy}>Book</Button>
                     </section>

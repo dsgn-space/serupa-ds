@@ -55,7 +55,7 @@ describe('Patterns/Write a review', () => {
     await screen.getByRole('button', { name: 'Submit review' }).click();
     await expect.poll(() => active().textContent).toBe('Thank you for your review');
     expect(onSend).toHaveBeenLastCalledWith({ stars: 4, title: 'Lovely shirt', body: 'Soft linen, fits true to size, a little long.', recommend: 'yes', name: 'Ana', photos: [expect.objectContaining({ name: 'me.jpg' })] });
-    expect(document.body.textContent).toContain('It will show as Ana;');
+    expect(document.body.textContent).toContain('We’ll publish it as Ana within');
   });
 });
 
@@ -88,6 +88,23 @@ describe('WriteReview: Gemini, 24 December, BUG-008', () => {
     await screen.getByRole('textbox', { name: /^Display name/ }).fill('Different Name');
     finish();
     await expect.poll(() => active().textContent).toBe('Thank you for your review');
-    expect(document.body.textContent).toContain('It will show as Ana L.;');
+    expect(document.body.textContent).toContain('We’ll publish it as Ana L. within');
+  });
+
+  test('photos show as tiles that come off again; a wrong kind, a big one or one too many is said and not added', async () => {
+    const screen = await render(<WriteReview />);
+    const input = document.getElementById('review-photos') as HTMLInputElement, note = () => document.getElementById('review-photos-note')!.textContent;
+    const photo = (n: string, type = 'image/png', bytes = 1) => new File([new Uint8Array(bytes)], n, { type });
+    await userEvent.upload(input, [photo('a.png')]);
+    await expect.element(screen.getByRole('button', { name: 'Remove a.png' })).toBeVisible();
+    await userEvent.upload(input, [photo('notes.txt', 'text/plain')]);
+    await expect.poll(note).toBe('Choose images only.');
+    await userEvent.upload(input, [photo('big.png', 'image/png', 11 * 1024 * 1024)]);
+    await expect.poll(note).toBe('Choose photos up to 10 MB each.');
+    await userEvent.upload(input, ['b', 'c', 'd', 'e'].map((n) => photo(`${n}.png`)));
+    await expect.poll(note).toBe('Choose up to 4 photos.');
+    await screen.getByRole('button', { name: 'Remove a.png' }).click();
+    await expect.poll(() => active().textContent).toBe('Add');
+    expect(screen.getByRole('button', { name: /^Remove/ }).elements()).toHaveLength(0);
   });
 });

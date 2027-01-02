@@ -1,6 +1,6 @@
 'use client';
 import * as React from 'react';
-import { ChatBubble, CreditCard, Delete, Edit, PersonAdd, Visibility } from '../../material/outlined';
+import { ChatBubble, CreditCard, Delete, Edit, PersonAdd, Visibility } from '../../material/icons';
 import type { IconSource } from '../../components/Icon/Icon';
 import { Alert } from '../../components/Alert/Alert';
 import { Button } from '../../components/Button/Button';
@@ -21,7 +21,7 @@ import { Workspace } from '../../blocks/Workspace/Workspace';
    another brings it along, and nothing changes until Save. For an app to copy. What it carries (WCAG 2.2):
    - 1.3.1: the grid is a table with a caption; each permission is its row's header with what it allows, and each role
      its column's, so every checkbox is read with both; each checkbox is also named "Role: Permission".
-   - 3.3.2: a permission that needs another says so under its name; turning it on turns that on too, and turning that
+   - 3.3.2: turning on a permission that needs another turns that on too, and turning that
      off turns off what needs it.
    - 4.1.3: what else changed is said in a status ("Also turned on View projects for Guest").
    - 3.2.2: nothing is saved as you go: Save says how many changes it saves, and Discard puts them back.
@@ -154,8 +154,7 @@ export function RolePermissions({ roles = demoRoles, permissions = demoPerms, gr
     <Workspace current="Settings" busy={loading && !loadFailed}>
         <Stack gap={0}>
           <OfflineBanner online={online} placement="inline" className="mb-6">Your changes stay here. Saving them needs a connection.</OfflineBanner>
-          <PageHeader breadcrumb={[{ label: 'Workspace settings', href: '#workspace' }, { label: 'Roles' }]} title="Roles and permissions"
-            description="Changes apply to everyone with the role." />
+          <PageHeader breadcrumb={[{ label: 'Workspace settings', href: '#workspace' }, { label: 'Roles' }]} title="Roles and permissions" />
           {loadFailed ? <div className="pt-6"><EmptyLoadFailed title="Couldn’t load the roles" onRetry={onRetry} headingLevel={2} /></div>
             : loading ? <Card className="mt-6"><Skeleton shape="text" lines={6} label="Loading roles" /></Card> : (<>
           {locked.length ? <p className="m-0 pt-6">{locked.map((r) => r.name).join(', ')} has full access. This can’t be changed.</p> : null}
@@ -172,7 +171,7 @@ export function RolePermissions({ roles = demoRoles, permissions = demoPerms, gr
                       <span className="flex items-start gap-3">
                         <span className="min-w-0">
                           <span className="block font-semibold">{p.label}</span>
-                          <span className="block text-sm text-fg-secondary">{p.allows}{p.needs?.length ? `. Requires ${p.needs.map(label).join(' and ')}.` : ''}</span>
+                          <span className="block text-sm text-fg-secondary">{p.allows}</span>
                         </span>
                       </span>
                     </TableHeaderCell>

@@ -1,6 +1,6 @@
 'use client';
 import * as React from 'react';
-import { Dashboard, Group, Handshake, ReceiptLong, Settings } from '../../material/outlined';
+import { Dashboard, Group, Handshake, ReceiptLong, Settings } from '../../material/icons';
 import { Heading } from '../../components/Heading/Heading';
 import { Button } from '../../components/Button/Button';
 import { Link } from '../../components/Link/Link';

@@ -100,7 +100,7 @@ export function Article({ title = 'Projects now open on what’s due this week',
   return (
     <div className="min-h-screen bg-bg text-fg">
       <SkipLink />
-      <SiteHeader links={LINKS} current="Blog" person={null}>
+      <SiteHeader links={LINKS} current="Blog" person={false}>
         <Button href="#sign-up" size="sm">Start free</Button>
       </SiteHeader>
       <Container as="main" size="lg" className="py-8 outline-none" id="main">

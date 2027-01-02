@@ -21,7 +21,7 @@ describe('Patterns/Approvals', () => {
     await userEvent.tab();
     expect(active().getAttribute('href')).toBe('#main');
     expect([document.querySelectorAll('main').length, document.querySelector('h1')?.textContent]).toEqual([1, 'Approvals']);
-    expect(norm(document.body.textContent)).toContain('3 requests are waiting on you.');
+    expect(norm(document.body.textContent)).toContain('3 waiting');
     expect(screen.getByRole('article', { name: 'Dewi Lestari: Taxi to the Jakarta client visit' }).elements()).toHaveLength(1);
     expect(norm(screen.getByRole('article', { name: /^Dewi/ }).element().textContent)).toMatch(/Amount.*46[.,]50/);
     expect(norm(screen.getByRole('article', { name: /^Kofi/ }).element().textContent)).toContain('5 working days');
@@ -79,7 +79,7 @@ describe('Patterns/Approvals', () => {
     const dialog = screen.getByRole('dialog', { name: 'Decline Kofi Mensah’s leave?' });
     await expect.element(dialog).toBeVisible();
     await dialog.getByRole('button', { name: 'Decline' }).click();
-    await expect.element(dialog.getByRole('textbox', { name: /Why are you declining it/ })).toHaveAccessibleDescription(/Say why, so Kofi Mensah knows what to change/);
+    await expect.element(dialog.getByRole('textbox', { name: /^Reason/ })).toHaveAccessibleDescription(/Enter a reason/);
     await dialog.getByRole('textbox').fill('We’re short that week. Could you take the week after?');
     await dialog.getByRole('button', { name: 'Decline' }).click();
     await expect.poll(() => active().getAttribute('aria-label')).toBe('Lena Vogel: A second monitor for design work');
@@ -91,7 +91,7 @@ describe('Patterns/Approvals', () => {
 
   test('Cancel and Escape close without deciding; the last one decided focuses the list, and nothing waiting says so', async () => {
     const screen = await render(<Approvals requests={[{ id: 'x', who: 'Ana Lima', kind: 'expense', what: 'Lunch', asked: '2026-11-15' }]} />);
-    expect(norm(document.body.textContent)).toContain('1 request is waiting on you.');
+    expect(norm(document.body.textContent)).toContain('1 waiting');
     await screen.getByRole('button', { name: /^Decline Ana/ }).click();
     await screen.getByRole('dialog').getByRole('button', { name: 'Cancel' }).click();
     expect(headings()).toHaveLength(1);
@@ -103,7 +103,7 @@ describe('Patterns/Approvals', () => {
     await screen.getByRole('button', { name: /^Approve Ana/ }).click();
     await expect.poll(() => active().id).toBe('approvals-list');
     expect(norm(document.body.textContent)).toContain('You’re all caught up.');
-    expect(norm(document.body.textContent)).toContain('Nothing is waiting on you.');
+    expect(norm(document.body.textContent)).toContain('0 waiting');
   });
 
   test('nothing decided yet says so', async () => {

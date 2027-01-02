@@ -1,5 +1,5 @@
 import { BATHROOM, GARDEN, PORCH, SEA, SEA_BED, SUITE, TERRACE } from './roomPickerPhotos';
-import { Bed, KingBed, SquareFoot, Sunny, Waves, Yard } from '../../material/outlined';
+import { Bed, KingBed, SquareFoot, Sunny, Waves, Yard } from '../../material/icons';
 import type { RoomType } from './roomRates';
 
 /* A demo hotel's rooms. Pass your own as `rooms`. */

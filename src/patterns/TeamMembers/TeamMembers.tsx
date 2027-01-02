@@ -1,6 +1,6 @@
 'use client';
 import * as React from 'react';
-import { PersonAdd, PersonRemove } from '../../material/outlined';
+import { PersonAdd, PersonRemove } from '../../material/icons';
 import { Heading } from '../../components/Heading/Heading';
 import { Button } from '../../components/Button/Button';
 import { Avatar } from '../../components/Avatar/Avatar';
@@ -205,7 +205,7 @@ export function TeamMembers({ members = demoMembers, invites = demoInvites, onIn
     <Workspace current="Team">
         <Stack gap={8}>
           <OfflineBanner online={online} placement="inline">These are the members loaded before you went offline. Inviting and changing roles need a connection.</OfflineBanner>
-          <PageHeader title="Team" description="Manage who has access to this workspace."
+          <PageHeader title="Team"
             primary={{ label: 'Invite members', icon: PersonAdd, onSelect: () => ask(true) }} />
 
           {loadFailed ? <EmptyLoadFailed title="Couldn’t load your team" onRetry={onRetry} headingLevel={2} /> : loading ? (
@@ -219,7 +219,6 @@ export function TeamMembers({ members = demoMembers, invites = demoInvites, onIn
           ) : <>
           <section className="flex flex-col gap-4">
             <Heading level={2} size="lg" ref={membersHeading} tabIndex={-1} className="outline-none">Members ({formatNumber(shown.length, locale)})</Heading>
-            <p className="-mt-3 mb-0 text-sm text-fg-secondary">Admins can manage members, members can edit projects, and viewers have read-only access.</p>
             <ul role="list" className="m-0 flex list-none flex-col divide-y divide-separator border-y border-separator p-0">
               {shown.map((m) => {
                 const mine = roles[m.id];
@@ -273,7 +272,6 @@ export function TeamMembers({ members = demoMembers, invites = demoInvites, onIn
           <Dialog open={inviting} onOpenChange={ask} title="Invite members" description="They’ll get an email invitation that expires in 7 days.">
             <form onSubmit={send} noValidate className="flex flex-col gap-4">
               {failed ? <Alert tone="danger">Couldn’t send the invites. Try again.</Alert> : null}
-              <p className="m-0 text-sm text-fg-secondary">Fields marked * are required.</p>
               <Field label="Email addresses" id="invite-emails" hint="Separate emails with commas or new lines." error={problem ?? undefined} required>
                 <Textarea rows={3} value={text} onChange={(e) => { setText(e.target.value); if (problem) setProblem(null); }} autoComplete="off" inputMode="email" autoCapitalize="off" autoCorrect="off" spellCheck={false} />
               </Field>

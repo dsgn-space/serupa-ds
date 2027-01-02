@@ -5,7 +5,6 @@ import { Button } from '../../components/Button/Button';
 import { Badge } from '../../components/Badge/Badge';
 import { Card } from '../../components/Card/Card';
 import { IconTile } from '../../components/IconTile/IconTile';
-import { Field } from '../../components/Field/Field';
 import { SearchInput } from '../../components/SearchInput/SearchInput';
 import { Dialog } from '../../components/Dialog/Dialog';
 import { Alert } from '../../components/Alert/Alert';
@@ -178,7 +177,7 @@ export function Integrations({ apps = demo, onConnect, onDisconnect, loading = f
     <Workspace current="Integrations">
         <Stack gap={6}>
           <OfflineBanner online={online} placement="inline">These are the apps loaded before you went offline. Connecting or disconnecting needs a connection.</OfflineBanner>
-          <PageHeader title="Integrations" description="Connect the tools your team already uses." />
+          <PageHeader title="Integrations" />
 
           {loadFailed ? <EmptyLoadFailed title="Couldn’t load your integrations" onRetry={onRetry} headingLevel={2} /> : loading ? (
             <ul role="list" aria-busy="true" className="m-0 grid list-none grid-cols-1 gap-6 p-0 md:grid-cols-2">
@@ -187,9 +186,9 @@ export function Integrations({ apps = demo, onConnect, onDisconnect, loading = f
             </ul>
           ) : <>
             <div className="flex flex-wrap items-end justify-between gap-3">
-              <Field label="Search integrations" className="w-full max-w-md">
-                <SearchInput ref={search} value={query} onChange={(e) => setQuery(e.target.value)} onClear={() => setQuery('')} clearLabel="Clear the search" />
-              </Field>
+              <div className="w-full max-w-md">
+                <SearchInput aria-label="Search integrations" placeholder="Search integrations" ref={search} value={query} onChange={(e) => setQuery(e.target.value)} onClear={() => setQuery('')} clearLabel="Clear the search" />
+              </div>
               <p role="status" className="m-0 text-sm text-fg-secondary">{`${formatNumber(found.length, locale)} ${found.length === 1 ? 'app' : 'apps'}`}</p>
             </div>
             {found.length ? <>

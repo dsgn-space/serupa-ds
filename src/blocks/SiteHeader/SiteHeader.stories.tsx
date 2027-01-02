@@ -20,8 +20,8 @@ export default meta;
 type Story = StoryObj<typeof meta>;
 
 const Shop = (args: React.ComponentProps<typeof SiteHeader>) => <SiteHeader {...args} person={{ name: useName('Ana Lima'), src: ANA }} />;
-/** A shop: its pages, search, the account and a bag that says how many it holds. */
-export const Default: Story = { args: { current: 'Clothes', bag: 2 }, render: (args) => <Shop {...args} /> };
+/** A shop: its pages, search, the account and a cart that says how many it holds. */
+export const Default: Story = { args: { current: 'Clothes', cart: 2 }, render: (args) => <Shop {...args} /> };
 
 /** A public site with a way in, in place of an account. */
 export const PublicSite: Story = { args: {
@@ -30,5 +30,5 @@ export const PublicSite: Story = { args: {
   children: <Button href="#sign-in" variant="outline">Sign in</Button>,
 } };
 
-/** An empty bag, and nobody signed in. */
-export const EmptyBag: Story = { args: { bag: 0 } };
+/** An empty cart, and nobody signed in. */
+export const EmptyCart: Story = { args: { cart: 0 } };

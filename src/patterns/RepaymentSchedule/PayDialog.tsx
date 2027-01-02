@@ -1,5 +1,6 @@
 'use client';
 import * as React from 'react';
+import { MaskedValue } from '../../components/MaskedValue/MaskedValue';
 import { Alert } from '../../components/Alert/Alert';
 import { Button } from '../../components/Button/Button';
 import { DescriptionItem, DescriptionList } from '../../components/DescriptionList/DescriptionList';
@@ -12,8 +13,8 @@ export interface PayAsk { plan: PayPlan; all: boolean }
 export interface PayDialogProps {
   ask: PayAsk;
   open: boolean;
-  /** Where the money comes from: "BCA, ending in 4021". */
-  bank: string;
+  /** Where the money comes from: the bank and the account's last four digits. */
+  bank: { name: string; last4: string };
   money: (n: number) => string;
   finalFocus: React.RefObject<HTMLElement | null>;
   onClose: () => void;
@@ -39,7 +40,7 @@ export function PayDialog({ ask, open, bank, money, finalFocus, onClose, onPay }
         <DescriptionList layout="split" dividers>
           <DescriptionItem term={all && left > 1 ? `${left} payments left` : `Payment ${plan.paid + 1} of ${plan.of}`}>{money(all ? left * plan.amount : plan.amount)}</DescriptionItem>
           {all && off.saves ? <DescriptionItem term="Saved by paying early">{money(-off.saves)}</DescriptionItem> : null}
-          <DescriptionItem term="From">{bank}</DescriptionItem>
+          <DescriptionItem term="From">{bank.name} <MaskedValue label="account" value={`••••${bank.last4}`} /></DescriptionItem>
           <DescriptionItem term="You pay" emphasis>{money(amount)}</DescriptionItem>
         </DescriptionList>
         {failed ? <Alert tone="danger" title="Nothing was paid">Something went wrong on our side. Try again in a minute.</Alert> : null}

@@ -5,7 +5,7 @@ import * as Stories from './Recipe.stories';
 
 # Recipe
 
-What it is and how long it takes, the ingredients for as many people as you're cooking for, ticked off as you gather them, and the steps in order, ticked off as you go.
+What it is and how long it takes, the ingredients for as many people as you're cooking for, ticked off as you gather them, and the steps in order.
 
 <Canvas of={Stories.Default} />
 
@@ -19,12 +19,12 @@ What it is and how long it takes, the ingredients for as many people as you're c
 
 ## What each part is for
 
-- **The times are a description list**: prep, cook and ready in (1.3.1).
+- **The times are a description list**: prep, cook and total (1.3.1).
 - **The picture's text alternative says what's in it**, so it's more than "photo" (1.1.1).
 - **Servings says its range**, and changing it rescales every amount and says so (3.3.2, 4.1.3). Amounts round to quarters under 10, whole numbers above.
-- **The ingredients are a list and the steps an ordered list**, each under its heading (1.3.1).
-- **Each ingredient and each step is a checkbox named by its own text**, so a tick is read with what was ticked (4.1.2).
-- **A ticked step has its tick and is struck through**, never only grayed out (1.4.1); the line above the steps counts them. The text takes the tap too, for a messy hand.
+- **The ingredients are a list and the steps an ordered list**, each under its heading, and every step has one too, so you can find your place (1.3.1, 2.4.6).
+- **Each ingredient is a checkbox named by its own text**, so a tick is read with what was ticked (4.1.2).
+- **A ticked ingredient has its tick and is struck through**, never only grayed out (1.4.1).
 - **Amounts are in a column of their own**, so a list is measured out by eye.
 - **A skip link** first, into main, as on every page.
 

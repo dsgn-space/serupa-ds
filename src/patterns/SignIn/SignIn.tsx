@@ -5,7 +5,7 @@ import { OfflineBanner } from '../../components/OfflineBanner/OfflineBanner';
 import { Button } from '../../components/Button/Button';
 import { Divider } from '../../components/Divider/Divider';
 import { Link } from '../../components/Link/Link';
-import { Domain, Passkey } from '../../material/outlined';
+import { Domain, Passkey } from '../../material/icons';
 import { AuthLayout } from '../../blocks/AuthLayout/AuthLayout';
 
 /* Sign-in: email and password, then a one-time code, as a page of its own, for an app to copy. The card is the

@@ -1,6 +1,6 @@
 'use client';
 import * as React from 'react';
-import { Group, Leaderboard as LeaderboardIcon, Trophy } from '../../material/outlined';
+import { Group, Leaderboard as LeaderboardIcon, Trophy } from '../../material/icons';
 import { Avatar } from '../../components/Avatar/Avatar';
 import { Badge } from '../../components/Badge/Badge';
 import { SegmentedControl } from '../../components/SegmentedControl/SegmentedControl';
@@ -97,10 +97,9 @@ function Moved({ by, words, short }: { by: number; words: string; short: string 
   return (
     <span className="flex items-center gap-1 whitespace-nowrap">
       <Icon name={by > 0 ? 'arrow_upward' : by < 0 ? 'arrow_downward' : 'remove'} size="sm" className={by > 0 ? 'text-success' : by < 0 ? 'text-danger' : undefined} />
-      {/* On a phone the arrow and the number, so the table fits; the words are still there for a screen reader. */}
+      {/* The arrow and the number for the eye, the words for a screen reader. */}
       <span className="sr-only">{words}</span>
-      <span aria-hidden="true" className="sm:hidden">{short}</span>
-      <span aria-hidden="true" className="hidden sm:inline">{words}</span>
+      <span aria-hidden="true" className="tabular-nums">{short}</span>
     </span>
   );
 }

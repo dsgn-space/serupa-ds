@@ -1,6 +1,6 @@
 'use client';
 import * as React from 'react';
-import { Delete, Description, Draft, DriveFileMove, Edit, Folder, FolderOpen, Image as ImageIcon, PictureAsPdf, TableChart } from '../../material/outlined';
+import { Delete, Description, Draft, DriveFileMove, Edit, Folder, FolderOpen, Image as ImageIcon, PictureAsPdf, TableChart } from '../../material/icons';
 import type { IconData } from '../../material/types';
 import { IconTile, type IconTileTone } from '../../components/IconTile/IconTile';
 import { Button } from '../../components/Button/Button';
@@ -265,7 +265,6 @@ export function FileBrowser({ folder = 'Brand assets', path = [{ label: 'Files',
             description="Select a destination folder.">
             <form onSubmit={move} noValidate className="flex flex-col gap-4">
               {moveFailed ? <Alert tone="danger">Couldn’t move {moving ? said(moving) : ''}. Try again.</Alert> : null}
-              <p className="m-0 text-sm text-fg-secondary">Fields marked * are required.</p>
               <Field group label="Folder" error={moveError ?? undefined} required>
                 <TreeView id="move-folders" aria-label="Folders" items={toItems(folders)} selectionMode="single" value={target ? [target] : []}
                   onValueChange={(v) => { setTarget(v[0] ?? ''); setMoveError(null); }} />

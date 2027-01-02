@@ -4,7 +4,9 @@
    fall back to the shared ones.
    --------------------------------------------------------------- */
 @layer srp.components {
-.srp-masked-value { display: inline-flex; align-items: center; gap: var(--masked-value-gap, var(--spacing-1)); max-width: var(--sizing-full); vertical-align: middle; }
+.srp-masked-value { display: inline-flex; align-items: center; gap: var(--masked-value-gap, var(--spacing-1)); max-width: var(--sizing-full); }
+/* With a button the two share a middle; without one it's text, on the line of the words beside it. */
+.srp-masked-value--revealable { vertical-align: middle; }
 .srp-masked-value__text { min-width: var(--spacing-0); overflow-wrap: anywhere; font-variant-numeric: tabular-nums; }
 .srp-masked-value__toggle { flex: none; margin-block: calc(var(--spacing-0) - var(--spacing-1)); }
 }

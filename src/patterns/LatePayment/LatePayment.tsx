@@ -1,5 +1,6 @@
 'use client';
 import * as React from 'react';
+import { MaskedValue } from '../../components/MaskedValue/MaskedValue';
 import { Alert } from '../../components/Alert/Alert';
 import { Button } from '../../components/Button/Button';
 import { Card } from '../../components/Card/Card';
@@ -41,8 +42,8 @@ export interface LatePaymentProps {
   lateFee?: { perDay: number; atMost: number } | undefined;
   /** How many days later it can be paid. Default: 30. */
   longest?: number | undefined;
-  /** The account payments come from, as the bank writes it. Default: the demo's. */
-  bank?: string | undefined;
+  /** The account payments come from: its bank and last four digits. Default: the demo's. */
+  bank?: { name: string; last4: string } | undefined;
   /** A number with people behind it. Default: a demo number. */
   phone?: string | undefined;
   /** An ISO 4217 code. Default: "IDR". */
@@ -63,7 +64,7 @@ const addDays = (iso: string, n: number) => new Date(utc(iso) + n * 86_400_000).
 const LINKS = [{ label: 'Payments', href: '#payments' }, { label: 'Shops', href: '#shops' }, { label: 'Help', href: '#help' }];
 
 /** A missed payment, and four ways to put it right. */
-export function LatePayment({ payment = { item: 'Phone', amount: 645_000, due: '2026-03-29' }, today = '2026-04-02', lateFee = { perDay: 1_000, atMost: 30_000 }, longest = 30, bank = 'BCA, ending in 4021', phone = '021 555 0188', currency = 'IDR', defaultChoice = 'now', onSettle, online }: LatePaymentProps) {
+export function LatePayment({ payment = { item: 'Phone', amount: 645_000, due: '2026-03-29' }, today = '2026-04-02', lateFee = { perDay: 1_000, atMost: 30_000 }, longest = 30, bank = { name: 'BCA', last4: '4021' }, phone = '021 555 0188', currency = 'IDR', defaultChoice = 'now', onSettle, online }: LatePaymentProps) {
   const locale = useLocale(), id = React.useId();
   const money = (n: number) => formatNumber(n, locale, { style: 'currency', currency, currencyDisplay: 'narrowSymbol', maximumFractionDigits: currency === 'IDR' ? 0 : undefined });
   const date = (iso: string) => formatDate(iso, locale, { options: { month: 'long', day: 'numeric' } });
@@ -88,11 +89,11 @@ export function LatePayment({ payment = { item: 'Phone', amount: 645_000, due: '
     void Promise.resolve().then(() => onSettle?.(answer)).then(() => setDone(true), () => setFailed(true)).finally(() => { inFlight.current = false; setBusy(false); });
   };
 
-  const steps: { title: string; time: string; detail: string }[] = [
-    ...(answer.today ? [{ title: `You pay ${money(answer.today)}`, time: 'Today', detail: `From ${bank}.` }] : []),
-    ...(choice === 'help' ? [{ title: 'The fee stops', time: 'Today', detail: `It stays at ${money(fee)} until ${date(paused)}.` }, { title: 'We call you', time: 'Tomorrow, 9 AM to 5 PM', detail: 'To find an amount you can keep up with. You can say no to it.' }]
-      : choice === 'now' ? [{ title: 'It’s settled', time: 'Today', detail: 'The next payment keeps its date.' }]
-        : [...(choice === 'later' ? [{ title: 'The fee stops', time: 'Today', detail: `It stays at ${money(fee)}.` }] : []), { title: `You pay ${money(answer.later?.amount ?? owed)}`, time: answer.later ? date(answer.later.day) : 'The day you choose', detail: 'We remind you three days before.' }]),
+  const steps: { title: string; time: string; detail: React.ReactNode }[] = [
+    ...(answer.today ? [{ title: `You pay ${money(answer.today)}`, time: 'Today', detail: <>From {bank.name} <MaskedValue label="account" value={`••••${bank.last4}`} /></> }] : []),
+    ...(choice === 'help' ? [{ title: 'Late fee paused', time: 'Today', detail: `It stays at ${money(fee)} until ${date(paused)}.` }, { title: 'Call from our team', time: 'Tomorrow, 9 AM to 5 PM', detail: 'To agree on a plan you can afford.' }]
+      : choice === 'now' ? [{ title: 'Paid in full', time: 'Today', detail: 'Your next payment date stays the same.' }]
+        : [...(choice === 'later' ? [{ title: 'Late fee paused', time: 'Today', detail: `It stays at ${money(fee)}.` }] : []), { title: `You pay ${money(answer.later?.amount ?? owed)}`, time: answer.later ? date(answer.later.day) : 'The day you choose', detail: 'We’ll remind you 3 days before.' }]),
   ];
   const next = <Timeline>{steps.map((s, i) => <TimelineItem key={s.time + s.title} title={s.title} time={s.time} tone={i ? 'neutral' : 'primary'}>{s.detail}</TimelineItem>)}</Timeline>;
 
@@ -103,7 +104,7 @@ export function LatePayment({ payment = { item: 'Phone', amount: 645_000, due: '
       <main id="main" className="outline-none">
         {done ? (
           <Container size="md" className="flex flex-col gap-8 py-12">
-            <Heading level={1} ref={title} tabIndex={-1} className="text-balance outline-none">{choice === 'now' ? 'Paid, and you’re back on track' : choice === 'help' ? 'We’ll call you tomorrow' : `You’re set until ${date(answer.later?.day ?? today)}`}</Heading>
+            <Heading level={1} ref={title} tabIndex={-1} className="text-balance outline-none">{choice === 'now' ? 'Payment received' : choice === 'help' ? 'Call scheduled' : choice === 'split' ? 'First half received' : 'Due date changed'}</Heading>
             {next}
             <p className="m-0 text-fg-secondary">If something changes, call us on <Link href={`tel:${phone.replace(/\s/g, '')}`}>{phone}</Link>.</p>
           </Container>
@@ -111,21 +112,21 @@ export function LatePayment({ payment = { item: 'Phone', amount: 645_000, due: '
           <Container size="lg" className="flex flex-col gap-8 py-8">
             <OfflineBanner online={online} placement="inline">You can look at the choices. Paying or moving it needs a connection.</OfflineBanner>
             <div className="flex flex-col gap-2">
-              <Heading level={1} className="text-balance">{`Your ${payment.item.toLowerCase()} payment is ${days} ${days === 1 ? 'day' : 'days'} late`}</Heading>
-              <p className="m-0 text-fg-secondary">{`${money(payment.amount)} was due on ${date(payment.due)}. ${fee < lateFee.atMost ? `The late fee is ${money(fee)} so far, and never more than ${money(lateFee.atMost)}.` : `The late fee is ${money(fee)}, and won’t go up.`}`}</p>
+              <Heading level={1} className="text-balance">{`${payment.item} payment overdue`}</Heading>
+              <p className="m-0 text-fg-secondary">{`${money(payment.amount)} was due on ${date(payment.due)}, ${days} ${days === 1 ? 'day' : 'days'} ago. Late fee: ${money(fee)}${fee < lateFee.atMost ? `, up to ${money(lateFee.atMost)}` : ''}.`}</p>
             </div>
             <div className="grid grid-cols-1 items-start gap-8 lg:grid-cols-5">
               <div className="flex min-w-0 flex-col gap-5 lg:col-span-3">
                 <Field group label="Payment options">
                   <RadioGroup variant="card" value={choice} onValueChange={(v) => { setChoice(v); setFailed(false); }}>
-                    <Radio value="now" description={`${money(owed)}. Clears your balance.`}>Pay it today</Radio>
-                    <Radio value="split" description={`${money(half)} today and ${money(owed - half)} on ${date(secondHalf)}. No further fees.`}>Pay half today</Radio>
-                    <Radio value="later" description={`Any day until ${date(addDays(today, longest))}. Late fees are paused until then.`}>Pay on another day</Radio>
-                    <Radio value="help" description="We’ll pause fees for two weeks and call you to agree on a plan.">I need more help</Radio>
+                    <Radio value="now" description={`${money(owed)}, late fee included`}>Pay in full</Radio>
+                    <Radio value="split" description={`${money(half)} today and ${money(owed - half)} on ${date(secondHalf)}`}>Split in two</Radio>
+                    <Radio value="later" description={`Up to ${date(addDays(today, longest))}, with no more late fees`}>Change due date</Radio>
+                    <Radio value="help" description="Talk to us about a plan that works for you">Get help</Radio>
                   </RadioGroup>
                 </Field>
                 {choice === 'later' ? (
-                  <Field label="Which day?" error={noDay && !to ? 'Choose a day, such as the day after you’re paid.' : undefined}>
+                  <Field label="New due date" error={noDay && !to ? 'Choose a day, such as the day after you’re paid.' : undefined}>
                     <DatePicker ref={dayField} value={to} min={addDays(today, 1)} max={addDays(today, longest)} onValueChange={(_, { iso }) => setTo(iso)} />
                   </Field>
                 ) : null}
@@ -133,9 +134,9 @@ export function LatePayment({ payment = { item: 'Phone', amount: 645_000, due: '
               <Card as="section" variant="elevated" aria-labelledby={id} className="top-8 flex flex-col gap-5 lg:sticky lg:col-span-2">
                 <Heading level={2} size="lg" id={id}>Payment plan</Heading>
                 <div aria-live="polite">{next}</div>
-                {failed ? <Alert tone="danger" title="Nothing has changed">Something went wrong on our side, and no money was taken. Try again in a minute.</Alert> : null}
-                <Button size="lg" className="w-full" loading={busy} onClick={settle}>{answer.today ? `Pay ${money(answer.today)}` : choice === 'help' ? 'Call me' : to ? `Move it to ${date(to)}` : 'Move it'}</Button>
-                <p className="m-0 text-sm text-fg-secondary">Your information stays private. Need help? Call <Link href={`tel:${phone.replace(/\s/g, '')}`}>{phone}</Link>.</p>
+                {failed ? <Alert tone="danger" title={answer.today ? 'Payment failed' : 'Request failed'}>Nothing was changed and no money was taken. Please try again.</Alert> : null}
+                <Button size="lg" className="w-full" loading={busy} onClick={settle}>{answer.today ? `Pay ${money(answer.today)}` : choice === 'help' ? 'Request a call' : to ? `Change to ${date(to)}` : 'Change due date'}</Button>
+                <p className="m-0 text-sm text-fg-secondary">Need help? Call <Link href={`tel:${phone.replace(/\s/g, '')}`}>{phone}</Link>.</p>
               </Card>
             </div>
           </Container>

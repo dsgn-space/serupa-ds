@@ -1,6 +1,6 @@
 'use client';
 import * as React from 'react';
-import { AccountBalance, CreditCard, DirectionsBus, Home, LocalGroceryStore, Mail, Payments, ReceiptLong, Restaurant, Savings, Settings, ShoppingBag } from '../../material/outlined';
+import { AccountBalance, CreditCard, DirectionsBus, Home, LocalGroceryStore, Mail, Payments, ReceiptLong, Restaurant, Savings, Settings, ShoppingBag } from '../../material/icons';
 import type { IconData } from '../../material/types';
 import { IconTile } from '../../components/IconTile/IconTile';
 import { Badge } from '../../components/Badge/Badge';
@@ -152,13 +152,11 @@ export function Transactions({ transactions = demo, currency = 'USD', account = 
           </section>
           <div role="search" aria-label="Transactions" data-print="hide" className="flex flex-wrap items-end gap-4 pt-6">
             <div className="min-w-0 grow basis-64">
-              <Field label="Search transactions" id="tx-search">
-                <SearchInput ref={search} value={query} onChange={(e) => setQuery(e.target.value)} />
-              </Field>
+              <div className="w-full">
+                <SearchInput id="tx-search" aria-label="Search transactions" placeholder="Search transactions" ref={search} value={query} onChange={(e) => setQuery(e.target.value)} />
+              </div>
             </div>
-            <Field label="Category" id="tx-category">
-              <Select value={category} onChange={(e) => setCategory(e.target.value)} options={[{ value: '', label: 'All categories' }, ...categories]} />
-            </Field>
+            <Select id="tx-category" aria-label="Category" className="w-40" value={category} onChange={(e) => setCategory(e.target.value)} options={[{ value: '', label: 'All categories' }, ...categories]} />
             {filtered ? <Button variant="outline" onClick={() => { setQuery(''); setCategory(''); search.current?.focus(); }}>Clear filters</Button> : null}
           </div>
           <p role="status" id="tx-shown" className="m-0 pt-4 text-sm text-fg-secondary">

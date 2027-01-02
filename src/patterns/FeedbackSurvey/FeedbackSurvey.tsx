@@ -1,6 +1,6 @@
 'use client';
 import * as React from 'react';
-import { SentimentDissatisfied, SentimentNeutral, SentimentSatisfied, SentimentVeryDissatisfied, SentimentVerySatisfied } from '../../material/outlined';
+import { SentimentDissatisfied, SentimentNeutral, SentimentSatisfied, SentimentVeryDissatisfied, SentimentVerySatisfied } from '../../material/icons';
 import { Heading } from '../../components/Heading/Heading';
 import { SkipLink } from '../../components/SkipLink/SkipLink';
 import { Button } from '../../components/Button/Button';
@@ -152,7 +152,7 @@ export function FeedbackSurvey({ about = 'your visit', onSend, online }: Feedbac
                     {BETTER.map((b) => <Checkbox key={b.value} value={b.value}>{b.label}</Checkbox>)}
                   </CheckboxGroup>
                 </Field>
-                <Field label="Anything else?" optional>
+                <Field label="Additional comments" optional>
                   <Textarea rows={4} value={answers.comments} onChange={(e) => edit({ comments: e.target.value })} />
                 </Field>
                 <Checkbox checked={answers.contact} onCheckedChange={(on) => { edit({ contact: on }); if (!on) setProblems((p) => ({ ...p, email: undefined })); }}>You can contact me about my feedback</Checkbox>

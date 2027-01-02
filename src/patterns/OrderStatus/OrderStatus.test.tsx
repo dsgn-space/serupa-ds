@@ -51,10 +51,10 @@ describe('Patterns/Order status', () => {
   });
 
   test('free shipping says "Free"; the tax and the payment show when given, and the total counts the tax', async () => {
-    await render(<OrderStatus order={order({ delivery: 0, tax: 3, payment: 'Visa ending in 4242' })} />);
+    await render(<OrderStatus order={order({ delivery: 0, tax: 3, payment: { brand: 'Visa', last4: '4242' } })} />);
     expect([...document.querySelectorAll('dt')].map((d) => d.textContent)).toEqual(['Subtotal', 'Shipping', 'Tax', 'Total']);
     expect([...document.querySelectorAll('dd')].at(-1)?.textContent).toContain('45');
-    expect(document.querySelector('section[aria-labelledby="payment"]')?.textContent).toContain('Visa ending in 4242');
+    expect(document.querySelector('section[aria-labelledby="payment"]')?.textContent).toContain('Visa •••• 4242card ending in 4242');
     expect([...document.querySelectorAll('dd')].map((d) => d.textContent)[1]).toBe('Free');
   });
 

@@ -50,9 +50,9 @@ describe('Patterns/Membership change', () => {
     const onChange = vi.fn<(change: unknown) => unknown>().mockRejectedValueOnce(new Error('offline'));
     await show(<MembershipChange defaultTab="cancel" onChange={onChange} />);
     await expect.element(page.getByText(/^You keep Rp\s5,400,000 over the next 12 months\./)).toBeInTheDocument();
-    await button('Cancel my membership').click();
+    await button('Cancel membership').click();
     await expect.element(page.getByText('Nothing has changed')).toBeInTheDocument();
-    await button('Cancel my membership').click();
+    await button('Cancel membership').click();
     await expect.element(title('Manage membership ends on April 4')).toHaveFocus();
   });
 });

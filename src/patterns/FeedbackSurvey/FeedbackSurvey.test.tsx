@@ -68,7 +68,7 @@ describe('Patterns/Feedback survey', () => {
     await screen.getByRole('radio', { name: 'Help or advice' }).click();
     await screen.getByRole('checkbox', { name: 'Prices' }).click();
     await screen.getByRole('checkbox', { name: 'Wait time' }).click();
-    await screen.getByRole('textbox', { name: /^Anything else/ }).fill(' Friendly staff. ');
+    await screen.getByRole('textbox', { name: /^Additional comments/ }).fill(' Friendly staff. ');
     await screen.getByRole('checkbox', { name: /You can contact me about my feedback/ }).click();
     await screen.getByRole('textbox', { name: /^Email/ }).fill(' ana@example.com ');
     await screen.getByRole('button', { name: 'Send' }).click();
