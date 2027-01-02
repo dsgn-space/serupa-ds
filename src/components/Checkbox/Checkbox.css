@@ -58,6 +58,9 @@
 /* A required box left unticked after people untick it or try to send the form: as Input (:user-invalid). */
 .srp-checkbox__input:user-invalid { --srp-checkbox-bd: var(--checkbox-invalid, var(--danger)); --srp-checkbox-ring: var(--checkbox-invalid, var(--danger)); }
 @media (hover: hover) { .srp-checkbox:hover .srp-checkbox__input:user-invalid { --srp-checkbox-bd: var(--checkbox-invalid, var(--danger)); --srp-checkbox-ring: var(--checkbox-invalid, var(--danger)); } }
+/* icon: as big as the box, centered on the label's first line, in a column of its own beside the text. */
+.srp-checkbox__lead { display: inline-flex; flex-shrink: 0; align-items: center; min-height: var(--srp-checkbox-lh); }
+.srp-checkbox__lead .srp-icon { font-size: var(--srp-checkbox-box); }
 .srp-checkbox__text { display: flex; flex-direction: column; min-width: var(--spacing-0); overflow-wrap: anywhere; }
 .srp-checkbox__description { color: var(--checkbox-description-color, var(--fg-secondary)); }
 /* Read-only: no pointer cursor or hover, since a click won't change it. */
@@ -82,6 +85,14 @@
 }
 .srp-checkbox--card .srp-checkbox__text { flex: auto; }   /* to the card's far edge, so a price, a picture or a check can sit there */
 .srp-checkbox--card .srp-checkbox__label { font-weight: var(--checkbox-card-label-weight, var(--font-medium)); }
+/* A card's description is a text size below its title; small's title is already the smallest. */
+.srp-checkbox--card .srp-checkbox__description { font-size: var(--text-xs); line-height: var(--text-xs--line-height); }
+.srp-checkbox--card.srp-checkbox--size-lg .srp-checkbox__description { font-size: var(--text-sm); line-height: var(--text-sm--line-height); }
+/* labelPlacement="start": the text first and the box at the end of the row or card, as Switch's. The text takes the
+   room between them, and a stacked group stretches its rows, so the boxes line up at the edge. The markup keeps its order. */
+.srp-checkbox--label-start .srp-checkbox__control { order: 1; }   /* stylelint-disable-line serupa/no-raw-value -- a place in the row, not a size */
+.srp-checkbox--label-start .srp-checkbox__text { flex: auto; }
+.srp-checkbox-group--label-start.srp-checkbox-group--vertical { align-items: stretch; }
 @media (hover: hover) { .srp-checkbox--card:hover:not([data-readonly], :has(.srp-checkbox__input:disabled), :has(.srp-checkbox__input:checked)) { border-color: var(--checkbox-card-border-hover, var(--border-strong)); } }
 .srp-checkbox--card:has(.srp-checkbox__input:checked) { --srp-checkbox-card-on: var(--checkbox-card-border-checked, var(--fg-accent)); border-color: var(--srp-checkbox-card-on); background: var(--checkbox-card-bg-checked, var(--accent-subtle)); }
 /* Under the pointer a checked card's tint is laid once more, and while held twice more. */

@@ -11,6 +11,8 @@ import { markKeyFocus } from '../../internal/keyFocus';
 import { listenForInput } from '../../internal/lastInput';
 import { delegateFocus, useAutoFocus } from '../../internal/focus';
 import { isRtl } from '../../internal/position';
+import type { IconSource } from '../Icon/Icon';
+import { asIcon } from '../Icon/asIcon';
 
 /** V is the radios' value type: string (or number) as you use them, inferred from value or onValueChange. */
 export interface RadioGroupProps<V extends string | number = string | number> extends Omit<React.HTMLAttributes<HTMLDivElement>, 'onChange' | 'defaultValue'> {
@@ -30,6 +32,9 @@ export interface RadioGroupProps<V extends string | number = string | number> ex
    *  other choices with a description) or 'tile' (a small centered card with no circle, for short answers such as a
    *  size, an amount or a face), unless a Radio sets its own. Default: 'plain'. */
   variant?: 'plain' | 'card' | 'tile' | undefined;
+  /** 'end' (each label after its circle, default) or 'start' (the circle at the end of the row or card, every one in
+   *  a line at the edge), unless a Radio sets its own. */
+  labelPlacement?: 'start' | 'end' | undefined;
   /** A danger border on every unchecked radio, and aria-invalid on the group. Field sets it from its error. */
   invalid?: boolean | undefined;
   /** Disables every radio. */
@@ -54,6 +59,11 @@ export interface RadioProps extends Omit<React.InputHTMLAttributes<HTMLInputElem
    *  primary border and tint once checked. 'tile' is a small centered card with no circle. In a RadioGroup, the
    *  group's variant by default. */
   variant?: 'plain' | 'card' | 'tile' | undefined;
+  /** 'end' (the label after the circle, default) or 'start' (the circle at the end of the row or card). In a RadioGroup, the group's by default. */
+  labelPlacement?: 'start' | 'end' | undefined;
+  /** An icon before the label, in a column of its own, so the label and description share one edge: an Icon's icon,
+   *  or any element, such as a logo. Decoration only: the label says it too. */
+  icon?: IconSource | undefined;
 }
 
 interface RadioContextValue {
@@ -61,6 +71,7 @@ interface RadioContextValue {
   value: string | number | null | undefined;
   size: unknown;
   variant: unknown;
+  labelPlacement: unknown;
   invalid: boolean;
   disabled: boolean;
   required: boolean;
@@ -68,13 +79,14 @@ interface RadioContextValue {
   select(value: unknown, event: React.ChangeEvent<HTMLInputElement>): void;
 }
 const VARIANTS = ['plain', 'card', 'tile'] as const;
+const PLACEMENTS = ['end', 'start'] as const;
 const RadioContext = /* @__PURE__ */ React.createContext<RadioContextValue | null>(null);
 
 /* RadioGroup: one choice from a set of Radios. It names them (name, or a generated one), holds the value
    (value with onValueChange, or defaultValue), and passes size, invalid, disabled and required down. onValueChange
    gets (value, { event }); the old onChange alias is gone (use onValueChange). orientation "vertical" (default) or "horizontal". Renders <div role="radiogroup">: label it
    with Field group (a fieldset and legend), aria-label or aria-labelledby. */
-const GROUP_OWN = { name: 1, value: 1, defaultValue: 1, onValueChange: 1, orientation: 1, size: 1, variant: 1, invalid: 1, disabled: 1, required: 1, readOnly: 1, children: 1, className: 1, autoFocus: 1 } as const;
+const GROUP_OWN = { name: 1, value: 1, defaultValue: 1, onValueChange: 1, orientation: 1, size: 1, variant: 1, labelPlacement: 1, invalid: 1, disabled: 1, required: 1, readOnly: 1, children: 1, className: 1, autoFocus: 1 } as const;
 
 function RadioGroupRender({ ref, ...props }: RadioGroupProps & React.RefAttributes<HTMLDivElement>) {
   const nameRef = useNameCheck('RadioGroup', NAME_HOW.group);   // warns when it has no accessible name
@@ -89,7 +101,7 @@ function RadioGroupRender({ ref, ...props }: RadioGroupProps & React.RefAttribut
   const [, rerender] = React.useState(0);
   useFormReset(root, function () { if (!controlled) setPicked(props.defaultValue); rerender(function (n) { return n + 1; }); });
   const around = useControlSize(props.size);   // its own size, else a SerupaProvider's around it
-  const ctx: RadioContextValue = { name: props.name || autoName, value: cur, size: around, variant: props.variant, invalid: invalid, disabled: !!props.disabled, required: !!props.required, readOnly: !!props.readOnly,
+  const ctx: RadioContextValue = { name: props.name || autoName, value: cur, size: around, variant: props.variant, labelPlacement: props.labelPlacement, invalid: invalid, disabled: !!props.disabled, required: !!props.required, readOnly: !!props.readOnly,
     select: function (v, e) { if (!controlled) setPicked(v as string | number); if (onValueChange) onValueChange(v as string | number, { event: e }); } };
   // The arrows wrap from the last radio to the first and back, as the radio group pattern asks: Chromium and Firefox
   // do that themselves, but WebKit stops at the ends. A radio hidden by CSS isn't one of the ends: wrapping to it checked
@@ -120,7 +132,7 @@ function RadioGroupRender({ ref, ...props }: RadioGroupProps & React.RefAttribut
   });
   return (
     <div {...rest} ref={groupRef} role="radiogroup" aria-invalid={invalid || undefined} aria-required={props.required || rest['aria-required'] || undefined} aria-disabled={props.disabled || undefined} aria-readonly={(props.readOnly && !props.disabled) || undefined}
-      className={cn('srp-radio-group', 'srp-radio-group--' + orientation, (props.variant === 'card' || props.variant === 'tile') && 'srp-radio-group--card', props.variant === 'tile' && 'srp-radio-group--tile', invalid && 'srp-radio-group--invalid', props.className)} data-component="radio-group" data-orientation={orientation}>
+      className={cn('srp-radio-group', 'srp-radio-group--' + orientation, (props.variant === 'card' || props.variant === 'tile') && 'srp-radio-group--card', props.variant === 'tile' && 'srp-radio-group--tile', props.variant !== 'tile' && props.labelPlacement === 'start' && 'srp-radio-group--label-start', invalid && 'srp-radio-group--invalid', props.className)} data-component="radio-group" data-orientation={orientation}>
       <RadioContext.Provider value={ctx}>{props.children}</RadioContext.Provider>
     </div>
   );
@@ -133,7 +145,7 @@ export const RadioGroup = /* @__PURE__ */ named('RadioGroup', RadioGroupRender) 
    size, invalid, disabled and required; on its own, pass name and checked yourself. size "sm", "md" (default) or
    "lg"; children (the label); description; invalid. className and style go to the <label>, every other prop
    (value, checked, onChange, disabled, aria-*…) and ref to the <input type="radio">. */
-const OWN = { size: 1, variant: 1, invalid: 1, description: 1, children: 1, className: 1, style: 1, type: 1 } as const;
+const OWN = { size: 1, icon: 1, variant: 1, labelPlacement: 1, invalid: 1, description: 1, children: 1, className: 1, style: 1, type: 1 } as const;
 
 function RadioRender({ ref, ...props }: RadioProps & React.RefAttributes<HTMLInputElement>) {
   const nameRef = useNameCheck('Radio', NAME_HOW.label, ref);   // warns when it has no accessible name
@@ -143,6 +155,7 @@ function RadioRender({ ref, ...props }: RadioProps & React.RefAttributes<HTMLInp
   const outer = useControlSize<'sm' | 'md' | 'lg'>(undefined);   // a SerupaProvider's size, for one outside a group
   const size = oneOf(SIZES, props.size, oneOf(SIZES, ctx ? ctx.size : outer, 'md'));
   const variant = oneOf(VARIANTS, props.variant, oneOf(VARIANTS, ctx && ctx.variant, 'plain')), card = variant !== 'plain';
+  const labelFirst = variant !== 'tile' && oneOf(PLACEMENTS, props.labelPlacement, oneOf(PLACEMENTS, ctx && ctx.labelPlacement, 'end')) === 'start';
   const invalid = isInvalid(props.invalid, rest['aria-invalid']);
   if (invalid) rest['aria-invalid'] = true;   // a group's invalid is on the group
   if (ctx) {
@@ -173,11 +186,12 @@ function RadioRender({ ref, ...props }: RadioProps & React.RefAttributes<HTMLInp
   if (hasDesc) rest['aria-describedby'] = cn(rest['aria-describedby'], descId);
   if (hasDesc && hasLabel && rest['aria-label'] == null && rest['aria-labelledby'] == null) rest['aria-labelledby'] = labelId;   // the description stays out of the name
   return (
-    <label className={cn('srp-radio', 'srp-radio--size-' + size, card && 'srp-radio--card', variant === 'tile' && 'srp-radio--tile', (invalid || (ctx && ctx.invalid)) && 'srp-radio--invalid', rest.disabled && 'srp-radio--disabled', readOnly && 'srp-radio--readonly', !hasLabel && !hasDesc && 'srp-radio--bare', props.className)} data-invalid={(invalid || (ctx && ctx.invalid)) ? '' : undefined} data-readonly={readOnly ? '' : undefined} style={props.style} data-component="radio" data-size={size as string}>
+    <label className={cn('srp-radio', 'srp-radio--size-' + size, card && 'srp-radio--card', variant === 'tile' && 'srp-radio--tile', labelFirst && 'srp-radio--label-start', (invalid || (ctx && ctx.invalid)) && 'srp-radio--invalid', rest.disabled && 'srp-radio--disabled', readOnly && 'srp-radio--readonly', !hasLabel && !hasDesc && 'srp-radio--bare', props.className)} data-invalid={(invalid || (ctx && ctx.invalid)) ? '' : undefined} data-readonly={readOnly ? '' : undefined} style={props.style} data-component="radio" data-size={size as string}>
       <span className="srp-radio__control" key="control">
         <input {...rest} ref={nameRef} type="radio" className="srp-radio__input" key="input" />
         <span className="srp-radio__dot" aria-hidden key="dot" />
       </span>
+      {props.icon != null && (hasLabel || hasDesc) ? <span className="srp-radio__lead" aria-hidden key="lead">{asIcon(props.icon)}</span> : null}
       {hasLabel || hasDesc ? <span className="srp-radio__text" key="text">
         {hasLabel ? <span className="srp-radio__label" id={labelId} key="label">{props.children}</span> : null}
         {hasDesc ? <span className="srp-radio__description" id={descId} key="desc">{props.description}</span> : null}

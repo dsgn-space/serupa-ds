@@ -277,6 +277,42 @@ describe('Radio', () => {
     ]).filter((x) => !x.startsWith('yellow-light checked fill'))).toEqual([]);   // the token plan keeps Yellow Light's yellow 500 fill (1.9:1)
   });
 
+  test('labelPlacement="start": the radio at the end of each card, all in a line, right to left too; one can set its own, and a press on the text still picks it', async () => {
+    const screen = await render(<div style={{ width: 320 }}><RadioGroup aria-label="Plan" variant="card" labelPlacement="start" defaultValue="a">
+      <Radio value="a" description="Up to three projects">Free</Radio>
+      <Radio value="b">Pro, with unlimited projects</Radio>
+      <Radio value="c" labelPlacement="end">Team</Radio>
+    </RadioGroup></div>);
+    const side = (name: RegExp) => { const i = screen.getByRole('radio', { name }).element(), at = i.getBoundingClientRect(), row = i.closest('label')!.getBoundingClientRect(); return [at.left - row.left, row.right - at.right].map(Math.round); };
+    expect([side(/Free/)[1], side(/Pro/)[1], side(/Team/)[0]]).toEqual([17, 17, 17]);   // the card's 16px padding and 1px edge
+    document.documentElement.dir = 'rtl';
+    try { expect([side(/Free/)[0], side(/Pro/)[0], side(/Team/)[1]]).toEqual([17, 17, 17]); } finally { document.documentElement.removeAttribute('dir'); }
+    await userEvent.click(screen.getByText('Pro, with unlimited projects'));
+    await expect.element(screen.getByRole('radio', { name: /Pro/ })).toBeChecked();
+  });
+
+  test('icon: in a column of its own, so the label and description share one edge, on either side of the radio; it stays out of the name', async () => {
+    const screen = await render(<div style={{ width: 320 }}><RadioGroup aria-label="Type" variant="card">
+      <Radio value="a" icon={<svg width="16" height="16" />} description="One person runs it">Sole trader</Radio>
+      <Radio value="b" labelPlacement="start" icon={<svg width="16" height="16" />} description="Two or more people">Partnership</Radio>
+    </RadioGroup></div>);
+    const left = (text: string) => screen.getByText(text).element().getBoundingClientRect().left;
+    const icons = [...document.querySelectorAll('label > span > svg')].map((e) => e.getBoundingClientRect());
+    expect(left('Sole trader')).toBe(left('One person runs it'));
+    expect(left('Partnership')).toBe(left('Two or more people'));
+    expect(left('Sole trader')).toBeGreaterThan(icons[0]!.right);
+    expect(left('Partnership')).toBeGreaterThan(icons[1]!.right);
+    const at = screen.getByRole('radio', { name: 'Partnership', exact: true }).element().getBoundingClientRect();
+    expect(at.left).toBeGreaterThan(left('Partnership'));
+  });
+
+  test('variant card: the description is a text size smaller than the title; plain keeps one size', async () => {
+    const screen = await render(<>{(['sm', 'md', 'lg'] as const).map((size) => <RadioGroup key={size} aria-label={size} variant="card" size={size}><Radio value="a" description={'Note ' + size}>{'Title ' + size}</Radio></RadioGroup>)}
+      <RadioGroup aria-label="Plain"><Radio value="a" description="Note plain">Title plain</Radio></RadioGroup></>);
+    const sizes = (k: string) => ['Title ', 'Note '].map((t) => css(screen.getByText(t + k).element()).fontSize);
+    expect(['sm', 'md', 'lg', 'plain'].map(sizes)).toEqual([['12px', '12px'], ['14px', '12px'], ['16px', '14px'], ['14px', '14px']]);
+  });
+
   test('variant card: a checked card under the pointer keeps its primary border, not the gray hover edge', async () => {
     await render(<RadioGroup aria-label="Add-ons" variant="card" defaultValue={'a'}>
       <Radio value="a" description="Rp 15.000">Gift wrap</Radio>

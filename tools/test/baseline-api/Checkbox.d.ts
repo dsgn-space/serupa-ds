@@ -9,6 +9,8 @@ interface CheckboxProps extends Omit<React.InputHTMLAttributes<HTMLInputElement>
     indeterminate?: boolean | undefined;
     invalid?: boolean | undefined;
     variant?: "card" | "plain" | undefined;
+    labelPlacement?: "end" | "start" | undefined;
+    icon?: IconSource | undefined;
     readOnly?: boolean | undefined;
     selectAll?: boolean | undefined;
     onCheckedChange?: ((checked: boolean, details: {
@@ -25,6 +27,7 @@ interface CheckboxGroupProps<V extends number | string = number | string> extend
     orientation?: "horizontal" | "vertical" | undefined;
     size?: "lg" | "md" | "sm" | undefined;
     variant?: "card" | "plain" | undefined;
+    labelPlacement?: "end" | "start" | undefined;
     invalid?: boolean | undefined;
     disabled?: boolean | undefined;
     required?: boolean | undefined;

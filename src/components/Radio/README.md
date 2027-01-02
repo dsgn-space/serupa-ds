@@ -58,6 +58,16 @@ Drawn from the `Playground` story.
 </Field>
 ```
 
+- Pass an option's icon as `icon`, not inside the label: it gets its own column, and the description starts under the label rather than under the icon.
+- `labelPlacement="start"` puts the circle at the end of each card, so the titles line up at the card's edge. Use it when the text leads, such as plans with a price, and keep one side for the whole group.
+
+```tsx
+<RadioGroup variant="card" labelPlacement="start" defaultValue="pro">
+  <Radio value="free" description="Up to 3 projects">Free</Radio>
+  <Radio value="pro" description="Unlimited projects">Pro</Radio>
+</RadioGroup>
+```
+
 ### States
 
 | State | Look |
@@ -70,7 +80,7 @@ Drawn from the `Playground` story.
 | Invalid | `danger` border while unchecked, and a `danger` focus ring |
 | Read-only | Looks as it is, with a default cursor and no hover or press change |
 | Disabled | Neutral colors at full opacity: a `border` circle with a `fg-tertiary` dot when chosen, and a `fg-tertiary` label; `not-allowed` cursor; also inside a disabled fieldset (`Field group disabled`) |
-| Card | A `bg-raised` card with a 1px `border` edge and 16px padding, the label in `font-medium`; `border-strong` under the pointer; checked, an `accent-subtle` fill and a `fg-accent` border; disabled, a `border-subtle` border, with a `fill-secondary` fill when checked (the dot shows it too); the focus ring goes around the whole card; invalid, a `danger` border while unchecked; in forced colors, a checked card's border is Highlight |
+| Card | A `bg-raised` card with a 1px `border` edge and 16px padding, the label in `font-medium` and the description a text size smaller (`text-xs`, or `text-sm` in `lg`); `border-strong` under the pointer; checked, an `accent-subtle` fill and a `fg-accent` border; disabled, a `border-subtle` border, with a `fill-secondary` fill when checked (the dot shows it too); the focus ring goes around the whole card; invalid, a `danger` border while unchecked; in forced colors, a checked card's border is Highlight |
 | Tile | A card with its contents centered, 10px above and below and 16px at the sides, and no circle; checked, the edge is 2px as well as `fg-accent`, so the choice isn't color alone |
 
 ### Do and don't
@@ -112,6 +122,7 @@ Drawn from the `Playground` story.
 | `orientation` | `'vertical'` \| `'horizontal'` | `'vertical'` | A stack 8px apart, or a wrapping row 16px apart |
 | `size` | `'sm'` \| `'md'` \| `'lg'` | a `SerupaProvider`'s, or `'md'` | Every radio's size, unless one sets its own |
 | `variant` | `'plain'` \| `'card'` \| `'tile'` | `'plain'` | Every radio's look, unless one sets its own. Cards fill the column, or share a wrapping row (each at least 192px) with `orientation="horizontal"`, 12px apart |
+| `labelPlacement` | `'end'` \| `'start'` | `'end'` | Every label after its circle, or before it, which puts the circle at the end of the row or card. Unless one sets its own |
 | `invalid` | boolean | `false` | `aria-invalid` on the group, and a danger border on each unchecked radio. Field sets it from its error |
 | `disabled` | boolean | `false` | Disables every radio (and sets `aria-disabled` on the group) |
 | `required` | boolean | `false` | `aria-required` on the group, `required` on each radio |
@@ -131,6 +142,8 @@ Other props (`aria-label`, `aria-labelledby`, `className`…) and `ref` go to th
 | `size` | `'sm'` \| `'md'` \| `'lg'` | the group's, a `SerupaProvider`'s, or `'md'` | A 14px circle with `text-xs`, 16px with `text-sm`, 20px with `text-base` |
 | `invalid` | boolean | `false` | A danger border and `aria-invalid`. In a group, set `invalid` on the RadioGroup instead |
 | `variant` | `'plain'` \| `'card'` \| `'tile'` | the group's, or `'plain'` | `'card'`: the radio, label and description in a bordered card pressed as a whole |
+| `labelPlacement` | `'end'` \| `'start'` | the group's, or `'end'` | The label after the circle, or before it, which puts the circle at the end of the row or card |
+| `icon` | icon \| node | | An icon, or a logo, before the label in a column of its own, so the label and description share one edge. Hidden from screen readers |
 
 Other props (`id`, `disabled`, `aria-*`, `onChange`…) and `ref` go to the `<input type="radio">`. `className` and `style` go to the `<label>`, which has `data-component="radio"` and `data-size`. In a group, the group sets `name` and `checked` (a radio's own are ignored). Outside one, a Radio is a plain radio: pass `name` and `checked` or `defaultChecked` yourself.
 

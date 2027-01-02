@@ -19,6 +19,26 @@
     - text: Engineering
   - text: Choose at least one.
 
+# CardsLabelFirst
+- group "Add-ons":
+  - text: Add-ons
+  - group:
+    - checkbox "Gift wrap" [checked]
+    - text: Gift wrap Rp 15.000
+    - checkbox "Greeting card"
+    - text: Greeting card A printed note, free
+    - checkbox "Insurance" [disabled]
+    - text: Insurance Not for this shipping method
+
+# CardsWithIcon
+- group "Notify me by":
+  - text: Notify me by
+  - group:
+    - checkbox "Email" [checked]
+    - text: Email A summary every morning
+    - checkbox "Phone"
+    - text: Phone Only when something needs you
+
 # DoCardsWithDetails
 - group "Add-ons":
   - checkbox "Gift wrap" [checked]

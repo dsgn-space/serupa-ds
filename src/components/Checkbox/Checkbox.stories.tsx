@@ -2,6 +2,7 @@ import * as React from 'react';
 import type { Meta, StoryObj } from '@storybook/react-vite';
 import { Checkbox, CheckboxGroup } from './Checkbox';
 import { Field } from '../Field/Field';
+import { Call, Mail } from '../../material/icons';
 
 const meta = {
   title: 'Components/Forms/Checkbox',
@@ -107,7 +108,25 @@ export const Tiles: Story = {
     </CheckboxGroup>
   ),
 };
-
+/** The box at the end of each card, with the titles lined up at the edge. */
+export const CardsLabelFirst: Story = {
+  render: () => <div className="max-w-sm"><Field group label="Add-ons">
+    <CheckboxGroup name="addons" variant="card" labelPlacement="start" defaultValue={['wrap']}>
+      <Checkbox value="wrap" description="Rp 15.000">Gift wrap</Checkbox>
+      <Checkbox value="card" description="A printed note, free">Greeting card</Checkbox>
+      <Checkbox value="insure" description="Not for this shipping method" disabled>Insurance</Checkbox>
+    </CheckboxGroup>
+  </Field></div>,
+};
+/** An icon in its own column: the title and description share one edge. */
+export const CardsWithIcon: Story = {
+  render: () => <div className="max-w-sm"><Field group label="Notify me by">
+    <CheckboxGroup name="channels" variant="card" defaultValue={['mail']}>
+      <Checkbox value="mail" icon={Mail} description="A summary every morning">Email</Checkbox>
+      <Checkbox value="phone" icon={Call} description="Only when something needs you">Phone</Checkbox>
+    </CheckboxGroup>
+  </Field></div>,
+};
 /** The error turns every card's edge red, since any of them would fix it. */
 export const CardsInvalid: Story = {
   render: () => <Field group label="Interests" error="Choose at least one.">
