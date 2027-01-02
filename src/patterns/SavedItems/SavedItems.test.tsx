@@ -70,7 +70,7 @@ describe('Patterns/Saved items', () => {
     expect(names()).toEqual(['Linen shirt']);
     await screen.getByRole('button', { name: 'Move to bag: Linen shirt' }).click();
     await expect.poll(() => document.body.textContent).toContain('Moved Linen shirt to your bag');
-    await expect.poll(() => active().textContent).toBe('Your list');
+    await expect.poll(() => active().textContent).toBe('Saved items');
     expect(document.body.textContent).toContain('Nothing saved yet');
     expect(onMoveToCart).toHaveBeenLastCalledWith('a');
   });

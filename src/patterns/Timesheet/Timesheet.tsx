@@ -5,7 +5,7 @@ import { Button } from '../../components/Button/Button';
 import { Field } from '../../components/Field/Field';
 import { Link } from '../../components/Link/Link';
 import { NumberInput } from '../../components/NumberInput/NumberInput';
-import { Select } from '../../components/Select/Select';
+import { Menu, MenuItem } from '../../components/Menu/Menu';
 import { Table, TableHead, TableBody, TableFoot, TableRow, TableHeaderCell, TableCell } from '../../components/Table/Table';
 import { Textarea } from '../../components/Textarea/Textarea';
 import { ErrorSummary, type ErrorSummaryItem } from '../../components/ErrorSummary/ErrorSummary';
@@ -113,7 +113,6 @@ export function Timesheet({ weekStart = '2026-02-09', projects = demoProjects, d
   const [wasLoading, setWasLoading] = React.useState(loading);
   if (wasLoading !== loading) { setWasLoading(loading); if (!loading) setHours(defaultHours); }
   const [note, setNote] = React.useState('');
-  const [adding, setAdding] = React.useState('');
   const [problems, setProblems] = React.useState<Record<string, string>>({});
   const [tries, setTries] = React.useState(0);
   const [busy, setBusy] = React.useState(false);
@@ -140,11 +139,8 @@ export function Timesheet({ weekStart = '2026-02-09', projects = demoProjects, d
 
   const change = (next: Week) => { setHours(next); setFailed(false); };
   const set = (id: string, i: number, v: number | null) => change({ ...hours, [id]: hours[id]!.map((h, j) => (j === i ? v : h)) });
-  const add = () => {
-    if (!adding) return;
-    change({ ...hours, [adding]: blankDays() });
-    const id = adding;
-    setAdding('');
+  const add = (id: string) => {
+    change({ ...hours, [id]: blankDays() });
     requestAnimationFrame(() => document.getElementById(`ts-${id}-0`)?.focus());
   };
   const remove = (id: string) => {
@@ -174,6 +170,7 @@ export function Timesheet({ weekStart = '2026-02-09', projects = demoProjects, d
     void Promise.resolve().then(() => onSend?.(week, note.trim())).then(() => setSent(week), () => setFailed(true)).finally(() => { inFlight.current = false; setBusy(false); });
   };
   React.useEffect(() => { if (sent) answer.current?.focus(); }, [sent]);
+  const weekHref = (by: number) => { const d = new Date(`${weekStart}T00:00Z`); d.setUTCDate(d.getUTCDate() + by); return `#timesheets/${d.toISOString().slice(0, 10)}`; };
   // The week as one range, its shared month and year said once: "February 9 – 15, 2026", "9.–15. Februar 2026".
   const last = dates[6]!, lastDay = `${last.getFullYear()}-${String(last.getMonth() + 1).padStart(2, '0')}-${String(last.getDate()).padStart(2, '0')}`;
   // The server's ICU puts thin spaces around the dash where Chromium's puts plain ones, and this text has no
@@ -185,7 +182,11 @@ export function Timesheet({ weekStart = '2026-02-09', projects = demoProjects, d
         <Stack gap={0}>
           <OfflineBanner online={online} placement="inline" className="mb-6">Your hours stay here. Sending the timesheet needs a connection.</OfflineBanner>
           <PageHeader breadcrumb={[{ label: 'Timesheets', href: '#timesheets' }, { label: range }]} title={`Week of ${range}`}
-            description={`${hoursWords(expected)} a week are expected. A day holds at most 24.`} />
+            description={`${hoursWords(expected)} a week are expected. A day holds at most 24.`}
+            secondary={[
+              { label: 'Previous week', icon: 'chevron_left', href: weekHref(-7) },
+              { label: 'Next week', icon: 'chevron_right', href: weekHref(7) },
+            ]} />
           {loadFailed ? <div className="pt-6"><EmptyLoadFailed title="Couldn’t load your timesheet" onRetry={onRetry} headingLevel={2} /></div>
             : loading ? <Card className="mt-6"><Skeleton shape="text" lines={6} label="Loading your timesheet" /></Card> : (<>
           {sent ? (
@@ -203,14 +204,6 @@ export function Timesheet({ weekStart = '2026-02-09', projects = demoProjects, d
                     {hoursWords(totals.week)} this week{totals.week < expected ? `, ${hoursWords(roundHours(expected - totals.week))} under the ${num(expected)} expected.` : '.'}
                   </p>
                 <Progress aria-labelledby="ts-total" value={Math.min(totals.week, expected)} max={expected} tone={totals.week >= expected ? 'success' : 'primary'} />
-              </div>
-              <div className="flex flex-wrap items-end gap-3">
-                <Field label="Add a project" className="min-w-56">
-                  <Select id="ts-add" placeholder={left.length ? 'Choose one' : 'All added'} disabled={!left.length}
-                    options={left.map((p) => ({ value: p.id, label: p.name }))} value={adding} onChange={(e) => setAdding(e.target.value)} />
-                </Field>
-                <Button variant="secondary" startIcon="add" onClick={add} disabled={!adding} disabledReason="Choose a project first">Add</Button>
-                <Button variant="ghost" onClick={copy}>Copy last week</Button>
               </div>
               <Table caption={`Hours by project and day, ${range}, with the totals`} hideCaption size="sm" pinStart>
                 <TableHead><TableRow>
@@ -242,12 +235,18 @@ export function Timesheet({ weekStart = '2026-02-09', projects = demoProjects, d
                 <TableFoot>
                   <TableRow>
                     <TableHeaderCell scope="row">Total</TableHeaderCell>
-                    {totals.days.map((h, i) => <TableCell key={i} align="end" className="font-semibold">{num(h)}</TableCell>)}
+                    {totals.days.map((h, i) => <TableCell key={i} align="end" className={h ? 'font-semibold' : 'text-fg-secondary'}>{num(h)}</TableCell>)}
                     <TableCell align="end" className="font-semibold">{num(totals.week)}</TableCell>
                     <TableCell />
                   </TableRow>
                 </TableFoot>
               </Table>
+              <div className="-mt-1 flex flex-wrap gap-2">
+                <Menu trigger={<Button id="ts-add" variant="ghost" startIcon="add" disabled={!left.length} disabledReason={projects.length ? 'Every project is in the week' : 'There are no projects to add'}>Add project</Button>}>
+                  {left.map((p) => <MenuItem key={p.id} onSelect={() => add(p.id)}>{p.name}</MenuItem>)}
+                </Menu>
+                <Button variant="ghost" startIcon="content_copy" onClick={copy}>Copy last week</Button>
+              </div>
               <Field label="Note for your approver" id="ts-note" hint="Anything they should know, like time off or overtime." optional>
                 <Textarea rows={3} value={note} onChange={(e) => { setNote(e.target.value); setFailed(false); }} />
               </Field>

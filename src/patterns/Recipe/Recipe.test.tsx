@@ -48,7 +48,7 @@ describe('Patterns/Recipe', () => {
     await expect.poll(() => norm(document.body.textContent)).toContain('Amounts now for 6 people.');
   });
 
-  test('ticking an ingredient or a step is named by its text, and a ticked step says done', async () => {
+  test('ticking an ingredient or a step is named by its text, and the count says how many are done', async () => {
     const screen = await render(<Recipe />);
     const lentils = screen.getByRole('checkbox', { name: /red lentils, rinsed/ });
     await lentils.click();
@@ -58,11 +58,11 @@ describe('Patterns/Recipe', () => {
     const step = screen.getByRole('checkbox', { name: /^Add the garlic and cumin/ });
     await step.click();
     expect(norm(document.body.textContent)).toContain('1 of 4 steps done.');
-    expect(norm(document.querySelectorAll('ol h3')[1]!.textContent)).toBe('Step 2, done');
+    expect(getComputedStyle(document.querySelectorAll('ol label[for^="recipe-step"]')[1]!).textDecorationLine).toBe('line-through');
     for (const n of [0, 2, 3]) await userEvent.click(document.querySelectorAll<HTMLInputElement>('ol input[type="checkbox"]')[n]!);
     expect(document.body.textContent).toContain('Every step done. Enjoy!');
     await step.click();
-    expect(norm(document.querySelectorAll('ol h3')[1]!.textContent)).toBe('Step 2');
+    expect(norm(document.body.textContent)).toContain('3 of 4 steps done.');
   });
 
   test('amounts for the recipe’s own number of people are shown as written', () => {

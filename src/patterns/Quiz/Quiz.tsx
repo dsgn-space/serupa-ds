@@ -111,7 +111,7 @@ export function Quiz({ title = 'Accessible forms: a quick check', questions = de
     moved.current = true;
     setChecked(true);
   };
-  // The second click of a double press lands here too: on Check answer it doesn't skip what was just said, and on this
+  // The second click of a double press lands here too: on Check answer it doesn't skip what was just said or take its focus, and on this
   // button it leaves the question once.
   const left = React.useRef(-1);
   const next = (e: React.MouseEvent) => {
@@ -140,7 +140,8 @@ export function Quiz({ title = 'Accessible forms: a quick check', questions = de
     <div className="flex min-h-screen flex-col bg-bg text-fg">
       <SkipLink />
       <AppHeader product="Acme Learning" size="prose"><Link href="#course">Back to the course</Link></AppHeader>
-      <Container as="main" size="prose" className="flex flex-col gap-8 py-8 outline-none" id="main" aria-busy={loading && !loadFailed ? true : undefined}>
+      <main id="main" className="flex grow flex-col pt-8 outline-none" aria-busy={loading && !loadFailed ? true : undefined}>
+      <Container size="prose" className="flex flex-col gap-8">
         <OfflineBanner online={online} placement="inline">Your answers stay here. Your score needs a connection to save.</OfflineBanner>
         <div className="flex flex-col gap-3">
           <div className="flex flex-wrap items-baseline justify-between gap-x-4 gap-y-1">
@@ -156,10 +157,12 @@ export function Quiz({ title = 'Accessible forms: a quick check', questions = de
             </div>
           )}
         </div>
-        {loadFailed ? <EmptyLoadFailed title="Couldn’t load the quiz" onRetry={onRetry} headingLevel={2} />
-          : loading ? <Skeleton shape="text" lines={6} label="Loading the quiz" />
+      </Container>
+        {loadFailed ? <Container size="prose" className="py-8"><EmptyLoadFailed title="Couldn’t load the quiz" onRetry={onRetry} headingLevel={2} /></Container>
+          : loading ? <Container size="prose" className="py-8"><Skeleton shape="text" lines={6} label="Loading the quiz" /></Container>
           : q ? (
-            <form key={q.id} onSubmit={check} noValidate aria-label="Quiz" className="flex flex-col gap-6">
+            <form key={q.id} onSubmit={check} noValidate aria-label="Quiz" className="flex grow flex-col">
+              <Container size="prose" className="flex grow flex-col gap-6 py-10">
               <div className="flex flex-col gap-2">
                 <Heading level={2} size="2xl" id="quiz-question" ref={heading} tabIndex={-1} className="text-balance outline-none">{q.question}{q.answer.length > 1 ? <span className="sr-only"> Choose all that apply.</span> : null}</Heading>
                 <p className="m-0 text-fg-secondary" aria-hidden={q.answer.length > 1 ? true : undefined}>{q.answer.length > 1 ? 'Choose all that apply.' : 'Choose one.'}</p>
@@ -176,23 +179,26 @@ export function Quiz({ title = 'Accessible forms: a quick check', questions = de
                 )}
                 {missing ? <p id="quiz-error" role="alert" className="m-0 flex items-center gap-2 text-sm font-medium text-danger"><Icon name="error" size="sm" />Choose an answer.</p> : null}
               </div>
-              {checked ? (
-                <div className={`flex flex-col gap-4 rounded-lg p-5 ${isRight(q) ? 'bg-success-subtle' : 'bg-danger-subtle'}`}>
-                  <div className="flex flex-col gap-1">
-                    <h3 ref={verdict} tabIndex={-1} className="m-0 text-lg font-semibold outline-none">{isRight(q) ? 'Right' : 'Not quite'}</h3>
-                    <p className="m-0">{isRight(q) ? '' : `The answer: ${answer(q)}. `}{q.why}</p>
-                  </div>
-                  <Button key="next" size="lg" className="self-start" onClick={next}>{at + 1 < questions.length ? 'Next question' : 'See your score'}</Button>
-                </div>
-              ) : (
-                <div className="flex flex-wrap items-center gap-4">
-                  <Button key="check" type="submit" size="lg">Check answer</Button>
-                  <p className="m-0 text-sm text-fg-secondary">No time limit. Get {n(pass)} right to pass.</p>
-                </div>
-              )}
+              </Container>
+              {/* One bar across the page's foot: the action stays in the same place from question to question, and what
+                  happened shows there too. Not sticky, so it never covers an answer that has focus (2.4.11). */}
+              <div className={`border-t ${checked ? (isRight(q) ? 'border-success bg-success-subtle' : 'border-danger bg-danger-subtle') : 'border-separator'}`}>
+                <Container size="prose" className="flex flex-col gap-4 py-5 sm:flex-row sm:items-center sm:justify-between sm:gap-8">
+                  {checked ? (<>
+                    <div className="flex min-w-0 flex-col gap-1">
+                      <h3 ref={verdict} tabIndex={-1} className="m-0 text-lg font-semibold outline-none">{isRight(q) ? 'Right' : 'Not quite'}</h3>
+                      <p className="m-0">{isRight(q) ? '' : `The answer: ${answer(q)}. `}{q.why}</p>
+                    </div>
+                    <Button key="next" size="lg" className="shrink-0" onMouseDown={(e) => { if (e.detail > 1) e.preventDefault(); }} onClick={next}>{at + 1 < questions.length ? 'Next question' : 'See your score'}</Button>
+                  </>) : (<>
+                    <p className="m-0 text-sm text-fg-secondary">No time limit. Get {n(pass)} right to pass.</p>
+                    <Button key="check" type="submit" size="lg" className="shrink-0">Check answer</Button>
+                  </>)}
+                </Container>
+              </div>
             </form>
           ) : done ? (
-            <div className="flex flex-col gap-10">
+            <Container size="prose" className="flex flex-col gap-10 py-10">
               <section aria-labelledby="quiz-score" className="flex flex-col items-start gap-5">
                 <div className="flex flex-col gap-2">
                   <Heading level={2} size="2xl" id="quiz-score" ref={heading} tabIndex={-1} className="outline-none">
@@ -220,9 +226,9 @@ export function Quiz({ title = 'Accessible forms: a quick check', questions = de
                   ))}
                 </ol>
               </section>
-            </div>
+            </Container>
           ) : null}
-      </Container>
+      </main>
     </div>
   );
 }

@@ -3,7 +3,6 @@ import * as React from 'react';
 import { Heading } from '../../components/Heading/Heading';
 import { Card } from '../../components/Card/Card';
 import { Button } from '../../components/Button/Button';
-import { Badge } from '../../components/Badge/Badge';
 import { Checkbox } from '../../components/Checkbox/Checkbox';
 import { Skeleton } from '../../components/Skeleton/Skeleton';
 import { Progress } from '../../components/Progress/Progress';
@@ -192,15 +191,13 @@ export function Onboarding({ name = 'Ana', steps = demoSteps, initial, saveKey, 
                       return (
                         <li key={s.id} className="flex min-w-0 items-start gap-3 p-4 wrap-anywhere" aria-labelledby={`step-${s.id}`}>
                           <Checkbox size="lg" checked={done} onCheckedChange={(on) => tick(s.id, on)} aria-label={`Mark “${s.title}” as done`} />
-                          <div className="flex min-w-0 flex-1 flex-col items-start gap-x-4 gap-y-3 sm:flex-row sm:items-center">
+                          <div className={`flex min-w-0 flex-1 gap-x-4 gap-y-3 ${done ? 'items-center' : 'flex-col items-start sm:flex-row sm:items-center'}`}>
                             <div className="flex min-w-0 flex-1 flex-col gap-1">
-                              <div className="flex flex-wrap items-center gap-2">
-                                <Heading level={3} size="base" id={`step-${s.id}`} className={done ? 'text-fg-secondary' : undefined}>{s.title}</Heading>
-                                {done ? <Badge tone="success">Done</Badge> : null}
-                              </div>
-                              <p className="m-0 text-sm text-fg-secondary">{s.description}</p>
+                              <Heading level={3} size="base" id={`step-${s.id}`} className={done ? 'text-fg-secondary' : undefined}>{s.title}</Heading>
+                              {done ? null : <p className="m-0 text-sm text-fg-secondary">{s.description}</p>}
                             </div>
-                            <Button href={s.action.href} variant={done ? 'ghost' : s.id === nextId ? 'primary' : 'outline'} size="sm">{s.action.label}</Button>
+                            {done ? <span className="text-sm text-fg-secondary">Done</span>
+                              : <Button href={s.action.href} variant={s.id === nextId ? 'primary' : 'ghost'} size="sm">{s.action.label}</Button>}
                           </div>
                         </li>
                       );

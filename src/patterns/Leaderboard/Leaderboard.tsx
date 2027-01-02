@@ -151,20 +151,8 @@ export function Leaderboard({ players = demo, me = 'ana', top = 5, loading = fal
                 description="Every step you log earns points. The first people to log theirs show here." /></div> : (<>
           <div className="flex flex-wrap items-center justify-between gap-3 pt-6">
             <SegmentedControl aria-label="Period" value={period} onValueChange={setPeriod} options={PERIODS.map(({ value, label }) => ({ value, label }))} />
-            <p role="status" id="board-period" className="m-0 text-sm text-fg-secondary">Showing points {long}</p>
+            <p role="status" id="board-period" className="sr-only">Showing points {long}</p>
           </div>
-          {ranked.length >= 3 ? (
-            <ol role="list" aria-label={`First three, points ${long}`} className="m-0 grid list-none grid-cols-3 gap-3 p-0 pt-6">
-              {ranked.slice(0, 3).map((r) => (
-                <li key={r.id} className={`flex min-w-0 flex-col items-center gap-2 rounded-lg border border-separator px-2 py-5 text-center${r.place === 1 ? ' bg-accent-subtle' : ''}`}>
-                  <Avatar name={r.name} src={r.photo} alt="" size="xl" />
-                  <span className="max-w-full font-semibold wrap-break-word">{r.name}</span>
-                  <span className="text-2xl font-semibold tabular-nums">{num(r.points[period])}</span>
-                  <Badge tone={r.place === 1 ? 'primary' : 'neutral'}>{placeWords(r)}</Badge>
-                </li>
-              ))}
-            </ol>
-          ) : null}
           <div className="pt-6">
             <Table caption={`Leaderboard, points ${long}`} hideCaption>
               <TableHead><TableRow>

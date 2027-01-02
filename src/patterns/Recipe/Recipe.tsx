@@ -13,7 +13,6 @@ import { announce } from '../../internal/announce';
 import { PageHeader } from '../../blocks/PageHeader/PageHeader';
 import { SiteHeader } from '../../blocks/SiteHeader/SiteHeader';
 import { Container } from '../../components/Container/Container';
-import { Icon } from '../../components/Icon/Icon';
 import { Stack } from '../../components/Stack/Stack';
 import { SOUP } from './recipePictures';
 
@@ -26,7 +25,7 @@ const LINKS = [{ label: 'Recipes', href: '#recipes' }, { label: 'Meal plans', hr
      under its heading; the picture has a text alternative that says what's in it.
    - 3.3.2, 4.1.3: Servings says its range; changing it rescales every amount and says so.
    - 1.3.1, 4.1.2: each ingredient and each step is a checkbox named by its own text, so ticking is read with what's ticked.
-   - 1.4.1: a ticked step is struck through and says "Done", never only greyed out.
+   - 1.4.1: a ticked step has its tick and is struck through, never only greyed out.
    Saving what's ticked is the app's job: pass the recipe; ticks live while the page is open. */
 
 export interface Ingredient { id: string; amount: number | null; unit: string; name: string }
@@ -114,29 +113,30 @@ export function Recipe({ recipe = demo }: RecipeProps) {
                 <Field label="Servings" hint={`From ${num(1)} to ${num(24)}.`} id="recipe-serves">
                   <NumberInput min={1} max={24} value={serves} onValueChange={setServes} className="max-w-32" />
                 </Field>
-                <ul role="list" className="m-0 flex list-none flex-col gap-2 p-0">
+                <ul role="list" className="m-0 flex list-none flex-col gap-3 p-0">
                   {recipe.ingredients.map((i) => (
                     <li key={i.id}>
                       <Checkbox checked={got.includes(i.id)} onCheckedChange={(on) => setGot((g) => (on ? [...g, i.id] : g.filter((x) => x !== i.id)))}>
-                        <span className={got.includes(i.id) ? 'text-fg-secondary line-through' : undefined}>{amountOf(i)}{i.name}</span>
+                        <span className={`flex gap-3 ${got.includes(i.id) ? 'text-fg-secondary line-through' : ''}`}>
+                          {i.amount === null ? null : <span className="w-20 shrink-0 font-semibold tabular-nums">{amountOf(i)}</span>}<span className="min-w-0">{i.name}</span>
+                        </span>
                       </Checkbox>
                     </li>
                   ))}
                 </ul>
               </section>
               <section aria-labelledby="recipe-steps" className="flex flex-col gap-4 md:col-span-2">
-                <h2 id="recipe-steps" className="m-0 text-lg font-semibold">Method</h2>
-                <p className="m-0 text-fg-secondary">{done.length === recipe.steps.length ? 'Every step done. Enjoy!' : `${num(done.length)} of ${num(recipe.steps.length)} ${recipe.steps.length === 1 ? 'step' : 'steps'} done.`}</p>
-                <ol role="list" className="m-0 flex list-none flex-col p-0">
+                <div className="flex flex-wrap items-baseline justify-between gap-x-4 gap-y-1">
+                  <h2 id="recipe-steps" className="m-0 text-lg font-semibold">Method</h2>
+                  <p className="m-0 text-sm text-fg-secondary">{done.length === recipe.steps.length ? 'Every step done. Enjoy!' : `${num(done.length)} of ${num(recipe.steps.length)} ${recipe.steps.length === 1 ? 'step' : 'steps'} done.`}</p>
+                </div>
+                <ol role="list" className="m-0 flex list-none flex-col divide-y divide-separator p-0">
                   {recipe.steps.map((s, n) => (
-                    <li key={n} className="flex items-start gap-4 border-t border-separator py-6">
-                      <span aria-hidden="true" className={`flex size-8 shrink-0 items-center justify-center rounded-full text-sm font-semibold ${done.includes(n) ? 'bg-success-subtle text-success' : 'bg-accent-subtle text-fg-accent'}`}>{done.includes(n) ? <Icon name="check" size="sm" /> : num(n + 1)}</span>
-                      <div className="flex min-w-0 flex-col gap-2">
-                      <h3 className="m-0 text-base font-semibold">Step {num(n + 1)}{done.includes(n) ? ', done' : ''}</h3>
-                      <Checkbox checked={done.includes(n)} onCheckedChange={(on) => setDone((d) => (on ? [...d, n] : d.filter((x) => x !== n)))}>
-                        <span className={done.includes(n) ? 'text-fg-secondary line-through' : undefined}>{s}</span>
-                      </Checkbox>
-                      </div>
+                    <li key={n} className="flex gap-4 py-5 text-lg">
+                      {/* The list says the number to a screen reader ("2 of 4"). */}
+                      <span aria-hidden="true" className={`w-5 shrink-0 font-semibold tabular-nums ${done.includes(n) ? 'text-fg-secondary' : ''}`}>{num(n + 1)}</span>
+                      <label htmlFor={`recipe-step-${n}`} className={`min-w-0 flex-1 cursor-pointer ${done.includes(n) ? 'text-fg-secondary line-through' : ''}`}>{s}</label>
+                      <Checkbox size="lg" id={`recipe-step-${n}`} checked={done.includes(n)} onCheckedChange={(on) => setDone((d) => (on ? [...d, n] : d.filter((x) => x !== n)))} />
                     </li>
                   ))}
                 </ol>
