@@ -3,7 +3,6 @@ import * as React from 'react';
 import { Badge } from '../../components/Badge/Badge';
 import { Button } from '../../components/Button/Button';
 import { Card } from '../../components/Card/Card';
-import { Container } from '../../components/Container/Container';
 import { Dialog } from '../../components/Dialog/Dialog';
 import { Field } from '../../components/Field/Field';
 import { formatDate } from '../../components/FormattedDate/FormattedDate';
@@ -12,10 +11,10 @@ import { Icon } from '../../components/Icon/Icon';
 import { OfflineBanner } from '../../components/OfflineBanner/OfflineBanner';
 import { Progress } from '../../components/Progress/Progress';
 import { Skeleton } from '../../components/Skeleton/Skeleton';
-import { SkipLink } from '../../components/SkipLink/SkipLink';
 import { Textarea } from '../../components/Textarea/Textarea';
 import { Toaster, toast } from '../../components/Toast/Toast';
 import { EmptyLoadFailed } from '../../blocks/EmptyStates/EmptyStates';
+import { Workspace, type WorkspaceGroup } from '../../blocks/Workspace/Workspace';
 import { useLocale } from '../../internal/provider';
 import { demoRooms, type CleanRoom } from './housekeepingDemo';
 
@@ -43,6 +42,15 @@ export interface HousekeepingProps {
       the page, with what still works. */
   online?: boolean | undefined;
 }
+
+// The places in this app. Yours go here.
+const PLACES: WorkspaceGroup[] = [{ links: [
+  { label: 'Front desk', href: '#front-desk', icon: 'concierge' },
+  { label: 'Room calendar', href: '#room-calendar', icon: 'calendar_month' },
+  { label: 'Housekeeping', href: '#housekeeping', icon: 'cleaning_services' },
+  { label: 'Guests', href: '#guests', icon: 'group' },
+  { label: 'Reports', href: '#reports', icon: 'bar_chart' },
+] }];
 
 /** The rooms to clean, by when they're needed. */
 export function Housekeeping({ rooms: startRooms = demoRooms, onChange, loading = false, loadFailed = false, onRetry, online }: HousekeepingProps) {
@@ -101,70 +109,67 @@ export function Housekeeping({ rooms: startRooms = demoRooms, onChange, loading 
   const broken = rooms.filter((r) => r.problem);
 
   return (
-    <div className="min-h-screen bg-bg text-fg">
-      <SkipLink />
-      <main id="main" className="outline-none" aria-busy={loading && !loadFailed ? true : undefined}>
-        <Container size="lg" className="flex flex-col gap-8 py-8">
-          <OfflineBanner online={online} placement="inline">These are the rooms as they were when you lost the connection. Changing one needs it back.</OfflineBanner>
-          <div className="flex flex-col gap-4">
-            <Heading level={1}>Rooms to clean</Heading>
-            {waiting || !mine.length ? null : <Progress value={mine.length - left.length} max={mine.length} label={`${mine.length - left.length} of ${mine.length} ready`} />}
-          </div>
-          {loadFailed ? <EmptyLoadFailed title="Couldn’t load the rooms" onRetry={onRetry} headingLevel={2} /> : loading ? <Card><Skeleton shape="text" lines={8} label="Loading the rooms" /></Card> : (
-            <>
-              {groups.map(([title, none, list]) => (
-                <section key={title} aria-label={title} className="flex flex-col gap-4">
-                  {/* Takes focus when the last room, and its button, go. */}
-                  <Heading level={2} size="lg" tabIndex={-1} className="outline-none">{title}</Heading>
-                  {list.length ? (
-                    <ul role="list" className="m-0 grid list-none grid-cols-1 gap-4 p-0 md:grid-cols-2">
-                      {list.map((r) => (
-                        <Card as="li" key={r.number} data-room={r.number} className={`flex flex-col gap-4 ${busy(r) ? 'border-accent ring-1 ring-accent' : ''}`}>
-                          <div className="flex items-start justify-between gap-3">
-                            <div><Heading level={3} size="3xl" className="tabular-nums">{r.number}</Heading><p className="m-0 text-sm text-fg-secondary">{`${r.type}, ${r.floor.toLowerCase()}`}</p></div>
-                            {r.next ? <p className="m-0 text-end"><span className="block font-semibold tabular-nums">{r.next.eta ? time(r.next.eta) : 'Today'}</span><span className="text-sm text-fg-secondary">{r.next.guest}</span></p> : null}
+    <Workspace current="Housekeeping" product="Acme Hotel" nav={PLACES} person={{ name: 'Wayan Sudana', detail: 'Housekeeping' }} size="lg" busy={loading && !loadFailed}>
+      <div className="flex flex-col gap-8">
+        <OfflineBanner online={online} placement="inline">These are the rooms as they were when you lost the connection. Changing one needs it back.</OfflineBanner>
+        <div className="flex flex-col gap-4">
+          <Heading level={1}>Rooms to clean</Heading>
+          {waiting || !mine.length ? null : <Progress value={mine.length - left.length} max={mine.length} label={`${mine.length - left.length} of ${mine.length} ready`} />}
+        </div>
+        {loadFailed ? <EmptyLoadFailed title="Couldn’t load the rooms" onRetry={onRetry} headingLevel={2} /> : loading ? <Card><Skeleton shape="text" lines={8} label="Loading the rooms" /></Card> : (
+          <>
+            {groups.map(([title, none, list]) => (
+              <section key={title} aria-label={title} className="flex flex-col gap-4">
+                {/* Takes focus when the last room, and its button, go. */}
+                <Heading level={2} size="lg" tabIndex={-1} className="outline-none">{title}</Heading>
+                {list.length ? (
+                  <ul role="list" className="m-0 grid list-none grid-cols-1 gap-4 p-0 md:grid-cols-2">
+                    {list.map((r) => (
+                      <Card as="li" key={r.number} data-room={r.number} className={`flex flex-col gap-4 ${busy(r) ? 'border-accent ring-1 ring-accent' : ''}`}>
+                        <div className="flex items-start justify-between gap-3">
+                          <div><Heading level={3} size="3xl" className="tabular-nums">{r.number}</Heading><p className="m-0 text-sm text-fg-secondary">{`${r.type}, ${r.floor.toLowerCase()}`}</p></div>
+                          {r.next ? <p className="m-0 text-end"><span className="block font-semibold tabular-nums">{r.next.eta ? time(r.next.eta) : 'Today'}</span><span className="text-sm text-fg-secondary">{r.next.guest}</span></p> : null}
+                        </div>
+                        {r.note ? <p className="m-0 flex items-start gap-2 text-sm"><Icon name="sticky_note_2" size="sm" className="mt-0.5 text-fg-secondary" />{r.note}</p> : null}
+                        {r.inside ? <p className="m-0 mt-auto flex items-center gap-2 text-sm text-fg-secondary"><Icon name="do_not_disturb_on" size="sm" />{`${r.inside.guest} hasn’t left yet`}</p> : (
+                          <div className="mt-auto flex flex-wrap gap-2">
+                            {r.state === 'dirty' ? <Button key="next" size="lg" variant="secondary" className="flex-1" aria-label={`Start cleaning ${r.number}`} onClick={() => clean(r)}>Start cleaning</Button>
+                              : <Button key="next" size="lg" className="flex-1" aria-label={`Mark ready: ${r.number}`} onClick={() => ready(r)}>Mark ready</Button>}
+                            <Button size="lg" variant="ghost" aria-haspopup="dialog" aria-label={`Report a problem in ${r.number}`} onClick={() => { setProblem(''); setTried(false); afterReport.current = null; setReporting(r.number); }}>Report</Button>
                           </div>
-                          {r.note ? <p className="m-0 flex items-start gap-2 text-sm"><Icon name="sticky_note_2" size="sm" className="mt-0.5 text-fg-secondary" />{r.note}</p> : null}
-                          {r.inside ? <p className="m-0 mt-auto flex items-center gap-2 text-sm text-fg-secondary"><Icon name="do_not_disturb_on" size="sm" />{`${r.inside.guest} hasn’t left yet`}</p> : (
-                            <div className="mt-auto flex flex-wrap gap-2">
-                              {r.state === 'dirty' ? <Button key="next" size="lg" variant="secondary" className="flex-1" aria-label={`Start cleaning ${r.number}`} onClick={() => clean(r)}>Start cleaning</Button>
-                                : <Button key="next" size="lg" className="flex-1" aria-label={`Mark ready: ${r.number}`} onClick={() => ready(r)}>Mark ready</Button>}
-                              <Button size="lg" variant="ghost" aria-haspopup="dialog" aria-label={`Report a problem in ${r.number}`} onClick={() => { setProblem(''); setTried(false); afterReport.current = null; setReporting(r.number); }}>Report</Button>
-                            </div>
-                          )}
-                        </Card>
-                      ))}
-                    </ul>
-                  ) : <p className="m-0 text-fg-secondary">{none}</p>}
-                </section>
-              ))}
-              {broken.length ? (
-                <section aria-label="Waiting for a repair" className="flex flex-col gap-4">
-                  <Heading level={2} size="lg">Waiting for a repair</Heading>
-                  <Card padding="none"><ul role="list" className="m-0 list-none divide-y divide-separator p-0">
-                    {broken.map((r) => <li key={r.number} className="flex flex-wrap items-center justify-between gap-3 px-5 py-4"><p className="m-0 flex min-w-0 gap-3"><span className="font-semibold tabular-nums">{r.number}</span><span>{r.problem}</span></p><Button variant="secondary" aria-label={`Fixed: ${r.number}`} onClick={() => save({ ...r, problem: undefined }, r, `Room ${r.number} is fixed`)}>Fixed</Button></li>)}
-                  </ul></Card>
-                </section>
-              ) : null}
-              {quiet.map(([title, list]) => list.length ? (
-                <section key={title} aria-label={title} className="flex flex-col gap-3">
-                  <Heading level={2} size="base">{title}</Heading>
-                  <ul role="list" className="m-0 flex list-none flex-wrap gap-2 p-0">{list.map((r) => <li key={r.number}><Badge tone={title === 'Ready' ? 'success' : 'neutral'}>{r.number}</Badge></li>)}</ul>
-                </section>
-              ) : null)}
-            </>
-          )}
-        </Container>
-        <Dialog open={reporting !== null} onOpenChange={(o) => { if (!o) setReporting(null); }} finalFocus={afterReport} title={`What’s wrong in ${reporting ?? 'this room'}?`} unsaved={reporting !== null && problem.trim() !== ''}>
-          <form onSubmit={report} noValidate className="flex flex-col gap-4">
-            <Field label="What’s broken or missing" hint="The room waits for a repair, and the front desk sees why." error={tried && !problem.trim() ? 'Say what’s wrong, so it can be fixed.' : undefined} required>
-              <Textarea rows={3} value={problem} onChange={(e) => setProblem(e.target.value)} />
-            </Field>
-            <div className="flex flex-wrap justify-end gap-2"><Button variant="secondary" onClick={() => setReporting(null)}>Cancel</Button><Button type="submit">Report it</Button></div>
-          </form>
-        </Dialog>
-        <Toaster />
-      </main>
-    </div>
+                        )}
+                      </Card>
+                    ))}
+                  </ul>
+                ) : <p className="m-0 text-fg-secondary">{none}</p>}
+              </section>
+            ))}
+            {broken.length ? (
+              <section aria-label="Waiting for a repair" className="flex flex-col gap-4">
+                <Heading level={2} size="lg">Waiting for a repair</Heading>
+                <Card padding="none"><ul role="list" className="m-0 list-none divide-y divide-separator p-0">
+                  {broken.map((r) => <li key={r.number} className="flex flex-wrap items-center justify-between gap-3 px-5 py-4"><p className="m-0 flex min-w-0 gap-3"><span className="font-semibold tabular-nums">{r.number}</span><span>{r.problem}</span></p><Button variant="secondary" aria-label={`Fixed: ${r.number}`} onClick={() => save({ ...r, problem: undefined }, r, `Room ${r.number} is fixed`)}>Fixed</Button></li>)}
+                </ul></Card>
+              </section>
+            ) : null}
+            {quiet.map(([title, list]) => list.length ? (
+              <section key={title} aria-label={title} className="flex flex-col gap-3">
+                <Heading level={2} size="base">{title}</Heading>
+                <ul role="list" className="m-0 flex list-none flex-wrap gap-2 p-0">{list.map((r) => <li key={r.number}><Badge tone={title === 'Ready' ? 'success' : 'neutral'}>{r.number}</Badge></li>)}</ul>
+              </section>
+            ) : null)}
+          </>
+        )}
+      </div>
+      <Dialog open={reporting !== null} onOpenChange={(o) => { if (!o) setReporting(null); }} finalFocus={afterReport} title={`What’s wrong in ${reporting ?? 'this room'}?`} unsaved={reporting !== null && problem.trim() !== ''}>
+        <form onSubmit={report} noValidate className="flex flex-col gap-4">
+          <Field label="What’s broken or missing" hint="The room waits for a repair, and the front desk sees why." error={tried && !problem.trim() ? 'Say what’s wrong, so it can be fixed.' : undefined} required>
+            <Textarea rows={3} value={problem} onChange={(e) => setProblem(e.target.value)} />
+          </Field>
+          <div className="flex flex-wrap justify-end gap-2"><Button variant="secondary" onClick={() => setReporting(null)}>Cancel</Button><Button type="submit">Report it</Button></div>
+        </form>
+      </Dialog>
+      <Toaster />
+    </Workspace>
   );
 }

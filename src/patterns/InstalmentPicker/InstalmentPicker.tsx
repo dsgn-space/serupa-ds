@@ -12,6 +12,7 @@ import { Heading } from '../../components/Heading/Heading';
 import { OfflineBanner } from '../../components/OfflineBanner/OfflineBanner';
 import { Radio, RadioGroup } from '../../components/Radio/Radio';
 import { SkipLink } from '../../components/SkipLink/SkipLink';
+import { AppHeader } from '../../blocks/AppHeader/AppHeader';
 import { useLocale } from '../../internal/provider';
 import { payDays, quote } from './instalments';
 
@@ -72,6 +73,7 @@ export function InstalmentPicker({ purchase = { item: 'Washing machine, 8 kg', s
   return (
     <div className="min-h-screen bg-bg text-fg">
       <SkipLink />
+      <AppHeader product="Acme Pay" />
       <main id="main" className="outline-none">
         {done ? (
           <Container size="md" className="flex flex-col gap-8 py-12">

@@ -2,7 +2,6 @@
 import * as React from 'react';
 import { Alert } from '../../components/Alert/Alert';
 import { Card } from '../../components/Card/Card';
-import { Container } from '../../components/Container/Container';
 import { DescriptionItem, DescriptionList } from '../../components/DescriptionList/DescriptionList';
 import { Drawer } from '../../components/Drawer/Drawer';
 import { Field } from '../../components/Field/Field';
@@ -10,10 +9,10 @@ import { formatNumber } from '../../components/FormattedNumber/formatNumber';
 import { OfflineBanner } from '../../components/OfflineBanner/OfflineBanner';
 import { Select } from '../../components/Select/Select';
 import { Skeleton } from '../../components/Skeleton/Skeleton';
-import { SkipLink } from '../../components/SkipLink/SkipLink';
 import { Toaster, toast } from '../../components/Toast/Toast';
 import { EmptyLoadFailed } from '../../blocks/EmptyStates/EmptyStates';
 import { PageHeader } from '../../blocks/PageHeader/PageHeader';
+import { Workspace, type WorkspaceGroup } from '../../blocks/Workspace/Workspace';
 import { useLocale } from '../../internal/provider';
 import { NewStay } from './NewStay';
 import { RoomNights, stayDays } from './RoomNights';
@@ -58,6 +57,15 @@ export interface RoomCalendarProps {
   online?: boolean | undefined;
 }
 
+// The places in this app. Yours go here.
+const PLACES: WorkspaceGroup[] = [{ links: [
+  { label: 'Front desk', href: '#front-desk', icon: 'concierge' },
+  { label: 'Room calendar', href: '#room-calendar', icon: 'calendar_month' },
+  { label: 'Housekeeping', href: '#housekeeping', icon: 'cleaning_services' },
+  { label: 'Guests', href: '#guests', icon: 'group' },
+  { label: 'Reports', href: '#reports', icon: 'bar_chart' },
+] }];
+
 /** Two weeks of a hotel's rooms, by night. */
 export function RoomCalendar({ today = demoToday, rooms = demoRooms, stays: startStays = demoStays, currency = 'IDR', onChange, loading = false, loadFailed = false, onRetry, online }: RoomCalendarProps) {
   const locale = useLocale();
@@ -94,34 +102,31 @@ export function RoomCalendar({ today = demoToday, rooms = demoRooms, stays: star
   const choices = s ? rooms.filter((r) => r.number === s.room || isFree(r, stays, s.arrive, s.leave, s.id)) : [];
 
   return (
-    <div className="min-h-screen bg-bg text-fg">
-      <SkipLink />
-      <main id="main" className="outline-none" aria-busy={loading && !loadFailed ? true : undefined}>
-        <Container size="full" className="flex flex-col gap-6 py-8">
-          <OfflineBanner online={online} placement="inline">These are the rooms as they were when you lost the connection. Booking or moving a guest needs it back.</OfflineBanner>
-          <PageHeader title="Room calendar" primary={{ label: 'New booking', icon: 'add', disabled: waiting, onSelect: () => book({ room: '', night: today }) }} />
-          {loadFailed ? <EmptyLoadFailed title="Couldn’t load the rooms" onRetry={onRetry} headingLevel={2} /> : loading ? <Card><Skeleton shape="text" lines={10} label="Loading the rooms" /></Card>
-            : <RoomNights today={today} rooms={rooms} stays={stays} onOpen={(one) => setOpenId(one.id)} onBook={(r, night) => book({ room: r.number, night })} />}
-        </Container>
-        {s ? (
-          <Drawer open={!!stay} onOpenChange={(o) => { if (!o) setOpenId(null); }} title={s.guest} description={`${stayDays(s, locale)} · ${count(nights, 'night')} · ${count(s.people, 'guest')}`}>
-            <div className="flex flex-col gap-6">
-              {s.note ? <Alert tone="info">{s.note}</Alert> : null}
-              {s.state === 'out' ? <p className="m-0">{`Stayed in room ${s.room}, and has left.`}</p> : (
-                <Field label="Room" hint={choices.length > 1 ? 'Only rooms free for the whole stay. The price agreed stays the same.' : 'No other room is free for the whole stay.'}>
-                  <Select value={s.room} options={choices.map((r) => ({ value: r.number, label: `${r.number}, ${r.type}` }))}
-                    onChange={(e) => save({ kind: 'move', undo: false, stay: { ...s, room: e.target.value } }, s, `${s.guest} has room ${e.target.value}`, `Moved from ${s.room}.`)} />
-                </Field>
-              )}
-              <DescriptionList layout="split">
-                <DescriptionItem term={`${count(nights, 'night')} at ${money(s.rate)}`}>{money(nights * s.rate)}</DescriptionItem>
-              </DescriptionList>
-            </div>
-          </Drawer>
-        ) : null}
-        <NewStay key={bookings} today={today} from={booking} rooms={rooms} stays={stays} money={money} onClose={() => setBooking(null)} onBook={added} />
-        <Toaster />
-      </main>
-    </div>
+    <Workspace current="Room calendar" product="Acme Hotel" nav={PLACES} person={{ name: 'Rina Wulandari', detail: 'Front desk' }} size="full" busy={loading && !loadFailed}>
+      <div className="flex flex-col gap-6">
+        <OfflineBanner online={online} placement="inline">These are the rooms as they were when you lost the connection. Booking or moving a guest needs it back.</OfflineBanner>
+        <PageHeader title="Room calendar" primary={{ label: 'New booking', icon: 'add', disabled: waiting, onSelect: () => book({ room: '', night: today }) }} />
+        {loadFailed ? <EmptyLoadFailed title="Couldn’t load the rooms" onRetry={onRetry} headingLevel={2} /> : loading ? <Card><Skeleton shape="text" lines={10} label="Loading the rooms" /></Card>
+          : <RoomNights today={today} rooms={rooms} stays={stays} onOpen={(one) => setOpenId(one.id)} onBook={(r, night) => book({ room: r.number, night })} />}
+      </div>
+      {s ? (
+        <Drawer open={!!stay} onOpenChange={(o) => { if (!o) setOpenId(null); }} title={s.guest} description={`${stayDays(s, locale)} · ${count(nights, 'night')} · ${count(s.people, 'guest')}`}>
+          <div className="flex flex-col gap-6">
+            {s.note ? <Alert tone="info">{s.note}</Alert> : null}
+            {s.state === 'out' ? <p className="m-0">{`Stayed in room ${s.room}, and has left.`}</p> : (
+              <Field label="Room" hint={choices.length > 1 ? 'Only rooms free for the whole stay. The price agreed stays the same.' : 'No other room is free for the whole stay.'}>
+                <Select value={s.room} options={choices.map((r) => ({ value: r.number, label: `${r.number}, ${r.type}` }))}
+                  onChange={(e) => save({ kind: 'move', undo: false, stay: { ...s, room: e.target.value } }, s, `${s.guest} has room ${e.target.value}`, `Moved from ${s.room}.`)} />
+              </Field>
+            )}
+            <DescriptionList layout="split">
+              <DescriptionItem term={`${count(nights, 'night')} at ${money(s.rate)}`}>{money(nights * s.rate)}</DescriptionItem>
+            </DescriptionList>
+          </div>
+        </Drawer>
+      ) : null}
+      <NewStay key={bookings} today={today} from={booking} rooms={rooms} stays={stays} money={money} onClose={() => setBooking(null)} onBook={added} />
+      <Toaster />
+    </Workspace>
   );
 }

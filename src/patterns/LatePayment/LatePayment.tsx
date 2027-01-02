@@ -14,6 +14,7 @@ import { OfflineBanner } from '../../components/OfflineBanner/OfflineBanner';
 import { Radio, RadioGroup } from '../../components/Radio/Radio';
 import { SkipLink } from '../../components/SkipLink/SkipLink';
 import { Timeline, TimelineItem } from '../../components/Timeline/Timeline';
+import { SiteHeader } from '../../blocks/SiteHeader/SiteHeader';
 import { useLocale } from '../../internal/provider';
 
 /* Late payment: a payment was missed, and here are the ways out. For an app to copy. What it carries (WCAG 2.2):
@@ -58,6 +59,9 @@ export interface LatePaymentProps {
 const utc = (iso: string) => Date.parse(iso + 'T00:00:00Z');
 const addDays = (iso: string, n: number) => new Date(utc(iso) + n * 86_400_000).toISOString().slice(0, 10);
 
+// The pages of this site. Yours go here.
+const LINKS = [{ label: 'Payments', href: '#payments' }, { label: 'Shops', href: '#shops' }, { label: 'Help', href: '#help' }];
+
 /** A missed payment, and four ways to put it right. */
 export function LatePayment({ payment = { item: 'Phone', amount: 645_000, due: '2026-03-29' }, today = '2026-04-02', lateFee = { perDay: 1_000, atMost: 30_000 }, longest = 30, bank = 'BCA, ending in 4021', phone = '021 555 0188', currency = 'IDR', defaultChoice = 'now', onSettle, online }: LatePaymentProps) {
   const locale = useLocale(), id = React.useId();
@@ -95,6 +99,7 @@ export function LatePayment({ payment = { item: 'Phone', amount: 645_000, due: '
   return (
     <div className="min-h-screen bg-bg text-fg">
       <SkipLink />
+      <SiteHeader product="Acme Pay" links={LINKS} current="Payments" search={false} />
       <main id="main" className="outline-none">
         {done ? (
           <Container size="md" className="flex flex-col gap-8 py-12">

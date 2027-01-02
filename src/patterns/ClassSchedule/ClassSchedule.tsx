@@ -15,6 +15,7 @@ import { Skeleton } from '../../components/Skeleton/Skeleton';
 import { SkipLink } from '../../components/SkipLink/SkipLink';
 import { Toaster, toast } from '../../components/Toast/Toast';
 import { EmptyLoadFailed } from '../../blocks/EmptyStates/EmptyStates';
+import { SiteHeader } from '../../blocks/SiteHeader/SiteHeader';
 import { useLocale } from '../../internal/provider';
 import { addDays, before, clashOf, demoMine, demoWeek, freeIn, type ClassKind, type ClassPlace, type GymClass, type MyClasses } from './gymWeek';
 
@@ -60,6 +61,9 @@ const DEMO = demoWeek(NOW.slice(0, 10));
 const PARTS = [{ name: 'Morning', until: '12:00' }, { name: 'Afternoon', until: '17:00' }, { name: 'Evening', until: '24:00' }];
 const KINDS: { value: 'all' | ClassKind; label: string }[] = [{ value: 'all', label: 'All' }, { value: 'strength', label: 'Strength' }, { value: 'cardio', label: 'Cardio' }, { value: 'calm', label: 'Calm' }];
 
+// The pages of this site. Yours go here.
+const LINKS = [{ label: 'Classes', href: '#classes' }, { label: 'Coaches', href: '#coaches' }, { label: 'Membership', href: '#membership' }];
+
 /** A week of classes, and a place in them. */
 export function ClassSchedule({ classes = DEMO, defaultMine = demoMine, now = NOW, freeUntil = 4, lateFee = 50_000, currency = 'IDR', onChange, loading = false, loadFailed = false, onRetry, online }: ClassScheduleProps) {
   const locale = useLocale(), ids = React.useId(), today = now.slice(0, 10);
@@ -96,6 +100,7 @@ export function ClassSchedule({ classes = DEMO, defaultMine = demoMine, now = NO
   return (
     <div className="min-h-screen bg-bg text-fg">
       <SkipLink />
+      <SiteHeader product="Acme Gym" links={LINKS} current="Classes" search={false} size="xl" />
       <main id="main" className="outline-none" aria-busy={loading && !loadFailed ? true : undefined}>
         <Container size="xl" className="flex flex-col gap-8 py-8">
           <OfflineBanner online={online} placement="inline">You can look at the week. Taking or giving up a place needs a connection.</OfflineBanner>
