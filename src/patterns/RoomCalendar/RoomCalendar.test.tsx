@@ -2,6 +2,7 @@ import * as React from 'react';
 import { describe, expect, test, vi } from 'vitest';
 import { render } from 'vitest-browser-react';
 import { page, userEvent } from 'vitest/browser';
+import { SerupaProvider } from '../../internal/provider';
 import { addDays, demoRooms, demoStays, isFree, nightsBetween, type CalendarRoom, type CalendarStay } from './calendarStays';
 import { RoomCalendar, type RoomCalendarChange } from './RoomCalendar';
 
@@ -100,5 +101,33 @@ describe('Patterns/Room calendar', () => {
     await expect.element(button('New booking')).toBeDisabled();
     await screen.rerender(<RoomCalendar rooms={[room()]} stays={[stay({ arrive: '2026-03-13', leave: '2026-03-14' })]} />);
     await expect.element(button(/^Ana, arriving today, room 1/)).toBeInTheDocument();
+  });
+
+  test('a booking takes its dates and its room from the form, and Escape gives it up', async () => {
+    const onChange = vi.fn<(change: RoomCalendarChange) => unknown>();
+    await render(<SerupaProvider locale="en-US"><RoomCalendar onChange={onChange} /></SerupaProvider>);
+    const dialog = page.getByRole('dialog', { name: 'New booking' });
+    await button('New booking').click();
+    await expect.element(dialog).toBeVisible();
+    await userEvent.keyboard('{Escape}');
+    await expect.element(dialog).not.toBeInTheDocument();
+    await button('New booking').click();
+    await dialog.getByRole('textbox', { name: 'Leave' }).fill('03/15/2026');
+    await userEvent.keyboard('{Tab}');
+    await dialog.getByRole('combobox', { name: /Room/ }).selectOptions('104');
+    await dialog.getByRole('textbox', { name: /Guest’s name/ }).fill('Dian Pratama');
+    await expect.element(dialog.getByText(/^2 nights, /)).toBeInTheDocument();
+    await dialog.getByRole('button', { name: 'Book', exact: true }).click();
+    await expect.element(button(/^Dian Pratama, arriving today, room 104/)).toBeInTheDocument();
+    expect(onChange).toHaveBeenCalledWith({ kind: 'book', undo: false, stay: part({ room: '104', leave: '2026-03-15' }) });
+  });
+
+  test('a move that can’t be saved puts the guest back', async () => {
+    await render(<RoomCalendar onChange={() => Promise.reject(new Error('offline'))} />);
+    await button(/^Liam Jones, booked, room 105/).click();
+    await page.getByRole('combobox', { name: 'Room' }).selectOptions('302, Sunrise suite');
+    await expect.element(page.getByText('That wasn’t saved').first()).toBeInTheDocument();
+    await userEvent.keyboard('{Escape}');
+    await expect.element(button(/^Liam Jones, booked, room 105/)).toBeInTheDocument();
   });
 });

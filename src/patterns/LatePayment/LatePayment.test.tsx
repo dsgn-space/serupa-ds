@@ -59,6 +59,7 @@ describe('Patterns/Late payment', () => {
   test('the fee stops at its most, and one day is one day', async () => {
     const screen = await show(<LatePayment payment={{ item: 'Phone', amount: 100_000, due: '2026-01-02' }} />);
     await expect.element(button(/^Pay Rp\s130,000/)).toBeInTheDocument();
+    await expect.element(page.getByText(/The late fee is Rp\s30,000, and won’t go up\./)).toBeInTheDocument();
     await screen.rerender(<LatePayment payment={{ item: 'Phone', amount: 100_000, due: '2026-04-01' }} />);
     await expect.element(title('Your phone payment is 1 day late')).toBeInTheDocument();
   });

@@ -1,7 +1,7 @@
 import * as React from 'react';
 import { describe, expect, test, vi } from 'vitest';
 import { render } from 'vitest-browser-react';
-import { page } from 'vitest/browser';
+import { page, userEvent } from 'vitest/browser';
 import { SerupaProvider } from '../../internal/provider';
 import { RepaymentSchedule } from './RepaymentSchedule';
 import { demoPlans, linesOf, payOff } from './payPlans';
@@ -58,6 +58,10 @@ describe('Patterns/Repayment schedule', () => {
     await dialog.getByRole('button', { name: /^Pay Rp/ }).click();
     await expect.element(dialog.getByText('Nothing was paid')).toBeInTheDocument();
     await dialog.getByRole('button', { name: 'Cancel' }).click();
+    await expect.element(dialog).not.toBeInTheDocument();
+    await button('Pay it now').click();
+    await expect.element(dialog).toBeVisible();
+    await userEvent.keyboard('{Escape}');
     await expect.element(dialog).not.toBeInTheDocument();
     await expect.element(page.getByText('3 of 6 paid')).toBeInTheDocument();
   });

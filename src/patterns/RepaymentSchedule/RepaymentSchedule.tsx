@@ -106,7 +106,7 @@ export function RepaymentSchedule({ plans: startPlans = demoPlans, bank = 'BCA, 
                           <Progress value={p.paid} max={p.of} label={`${money(p.amount)} a month`} showValue formatValue={() => `${p.paid} of ${p.of} paid`} />
                           <div className="flex flex-col items-start gap-1 md:items-end">
                             <Button variant="secondary" aria-haspopup="dialog" aria-label={`Pay it off: ${p.item.toLowerCase()}, ${money(off.amount)}`} onClick={() => question(p, true)}>Pay it off</Button>
-                            <p className="m-0 text-sm text-fg-secondary">{`${money(off.amount)} today${off.saves ? `, and you save ${money(off.saves)}` : ''}`}</p>
+                            <p className="m-0 text-sm text-fg-secondary md:text-end">{`${money(off.amount)} today${off.saves ? `, and you save ${money(off.saves)}` : ''}`}</p>
                           </div>
                         </li>
                       );

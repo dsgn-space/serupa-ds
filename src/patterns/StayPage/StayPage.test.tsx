@@ -1,7 +1,7 @@
 import * as React from 'react';
 import { describe, expect, test, vi } from 'vitest';
 import { render } from 'vitest-browser-react';
-import { page } from 'vitest/browser';
+import { page, userEvent } from 'vitest/browser';
 import { SerupaProvider } from '../../internal/provider';
 import { StayPage } from './StayPage';
 import { cheaperDates, nearestFree, nightLines, nightsOf, noChangeover, stayTotal, takenNights } from './stayRates';
@@ -78,5 +78,12 @@ describe('Patterns/Stay page', () => {
     await expect.element(page.getByRole('region', { name: 'Price' })).not.toBeInTheDocument();
     page.getByRole('heading', { name: 'Good to know' }).element().scrollIntoView();
     await expect.element(page.getByRole('region', { name: 'Price' }).getByRole('button', { name: 'Reserve' })).toBeInTheDocument();
+  });
+
+  test('other dates, typed in, change the price', async () => {
+    await render(<Page defaultDates={dates} />);
+    await page.getByRole('textbox', { name: 'Leave' }).fill('03/15/2026');
+    await userEvent.keyboard('{Tab}');
+    await expect.element(page.getByRole('status').filter({ hasText: /for 2 nights/ })).toBeInTheDocument();
   });
 });

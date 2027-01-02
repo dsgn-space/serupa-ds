@@ -102,7 +102,7 @@ export function MembershipChange({ plans = demoPlans, current = 'anytime', nextP
               <>
                 <div className="flex flex-col gap-1">
                   <p className="m-0">{says}</p>
-                  <p role="status" className="m-0 text-fg-secondary">{`The next 12 months come to ${money(total)}${less ? `, ${money(Math.abs(less))} ${less > 0 ? 'less' : 'more'} than now` : ''}.`}</p>
+                  <p role="status" className="m-0 text-fg-secondary">{tab === 'cancel' ? `You keep ${money(less)} over the next 12 months.` : `The next 12 months come to ${money(total)}${less ? `, ${money(Math.abs(less))} ${less > 0 ? 'less' : 'more'} than now` : ''}.`}</p>
                 </div>
                 <Button size="lg" loading={busy} onClick={() => save(change)}>{tab === 'pause' ? `Pause until ${date(back)}` : tab === 'plan' ? `Change to ${other.name}` : 'Cancel my membership'}</Button>
               </>

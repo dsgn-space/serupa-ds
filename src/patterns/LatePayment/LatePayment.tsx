@@ -107,7 +107,7 @@ export function LatePayment({ payment = { item: 'Phone', amount: 645_000, due: '
             <OfflineBanner online={online} placement="inline">You can look at the choices. Paying or moving it needs a connection.</OfflineBanner>
             <div className="flex flex-col gap-2">
               <Heading level={1} className="text-balance">{`Your ${payment.item.toLowerCase()} payment is ${days} ${days === 1 ? 'day' : 'days'} late`}</Heading>
-              <p className="m-0 text-fg-secondary">{`${money(payment.amount)} was due on ${date(payment.due)}. The late fee is ${money(fee)} so far, and never more than ${money(lateFee.atMost)}.`}</p>
+              <p className="m-0 text-fg-secondary">{`${money(payment.amount)} was due on ${date(payment.due)}. ${fee < lateFee.atMost ? `The late fee is ${money(fee)} so far, and never more than ${money(lateFee.atMost)}.` : `The late fee is ${money(fee)}, and won’t go up.`}`}</p>
             </div>
             <div className="grid grid-cols-1 items-start gap-8 lg:grid-cols-5">
               <div className="flex min-w-0 flex-col gap-5 lg:col-span-3">
