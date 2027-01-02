@@ -120,6 +120,15 @@ Children come after the description.
 
 `CardBody` holds the main content. `CardFooter` lays its children out in a wrapping row: `justify` is `'end'` (default), `'start'` or `'between'`. When the footer is narrower than 20rem (a card on a phone, or in a narrow column), each child takes the full row, one under the other, so each action gets a full-width tap target. A `'between'` footer doesn't stack: its first and last child stay at either end of one row (Back on one side, Skip and Next on the other), and the last wraps under the first, still at the end, only when they don't fit.
 
+`band` sets the footer across the bottom of the card, a step grayer behind a line. Use it on a settings card that saves on its own, so Save reads as the end of that card: the action at the end, and at most a short note at the start with `justify="between"`. Leave it off where a card only offers actions on what it shows.
+
+```tsx
+<CardFooter band justify="between">
+  <Text size="sm" tone="muted">Up to 32 characters</Text>
+  <Button size="sm">Save</Button>
+</CardFooter>
+```
+
 ## Component tokens
 
 Each is an optional override: set it on the page, a container or one card. The list lives in `src/components/Card/card.tokens.json` (also in `design-tokens/components/`).
@@ -144,6 +153,8 @@ Each is an optional override: set it on the page, a container or one card. The l
 | `--card-border-hover` | `border` | A linked card's border on hover |
 | `--card-wash-pressed` | `fg` | The color washed over a card with `href` while it's held down, at layer-pressed strength: darker in light themes, lighter in dark. |
 | `--card-focus-ring` | `fg-accent` | A linked card's keyboard focus ring |
+| `--card-footer-bg` | `fill-tertiary` | A `band` footer's background: a light layer over the card's own, so it shows on every variant |
+| `--card-footer-border` | `separator` | The line above a `band` footer |
 
 **Shadow**
 
@@ -168,6 +179,7 @@ Each is an optional override: set it on the page, a container or one card. The l
 | `--card-padding-lg` | `space-surface` | Padding, `lg` |
 | `--card-gap` | `spacing-4` | The space between the parts |
 | `--card-header-gap` | `spacing-1` | The space between the title and the description |
+| `--card-footer-padding-y` | `spacing-3` | The space above and below a `band` footer's actions; its sides follow the card's padding |
 
 **Type**
 

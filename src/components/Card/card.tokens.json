@@ -151,6 +151,26 @@
             "cssVar": "--card-focus-ring"
           }
         }
+      },
+      "footer-bg": {
+        "$type": "color",
+        "$value": "{color.fill-tertiary}",
+        "$description": "A `band` footer's background: a light layer over the card's own, so it shows on every variant",
+        "$extensions": {
+          "com.serupa": {
+            "cssVar": "--card-footer-bg"
+          }
+        }
+      },
+      "footer-border": {
+        "$type": "color",
+        "$value": "{color.separator}",
+        "$description": "The line above a `band` footer",
+        "$extensions": {
+          "com.serupa": {
+            "cssVar": "--card-footer-border"
+          }
+        }
       }
     },
     "shadow": {
@@ -245,6 +265,16 @@
         "$extensions": {
           "com.serupa": {
             "cssVar": "--card-header-gap"
+          }
+        }
+      },
+      "footer-padding-y": {
+        "$type": "dimension",
+        "$value": "{spacing.spacing-3}",
+        "$description": "The space above and below a `band` footer's actions; its sides follow the card's padding",
+        "$extensions": {
+          "com.serupa": {
+            "cssVar": "--card-footer-padding-y"
           }
         }
       }
