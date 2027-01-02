@@ -1,4 +1,5 @@
 import * as React from 'react';
+import { Stack } from '../../components/Stack/Stack';
 
 /* App header: the bar at the top of a page, with the product's mark and name, and what belongs beside them, built
    for an app to copy. What it carries (WCAG 2.2):
@@ -32,9 +33,9 @@ export function Brand({ product = 'Acme', mark = ACME }: Pick<AppHeaderProps, 'p
 /** The bar at the top of a page: the product's mark and name, and what belongs beside them. */
 export function AppHeader({ product, mark, children }: AppHeaderProps) {
   return (
-    <header className="flex flex-wrap items-center justify-between gap-3 border-b border-separator bg-bg-raised px-4 py-3">
+    <Stack as="header" direction="row" wrap align="center" justify="between" gap={3} className="border-b border-separator bg-bg-raised px-4 py-3">
       <p className="m-0 flex min-w-0 text-base font-semibold"><Brand product={product} mark={mark} /></p>
       {children}
-    </header>
+    </Stack>
   );
 }
