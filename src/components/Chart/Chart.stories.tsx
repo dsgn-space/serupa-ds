@@ -35,6 +35,10 @@ export const Bar: Story = {
     series: [{ name: '2025', values: [420, 380, 510, 290] }, { name: '2026', values: [460, 350, 580, 340] }, { name: '2027 target', values: [500, 400, 600, 380] }],
   },
 };
+/** `unfinished`: this month isn't over, so the line to it is dashed and its lower number doesn't read as a drop. */
+export const Unfinished: Story = { args: { title: 'Visitors', unfinished: true, hideLegend: true, categories: MONTHS.slice(0, 7), series: [{ name: 'Visitors', values: [120, 132, 101, 134, 190, 230, 96] }] } };
+/** The last bar is an outline over a light fill of its color. */
+export const UnfinishedBar: Story = { name: 'Unfinished, bars', args: { type: 'bar', title: 'Visitors and sign-ups', unfinished: true, categories: MONTHS.slice(0, 5), series: [{ name: 'Visitors', values: [120, 132, 101, 134, 60] }, { name: 'Sign-ups', values: [40, 42, 31, 54, 22] }] } };
 /** A line with its area filled, to show volume. */
 export const Area: Story = { args: { type: 'area' } };
 /** Each series sits on the one below, so the top edge is the total. */

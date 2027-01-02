@@ -30,6 +30,7 @@ export const labels: SerupaLabels = {
   chartShare: (value, percent) => value + ' (' + percent + ')',
   chartTotal: (total) => '합계: ' + total,
   chartCategory: '범주',
+  chartSoFar: (category) => category + ' (현재까지)',
   chartShowTable: '표로 보기',
   chartShowChart: '차트로 보기',
   collapseAll: '모두 접기',

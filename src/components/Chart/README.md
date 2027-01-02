@@ -51,6 +51,7 @@ While the pointer is over a category or a point has focus, a tooltip beside it l
 - Keep series to a few, and give each a short name: it's in the legend, the tooltip, the table and each point's name.
 - Pass `null` for a value you don't have. The line breaks there and the bar is left out, rather than showing a zero that isn't true.
 - Pass `formatValue` for money, percentages or units, so the axis, the tooltip, the table and what's read out all say "$1.2M" the same way.
+- Set `unfinished` when the last category is still running, such as today or this month, so its lower number isn't read as a drop: the line to it is dashed, its bar is an outline over a light fill, and its name, the tooltip and the table say "so far".
 - `stacked` stands each area on the one before it, so the top line is the total. A point still says its own value.
 - A donut draws the first series only, and only its values above zero. Each slice is named with its value and its share ("Search: 4,200 (42%)").
 - A heatmap shades each value in one of five steps of the sequential ramp (blue at 20%, 40%, 60%, 80% and 100%), equal parts of the way from its lowest value to its highest. With `scale="diverging"` it uses seven steps of the diverging ramp (orange at 100%, 60% and 40%, then `fill-secondary`, then blue at 40%, 60% and 100%): the middle one is neutral around `midpoint` (0 by default), orange below it and blue above, as far each way as the value furthest from it. Each row is a series, so it takes up to 64, and its height is 32px a row, plus 32px for the top edge and the axis (80px at least), unless you set `height`. A missing value is an empty cell with a dashed edge.
@@ -114,6 +115,7 @@ In a donut, ArrowRight and ArrowDown go to the next slice, clockwise, and ArrowL
 | `title` | `ReactNode` | | Shown above, and names the chart. |
 | `formatValue` | `(value: number) => string` | the locale's number | On the axis, the tooltip, the table and what's read out. |
 | `height` | `number` | `240` | The plot's height in pixels; a heatmap's is 32 a row plus 32, at least 80, unless set. |
+| `unfinished` | `boolean` | `false` | The last category isn't over yet: dashed line, outlined bar, and "so far" in words. For `'line'`, `'area'` and `'bar'`. |
 | `hideLegend` | `boolean` | `false` | With one series, or when the title names them. |
 | `categoryLabel` | `string` | `"Category"` | The first column's heading in the table. |
 | `view`, `defaultView`, `onViewChange` | `'chart' \| 'table'` | `'chart'` | Controlled or not. |
@@ -167,6 +169,7 @@ Each is an optional override: set it on the page, a container or one Chart. The 
 | `--chart-shade-4` | `0.8` | How much of a scale's color a heatmap cell in shade step 4 of 5 shows (80% opacity). |
 | `--chart-shade-5` | `1` | How much of a scale's color a heatmap cell in shade step 5 of 5 shows (100% opacity). |
 | `--chart-area-opacity` | `0.2` | How much of its series' color an area under a line shows (20% opacity). |
+| `--chart-unfinished-opacity` | `0.2` | unfinished: how much of its series' color the last bar's fill shows (20% opacity). |
 
 **Radius**
 

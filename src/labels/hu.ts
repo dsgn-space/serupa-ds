@@ -30,6 +30,7 @@ export const labels: SerupaLabels = {
   chartShare: (value, percent) => value + ' (' + percent + ')',
   chartTotal: (total) => 'Összesen: ' + total,
   chartCategory: 'Kategória',
+  chartSoFar: (category) => category + ' (eddig)',
   chartShowTable: 'Megjelenítés táblázatként',
   chartShowChart: 'Megjelenítés diagramként',
   collapseAll: 'Összes összecsukása',

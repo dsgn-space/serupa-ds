@@ -27,6 +27,7 @@ export const labels: SerupaLabels = {
   chartShare: (value, percent) => value + '（' + percent + '）',
   chartTotal: (total) => '合計：' + total,
   chartCategory: 'カテゴリ',
+  chartSoFar: (category) => category + '（現時点）',
   chartShowTable: '表で表示',
   chartShowChart: 'グラフで表示',
   collapseAll: 'すべて折りたたむ',

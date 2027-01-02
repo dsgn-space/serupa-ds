@@ -1,0 +1,15 @@
+<!doctype html>
+<html>
+<head><meta charset="utf-8"><title>BarList — preview</title>
+<style>
+  body { margin: 0; padding: 16px; background: var(--bg); color: var(--fg); font-family: var(--font-sans); }
+</style>
+</head>
+<body>
+<div id="root"></div>
+<script>
+  var T = window.Serupa, h = React.createElement;
+  ReactDOM.createRoot(document.getElementById('root')).render(h('div', { style: { maxWidth: 360 } }, h(T.BarList, { label: 'Pages', valueLabel: 'Visitors', items: [{ label: '/', value: 4210 }, { label: '/pricing', value: 2380 }, { label: '/blog', value: 640 }, { label: '/careers', value: 38 }] })));
+</script>
+</body>
+</html>

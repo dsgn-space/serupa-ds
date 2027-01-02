@@ -20,6 +20,8 @@ export interface ChartLabels {
   chartTotal: (total: string) => string;
   /** Chart: the first column's heading in the table, when categoryLabel isn't given. */
   chartCategory: string;
+  /** Chart: the last category while it isn't over yet, with `unfinished` ("Apr 23 (so far)"). */
+  chartSoFar: (category: string) => string;
   /** Chart: the button that shows the same numbers as a table. */
   chartShowTable: string;
   /** Chart: the button that goes back to the chart from the table. */
@@ -35,6 +37,7 @@ export const en: ChartLabels = {
   chartShare: (value, percent) => `${value} (${percent})`,
   chartTotal: (total) => `Total: ${total}`,
   chartCategory: 'Category',
+  chartSoFar: (category) => category + ' (so far)',
   chartShowTable: 'Show as table',
   chartShowChart: 'Show as chart',
 };
@@ -48,6 +51,7 @@ export const id: ChartLabels = {
   chartShare: (value, percent) => `${value} (${percent})`,
   chartTotal: (total) => `Jumlah: ${total}`,
   chartCategory: 'Kategori',
+  chartSoFar: (category) => category + ' (sejauh ini)',
   chartShowTable: 'Tampilkan sebagai tabel',
   chartShowChart: 'Tampilkan sebagai diagram',
 };

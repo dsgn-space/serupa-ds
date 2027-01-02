@@ -566,3 +566,30 @@ describe('Chart: long labels on a narrow screen', () => {
     await expect.poll(() => container.querySelector('table')?.getAttribute('aria-labelledby')).toBe('ch-title');
   });
 });
+
+describe('Chart: an unfinished last category', () => {
+  const rest = (id: string) => el(id).querySelectorAll('.srp-chart__rest');
+  const DAYS = ['Mon', 'Tue', 'Wed'];
+
+  test('a line: the step to the last point is its own dashed line, the solid one stops before it, and the point says "so far"', async () => {
+    await render(<><Chart id="u" title="Visitors" unfinished categories={DAYS} series={[{ name: 'Visitors', values: [3, 5, 1] }]} /><Chart id="full" title="Visitors" categories={DAYS} series={[{ name: 'Visitors', values: [3, 5, 1] }]} /></>);
+    expect([rest('u').length, rest('full').length]).toEqual([1, 0]);
+    expect(css(rest('u')[0]!).strokeDasharray).not.toBe('none');
+    const steps = (id: string) => el(id).querySelector('.srp-chart__line')!.getAttribute('d')!.split('L').length;
+    expect([steps('u'), steps('full')]).toEqual([2, 3]);
+    expect([...el('u').querySelectorAll('.srp-chart__point')].map((p) => p.getAttribute('aria-label'))).toEqual(['Mon: 3', 'Tue: 5', 'Wed (so far): 1']);
+  });
+
+  test('bars: only the last category\'s are drawn as unfinished; the table says so too', async () => {
+    await render(<Chart id="b" type="bar" title="Visitors" unfinished categories={DAYS} series={[{ name: 'A', values: [3, 5, 1] }, { name: 'B', values: [1, 2, 1] }]} />);
+    expect([...el('b').querySelectorAll('.srp-chart__bar')].filter((x) => x.classList.contains('srp-chart__bar--unfinished')).length).toBe(2);
+    await userEvent.click(page.getByRole('button', { name: 'Show as table' }));
+    await expect.element(page.getByRole('rowheader', { name: 'Wed (so far)' })).toBeVisible();
+  });
+
+  test('a gap before it, a single category, or a donut: nothing dashed', async () => {
+    await render(<><Chart id="gap" title="a" unfinished categories={DAYS} series={[{ name: 'A', values: [3, null, 1] }]} /><Chart id="one" title="b" unfinished categories={['Mon']} series={[{ name: 'A', values: [3] }]} /><Chart id="donut" type="donut" title="c" unfinished categories={DAYS} series={[{ name: 'A', values: [3, 5, 1] }]} /></>);
+    expect([rest('gap').length, rest('one').length, rest('donut').length]).toEqual([0, 0, 0]);
+    expect(el('donut').textContent).not.toContain('so far');
+  });
+});

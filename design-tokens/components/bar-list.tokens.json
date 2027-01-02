@@ -1,0 +1,91 @@
+{
+  "barList": {
+    "$description": "BarList's component tokens. Each one is an optional override: set the CSS variable (--bar-list-<name>) on the page, a container or one BarList, and every BarList inside follows. Unset, it uses the shared token it references here; tools/test/foundation.mjs checks that bundle.css uses exactly these defaults.",
+    "color": {
+      "bar": {
+        "$type": "color",
+        "$value": "{color.fill-secondary}",
+        "$description": "The bars: pale, so the label reads on them.",
+        "$extensions": {
+          "com.serupa": {
+            "cssVar": "--bar-list-bar"
+          }
+        }
+      },
+      "bar-hover": {
+        "$type": "color",
+        "$value": "{color.fill}",
+        "$description": "A linked row's bar under the pointer.",
+        "$extensions": {
+          "com.serupa": {
+            "cssVar": "--bar-list-bar-hover"
+          }
+        }
+      },
+      "text": {
+        "$type": "color",
+        "$value": "{color.fg}",
+        "$description": "The labels and numbers (4.5:1 on a bar).",
+        "$extensions": {
+          "com.serupa": {
+            "cssVar": "--bar-list-text"
+          }
+        }
+      },
+      "head-text": {
+        "$type": "color",
+        "$value": "{color.fg-secondary}",
+        "$description": "The two headings and the icons.",
+        "$extensions": {
+          "com.serupa": {
+            "cssVar": "--bar-list-head-text"
+          }
+        }
+      },
+      "focus-ring": {
+        "$type": "color",
+        "$value": "{color.fg-accent}",
+        "$description": "The ring around a focused link.",
+        "$extensions": {
+          "com.serupa": {
+            "cssVar": "--bar-list-focus-ring"
+          }
+        }
+      }
+    },
+    "radius": {
+      "radius": {
+        "$type": "dimension",
+        "$value": "{radius.radius-inner}",
+        "$description": "A bar's corners.",
+        "$extensions": {
+          "com.serupa": {
+            "cssVar": "--bar-list-radius"
+          }
+        }
+      }
+    },
+    "spacing": {
+      "row-height": {
+        "$type": "dimension",
+        "$value": "{spacing.spacing-8}",
+        "$description": "A row's height (32px; a linked one is at least 44px on a touch screen).",
+        "$extensions": {
+          "com.serupa": {
+            "cssVar": "--bar-list-row-height"
+          }
+        }
+      },
+      "gap": {
+        "$type": "dimension",
+        "$value": "{spacing.spacing-1}",
+        "$description": "Between two rows (4px).",
+        "$extensions": {
+          "com.serupa": {
+            "cssVar": "--bar-list-gap"
+          }
+        }
+      }
+    }
+  }
+}

@@ -28,6 +28,7 @@ export const labels: SerupaLabels = {
   chartShare: (value, percent) => value + ' (' + percent + ')',
   chartTotal: (total) => 'Totalt: ' + total,
   chartCategory: 'Kategori',
+  chartSoFar: (category) => category + ' (hittills)',
   chartShowTable: 'Visa som tabell',
   chartShowChart: 'Visa som diagram',
   collapseAll: 'Dölj alla',

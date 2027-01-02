@@ -34,6 +34,7 @@ export const labels: SerupaLabels = {
   chartShare: (value, percent) => value + ' (' + percent + ')',
   chartTotal: (total) => 'Всего: ' + total,
   chartCategory: 'Категория',
+  chartSoFar: (category) => category + ' (на данный момент)',
   chartShowTable: 'Показать таблицей',
   chartShowChart: 'Показать диаграммой',
   collapseAll: 'Свернуть все',

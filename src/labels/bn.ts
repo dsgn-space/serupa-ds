@@ -33,6 +33,7 @@ export const labels: SerupaLabels = {
   chartShare: (value, percent) => value + ' (' + percent + ')',
   chartTotal: (total) => 'মোট: ' + total,
   chartCategory: 'বিভাগ',
+  chartSoFar: (category) => category + ' (এ পর্যন্ত)',
   chartShowTable: 'সারণি হিসেবে দেখুন',
   chartShowChart: 'চার্ট হিসেবে দেখুন',
   collapseAll: 'সব সংকুচিত করুন',

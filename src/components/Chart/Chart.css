@@ -38,10 +38,13 @@
 .srp-chart--s5 { --srp-chart-color: var(--chart-series-5, var(--indigo)); } .srp-chart--s6 { --srp-chart-color: var(--chart-series-6, var(--orange)); }
 .srp-chart--s7 { --srp-chart-color: var(--chart-series-7, var(--violet)); } .srp-chart--s8 { --srp-chart-color: var(--chart-series-8, var(--pink)); }
 .srp-chart__line { fill: none; stroke: var(--srp-chart-color); stroke-width: var(--chart-line-width, var(--stroke-width-2)); stroke-linejoin: round; stroke-linecap: round; }
+/* unfinished: the step to the last category, dashed, and its bar an outline over a light fill of its color. */
+.srp-chart__rest { fill: none; stroke: var(--srp-chart-color); stroke-width: var(--chart-line-width, var(--stroke-width-2)); stroke-dasharray: var(--srp-chart-dash); }
 /* Markers and bars sit on a ring of the gap color, so neighbours never touch (CH1: they're 1.7:1 apart, the gap 3:1). */
 .srp-chart__marker, .srp-chart__bar:not([fill]) { fill: var(--srp-chart-color); }
 .srp-chart__marker, .srp-chart__bar { stroke: var(--chart-separator, var(--surface-behind, var(--bg))); stroke-width: var(--srp-chart-ring); paint-order: stroke; }
 .srp-chart__bar { stroke-width: var(--stroke-width-1); }
+.srp-chart__bar--unfinished { stroke: var(--srp-chart-color); fill-opacity: var(--chart-unfinished-opacity, 0.2); paint-order: normal; }
 .srp-chart__pattern-fill { fill: var(--srp-chart-color); }
 /* An area is its series' color, faint, under the line; stacked ones meet without overlapping. */
 .srp-chart__area { fill: var(--srp-chart-color); fill-opacity: var(--chart-area-opacity, 0.2); stroke: none; pointer-events: none; }
@@ -103,6 +106,7 @@
      inside an SVG, whose parts the browser paints whatever moves them (only the outer svg can get its own layer), so a
      clip or a scale would cost the same as the dash; they run once, on a small box, and never under reduced motion. */
   .srp-chart__plot .srp-chart__line { stroke-dasharray: var(--srp-chart-path) var(--srp-chart-path); animation: srp-chart-draw var(--srp-chart-in) var(--ease-enter) both; }
+  .srp-chart__plot .srp-chart__rest { animation: srp-chart-fade var(--motion-enter-md) var(--ease-enter) both; animation-delay: var(--srp-chart-marker-delay); }
   .srp-chart__plot .srp-chart__marker { animation: srp-chart-fade var(--motion-enter-md) var(--ease-enter) both; animation-delay: var(--srp-chart-marker-delay); }
   .srp-chart__plot .srp-chart__bar { transform-box: fill-box; transform-origin: var(--sizing-1-2) var(--sizing-full); animation: srp-chart-grow var(--srp-chart-in) var(--ease-settle) both; }
   .srp-chart__plot .srp-chart__bar--neg { transform-origin: var(--sizing-1-2) 0; }

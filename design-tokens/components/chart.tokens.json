@@ -283,6 +283,16 @@
             "cssVar": "--chart-area-opacity"
           }
         }
+      },
+      "unfinished-opacity": {
+        "$type": "number",
+        "$value": 0.2,
+        "$description": "unfinished: how much of its series' color the last bar's fill shows (20% opacity).",
+        "$extensions": {
+          "com.serupa": {
+            "cssVar": "--chart-unfinished-opacity"
+          }
+        }
       }
     },
     "radius": {

@@ -30,6 +30,7 @@ export const labels: SerupaLabels = {
   chartShare: (value, percent) => value + ' (' + percent + ')',
   chartTotal: (total) => 'Yhteensä: ' + total,
   chartCategory: 'Luokka',
+  chartSoFar: (category) => category + ' (tähän mennessä)',
   chartShowTable: 'Näytä taulukkona',
   chartShowChart: 'Näytä kaaviona',
   collapseAll: 'Tiivistä kaikki',

@@ -49,6 +49,10 @@ export interface ChartProps extends Omit<React.HTMLAttributes<HTMLElement>, 'chi
   formatValue?: ((value: number) => string) | undefined;
   /** The heading of the categories' column in the table. Default: "Category" (labels.chartCategory). */
   categoryLabel?: string | undefined;
+  /** The last category isn't over yet (today, this month), so its lower number isn't read as a drop: the line to it is
+      dashed, its bar is an outline over a light fill, and it says "so far" in its name, the tooltip and the table. For
+      'line', 'area' and 'bar'. Default: false. */
+  unfinished?: boolean | undefined;
   /** The plot's height in pixels; the width is the box's. Default: 240, or for a heatmap 32 a row plus 32 for the top edge and the axis, at least 80. */
   height?: number | undefined;
   /** Hides the legend under the chart: with a single series, or when the title already names each one. Default: false. */
@@ -67,7 +71,7 @@ export interface ChartProps extends Omit<React.HTMLAttributes<HTMLElement>, 'chi
   loadingLabel?: string | undefined;
 }
 
-const OWN = { type: 1, scale: 1, midpoint: 1, stacked: 1, title: 1, categories: 1, series: 1, formatValue: 1, categoryLabel: 1, height: 1, hideLegend: 1, view: 1, defaultView: 1, onViewChange: 1, loading: 1, loadingLabel: 1, className: 1 } as const;
+const OWN = { type: 1, scale: 1, midpoint: 1, stacked: 1, title: 1, categories: 1, series: 1, formatValue: 1, categoryLabel: 1, unfinished: 1, height: 1, hideLegend: 1, view: 1, defaultView: 1, onViewChange: 1, loading: 1, loadingLabel: 1, className: 1 } as const;
 const TYPES = ['line', 'bar', 'area', 'donut', 'heatmap'] as const;
 const SCALES = ['sequential', 'diverging'] as const;
 const ROWS = 64, ROW = 32;
@@ -165,7 +169,7 @@ interface MarksApi {
    x and y follow the same layout as the rest of the plot (start, pw, ph and the ticks' ends t0 and tN). */
 const Marks = /* @__PURE__ */ React.memo(function Marks(p: {
   series: ReadonlyArray<ChartSeries>; categories: ReadonlyArray<string>; type: (typeof TYPES)[number]; stacked: boolean;
-  start: number; pw: number; ph: number; t0: number; tN: number; width: number; rtl: boolean;
+  start: number; pw: number; ph: number; t0: number; tN: number; width: number; rtl: boolean; unfinished: boolean;
   formatValue: ((value: number) => string) | undefined; locale: string; labels: typeof words; base: string; tabS: number; tabI: number; api: React.RefObject<MarksApi>;
 }) {
   const { series, categories, type, stacked, start, pw, ph, width, rtl, labels, api } = p;
@@ -175,7 +179,9 @@ const Marks = /* @__PURE__ */ React.memo(function Marks(p: {
   const { x, py, bar } = layout(series, n, type, stacked, start, pw, ph, p.t0, p.tN, width, rtl);
   return <>{series.map((sr, s) => {
     let d = '', open = false;
-    for (let i = 0; i < n; i++) {
+    // The step to an unfinished last category is a line of its own, dashed.
+    const dashed = linear && p.unfinished && n > 1 && val(s, n - 1) != null && val(s, n - 2) != null;
+    for (let i = 0; i < (dashed ? n - 1 : n); i++) {
       if (val(s, i) == null) { open = false; continue; }
       d += `${open ? 'L' : 'M'}${at(x(i))} ${at(py(s, i))}`;
       open = true;
@@ -183,6 +189,7 @@ const Marks = /* @__PURE__ */ React.memo(function Marks(p: {
     return (
       <g key={s} className={'srp-chart__series srp-chart--s' + (s + 1)} role="group" aria-label={series.length > 1 ? sr.name : undefined}>
         {linear && d ? <path className="srp-chart__line" d={d} pathLength={1} aria-hidden /> : null}
+        {dashed ? <path className="srp-chart__rest" d={`M${at(x(n - 2))} ${at(py(s, n - 2))}L${at(x(n - 1))} ${at(py(s, n - 1))}`} aria-hidden /> : null}
         {Array.from({ length: n }, (_, i) => {
           const v = val(s, i);
           if (v == null) return null;
@@ -190,14 +197,14 @@ const Marks = /* @__PURE__ */ React.memo(function Marks(p: {
           const common = {
             ref: (el: SVGElement | null) => api.current.point(key, el),
             role: 'img',
-            'aria-label': labels.chartPoint(series.length > 1 ? sr.name : null, categories[i] ?? '', fmt(v)),
+            'aria-label': labels.chartPoint(series.length > 1 ? sr.name : null, p.unfinished && i === n - 1 ? labels.chartSoFar(categories[i] ?? '') : categories[i] ?? '', fmt(v)),
             tabIndex: p.tabS === s && p.tabI === i ? 0 : -1,
             onFocus: (e: React.FocusEvent<SVGElement>) => api.current.focus(s, i, e.currentTarget.matches(':focus-visible')),
             onBlur: () => api.current.blur(),
           };
           if (linear) return <path key={i} {...common} className="srp-chart__marker srp-chart__point" d={markerPath(s, x(i), py(s, i), MARKER)} />;
           const b = bar(s, i);
-          return <rect key={i} {...common} className={cn('srp-chart__bar srp-chart__point', b.neg && 'srp-chart__bar--neg')} x={at(b.x)} y={at(b.y)} width={at(b.w)} height={at(b.h)}
+          return <rect key={i} {...common} className={cn('srp-chart__bar srp-chart__point', b.neg && 'srp-chart__bar--neg', p.unfinished && i === n - 1 && 'srp-chart__bar--unfinished')} x={at(b.x)} y={at(b.y)} width={at(b.w)} height={at(b.h)}
             fill={s && series.length > 1 ? `url(#${p.base}-p${s})` : undefined} />;
         })}
       </g>
@@ -224,6 +231,9 @@ function ChartRender({ ref, series: givenSeries, ...props }: ChartProps & React.
   const waiting = busy && !n;   // nothing to draw yet: the placeholder
   const height = Math.max(80, Math.round(Number(props.height) || (heat ? series.length * ROW + PAD_TOP + AXIS : 240)));
   const fmt = (v: number) => (props.formatValue ? props.formatValue(v) : displayNumber(v, locale));
+  const unfinished = !!props.unfinished && (type === 'line' || type === 'area' || type === 'bar');
+  // A category as it's said: the last one with "so far" while it isn't over.
+  const said = (i: number) => { const c = categories[i] ?? ''; return unfinished && i === n - 1 ? labels.chartSoFar(c) : c; };
   const [ownView, setOwnView] = React.useState<ChartView>(() => oneOf(VIEWS, props.defaultView, 'chart'));
   const view = oneOf(VIEWS, props.view, ownView);
   const [width, setWidth] = React.useState(WIDTH);
@@ -435,7 +445,7 @@ function ChartRender({ ref, series: givenSeries, ...props }: ChartProps & React.
   const tip = shown == null || !tipRows.length ? null
     : donut ? { i: shown, title: slices[shown]?.name, x: flip(cx + R * Math.cos(mid)), y: cy + R * Math.sin(mid) }
       : heat ? { i: shown, title: categories[shown], x: cell(tipRows[0]!.s, shown).x + band / 2, y: cell(tipRows[0]!.s, shown).y + rh / 2 }
-        : { i: shown, title: categories[shown], x: xAt(shown), y: Math.min(...tipRows.map((r) => py(r.s, shown))) };
+        : { i: shown, title: said(shown), x: xAt(shown), y: Math.min(...tipRows.map((r) => py(r.s, shown))) };
   // Beside the category, on the other side near the edge, inside the frame: set through the CSSOM, which a strict
   // style-src allows.
   // every render: the tip's size follows its words, which change with the category, the series and the format.
@@ -492,7 +502,7 @@ function ChartRender({ ref, series: givenSeries, ...props }: ChartProps & React.
           <TableBody>
             {order.map((i) => (
               <TableRow key={i}>
-                <TableHeaderCell scope="row">{categories[i]}</TableHeaderCell>
+                <TableHeaderCell scope="row">{said(i)}</TableHeaderCell>
                 {series.map((_, s) => { const v = val(s, i); return <TableCell key={s} align="end">{v == null ? labels.chartNoValue : fmt(v)}</TableCell>; })}
               </TableRow>
             ))}
@@ -575,7 +585,7 @@ function ChartRender({ ref, series: givenSeries, ...props }: ChartProps & React.
                 </g>
               ) : null}
               {shown != null ? <line className="srp-chart__cursor" aria-hidden x1={at(xAt(shown))} x2={at(xAt(shown))} y1={PAD_TOP} y2={PAD_TOP + ph} /> : null}
-              <Marks series={series} categories={categories} type={type} stacked={stacked} start={start} pw={pw} ph={ph} t0={t0} tN={tN} width={width} rtl={rtl}
+              <Marks series={series} categories={categories} type={type} stacked={stacked} start={start} pw={pw} ph={ph} t0={t0} tN={tN} width={width} rtl={rtl} unfinished={unfinished}
                 formatValue={props.formatValue} locale={locale} labels={labels} base={base} tabS={current ? current.s : -1} tabI={current ? current.i : -1} api={api} />
               {focus && focus.ring && val(focus.s, focus.i) != null ? (() => {
                 // The focus ring, a gap away from the point so it shows against the series' own color.

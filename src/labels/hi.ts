@@ -27,6 +27,7 @@ export const labels: SerupaLabels = {
   chartShare: (value, percent) => value + ' (' + percent + ')',
   chartTotal: (total) => 'कुल: ' + total,
   chartCategory: 'श्रेणी',
+  chartSoFar: (category) => category + ' (अब तक)',
   chartShowTable: 'तालिका के रूप में दिखाएँ',
   chartShowChart: 'चार्ट के रूप में दिखाएँ',
   collapseAll: 'सभी बंद करें',

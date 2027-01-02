@@ -1,0 +1,32 @@
+/* ---------------------------------------------------------------
+   StatTabs: one card. Across its top, a strip of equal cells, each a small muted label over a large number with its
+   change beside it, and a hairline between cells. The chosen cell is the card's own surface with Tabs' 2px line under
+   it; the others sit a shade back. Under the strip, the chosen number's panel. Too many cells for the width scroll
+   sideways, as tabs do. Every value reads one of its own tokens (stat-tabs.tokens.json).
+   --------------------------------------------------------------- */
+@layer srp.components {
+.srp-stat-tabs {
+  border: var(--stat-tabs-border-width, var(--border-width-1)) solid var(--stat-tabs-border, var(--separator));
+  border-radius: var(--stat-tabs-radius, var(--radius-container));
+  background: var(--stat-tabs-bg, var(--bg-raised)); --surface-behind: var(--stat-tabs-bg, var(--bg-raised));
+  box-shadow: var(--stat-tabs-shadow, var(--elevation-rest));
+  color: var(--stat-tabs-stat-text, var(--fg));
+}
+/* The strip's top corners follow the card's, inside its border. The role makes these win over Tabs' own rules. */
+.srp-stat-tabs__tabs > .srp-stat-tabs__list[role='tablist'] { gap: var(--spacing-0); --srp-stat-tabs-corner: calc(var(--stat-tabs-radius, var(--radius-container)) - var(--stat-tabs-border-width, var(--border-width-1))); border-start-start-radius: var(--srp-stat-tabs-corner); border-start-end-radius: var(--srp-stat-tabs-corner); }
+.srp-stat-tabs__list > .srp-stat-tabs__tab[role='tab'] {
+  flex: 1 0 auto; /* stylelint-disable-line serupa/no-raw-value -- grow into equal shares, never shrink below the number */
+  min-inline-size: var(--stat-tabs-tab-width, var(--spacing-32)); block-size: auto; justify-content: flex-start;
+  padding: var(--stat-tabs-padding, var(--spacing-4)); border-radius: var(--spacing-0); text-align: start;
+  background: var(--stat-tabs-tab-bg, var(--fill-quaternary)); color: var(--stat-tabs-label-text, var(--fg-secondary));
+}
+.srp-stat-tabs__tab + .srp-stat-tabs__tab { border-inline-start: var(--border-width-1) solid var(--stat-tabs-border, var(--separator)); }
+@media (hover: hover) { .srp-stat-tabs__list > .srp-stat-tabs__tab[role='tab']:hover:not(:disabled) { background: var(--stat-tabs-tab-bg-hover, var(--fill-tertiary)); } }
+.srp-stat-tabs__list > .srp-stat-tabs__tab[role='tab'][aria-selected='true'] { background: transparent; color: var(--stat-tabs-stat-text, var(--fg)); }
+.srp-stat-tabs__label { display: block; font-weight: var(--font-medium); }
+.srp-stat-tabs__figure { display: flex; align-items: center; gap: var(--spacing-2); margin-block-start: var(--spacing-1); }
+.srp-stat-tabs__stat { color: var(--stat-tabs-stat-text, var(--fg)); font-size: var(--stat-tabs-stat-size, var(--text-2xl)); line-height: var(--stat-tabs-stat-line-height, var(--text-2xl--line-height)); font-weight: var(--stat-tabs-stat-weight, var(--font-semibold)); font-variant-numeric: tabular-nums; }
+.srp-stat-tabs__tab:disabled .srp-stat-tabs__stat { color: inherit; }
+.srp-stat-tabs__tabs > .srp-stat-tabs__panel[role='tabpanel'] { padding: var(--stat-tabs-padding, var(--spacing-4)); }
+@media (forced-colors: active) { .srp-stat-tabs { border-color: CanvasText; } }
+}

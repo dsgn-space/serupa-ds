@@ -28,6 +28,7 @@ export const labels: SerupaLabels = {
   chartShare: (value, percent) => value + ' (' + percent + ')',
   chartTotal: (total) => 'Tổng: ' + total,
   chartCategory: 'Danh mục',
+  chartSoFar: (category) => category + ' (đến nay)',
   chartShowTable: 'Hiển thị dạng bảng',
   chartShowChart: 'Hiển thị dạng biểu đồ',
   collapseAll: 'Thu gọn tất cả',

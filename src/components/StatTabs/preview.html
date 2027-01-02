@@ -1,0 +1,15 @@
+<!doctype html>
+<html>
+<head><meta charset="utf-8"><title>StatTabs — preview</title>
+<style>
+  body { margin: 0; padding: 16px; background: var(--bg); color: var(--fg); font-family: var(--font-sans); }
+</style>
+</head>
+<body>
+<div id="root"></div>
+<script>
+  var T = window.Serupa, h = React.createElement;
+  ReactDOM.createRoot(document.getElementById('root')).render(h(T.StatTabs, { 'aria-label': 'Traffic', items: [{ value: 'a', label: 'Visitors', stat: '1,204', change: { amount: '12%', direction: 'up' } }, { value: 'b', label: 'Page views', stat: '3,960', change: { amount: '3%', direction: 'down' } }], children: function (v) { return 'The chart of ' + (v === 'a' ? 'visitors' : 'page views'); } }));
+</script>
+</body>
+</html>

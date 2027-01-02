@@ -1,0 +1,157 @@
+{
+  "statTabs": {
+    "$description": "StatTabs's component tokens. Each one is an optional override: set the CSS variable (--stat-tabs-<name>) on the page, a container or one StatTabs, and every StatTabs inside follows. Unset, it uses the shared token it references here; tools/test/foundation.mjs checks that bundle.css uses exactly these defaults.",
+    "color": {
+      "bg": {
+        "$type": "color",
+        "$value": "{color.bg-raised}",
+        "$description": "The card, and so the chosen number's cell and the panel.",
+        "$extensions": {
+          "com.serupa": {
+            "cssVar": "--stat-tabs-bg"
+          }
+        }
+      },
+      "border": {
+        "$type": "color",
+        "$value": "{color.separator}",
+        "$description": "The card's edge and the line between two cells.",
+        "$extensions": {
+          "com.serupa": {
+            "cssVar": "--stat-tabs-border"
+          }
+        }
+      },
+      "tab-bg": {
+        "$type": "color",
+        "$value": "{color.fill-quaternary}",
+        "$description": "A cell that isn't chosen: a shade back from the card.",
+        "$extensions": {
+          "com.serupa": {
+            "cssVar": "--stat-tabs-tab-bg"
+          }
+        }
+      },
+      "tab-bg-hover": {
+        "$type": "color",
+        "$value": "{color.fill-tertiary}",
+        "$description": "A cell under the pointer.",
+        "$extensions": {
+          "com.serupa": {
+            "cssVar": "--stat-tabs-tab-bg-hover"
+          }
+        }
+      },
+      "label-text": {
+        "$type": "color",
+        "$value": "{color.fg-secondary}",
+        "$description": "The labels (4.5:1 on a cell).",
+        "$extensions": {
+          "com.serupa": {
+            "cssVar": "--stat-tabs-label-text"
+          }
+        }
+      },
+      "stat-text": {
+        "$type": "color",
+        "$value": "{color.fg}",
+        "$description": "The numbers, and the chosen cell's label.",
+        "$extensions": {
+          "com.serupa": {
+            "cssVar": "--stat-tabs-stat-text"
+          }
+        }
+      }
+    },
+    "typography": {
+      "stat-weight": {
+        "$type": "fontWeight",
+        "$value": "{typography.font-semibold}",
+        "$description": "The numbers' weight.",
+        "$extensions": {
+          "com.serupa": {
+            "cssVar": "--stat-tabs-stat-weight"
+          }
+        }
+      }
+    },
+    "fontSize": {
+      "stat-size": {
+        "$type": "dimension",
+        "$value": "{fontSize.text-2xl}",
+        "$description": "The numbers, as StatTile's.",
+        "$extensions": {
+          "com.serupa": {
+            "cssVar": "--stat-tabs-stat-size"
+          }
+        }
+      },
+      "stat-line-height": {
+        "$type": "dimension",
+        "$value": "{fontSize.text-2xl--line-height}",
+        "$description": "The numbers' line height.",
+        "$extensions": {
+          "com.serupa": {
+            "cssVar": "--stat-tabs-stat-line-height"
+          }
+        }
+      }
+    },
+    "spacing": {
+      "padding": {
+        "$type": "dimension",
+        "$value": "{spacing.spacing-4}",
+        "$description": "Space inside a cell and the panel (16px).",
+        "$extensions": {
+          "com.serupa": {
+            "cssVar": "--stat-tabs-padding"
+          }
+        }
+      },
+      "tab-width": {
+        "$type": "dimension",
+        "$value": "{spacing.spacing-32}",
+        "$description": "The narrowest a cell is before the row scrolls (128px).",
+        "$extensions": {
+          "com.serupa": {
+            "cssVar": "--stat-tabs-tab-width"
+          }
+        }
+      }
+    },
+    "shadow": {
+      "shadow": {
+        "$type": "shadow",
+        "$value": "{shadow.elevation-rest}",
+        "$description": "The card's shadow.",
+        "$extensions": {
+          "com.serupa": {
+            "cssVar": "--stat-tabs-shadow"
+          }
+        }
+      }
+    },
+    "border": {
+      "radius": {
+        "$type": "dimension",
+        "$value": "{radius.radius-container}",
+        "$description": "The card's corners.",
+        "$extensions": {
+          "com.serupa": {
+            "cssVar": "--stat-tabs-radius"
+          }
+        }
+      },
+      "border-width": {
+        "$type": "dimension",
+        "$value": "{borders.border-width-1}",
+        "$description": "The card's edge (1px).",
+        "$extensions": {
+          "com.serupa": {
+            "cssVar": "--stat-tabs-border-width"
+          }
+        }
+      }
+    }
+  }
+}

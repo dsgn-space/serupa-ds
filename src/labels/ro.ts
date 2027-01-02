@@ -33,6 +33,7 @@ export const labels: SerupaLabels = {
   chartShare: (value, percent) => value + ' (' + percent + ')',
   chartTotal: (total) => 'Total: ' + total,
   chartCategory: 'Categorie',
+  chartSoFar: (category) => category + ' (până acum)',
   chartShowTable: 'Afișează ca tabel',
   chartShowChart: 'Afișează ca grafic',
   collapseAll: 'Restrânge tot',
