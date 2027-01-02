@@ -1,7 +1,7 @@
 /* ---------------------------------------------------------------
    Calendar: a header (previous and next month buttons around the month and year) over a 7 × 6 grid of 32px
    days with muted weekday names. Days of the other months are muted, today is primary, the
-   selected day is filled in primary, a day under the pointer is secondary (a day of another month reads in full text there), and stays so while held. Disabled days are faded and
+   selected day is filled in primary, a day under the pointer is secondary (a day of another month reads in full text there), and one step darker while held. Disabled days are faded and
    struck through. Always six weeks tall, so it doesn't jump between months.
    --------------------------------------------------------------- */
 @layer srp.components {
@@ -36,10 +36,6 @@
 .srp-calendar__grid th { height: var(--srp-cal-day); padding: var(--spacing-0); color: var(--calendar-weekday-color, var(--fg-secondary)); font-size: var(--text-xs); line-height: var(--text-xs--line-height); font-weight: var(--font-medium); text-align: center; white-space: nowrap; }
 .srp-calendar__grid td { padding: var(--spacing-0); text-align: center; }
 .srp-calendar__grid tbody tr + tr td { padding-block-start: var(--srp-cal-row-gap); }
-/* Held down, a day or a month keeps the fill it has. --calendar-day-bg-pressed, going in 22.0.0, still colors a held
-   one where it's set. The heading, a ghost button like the arrows beside it, takes their pressed fill. */
-.srp-calendar :is(.srp-calendar__period, .srp-calendar__day):active:not([aria-disabled="true"], [data-selected], .srp-calendar__day--in-range) { background: var(--calendar-day-bg-pressed, transparent); }
-@media (hover: hover) { .srp-calendar :is(.srp-calendar__period, .srp-calendar__day):active:not([aria-disabled="true"], [data-selected], .srp-calendar__day--in-range) { background: var(--calendar-day-bg-pressed, var(--calendar-day-bg-hover, var(--fill-secondary))); } }
 /* The heading (Calendar.tsx): the month and year as a button that opens the year's months, and there the year, which
    opens twelve years. A ghost button, as tall as the month buttons beside it. */
 .srp-calendar__heading {
@@ -69,6 +65,7 @@ button.srp-calendar__heading:active { background: var(--calendar-day-bg-pressed,
   background: transparent; color: inherit; font: inherit; font-variant-numeric: tabular-nums; cursor: var(--cursor-interactive); touch-action: manipulation;
 }
 @media (hover: hover) { .srp-calendar__period:hover:not([aria-disabled="true"]) { background: var(--calendar-day-bg-hover, var(--fill-secondary)); } }
+.srp-calendar__period:active:not([aria-disabled="true"], [data-selected]) { background: var(--calendar-day-bg-pressed, var(--fill)); }
 .srp-calendar__period:focus { outline: none; }
 .srp-calendar__period:focus-visible { outline: var(--focus-ring-width) solid var(--calendar-focus-ring, var(--srp-focus-ring, var(--fg-accent))); outline-offset: var(--focus-ring-offset); }
 .srp-calendar__period:where([data-today]) { color: var(--calendar-today-color, var(--fg-accent)); font-weight: var(--calendar-today-weight, var(--font-normal)); }
@@ -86,6 +83,7 @@ button.srp-calendar__heading:active { background: var(--calendar-day-bg-pressed,
   background: transparent; color: inherit; font: inherit; font-variant-numeric: tabular-nums; cursor: var(--cursor-interactive); touch-action: manipulation;
 }
 @media (hover: hover) { .srp-calendar__day:hover:not([aria-disabled="true"]) { background: var(--calendar-day-bg-hover, var(--fill-secondary)); } }
+.srp-calendar__day:active:not([aria-disabled="true"], [data-selected], .srp-calendar__day--in-range) { background: var(--calendar-day-bg-pressed, var(--fill)); }
 .srp-calendar__day:focus { outline: none; }
 .srp-calendar__day:focus-visible { outline: var(--focus-ring-width) solid var(--calendar-focus-ring, var(--srp-focus-ring, var(--fg-accent))); outline-offset: var(--focus-ring-offset); }
 .srp-calendar__day:where([data-outside]) { color: var(--calendar-outside-color, var(--fg-tertiary)); }   /* under 4.5:1, 3:1 or more: Diki's choice, as the days beside the month step back */
@@ -107,8 +105,9 @@ button.srp-calendar__heading:active { background: var(--calendar-day-bg-pressed,
 .srp-calendar__day--range-start { border-start-end-radius: var(--spacing-0); border-end-end-radius: var(--spacing-0); }
 .srp-calendar__day--range-end { border-start-start-radius: var(--spacing-0); border-end-start-radius: var(--spacing-0); }
 .srp-calendar__day:focus-visible { position: relative; z-index: var(--z-10); }
-/* Under the pointer the band's tint is laid once more. */
+/* Under the pointer the band's tint is laid once more, and while held twice more. */
 @media (hover: hover) { .srp-calendar__day--in-range:hover:not([aria-disabled="true"]) { background: linear-gradient(var(--calendar-range-bg, var(--accent-subtle)), var(--calendar-range-bg, var(--accent-subtle))), var(--calendar-range-bg, var(--accent-subtle)); color: var(--calendar-range-color, var(--fg)); } }
+.srp-calendar__day--in-range:active:not([aria-disabled="true"]) { background: linear-gradient(var(--calendar-range-bg, var(--accent-subtle)), var(--calendar-range-bg, var(--accent-subtle))), linear-gradient(var(--calendar-range-bg, var(--accent-subtle)), var(--calendar-range-bg, var(--accent-subtle))), var(--calendar-range-bg, var(--accent-subtle)); color: var(--calendar-range-color, var(--fg)); }
 @media (forced-colors: active) { .srp-calendar__day:where([data-selected]), .srp-calendar__period:where([data-selected]) { background: Highlight; color: HighlightText; forced-color-adjust: none; } .srp-calendar__day:where([data-today]), .srp-calendar__period:where([data-today]) { text-decoration: underline; } .srp-calendar__day--in-range { border: var(--border-width-1) dashed Highlight; } }
 /* Presets (RU11): shortcuts in a column before the days, past a divider as tall as the calendar, drawn as a dropdown's
    options: 32px rows 4px apart and 4px from the popup's edges, the one the value matches tinted with a check at its end.
@@ -138,6 +137,7 @@ button.srp-calendar__heading:active { background: var(--calendar-day-bg-pressed,
 .srp-calendar__preset:focus-visible { outline: var(--focus-ring-width) solid var(--calendar-focus-ring, var(--srp-focus-ring, var(--fg-accent))); outline-offset: var(--spacing-0); }
 .srp-calendar__preset[aria-pressed="true"] { background: var(--calendar-preset-bg-active, var(--accent-subtle)); }
 @media (hover: hover) { .srp-calendar__preset[aria-pressed="true"]:hover:not([aria-disabled="true"]) { background: linear-gradient(var(--calendar-preset-bg-active, var(--accent-subtle)), var(--calendar-preset-bg-active, var(--accent-subtle))), var(--calendar-preset-bg-active, var(--accent-subtle)); } }
+.srp-calendar__preset[aria-pressed="true"]:active:not([aria-disabled="true"]) { background: linear-gradient(var(--calendar-preset-bg-active, var(--accent-subtle)), var(--calendar-preset-bg-active, var(--accent-subtle))), linear-gradient(var(--calendar-preset-bg-active, var(--accent-subtle)), var(--calendar-preset-bg-active, var(--accent-subtle))), var(--calendar-preset-bg-active, var(--accent-subtle)); }
 /* Every row keeps the check's room, so the column is as wide whichever is chosen. */
 .srp-calendar__preset-check { visibility: hidden; flex-shrink: 0; color: var(--calendar-preset-text-active, var(--fg-accent)); font-size: var(--spacing-4); }
 .srp-calendar__preset[aria-pressed="true"] .srp-calendar__preset-check { visibility: visible; }

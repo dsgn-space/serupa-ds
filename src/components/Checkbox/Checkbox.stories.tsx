@@ -120,12 +120,12 @@ export const CardsLabelFirst: Story = {
 };
 /** An icon in its own column: the title and description share one edge. */
 export const CardsWithIcon: Story = {
-  render: () => <div className="max-w-sm"><Field group label="Notify me by">
-    <CheckboxGroup name="channels" variant="card" defaultValue={['mail']}>
+  render: () => <div className="grid gap-6 sm:grid-cols-2">
+    {(['end', 'start'] as const).map((side) => <CheckboxGroup key={side} aria-label={'Notify me by, label at the ' + side} name={'channels-' + side} variant="card" labelPlacement={side} defaultValue={['mail']}>
       <Checkbox value="mail" icon={Mail} description="A summary every morning">Email</Checkbox>
       <Checkbox value="phone" icon={Call} description="Only when something needs you">Phone</Checkbox>
-    </CheckboxGroup>
-  </Field></div>,
+    </CheckboxGroup>)}
+  </div>,
 };
 /** The error turns every card's edge red, since any of them would fix it. */
 export const CardsInvalid: Story = {

@@ -401,11 +401,13 @@ describe('CheckboxGroup', () => {
   test('icon: in a column of its own, so the label and description share one edge, on either side of the box; it stays out of the name', async () => {
     const screen = await render(<div style={{ width: 320 }}><CheckboxGroup aria-label="Type" variant="card">
       <Checkbox value="a" icon={<svg width="16" height="16" />} description="One person runs it">Sole trader</Checkbox>
-      <Checkbox value="b" labelPlacement="start" icon={<svg width="16" height="16" />} description="Two or more people">Partnership</Checkbox>
+      <Checkbox value="b" disabled labelPlacement="start" icon={<svg width="16" height="16" />} description="Two or more people">Partnership</Checkbox>
     </CheckboxGroup></div>);
     const left = (text: string) => screen.getByText(text).element().getBoundingClientRect().left;
     const icons = [...document.querySelectorAll('label > span > svg')].map((e) => e.getBoundingClientRect());
     expect(left('Sole trader')).toBe(left('One person runs it'));
+    // Quieter than the label, and as faint as the rest of the card once it's disabled.
+    expect([...document.querySelectorAll('label > span > svg')].map((e) => getComputedStyle(e).color)).toEqual([color('var(--fg-secondary)'), color('var(--fg-tertiary)')]);
     expect(left('Partnership')).toBe(left('Two or more people'));
     expect(left('Sole trader')).toBeGreaterThan(icons[0]!.right);
     expect(left('Partnership')).toBeGreaterThan(icons[1]!.right);
@@ -432,16 +434,17 @@ describe('CheckboxGroup', () => {
     await expect.poll(() => css(b!).borderTopColor).toBe(color('var(--border-strong)'));   // an unchecked one still answers
   });
 
-  test('variant tile: no box to see, the whole tile to press, and a thicker primary edge once checked', async () => {
+  test('variant tile: no box to see, the whole tile to press, and a card\'s 1px primary edge once checked', async () => {
     await render(<CheckboxGroup aria-label="Pick" variant="tile" orientation="horizontal" defaultValue={['s']}><Checkbox value="s">S</Checkbox><Checkbox value="m">M</Checkbox></CheckboxGroup>);
     const input = (name: string) => page.getByRole('checkbox', { name, exact: true }).element() as HTMLInputElement;
     const tile = (name: string) => input(name).closest('label') as HTMLElement;
     expect(getComputedStyle(input('M')).opacity).toBe('0');
     expect(input('M').getBoundingClientRect().width).toBeGreaterThan(40);
-    expect(getComputedStyle(tile('S')).boxShadow).not.toBe('none');
-    expect(getComputedStyle(tile('M')).boxShadow).toBe('none');
+    const edge = (name: string) => { const c = getComputedStyle(tile(name)); return [c.borderTopWidth, c.borderTopColor, c.boxShadow]; };
+    expect(edge('S')).toEqual(['1px', color('var(--fg-accent)'), 'none']);
+    expect(edge('M')[1]).not.toBe(color('var(--fg-accent)'));
     await page.getByRole('checkbox', { name: 'M', exact: true }).click();
-    await expect.poll(() => getComputedStyle(tile('M')).boxShadow).not.toBe('none');
+    await expect.poll(() => edge('M')).toEqual(['1px', color('var(--fg-accent)'), 'none']);
   });
 
   test('variant card, disabled: a fainter edge, and a checked one a neutral fill in place of the tint', async () => {

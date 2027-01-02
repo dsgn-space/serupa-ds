@@ -4,7 +4,7 @@ The source of the Foundations pages in Storybook (`docs/foundations/*.mdx` show 
 
 ## Themes
 
-A theme is a brand color and a mode, nothing else. There is one for each accent color in the palette, in light and dark: 34 in all, and blue is the default. Type, spacing, corners and components are the same in every one, so a screen built once works in all of them.
+A theme is a brand color and a mode. There are 34: each of the 17 accent colors in the palette, in light and dark. Blue is the default. Type, spacing, corners and components are the same in every theme.
 
 Set the theme on any element, and everything inside follows:
 
@@ -31,7 +31,7 @@ Each setting is an attribute. Put it on `<html>` for a whole app, or on one sect
 | `data-radius` | `sharp`, `round`, `default` | How round every corner is |
 | `data-shadow` | `brand`, `neutral` | Shadows tinted with the brand color |
 | `data-type-scale` | `fluid`, `fixed` | Headings that follow the width of the window, never under 20px |
-| `data-motion` | `reduce` | The same calm as the device's reduced motion setting |
+| `data-motion` | `reduce` | Less motion, as with the device's reduced motion setting |
 
 ### Let people switch
 
@@ -95,9 +95,9 @@ It makes the brand's eleven shades, 50 to 950, from the color's hue, with the co
 
 ## Alias tokens
 
-An alias gives a color a job instead of a hue: `accent`, `fg-secondary`, `separator`. Each one points at a palette color, and a theme changes where it points. Build with aliases, and a screen follows every brand and mode by itself; a palette color such as `blue-600` stays the same in all of them.
+An alias token is named for what it colors: `accent`, `fg-secondary`, `separator`. Each one points at a palette color, and a theme changes which one. Use aliases in your app, so it follows the brand and mode; a palette color such as `blue-600` is the same in every theme.
 
-The name says the job: `bg-` for a surface, `fill` for a see-through fill over one, `fg-` for text and icons, `separator` and `border` for lines. There are no tokens for hover or pressed: those are fill layers over the item, so they add up on any surface.
+The name starts with the use: `bg-` for a surface, `fill` for a see-through fill over one, `fg-` for text and icons, `separator` and `border` for lines. There are no tokens for hover or pressed: those are fill layers over the item, so they add up on any surface.
 
 ### Backgrounds
 
@@ -1013,7 +1013,7 @@ Every interactive component moves through the same eight states, in this order o
 | --- | --- | --- | --- |
 | Rest | Nothing is happening | The component's own colors | — |
 | Hover | A pointer is over it (`:hover`, only on devices that hover) | The `fill-secondary` layer over the item, or darker text. On a tinted item, the tint once more | `fill-secondary`, `accent-subtle` |
-| Pressed | It's held down (`:active`, or Space and Enter on a Button) | One step past hover, as a color, never a shrink: the `fill` layer over rows, tabs, days, page buttons and buttons; a tinted item's own tint twice more; a solid fill at 76% opacity (`accent`, `danger`); an `fg-tertiary` edge for a held field, checkbox or radio; a wash of the text color over a linked card. A toggle (ToggleButton, ToggleGroup, Switch, SegmentedControl) has none: its on or off look follows at once, and a color in between reads as a flicker. A shrink is hard to see under a finger and reads as a glitch on a small control, so only Slider's thumb changes size, growing while it's dragged | `fill`, `accent at 76%`, `danger at 76%`, the `…-bg-pressed` component tokens |
+| Pressed | It's held down (`:active`, or Space and Enter on a Button) | One step past hover, as a color, never a shrink: the `fill` layer over rows, tabs, days, page buttons and buttons; a tinted item's own tint twice more; a solid fill at 76% opacity (`accent`, `danger`); an `fg-tertiary` edge for a held field, checkbox or radio; a wash of the text color over a linked card. It comes and goes at once where the choice flips its color at once (ToggleButton, a tag, a day). Switch and SegmentedControl have none, since their thumb slides to the new place. A shrink is hard to see under a finger and reads as a glitch on a small control, so only Slider's thumb changes size, growing while it's dragged | `fill`, `accent at 76%`, `danger at 76%`, the `…-bg-pressed` component tokens |
 | Focus | Keyboard focus (`:focus-visible`) | A 2px `fg-accent` outline, 2px out (inset where the box clips it) | `fg-accent`, `focus-ring-width`, `focus-ring-offset` |
 | Selected | It's the current choice (`aria-selected`, `aria-current`, `aria-checked`, `aria-pressed`) | `accent` fill or indicator, or an `accent-subtle` tint for a chosen row or option and the current page. An option in a list has a check too | `accent`, `fg-on-accent`, `accent-subtle`, `fg-accent` |
 | Dragged | It's being moved, by pointer or by keyboard (SortableList, Kanban) | Lifted: a `fg-accent` border and the `elevation-raised` shadow, a `grabbing` cursor; a `Highlight` outline in forced colors | `fg-accent`, `elevation-raised` |

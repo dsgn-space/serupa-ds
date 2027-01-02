@@ -134,9 +134,8 @@
       },
       "period-bg-pressed": {
         "$type": "color",
-        "$value": "{color.fill-secondary}",
-        "$description": "Removed in 22.0.0: a held period keeps its fill. While it lasts, a color set here still shows under a press.",
-        "$deprecated": "Removed in 22.0.0: a held period keeps its fill. While it lasts, a color set here still shows under a press.",
+        "$value": "{color.fill}",
+        "$description": "A period while it’s held down, one step past hover.",
         "$extensions": {
           "com.serupa": {
             "cssVar": "--period-picker-period-bg-pressed"

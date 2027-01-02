@@ -2,7 +2,7 @@ import * as React from 'react';
 import { describe, expect, test } from 'vitest';
 import { render } from 'vitest-browser-react';
 import { userEvent } from 'vitest/browser';
-import { THEMES, color, contrast, forcedColors, press, settle, withMotion, iconPoints, settled, disabledLook } from '../../../tools/test/vitest/helpers';
+import { THEMES, color, contrast, forcedColors, press, settle, withMotion, iconPoints, settled, disabledLook, tinted } from '../../../tools/test/vitest/helpers';
 import { Button } from '../Button/Button';
 import { IconButton } from '../IconButton/IconButton';
 import { Tooltip } from '../Tooltip/Tooltip';
@@ -588,6 +588,18 @@ describe('Menu', () => {
       for (const [k, fg, back, min] of checks) { const r = contrast(fg, back); if (r < min) low.push(`${th} ${k} ${r.toFixed(2)}`); }
     }
     still.remove();
+    expect(low).toEqual([]);
+  });
+
+  test('a checked item keeps its words readable on the brand tint, at rest, highlighted and held, in every theme', () => {
+    // Laid one, two or three times over the menu (the item's three looks), as a mixed color.
+    const low: string[] = [];
+    for (const th of THEMES) {
+      document.documentElement.setAttribute('data-theme', th);
+      const checks: Array<[string, string, 1 | 2 | 3, number]> = [['label', 'var(--fg)', 3, 4.5], ['shortcut', 'var(--fg-secondary)', 1, 4.5], ['icon', 'var(--fg-secondary)', 3, 3], ['check', 'var(--fg-accent)', 3, 3]];
+      for (const [k, fg, times, min] of checks) { const r = contrast(fg, tinted(times, '--accent-subtle', 'var(--bg-raised)')); if (r < min) low.push(`${th} ${k} ${r.toFixed(2)}`); }
+    }
+    document.documentElement.removeAttribute('data-theme');
     expect(low).toEqual([]);
   });
 

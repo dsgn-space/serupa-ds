@@ -95,6 +95,22 @@ html, body { background-color: var(--bg); }
 .sb-dodont__item--dont .sb-dodont__verdict { color: var(--fg-danger); }
 @media (forced-colors: active) { .sb-dodont__item { border-top-color: CanvasText; } }
 
+/* The palette (Palette in docs/blocks.tsx). The family's name on the swatches' line, and a hairline inside each swatch, so
+   50 on a light page and 950 on a dark one still show their edge. On a phone the name stands above its shades, which wrap. */
+.sb-palette { display: grid; gap: 12px; }
+.sb-palette__family { display: flex; flex-wrap: wrap; column-gap: 4px; font-size: 12px; line-height: 18px; }
+.sb-palette__family > strong { flex: 0 0 72px; line-height: 48px; }
+.sb-palette__row { flex: 1 1 20rem; min-width: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(48px, 1fr)); gap: 4px; }
+.sb-palette__shade { display: block; min-width: 0; margin: 0; padding: 0; border: 0; border-radius: 6px; background: none; color: inherit; font: inherit; text-align: start; cursor: pointer; touch-action: manipulation; }
+.sb-palette__shade > span { display: block; }
+.sb-palette__shade > code { display: block; padding: 0; border: 0; background: none; color: inherit; font-size: 10px; }
+.sb-palette__shade > .sb-palette__swatch { display: grid; place-items: center; height: 48px; border-radius: 6px; box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--fg) 10%, transparent); font-size: 20px; }
+/* The copy icon shows under a pointer or keyboard focus, the check wherever a press copied. */
+.sb-palette__swatch > * { visibility: hidden; }
+@media (hover: hover) { .sb-palette__shade:hover .sb-palette__swatch > * { visibility: visible; } }
+.sb-palette__shade:is(:focus-visible, [data-copied]) .sb-palette__swatch > * { visibility: visible; }
+.sb-palette__shade:focus-visible { outline: 2px solid var(--srp-focus-ring, var(--fg-accent)); outline-offset: 2px; }
+
 /* The boolean switch in every theme: Storybook draws the half that isn't chosen in 50%-alpha text (2.75:1 on its
    light track), so it takes the text color instead; the chosen half still stands out as the raised chip. */
 .docblock-argstable label:has(> input[role="switch"]:checked) > span:first-of-type,

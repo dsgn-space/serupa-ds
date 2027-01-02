@@ -144,9 +144,8 @@
       },
       "day-bg-pressed": {
         "$type": "color",
-        "$value": "{color.fill-secondary}",
-        "$description": "Removed in 22.0.0: a held day, month or shortcut keeps its fill, and a held heading takes `fill`. While it lasts, a color set here still shows under a press.",
-        "$deprecated": "Removed in 22.0.0: a held day, month or shortcut keeps its fill, and a held heading takes `fill`. While it lasts, a color set here still shows under a press.",
+        "$value": "{color.fill}",
+        "$description": "A day, month, shortcut or the heading while it’s held down, one step past hover. A day in a range and the chosen shortcut lay their own tint twice more.",
         "$extensions": {
           "com.serupa": {
             "cssVar": "--calendar-day-bg-pressed"
