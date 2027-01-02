@@ -17,12 +17,12 @@
 .srp-list__heading { margin: var(--spacing-0); font: inherit; font-weight: var(--font-medium); overflow-wrap: anywhere; }
 .srp-list__total { flex: none; font-variant-numeric: tabular-nums; }
 .srp-list__rows { margin: var(--spacing-0); padding: var(--spacing-0); list-style: none; }
-/* divided="inset": the line starts where the row's text starts, after its avatar or icon, and runs to the row's end.
-   It's the text's own ::before, placed at its static start and as wide as the row; the row clips the rest. */
+/* divided="inset": the line starts where the row's text starts, after its avatar or icon, and ends where the row's amount
+   or control ends. It's the text's own ::before, at its static start, stretched to the row's side padding; a browser
+   without stretch draws it as wide as the row, which clips the rest. */
 .srp-list--inset > .srp-list__item { overflow-x: clip; }
-.srp-list--inset > .srp-list__item + .srp-list__item .srp-list__text::before { --srp-list-rule: var(--srp-list-line, var(--sizing-full)); content: ""; position: absolute; inset-block-start: var(--spacing-0); inline-size: var(--srp-list-rule); border-top: var(--list-border-width, var(--border-width-1)) solid var(--list-border, var(--separator)); pointer-events: none; }
-/* A row with nothing before its text, in a card: the line ends as far from the frame as it starts. */
-:where(.srp-list--card .srp-list--inset, .srp-list--card.srp-list--inset) > .srp-list__item:where(:not(:has(.srp-list__leading))) { --srp-list-line: calc(var(--sizing-full) - 2 * var(--srp-list-px)); }
+/* stylelint-disable-next-line declaration-property-value-no-unknown -- Firefox and Safari know stretch by their own names */
+.srp-list--inset > .srp-list__item + .srp-list__item .srp-list__text::before { content: ""; position: absolute; inset-block-start: var(--spacing-0); inline-size: var(--sizing-full); inline-size: -moz-available; inline-size: -webkit-fill-available; inline-size: stretch; margin-inline-end: var(--srp-list-px); border-top: var(--list-border-width, var(--border-width-1)) solid var(--list-border, var(--separator)); pointer-events: none; }
 @property --srp-hover { syntax: '<number>'; inherits: false; initial-value: 0; }
 /* The pointer's tint fades in; picking a row is instant, so what fades is how much of the tint shows (--srp-hover). */
 .srp-list__item { position: relative; display: flex; align-items: center; gap: var(--list-gap, var(--spacing-3)); padding-inline-end: var(--srp-list-px); transition: --srp-hover var(--motion-hover) var(--ease-move); }

@@ -57,6 +57,12 @@ describe('Input', () => {
     expect([gap('url'), gap('rp')]).toEqual([0, 8]);
   });
 
+  test('a prefix and a suffix sit on the baseline of what is typed', async () => {
+    await render(<Input id="base" aria-label="URL" prefix="atlas.app/" suffix=".com" defaultValue="studio" />);
+    const box = document.getElementById('base')!.closest('.srp-input')!;
+    expect([...box.children].map((e) => getComputedStyle(e).alignSelf)).toEqual(['baseline', 'baseline', 'baseline']);
+  });
+
   test('prefix and suffix: muted text in the box around the field, heard after the field\'s own description; a press on one focuses the field; NumberInput takes them too', async () => {
     await render(<><span id="site-hint">Your shop</span>
       <Input id="site" aria-label="Website" prefix="https://" suffix=".com" aria-describedby="site-hint" />
