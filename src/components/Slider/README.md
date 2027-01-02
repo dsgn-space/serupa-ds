@@ -148,7 +148,7 @@ Each is an optional override: set it on the page, a container or one slider. The
 | `--slider-fill-edge` | `accent` | The selected part's 1px edge: the fill's own color. |
 | `--slider-thumb-behind-disabled` | `bg` | Disabled: the solid color under the thumb's gray, so the track doesn't show through. Unset, it takes the fill behind the slider (--surface-behind, which the page and every surface set), else bg. |
 | `--slider-bar-off` | `fill` | histogram: a bar outside the chosen part, as light as the track. |
-| `--slider-end-label` | `fg-secondary` | inputs="below" on a range: the name over each field. |
+| `--slider-end-label` | `fg` | inputs="below" on a range: the name over each field, as Field's label. |
 
 **Sizing**
 

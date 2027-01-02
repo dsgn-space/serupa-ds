@@ -154,8 +154,8 @@
       },
       "end-label": {
         "$type": "color",
-        "$value": "{color.fg-secondary}",
-        "$description": "inputs=\"below\" on a range: the name over each field.",
+        "$value": "{color.fg}",
+        "$description": "inputs=\"below\" on a range: the name over each field, as Field's label.",
         "$extensions": {
           "com.serupa": {
             "cssVar": "--slider-end-label"

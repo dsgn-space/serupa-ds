@@ -33,9 +33,8 @@
 .srp-slider--inputs-below .srp-slider__track { flex: none; inline-size: var(--sizing-full); margin-block: var(--srp-slider-proud); }
 .srp-slider--inputs-below .srp-slider__input { flex: auto; inline-size: var(--spacing-0); min-inline-size: var(--spacing-0); }
 .srp-slider--inputs-below:has(.srp-slider__end) { justify-content: space-between; }
-.srp-slider__end { display: flex; flex-direction: column; align-items: center; gap: var(--spacing-1); flex: none; inline-size: var(--slider-end-width, var(--spacing-28)); --srp-slider-end-most: calc((var(--sizing-full) - var(--slider-input-gap, var(--spacing-3))) / 2); max-inline-size: var(--srp-slider-end-most); min-inline-size: var(--spacing-0); cursor: auto; color: var(--slider-end-label, var(--fg-secondary)); font-family: var(--font-sans); font-size: var(--text-xs); line-height: var(--text-xs--line-height); }
-.srp-slider__end .srp-slider__input { flex: none; inline-size: var(--sizing-full); }
-.srp-slider__end .srp-slider__input input { text-align: center; }
+.srp-slider__end { display: flex; flex-direction: column; gap: var(--spacing-1\.5); flex: none; inline-size: var(--slider-end-width, var(--spacing-28)); --srp-slider-end-most: calc((var(--sizing-full) - var(--slider-input-gap, var(--spacing-3))) / 2); max-inline-size: var(--srp-slider-end-most); min-inline-size: var(--spacing-0); cursor: auto; color: var(--slider-end-label, var(--fg)); font-family: var(--font-sans); font-size: var(--text-sm); line-height: var(--text-sm--line-height); font-weight: var(--font-medium); } /* as Field's label */
+.srp-slider__end .srp-slider__input { flex: none; inline-size: var(--sizing-full); font-weight: var(--font-normal); }
 .srp-slider--size-sm { --srp-slider-track: var(--slider-track-height-sm, var(--spacing-1)); --srp-slider-thumb: var(--slider-thumb-size-sm, var(--spacing-4)); }
 .srp-slider--size-lg { --srp-slider-track: var(--slider-track-height-lg, var(--spacing-6)); --srp-slider-thumb: var(--slider-thumb-size-lg, var(--spacing-7)); }
 .srp-slider__track { position: relative; flex: auto; block-size: var(--srp-slider-track); border-radius: var(--slider-radius, var(--radius-pill)); background: var(--slider-track, var(--fill)); }   /* Meter's and Progress's track: the fill carries the 3:1 */
