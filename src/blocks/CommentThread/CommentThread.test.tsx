@@ -2,6 +2,7 @@ import * as React from 'react';
 import { describe, expect, test, vi } from 'vitest';
 import { render } from 'vitest-browser-react';
 import { page, userEvent } from 'vitest/browser';
+import { SerupaProvider } from '../../internal/provider';
 import { Toaster, toast } from '../../components/Toast/Toast';
 import { announcerIdle } from '../../internal/announce';
 import { CommentThread, type ThreadComment } from './CommentThread';
@@ -55,7 +56,7 @@ describe('Blocks/Comment thread', () => {
   test('the reply box shows the limit and a count, and stops at the limit', async () => {
     await render(<Harness />);
     const box = page.getByRole('textbox', { name: 'Reply' });
-    await expect.element(box).toHaveAccessibleDescription(/Up to 40 characters/);
+    await expect.element(box).toHaveAccessibleDescription(/Up to (40|٤٠|४०) characters/)   // in the locale's digits;
     await userEvent.fill(box, 'x'.repeat(60));
     await expect.poll(() => (box.element() as HTMLTextAreaElement).value.length).toBe(40);
   });
@@ -410,5 +411,9 @@ describe('CommentThread: a double press sends once, and an answer after it has g
     await new Promise((done) => setTimeout(done, 50));
     await expect.poll(announcerIdle).toBe(true);
     expect(said()).not.toContain('Reply posted');
+  });
+  test('the reply box\'s limit is written in the locale\'s digits', async () => {
+    const screen = await render(<SerupaProvider locale="ar-EG"><CommentThread comments={[]} onReply={() => {}} maxLength={500} /></SerupaProvider>);
+    await expect.element(screen.getByText('Up to ٥٠٠ characters.')).toBeInTheDocument();
   });
 });

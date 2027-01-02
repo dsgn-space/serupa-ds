@@ -2,6 +2,7 @@ import * as React from 'react';
 import { describe, expect, test, vi } from 'vitest';
 import { render } from 'vitest-browser-react';
 import { userEvent } from 'vitest/browser';
+import { SerupaProvider } from '../../internal/provider';
 import { Leaderboard, ordinal, rank, type Player } from './Leaderboard';
 
 const active = () => document.activeElement as HTMLElement;
@@ -80,5 +81,10 @@ describe('Patterns/Leaderboard', () => {
     const mine = await render(<Leaderboard players={[p('ana', 1)]} me="ana" />);
     expect(norm(document.querySelector('main')!.textContent)).toContain('with 1 point.');
     await mine.unmount();
+  });
+  test('a place is written in the locale\'s digits, as the points are', async () => {
+    const screen = await render(<SerupaProvider locale="ar-EG"><Leaderboard /></SerupaProvider>);
+    await expect.element(screen.getByRole('cell', { name: '١st' })).toBeInTheDocument();
+    expect(screen.getByRole('cell', { name: '1st' }).query()).toBeNull();
   });
 });
