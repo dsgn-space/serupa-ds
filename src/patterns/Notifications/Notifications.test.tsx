@@ -160,6 +160,12 @@ describe('Patterns/Notifications', () => {
     expect(bodyText()).toContain('٣ unread');
     expect(document.querySelector('[aria-label^="Notifications, "]')?.getAttribute('aria-label')).toBe('Notifications, ٣ unread');
   });
+  test('a day’s notifications are under its heading: Today, Yesterday, Earlier', async () => {
+    const day = 24 * 60 * 60_000;
+    await render(<Notifications items={[{ id: 'a', title: 'One', time: Date.now() }, { id: 'b', title: 'Two', time: Date.now() - day }, { id: 'c', title: 'Three', time: Date.now() - 3 * day }]} />);
+    expect(onPage('h2').map((h) => [h.textContent, latin(h.nextElementSibling!.textContent).match(/One|Two|Three/)![0]])).toEqual([['Today', 'One'], ['Yesterday', 'Two'], ['Earlier', 'Three']]);
+  });
+
   test('a year of notifications draws only the rows in view, each saying where it is, in a list that scrolls by keyboard', async () => {
     const items = Array.from({ length: 1200 }, (_, i) => ({ id: `y${i}`, title: `Invoice ${i + 1} was paid`, time: Date.now() - 60_000 * (i + 1), read: true }));
     const screen = await render(<Notifications items={items} />);

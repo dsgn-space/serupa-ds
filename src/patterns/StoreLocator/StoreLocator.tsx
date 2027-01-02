@@ -5,7 +5,6 @@ import { Button } from '../../components/Button/Button';
 import { Alert } from '../../components/Alert/Alert';
 import { Badge } from '../../components/Badge/Badge';
 import { Card } from '../../components/Card/Card';
-import { Accordion, AccordionItem } from '../../components/Accordion/Accordion';
 import { DescriptionList, DescriptionItem } from '../../components/DescriptionList/DescriptionList';
 import { Field } from '../../components/Field/Field';
 import { SearchInput } from '../../components/SearchInput/SearchInput';
@@ -120,7 +119,7 @@ function StoreMap({ stores, here }: { stores: readonly Store[]; here: { lat: num
   const along = (v: number, of: number[]) => { const a = Math.min(...of), b = Math.max(...of); return b - a < 0.0001 ? 50 : 12 + ((v - a) / (b - a)) * 76; };
   const at = (s: { lat: number; lng: number }) => ({ left: `${along(s.lng, lngs)}%`, top: `${100 - along(s.lat, lats)}%` });
   return (
-    <div aria-hidden="true" data-print="hide" className="relative hidden h-96 overflow-hidden rounded-lg border border-separator bg-bg-raised top-6 lg:sticky lg:block">
+    <div aria-hidden="true" data-print="hide" className="sticky top-0 h-dvh max-h-full min-h-96 overflow-hidden rounded-lg border border-separator bg-bg-raised">
       <svg viewBox="0 0 400 300" preserveAspectRatio="xMidYMid slice" className="absolute inset-0 size-full">
         <path className="fill-accent-subtle" d="M0 0h400v36c-60 22-110 4-170 20S90 34 0 64z" />
         <g className="fill-success-subtle"><path d="M262 92h72v58h-72z" /><path d="M36 196h88v52H36z" /></g>
@@ -132,6 +131,29 @@ function StoreMap({ stores, here }: { stores: readonly Store[]; here: { lat: num
         <span key={s.id} className="absolute flex size-8 -translate-x-1/2 -translate-y-1/2 items-center justify-center rounded-full border-2 border-bg-raised bg-accent text-sm font-semibold text-fg-on-accent shadow-md" style={at(s)}>{formatNumber(i + 1, locale)}</span>
       ))}
     </div>
+  );
+}
+
+/** What to do about a shop, in one quiet row: get there, call, or see the week's hours, which open under the row.
+    Today is in bold at the list's size: emphasis is for a total, and its larger text would stand out of the column. */
+function StoreActions({ store, today }: { store: Store; today: number | null }) {
+  const [open, setOpen] = React.useState(false);
+  const id = React.useId();
+  return (
+    <>
+      <div className="-ms-2 flex flex-wrap gap-1 pt-2">
+        <Button size="sm" variant="ghost" startIcon="directions" href={`https://www.openstreetmap.org/directions?to=${store.lat}%2C${store.lng}`} aria-label={`Directions: ${store.name}`}>Directions</Button>
+        <Button size="sm" variant="ghost" startIcon="call" href={`tel:${store.phone.replace(/\s/g, '')}`} aria-label={`Call ${store.phone}: ${store.name}`}>Call</Button>
+        <Button size="sm" variant="ghost" endIcon={open ? 'expand_less' : 'expand_more'} aria-expanded={open} aria-controls={id} onClick={() => setOpen(!open)}>Opening hours</Button>
+      </div>
+      <div id={id} hidden={!open} className="pt-2">
+        <DescriptionList layout="split" className="max-w-xs text-sm">
+          {DAYS.map((d, i) => (
+            <DescriptionItem key={d} term={d} className={i === today ? 'font-semibold' : undefined}>{store.hours[i] ? `${store.hours[i][0]} to ${store.hours[i][1]}` : 'Closed'}</DescriptionItem>
+          ))}
+        </DescriptionList>
+      </div>
+    </>
   );
 }
 
@@ -166,13 +188,14 @@ export function StoreLocator({ stores = demo, now, locate = fromBrowser, loading
           <PageHeader title="Find a shop" description="Collect an order, return something, or try it on first." />
           {loadFailed ? <div className="pt-6"><EmptyLoadFailed title="Couldn’t load the stores" onRetry={onRetry} headingLevel={2} /></div>
             : loading ? <Card className="mt-6"><Skeleton shape="text" lines={6} label="Loading stores" /></Card> : (<>
-          <div className="flex flex-col gap-6 pt-6">
+          <div className="grid gap-x-8 pt-6 lg:grid-cols-5">
+            <div className="flex min-w-0 flex-col gap-4 lg:col-span-2">
             <div role="search" aria-label="Shops" className="flex flex-col gap-3">
               <div className="flex flex-wrap items-end gap-3">
                 <Field label="Town or postcode" className="min-w-0 flex-1">
                   <SearchInput value={q} onChange={(e) => setQ(e.target.value)} onClear={() => setQ('')} />
                 </Field>
-                <Button variant="secondary" loading={locating} onClick={findMe}>Use my location</Button>
+                <Button variant="secondary" startIcon="my_location" loading={locating} onClick={findMe}>Use my location</Button>
               </div>
               {noLocation ? <Alert tone="warning">Couldn’t get your location. Your browser may have been asked not to share it; search by town or postcode instead.</Alert> : null}
               <Switch checked={openOnly} onCheckedChange={setOpenOnly}>Open now only</Switch>
@@ -181,50 +204,37 @@ export function StoreLocator({ stores = demo, now, locate = fromBrowser, loading
               {`${formatNumber(shown.length, locale)} ${shown.length === 1 ? 'shop' : 'shops'}`}{here && shown.length ? ', nearest first' : ''}
             </p>
             {shown.length ? (
-              <div className="grid items-start gap-x-12 gap-y-6 lg:grid-cols-2">
               <ol role="list" className="m-0 flex list-none flex-col divide-y divide-separator border-t border-separator p-0">
                 {shown.map((s, i) => {
                   const st = at ? openState(s, at) : null;
                   return (
-                    <li key={s.id} aria-labelledby={`store-${s.id}`} className="flex flex-col gap-3 py-6">
-                      <div className="flex flex-wrap items-center gap-3">
-                        <span className="flex size-8 shrink-0 items-center justify-center rounded-full bg-accent text-sm font-semibold text-fg-on-accent" aria-hidden="true">{formatNumber(i + 1, locale)}</span>
-                        <h2 id={`store-${s.id}`} className="m-0 min-w-0 grow text-lg font-semibold">{s.name}</h2>
-                        {here ? <span className="text-fg-secondary">{km(s)} km away</span> : null}
-                      </div>
-                      <p className="m-0">{s.address}</p>
-                      {st ? (
-                        <p className="m-0 flex flex-wrap items-center gap-2">
-                          <Badge tone={st.open ? 'success' : 'neutral'}>{st.open ? 'Open now' : 'Closed now'}</Badge>
-                          <span className="text-fg-secondary">{st.words}</span>
-                        </p>
-                      ) : null}
-                      {/* The week's hours fold away under the system's disclosure (its chevron, focus ring and motion), not the
-                          browser's own triangle. Today is in bold at the list's size: emphasis is for a total, and its larger
-                          text would make one day stand out of the column. */}
-                      <Accordion headingLevel={3}>
-                        <AccordionItem title="Opening hours">
-                          <DescriptionList layout="split" className="max-w-xs text-sm">
-                            {DAYS.map((d, i) => (
-                              <DescriptionItem key={d} term={d} className={at && i === at.getDay() ? 'font-semibold' : undefined}>{s.hours[i] ? `${s.hours[i][0]} to ${s.hours[i][1]}` : 'Closed'}</DescriptionItem>
-                            ))}
-                          </DescriptionList>
-                        </AccordionItem>
-                      </Accordion>
-                      <div className="flex flex-wrap gap-2">
-                        <Button size="sm" variant="outline" href={`https://www.openstreetmap.org/directions?to=${s.lat}%2C${s.lng}`} aria-label={`Directions: ${s.name}`}>Directions</Button>
-                        <Button size="sm" variant="outline" href={`tel:${s.phone.replace(/\s/g, '')}`} aria-label={`Call ${s.phone}: ${s.name}`}>Call {s.phone}</Button>
+                    <li key={s.id} aria-labelledby={`store-${s.id}`} className="flex gap-4 py-5">
+                      <span className="flex size-8 shrink-0 items-center justify-center rounded-full bg-accent text-sm font-semibold text-fg-on-accent" aria-hidden="true">{formatNumber(i + 1, locale)}</span>
+                      <div className="flex min-w-0 flex-1 flex-col gap-1">
+                        <div className="flex flex-wrap items-baseline justify-between gap-x-3">
+                          <h2 id={`store-${s.id}`} className="m-0 min-w-0 text-lg font-semibold">{s.name}</h2>
+                          {here ? <span className="text-sm text-fg-secondary">{km(s)} km away</span> : null}
+                        </div>
+                        <p className="m-0 text-fg-secondary">{s.address}</p>
+                        {st ? (
+                          <p className="m-0 flex flex-wrap items-center gap-2 pt-1">
+                            <Badge tone={st.open ? 'success' : 'neutral'}>{st.open ? 'Open now' : 'Closed now'}</Badge>
+                            <span className="text-sm text-fg-secondary">{st.words}</span>
+                          </p>
+                        ) : null}
+                        <StoreActions store={s} today={at ? at.getDay() : null} />
                       </div>
                     </li>
                   );
                 })}
               </ol>
-              <StoreMap stores={shown} here={here} />
-              </div>
             ) : (
               <EmptyState icon="search_off" headingLevel={2} title="No shops match"
                 description={openOnly ? 'None that match are open now. Turn off “Open now only” to see the rest.' : 'Try a town or a postcode near you, or use your location.'} />
             )}
+            </div>
+            {/* As tall as the list, up to the window, and it stays in view as the list scrolls. */}
+            <div className="hidden lg:col-span-3 lg:block"><StoreMap stores={shown} here={here} /></div>
           </div>
           </>)}
         </Stack>

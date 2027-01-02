@@ -6,6 +6,9 @@ import { Button } from '../../components/Button/Button';
 import { Card, CardHeader } from '../../components/Card/Card';
 import { Link } from '../../components/Link/Link';
 import { Field } from '../../components/Field/Field';
+import { SearchInput } from '../../components/SearchInput/SearchInput';
+import { formatNumber } from '../../components/FormattedNumber/formatNumber';
+import { useLocale } from '../../internal/provider';
 import { Select } from '../../components/Select/Select';
 import { Textarea } from '../../components/Textarea/Textarea';
 import { Alert } from '../../components/Alert/Alert';
@@ -22,18 +25,25 @@ import { Stack } from '../../components/Stack/Stack';
 // The pages of this site. Yours go here.
 const LINKS = [{ label: 'Product', href: '#product' }, { label: 'Pricing', href: '#pricing' }, { label: 'Help', href: '#help' }];
 
-/* Help center: the topics people come for, the common questions with a search, and a way to write to a person that
+/* Help center: the topics people come for, the common questions, one search over both, and a way to write to a person that
    says when they'll answer. For an app to copy. What it carries (WCAG 2.2):
    - 3.2.6: the way to reach a person is in the same place, last on the page, and every topic and the questions'
      "Still stuck?" lead to it.
    - 1.3.1, 2.4.4: each topic is a heading whose link is named by its title, with what it covers under it, and the
      whole card takes the click.
-   - 4.1.3: the questions' search says how many match (the FAQ block); a sent message is said with what happens next.
+   - 4.1.3: the search says how many topics and questions match, and points to a person when none do; a sent message is said with what happens next.
    - 3.3.1, 3.3.2: the message form says what to write before it's sent, names a missing topic or message next to its
      field and moves focus to the first, and a send that fails says so and keeps every word.
    Sending the message is the app's job: onSend gets it. */
 
-export interface HelpTopic { id: string; title: string; description: string; href: string }
+export interface HelpTopic {
+  id: string;
+  title: string;
+  description: string;
+  href: string;
+  /** A picture of what it's about, over its title. Default: none. */
+  icon?: React.ComponentProps<typeof IconTile>['icon'] | undefined;
+}
 export interface HelpMessage { topic: string; message: string }
 
 export interface HelpCenterProps {
@@ -65,10 +75,10 @@ export interface HelpCenterProps {
 }
 
 const demoTopics: HelpTopic[] = [
-  { id: 'start', title: 'Getting started', description: 'Set up a workspace, invite your team and make a first project.', href: '#help-start' },
-  { id: 'account', title: 'Your account', description: 'Sign-in, two-step verification, and changing your email.', href: '#help-account' },
-  { id: 'billing', title: 'Billing', description: 'Plans, invoices, refunds and canceling.', href: '#help-billing' },
-  { id: 'data', title: 'Your data', description: 'Exports, imports, and where your data is kept.', href: '#help-data' },
+  { id: 'start', title: 'Getting started', description: 'Set up a workspace, invite your team and make a first project.', href: '#help-start', icon: 'rocket_launch' },
+  { id: 'account', title: 'Your account', description: 'Sign-in, two-step verification, and changing your email.', href: '#help-account', icon: 'account_circle' },
+  { id: 'billing', title: 'Billing', description: 'Plans, invoices, refunds and canceling.', href: '#help-billing', icon: 'credit_card' },
+  { id: 'data', title: 'Your data', description: 'Exports, imports, and where your data is kept.', href: '#help-data', icon: 'database' },
 ];
 const demoQuestions: FaqGroup[] = [
   { id: 'q-account', title: 'Your account', questions: [
@@ -90,12 +100,28 @@ export function messageProblems(m: HelpMessage): { field: 'topic' | 'message'; t
   return found;
 }
 
+const wordsOf = (q: string) => q.toLocaleLowerCase().split(/\s+/).filter(Boolean);
+const has = (words: string[], ...text: (string | undefined)[]) => { const t = text.join(' ').toLocaleLowerCase(); return words.every((w) => t.includes(w)); };
+/** The topics and questions that have every word searched for; a question's answer counts when it's plain text. */
+export function findHelp(topics: readonly HelpTopic[], questions: readonly FaqGroup[], query: string) {
+  const words = wordsOf(query);
+  return {
+    topics: topics.filter((t) => has(words, t.title, t.description)),
+    questions: questions.map((g) => ({ ...g, questions: g.questions.filter((x) => has(words, x.question, typeof x.answer === 'string' ? x.answer : '', x.keywords)) })).filter((g) => g.questions.length),
+  };
+}
+
 /** The help page: a skip link, a header, then main with the h1, the topics, the questions and the message form. */
 export function HelpCenter({ topics = demoTopics, questions = demoQuestions, email = 'ana@example.com', replyTime = 'within one working day', onSend,
   initial, start = 'form', failed, loading = false, loadFailed = false, onRetry, online }: HelpCenterProps) {
   const [value, setValue] = React.useState<HelpMessage>({ topic: '', message: '', ...initial });
   const [problems, setProblems] = React.useState(() => (failed === 'empty' ? messageProblems(value) : []));
   const [state, setState] = React.useState<'editing' | 'sending' | 'sent' | 'failed'>(start === 'sent' ? 'sent' : failed === 'send' ? 'failed' : 'editing');
+  const locale = useLocale();
+  const [query, setQuery] = React.useState('');
+  const searching = !!query.trim();
+  const found = findHelp(topics, questions, query);
+  const count = found.topics.length + found.questions.reduce((n, g) => n + g.questions.length, 0);
   // Focus moves to "We got your message" when it's sent here, not when the page opens on it.
   const sentHere = React.useRef(false);
   const sentHeading = React.useRef<HTMLHeadingElement>(null);
@@ -131,20 +157,28 @@ export function HelpCenter({ topics = demoTopics, questions = demoQuestions, ema
           {loadFailed ? <div><EmptyLoadFailed title="Couldn’t load the help articles" onRetry={onRetry} headingLevel={2} /></div>
             : loading ? <Card><Skeleton shape="text" lines={6} label="Loading help articles" /></Card> : (<>
 
-          <section aria-labelledby="help-topics" className="flex flex-col gap-4">
+          <div role="search" aria-label="Help" className="-mt-4 flex max-w-xl flex-col gap-2">
+            <Field label="Search for an answer" id="help-search">
+              <SearchInput size="lg" value={query} onChange={(e) => setQuery(e.target.value)} onClear={() => setQuery('')} />
+            </Field>
+            <p role="status" className={searching ? 'm-0 text-sm text-fg-secondary' : 'sr-only'}>{!searching ? '' : count ? `${formatNumber(count, locale)} ${count === 1 ? 'result' : 'results'}` : <>Nothing matches “{query.trim()}”. Try other words, or <Link href="#contact">write to us</Link>.</>}</p>
+          </div>
+
+          {found.topics.length ? <section aria-labelledby="help-topics" className="flex flex-col gap-4">
             <Heading level={2} size="lg" id="help-topics">Topics</Heading>
             <ul role="list" className="m-0 grid list-none grid-cols-1 gap-6 p-0 sm:grid-cols-2 lg:grid-cols-4">
-              {topics.map((t) => (
+              {found.topics.map((t) => (
                 <li key={t.id} className="flex">
                   <Card href={t.href} className="w-full">
+                    {t.icon ? <IconTile icon={t.icon} /> : null}
                     <CardHeader title={t.title} description={t.description} headingLevel={3} />
                   </Card>
                 </li>
               ))}
             </ul>
-          </section>
+          </section> : null}
 
-          <Faq groups={questions} headingLevel={2} />
+          {found.questions.length ? <Faq groups={found.questions} headingLevel={2} searchable={false} /> : null}
 
           <section id="contact" aria-labelledby="help-contact" className="flex flex-col gap-4">
             {state === 'sent' ? (

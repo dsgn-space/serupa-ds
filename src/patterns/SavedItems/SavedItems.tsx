@@ -3,7 +3,7 @@ import * as React from 'react';
 import { SkipLink } from '../../components/SkipLink/SkipLink';
 import { Button } from '../../components/Button/Button';
 import { Badge } from '../../components/Badge/Badge';
-import { Card } from '../../components/Card/Card';
+import { Card, CardHeader } from '../../components/Card/Card';
 import { Field } from '../../components/Field/Field';
 import { Image } from '../../components/Image/Image';
 import { Link } from '../../components/Link/Link';
@@ -24,7 +24,7 @@ import { BEANIE, LINEN, POUR_OVER, TOTE } from './savedItemsPictures';
 
 /* Saved items: things kept for later, with what changed since (a lower price, few left, sold out), and a way to move
    each to the bag or let it go. For an app to copy. What it carries (WCAG 2.2):
-   - 1.3.1, 2.4.6: each item is a list item named by its heading, a link to the product.
+   - 1.3.1, 2.4.6: each item is a list item named by its heading, a link to the product that the whole card follows.
    - 1.4.1: what changed is said in words in a badge ("Price dropped", "Only 2 left", "Sold out"), and a lower price
      shows the old one struck through with "Was" in words.
    - 2.5.3, 2.4.6: each button's name starts with its visible words and ends with the item it acts on ("Move to bag:
@@ -155,38 +155,38 @@ export function SavedItems({ items = demo, currency = 'USD', onMoveToCart, onRem
       <Container as="main" size="lg" className="py-8 outline-none" id="main" aria-busy={loading && !loadFailed ? true : undefined}>
         <Stack gap={0}>
           <OfflineBanner online={online} placement="inline" className="mb-6">These prices are from when the page loaded. Moving items to your bag needs a connection.</OfflineBanner>
-          <PageHeader breadcrumb={[{ label: 'Account', href: '#account' }, { label: 'Saved items' }]} title="Saved items"
+          <PageHeader breadcrumb={[{ label: 'Account', href: '#account' }, { label: 'Saved items' }]} title="Saved items" headingRef={heading}
             description="Kept for later. We’ll show here when a price drops or few are left." />
           {loadFailed ? <div className="pt-6"><EmptyLoadFailed title="Couldn’t load your saved items" onRetry={onRetry} headingLevel={2} /></div>
             : loading ? <Card className="mt-6"><Skeleton shape="text" lines={6} label="Loading saved items" /></Card> : (<>
-          <section aria-labelledby="saved-list" className="flex flex-col gap-4 pt-6">
-            <div className="flex flex-wrap items-end justify-between gap-3">
-              <h2 id="saved-list" ref={heading} tabIndex={-1} className="m-0 text-lg font-semibold outline-none">Your list</h2>
+          <div className="flex flex-col gap-4 pt-6">
+            {shown.length ? <div className="flex flex-wrap items-end justify-between gap-3">
+              <h2 id="saved-list" className="m-0 text-lg font-semibold">{`${formatNumber(shown.length, locale)} ${shown.length === 1 ? 'item' : 'items'}`}</h2>
               {shown.length > 1 ? (
                 <Field label="Sort by" id="saved-sort">
                   <Select options={SORTS} value={sort} onChange={(e) => setSort(e.target.value as SavedSort)} />
                 </Field>
               ) : null}
-            </div>
-            <p id="saved-count" role="status" className="m-0 text-sm text-fg-secondary">
+            </div> : null}
+            <p id="saved-count" role="status" className="sr-only">
               {`${formatNumber(shown.length, locale)} ${shown.length === 1 ? 'item' : 'items'}`}{shown.length > 1 ? `, ${SORTS.find((s) => s.value === sort)!.label.toLowerCase()}` : ''}
             </p>
             {shown.length ? (
-              <ul role="list" className="m-0 grid list-none grid-cols-1 gap-6 p-0 sm:grid-cols-2 lg:grid-cols-4">
+              <ul role="list" className="m-0 grid list-none grid-cols-2 gap-4 p-0 sm:gap-6 lg:grid-cols-4">
                 {shown.map((item) => {
                   const change = changeOf(item, locale);
                   const out = item.left === 0;
                   return (
-                    <Card as="li" key={item.id} padding="none" aria-labelledby={`saved-${item.id}`} className="flex min-w-0 flex-col overflow-hidden wrap-anywhere">
+                    <Card as="li" key={item.id} href={item.href} padding="none" aria-labelledby={`saved-${item.id}`} className="min-w-0 overflow-hidden wrap-anywhere">
                       <Image src={item.image} alt="" ratio="square" />
-                      <div className="flex grow flex-col gap-3 p-4">
-                      <h3 id={`saved-${item.id}`} className="m-0 text-base font-semibold"><Link href={item.href}>{item.name}</Link></h3>
+                      <CardHeader className="px-3 sm:px-4" headingLevel={3} title={<span id={`saved-${item.id}`}>{item.name}</span>} />
+                      <div className="flex grow flex-col gap-4 px-3 pb-3 sm:px-4 sm:pb-4">
                       <p className="m-0 flex flex-wrap items-baseline gap-x-2 gap-y-1">
-                        <span className="text-lg font-semibold">{money(item.price)}</span>
+                        <span className="text-base">{money(item.price)}</span>
                         {item.price < item.savedPrice ? <span className="text-sm text-fg-secondary">Was <del>{money(item.savedPrice)}</del></span> : null}
                         {change ? <Badge tone={change.tone}>{change.label}</Badge> : null}
                       </p>
-                      <div className="mt-auto flex items-center justify-between gap-2">
+                      <div className="mt-auto flex flex-wrap items-center justify-between gap-2">
                         {out ? <span /> : (
                           <Button size="sm" variant="outline" loading={busy.has(item.id)} onClick={() => move(item)} aria-label={`Move to bag: ${item.name}`}>Move to bag</Button>
                         )}
@@ -198,11 +198,11 @@ export function SavedItems({ items = demo, currency = 'USD', onMoveToCart, onRem
                 })}
               </ul>
             ) : (
-              <EmptyState icon="favorite" headingLevel={3} title="Nothing saved yet"
+              <EmptyState icon="favorite" headingLevel={2} title="Nothing saved yet"
                 description="Choose Save on any product to keep it here, with its price as it was."
                 actions={<Link href="#shop">Browse the shop</Link>} />
             )}
-          </section>
+          </div>
           </>)}
         </Stack>
       </Container>

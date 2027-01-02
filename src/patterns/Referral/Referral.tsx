@@ -7,6 +7,7 @@ import { Badge, type BadgeTone } from '../../components/Badge/Badge';
 import { Card } from '../../components/Card/Card';
 import { CopyButton } from '../../components/CopyButton/CopyButton';
 import { Field } from '../../components/Field/Field';
+import { IconTile } from '../../components/IconTile/IconTile';
 import { Input } from '../../components/Input/Input';
 import { Textarea } from '../../components/Textarea/Textarea';
 import { Table, TableHead, TableBody, TableRow, TableHeaderCell, TableCell } from '../../components/Table/Table';
@@ -15,7 +16,6 @@ import { formatNumber } from '../../components/FormattedNumber/formatNumber';
 import { FormattedDate } from '../../components/FormattedDate/FormattedDate';
 import { useLocale } from '../../internal/provider';
 import { PageHeader } from '../../blocks/PageHeader/PageHeader';
-import { StatsRow } from '../../blocks/StatsRow/StatsRow';
 import { OfflineBanner } from '../../components/OfflineBanner/OfflineBanner';
 import { SiteHeader } from '../../blocks/SiteHeader/SiteHeader';
 import { Container } from '../../components/Container/Container';
@@ -85,7 +85,7 @@ export function referralProblem(emails: readonly string[], invited: readonly str
   return null;
 }
 
-/** The referral page: a skip link, a header, then main with the h1, the totals, the link, the invite form and the invites. */
+/** The referral page: a skip link, a header, then main with the h1, the link and the invite form beside how it works, then the invites and what they earned. */
 export function Referral({ link = 'https://acme.example/r/ana-7k2', reward = 10, currency = 'USD', referrals = demo, onInvite, online }: ReferralProps) {
   const locale = useLocale();
   const [list, setList] = React.useState(referrals);
@@ -129,24 +129,10 @@ export function Referral({ link = 'https://acme.example/r/ana-7k2', reward = 10,
           <OfflineBanner online={online} placement="inline" className="mb-6">You can copy your link. Sending invites needs a connection.</OfflineBanner>
           <PageHeader breadcrumb={[{ label: 'Account', href: '#account' }, { label: 'Invite friends' }]} title="Invite friends"
             description={`Give ${money(reward)}, get ${money(reward)}. A friend gets ${money(reward)} off their first order, and you get ${money(reward)} in credit once it ships.`} />
-          <div className="flex flex-col gap-8 pt-6">
-            <section aria-labelledby="how" className="flex flex-col gap-4">
-              <Heading level={2} size="lg" id="how">How it works</Heading>
-              <ol role="list" className="m-0 grid list-none gap-px overflow-hidden rounded-lg border border-separator bg-separator p-0 sm:grid-cols-3">
-                {[
-                  { title: 'Send your link', text: 'To anyone who hasn’t ordered from us.' },
-                  { title: `They get ${money(reward)} off`, text: 'Taken off their first order for them.' },
-                  { title: `You get ${money(reward)}`, text: 'In credit, once their order ships.' },
-                ].map((s) => (
-                  <li key={s.title} className="bg-bg p-5">
-                    <div className="min-w-0"><p className="m-0 font-semibold">{s.title}</p><p className="m-0 text-sm text-fg-secondary">{s.text}</p></div>
-                  </li>
-                ))}
-              </ol>
-            </section>
-
-            <Card>
-              <section aria-labelledby="share" className="flex flex-col gap-4">
+          <div className="flex flex-col gap-12 pt-6">
+            <div className="grid items-start gap-x-12 gap-y-8 lg:grid-cols-5">
+            <Card className="lg:col-span-3">
+              <section aria-labelledby="share" className="flex flex-col gap-6">
                 <h2 id="share" className="m-0 text-lg font-semibold">Share your link</h2>
                 <div className="flex flex-wrap items-end gap-2">
                   <Field label="Your invite link" id="referral-link" className="min-w-0 flex-1">
@@ -160,22 +146,43 @@ export function Referral({ link = 'https://acme.example/r/ana-7k2', reward = 10,
                 </div>
                 <form onSubmit={send} noValidate aria-label="Invite by email" className="flex flex-col items-start gap-3">
                   <Field label="Or invite by email" id="referral-emails" hint="Separate addresses with commas or new lines." error={problem ?? undefined} className="w-full">
-                    <Textarea rows={3} autoComplete="off" inputMode="email" autoCapitalize="off" autoCorrect="off" spellCheck={false} value={text} onChange={(e) => { setText(e.target.value); if (problem) setProblem(null); setFailed(false); }} />
+                    <Textarea rows={2} autoComplete="off" inputMode="email" autoCapitalize="off" autoCorrect="off" spellCheck={false} value={text} onChange={(e) => { setText(e.target.value); if (problem) setProblem(null); setFailed(false); }} />
                   </Field>
                   {failed ? <Alert tone="danger">Couldn’t send the invites. Try again; the addresses are still here.</Alert> : null}
                   <Button type="submit" loading={busy}>Send invites</Button>
                 </form>
               </section>
             </Card>
-
-            <StatsRow title="So far" stats={[
-              { label: 'Invited', value: formatNumber(list.length, locale) },
-              { label: 'Joined', value: formatNumber(joined, locale) },
-              { label: 'Earned', value: money(earned) },
-            ]} />
+            <section aria-labelledby="how" className="flex flex-col gap-4 lg:col-span-2 lg:pt-4">
+              <Heading level={2} size="lg" id="how">How it works</Heading>
+              <ol role="list" className="m-0 flex list-none flex-col gap-5 p-0">
+                {([
+                  { icon: 'send', title: 'Send your link', text: 'To anyone who hasn’t ordered from us.' },
+                  { icon: 'sell', title: `They get ${money(reward)} off`, text: 'Taken off their first order for them.' },
+                  { icon: 'savings', title: `You get ${money(reward)}`, text: 'In credit, once their order ships.' },
+                ] as const).map((s) => (
+                  <li key={s.title} className="flex items-start gap-4">
+                    <IconTile icon={s.icon} />
+                    <div className="min-w-0"><p className="m-0 font-semibold">{s.title}</p><p className="m-0 text-sm text-fg-secondary">{s.text}</p></div>
+                  </li>
+                ))}
+              </ol>
+            </section>
+            </div>
 
             <section aria-labelledby="invited" className="flex flex-col gap-4">
               <h2 id="invited" className="m-0 text-lg font-semibold">Who you’ve invited</h2>
+              {list.length ? (
+                <dl className="m-0 flex flex-wrap gap-x-12 gap-y-4">
+                  {[
+                    { term: 'Invited', value: formatNumber(list.length, locale) },
+                    { term: 'Joined', value: formatNumber(joined, locale) },
+                    { term: 'Earned', value: money(earned) },
+                  ].map((x) => (
+                    <div key={x.term}><dt className="text-sm text-fg-secondary">{x.term}</dt><dd className="m-0 text-2xl font-semibold tabular-nums">{x.value}</dd></div>
+                  ))}
+                </dl>
+              ) : null}
               {list.length ? (
                 <Table caption="Friends you’ve invited, newest first" hideCaption>
                   <TableHead><TableRow>

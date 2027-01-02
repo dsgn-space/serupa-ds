@@ -40,11 +40,11 @@ describe('Patterns/Store locator', () => {
     expect(screen.getByRole('link', { name: 'Directions: Acme Kemang' }).elements()).toHaveLength(1);
   });
 
-  test('opening hours fold under a heading button (the system disclosure); today is bold at the list\u2019s own size', async () => {
+  test('opening hours fold under a button in the shop’s row of actions; today is bold at the list\u2019s own size', async () => {
     const screen = await render(<StoreLocator now={wed(20, 30)} />);
     const shop = screen.getByRole('listitem', { name: 'Acme Kemang' });
     const toggle = shop.getByRole('button', { name: 'Opening hours' });
-    expect([toggle.element().closest('h3') !== null, toggle.element().getAttribute('aria-expanded')]).toEqual([true, 'false']);
+    expect([shop.element().querySelector('dl')!.checkVisibility(), toggle.element().getAttribute('aria-expanded')]).toEqual([false, 'false']);
     await toggle.click();
     await expect.poll(() => toggle.element().getAttribute('aria-expanded')).toBe('true');
     const term = (day: string) => [...shop.element().querySelectorAll('dt')].find((t) => t.textContent === day)!;
