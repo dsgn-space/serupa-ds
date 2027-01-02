@@ -66,8 +66,12 @@ export interface SliderProps<V extends SliderValue = SliderValue> extends Omit<R
   showValue?: boolean | undefined;
   /** A number field beside each thumb, kept in step with it, for typing an exact value: after the track for one
       thumb, at either end for a range (the low one first). A typed number past the other thumb, min or max waits
-      for Enter or leaving the field, which brings it back inside. */
-  inputs?: boolean | undefined;
+      for Enter or leaving the field, which brings it back inside. 'below' puts the fields in a row under the track,
+      for a narrow place such as a filter's popover (beside it when vertical). */
+  inputs?: boolean | 'below' | undefined;
+  /** How many results sit along the track, as small bars standing on it: one count per equal part of min to max, from
+      min up. The bars inside the chosen part take the fill's color. Visual only, and not drawn when vertical. */
+  histogram?: number[] | undefined;
   /** A single thumb's fill runs from this value to the thumb, not from min: 0 for a -10 to +10 balance or offset,
       so the fill shows how far and which way from the middle. Ignored for a range. Default: min. */
   origin?: number | undefined;
@@ -76,7 +80,7 @@ export interface SliderProps<V extends SliderValue = SliderValue> extends Omit<R
   orientation?: 'horizontal' | 'vertical' | undefined;
 }
 
-const OWN = { value: 1, defaultValue: 1, onValueChange: 1, onValueCommit: 1, min: 1, max: 1, step: 1, largeStep: 1, size: 1, disabled: 1, formatValue: 1, thumbLabels: 1, name: 1, form: 1, invalid: 1, readOnly: 1, required: 1, marks: 1, showValue: 1, inputs: 1, origin: 1, orientation: 1, 'aria-required': 1, 'aria-invalid': 1, 'aria-readonly': 1, autoFocus: 1, className: 1, 'aria-label': 1, 'aria-labelledby': 1, 'aria-describedby': 1, 'aria-errormessage': 1 } as const;
+const OWN = { value: 1, defaultValue: 1, onValueChange: 1, onValueCommit: 1, min: 1, max: 1, step: 1, largeStep: 1, size: 1, disabled: 1, formatValue: 1, thumbLabels: 1, name: 1, form: 1, invalid: 1, readOnly: 1, required: 1, marks: 1, showValue: 1, inputs: 1, histogram: 1, origin: 1, orientation: 1, 'aria-required': 1, 'aria-invalid': 1, 'aria-readonly': 1, autoFocus: 1, className: 1, 'aria-label': 1, 'aria-labelledby': 1, 'aria-describedby': 1, 'aria-errormessage': 1 } as const;
 
 // The marks to draw: every step for true (every largeStep steps when that's over 100 ticks), or the listed values on the track.
 function markList(marks: SliderProps['marks'], min: number, max: number, step: number, large: number): SliderMark[] {
@@ -174,6 +178,7 @@ function SliderRender({ ref, ...props }: SliderProps & React.RefAttributes<HTMLD
   // Vertical: the track is laid out top to bottom (writing-mode in Slider.css), so a point's place is counted from
   // the top, and min sits at the bottom.
   const vertical = props.orientation === 'vertical';
+  const below = props.inputs === 'below' && !vertical;
   const place = (p: number) => (vertical ? 100 - p : p);
   // Where the fill starts or stops: at a thumb's center, or, when that is an end of the scale, on to the track's own end.
   // At the origin its round end goes a dot's width past it, so a mark's dot there sits inside the fill.
@@ -222,7 +227,7 @@ function SliderRender({ ref, ...props }: SliderProps & React.RefAttributes<HTMLD
   };
   const onPointerDown = (e: React.PointerEvent<HTMLDivElement>) => {
     if (rest.onPointerDown) rest.onPointerDown(e);
-    if (disabled || e.button !== 0 || e.defaultPrevented || inField(e.target)) return;
+    if (disabled || e.button !== 0 || e.defaultPrevented || inField(e.target, e.clientY)) return;
     e.preventDefault();
     const v = fromPoint(e.clientX, e.clientY), vs = latestRef.current;
     let i = 0;
@@ -236,7 +241,12 @@ function SliderRender({ ref, ...props }: SliderProps & React.RefAttributes<HTMLD
     if (t) moveFocus(t, { preventScroll: true });
   };
   // A press in a number field (inputs) is the field's: it places the caret, it doesn't move a thumb.
-  const inField = (t: EventTarget) => t instanceof Element && !!t.closest('.srp-slider__input');
+  // So is a press between or around the fields when they sit below.
+  const inField = (t: EventTarget, y: number) => {
+    if (t instanceof Element && t.closest('.srp-slider__input')) return true;
+    const f = below && root.current!.querySelector('.srp-slider__input');
+    return !!f && y >= f.getBoundingClientRect().top;
+  };
   const onPointerMove = (e: React.PointerEvent<HTMLDivElement>) => { if (rest.onPointerMove) rest.onPointerMove(e); if (drag.current != null) set(drag.current, fromPoint(e.clientX, e.clientY)); };
   const end = (e: React.PointerEvent<HTMLDivElement>) => { if (rest.onPointerUp) rest.onPointerUp(e); if (drag.current == null) return; drag.current = null; if (e.currentTarget.hasPointerCapture(e.pointerId)) e.currentTarget.releasePointerCapture(e.pointerId); if (latestRef.current.some((v, k) => v !== from.current[k])) commit(); };
   // The browser took the press for a scroll of the page (touch-action: pan-y): the thumb goes back, and nothing commits.
@@ -285,6 +295,9 @@ function SliderRender({ ref, ...props }: SliderProps & React.RefAttributes<HTMLD
   const lo = isRange ? pct(at(vals, 0)) : originAt != null ? Math.min(originAt, thumbAt) : 0, hi = originAt != null ? Math.max(originAt, thumbAt) : thumbAt;
   const fromOrigin = originAt != null && lo !== hi ? originAt : null;
   const marks = markList(props.marks, min, max, step, large);
+  // Each bar's height is its share of the tallest one's. A bar counts as chosen when any of its part is.
+  const counts = vertical ? [] : (props.histogram || []).map((c) => (c > 0 && isFinite(c) ? c : 0));
+  const tallest = Math.max(...counts, 0);
   const labelled = marks.some((m) => m.label != null && m.label !== false && m.label !== '');
   // The value chip and the mark labels center on their points, but one near an end would hang past the slider and
   // widen the page (a hidden chip too): each is nudged inward to stay inside the slider's box (GM2).
@@ -336,17 +349,23 @@ function SliderRender({ ref, ...props }: SliderProps & React.RefAttributes<HTMLD
       onKeyUp={(e) => { if (e.key === 'Enter' && !isComposing(e)) fieldDone(); }}
       onBlur={() => { fieldDone(); typedFrom.current = null; }} /></FieldContext.Provider>
   );
+  const fields = props.inputs ? vals.map((_, i) => field(i)) : [];
   return (
     <div {...rest} ref={(n) => { root.current = n; delegateFocus(n, first); restyle(n); }}
       role={isRange ? 'group' : rest.role} aria-label={isRange ? props['aria-label'] : undefined} aria-labelledby={isRange ? labelledBy : undefined}
       aria-describedby={isRange ? props['aria-describedby'] : undefined}
-      className={cn('srp-slider', 'srp-slider--size-' + size, disabled && 'srp-slider--disabled', readOnly && 'srp-slider--readonly', invalid && 'srp-slider--invalid', labelled && 'srp-slider--mark-labels', props.inputs && 'srp-slider--inputs', vertical && 'srp-slider--vertical', props.className)}
+      className={cn('srp-slider', 'srp-slider--size-' + size, disabled && 'srp-slider--disabled', readOnly && 'srp-slider--readonly', invalid && 'srp-slider--invalid', labelled && 'srp-slider--mark-labels', props.inputs && 'srp-slider--inputs', below && 'srp-slider--inputs-below', tallest > 0 && 'srp-slider--histogram', vertical && 'srp-slider--vertical', props.className)}
       data-component="slider" data-size={size} data-orientation={vertical ? 'vertical' : undefined} data-disabled={disabled ? '' : undefined} data-readonly={readOnly ? '' : undefined} data-invalid={invalid ? '' : undefined}
       onPointerDown={onPointerDown} onPointerMove={onPointerMove} onPointerUp={end} onPointerCancel={cancel}
       onKeyDown={undefined} onKeyDownCapture={onKeyDownCapture} onFocus={onFocus} onBlur={onBlur}>
-      {props.inputs && isRange ? field(0) : null}
+      {isRange && !below ? fields[0] : null}
       <div className="srp-slider__track">
         <div className="srp-slider__rail">
+        {tallest > 0 ? <div className="srp-slider__bars" aria-hidden="true">
+          {counts.map((c, i) => (
+            <span key={i} className={cn('srp-slider__bar', i / counts.length * 100 < hi && (i + 1) / counts.length * 100 > lo && 'srp-slider__bar--in', !c && 'srp-slider__bar--none')} style={{ blockSize: (c / tallest) * 100 + '%' }} />
+          ))}
+        </div> : null}
         <div className="srp-slider__fill" style={{ insetInlineStart: reach(vertical ? 100 - hi : lo, (vertical ? hi : lo) === fromOrigin), insetInlineEnd: reach(vertical ? lo : 100 - hi, (vertical ? lo : hi) === fromOrigin) }} />
         {marks.map((m, i) => (
           <span key={i} className="srp-slider__mark" style={{ insetInlineStart: place(pct(m.value)) + '%' }} aria-hidden="true">
@@ -373,7 +392,8 @@ function SliderRender({ ref, ...props }: SliderProps & React.RefAttributes<HTMLD
         ))}
         </div>
       </div>
-      {props.inputs ? field(vals.length - 1) : null}
+      {isRange && below ? fields[0] : null}
+      {fields[vals.length - 1]}
     </div>
   );
 }

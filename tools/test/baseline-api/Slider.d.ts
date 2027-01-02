@@ -34,7 +34,8 @@ interface SliderProps<V extends SliderValue = SliderValue> extends Omit<React.HT
     required?: boolean | undefined;
     marks?: boolean | SliderMark[] | undefined;
     showValue?: boolean | undefined;
-    inputs?: boolean | undefined;
+    inputs?: "below" | boolean | undefined;
+    histogram?: number[] | undefined;
     origin?: number | undefined;
     orientation?: "horizontal" | "vertical" | undefined;
 }

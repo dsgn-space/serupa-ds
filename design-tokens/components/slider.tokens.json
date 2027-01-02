@@ -141,6 +141,16 @@
             "cssVar": "--slider-thumb-behind-disabled"
           }
         }
+      },
+      "bar-off": {
+        "$type": "color",
+        "$value": "{color.fill}",
+        "$description": "histogram: a bar outside the chosen part, as light as the track.",
+        "$extensions": {
+          "com.serupa": {
+            "cssVar": "--slider-bar-off"
+          }
+        }
       }
     },
     "sizing": {
@@ -243,6 +253,16 @@
             "cssVar": "--slider-mark-size"
           }
         }
+      },
+      "bars-height": {
+        "$type": "dimension",
+        "$value": "{spacing.spacing-12}",
+        "$description": "histogram: the tallest bar (48px).",
+        "$extensions": {
+          "com.serupa": {
+            "cssVar": "--slider-bars-height"
+          }
+        }
       }
     },
     "borders": {
@@ -287,6 +307,16 @@
         "$extensions": {
           "com.serupa": {
             "cssVar": "--slider-input-gap"
+          }
+        }
+      },
+      "bar-gap": {
+        "$type": "dimension",
+        "$value": "{spacing.spacing-px}",
+        "$description": "histogram: between two bars (1px).",
+        "$extensions": {
+          "com.serupa": {
+            "cssVar": "--slider-bar-gap"
           }
         }
       }

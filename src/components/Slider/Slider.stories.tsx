@@ -36,6 +36,16 @@ export const WithInputs: Story = {
 };
 /** One thumb and one field. */
 export const SingleWithInput: Story = { args: { 'aria-label': 'Volume', defaultValue: 35, inputs: true } };
+const nights = [2, 5, 11, 18, 26, 31, 28, 22, 17, 13, 9, 7, 5, 4, 3, 2, 2, 1, 1, 1];
+/** `histogram` shows where the results are, so people don't pick a range with nothing in it. `inputs="below"` keeps the fields under the track in a narrow place. */
+export const Histogram: Story = {
+  render: function Render() {
+    const [price, setPrice] = React.useState<[number, number]>([60, 180]);
+    return <Field label="Price per night" group>
+      <Slider value={price} onValueChange={setPrice} max={400} step={5} formatValue={(v) => `$${v}`} histogram={nights} inputs="below" />
+    </Field>;
+  },
+};
 /** `origin`: a balance from -10 to +10 fills from the middle toward the thumb. */
 export const FromTheMiddle: Story = { name: 'From the middle', args: { 'aria-label': 'Balance', min: -10, max: 10, origin: 0, defaultValue: -4, marks: [{ value: -10, label: 'Left' }, { value: 0, label: 'Center' }, { value: 10, label: 'Right' }] } };
 /** `orientation="vertical"`: min at the bottom, for a level or volume control in a narrow column. */

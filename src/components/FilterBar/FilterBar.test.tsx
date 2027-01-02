@@ -9,7 +9,7 @@ import { FilterBar, type FilterField, type FilterValues } from './FilterBar';
 
 // The component loads the date-range picker the first time its popup opens (ADR-0027). These tests check what it shows, so it is
 // loaded once before them, as a page that has opened it once has it; the first open's short wait isn't what they test.
-beforeAll(async () => { await import('../DateRangePicker/DateRangePicker'); });
+beforeAll(async () => { await import('../DateRangePicker/DateRangePicker'); await import('../Slider/Slider'); });
 
 const fields: FilterField[] = [
   { id: 'status', label: 'Status', type: 'select', multiple: true, options: [{ value: 'open', label: 'Open' }, { value: 'closed', label: 'Closed' }] },
@@ -372,4 +372,58 @@ test('Ctrl+Enter or a prevented Enter in a text filter leaves the editor open (G
   await new Promise((r) => setTimeout(r, 50));
   expect(document.activeElement?.tagName).toBe('INPUT');
   await expect.element(page.getByRole('dialog')).toBeVisible();
+});
+
+describe('FilterBar: counts and a range', () => {
+  const usd = { style: 'currency', currency: 'USD', maximumFractionDigits: 0 } as const;
+  const more: FilterField[] = [
+    { id: 'brand', label: 'Brand', type: 'select', multiple: true, options: [{ value: 'a', label: 'Aldo', count: 1485 }, { value: 'b', label: 'Birkenstock', count: 9 }, 'Clarks'] },
+    { id: 'size', label: 'Size', type: 'select', options: [{ value: 's', label: 'S', count: 0 }, 'M'] },
+    { id: 'price', label: 'Price', type: 'range', min: 0, max: 400, step: 5, format: usd, histogram: [1, 3, 2] },
+  ];
+  const show = (start: FilterValues, log: FilterValues[] = []) => render(<SerupaProvider locale="en-US"><FilterBar fields={more} defaultValue={start} onValueChange={(v) => { log.push(v); }} /></SerupaProvider>);
+
+  test('an option\'s count is in its name, in the locale\'s digits, and the counts end on one line', async () => {
+    await show({ brand: ['a'], size: 's' });
+    await userEvent.click(chip('Brand is Aldo'));   // the chip says the label without its count
+    await expect.element(page.getByRole('checkbox', { name: 'Aldo 1,485' })).toBeChecked();
+    await expect.element(page.getByRole('checkbox', { name: 'Clarks', exact: true })).toBeVisible();
+    const ends = ['1,485', '9'].map((n) => Math.round(page.getByText(n, { exact: true }).element().getBoundingClientRect().right));
+    expect(ends[0]).toBe(ends[1]);
+    await userEvent.keyboard('{Escape}');
+    await userEvent.click(chip('Size is S'));
+    await expect.element(page.getByRole('radio', { name: 'S 0' })).toBeChecked();
+  });
+
+  test('a range opens a slider with a field for each end, says its ends in its format, and gives { min, max }', async () => {
+    const log: FilterValues[] = [];
+    await show({}, log);
+    await userEvent.click(page.getByRole('button', { name: 'Add filter' }));
+    await userEvent.click(page.getByRole('menuitem', { name: 'Price' }));
+    const dialog = page.getByRole('dialog', { name: 'Price' });
+    await expect.element(dialog.getByRole('slider', { name: 'Maximum' })).toHaveAttribute('aria-valuetext', '$400');
+    expect(dialog.element().querySelectorAll('[data-component=slider] div[aria-hidden=true] > span').length).toBe(3);
+    await expect.element(chip('Price: any')).toBeVisible();
+    await userEvent.fill(dialog.getByRole('spinbutton', { name: 'Maximum' }), '180');
+    expect(log.at(-1)).toEqual({ price: { min: 0, max: 180 } });
+    await userEvent.click(dialog.getByRole('button', { name: 'Done' }));
+    await expect.element(chip('Price is $0 – $180')).toBeVisible();
+  });
+
+  test('a range left from end to end is taken out when its editor closes', async () => {
+    const log: FilterValues[] = [];
+    await show({ price: { min: 0, max: 400 } }, log);
+    await userEvent.click(chip('Price: any'));
+    await userEvent.click(page.getByRole('button', { name: 'Done' }));
+    expect(log.at(-1)).toEqual({});
+  });
+
+  test('a range from a URL is kept between its ends and in order; anything else is left out', async () => {
+    const warn = vi.spyOn(console, 'warn').mockImplementation(() => {});
+    await show({ price: { min: 900, max: 20 } });
+    await expect.element(chip('Price is $20 – $400')).toBeVisible();
+    await show({ price: ['1', '2'] });
+    expect(page.getByRole('button', { name: /^Price/ }).elements().length).toBe(1);   // the first bar's only
+    warn.mockRestore();
+  });
 });

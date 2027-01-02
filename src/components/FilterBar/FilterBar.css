@@ -39,6 +39,11 @@
   max-block-size: var(--spacing-72); overflow-y: auto; overscroll-behavior-block: contain;
   padding: var(--srp-filter-bar-reach); margin: calc(var(--spacing-0) - var(--srp-filter-bar-reach));
 }
+/* An option's count sits at the end of the row, so the counts line up as a column. */
+.srp-filter-bar__options > :has(.srp-filter-bar__option) { inline-size: var(--sizing-full); }
+.srp-filter-bar__options > :has(.srp-filter-bar__option) > :last-child { flex: auto; }
+.srp-filter-bar__option { display: flex; justify-content: space-between; gap: var(--spacing-4); }
+.srp-filter-bar__option-count { flex: none; color: var(--filter-bar-muted, var(--fg-secondary)); font-variant-numeric: tabular-nums; }
 .srp-filter-bar__done { align-self: flex-end; }
 @media (forced-colors: active) { .srp-filter-bar__chip { border-color: CanvasText; } }
 }

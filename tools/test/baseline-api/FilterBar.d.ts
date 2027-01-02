@@ -15,6 +15,7 @@ interface FilterBarLabels {
 type FilterOption = {
     value: string;
     label: string;
+    count?: number | undefined;
 } | string;
 type FilterField = {
     id: string;
@@ -24,6 +25,15 @@ type FilterField = {
     id: string;
     label: string;
     type: "date-range";
+} | {
+    id: string;
+    label: string;
+    type: "range";
+    min: number;
+    max: number;
+    step?: number | undefined;
+    format?: Intl.NumberFormatOptions | undefined;
+    histogram?: number[] | undefined;
 } | {
     id: string;
     label: string;
@@ -37,6 +47,9 @@ type FilterField = {
     placeholder?: string | undefined;
 };
 type FilterValue = {
+    min: number;
+    max: number;
+} | {
     start: null | string;
     end: null | string;
 } | boolean | string | string[];

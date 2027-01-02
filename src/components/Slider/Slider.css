@@ -15,6 +15,8 @@
   --srp-slider-dot: min(var(--slider-mark-size, var(--spacing-1)), var(--srp-slider-track) / 2);
   --srp-slider-half: calc(var(--srp-slider-thumb) / 2);
   --srp-slider-thumb-top: calc((var(--srp-slider-track) - var(--srp-slider-thumb)) / 2);
+  /* How far the thumb stands proud of the track, on either side. */
+  --srp-slider-proud: calc((var(--srp-slider-thumb) - var(--srp-slider-track)) / 2);
   position: relative; display: flex; align-items: center; box-sizing: border-box;
   inline-size: var(--sizing-full); block-size: var(--srp-slider-thumb); padding: var(--spacing-0);
   /* A swipe across the page that starts on the slider scrolls the page (the browser then cancels the press, and the
@@ -25,6 +27,10 @@
    grows to fit them; the fields keep the text cursor and let text be selected. */
 .srp-slider--inputs { block-size: auto; gap: var(--slider-input-gap, var(--spacing-3)); }
 .srp-slider__input { flex: none; inline-size: var(--slider-input-width, var(--spacing-20)); cursor: auto; touch-action: auto; -webkit-user-select: auto; user-select: auto; }
+/* inputs="below": the track has the first line to itself, tall enough for the thumb, and the fields share the next one. */
+.srp-slider--inputs-below { flex-wrap: wrap; }
+.srp-slider--inputs-below .srp-slider__track { flex: none; inline-size: var(--sizing-full); margin-block: var(--srp-slider-proud); }
+.srp-slider--inputs-below .srp-slider__input { flex: auto; inline-size: var(--spacing-0); min-inline-size: var(--spacing-0); }
 .srp-slider--size-sm { --srp-slider-track: var(--slider-track-height-sm, var(--spacing-1)); --srp-slider-thumb: var(--slider-thumb-size-sm, var(--spacing-4)); }
 .srp-slider--size-lg { --srp-slider-track: var(--slider-track-height-lg, var(--spacing-6)); --srp-slider-thumb: var(--slider-thumb-size-lg, var(--spacing-7)); }
 .srp-slider__track { position: relative; flex: auto; block-size: var(--srp-slider-track); border-radius: var(--slider-radius, var(--radius-pill)); background: var(--slider-track, var(--fill)); }   /* Meter's and Progress's track: the fill carries the 3:1 */
@@ -57,6 +63,15 @@
   --srp-slider-labels: calc(var(--spacing-1) + var(--srp-slider-labels-h, var(--text-xs--line-height)));
   block-size: calc(var(--srp-slider-thumb) + var(--srp-slider-labels)); padding-block-end: var(--srp-slider-labels);
 }
+/* With the fields below, the labels' room is between the track and the fields, not under them. */
+.srp-slider--mark-labels.srp-slider--inputs-below { block-size: auto; padding-block-end: var(--spacing-0); }
+.srp-slider--mark-labels.srp-slider--inputs-below .srp-slider__track { margin-block-end: calc(var(--srp-slider-proud) + var(--srp-slider-labels)); }
+/* histogram: bars standing on the track, in room made above it. They span the thumbs' centers, so a bar is over its values. */
+.srp-slider--histogram { --srp-slider-bars: var(--slider-bars-height, var(--spacing-12)); box-sizing: content-box; padding-block-start: calc(var(--srp-slider-bars) - var(--srp-slider-proud)); }
+.srp-slider__bars { position: absolute; inset-inline: var(--spacing-0); inset-block-end: var(--sizing-full); block-size: var(--srp-slider-bars); display: flex; align-items: flex-end; gap: var(--slider-bar-gap, var(--spacing-px)); pointer-events: none; }
+.srp-slider__bar { flex: auto; inline-size: var(--spacing-0); min-inline-size: var(--spacing-0); min-block-size: var(--spacing-0\.5); background: var(--slider-bar-off, var(--fill)); }
+.srp-slider__bar--in { background: var(--slider-fill, var(--accent)); }
+.srp-slider__bar--none { min-block-size: var(--spacing-0); }
 /* Each mark is a zero-wide point on the track; its dot and label center on it in either direction. */
 .srp-slider__mark { position: absolute; inset-block: var(--spacing-0); inline-size: var(--spacing-0); display: flex; align-items: center; justify-content: center; }
 .srp-slider__tick { flex: none; inline-size: var(--srp-slider-dot); block-size: var(--srp-slider-dot); border-radius: var(--radius-pill); background: var(--slider-mark, var(--white)); }
@@ -96,6 +111,8 @@
 .srp-slider--vertical { touch-action: pan-x; writing-mode: vertical-lr; direction: ltr; flex-direction: row-reverse; inline-size: var(--slider-length, var(--spacing-48)); }
 .srp-slider--vertical .srp-slider__mark-label > span, .srp-slider--vertical .srp-slider__value > span, .srp-slider--vertical .srp-slider__input { writing-mode: horizontal-tb; }
 .srp-slider:where([data-invalid]) .srp-slider__fill { background: var(--slider-invalid, var(--danger)); }
+.srp-slider:where([data-invalid]) .srp-slider__bar--in { background: var(--slider-invalid, var(--danger)); }
+.srp-slider:where([data-disabled]) .srp-slider__bar { background: var(--slider-fill-disabled, var(--fill-secondary)); }
 .srp-slider:where([data-invalid]) .srp-slider__thumb { border-color: var(--slider-invalid, var(--danger)); }
 .srp-slider:where([data-readonly]), .srp-slider:where([data-readonly]) .srp-slider__thumb { cursor: default; }
 /* Disabled: the track in the disabled fill, and the selected part the same fill once more on top. The thumb is that
@@ -109,7 +126,8 @@
 @media (prefers-reduced-motion: reduce) { .srp-slider__thumb, .srp-slider__value { transition: none; } }
 @media (forced-colors: active) {
   .srp-slider__track { background: CanvasText; }
-  .srp-slider__fill { background: Highlight; }
+  .srp-slider__fill, .srp-slider__bar--in { background: Highlight; }
+  .srp-slider__bar:not(.srp-slider__bar--in) { background: GrayText; }
   .srp-slider__thumb { border-color: Highlight; background: Canvas; }
   .srp-slider__thumb:has(> .srp-slider__range:focus-visible) { outline-color: Highlight; }
   .srp-slider__tick { background: Canvas; }

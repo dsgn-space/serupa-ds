@@ -30,6 +30,19 @@ export const Every: Story = {
   args: { defaultValue: { status: ['closed'], owner: 'Citra', due: { start: '2026-11-02', end: null }, archived: true, q: 'login' }, resultsCount: 1 },
 };
 
+/** A `count` on each option says what choosing it leaves, and a `range` filter's `histogram` shows where the results are. */
+export const CountsAndRange: Story = {
+  name: 'Counts and a price range',
+  args: {
+    fields: [
+      { id: 'brand', label: 'Brand', type: 'select', multiple: true, options: [{ value: 'aldo', label: 'Aldo', count: 485 }, { value: 'birk', label: 'Birkenstock', count: 195 }, { value: 'clarks', label: 'Clarks', count: 82 }, { value: 'geox', label: 'Geox', count: 9 }] },
+      { id: 'price', label: 'Price', type: 'range', min: 0, max: 400, step: 5, format: { style: 'currency', currency: 'USD', maximumFractionDigits: 0 }, histogram: [2, 5, 11, 18, 26, 31, 28, 22, 17, 13, 9, 7, 5, 4, 3, 2, 2, 1, 1, 1] },
+    ],
+    defaultValue: { brand: ['aldo'], price: { min: 60, max: 180 } },
+    resultsCount: 212,
+  },
+};
+
 /** Room for your own controls at the end, such as a sort. */
 export const WithActions: Story = {
   name: 'With a sort',
