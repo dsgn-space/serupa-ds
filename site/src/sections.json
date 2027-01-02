@@ -1,6 +1,6 @@
 [
-  { "id": "guides", "label": "Guides", "path": "/guides", "lead": "How the components work together for the jobs every app has: forms, feedback, loading, destructive actions." },
-  { "id": "foundations", "label": "Foundations", "path": "/foundations", "lead": "The decisions every component is built from: color, type, space, shape, depth and motion, each one a design token." },
+  { "id": "guides", "label": "Guides", "path": "/guides", "lead": "How to install Serupa, and build forms, messages, loading and delete flows with it." },
+  { "id": "foundations", "label": "Foundations", "path": "/foundations", "lead": "The colors, type, spacing, shapes, shadows and motion the components share, as design tokens." },
   { "id": "components", "label": "Components", "path": "/components", "lead": "{count} accessible React components, each with examples, its keys and its props." },
   { "id": "patterns", "label": "Patterns", "path": "/patterns", "lead": "Whole screens and flows built from the components, ready to copy: sign-in, checkout, settings, dashboards." },
   { "id": "blocks", "label": "Blocks", "path": "/blocks", "lead": "Sections of a page, bigger than a component and smaller than a screen: a pricing table, a page header, an FAQ." }
