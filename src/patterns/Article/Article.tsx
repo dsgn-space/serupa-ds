@@ -1,7 +1,7 @@
 'use client';
 import * as React from 'react';
 import { SkipLink } from '../../components/SkipLink/SkipLink';
-import { Navbar, NavbarLink } from '../../components/Navbar/Navbar';
+import { SiteHeader } from '../../blocks/SiteHeader/SiteHeader';
 import { Breadcrumb, BreadcrumbItem } from '../../components/Breadcrumb/Breadcrumb';
 import { Heading } from '../../components/Heading/Heading';
 import { Avatar } from '../../components/Avatar/Avatar';
@@ -15,6 +15,9 @@ import { Footer, type FooterLinkGroup } from '../../blocks/Footer/Footer';
 import { useLocale } from '../../internal/provider';
 import { formatDate } from '../../components/FormattedDate/FormattedDate';
 import { Container } from '../../components/Container/Container';
+import { ANA, COVER, OFFLINE, VIEWS } from './articlePictures';
+import { Image } from '../../components/Image/Image';
+import { Button } from '../../components/Button/Button';
 import { Stack } from '../../components/Stack/Stack';
 
 /* Article: one post of a blog, a changelog or a help article, for an app to copy. What it carries (WCAG 2.2):
@@ -33,12 +36,14 @@ export interface ArticleSection {
   title: string;
   body: React.ReactNode;
 }
-export interface ArticleSummary { id: string; title: string; summary: string; href: string }
+export interface ArticleSummary { id: string; title: string; summary: string; href: string; image?: string | undefined }
 
 export interface ArticleProps {
   title?: string | undefined;
   /** The line under the title: what the reader gets from it. */
   summary?: string | undefined;
+  /** A wide picture under the byline, for looks: what it shows is in the words. */
+  cover?: string | undefined;
   /** Who wrote it. With href, the name links to their page, and hovering or focusing it previews them (HoverCard): the
       bio, and a link to all their posts. */
   author?: { name: string; role?: string | undefined; avatar?: string | undefined; href?: string | undefined; bio?: string | undefined } | undefined;
@@ -53,6 +58,9 @@ export interface ArticleProps {
   related?: readonly ArticleSummary[] | undefined;
   footer?: readonly FooterLinkGroup[] | undefined;
 }
+
+// The pages of this site. Yours go here.
+const LINKS = [{ label: 'Product', href: '#product' }, { label: 'Pricing', href: '#pricing' }, { label: 'Blog', href: '#blog' }];
 
 const demoSections: ArticleSection[] = [
   { id: 'why', title: 'Why we changed it', body: <>
@@ -71,8 +79,8 @@ const demoSections: ArticleSection[] = [
   </> },
 ];
 const demoRelated: ArticleSummary[] = [
-  { id: 'views', title: 'Saved views, shared with a link', summary: 'Save a filter once and send it to your team.', href: '#saved-views' },
-  { id: 'offline', title: 'Working offline, and what syncs when', summary: 'What you can do on a plane, and how changes come back together.', href: '#offline' },
+  { id: 'views', title: 'Saved views, shared with a link', summary: 'Save a filter once and send it to your team.', href: '#saved-views', image: VIEWS },
+  { id: 'offline', title: 'Working offline, and what syncs when', summary: 'What you can do on a plane, and how changes come back together.', href: '#offline', image: OFFLINE },
 ];
 const demoFooter: FooterLinkGroup[] = [
   { title: 'Blog', links: [{ label: 'All posts', href: '#blog' }, { label: 'Product updates', href: '#updates' }, { label: 'RSS feed', href: '#rss' }] },
@@ -81,7 +89,7 @@ const demoFooter: FooterLinkGroup[] = [
 
 /** A post: breadcrumb, title and byline, "On this page", the sections, then what to read next and the footer. */
 export function Article({ title = 'Projects now open on what’s due this week', summary = 'A project shows you what to do next, not everything at once. Here’s what changed, and how to keep the old view.',
-  author = { name: 'Ana Putri', role: 'Product designer', href: '#authors/ana-putri', bio: 'Designs the forms and tables in Serupa, and writes about making them work for everyone.' }, published = '2026-11-12', minutes = 3, lang, sections = demoSections, related = demoRelated,
+  cover = COVER, author = { name: 'Ana Putri', avatar: ANA, role: 'Product designer', href: '#authors/ana-putri', bio: 'Designs the forms and tables in Serupa, and writes about making them work for everyone.' }, published = '2026-11-12', minutes = 3, lang, sections = demoSections, related = demoRelated,
   footer = demoFooter }: ArticleProps) {
   const locale = useLocale();
   // The date in the page's language, and in UTC so a date-only ISO string is the same day everywhere.
@@ -89,10 +97,9 @@ export function Article({ title = 'Projects now open on what’s due this week',
   return (
     <div className="min-h-screen bg-bg text-fg">
       <SkipLink />
-      <Navbar brand={<a href="#home" className="text-base font-semibold text-fg no-underline">Acme</a>}>
-        <NavbarLink href="#product">Product</NavbarLink>
-        <NavbarLink href="#blog" current>Blog</NavbarLink>
-      </Navbar>
+      <SiteHeader links={LINKS} current="Blog" person={null}>
+        <Button href="#sign-up" size="sm">Start free</Button>
+      </SiteHeader>
       <Container as="main" size="lg" className="py-8 outline-none" id="main">
         <Stack gap={10}>
           <Breadcrumb>
@@ -102,7 +109,7 @@ export function Article({ title = 'Projects now open on what’s due this week',
           <div className="grid grid-cols-1 gap-10 lg:grid-cols-4">
             <article lang={lang} aria-labelledby="article-title" className="flex min-w-0 flex-col gap-8 lg:col-span-3">
               <header className="flex flex-col gap-4">
-                <Heading level={1} size="3xl" id="article-title" className="text-balance">{title}</Heading>
+                <Heading level={1} size="4xl" id="article-title" className="text-balance">{title}</Heading>
                 {summary ? <p className="m-0 text-lg text-fg-secondary">{summary}</p> : null}
                 <div className="flex items-center gap-3">
                   <Avatar name={author.name} src={author.avatar} alt="" />
@@ -123,6 +130,7 @@ export function Article({ title = 'Projects now open on what’s due this week',
                   </div>
                 </div>
               </header>
+              {cover ? <Image src={cover} alt="" ratio={8 / 3} rounded priority /> : null}
               <Prose>
                 {sections.map((s) => (
                   <React.Fragment key={s.id}>
@@ -145,8 +153,9 @@ export function Article({ title = 'Projects now open on what’s due this week',
               <ul role="list" className="m-0 grid list-none grid-cols-1 gap-6 p-0 sm:grid-cols-2">
                 {related.map((r) => (
                   <li key={r.id} className="flex">
-                    <Card href={r.href} className="w-full">
-                      <CardHeader title={r.title} description={r.summary} headingLevel={3} />
+                    <Card href={r.href} padding="none" className="w-full overflow-hidden">
+                      {r.image ? <Image src={r.image} alt="" ratio={2} /> : null}
+                      <CardHeader className="p-5" title={r.title} description={r.summary} headingLevel={3} />
                     </Card>
                   </li>
                 ))}

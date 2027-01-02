@@ -101,7 +101,7 @@ export function Housekeeping({ rooms: startRooms = demoRooms, onChange, loading 
   const broken = rooms.filter((r) => r.problem);
 
   return (
-    <div className="min-h-screen bg-bg-sunken text-fg">
+    <div className="min-h-screen bg-bg text-fg">
       <SkipLink />
       <main id="main" className="outline-none" aria-busy={loading && !loadFailed ? true : undefined}>
         <Container size="lg" className="flex flex-col gap-8 py-8">
@@ -110,7 +110,7 @@ export function Housekeeping({ rooms: startRooms = demoRooms, onChange, loading 
             <Heading level={1}>Rooms to clean</Heading>
             {waiting || !mine.length ? null : <Progress value={mine.length - left.length} max={mine.length} label={`${mine.length - left.length} of ${mine.length} ready`} />}
           </div>
-          {loadFailed ? <Card><EmptyLoadFailed title="Couldn’t load the rooms" onRetry={onRetry} headingLevel={2} /></Card> : loading ? <Card><Skeleton shape="text" lines={8} label="Loading the rooms" /></Card> : (
+          {loadFailed ? <EmptyLoadFailed title="Couldn’t load the rooms" onRetry={onRetry} headingLevel={2} /> : loading ? <Card><Skeleton shape="text" lines={8} label="Loading the rooms" /></Card> : (
             <>
               {groups.map(([title, none, list]) => (
                 <section key={title} aria-label={title} className="flex flex-col gap-4">

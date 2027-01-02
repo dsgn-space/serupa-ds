@@ -11,8 +11,11 @@ const meta = {
 export default meta;
 type Story = StoryObj<typeof meta>;
 
-/** Three conversations, one with unread messages. Write a message and press Enter to send it. */
-export const Default: Story = {};
+/** A conversation open beside the others, one of them unread. Write a message and press Enter to send it. */
+export const Default: Story = { args: { defaultOpen: 'ana' } };
+
+/** Nothing open yet, as the page starts: no message is marked read before someone sees it. */
+export const NoneOpen: Story = {};
 
 /** A message that can't be sent: it says "Not sent", keeps its text, and Try again sends it again. */
 export const SendFails: Story = {

@@ -18,7 +18,7 @@ export const Default: Story = {};
 /** After an order: the h1 names what the survey is about. */
 export const AfterAnOrder: Story = { args: { about: 'your order' } };
 
-/** Sending fails. Choose the stars and press Send: the page says so next to the button, and every answer stays. */
+/** Sending fails. Choose a face and press Send: the page says so next to the button, and every answer stays. */
 export const SendFails: Story = { tags: ['!visual'], args: { onSend: () => new Promise((_, no) => setTimeout(() => no(new Error('offline')), 600)) } };
 
 /** Offline: the page as it was loaded, with “You’re offline” at the top and what still works. */

@@ -238,10 +238,10 @@ describe('FileBrowser (audit, 24 December)', () => {
         await render(<FileBrowser files={files} folders={folders} />);
         await userEvent.click(document.getElementById('more-a')!);
         await userEvent.click([...document.querySelectorAll('[role="menuitem"]')].find((m) => m.textContent?.includes('Move'))!);
-        await expect.poll(() => document.querySelector('dialog [role="tree"]')).toBeTruthy();
-        await userEvent.click([...document.querySelectorAll('dialog button[type="submit"]')][0]!);
-        await expect.poll(() => document.querySelector('dialog')?.textContent?.includes('Choose a folder.')).toBe(true);
-        const tree = document.querySelector('dialog [role="tree"]')!;
+        await expect.poll(() => document.querySelector('dialog[open] [role="tree"]')).toBeTruthy();
+        await userEvent.click([...document.querySelectorAll('dialog[open] button[type="submit"]')][0]!);
+        await expect.poll(() => document.querySelector('dialog[open]')?.textContent?.includes('Choose a folder.')).toBe(true);
+        const tree = document.querySelector('dialog[open] [role="tree"]')!;
         const leakedInvalid = spy.mock.calls.some((args) => {
           const s = args.map(String).join(' ');
           return s.includes('non-boolean attribute') && s.includes('invalid');

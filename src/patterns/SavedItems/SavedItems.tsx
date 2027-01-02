@@ -16,16 +16,18 @@ import { EmptyLoadFailed } from '../../blocks/EmptyStates/EmptyStates';
 import { Skeleton } from '../../components/Skeleton/Skeleton';
 import { PageHeader } from '../../blocks/PageHeader/PageHeader';
 import { OfflineBanner } from '../../components/OfflineBanner/OfflineBanner';
+import { SiteHeader } from '../../blocks/SiteHeader/SiteHeader';
 import { Container } from '../../components/Container/Container';
+import { IconButton } from '../../components/IconButton/IconButton';
 import { Stack } from '../../components/Stack/Stack';
 import { BEANIE, LINEN, POUR_OVER, TOTE } from './savedItemsPictures';
 
 /* Saved items: things kept for later, with what changed since (a lower price, few left, sold out), and a way to move
-   each to the cart or let it go. For an app to copy. What it carries (WCAG 2.2):
+   each to the bag or let it go. For an app to copy. What it carries (WCAG 2.2):
    - 1.3.1, 2.4.6: each item is a list item named by its heading, a link to the product.
    - 1.4.1: what changed is said in words in a badge ("Price dropped", "Only 2 left", "Sold out"), and a lower price
      shows the old one struck through with "Was" in words.
-   - 2.5.3, 2.4.6: each button's name starts with its visible words and ends with the item it acts on ("Move to cart:
+   - 2.5.3, 2.4.6: each button's name starts with its visible words and ends with the item it acts on ("Move to bag:
      Linen shirt"), so a list of buttons read alone still says which is which.
    - 3.3.4: Remove acts at once and offers Undo in a toast, rather than "Are you sure?"; focus moves to the next
      item's button, or the heading when none is left (2.4.3).
@@ -53,7 +55,7 @@ export interface SavedItemsProps {
   items?: SavedItem[] | undefined;
   /** ISO 4217 currency. Default: "USD". */
   currency?: string | undefined;
-  /** Moves an item to the cart. Reject when it can't. */
+  /** Moves an item to the bag. Reject when it can't. */
   onMoveToCart?: ((id: string) => unknown) | undefined;
   /** Removes an item for good, once its toast closes without Undo. */
   onRemove?: ((id: string) => void) | undefined;
@@ -112,7 +114,7 @@ export function SavedItems({ items = demo, currency = 'USD', onMoveToCart, onRem
   if (wasLoading !== loading) { setWasLoading(loading); if (!loading) { setList(items); } }
   const [gone, setGone] = React.useState<ReadonlySet<string>>(new Set());
   const [sort, setSort] = React.useState<SavedSort>('newest');
-  // The items on their way to the cart: each shows it's busy until its own answer, however many are moving.
+  // The items on their way to the bag: each shows it's busy until its own answer, however many are moving.
   const [busy, setBusy] = React.useState<ReadonlySet<string>>(() => new Set());
   // What's being sent, per item: a second press before its button shows it's busy sends nothing.
   const inFlight = React.useRef(new Set<string>());
@@ -142,17 +144,14 @@ export function SavedItems({ items = demo, currency = 'USD', onMoveToCart, onRem
     void Promise.resolve().then(() => onMoveToCart?.(item.id)).then(() => {
       focusAfter(item);
       setList((l) => l.filter((i) => i.id !== item.id));
-      toast({ title: `Moved ${item.name} to your cart`, tone: 'success' });
-    }, () => toast({ title: `Couldn’t move ${item.name} to your cart. Try again.`, tone: 'danger' })).finally(() => { inFlight.current.delete(item.id); setBusy((b) => { const n = new Set(b); n.delete(item.id); return n; }); });
+      toast({ title: `Moved ${item.name} to your bag`, tone: 'success' });
+    }, () => toast({ title: `Couldn’t move ${item.name} to your bag. Try again.`, tone: 'danger' })).finally(() => { inFlight.current.delete(item.id); setBusy((b) => { const n = new Set(b); n.delete(item.id); return n; }); });
   };
 
   return (
-    <div className="min-h-screen bg-bg-sunken text-fg">
+    <div className="min-h-screen bg-bg text-fg">
       <SkipLink />
-      <header className="flex flex-wrap items-center justify-between gap-3 border-b border-separator bg-bg-raised px-4 py-3">
-        <p className="m-0 text-base font-semibold">Acme</p>
-        <Link underline="hover" href="#cart">Cart</Link>
-      </header>
+      <SiteHeader bag={2} />
       <Container as="main" size="lg" className="py-8 outline-none" id="main" aria-busy={loading && !loadFailed ? true : undefined}>
         <Stack gap={0}>
           <OfflineBanner online={online} placement="inline" className="mb-6">These prices are from when the page loaded. Moving items to your bag needs a connection.</OfflineBanner>
@@ -173,26 +172,26 @@ export function SavedItems({ items = demo, currency = 'USD', onMoveToCart, onRem
               {`${formatNumber(shown.length, locale)} ${shown.length === 1 ? 'item' : 'items'}`}{shown.length > 1 ? `, ${SORTS.find((s) => s.value === sort)!.label.toLowerCase()}` : ''}
             </p>
             {shown.length ? (
-              <ul role="list" className="m-0 grid list-none grid-cols-1 gap-6 p-0 sm:grid-cols-2 lg:grid-cols-3">
+              <ul role="list" className="m-0 grid list-none grid-cols-1 gap-6 p-0 sm:grid-cols-2 lg:grid-cols-4">
                 {shown.map((item) => {
                   const change = changeOf(item, locale);
                   const out = item.left === 0;
                   return (
-                    <Card as="li" key={item.id} padding="md" aria-labelledby={`saved-${item.id}`} className="flex min-w-0 flex-col gap-3 wrap-anywhere">
-                      <Image src={item.image} alt="" ratio="square" rounded />
+                    <Card as="li" key={item.id} padding="none" aria-labelledby={`saved-${item.id}`} className="flex min-w-0 flex-col overflow-hidden wrap-anywhere">
+                      <Image src={item.image} alt="" ratio="square" />
+                      <div className="flex grow flex-col gap-3 p-4">
                       <h3 id={`saved-${item.id}`} className="m-0 text-base font-semibold"><Link href={item.href}>{item.name}</Link></h3>
                       <p className="m-0 flex flex-wrap items-baseline gap-x-2 gap-y-1">
                         <span className="text-lg font-semibold">{money(item.price)}</span>
                         {item.price < item.savedPrice ? <span className="text-sm text-fg-secondary">Was <del>{money(item.savedPrice)}</del></span> : null}
                         {change ? <Badge tone={change.tone}>{change.label}</Badge> : null}
                       </p>
-                      {/* Sold out, Remove is alone: its word lines up with the card's text, its padding and border (8px and
-                          1px) out past the edge, so its hover fill still shows the whole button. */}
-                      <div className={out ? 'mt-auto -ms-2 flex' : 'mt-auto flex flex-wrap gap-2'}>
-                        {out ? null : (
-                          <Button variant="secondary" size="sm" loading={busy.has(item.id)} onClick={() => move(item)} aria-label={`Move to cart: ${item.name}`}>Move to cart</Button>
+                      <div className="mt-auto flex items-center justify-between gap-2">
+                        {out ? <span /> : (
+                          <Button size="sm" variant="outline" loading={busy.has(item.id)} onClick={() => move(item)} aria-label={`Move to bag: ${item.name}`}>Move to bag</Button>
                         )}
-                        <Button id={`remove-${item.id}`} variant="ghost" size="sm" className={out ? '-ms-px' : undefined} onClick={() => remove(item)} aria-label={`Remove: ${item.name}`}>Remove</Button>
+                        <IconButton id={`remove-${item.id}`} icon="delete" variant="ghost" size="sm" onClick={() => remove(item)} label={`Remove: ${item.name}`} />
+                      </div>
                       </div>
                     </Card>
                   );

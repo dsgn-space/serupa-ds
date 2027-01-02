@@ -1,5 +1,5 @@
 import * as React from 'react';
-import { describe, expect, test } from 'vitest';
+import { describe, expect, test, vi } from 'vitest';
 import { render } from 'vitest-browser-react';
 import { userEvent } from 'vitest/browser';
 import { ErrorBoundary } from '../../components/ErrorBoundary/ErrorBoundary';
@@ -28,11 +28,12 @@ describe('Patterns/Error pages', () => {
     ]);
   });
 
-  test('one main and one heading, the h1, then one description and a way back on every page', async () => {
+  test('one main and one h1, then one description and a way back on every page', async () => {
     for (const kind of KINDS) {
       const r = await render(<ErrorPage kind={kind} home="/start" onRetry={() => {}} />);
       const main = document.querySelector('main')!;
-      expect([document.querySelectorAll('main').length, document.querySelectorAll('h1').length, main.querySelectorAll('h2, h3, h4, h5, h6').length, main.querySelectorAll('p').length]).toEqual([1, 1, 0, 1]);
+      expect([document.querySelectorAll('main').length, document.querySelectorAll('h1').length, [...main.querySelectorAll('h2, h3, h4, h5, h6')].map((h) => h.textContent), main.querySelectorAll('p').length])
+        .toEqual([1, 1, kind === 'not-found' ? ['Popular pages'] : [], 1]);
       const home = [...main.querySelectorAll('a')].find((a) => a.textContent === 'Go to the home page');
       expect(home?.getAttribute('href')).toBe('/start');
       await r.unmount();
@@ -88,5 +89,13 @@ describe('Patterns/Error pages', () => {
       pictures[kind] = (svg?.getAttribute('data-name') ?? '') + (svg?.closest('[aria-hidden="true"]') ? ' hidden' : '');
     }
     expect(pictures).toEqual({ 'not-found': 'search hidden', offline: 'offline hidden', server: 'error hidden', 'no-access': 'no-access hidden' });
+  });
+
+  test('"Go back" on a page that isn’t there returns to the one before it', async () => {
+    const back = vi.spyOn(window.history, 'back').mockImplementation(() => {});
+    const screen = await render(<ErrorPage kind="not-found" />);
+    await userEvent.click(screen.getByRole('button', { name: 'Go back' }));
+    expect(back).toHaveBeenCalledTimes(1);
+    back.mockRestore();
   });
 });

@@ -12,8 +12,11 @@ const meta = {
 export default meta;
 type Story = StoryObj<typeof meta>;
 
+/** Someone and an amount chosen: what they get, the fee, the rate and what leaves your account show beside the form. */
+export const Default: Story = { args: { defaultTo: 'lena', defaultAmount: 100 } };
+
 /** Nothing chosen yet. */
-export const Default: Story = {};
+export const Empty: Story = {};
 
 /** Sending fails at the last step. Choose who and how much, press Review, then Send: it says nothing moved, and stays on the review. */
 export const SendFails: Story = { tags: ['!visual'], args: { onSend: () => new Promise((_, no) => setTimeout(() => no(new Error('offline')), 600)) } };

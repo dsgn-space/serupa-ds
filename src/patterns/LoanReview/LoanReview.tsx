@@ -82,7 +82,7 @@ export function LoanReview({ application: a = tooMuch, defaultAnswer, today = '2
   const over = shareOf(a, amount) > MOST_OF_INCOME, first = a.person.split(' ')[0];
 
   return (
-    <div className="min-h-screen bg-bg-sunken text-fg">
+    <div className="min-h-screen bg-bg text-fg">
       <SkipLink />
       <main id="main" className="outline-none" aria-busy={loading && !loadFailed ? true : undefined}>
         <Container size="xl" className="flex flex-col gap-8 py-8">
@@ -90,7 +90,7 @@ export function LoanReview({ application: a = tooMuch, defaultAnswer, today = '2
           {loadFailed || loading ? (
             <>
               <Heading level={1}>Loan application</Heading>
-              <Card>{loadFailed ? <EmptyLoadFailed title="Couldn’t load the application" onRetry={onRetry} headingLevel={2} /> : <Skeleton shape="text" lines={8} label="Loading the application" />}</Card>
+              {loadFailed ? <EmptyLoadFailed title="Couldn’t load the application" onRetry={onRetry} headingLevel={2} /> : <Card><Skeleton shape="text" lines={8} label="Loading the application" /></Card>}
             </>
           ) : (
             <>

@@ -1,11 +1,13 @@
 'use client';
 import * as React from 'react';
+import { Link } from '../../components/Link/Link';
 import { SkipLink } from '../../components/SkipLink/SkipLink';
 import { EmptyState } from '../../components/EmptyState/EmptyState';
 import { Button } from '../../components/Button/Button';
-import { Link } from '../../components/Link/Link';
 import { Illustration } from '../../components/Illustration/Illustration';
 import { Container } from '../../components/Container/Container';
+import { Heading } from '../../components/Heading/Heading';
+import { Brand } from '../../blocks/AppHeader/AppHeader';
 import { Stack } from '../../components/Stack/Stack';
 
 /* Error pages: not found, offline, server error and no access, built from the components only, for an app to copy.
@@ -33,6 +35,7 @@ export interface ErrorPageProps {
 }
 
 const SITE = 'Acme';
+const POPULAR = [{ label: 'Projects', href: '#projects', icon: 'folder' }, { label: 'Help center', href: '#help', icon: 'help' }, { label: 'Status', href: '#status', icon: 'monitor_heart' }] as const;
 const TITLES: Record<ErrorPageKind, string> = {
   'not-found': 'Page not found',
   offline: 'You’re offline',
@@ -65,7 +68,7 @@ export function ErrorPage({ kind, onRetry, home = '/', reference }: ErrorPagePro
     'not-found': {
       picture: 'search' as const,
       why: 'The page may have moved, or the link you followed may have a typo in it. Check the address, or start again from the home page.',
-      actions: <>{toHome}<Button variant="secondary" onClick={() => window.history.back()}>Go back</Button></>,
+      actions: <>{toHome}<Button variant="secondary" startIcon="arrow_back" onClick={() => window.history.back()}>Go back</Button></>,
     },
     offline: {
       picture: 'offline' as const,
@@ -87,12 +90,22 @@ export function ErrorPage({ kind, onRetry, home = '/', reference }: ErrorPagePro
   return (
     <div className="min-h-screen bg-bg text-fg">
       <SkipLink />
-      <header className="mx-auto max-w-xl px-4 pt-6">
-        <Link href={home} className="text-base font-semibold">{SITE}</Link>
+      <header className="border-b border-separator bg-bg-raised">
+        <Container size="lg" className="flex min-h-14 items-center"><a href={home} className="flex min-w-0 rounded-md text-base font-semibold text-fg no-underline"><Brand product={SITE} /></a></Container>
       </header>
-      <Container as="main" size="prose" className="py-12 outline-none" id="main">
+      <Container as="main" size="prose" className="py-8 outline-none" id="main">
         <Stack gap={4}>
           <EmptyState icon={<Illustration name={body.picture} size="lg" />} headingLevel={1} title={title} description={body.why} actions={body.actions} />
+          {kind === 'not-found' ? (
+            <nav aria-labelledby="popular" className="flex flex-col items-center gap-3 pt-6">
+              <Heading level={2} size="base" id="popular">Popular pages</Heading>
+              <ul role="list" className="m-0 flex list-none flex-wrap justify-center gap-x-6 gap-y-2 p-0">
+                {POPULAR.map((p) => (
+                  <li key={p.label} className="flex"><Link href={p.href}>{p.label}</Link></li>
+                ))}
+              </ul>
+            </nav>
+          ) : null}
           {kind === 'offline' ? (
             // Always there, so a screen reader is listening before the connection comes back.
             <div role="status" className="text-center text-sm">{online ? 'You’re back online. Try again to load the page.' : null}</div>

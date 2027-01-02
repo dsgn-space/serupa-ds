@@ -1,12 +1,7 @@
 'use client';
 import * as React from 'react';
-import { Logo } from '../../components/Logo/Logo';
-import { SkipLink } from '../../components/SkipLink/SkipLink';
-import { Center } from '../../components/Center/Center';
-import { Stack } from '../../components/Stack/Stack';
 import { Heading } from '../../components/Heading/Heading';
 import { Button } from '../../components/Button/Button';
-import { Card } from '../../components/Card/Card';
 import { Link } from '../../components/Link/Link';
 import { Field } from '../../components/Field/Field';
 import { Input } from '../../components/Input/Input';
@@ -14,6 +9,7 @@ import { PasswordInput } from '../../components/PasswordInput/PasswordInput';
 import { Icon } from '../../components/Icon/Icon';
 import { Alert } from '../../components/Alert/Alert';
 import { OfflineBanner } from '../../components/OfflineBanner/OfflineBanner';
+import { AuthLayout } from '../../blocks/AuthLayout/AuthLayout';
 
 /* Password reset: asking for a link by email, then choosing a new password from it. For an app to copy. What it
    carries (WCAG 2.2):
@@ -30,10 +26,6 @@ import { OfflineBanner } from '../../components/OfflineBanner/OfflineBanner';
      has an account.
    Sending the link, checking it and storing the password are the app's job: onRequest and onReset stand in. */
 
-// The made-up brand's logo, drawn for light and dark backgrounds: swap in your own files.
-const drawn = (w: number, body: string) => 'data:image/svg+xml,' + encodeURIComponent(`<svg xmlns="http://www.w3.org/2000/svg" width="${w}" height="32" viewBox="0 0 ${w} 32">${body}</svg>`);
-const mark = (bg: string, fg: string) => `<rect width="32" height="32" rx="8" fill="${bg}"/><path d="M9 23 16 8l7 15h-4l-3-7-3 7z" fill="${fg}"/>`;
-const word = (fill: string) => `<text x="42" y="23" font-family="Arial, Helvetica, sans-serif" font-size="20" font-weight="700" fill="${fill}">Acme</text>`;
 
 export type PasswordResetStep = 'request' | 'sent' | 'choose' | 'expired' | 'done';
 
@@ -132,17 +124,13 @@ export function PasswordReset({ start = 'request', email: email0 = '', onRequest
     if (found) { document.getElementById('reset-password')?.focus(); return; }
     run(() => onReset?.(password), () => go('done'));
   };
-  const title = (text: string) => <Heading level={1} size="xl" ref={heading} tabIndex={-1} className="outline-none">{text}</Heading>;
+  const title = (text: string) => <Heading level={1} size="3xl" ref={heading} tabIndex={-1} className="outline-none">{text}</Heading>;
   const back = <p className="m-0 text-sm"><Link href={signInHref}>Back to sign in</Link></p>;
 
   return (
-    <div className="min-h-screen bg-bg text-fg">
-      <SkipLink />
-      <Center as="main" id="main" vertical className="outline-none">
-        <Stack gap={6}>
+    <AuthLayout>
           <OfflineBanner online={online} placement="inline">Sending the link and choosing a new password need a connection.</OfflineBanner>
-        <Logo src={drawn(104, mark('#1d4ed8', '#fff') + word('#0f172a'))} darkSrc={drawn(104, mark('#60a5fa', '#0f172a') + word('#f8fafc'))} alt="Acme" />
-        <Card className="flex flex-col gap-4">
+        <div className="flex flex-col gap-5">
           {step === 'request' ? (
             <>
               {title('Reset your password')}
@@ -212,9 +200,7 @@ export function PasswordReset({ start = 'request', email: email0 = '', onRequest
               <Button href={signInHref} className="self-start">Sign in</Button>
             </>
           )}
-        </Card>
-        </Stack>
-      </Center>
-    </div>
+        </div>
+    </AuthLayout>
   );
 }

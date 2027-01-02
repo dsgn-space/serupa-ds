@@ -1,6 +1,7 @@
 'use client';
 import * as React from 'react';
 import { cn, domId, omit, useLatest } from '../../internal/cn';
+import { useServerStyles } from '../../internal/serverStyles';
 import { addDays, compare, day, firstDayOfWeek, isoDate, isValid, sameDay, startOfWeek, toDay } from '../../internal/dates';
 import { calendarOf, type Cal, type CalendarSystem } from '../../internal/calendars';
 export type { CalendarSystem } from '../../internal/calendars';
@@ -348,8 +349,10 @@ function CalendarRender({ ref, ...props }: CalendarProps & React.RefAttributes<H
     const box = b.closest('.srp-calendar')?.parentElement;
     return [...(box ? box.querySelectorAll<HTMLButtonElement>('.srp-calendar__nav--' + side) : [])].find((x) => x !== b && shown(x)) || b;
   };
+  // Under a strict CSP the server's style attributes are ignored, such as its own --calendar-day-size (serverStyles).
+  const styled = useServerStyles(ref);
   return (
-    <div {...rest} ref={ref} className={cn('srp-calendar', presets && 'srp-calendar--presets', props.weekNumbers && 'srp-calendar--weeks', props.pairedNav && 'srp-calendar--paired-' + props.pairedNav, props.className)} data-component="calendar">
+    <div {...rest} ref={styled} className={cn('srp-calendar', presets && 'srp-calendar--presets', props.weekNumbers && 'srp-calendar--weeks', props.pairedNav && 'srp-calendar--paired-' + props.pairedNav, props.className)} data-component="calendar">
       {presets ? <PresetList label={sds.labels.presets} items={presets} allowed={(d) => !disabled(d)} current={{ start: value, end: null }} onPick={(it) => { if (it.start) pick(it.start); }} /> : null}
       <div className="srp-calendar__header">
         {view === 'days' ? <IconButton icon={icons.ChevronLeft} className="srp-calendar__nav srp-calendar__nav--prev" label={props.previousLabel || sds.labels.previousMonth} size="sm" variant="ghost" hideTitle

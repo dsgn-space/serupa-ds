@@ -16,16 +16,23 @@ import { FormattedNumber } from '../../components/FormattedNumber/FormattedNumbe
 import { formatNumber } from '../../components/FormattedNumber/formatNumber';
 import { FormattedDate } from '../../components/FormattedDate/FormattedDate';
 import { useLocale } from '../../internal/provider';
+import { SiteHeader } from '../../blocks/SiteHeader/SiteHeader';
 import { PageHeader } from '../../blocks/PageHeader/PageHeader';
 import { EmptyLoadFailed, EmptyNoResults } from '../../blocks/EmptyStates/EmptyStates';
 import { OfflineBanner } from '../../components/OfflineBanner/OfflineBanner';
 import { Container } from '../../components/Container/Container';
 import { Stack } from '../../components/Stack/Stack';
+import { Heading } from '../../components/Heading/Heading';
+import { BEANIE, DENIM, FLANNEL, HEADPHONES, LINEN, OXFORD, POUR_OVER, TOTE } from './orderHistoryPictures';
 
 /* Order history: every order you've placed, newest first, found by what was in it or by where it's got to, each with a
    way to see it and buy it again. For an app to copy. What it carries (WCAG 2.2):
-   - 1.3.1: the orders are a list, each headed by its number, with its date, total and items said in words.
-   - 1.4.1: where an order has got to is a word in a badge ("On the way", "Delivered"), never a color alone.
+   - 1.3.1, 2.4.6: the orders are a list, each headed by what people come to check ("Arriving Dec 23", "Delivered Nov
+     24") and, for a screen reader, its number, so no two headings are the same.
+   - 1.3.1: its number, date, total and items are said in words.
+   - 1.1.1: the pictures of what was in it are for the eye: the items are named beside them, so they aren't read twice.
+   - 1.4.1: where an order has got to is said in its heading and, while it's still going, a badge ("On the way"), never by
+     a color or an icon alone.
    - 2.4.4, 2.4.6: each link and button names its order ("View order A-10432", "Buy again: order A-10432").
    - 4.1.3: how many orders match is a status, read out as the search or the filter changes.
    - 3.3.1: no match says so with the words searched for, and a way to clear the search and the filter.
@@ -46,7 +53,15 @@ export interface PastOrder {
   state: OrderState;
   /** What was in it, by name: ["Linen shirt", "Canvas tote"]. */
   items: string[];
+  /** Pictures of them, in the same order: the first four show, so an order is known at a glance. */
+  pictures?: string[] | undefined;
+  /** The day it should arrive, while it's on its way: "2025-03-09". It leads the order, since it's what people come to check. */
+  arrives?: string | undefined;
+  /** The day it was delivered: "2025-03-09". */
+  delivered?: string | undefined;
   href?: string | undefined;
+  /** Where the parcel is, while it's on its way: Track takes the place of Buy again, since where it is comes first. */
+  trackHref?: string | undefined;
 }
 
 export interface OrderHistoryProps {
@@ -75,16 +90,29 @@ export const STATES: Record<OrderState, { label: string; tone: BadgeTone }> = {
   cancelled: { label: 'Canceled', tone: 'danger' },
   returned: { label: 'Returned', tone: 'warning' },
 };
-const NAMES = ['Linen shirt', 'Canvas tote', 'Wool socks', 'Rain jacket', 'Clay mug', 'Desk lamp', 'Notebook', 'Tea towel'];
+const GOING: readonly OrderState[] = ['processing', 'shipped'];
+// What the demo shop sells, with its price and picture.
+const SHOP: [name: string, price: number, picture: string][] = [
+  ['Linen shirt', 48, LINEN], ['Canvas tote', 18, TOTE], ['Calm 300 headphones', 129, HEADPHONES], ['Flannel shirt', 52, FLANNEL],
+  ['Pour-over set', 36, POUR_OVER], ['Wool beanie', 22, BEANIE], ['Oxford shirt', 46, OXFORD], ['Denim shirt', 58, DENIM],
+];
 const KINDS: OrderState[] = ['shipped', 'processing', 'delivered', 'delivered', 'cancelled', 'delivered', 'returned', 'delivered'];
-const demo: PastOrder[] = Array.from({ length: 12 }, (_, i) => ({
-  number: `A-${10432 - i * 37}`,
-  placed: `2025-${String(12 - Math.floor(i / 2)).padStart(2, '0')}-${String(20 - (i % 2) * 9).padStart(2, '0')}`,
-  total: 24 + ((i * 29) % 140),
-  state: KINDS[i % KINDS.length]!,
-  items: [NAMES[i % NAMES.length]!, ...(i % 3 ? [NAMES[(i + 3) % NAMES.length]!] : []), ...(i % 4 === 0 ? [NAMES[(i + 5) % NAMES.length]!] : [])],
-  href: `#order-A-${10432 - i * 37}`,
-}));
+const ARRIVES: Partial<Record<number, string>> = { 0: '2025-12-23', 1: '2025-12-29' };
+const demo: PastOrder[] = Array.from({ length: 12 }, (_, i) => {
+  const bought = [i, ...(i % 3 ? [i + 3] : []), ...(i % 4 === 0 ? [i + 5, i + 2] : [])].map((n) => SHOP[n % SHOP.length]!);
+  return {
+    number: `A-${10432 - i * 37}`,
+    placed: `2025-${String(12 - Math.floor(i / 2)).padStart(2, '0')}-${String(20 - (i % 2) * 9).padStart(2, '0')}`,
+    arrives: ARRIVES[i],
+    delivered: `2025-${String(12 - Math.floor(i / 2)).padStart(2, '0')}-${String(24 - (i % 2) * 9).padStart(2, '0')}`,
+    total: bought.reduce((sum, [, price]) => sum + price, 0),
+    state: KINDS[i % KINDS.length]!,
+    items: bought.map(([name]) => name),
+    pictures: bought.map(([, , picture]) => picture),
+    href: `#order-A-${10432 - i * 37}`,
+    trackHref: i ? undefined : '#track-A-10432',
+  };
+});
 
 /** The orders that match the words (in the number or an item's name) and the state, in their order. */
 export function matchOrders(orders: readonly PastOrder[], q: string, state: OrderState | ''): PastOrder[] {
@@ -97,6 +125,13 @@ export function matchOrders(orders: readonly PastOrder[], q: string, state: Orde
 export function itemWords(items: readonly string[], more: (n: number) => string = (n) => `${n} more`): string {
   if (items.length <= 2) return items.join(' and ');
   return `${items[0]}, ${items[1]} and ${more(items.length - 2)}`;
+}
+
+/** An order's heading: the day it arrives or arrived, or what became of it. */
+function headline(o: PastOrder): React.ReactNode {
+  if (o.arrives && GOING.includes(o.state)) return <>Arriving <FormattedDate value={o.arrives} options={{ weekday: 'long', month: 'short', day: 'numeric' }} /></>;
+  if (o.delivered && o.state === 'delivered') return <>Delivered <FormattedDate value={o.delivered} /></>;
+  return STATES[o.state].label;
 }
 
 /** The order history page: a skip link, a header, then main with the h1, the search and filter, and the orders. */
@@ -136,11 +171,9 @@ export function OrderHistory({ orders = demo, currency = 'USD', pageSize = 5, on
   };
 
   return (
-    <div className="min-h-screen bg-bg-sunken text-fg">
+    <div className="min-h-screen bg-bg text-fg">
       <SkipLink />
-      <header className="flex flex-wrap items-center justify-between gap-3 border-b border-separator bg-bg-raised px-4 py-3">
-        <p className="m-0 text-base font-semibold">Acme</p>
-      </header>
+      <SiteHeader bag={2} />
       <Container as="main" size="lg" className="py-8 outline-none" ref={mainRef} id="main" aria-busy={loading && !loadFailed ? true : undefined}>
         <Stack gap={0}>
           <OfflineBanner online={online} placement="inline" className="mb-6">These are the orders loaded before you went offline. Buying again needs a connection.</OfflineBanner>
@@ -151,7 +184,7 @@ export function OrderHistory({ orders = demo, currency = 'USD', pageSize = 5, on
               : !orders.length ? <EmptyState icon="receipt_long" title="No orders yet" description="What you buy shows here, with where it’s got to." headingLevel={2}
                   actions={<Link href="#shop">Start shopping</Link>} />
               : <>
-                <div role="search" aria-label="Orders" className="flex flex-wrap items-end gap-3">
+                <div role="search" aria-label="Orders" className="flex flex-wrap items-start gap-3">
                   <Field label="Search orders" hint="By order number or what was in it." className="min-w-0 flex-1">
                     <SearchInput ref={search} value={q} onChange={(e) => filter({ q: e.target.value })} onClear={() => filter({ q: '' })} />
                   </Field>
@@ -170,20 +203,34 @@ export function OrderHistory({ orders = demo, currency = 'USD', pageSize = 5, on
                   <ul role="list" className="m-0 flex list-none flex-col gap-3 p-0">
                     {page.map((o) => (
                       <li key={o.number}>
-                        <Card className="flex flex-col gap-3">
-                          <div className="flex flex-wrap items-center justify-between gap-2">
-                            <h2 data-order-heading tabIndex={-1} className="m-0 text-base font-semibold outline-none">Order {o.number}</h2>
-                            <Badge tone={STATES[o.state].tone}>{STATES[o.state].label}</Badge>
+                        <Card className="flex flex-col gap-4">
+                          <div className="flex items-start justify-between gap-4">
+                            <div className="flex min-w-0 flex-1 flex-col gap-1">
+                              <div className="flex flex-wrap items-center gap-2">
+                                <Heading level={2} size="lg" data-order-heading tabIndex={-1} className="outline-none">{headline(o)}<span className="sr-only">, order {o.number}</span></Heading>
+                                {GOING.includes(o.state) && o.arrives ? <Badge tone={STATES[o.state].tone}>{STATES[o.state].label}</Badge> : null}
+                              </div>
+                              <p className="m-0 flex flex-wrap gap-x-3 text-sm text-fg-secondary">
+                                <span>Order {o.number}</span><span>Placed <FormattedDate value={o.placed} /></span>
+                              </p>
+                            </div>
+                            <p className="m-0 shrink-0 text-base font-semibold tabular-nums"><span className="sr-only">Total: </span><FormattedNumber value={o.total} format="currency" currency={currency} /></p>
                           </div>
-                          <p className="m-0 text-sm text-fg-secondary">
-                            Placed <FormattedDate value={o.placed} /> · <FormattedNumber value={o.total} format="currency" currency={currency} />
-                          </p>
-                          <p className="m-0 wrap-break-word">{itemWords(o.items, (k) => `${n(k)} more`)}</p>
-                          <div className="flex flex-wrap items-center gap-3">
-                            <Button href={o.href ?? '#'} size="sm" variant="outline" aria-label={`View order ${o.number}`}>View order</Button>
-                            {o.state === 'cancelled' ? null : (
-                              <Button size="sm" variant="outline" loading={buying.has(o.number)} aria-label={`Buy again: order ${o.number}`} onClick={() => buyAgain(o)}>Buy again</Button>
-                            )}
+                          <div className="flex flex-wrap items-center justify-between gap-4">
+                            <div className="flex w-full min-w-0 flex-wrap items-center gap-3 sm:w-auto sm:flex-1">
+                              {o.pictures?.length ? (
+                                <span className="flex gap-2" aria-hidden="true">
+                                  {o.pictures.slice(0, 4).map((src, i) => <img key={i} src={src} alt="" className="size-14 rounded-md border border-separator object-cover" />)}
+                                </span>
+                              ) : null}
+                              <p className="m-0 min-w-0 grow basis-40 text-sm wrap-break-word">{itemWords(o.items, (k) => `${n(k)} more`)}</p>
+                            </div>
+                            <div className="flex flex-wrap items-center gap-2">
+                              <Button href={o.href ?? '#'} size="sm" variant="outline" aria-label={`View order ${o.number}`}>View order</Button>
+                              {o.trackHref ? <Button href={o.trackHref} size="sm" aria-label={`Track order ${o.number}`}>Track</Button> : o.state === 'cancelled' ? null : (
+                                <Button size="sm" variant="outline" loading={buying.has(o.number)} aria-label={`Buy again: order ${o.number}`} onClick={() => buyAgain(o)}>Buy again</Button>
+                              )}
+                            </div>
                           </div>
                         </Card>
                       </li>

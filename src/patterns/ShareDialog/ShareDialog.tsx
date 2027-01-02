@@ -17,6 +17,11 @@ import { useLocale } from '../../internal/provider';
 import { announce } from '../../internal/announce';
 import { OfflineBanner } from '../../components/OfflineBanner/OfflineBanner';
 import { Container } from '../../components/Container/Container';
+import { Card } from '../../components/Card/Card';
+import { Icon } from '../../components/Icon/Icon';
+import { Progress } from '../../components/Progress/Progress';
+import { ANA, BUDI, CHEN } from './shareDialogPictures';
+import { AppHeader } from '../../blocks/AppHeader/AppHeader';
 import { Stack } from '../../components/Stack/Stack';
 
 /* Share dialog: who can open one document, what each may do, and the link to it. For an app to copy.
@@ -66,9 +71,14 @@ export interface ShareDialogProps {
 }
 
 const demoPeople: SharePerson[] = [
-  { id: 'u1', name: 'Ana Lima', email: 'ana@example.com', access: 'owner', you: true },
-  { id: 'u2', name: 'Budi Santoso', email: 'budi@example.com', access: 'edit' },
-  { id: 'u3', name: 'Chen Wei', email: 'chen@example.com', access: 'view' },
+  { id: 'u1', name: 'Ana Lima', avatar: ANA, email: 'ana@example.com', access: 'owner', you: true },
+  { id: 'u2', name: 'Budi Santoso', avatar: BUDI, email: 'budi@example.com', access: 'edit' },
+  { id: 'u3', name: 'Chen Wei', avatar: CHEN, email: 'chen@example.com', access: 'view' },
+];
+const GOALS = [
+  { title: 'Cut sign-up from six steps to three', owner: 'Ana Lima', src: ANA, done: 60 },
+  { title: 'Answer every support message within a day', owner: 'Budi Santoso', src: BUDI, done: 35 },
+  { title: 'Move every customer to the new billing', owner: 'Chen Wei', src: CHEN, done: 80 },
 ];
 const ACCESS = [{ value: 'edit', label: 'Can edit' }, { value: 'view', label: 'Can view' }];
 const LINK: Record<ShareLinkAccess, string> = {
@@ -184,28 +194,49 @@ export function ShareDialog({ name = 'Q3 plan', url = 'https://acme.example/d/q3
   return (
     <div className="min-h-screen bg-bg text-fg">
       <SkipLink />
-      <header className="flex flex-wrap items-center gap-3 border-b border-separator bg-bg-raised px-4 py-3">
-        <p className="m-0 flex-1 text-base font-semibold">Acme Docs</p>
-        {others.length ? (
-          <AvatarGroup size="sm" max={3} aria-label={sharedWith(others.length, locale)}>
-            {others.map((p) => <Avatar key={p.id} name={p.name} src={p.avatar} />)}
-          </AvatarGroup>
-        ) : null}
-        <Button startIcon="share" onClick={() => close(true)}>Share</Button>
-      </header>
+      <AppHeader size="prose" product="Acme Docs">
+        <div className="flex items-center gap-3">
+          {others.length ? (
+            <AvatarGroup size="sm" max={3} aria-label={sharedWith(others.length, locale)}>
+              {others.map((p) => <Avatar key={p.id} name={p.name} src={p.avatar} />)}
+            </AvatarGroup>
+          ) : null}
+          <Button onClick={() => close(true)}>Share</Button>
+        </div>
+      </AppHeader>
       <Container as="main" size="prose" className="py-8 outline-none" id="main" tabIndex={-1}>
-        <Stack gap={4}>
+        <Stack gap={6}>
           <OfflineBanner online={online} placement="inline">Sharing and changing who has access need a connection.</OfflineBanner>
-          <Heading level={1}>{name}</Heading>
-          <p className="m-0 text-sm text-fg-secondary">{sharedWith(others.length, locale)} · {LINK[link]}</p>
-          <p className="m-0">Goals for the quarter, who owns each, and what we’ll stop doing to make room.</p>
+          <Stack gap={2}>
+            <Heading level={1}>{name}</Heading>
+            <p className="m-0 flex items-center gap-2 text-sm text-fg-secondary"><Icon name={link === 'restricted' ? 'lock' : 'public'} size="sm" />{sharedWith(others.length, locale)} · {LINK[link]}</p>
+          </Stack>
+          <p className="m-0 text-lg">Goals for the quarter, who owns each, and what we’ll stop doing to make room.</p>
+          <Stack as="section" gap={3} aria-labelledby="doc-goals">
+            <Heading level={2} size="lg" id="doc-goals">Goals</Heading>
+            <ul role="list" className="m-0 flex list-none flex-col gap-3 p-0">
+              {GOALS.map((g) => (
+                <Card as="li" key={g.title} padding="sm" className="flex flex-col gap-3">
+                  <div className="flex items-start gap-3">
+                    <Avatar size="sm" name={g.owner} src={g.src} alt={g.owner} />
+                    <span className="min-w-0 flex-1 font-medium">{g.title}</span>
+                  </div>
+                  <Progress size="sm" value={g.done} showValue label="Done so far" />
+                </Card>
+              ))}
+            </ul>
+          </Stack>
+          <Stack as="section" gap={3} aria-labelledby="doc-stop">
+            <Heading level={2} size="lg" id="doc-stop">What we’ll stop</Heading>
+            <ul className="m-0 flex flex-col gap-2 ps-5"><li>The weekly status email. The board says the same thing, sooner.</li><li>Custom reports for single customers.</li></ul>
+          </Stack>
         </Stack>
       </Container>
 
       <Dialog open={open} onOpenChange={close} title={`Share “${name}”`}
         footer={<>
           <CopyButton value={url} variant="secondary" size="md">Copy link</CopyButton>
-          {sheet ? <Button variant="secondary" onClick={() => { void Promise.resolve(sheet({ title: name, url })).catch(() => {}); }}>Share via…</Button> : null}
+          {sheet ? <Button variant="secondary" startIcon="ios_share" onClick={() => { void Promise.resolve(sheet({ title: name, url })).catch(() => {}); }}>Share via…</Button> : null}
           <Button onClick={() => close(false)}>Done</Button>
         </>}>
         <div className="flex flex-col gap-5">
@@ -233,7 +264,7 @@ export function ShareDialog({ name = 'Q3 plan', url = 'https://acme.example/d/q3
                     </>
                   ) : (
                     <>
-                      <Avatar size="sm" name={p.name} src={p.avatar} alt="" />
+                      <Avatar name={p.name} src={p.avatar} alt="" />
                       <div className="flex min-w-0 grow basis-40 flex-col">
                         <span className="font-medium wrap-break-word">{p.name}{p.you ? <Badge className="ms-2">You</Badge> : null}</span>
                         {p.email !== p.name ? <span className="text-sm wrap-break-word text-fg-secondary">{p.email}</span> : null}

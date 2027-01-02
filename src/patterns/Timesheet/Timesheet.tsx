@@ -1,6 +1,5 @@
 'use client';
 import * as React from 'react';
-import { SkipLink } from '../../components/SkipLink/SkipLink';
 import { Alert } from '../../components/Alert/Alert';
 import { Button } from '../../components/Button/Button';
 import { Field } from '../../components/Field/Field';
@@ -19,8 +18,11 @@ import { Skeleton } from '../../components/Skeleton/Skeleton';
 import { Card } from '../../components/Card/Card';
 import { PageHeader } from '../../blocks/PageHeader/PageHeader';
 import { OfflineBanner } from '../../components/OfflineBanner/OfflineBanner';
-import { Container } from '../../components/Container/Container';
+import { IconButton } from '../../components/IconButton/IconButton';
+import { IconTile } from '../../components/IconTile/IconTile';
+import { Progress } from '../../components/Progress/Progress';
 import { Stack } from '../../components/Stack/Stack';
+import { Workspace, type WorkspaceGroup } from '../../blocks/Workspace/Workspace';
 
 /* Timesheet: a week's hours by project and day, the totals as you type, and sending it for approval. For an app to
    copy. What it carries (WCAG 2.2):
@@ -92,7 +94,17 @@ export function weekProblems(week: Week, dayNames: string[]): Record<string, str
   return out;
 }
 
-/** The timesheet page: a skip link, a header, then main with the h1, the week's table and Send, or the answer. */
+// The places in this app. Yours go here.
+const PLACES: WorkspaceGroup[] = [{ links: [
+  { label: 'Home', href: '#home', icon: 'home' },
+  { label: 'Time off', href: '#time-off', icon: 'beach_access' },
+  { label: 'Timesheets', href: '#timesheets', icon: 'schedule' },
+  { label: 'Expenses', href: '#expenses', icon: 'receipt_long' },
+  { label: 'Approvals', href: '#approvals', icon: 'task_alt' },
+  { label: 'Your team', href: '#team', icon: 'group' },
+] }];
+
+/** The timesheet page: the app’s frame, then main with the h1, the week's table and Send, or the answer. */
 export function Timesheet({ weekStart = '2026-02-09', projects = demoProjects, defaultHours = demoHours, lastWeek = demoLast,
   expected = 40, approver = 'Maya Chen', onSend, loading = false, loadFailed = false, onRetry, online }: TimesheetProps) {
   const locale = useLocale();
@@ -169,13 +181,7 @@ export function Timesheet({ weekStart = '2026-02-09', projects = demoProjects, d
   const range = formatDate(weekStart, locale, { to: lastDay, dateStyle: 'long' }).replace(/[\u2009\u202f]/g, ' ');
 
   return (
-    <div className="min-h-screen bg-bg text-fg">
-      <SkipLink />
-      <header className="flex flex-wrap items-center justify-between gap-3 border-b border-separator bg-bg-raised px-4 py-3">
-        <p className="m-0 text-base font-semibold">Acme</p>
-        <Link underline="hover" href="#timesheets">Timesheets</Link>
-      </header>
-      <Container as="main" size="xl" className="py-8 outline-none" id="main" aria-busy={loading && !loadFailed ? true : undefined}>
+    <Workspace current="Timesheets" product="Acme People" nav={PLACES} busy={loading && !loadFailed}>
         <Stack gap={0}>
           <OfflineBanner online={online} placement="inline" className="mb-6">Your hours stay here. Sending the timesheet needs a connection.</OfflineBanner>
           <PageHeader breadcrumb={[{ label: 'Timesheets', href: '#timesheets' }, { label: range }]} title={`Week of ${range}`}
@@ -184,6 +190,7 @@ export function Timesheet({ weekStart = '2026-02-09', projects = demoProjects, d
             : loading ? <Card className="mt-6"><Skeleton shape="text" lines={6} label="Loading your timesheet" /></Card> : (<>
           {sent ? (
             <section aria-labelledby="ts-sent" className="flex flex-col items-start gap-3 pt-6">
+              <IconTile icon="check_circle" tone="success" size="lg" />
               <h2 id="ts-sent" ref={answer} tabIndex={-1} className="m-0 text-2xl font-semibold outline-none">Sent to {approver} for approval</h2>
               <p className="m-0">{hoursWords(weekTotals(sent).week)} on {`${num(Object.keys(sent).length)} ${Object.keys(sent).length === 1 ? 'project' : 'projects'}`}. We’ll email you once it’s approved, or if anything needs a change.</p>
               <Link href="#timesheets">Back to your timesheets</Link>
@@ -191,12 +198,18 @@ export function Timesheet({ weekStart = '2026-02-09', projects = demoProjects, d
           ) : (
             <form onSubmit={send} noValidate aria-label="Timesheet" className="flex flex-col gap-4 pt-6">
               <ErrorSummary key={tries} errors={errors} />
+              <div className="flex flex-col gap-3">
+                <p className="m-0 font-medium" id="ts-total">
+                    {hoursWords(totals.week)} this week{totals.week < expected ? `, ${hoursWords(roundHours(expected - totals.week))} under the ${num(expected)} expected.` : '.'}
+                  </p>
+                <Progress aria-labelledby="ts-total" value={Math.min(totals.week, expected)} max={expected} tone={totals.week >= expected ? 'success' : 'primary'} />
+              </div>
               <div className="flex flex-wrap items-end gap-3">
                 <Field label="Add a project" className="min-w-56">
                   <Select id="ts-add" placeholder={left.length ? 'Choose one' : 'All added'} disabled={!left.length}
                     options={left.map((p) => ({ value: p.id, label: p.name }))} value={adding} onChange={(e) => setAdding(e.target.value)} />
                 </Field>
-                <Button variant="secondary" onClick={add} disabled={!adding} disabledReason="Choose a project first">Add</Button>
+                <Button variant="secondary" startIcon="add" onClick={add} disabled={!adding} disabledReason="Choose a project first">Add</Button>
                 <Button variant="ghost" onClick={copy}>Copy last week</Button>
               </div>
               <Table caption={`Hours by project and day, ${range}, with the totals`} hideCaption size="sm" pinStart>
@@ -222,7 +235,7 @@ export function Timesheet({ weekStart = '2026-02-09', projects = demoProjects, d
                         </TableCell>
                       ))}
                       <TableCell align="end" className="font-semibold">{num(hours[p.id]!.reduce<number>((a, b) => a + (b ?? 0), 0))}</TableCell>
-                      <TableCell><Button id={`ts-remove-${p.id}`} size="sm" variant="ghost" onClick={() => remove(p.id)} aria-label={`Remove: ${p.name}`}>Remove</Button></TableCell>
+                      <TableCell><IconButton id={`ts-remove-${p.id}`} icon="delete" size="sm" variant="ghost" onClick={() => remove(p.id)} label={`Remove: ${p.name}`} /></TableCell>
                     </TableRow>
                   ))}
                 </TableBody>
@@ -235,9 +248,6 @@ export function Timesheet({ weekStart = '2026-02-09', projects = demoProjects, d
                   </TableRow>
                 </TableFoot>
               </Table>
-              <p className="m-0" id="ts-total">
-                {hoursWords(totals.week)} this week{totals.week < expected ? `, ${hoursWords(roundHours(expected - totals.week))} under the ${num(expected)} expected.` : '.'}
-              </p>
               <Field label="Note for your approver" id="ts-note" hint="Anything they should know, like time off or overtime." optional>
                 <Textarea rows={3} value={note} onChange={(e) => { setNote(e.target.value); setFailed(false); }} />
               </Field>
@@ -249,7 +259,6 @@ export function Timesheet({ weekStart = '2026-02-09', projects = demoProjects, d
           )}
           </>)}
         </Stack>
-      </Container>
-    </div>
+    </Workspace>
   );
 }

@@ -5,18 +5,21 @@ import { Button } from '../../components/Button/Button';
 import { Alert } from '../../components/Alert/Alert';
 import { Avatar } from '../../components/Avatar/Avatar';
 import { Badge, type BadgeTone } from '../../components/Badge/Badge';
-import { Card } from '../../components/Card/Card';
 import { DescriptionList, DescriptionItem } from '../../components/DescriptionList/DescriptionList';
 import { Field } from '../../components/Field/Field';
 import { FileUpload } from '../../components/FileUpload/FileUpload';
-import { Link } from '../../components/Link/Link';
 import { Textarea } from '../../components/Textarea/Textarea';
 import { Toaster, toast } from '../../components/Toast/Toast';
 import { FormattedDate } from '../../components/FormattedDate/FormattedDate';
 import { PageHeader } from '../../blocks/PageHeader/PageHeader';
 import { OfflineBanner } from '../../components/OfflineBanner/OfflineBanner';
+import { SiteHeader } from '../../blocks/SiteHeader/SiteHeader';
 import { Container } from '../../components/Container/Container';
+import { ANA, RINA } from './supportTicketPictures';
 import { Stack } from '../../components/Stack/Stack';
+
+// The pages of this site. Yours go here.
+const LINKS = [{ label: 'Help center', href: '#help' }, { label: 'Your requests', href: '#tickets' }];
 
 /* Support ticket: one request to a support team, as the person who asked sees it. Where it's got to, the
    conversation so far, and a reply box; or a way to reopen it once solved. For an app to copy. What it carries
@@ -39,6 +42,8 @@ export interface TicketMessage {
   id: string;
   /** "you" for the person who asked; otherwise the agent's name. */
   from: string;
+  /** Their picture; left out, their initials show. */
+  photo?: string | undefined;
   body: string;
   /** When: an ISO date and time. */
   at: string;
@@ -73,8 +78,8 @@ export interface SupportTicketProps {
 const demo: Ticket = {
   reference: 'SR-30418', subject: 'Refund hasn’t arrived for order A-10432', state: 'waiting', opened: '2026-02-10T09:12:00Z', priority: 'Normal',
   messages: [
-    { id: 'm1', from: 'you', body: 'I returned two items on 2 February and the tracking says they arrived, but I haven’t had the refund yet.', at: '2026-02-10T09:12:00Z' },
-    { id: 'm2', from: 'Rina Wijaya', body: 'Thanks for writing. I can see the parcel arrived on 6 February. Could you send a photo of the bank statement where the refund should be, so I can check it with our payments team?', at: '2026-02-10T13:40:00Z' },
+    { id: 'm1', from: 'you', photo: ANA, body: 'I returned two items on 2 February and the tracking says they arrived, but I haven’t had the refund yet.', at: '2026-02-10T09:12:00Z' },
+    { id: 'm2', from: 'Rina Wijaya', photo: RINA, body: 'Thanks for writing. I can see the parcel arrived on 6 February. Could you send a photo of the bank statement where the refund should be, so I can check it with our payments team?', at: '2026-02-10T13:40:00Z' },
   ],
 };
 const STATE: Record<TicketState, { label: string; tone: BadgeTone; means: string }> = {
@@ -139,40 +144,33 @@ export function SupportTicket({ ticket = demo, onReply, onSolve, onReopen, onlin
   return (
     <div className="min-h-screen bg-bg text-fg">
       <SkipLink />
-      <header className="flex flex-wrap items-center justify-between gap-3 border-b border-separator bg-bg-raised px-4 py-3">
-        <p className="m-0 text-base font-semibold">Acme help</p>
-        <Link underline="hover" href="#tickets">Your requests</Link>
-      </header>
-      <Container as="main" size="md" className="py-8 outline-none" id="main">
+      <SiteHeader product="Acme help" links={LINKS} current="Your requests" />
+      <Container as="main" size="lg" className="py-8 outline-none" id="main">
         <Stack gap={0}>
           <OfflineBanner online={online} placement="inline" className="mb-6">Your reply stays here. Sending it needs a connection.</OfflineBanner>
           <PageHeader breadcrumb={[{ label: 'Your requests', href: '#tickets' }, { label: ticket.reference }]} title={ticket.subject} />
-          <div className="flex flex-col gap-8 pt-6">
-            <Card>
-              <section aria-labelledby="ticket-state" className="flex flex-col gap-4">
-                <div className="flex flex-wrap items-center gap-3">
-                  <h2 id="ticket-state" className="m-0 text-lg font-semibold">Where it’s got to</h2>
-                  <Badge tone={STATE[state].tone}>{STATE[state].label}</Badge>
-                </div>
-                <p className="m-0">{STATE[state].means}</p>
-                <DescriptionList>
-                  <DescriptionItem term="Reference">{ticket.reference}</DescriptionItem>
-                  <DescriptionItem term="Opened"><FormattedDate value={ticket.opened} timeStyle="short" /></DescriptionItem>
-                  <DescriptionItem term="Priority">{ticket.priority}</DescriptionItem>
-                </DescriptionList>
-              </section>
-            </Card>
-
+          <div className="grid items-start gap-x-16 gap-y-8 pt-6 lg:grid-cols-3">
+            <section aria-labelledby="ticket-state" className="flex flex-col items-start gap-4 lg:order-last">
+              <h2 id="ticket-state" className="sr-only">Where it’s got to</h2>
+              <Badge tone={STATE[state].tone}>{STATE[state].label}</Badge>
+              <p className="m-0 text-fg-secondary">{STATE[state].means}</p>
+              <DescriptionList layout="split" className="w-full">
+                <DescriptionItem term="Reference">{ticket.reference}</DescriptionItem>
+                <DescriptionItem term="Opened"><FormattedDate value={ticket.opened} timeStyle="short" /></DescriptionItem>
+                <DescriptionItem term="Priority">{ticket.priority}</DescriptionItem>
+              </DescriptionList>
+            </section>
+            <div className="flex min-w-0 flex-col gap-10 lg:col-span-2">
             <section aria-labelledby="conversation" className="flex flex-col gap-4">
-              <h2 id="conversation" className="m-0 text-lg font-semibold">Conversation</h2>
-              <ol role="list" className="m-0 flex list-none flex-col gap-4 p-0">
+              <h2 id="conversation" className="sr-only">Conversation</h2>
+              <ol role="list" className="m-0 flex list-none flex-col gap-8 p-0">
                 {messages.map((m) => {
                   const mine = m.from === 'you';
                   const who = mine ? 'You' : m.from;
                   return (
                     <li key={m.id}>
                       <article aria-labelledby={`msg-${m.id}`} className="flex gap-3">
-                        <Avatar name={mine ? 'You' : m.from} size="sm" />
+                        <Avatar name={mine ? 'You' : m.from} src={m.photo} alt="" />
                         <div className="flex min-w-0 flex-1 flex-col gap-1">
                           <h3 id={`msg-${m.id}`} className="m-0 flex flex-wrap items-baseline gap-x-2 text-sm font-semibold">
                             <span>{who}</span>
@@ -196,13 +194,12 @@ export function SupportTicket({ ticket = demo, onReply, onSolve, onReopen, onlin
                 <Button variant="secondary" onClick={reopen}>Reopen</Button>
               </section>
             ) : (
-              <form onSubmit={send} noValidate aria-labelledby="reply-heading" className="flex flex-col gap-4">
+              <form onSubmit={send} noValidate aria-labelledby="reply-heading" className="flex flex-col gap-5 border-t border-separator pt-8">
                 <h2 id="reply-heading" className="m-0 text-lg font-semibold">Reply</h2>
-                <p className="m-0 text-fg-secondary">Fields marked * are required.</p>
-                <Field label="Your reply" id="ticket-reply" hint="We reply within 1 working day." error={problem ?? undefined} required>
+                <Field label="Your reply" id="ticket-reply" hint="We reply within 1 working day." error={problem ?? undefined}>
                   <Textarea ref={reply} rows={5} maxLength={LIMIT} value={body} onChange={(e) => { setBody(e.target.value); setProblem(null); setFailed(false); }} />
                 </Field>
-                <Field label="Files" optional>
+                <Field label="Files">
                   <FileUpload id="ticket-files" multiple maxFiles={3} maxSize={10 * 1024 * 1024} accept="image/*,.pdf" hint="Photos or PDFs, up to 3, 10 MB each" files={files} onFilesChange={(f) => { setFiles(f); setProblem(null); }} />
                 </Field>
                 {failed ? <Alert tone="danger">Couldn’t send your reply. Try again; your words and files are still here.</Alert> : null}
@@ -212,6 +209,7 @@ export function SupportTicket({ ticket = demo, onReply, onSolve, onReopen, onlin
                 </div>
               </form>
             )}
+            </div>
           </div>
         </Stack>
       </Container>

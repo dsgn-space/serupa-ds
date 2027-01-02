@@ -9,8 +9,10 @@ const latin = (t: string | null | undefined) => (t ?? '').replace(/[\u0660-\u066
 const digits = (s: string) => new RegExp(`^${s.replace(/[.*+?^${}()|[\]\\]/g, '\\$&').replace(/\d/g, (d) => `[${d}${String.fromCharCode(0x660 + Number(d))}]`)}$`);
 
 const active = () => document.activeElement as HTMLElement;
-const status = () => latin(document.querySelector('main [role="status"]')?.textContent);
-const titles = () => [...document.querySelectorAll('main ul > li:not([aria-hidden])')];
+// The page's own: the bell's drawer sits in the page's header, and has a list and a status too.
+const onPage = (selector: string) => [...document.querySelectorAll<HTMLElement>(`main ${selector}`)].filter((e) => !e.closest('dialog, [role="dialog"]'));
+const status = () => latin(onPage('[role="status"]')[0]?.textContent);
+const titles = () => onPage('ul > li:not([aria-hidden])');
 
 // Notifications: the bell named with its count, unread said in words, a filter whose count is a status, and focus kept
 // in the list as read ones leave it.
@@ -20,7 +22,7 @@ describe('Patterns/Notifications', () => {
     expect([document.querySelectorAll('main').length, document.querySelectorAll('h1').length]).toEqual([1, 1]);
     await expect.element(screen.getByRole('button', { name: digits('Notifications, 3 unread') })).toBeInTheDocument();
     expect(status()).toBe('3 unread');
-    const unreadWords = [...document.querySelectorAll('main ul > li:not([aria-hidden])')].filter((li) => /Unread/.test(li.textContent || '')).length;
+    const unreadWords = titles().filter((li) => /Unread/.test(li.textContent || '')).length;
     expect(unreadWords).toBe(3);
     await userEvent.tab();
     expect(active().getAttribute('href')).toBe('#main');
@@ -33,9 +35,9 @@ describe('Patterns/Notifications', () => {
     ];
     const screen = await render(<Notifications items={[]} loading />);
     expect(status()).toBe('Loading notifications');
-    expect(document.querySelector('main ul')!.getAttribute('aria-busy')).toBe('true');
+    expect(onPage('ul')[0]!.getAttribute('aria-busy')).toBe('true');
     await expect.element(screen.getByRole('button', { name: 'Mark all as read' })).toBeDisabled();
-    expect(document.querySelector('main')!.textContent).not.toContain('No notifications yet');
+    expect(onPage('h2').map((h) => h.textContent)).not.toContain('No notifications yet');
     await screen.rerender(<Notifications items={items} />);
     await expect.poll(status).toBe('1 unread');   // not 2: "Export finished" came in read
     await expect.element(screen.getByRole('button', { name: digits('Notifications, 1 unread') })).toBeInTheDocument();
@@ -106,7 +108,12 @@ describe('Patterns/Notifications', () => {
     expect(getComputedStyle(dot(rows[0]!)).backgroundColor).toBe(getComputedStyle(probe).color);
     probe.remove();
     expect([dot(rows[0]!).getAttribute('aria-hidden'), dot(rows[0]!).getBoundingClientRect().width, dot(rows[0]!).getBoundingClientRect().left]).toEqual(['true', 8, dot(rows[3]!).getBoundingClientRect().left]);
-    expect(getComputedStyle(dot(rows[0]!).nextElementSibling!).fontWeight).toBe('600');
+    expect([rows[0]!, rows[3]!].map((li) => getComputedStyle([...li.querySelectorAll('span')].find((s) => /^(Ana|Budi)/.test(s.textContent ?? '') && !s.querySelector('img, span:not(.sr-only)'))!).fontWeight)).toEqual(['600', '500']);
+  });
+
+  test('a notification that needs something done has the button for it in its row', async () => {
+    const screen = await render(<Notifications />);
+    await expect.element(screen.getByRole('link', { name: 'Update card' })).toHaveAttribute('href', '#billing');
   });
 
   test('"Notification settings" by the heading leads to settingsHref, so turning notifications off is one step away', async () => {
@@ -115,11 +122,9 @@ describe('Patterns/Notifications', () => {
     await expect.element(screen.getByRole('link', { name: 'Notification settings' })).toHaveAttribute('href', '/settings#notifications');
   });
 
-  test('the title opens like every app page (the PageHeader line under it), and on a phone the settings sit in More actions', async () => {
+  test('the title opens like every app page, and on a phone the settings sit in More actions', async () => {
     await page.viewport(360, 720);
     const screen = await render(<Notifications settingsHref="/settings#notifications" />);
-    const ruled = (e: Element | null): boolean => !!e && e.tagName !== 'MAIN' && (getComputedStyle(e).borderBottomWidth !== '0px' || ruled(e.parentElement));
-    expect(ruled(document.querySelector('h1'))).toBe(true);
     await screen.getByRole('button', { name: 'More actions' }).click();
     await expect.element(screen.getByRole('menuitem', { name: 'Notification settings' })).toHaveAttribute('href', '/settings#notifications');
   });
@@ -129,7 +134,7 @@ describe('Patterns/Notifications', () => {
     await expect.element(screen.getByRole('heading', { level: 2, name: 'No notifications yet' })).toBeVisible();
     await expect.element(screen.getByRole('link', { name: 'Choose what you hear about' })).toHaveAttribute('href', '#settings-notifications');
     await expect.element(screen.getByRole('button', { name: 'Mark all as read' })).toBeDisabled();
-    expect([document.querySelectorAll('main ul').length, status()]).toEqual([0, 'All caught up']);
+    expect([onPage('ul').length, status()]).toEqual([0, 'All caught up']);
   });
 
   test('at 320 px nothing scrolls the page sideways', async () => {
@@ -142,7 +147,7 @@ describe('Patterns/Notifications', () => {
     const onRetry = vi.fn();
     const screen = await render(<Notifications loadFailed onRetry={onRetry} />);
     await expect.element(screen.getByRole('heading', { name: 'Couldn’t load your notifications' })).toBeVisible();
-    expect(document.querySelectorAll('main ul > li:not([aria-hidden])')).toHaveLength(0);
+    expect(titles()).toHaveLength(0);
     await expect.element(screen.getByRole('button', { name: 'Mark all as read' })).toBeDisabled();
     expect(status()).toBe('');
     await userEvent.click(screen.getByRole('button', { name: 'Try again' }));
@@ -175,5 +180,12 @@ describe('Patterns/Notifications', () => {
     await expect.poll(() => active().getAttribute('aria-label') ?? active().tagName).toBe('Mark as read: Invoice 151 was paid');
     const box = screen.getByRole('list', { name: 'All notifications' }).element().getBoundingClientRect();
     await expect.poll(() => { const r = active().getBoundingClientRect(); return r.top >= box.top - 1 && r.bottom <= box.bottom + 1; }).toBe(true);   // and in view
+  });
+
+  test('marking one read in the bell’s drawer counts on the page too', async () => {
+    const screen = await render(<Notifications />);
+    await userEvent.click(screen.getByRole('button', { name: digits('Notifications, 3 unread') }));
+    await userEvent.click(screen.getByRole('dialog').getByRole('button', { name: 'Mark as read' }).first());
+    await expect.poll(status).toBe('2 unread');
   });
 });

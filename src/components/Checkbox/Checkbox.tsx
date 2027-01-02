@@ -28,9 +28,10 @@ export interface CheckboxProps extends Omit<React.InputHTMLAttributes<HTMLInputE
   indeterminate?: boolean | undefined;
   /** A danger border (while unchecked) and focus ring, and aria-invalid. */
   invalid?: boolean | undefined;
-  /** 'plain' or 'card': the box, label and description in a bordered card that's pressed as a whole, with a 2px
-   *  primary border once checked. In a CheckboxGroup, the group's variant by default. */
-  variant?: 'plain' | 'card' | undefined;
+  /** 'plain' or 'card': the box, label and description in a bordered card that's pressed as a whole, with a
+   *  primary border and tint once checked. 'tile' is a small centered card with no box. In a CheckboxGroup, the
+   *  group's variant by default. */
+  variant?: 'plain' | 'card' | 'tile' | undefined;
   /** 'end' (the label after the box, default) or 'start' (the box at the end of the row or card). In a CheckboxGroup, the group's by default. */
   labelPlacement?: 'start' | 'end' | undefined;
   /** An icon before the label, in a column of its own, so the label and description share one edge: an Icon's icon,
@@ -59,8 +60,9 @@ export interface CheckboxGroupProps<V extends string | number = string | number>
   /** The boxes' size, unless a Checkbox sets its own. */
   size?: 'sm' | 'md' | 'lg' | undefined;
   /** 'plain' (a box beside its label) or 'card' (each box a bordered card, for add-ons, features and other choices
-   *  with a description), unless a Checkbox sets its own. Default: 'plain'. */
-  variant?: 'plain' | 'card' | undefined;
+   *  with a description) or 'tile' (a small centered card with no box, for short answers such as a topic or a day),
+   *  unless a Checkbox sets its own. Default: 'plain'. */
+  variant?: 'plain' | 'card' | 'tile' | undefined;
   /** 'end' (each label after its box, default) or 'start' (the box at the end of the row or card, every one in
    *  a line at the edge), unless a Checkbox sets its own. */
   labelPlacement?: 'start' | 'end' | undefined;
@@ -121,7 +123,7 @@ function boxView(g: GroupState, key: string, all: boolean): string {
   return head + '|' + g.on.has(key) + '|' + (g.required && g.none);
 }
 
-const VARIANTS = ['plain', 'card'] as const;
+const VARIANTS = ['plain', 'card', 'tile'] as const;
 const PLACEMENTS = ['end', 'start'] as const;
 const noSubscribe = () => () => {};
 const GroupContext = /* @__PURE__ */ React.createContext<GroupContextValue | null>(null);
@@ -226,7 +228,7 @@ function CheckboxGroupRender({ ref, ...props }: CheckboxGroupProps & React.RefAt
   });
   return (
     <div {...rest} ref={groupRef} role="group" aria-disabled={props.disabled || undefined}
-      className={cn('srp-checkbox-group', 'srp-checkbox-group--' + orientation, props.variant === 'card' && 'srp-checkbox-group--card', props.labelPlacement === 'start' && 'srp-checkbox-group--label-start', invalid && 'srp-checkbox-group--invalid', props.className)} data-component="checkbox-group" data-orientation={orientation}>
+      className={cn('srp-checkbox-group', 'srp-checkbox-group--' + orientation, (props.variant === 'card' || props.variant === 'tile') && 'srp-checkbox-group--card', props.variant === 'tile' && 'srp-checkbox-group--tile', props.variant !== 'tile' && props.labelPlacement === 'start' && 'srp-checkbox-group--label-start', invalid && 'srp-checkbox-group--invalid', props.className)} data-component="checkbox-group" data-orientation={orientation}>
       <GroupContext.Provider value={st.ctx}>{props.children}</GroupContext.Provider>
     </div>
   );
@@ -257,8 +259,8 @@ function CheckboxRender({ ref, ...props }: CheckboxProps & React.RefAttributes<H
   const rest = omit(props, OWN);
   const outer = useControlSize<'sm' | 'md' | 'lg'>(undefined);   // a SerupaProvider's size, for one outside a group
   const size = oneOf(SIZES, props.size, oneOf(SIZES, group ? group.size : outer, 'md'));
-  const card = oneOf(VARIANTS, props.variant, oneOf(VARIANTS, group && group.variant, 'plain')) === 'card';
-  const labelFirst = oneOf(PLACEMENTS, props.labelPlacement, oneOf(PLACEMENTS, group && group.labelPlacement, 'end')) === 'start';
+  const variant = oneOf(VARIANTS, props.variant, oneOf(VARIANTS, group && group.variant, 'plain')), card = variant !== 'plain';
+  const labelFirst = variant !== 'tile' && oneOf(PLACEMENTS, props.labelPlacement, oneOf(PLACEMENTS, group && group.labelPlacement, 'end')) === 'start';
   const invalid = isInvalid(props.invalid, rest['aria-invalid']);
   // A group's invalid goes on each box: role="group" can't carry aria-invalid (TF1a).
   if (invalid || (group && group.invalid)) rest['aria-invalid'] = true;
@@ -351,7 +353,7 @@ function CheckboxRender({ ref, ...props }: CheckboxProps & React.RefAttributes<H
   // the description sits inside the <label> (so it's clickable too); naming by the label text alone keeps it out of the name
   if (hasDesc && hasLabel && rest['aria-label'] == null && rest['aria-labelledby'] == null) rest['aria-labelledby'] = labelId;
   return (
-    <label className={cn('srp-checkbox', 'srp-checkbox--size-' + size, card && 'srp-checkbox--card', labelFirst && 'srp-checkbox--label-start', (invalid || (group && group.invalid)) && 'srp-checkbox--invalid', rest.disabled && 'srp-checkbox--disabled', readOnly && 'srp-checkbox--readonly', !hasLabel && !hasDesc && 'srp-checkbox--bare', props.className)} data-invalid={(invalid || (group && group.invalid)) ? '' : undefined} data-readonly={readOnly ? '' : undefined} style={props.style} data-component="checkbox" data-size={size}>
+    <label className={cn('srp-checkbox', 'srp-checkbox--size-' + size, card && 'srp-checkbox--card', variant === 'tile' && 'srp-checkbox--tile', labelFirst && 'srp-checkbox--label-start', (invalid || (group && group.invalid)) && 'srp-checkbox--invalid', rest.disabled && 'srp-checkbox--disabled', readOnly && 'srp-checkbox--readonly', !hasLabel && !hasDesc && 'srp-checkbox--bare', props.className)} data-invalid={(invalid || (group && group.invalid)) ? '' : undefined} data-readonly={readOnly ? '' : undefined} style={props.style} data-component="checkbox" data-size={size}>
       <span className="srp-checkbox__control" key="control">
         <input {...rest} ref={setRefs} type="checkbox" className="srp-checkbox__input" data-indeterminate={mixed ? '' : undefined} key="input" />
         <span className="srp-checkbox__icon" aria-hidden key="icon"><Icon icon={mixed ? icons.Remove : icons.Check} /></span>

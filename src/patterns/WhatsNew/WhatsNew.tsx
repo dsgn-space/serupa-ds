@@ -1,9 +1,9 @@
 'use client';
 import * as React from 'react';
+import { Link } from '../../components/Link/Link';
 import { SkipLink } from '../../components/SkipLink/SkipLink';
 import { Badge } from '../../components/Badge/Badge';
 import { Button } from '../../components/Button/Button';
-import { Link } from '../../components/Link/Link';
 import { SegmentedControl } from '../../components/SegmentedControl/SegmentedControl';
 import { formatNumber } from '../../components/FormattedNumber/formatNumber';
 import { useLocale } from '../../internal/provider';
@@ -13,8 +13,12 @@ import { Card } from '../../components/Card/Card';
 import { PageHeader } from '../../blocks/PageHeader/PageHeader';
 import { formatDate } from '../../components/FormattedDate/FormattedDate';
 import { OfflineBanner } from '../../components/OfflineBanner/OfflineBanner';
+import { SiteHeader } from '../../blocks/SiteHeader/SiteHeader';
 import { Container } from '../../components/Container/Container';
 import { Stack } from '../../components/Stack/Stack';
+
+// The pages of this site. Yours go here.
+const LINKS = [{ label: 'Product', href: '#product' }, { label: 'What’s new', href: '#whats-new' }, { label: 'Help', href: '#help' }];
 
 /* What's new: the product's changes, newest first, by month; what's new since your last visit marked; a filter by kind;
    and older months on request. For an app to copy. What it carries (WCAG 2.2):
@@ -53,10 +57,10 @@ const demo: Change[] = [
   { id: 'c4', date: '2026-01-28', kind: 'fixed', title: 'Pasting a list makes one card per line again', body: 'A change in January had put the whole list in one card.' },
   { id: 'c3', date: '2026-01-14', kind: 'new', title: 'Recurring cards', body: 'A card can come back every day, week or month, with its checklist reset.' },
 ];
-const KINDS: Record<ChangeKind, { label: string; tone: 'success' | 'info' | 'warning' }> = {
-  new: { label: 'New', tone: 'success' },
-  improved: { label: 'Improved', tone: 'info' },
-  fixed: { label: 'Fixed', tone: 'warning' },
+const KINDS: Record<ChangeKind, { label: string; tone: 'info' | 'neutral' }> = {
+  new: { label: 'New', tone: 'info' },
+  improved: { label: 'Improved', tone: 'neutral' },
+  fixed: { label: 'Fixed', tone: 'neutral' },
 };
 
 /** Changes grouped by month ("2026-03"), newest month first and newest change first in each. */
@@ -104,11 +108,8 @@ export function WhatsNew({ changes = demo, lastSeen = '2026-03-03', months = 2, 
   return (
     <div className="min-h-screen bg-bg text-fg">
       <SkipLink />
-      <header className="flex flex-wrap items-center justify-between gap-3 border-b border-separator bg-bg-raised px-4 py-3">
-        <p className="m-0 text-base font-semibold">Acme Boards</p>
-        <Link underline="hover" href="#help">Help</Link>
-      </header>
-      <Container as="main" size="prose" className="py-8 outline-none" id="main" aria-busy={loading && !loadFailed ? true : undefined}>
+      <SiteHeader product="Acme Boards" links={LINKS} current="What’s new" />
+      <Container as="main" size="md" className="py-8 outline-none" id="main" aria-busy={loading && !loadFailed ? true : undefined}>
         <Stack gap={0}>
           <OfflineBanner online={online} placement="inline" className="mb-6">These are the changes loaded before you went offline.</OfflineBanner>
           <PageHeader title="What’s new" description={loading || loadFailed ? undefined : !changes.length ? 'Nothing has changed yet. New changes show here first.' : unseen ? `${formatNumber(unseen, locale)} ${unseen === 1 ? 'change' : 'changes'} since your last visit, marked below.` : 'You’ve seen every change. New ones show here first.'} />
@@ -119,26 +120,30 @@ export function WhatsNew({ changes = demo, lastSeen = '2026-03-03', months = 2, 
               options={[{ value: 'all', label: 'All' }, { value: 'new', label: 'New' }, { value: 'improved', label: 'Improved' }, { value: 'fixed', label: 'Fixed' }]} />
             <p role="status" id="changes-count" className="m-0 text-sm text-fg-secondary">{`Showing ${formatNumber(count, locale)} ${count === 1 ? 'change' : 'changes'}`}</p>
           </div>
-          <div className="flex flex-col gap-8 pt-6">
+          <div className="flex flex-col pt-4">
             {visible.map((g) => (
-              <section key={g.month} aria-labelledby={`month-${g.month}`} className="flex flex-col gap-4">
-                <h2 id={`month-${g.month}`} className="m-0 border-b border-separator pb-2 text-lg font-semibold">{monthName(g.month)}</h2>
+              <section key={g.month} aria-labelledby={`month-${g.month}`} className="flex flex-col divide-y divide-separator border-b border-separator">
+                <h2 id={`month-${g.month}`} className="sr-only">{monthName(g.month)}</h2>
                 {g.changes.map((c) => (
-                  <article key={c.id} aria-labelledby={`change-${c.id}-title`} className="flex flex-col gap-1">
-                    <div className="flex flex-wrap items-center gap-2">
-                      <Badge tone={KINDS[c.kind].tone}>{KINDS[c.kind].label}</Badge>
-                      {isNew(c.date) ? <Badge tone="primary" variant="outline">Since your last visit</Badge> : null}
-                      <time dateTime={c.date} className="text-sm text-fg-secondary">{dayName(c.date)}</time>
+                  <article key={c.id} aria-labelledby={`change-${c.id}-title`} className="grid gap-x-6 gap-y-3 py-10 sm:grid-cols-4">
+                    <time dateTime={c.date} className="text-sm text-fg-secondary">{dayName(c.date)}</time>
+                    <div className="flex min-w-0 flex-col items-start gap-3 sm:col-span-3">
+                      <>
+                        <div className="flex flex-wrap items-center gap-2">
+                          <Badge tone={KINDS[c.kind].tone}>{KINDS[c.kind].label}</Badge>
+                          {isNew(c.date) ? <Badge tone="primary" variant="outline">Since your last visit</Badge> : null}
+                        </div>
+                        <h3 id={`change-${c.id}-title`} tabIndex={-1} className="m-0 text-2xl font-semibold text-balance outline-none">{c.title}</h3>
+                        <p className="m-0 text-lg text-fg-secondary">{c.body}</p>
+                        {c.href ? <Link href={c.href} aria-label={`Try it: ${c.title}`}>Try it</Link> : null}
+                      </>
                     </div>
-                    <h3 id={`change-${c.id}-title`} tabIndex={-1} className="m-0 text-base font-semibold outline-none">{c.title}</h3>
-                    <p className="m-0">{c.body}</p>
-                    {c.href ? <Link href={c.href} aria-label={`Try it: ${c.title}`}>Try it</Link> : null}
                   </article>
                 ))}
               </section>
             ))}
             {!visible.length ? <p className="m-0 text-fg-secondary">No changes of this kind yet.</p> : null}
-            {groups.length > shown ? <div><Button variant="outline" onClick={more}>Show older months</Button></div> : null}
+            {groups.length > shown ? <div className="pt-8"><Button variant="outline" onClick={more}>Show older months</Button></div> : null}
           </div>
           </>)}
         </Stack>

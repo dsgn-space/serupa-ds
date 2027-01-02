@@ -14,6 +14,15 @@ const h2s = () => [...document.querySelectorAll('section > h2')].map((h) => lati
 // Integrations: two lists under their own headings, each button named with its app, a search said as a count, a
 // connect that moves the app and its focus, and a disconnect that asks first and survives a failure.
 describe('Patterns/Integrations', () => {
+  test('each demo app shows its own logo, a picture only; a Serupa icon name works too, and the connected account is said', async () => {
+    const screen = await render(<Integrations />);
+    const tiles = [...document.querySelectorAll('main li [data-component="icon-tile"]')];
+    expect(tiles.map((t) => [t.getAttribute('aria-hidden'), !!t.querySelector('svg')])).toEqual(Array.from({ length: 6 }, () => ['true', true]));
+    await expect.element(screen.getByText('acme.slack.com')).toBeVisible();
+    await screen.rerender(<Integrations apps={[{ id: 'x', name: 'Xero', icon: 'receipt', description: 'Sends invoices.' }]} />);
+    await expect.element(screen.getByRole('heading', { level: 3, name: 'Xero' })).toBeVisible();
+  });
+
   test('search matches every word against the name and what it does', () => {
     const apps: Integration[] = [
       { id: 'a', name: 'Google Drive', icon: 'folder', description: 'Attaches files to projects.' },

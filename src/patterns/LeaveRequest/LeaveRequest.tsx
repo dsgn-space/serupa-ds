@@ -1,6 +1,5 @@
 'use client';
 import * as React from 'react';
-import { SkipLink } from '../../components/SkipLink/SkipLink';
 import { Button } from '../../components/Button/Button';
 import { Alert } from '../../components/Alert/Alert';
 import { Badge, type BadgeTone } from '../../components/Badge/Badge';
@@ -17,8 +16,9 @@ import { useLocale } from '../../internal/provider';
 import { PageHeader } from '../../blocks/PageHeader/PageHeader';
 import { EmptyLoadFailed } from '../../blocks/EmptyStates/EmptyStates';
 import { OfflineBanner } from '../../components/OfflineBanner/OfflineBanner';
-import { Container } from '../../components/Container/Container';
+import { Progress } from '../../components/Progress/Progress';
 import { Stack } from '../../components/Stack/Stack';
+import { Workspace, type WorkspaceGroup } from '../../blocks/Workspace/Workspace';
 
 /* Leave request: time off asked for on a calendar, with the working days counted, weekends and holidays shown and
    left out of the count, and the balance that's left. For an app to copy. What it carries (WCAG 2.2):
@@ -139,7 +139,17 @@ const dayWords = (locale: string | undefined, a: string, b?: string, weekday = f
   return (b && b !== a ? f.formatRange(day(a), day(b)) : f.format(day(a))).replace(/[\u2009\u202f]/g, ' ');
 };
 
-/** The leave page: a skip link, a header, then main with the h1, the balance, the request form and the requests. */
+// The places in this app. Yours go here.
+const PLACES: WorkspaceGroup[] = [{ links: [
+  { label: 'Home', href: '#home', icon: 'home' },
+  { label: 'Time off', href: '#time-off', icon: 'beach_access' },
+  { label: 'Timesheets', href: '#timesheets', icon: 'schedule' },
+  { label: 'Expenses', href: '#expenses', icon: 'receipt_long' },
+  { label: 'Approvals', href: '#approvals', icon: 'task_alt' },
+  { label: 'Your team', href: '#team', icon: 'group' },
+] }];
+
+/** The leave page: the app’s frame, then main with the h1, the balance, the request form and the requests. */
 export function LeaveRequest({ balance = 12, holidays = demoHolidays, weekend = [0, 6], requests: first = demoRequests, today = '2025-03-10', onSubmit, loading = false, loadFailed = false, onRetry, online }: LeaveRequestProps) {
   const locale = useLocale(undefined);
   const [requests, setRequests] = React.useState(first);
@@ -203,12 +213,7 @@ export function LeaveRequest({ balance = 12, holidays = demoHolidays, weekend = 
 
   const h2 = 'm-0 text-lg font-semibold';
   return (
-    <div className="min-h-screen bg-bg text-fg">
-      <SkipLink />
-      <header className="flex flex-wrap items-center justify-between gap-3 border-b border-separator bg-bg-raised px-4 py-3">
-        <p className="m-0 text-base font-semibold">Acme People</p>
-      </header>
-      <Container as="main" size="lg" className="py-8 outline-none" id="main" aria-busy={loading && !loadFailed ? true : undefined}>
+    <Workspace current="Time off" product="Acme People" nav={PLACES} busy={loading && !loadFailed}>
         <Stack gap={0}>
           <OfflineBanner online={online} placement="inline" className="mb-6">Your request stays here. Sending it needs a connection.</OfflineBanner>
           <PageHeader breadcrumb={[{ label: 'Time off', href: '#time-off' }, { label: 'Request leave' }]} title="Request leave" />
@@ -216,46 +221,52 @@ export function LeaveRequest({ balance = 12, holidays = demoHolidays, weekend = 
           <div className="pt-6">
             {loadFailed ? <EmptyLoadFailed title="Couldn’t load your leave" onRetry={onRetry} headingLevel={2} />
               : loading ? <Card><Skeleton shape="text" lines={6} label="Loading leave" /></Card> : (
-                <div className="grid items-start gap-6 md:grid-cols-3">
-                  <div className="flex min-w-0 flex-col gap-8 md:col-span-2">
+                <div className="grid items-start gap-8 lg:grid-cols-3">
+                  <div className="flex min-w-0 flex-col gap-10 lg:col-span-2">
                     <Field label="Kind of leave" group>
-                      <RadioGroup name={kindName} value={kind} onValueChange={(v: LeaveKind) => { setKind(v); setFailed(false); }}>
+                      <RadioGroup name={kindName} variant="card" orientation="horizontal" value={kind} onValueChange={(v: LeaveKind) => { setKind(v); setFailed(false); }}>
                         {KINDS.map((k) => <Radio key={k.value} value={k.value} description={k.hint}>{k.label}</Radio>)}
                       </RadioGroup>
                     </Field>
                     <section aria-labelledby={ids.dates} className="flex flex-col gap-4">
                       <h2 id={ids.dates} className={h2}>Dates</h2>
                       <p className="m-0 text-sm text-fg-secondary">Choose your first day away, then your last. Weekends and holidays are struck through and aren’t counted.</p>
-                      <RangeCalendar ref={calendar} aria-labelledby={ids.dates} aria-describedby={shownProblem ? ids.problem : undefined} months={2}
-                        month={month} onMonthChange={setMonth} min={today} isDateDisabled={closed} value={range}
-                        onValueChange={(_, { iso }) => { edited.current = true; setFailed(false); setRange(iso); }} />
+                      <div className="flex flex-col gap-5 rounded-lg border border-separator p-5">
+                      <div className="-mx-3.5 sm:mx-0">
+                        <RangeCalendar ref={calendar} style={{ '--calendar-day-size': 'var(--spacing-10)' } as React.CSSProperties} className="mx-auto" aria-labelledby={ids.dates} aria-describedby={shownProblem ? ids.problem : undefined} months={2}
+                          month={month} onMonthChange={setMonth} min={today} isDateDisabled={closed} value={range}
+                          onValueChange={(_, { iso }) => { edited.current = true; setFailed(false); setRange(iso); }} />
+                      </div>
+                        {inView.length ? (
+                          <div className="flex flex-col gap-2 border-t border-separator pt-4">
+                            <h3 id={ids.holidays} className="m-0 text-sm font-semibold">Holidays</h3>
+                            <ul aria-labelledby={ids.holidays} role="list" className="m-0 flex list-none flex-wrap gap-x-6 gap-y-2 p-0 text-sm">
+                              {inView.map((h) => <li key={h.date} className="wrap-anywhere"><span><time dateTime={h.date}>{dayWords(locale, h.date, undefined, true)}</time>: {h.name}</span></li>)}
+                            </ul>
+                          </div>
+                        ) : null}
+                      </div>
                       {range ? (
                         <p className="m-0 font-semibold">
                           {formatNumber(days, locale)} working {days === 1 ? 'day' : 'days'}{inside.length ? <span className="font-normal">, without {inside.map((h) => `${h.name} (${dayWords(locale, h.date)})`).join(', ')}</span> : null}
                         </p>
                       ) : null}
                       {shownProblem ? <Alert id={ids.problem} tone="danger">{shownProblem}</Alert> : null}
-                      {inView.length ? (
-                        <div className="flex flex-col gap-1">
-                          <h3 id={ids.holidays} className="m-0 text-base font-semibold">Holidays</h3>
-                          <ul aria-labelledby={ids.holidays} className="m-0 flex flex-col gap-1 ps-5">
-                            {inView.map((h) => <li key={h.date} className="wrap-anywhere"><time dateTime={h.date}>{dayWords(locale, h.date, undefined, true)}</time>: {h.name}</li>)}
-                          </ul>
-                        </div>
-                      ) : null}
                     </section>
                     <Field label="Note for your manager" optional>
                       <Textarea rows={3} value={note} onChange={(e) => { edited.current = true; setNote(e.target.value); }} />
                     </Field>
                     <div className="flex flex-col items-start gap-3">
                       {failed ? <Alert tone="danger">Couldn’t send the request. Try again.</Alert> : null}
-                      <Button loading={busy} onClick={send}>Send request</Button>
+                      <Button size="lg" loading={busy} onClick={send}>Send request</Button>
                     </div>
                   </div>
                   <div className="flex flex-col gap-6">
                     <Card>
                       <section aria-labelledby={ids.balance} className="flex flex-col gap-4">
                         <h2 id={ids.balance} className={h2}>Annual leave</h2>
+                        <p className="m-0 flex items-baseline gap-2"><span className="text-4xl font-semibold tabular-nums">{formatNumber(left, locale)}</span><span className="text-fg-secondary">{left === 1 ? 'day left' : 'days left'}</span></p>
+                        <Progress aria-labelledby={ids.balance} value={Math.max(0, left)} max={Math.max(balance, 1)} formatValue={() => count(left)} />
                         <DescriptionList layout="split">
                           <DescriptionItem term="You have">{count(balance)}</DescriptionItem>
                           <DescriptionItem term="Waiting for approval">{count(waiting)}</DescriptionItem>
@@ -284,8 +295,7 @@ export function LeaveRequest({ balance = 12, holidays = demoHolidays, weekend = 
               )}
           </div>
         </Stack>
-      </Container>
       <Toaster />
-    </div>
+    </Workspace>
   );
 }

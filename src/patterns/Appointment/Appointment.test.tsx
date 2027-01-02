@@ -39,7 +39,7 @@ describe('Patterns/Appointment', () => {
     expect(['2025-03-04', '2025-03-05', '2025-03-06', '2025-03-02'].map((d) => day(d).getAttribute('aria-disabled'))).toEqual([null, 'true', 'true', 'true']);
     expect(screen.getByRole('textbox', { name: /^Name/ }).element().getAttribute('autocomplete')).toBe('name');
     expect(screen.getByRole('textbox', { name: /^Email/ }).element().getAttribute('autocomplete')).toBe('email');
-    expect([...document.querySelectorAll('dt')].map((d) => d.textContent)).toEqual(['What', 'With', 'When', 'Where']);
+    expect([...document.querySelectorAll('dt')].map((d) => d.textContent)).toEqual(['When', 'Where']);
     await userEvent.tab();
     expect(active().getAttribute('href')).toBe('#main');
   });
@@ -54,7 +54,7 @@ describe('Patterns/Appointment', () => {
     expect(radio('09:30').getAttribute('aria-label')).toMatch(/, taken$/);
     expect(screen.getByRole('group', { name: /^Times on/ }).elements()).toHaveLength(1);
     await userEvent.click(radio('10:00'));
-    expect([...document.querySelectorAll('dd')][2]!.textContent).toContain(' at ');
+    expect([...document.querySelectorAll('dd')][0]!.textContent).toContain(' at ');
   });
 
   test('Book with no day, then with no time, says what to choose and moves focus to the calendar, then the times', async () => {

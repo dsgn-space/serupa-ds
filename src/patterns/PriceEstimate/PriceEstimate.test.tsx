@@ -8,11 +8,12 @@ import { SerupaProvider } from '../../internal/provider';
 const active = () => document.activeElement as HTMLElement;
 const norm = (t: string | null | undefined) => (t ?? '').replace(/[٠-٩]/g, (c) => String(c.charCodeAt(0) - 0x660)).replace(/٫/g, '.').replace(/٬/g, ',');
 const total = () => norm(document.getElementById('estimate-total')!.textContent);
-const rows = () => [...document.querySelectorAll('tbody th')].map((h) => norm(h.textContent));
+// The lines of the estimate, without the total they end in.
+const rows = () => [...document.querySelectorAll('main dt')].map((h) => norm(h.textContent)).slice(0, -1);
 const plan = { id: 'p', name: 'Team', perSeat: 10, about: '', minSeats: 3, maxSeats: 50 };
 
-// Price estimate: plans and extras as named groups with their prices, the people's range said, the estimate a table
-// with the total in its foot, and the total said with how it's billed.
+// Price estimate: plans and extras as named groups with their prices, the people's range said, the estimate line by
+// line with the total last, and the total said with how it's billed.
 describe('Patterns/Price estimate', () => {
   test('an estimate, line by line', () => {
     const extra = { id: 'x', name: 'X', price: 2, perSeat: true, about: '' };
@@ -55,10 +56,9 @@ describe('Patterns/Price estimate', () => {
     expect(new URLSearchParams(href.split('?')[1]).toString()).toBe('plan=business&seats=40&billing=monthly&extras=storage%2Csupport');
   });
 
-  test('Talk to sales sits on the trial button\'s middle line, not at the top of the row', async () => {
+  test('Talk to sales sits centered under the trial button', async () => {
     const screen = await render(<PriceEstimate />);
-    // The words' own box: a stretched link's box shares the button's middle while its text sits at the top.
-    const mid = (el: Element) => { const g = document.createRange(); g.selectNodeContents(el); const r = g.getClientRects()[0]!; return r.top + r.height / 2; };
+    const mid = (el: Element) => { const g = document.createRange(); g.selectNodeContents(el); const r = g.getClientRects()[0]!; return r.left + r.width / 2; };
     const trial = screen.getByRole('link', { name: 'Start a 14-day trial' }).element(), sales = screen.getByRole('link', { name: 'Talk to sales' }).element();
     expect(Math.abs(mid(trial) - mid(sales))).toBeLessThan(1);
   });

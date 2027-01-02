@@ -1,6 +1,5 @@
 'use client';
 import * as React from 'react';
-import { SkipLink } from '../../components/SkipLink/SkipLink';
 import { Button } from '../../components/Button/Button';
 import { Link } from '../../components/Link/Link';
 import { VisuallyHidden } from '../../components/VisuallyHidden/VisuallyHidden';
@@ -14,10 +13,12 @@ import { Toaster, toast } from '../../components/Toast/Toast';
 import { FormattedNumber } from '../../components/FormattedNumber/FormattedNumber';
 import { formatNumber } from '../../components/FormattedNumber/formatNumber';
 import { useLocale } from '../../internal/provider';
+import { Brand } from '../../blocks/AppHeader/AppHeader';
+import { Workspace } from '../../blocks/Workspace/Workspace';
 import { PageHeader } from '../../blocks/PageHeader/PageHeader';
 import { EmptyLoadFailed } from '../../blocks/EmptyStates/EmptyStates';
 import { OfflineBanner } from '../../components/OfflineBanner/OfflineBanner';
-import { Container } from '../../components/Container/Container';
+import { Icon } from '../../components/Icon/Icon';
 import { Stack } from '../../components/Stack/Stack';
 
 // The decimals a currency is shown in (none for yen or rupiah), as formatNumber writes it in every engine.
@@ -129,7 +130,7 @@ const BADGE: Record<'paid' | 'due' | 'overdue', { label: string; tone: BadgeTone
   paid: { label: 'Paid', tone: 'success' }, due: { label: 'Due', tone: 'warning' }, overdue: { label: 'Overdue', tone: 'danger' },
 };
 
-/** The invoice page: a skip link, a header, then main with the invoice's h1, where it stands, its lines and totals. */
+/** The invoice page: the app's frame, then main with the invoice's h1, where it stands, its lines and totals. */
 export function Invoice({ invoice: start = demo, currency = 'USD', today = '2025-03-20', onPay, loading = false, loadFailed = false, onRetry, online }: InvoiceProps) {
   const locale = useLocale(undefined);
   const [inv, setInv] = React.useState(start);
@@ -166,33 +167,38 @@ export function Invoice({ invoice: start = demo, currency = 'USD', today = '2025
 
   const h2 = 'm-0 text-lg font-semibold';
   return (
-    <div className="min-h-screen bg-bg text-fg">
-      <SkipLink />
-      <header className="flex flex-wrap items-center justify-between gap-3 border-b border-separator bg-bg-raised px-4 py-3">
-        <p className="m-0 text-base font-semibold">Acme</p>
-      </header>
-      <Container as="main" size="lg" className="py-8 outline-none" id="main" aria-busy={loading && !loadFailed ? true : undefined}>
+    <Workspace current="Billing" busy={loading && !loadFailed}>
         <Stack gap={0}>
           <OfflineBanner online={online} placement="inline" className="mb-6">This is the invoice as it was when the page loaded. Paying needs a connection.</OfflineBanner>
           <PageHeader breadcrumb={[{ label: 'Invoices', href: '#invoices' }, { label: inv.number }]} title={name} headingRef={heading} />
 
-          <div className="flex flex-col gap-8 pt-6">
+          <div className="flex flex-col gap-6 pt-6">
             {loadFailed ? <EmptyLoadFailed title="Couldn’t load the invoice" onRetry={onRetry} headingLevel={2} />
               : loading ? <Card><Skeleton shape="text" lines={6} label="Loading invoice" /></Card> : <>
-                <section aria-labelledby="standing" className="flex flex-col items-start gap-3">
-                  <h2 id="standing" className="m-0 flex flex-wrap items-center gap-3 text-2xl font-semibold">
-                    {money(sums.total)} {inv.paid ? 'paid' : 'to pay'}
-                    <Badge tone={BADGE[where.state].tone}>{BADGE[where.state].label}</Badge>
-                  </h2>
-                  <p className="m-0 text-fg-secondary">{sentence}</p>
-                  <div data-print="hide" className="flex flex-wrap items-center gap-3">
-                    {onPay && !inv.paid ? <Button loading={busy} onClick={pay}>Pay {money(sums.total)}</Button> : null}
-                    <Link href={inv.pdf} download>Download PDF<VisuallyHidden> of invoice {inv.number}</VisuallyHidden></Link>
+                <Card as="section" aria-labelledby="standing" className="flex flex-col gap-4">
+                  <div className="flex flex-wrap items-center gap-4">
+                    <div className="flex min-w-0 grow basis-60 flex-col gap-1">
+                      <h2 id="standing" className="m-0 flex flex-wrap items-center gap-3 text-2xl font-semibold tabular-nums">
+                        {money(sums.total)} {inv.paid ? 'paid' : 'to pay'}
+                        <Badge tone={BADGE[where.state].tone}>{BADGE[where.state].label}</Badge>
+                      </h2>
+                      <p className="m-0 text-fg-secondary">{sentence}</p>
+                    </div>
+                    <div data-print="hide" className="flex flex-wrap items-center gap-4">
+                      <Link href={inv.pdf} download className="inline-flex items-center gap-1"><Icon name="download" size="sm" />Download PDF<VisuallyHidden> of invoice {inv.number}</VisuallyHidden></Link>
+                      {onPay && !inv.paid ? <Button loading={busy} onClick={pay}>Pay {money(sums.total)}</Button> : null}
+                    </div>
                   </div>
                   {failed ? <Alert tone="danger">The payment didn’t go through. Nothing was taken; try again, or use another card.</Alert> : null}
-                </section>
+                </Card>
 
-                <div className="grid gap-6 md:grid-cols-3">
+                {/* The invoice itself, laid out as it prints. */}
+                <Card padding="none" className="flex flex-col gap-8 p-5 sm:p-8">
+                <div className="flex flex-wrap items-center justify-between gap-3 border-b border-separator pb-6">
+                  <p className="m-0 text-xl font-semibold"><Brand /></p>
+                  <p className="m-0 text-end text-sm text-fg-secondary">Invoice<span className="block text-base font-medium text-fg">{inv.number}</span></p>
+                </div>
+                <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
                   <section aria-labelledby="from">
                     <h2 id="from" className="m-0 text-sm font-semibold text-fg-secondary">From</h2>
                     <address className="not-italic">{inv.from.map((l, i) => <div key={i}>{l}</div>)}</address>
@@ -243,11 +249,11 @@ export function Invoice({ invoice: start = demo, currency = 'USD', today = '2025
                     </DescriptionList>
                   </div>
                 </section>
+                </Card>
               </>}
           </div>
         </Stack>
-      </Container>
       <Toaster />
-    </div>
+    </Workspace>
   );
 }

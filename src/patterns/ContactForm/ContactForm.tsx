@@ -12,7 +12,10 @@ import { Checkbox } from '../../components/Checkbox/Checkbox';
 import { ErrorSummary, type ErrorSummaryItem } from '../../components/ErrorSummary/ErrorSummary';
 import { PageHeader } from '../../blocks/PageHeader/PageHeader';
 import { OfflineBanner } from '../../components/OfflineBanner/OfflineBanner';
+import { SiteHeader } from '../../blocks/SiteHeader/SiteHeader';
 import { Container } from '../../components/Container/Container';
+import { IconTile } from '../../components/IconTile/IconTile';
+import { Heading } from '../../components/Heading/Heading';
 import { Stack } from '../../components/Stack/Stack';
 
 /* Contact form: a message to the people behind a product, with what they need to answer it, and an answer to say it
@@ -80,6 +83,13 @@ export function contactProblems(m: ContactMessage): Problems {
   return out;
 }
 
+// Faster ways to an answer, beside the form. Yours go here.
+const WAYS = [
+  { title: 'Help center', text: 'Most answers are already here.', href: '#help' },
+  { title: 'Call +62 21 555 0142', text: 'Monday to Friday, 9:00 to 18:00.', href: 'tel:+62215550142' },
+  { title: 'Visit a shop', text: 'Four in Jakarta, open every day.', href: '#shops' },
+];
+
 /** The contact page: a skip link, a header, then main with the h1 and the form, or the answer once sent. */
 export function ContactForm({ onSend, replyTime = 'within 2 working days', online }: ContactFormProps) {
   const [m, setM] = React.useState<ContactMessage>(blank);
@@ -113,17 +123,16 @@ export function ContactForm({ onSend, replyTime = 'within 2 working days', onlin
   return (
     <div className="min-h-screen bg-bg text-fg">
       <SkipLink />
-      <header className="flex flex-wrap items-center justify-between gap-3 border-b border-separator bg-bg-raised px-4 py-3">
-        <p className="m-0 text-base font-semibold">Acme</p>
-        <Link underline="hover" href="#help">Help center</Link>
-      </header>
-      <Container as="main" size="prose" className="py-8 outline-none" id="main">
+      <SiteHeader bag={2} />
+      <Container as="main" size="lg" className="py-8 outline-none" id="main">
         <Stack gap={0}>
           <OfflineBanner online={online} placement="inline" className="mb-6">Your message stays here. Sending it needs a connection.</OfflineBanner>
-          <PageHeader title="Contact us" description={`We read every message and reply ${replyTime}. All fields are needed unless they say they’re optional.`} />
-          <div className="pt-6">
+          <PageHeader title="Contact us" description={`We read every message and reply ${replyTime}.`} />
+          <div className="grid items-start gap-8 pt-6 md:grid-cols-3">
+            <div className="min-w-0 md:col-span-2">
             {sent ? (
               <section aria-labelledby="sent" className="flex flex-col items-start gap-3">
+                <IconTile icon="check_circle" tone="success" size="lg" />
                 <h2 id="sent" ref={answer} tabIndex={-1} className="m-0 text-2xl font-semibold outline-none">Message sent</h2>
                 <p className="m-0 max-w-full wrap-anywhere">We’ll reply to {sent.email} {replyTime}.{sent.copy ? ' A copy of your message is on its way there too.' : ''}</p>
                 {sent.reference ? <p className="m-0 max-w-full wrap-anywhere">Your reference is <strong>{sent.reference}</strong>. Give it if you write again about this.</p> : null}
@@ -132,7 +141,7 @@ export function ContactForm({ onSend, replyTime = 'within 2 working days', onlin
             ) : (
               <form onSubmit={send} noValidate aria-label="Contact us" className="flex flex-col gap-4">
                 <ErrorSummary key={tries} errors={errors} />
-                <p className="m-0 text-fg-secondary">Fields marked * are required.</p>
+                <p className="m-0 text-sm text-fg-secondary">Fields marked * are required.</p>
                 <Field label="Name" id="contact-name" error={problems.name} required>
                   <Input autoComplete="name" value={m.name} onChange={(e) => edit({ name: e.target.value })} />
                 </Field>
@@ -157,6 +166,17 @@ export function ContactForm({ onSend, replyTime = 'within 2 working days', onlin
                 </div>
               </form>
             )}
+            </div>
+            <section aria-labelledby="contact-other" className="flex flex-col gap-4 rounded-lg bg-bg-sunken p-5">
+              <Heading level={2} size="lg" id="contact-other">Other ways to reach us</Heading>
+              <ul role="list" className="m-0 flex list-none flex-col gap-5 p-0">
+                {WAYS.map((w) => (
+                  <li key={w.title}>
+                    <div className="min-w-0"><Link href={w.href} className="font-medium">{w.title}</Link><p className="m-0 text-sm text-fg-secondary">{w.text}</p></div>
+                  </li>
+                ))}
+              </ul>
+            </section>
           </div>
         </Stack>
       </Container>

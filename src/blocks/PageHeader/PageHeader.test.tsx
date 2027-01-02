@@ -39,6 +39,11 @@ describe('Blocks/Page header', () => {
     expect(order).toEqual(['Home', 'Projects', 'New task', 'Share', 'Export', 'Overview', 'Tasks']);
   });
 
+  test('a primary action with variant "secondary" steps back for the page\u2019s own main button', async () => {
+    const screen = await render(<PageHeader title="Welcome" primary={{ label: 'Take a tour', variant: 'secondary' }} />);
+    await expect.element(screen.getByRole('button', { name: 'Take a tour' })).toHaveAttribute('data-variant', 'secondary');
+  });
+
   test('an action with both href and onSelect calls onSelect on a wide screen too, as its menu item does on a phone', async () => {
     await page.viewport(1024, 768);
     let selected = 0;

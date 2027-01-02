@@ -3,7 +3,6 @@ import * as React from 'react';
 import { SkipLink } from '../../components/SkipLink/SkipLink';
 import { Button } from '../../components/Button/Button';
 import { Alert } from '../../components/Alert/Alert';
-import { Card } from '../../components/Card/Card';
 import { Field } from '../../components/Field/Field';
 import { FileUpload } from '../../components/FileUpload/FileUpload';
 import { Image } from '../../components/Image/Image';
@@ -16,13 +15,15 @@ import { ErrorSummary, type ErrorSummaryItem } from '../../components/ErrorSumma
 import { FormattedDate } from '../../components/FormattedDate/FormattedDate';
 import { PageHeader } from '../../blocks/PageHeader/PageHeader';
 import { OfflineBanner } from '../../components/OfflineBanner/OfflineBanner';
+import { SiteHeader } from '../../blocks/SiteHeader/SiteHeader';
 import { Container } from '../../components/Container/Container';
+import { IconTile } from '../../components/IconTile/IconTile';
 import { Stack } from '../../components/Stack/Stack';
 import { LINEN } from './writeReviewPictures';
 
 /* Write a review: stars, a few words and, if you like, photos, for something you bought; then a thank-you that says
    when it will show. For an app to copy. What it carries (WCAG 2.2):
-   - 1.3.1: what's being reviewed is named first, with its picture; the stars are a group of radios named by the
+   - 1.3.1: what's being reviewed is named first; the stars are a group of radios named by the
      question, each star named by its number.
    - 3.3.2: the review says how long it needs to be and what helps others; the name says how it will show.
    - 3.3.1, 2.4.3: sending with problems shows a summary at the top that takes focus, each problem a link to its field
@@ -102,32 +103,30 @@ export function WriteReview({ product = demo, defaultName = 'Ana L.', onSend, on
   return (
     <div className="min-h-screen bg-bg text-fg">
       <SkipLink />
-      <header className="flex flex-wrap items-center justify-between gap-3 border-b border-separator bg-bg-raised px-4 py-3">
-        <p className="m-0 text-base font-semibold">Acme</p>
-        <Link underline="hover" href="#orders">Your orders</Link>
-      </header>
+      <SiteHeader bag={2} />
       <Container as="main" size="prose" className="py-8 outline-none" id="main">
         <Stack gap={0}>
           <OfflineBanner online={online} placement="inline" className="mb-6">Your review stays here. Sending it needs a connection.</OfflineBanner>
           <PageHeader breadcrumb={[{ label: 'Your orders', href: '#orders' }, { label: 'Write a review' }]} title="Write a review" />
           <div className="flex flex-col gap-6 pt-6">
-            <Card padding="sm" className="flex flex-row items-center gap-4">
-              <Image src={product.image} alt="" ratio="square" rounded className="w-16 shrink-0" />
+            <div className="flex items-center gap-4">
+              <Image src={product.image} alt="" ratio="square" rounded className="w-24 shrink-0" />
               <div className="min-w-0">
-                <p className="m-0 font-semibold wrap-break-word">{product.name}</p>
+                <p className="m-0 text-lg font-semibold wrap-break-word">{product.name}</p>
                 <p className="m-0 text-sm text-fg-secondary">Bought <FormattedDate value={product.bought} dateStyle="long" /></p>
               </div>
-            </Card>
+            </div>
             {sent ? (
               <section aria-labelledby="review-sent" className="flex flex-col items-start gap-3">
+                <IconTile icon="check_circle" tone="success" size="lg" />
                 <h2 id="review-sent" ref={answer} tabIndex={-1} className="m-0 text-2xl font-semibold outline-none">Thank you for your review</h2>
                 <p className="m-0">We read every review before it shows, usually within 2 days. It will show as {sent.name}; we’ll email you if we can’t show it, and why.</p>
                 <Link href="#orders">Back to your orders</Link>
               </section>
             ) : (
-              <form onSubmit={send} noValidate aria-label="Your review" className="flex flex-col gap-4">
+              <form onSubmit={send} noValidate aria-label="Your review" className="flex flex-col gap-6">
                 <ErrorSummary key={tries} errors={errors} />
-                <p className="m-0 text-fg-secondary">Fields marked * are required.</p>
+                <p className="m-0 text-sm text-fg-secondary">Fields marked * are required.</p>
                 <Field label="How many stars?" error={problems.stars} required>
                   <Rating id="review-stars" size="lg" value={r.stars} onValueChange={(v) => edit({ stars: v })} />
                 </Field>
@@ -138,7 +137,7 @@ export function WriteReview({ product = demo, defaultName = 'Ana L.', onSend, on
                   <Textarea rows={6} maxLength={MAX} showCount value={r.body} onChange={(e) => edit({ body: e.target.value })} />
                 </Field>
                 <Field label="Would you recommend it?" group optional>
-                  <RadioGroup name="review-recommend" orientation="horizontal" value={r.recommend} onValueChange={(v: string) => edit({ recommend: v })}>
+                  <RadioGroup name="review-recommend" variant="tile" orientation="horizontal" value={r.recommend} onValueChange={(v: string) => edit({ recommend: v })}>
                     <Radio value="yes">Yes</Radio>
                     <Radio value="no">No</Radio>
                   </RadioGroup>

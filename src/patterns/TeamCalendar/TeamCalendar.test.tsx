@@ -318,7 +318,7 @@ describe('HUNT4: TeamCalendar flows', () => {
     await userEvent.click(eventIn('2025-03-04', 'review')!);
     const dialog = screen.getByRole('dialog', { name: 'Design review' });
     await expect.element(dialog).toBeVisible();
-    const grid = document.querySelector('h2')!.textContent;   // the month heading the grid shows
+    const grid = document.querySelector('main h2')!.textContent;   // the month heading the grid shows
     expect(grid).toContain('2025');
     expect(dialog.element().textContent).toContain('2025');
   });

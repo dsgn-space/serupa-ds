@@ -1,10 +1,11 @@
+'use client';
 import * as React from 'react';
-import { SkipLink } from '../../components/SkipLink/SkipLink';
-import { Center } from '../../components/Center/Center';
-import { Stack } from '../../components/Stack/Stack';
-import { Logo } from '../../components/Logo/Logo';
 import { AuthCard, type AuthStep } from '../../blocks/AuthCard/AuthCard';
 import { OfflineBanner } from '../../components/OfflineBanner/OfflineBanner';
+import { Button } from '../../components/Button/Button';
+import { Divider } from '../../components/Divider/Divider';
+import { Link } from '../../components/Link/Link';
+import { AuthLayout } from '../../blocks/AuthLayout/AuthLayout';
 
 /* Sign-in: email and password, then a one-time code, as a page of its own, for an app to copy. The card is the
    Auth card block (src/blocks/AuthCard), which says what it carries for WCAG 2.2: 3.3.8 accessible authentication,
@@ -12,10 +13,6 @@ import { OfflineBanner } from '../../components/OfflineBanner/OfflineBanner';
    adds the skip link, main, the product's name and the one h1 (the card's heading).
    The checks against a server are the app's job: here `check` and `verify` stand in for it. */
 
-// The made-up brand's logo, drawn for light and dark backgrounds: swap in your own files.
-const drawn = (w: number, body: string) => 'data:image/svg+xml,' + encodeURIComponent(`<svg xmlns="http://www.w3.org/2000/svg" width="${w}" height="32" viewBox="0 0 ${w} 32">${body}</svg>`);
-const mark = (bg: string, fg: string) => `<rect width="32" height="32" rx="8" fill="${bg}"/><path d="M9 23 16 8l7 15h-4l-3-7-3 7z" fill="${fg}"/>`;
-const word = (fill: string) => `<text x="42" y="23" font-family="Arial, Helvetica, sans-serif" font-size="20" font-weight="700" fill="${fill}">Acme</text>`;
 
 export type SignInStep = AuthStep;
 export interface SignInProps {
@@ -30,25 +27,29 @@ export interface SignInProps {
   /** Whether the app can reach its server. Left out, it follows the browser; false shows “You’re offline” at the top of
       the page, with what still works. */
   online?: boolean | undefined;
+  /** “Use a passkey” was pressed: ask the browser for one (navigator.credentials.get). */
+  onPasskey?: (() => void) | undefined;
 }
 
 const demoCheck = (email: string, password: string) => email === 'ada@example.com' && password === 'correct horse';
 const demoVerify = (code: string) => code === '123456';
 
 /** The sign-in page: a skip link, then main with the step's form, in the middle of the screen (Center). */
-export function SignIn({ start = 'password', failed, check = demoCheck, verify = demoVerify, online }: SignInProps) {
-  return (
-    <div className="min-h-screen bg-bg text-fg">
-      <SkipLink />
-      <Center as="main" id="main" vertical className="outline-none">
-        <Stack gap={6}>
-          <OfflineBanner online={online} placement="inline">Signing in needs a connection.</OfflineBanner>
-        <Logo src={drawn(104, mark('#1d4ed8', '#fff') + word('#0f172a'))} darkSrc={drawn(104, mark('#60a5fa', '#0f172a') + word('#f8fafc'))} alt="Acme" />
-        <AuthCard idPrefix="sign-in" start={start} failed={failed} check={check} verify={verify} forgotHref="#forgot" doneHref="#dashboard"
-          defaultEmail={failed === 'wrong' ? 'ada@example.com' : ''} defaultPassword={failed === 'wrong' ? 'correct hose' : ''}
-          labels={{ title: 'Sign in to Acme' }} />
-        </Stack>
-      </Center>
+export function SignIn({ start = 'password', failed, check = demoCheck, verify = demoVerify, online, onPasskey }: SignInProps) {
+  const more = (
+    <div className="flex flex-col gap-3">
+      <Divider label="or" />
+      <Button variant="secondary" startIcon="passkey" onClick={onPasskey}>Use a passkey</Button>
+      <Button variant="secondary" startIcon="domain" href="#company-sign-in">Use your company account</Button>
+      <p className="m-0 pt-2 text-center text-sm text-fg-secondary">New to Acme? <Link href="#sign-up">Create an account</Link></p>
     </div>
+  );
+  return (
+    <AuthLayout>
+          <OfflineBanner online={online} placement="inline">Signing in needs a connection.</OfflineBanner>
+        <AuthCard bare idPrefix="sign-in" start={start} failed={failed} check={check} verify={verify} forgotHref="#forgot" doneHref="#dashboard"
+          defaultEmail={failed === 'wrong' ? 'ada@example.com' : ''} defaultPassword={failed === 'wrong' ? 'correct hose' : ''}
+          labels={{ title: 'Sign in to Acme' }} more={more} />
+    </AuthLayout>
   );
 }

@@ -1,6 +1,7 @@
 'use client';
 import * as React from 'react';
-import { SkipLink } from '../../components/SkipLink/SkipLink';
+import { Avatar } from '../../components/Avatar/Avatar';
+import { Badge, type BadgeTone } from '../../components/Badge/Badge';
 import { Button } from '../../components/Button/Button';
 import { Pagination } from '../../components/Pagination/Pagination';
 import { Table, TableBody, TableCell, TableHead, TableHeaderCell, TableRow, TableSelectCell, TableLoadingRows, type SortDirection } from '../../components/Table/Table';
@@ -13,8 +14,9 @@ import { useLocale } from '../../internal/provider';
 import { PageHeader } from '../../blocks/PageHeader/PageHeader';
 import { formatDate } from '../../components/FormattedDate/FormattedDate';
 import { OfflineBanner } from '../../components/OfflineBanner/OfflineBanner';
-import { Container } from '../../components/Container/Container';
 import { Stack } from '../../components/Stack/Stack';
+import { ANA, BUDI, CHEN, DEWI } from './listSearchPictures';
+import { Workspace } from '../../blocks/Workspace/Workspace';
 
 /* List with search and filters: a page of rows to search, filter, sort, select and page through. For an app to
    copy. What it carries (WCAG 2.2):
@@ -39,7 +41,9 @@ import { Stack } from '../../components/Stack/Stack';
    - 4.1.3: Archive and Export say what they did in a toast. Archive takes the rows away at once, with Undo; it's done
      for good (onArchive) only when the toast closes without Undo. */
 
-export interface Project { name: string; status: 'Active' | 'Paused' | 'Done'; owner: string; updated: string }
+export interface Project { name: string; status: 'Active' | 'Paused' | 'Done'; owner: string; updated: string;
+  /** The owner's photo, beside their name. Left out, their initials show. */
+  photo?: string | undefined }
 type SortKey = 'name' | 'updated';
 interface View { q: string; status: string; owner: string; sort: SortKey; dir: Exclude<SortDirection, 'none'>; page: number }
 
@@ -68,13 +72,16 @@ export interface ListSearchProps {
 }
 
 const OWNERS = ['Ana', 'Budi', 'Chen', 'Dewi'];
+const PHOTOS: Record<string, string> = { Ana: ANA, Budi: BUDI, Chen: CHEN, Dewi: DEWI };
+/** Each status's dot, beside its word. */
+const TONES: Record<Project['status'], BadgeTone> = { Active: 'success', Paused: 'warning', Done: 'neutral' };
 const STATUSES: Project['status'][] = ['Active', 'Paused', 'Done'];
 const NAMES = ['Website redesign', 'Mobile app', 'Billing migration', 'Help center', 'Onboarding emails', 'Data export',
   'Status page', 'Search ranking', 'Invoice templates', 'Team calendar', 'Single sign-on', 'Dark theme', 'Audit log',
   'Usage reports', 'Partner portal', 'Price page', 'Referral program', 'API keys', 'Mobile push', 'Accessibility review',
   'Translations', 'Release notes', 'Support chat', 'Backup restore'];
 const demo: Project[] = NAMES.map((name, i) => ({
-  name, status: STATUSES[i % 3] ?? 'Active', owner: OWNERS[(i * 3) % 4] ?? '',
+  name, status: STATUSES[i % 3] ?? 'Active', owner: OWNERS[(i * 3) % 4] ?? '', photo: PHOTOS[OWNERS[(i * 3) % 4] ?? ''],
   updated: new Date(Date.UTC(2026, 9, 28 - i)).toISOString().slice(0, 10),
 }));
 
@@ -117,12 +124,12 @@ function matchProjects(projects: readonly Project[], archived: ReadonlySet<strin
   return projects.filter((p) => !archived.has(p.name) && (!q || p.name.toLowerCase().includes(q)) && (!v.status || p.status === v.status) && (!v.owner || p.owner === v.owner));
 }
 
-/** The list page: a skip link, a header, then main with the h1, the search and filters, the table and the pages. */
+/** The list page: the app’s frame, then main with the h1, the search and filters, the table and the pages. */
 export function ListSearch({ projects = demo, search = '', onSearchChange, pageSize = 10, onArchive, onExport, loading = false, loadFailed = false, onRetry, online }: ListSearchProps) {
   const locale = useLocale();
   const [view, setView] = React.useState<View>(() => readView(search));
   const [picked, setPicked] = React.useState<string[]>([]);
-  const mainRef = React.useRef<HTMLElement>(null);
+  const mainRef = React.useRef<HTMLDivElement>(null);
   const [archived, setArchived] = React.useState<ReadonlySet<string>>(() => new Set());
   const matches = (v: View) => matchProjects(projects, archived, v);
   const change = (next: Partial<View>, keepPage = false) => {
@@ -167,15 +174,10 @@ export function ListSearch({ projects = demo, search = '', onSearchChange, pageS
   const clear = () => change({ q: '', status: '', owner: '' });
 
   return (
-    <div className="min-h-screen bg-bg text-fg">
-      <SkipLink />
-      <header className="border-b border-separator bg-bg-raised px-4 py-3">
-        <p className="m-0 text-base font-semibold">Acme</p>
-      </header>
-      <Container as="main" size="lg" className="py-8 outline-none" ref={mainRef} id="main">
-        <Stack gap={6}>
+    <Workspace current="Projects">
+        <Stack gap={6} ref={mainRef}>
           <OfflineBanner online={online} placement="inline">These are the projects loaded before you went offline. Archiving and exporting need a connection.</OfflineBanner>
-          <PageHeader title="Projects" primary={{ label: 'New project', href: '#new-project' }} />
+          <PageHeader title="Projects" primary={{ label: 'New project', icon: 'add', href: '#new-project' }} />
           <TableToolbar
             noun="projects"
             query={view.q}
@@ -190,7 +192,7 @@ export function ListSearch({ projects = demo, search = '', onSearchChange, pageS
             onClearSelection={() => setPicked([])}
             matchingCount={pages > 1 ? found.length : undefined}
             onSelectAll={() => setPicked(found.map((p) => p.name))}
-            bulkActions={<><Button size="sm" variant="outline" onClick={exportRows}>Export</Button><Button size="sm" variant="outline" onClick={archive}>Archive</Button></>}
+            bulkActions={<><Button size="sm" variant="outline" startIcon="download" onClick={exportRows}>Export</Button><Button size="sm" variant="outline" startIcon="archive" onClick={archive}>Archive</Button></>}
           >
             {loadFailed ? (
               <EmptyLoadFailed title="Couldn’t load projects" onRetry={onRetry} headingLevel={2} />
@@ -220,8 +222,9 @@ export function ListSearch({ projects = demo, search = '', onSearchChange, pageS
                 <TableBody>{rows.map((p) => (
                   <TableRow key={p.name} selected={picked.includes(p.name)}>
                     <TableSelectCell label={`Select ${p.name}`} checked={picked.includes(p.name)} onChange={() => toggle(p.name)} />
-                    <TableCell>{p.name}<span className="block text-sm text-fg-secondary sm:hidden">{p.owner}</span></TableCell>
-                    <TableCell>{p.status}</TableCell><TableCell className="hidden sm:table-cell">{p.owner}</TableCell>
+                    <TableCell><span className="font-medium">{p.name}</span><span className="block text-sm text-fg-secondary sm:hidden">{p.owner}</span></TableCell>
+                    <TableCell><Badge dot tone={TONES[p.status]}>{p.status}</Badge></TableCell>
+                    <TableCell className="hidden sm:table-cell"><span className="flex items-center gap-2"><Avatar size="xs" name={p.owner} src={p.photo} alt="" />{p.owner}</span></TableCell>
                     <TableCell className="whitespace-nowrap"><time dateTime={p.updated}>{shortDay(p.updated, locale)}</time></TableCell>
                   </TableRow>
                 ))}</TableBody>
@@ -244,8 +247,7 @@ export function ListSearch({ projects = demo, search = '', onSearchChange, pageS
               aria-label="Projects pages" />
           ) : null}
         </Stack>
-      </Container>
       <Toaster />
-    </div>
+    </Workspace>
   );
 }

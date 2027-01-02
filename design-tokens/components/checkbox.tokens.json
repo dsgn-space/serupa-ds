@@ -315,6 +315,16 @@
             "cssVar": "--checkbox-card-min-width"
           }
         }
+      },
+      "tile-min-width": {
+        "$type": "dimension",
+        "$value": "{spacing.spacing-12}",
+        "$description": "The narrowest a tile gets in a horizontal group (48px).",
+        "$extensions": {
+          "com.serupa": {
+            "cssVar": "--checkbox-tile-min-width"
+          }
+        }
       }
     },
     "spacing": {
@@ -375,6 +385,36 @@
         "$extensions": {
           "com.serupa": {
             "cssVar": "--checkbox-card-group-gap"
+          }
+        }
+      },
+      "tile-group-gap": {
+        "$type": "dimension",
+        "$value": "{spacing.spacing-2}",
+        "$description": "Space between tiles in a group (8px).",
+        "$extensions": {
+          "com.serupa": {
+            "cssVar": "--checkbox-tile-group-gap"
+          }
+        }
+      },
+      "tile-padding-block": {
+        "$type": "dimension",
+        "$value": "{spacing.spacing-2_5}",
+        "$description": "Space above and below a tile’s contents (10px).",
+        "$extensions": {
+          "com.serupa": {
+            "cssVar": "--checkbox-tile-padding-block"
+          }
+        }
+      },
+      "tile-padding-inline": {
+        "$type": "dimension",
+        "$value": "{spacing.spacing-4}",
+        "$description": "Space at a tile’s sides (16px).",
+        "$extensions": {
+          "com.serupa": {
+            "cssVar": "--checkbox-tile-padding-inline"
           }
         }
       }

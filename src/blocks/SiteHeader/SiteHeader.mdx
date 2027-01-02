@@ -1,0 +1,35 @@
+import { Meta, Canvas, Stories as Examples } from '@storybook/addon-docs/blocks';
+import * as Stories from './SiteHeader.stories';
+
+<Meta of={Stories} />
+
+# Site header
+
+The bar at the top of a shop or a public site: the product, its main pages, and what people reach for from anywhere, which is search, their account and their bag.
+
+<Canvas of={Stories.Default} />
+
+## When to use it
+
+- On every page of a shop, a help center, a blog or a public site.
+
+## When not to use it
+
+- Not in an app people are signed in to work in: use the [Workspace](?path=/docs/blocks-workspace--docs), which has room for more places.
+- Not in a checkout or another single task: use the [App header](?path=/docs/blocks-app-header--docs), which leads nowhere else.
+
+<Examples title="Examples" includePrimary={false} />
+
+## What each part is for
+
+- **The product's name** leads home, with its mark beside it.
+- **The pages** are one navigation landmark, and the current one is marked. On a phone they fold into a menu (1.4.10).
+- **Search, account and bag** stay in the bar at every width. Each icon has its words for a screen reader, and the bag says how many it holds: "Bag, 2 items" (4.1.2).
+- **The person** signed in is their photo, or their initials. `null` shows an account icon instead, for someone who isn't signed in yet.
+- **Your own button** goes last, such as Sign in on a public site.
+
+## What stays your app's job
+
+- Your pages and where each link leads.
+- What Search opens: a page, or a command palette.
+- The number in the bag, as it changes.

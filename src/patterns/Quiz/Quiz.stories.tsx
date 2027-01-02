@@ -1,7 +1,7 @@
 import type { Meta, StoryObj } from '@storybook/react-vite';
 import { Quiz } from './Quiz';
 
-/* Quiz: questions as fieldsets, how many are answered, the questions left as a summary, then the score and why.
+/* Quiz: one question at a time, whether the answer was right and why, then the score and every question again.
    Quiz.mdx says why each part is there and what stays the app's job. */
 const meta = {
   title: 'Patterns/Quiz',
@@ -11,8 +11,14 @@ const meta = {
 export default meta;
 type Story = StoryObj<typeof meta>;
 
-/** Five questions on accessible forms; one has more than one answer. */
+/** Five questions on accessible forms, one at a time. */
 export const Default: Story = {};
+
+/** Back where they left off: two answered, and a question with more than one answer. */
+export const PartWay: Story = { args: { saved: { q1: ['label'], q2: ['toast'] } } };
+
+/** The end: the score, what's next, and each question with its answer and why. */
+export const Passed: Story = { args: { saved: { q1: ['label'], q2: ['toast'], q3: ['autocomplete', 'types'], q4: ['answer'], q5: ['both'] } } };
 
 /** Two questions, both needed to pass. */
 export const Short: Story = {

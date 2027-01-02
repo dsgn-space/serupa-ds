@@ -2,12 +2,10 @@
 import * as React from 'react';
 import { SkipLink } from '../../components/SkipLink/SkipLink';
 import { Alert } from '../../components/Alert/Alert';
-import { Badge } from '../../components/Badge/Badge';
 import { Button } from '../../components/Button/Button';
-import { Card } from '../../components/Card/Card';
 import { Field } from '../../components/Field/Field';
-import { Link } from '../../components/Link/Link';
 import { Meter } from '../../components/Meter/Meter';
+import { Stack } from '../../components/Stack/Stack';
 import { RadioGroup, Radio } from '../../components/Radio/Radio';
 import { ErrorSummary } from '../../components/ErrorSummary/ErrorSummary';
 import { formatNumber } from '../../components/FormattedNumber/formatNumber';
@@ -15,10 +13,13 @@ import { useLocale } from '../../internal/provider';
 import { PageHeader } from '../../blocks/PageHeader/PageHeader';
 import { formatDate } from '../../components/FormattedDate/FormattedDate';
 import { OfflineBanner } from '../../components/OfflineBanner/OfflineBanner';
+import { SiteHeader } from '../../blocks/SiteHeader/SiteHeader';
 import { Container } from '../../components/Container/Container';
-import { Stack } from '../../components/Stack/Stack';
 
-/* Poll: one question, a few answers, a vote, then the results so far, with yours marked, and a way to change it while
+// The pages of this site. Yours go here.
+const LINKS = [{ label: 'Home', href: '#home' }, { label: 'Polls', href: '#polls' }, { label: 'News', href: '#news' }];
+
+/* Poll: one question, a few answers, a vote, then the results so far, with your answer named, and a way to change it while
    it's open. For an app to copy. What it carries (WCAG 2.2):
    - 1.3.1: the answers are a group of radios named by the question; the results are a list, each answer a meter
      named by the answer, its value in words ("12 votes, 40%"), never the bar's length alone (1.4.1).
@@ -135,53 +136,43 @@ export function Poll({ question = 'Where should the summer party be?', options =
   return (
     <div className="min-h-screen bg-bg text-fg">
       <SkipLink />
-      <header className="flex flex-wrap items-center justify-between gap-3 border-b border-separator bg-bg-raised px-4 py-3">
-        <p className="m-0 text-base font-semibold">Acme</p>
-        <Link underline="hover" href="#polls">Polls</Link>
-      </header>
+      <SiteHeader links={LINKS} current="Polls" search={false} />
       <Container as="main" size="prose" className="py-8 outline-none" id="main">
-        <Stack gap={0}>
-          <OfflineBanner online={online} placement="inline" className="mb-6">These results are from when the page loaded. Voting needs a connection.</OfflineBanner>
+        <Stack gap={8}>
+          <OfflineBanner online={online} placement="inline">These results are from when the page loaded. Voting needs a connection.</OfflineBanner>
           <PageHeader breadcrumb={[{ label: 'Polls', href: '#polls' }, { label: question }]} title={question}
-            description={closed ? 'This poll has closed.' : `Open until ${closeDay}. Others see the totals, not who voted for what.`} />
-          <div className="flex flex-col gap-6 pt-6">
-            {asking ? (
-              <form ref={answers} onSubmit={send} noValidate aria-label="Your vote" className="flex flex-col gap-4">
-                <ErrorSummary key={tries} errors={missing ? [{ field: 'poll-choice', message: 'Choose an answer.' }] : []} />
-                <Field label="Your answer" group error={missing ? 'Choose an answer.' : undefined} required>
-                  <RadioGroup id="poll-choice" name="poll-choice" value={choice} onValueChange={(v: string) => { setChoice(v); setMissing(false); setFailed(false); }}>
-                    {options.map((o) => <Radio key={o.id} value={o.id}>{o.label}</Radio>)}
-                  </RadioGroup>
-                </Field>
-                <div className="flex flex-col items-start gap-3">
-                  {failed ? <Alert tone="danger">Couldn’t send your vote. Try again; your answer is still chosen.</Alert> : null}
-                  <div className="flex flex-wrap gap-3">
-                    <Button type="submit" loading={busy}>{vote ? 'Change vote' : 'Vote'}</Button>
-                    {vote ? <Button variant="secondary" onClick={keep}>Keep my vote</Button> : null}
-                  </div>
-                </div>
-              </form>
-            ) : (
-              <section aria-labelledby="poll-results" className="flex flex-col items-start gap-4">
-                <h2 id="poll-results" ref={results} tabIndex={-1} className="m-0 text-lg font-semibold outline-none">
-                  {closed ? 'Results' : 'Results so far'}
-                </h2>
-                <p className="m-0 text-fg-secondary">{votesWords(total)} in all.{votedFor ? ` You voted for “${votedFor}”.` : ''}</p>
-                <ul role="list" className="m-0 flex w-full list-none flex-col gap-4 p-0">
-                  {rows.map((r) => (
-                    <li key={r.id}>
-                      <Card padding="sm" className="flex flex-col gap-2">
-                        {r.id === vote ? <Badge tone="info" className="self-start">Your vote</Badge> : null}
-                        <Meter label={r.label} showValue value={r.percent} max={100}
-                          formatValue={() => `${votesWords(r.votes)}, ${formatNumber(r.percent / 100, locale, { style: 'percent' })}`} />
-                      </Card>
-                    </li>
-                  ))}
-                </ul>
-                {!closed ? <Button variant="secondary" onClick={() => { changing.current = true; setChoice(vote ?? ''); setVoting(true); }}>Change your vote</Button> : null}
-              </section>
-            )}
-          </div>
+            description={closed ? `This poll has closed. ${votesWords(total)}, until ${closeDay}.` : `${votesWords(total)} so far. Open until ${closeDay}.`} />
+          {asking ? (
+            <form ref={answers} onSubmit={send} noValidate aria-label="Your vote" className="flex flex-col gap-6">
+              <ErrorSummary key={tries} errors={missing ? [{ field: 'poll-choice', message: 'Choose an answer.' }] : []} />
+              <Field label="Your answer" group error={missing ? 'Choose an answer.' : undefined} required hint="Others see the totals, not who voted for what.">
+                <RadioGroup id="poll-choice" name="poll-choice" variant="card" size="lg" value={choice} onValueChange={(v: string) => { setChoice(v); setMissing(false); setFailed(false); }}>
+                  {options.map((o) => <Radio key={o.id} value={o.id}>{o.label}</Radio>)}
+                </RadioGroup>
+              </Field>
+              {failed ? <Alert tone="danger">Couldn’t send your vote. Try again; your answer is still chosen.</Alert> : null}
+              <div className="flex flex-wrap gap-3">
+                <Button type="submit" size="lg" loading={busy}>{vote ? 'Change vote' : 'Vote'}</Button>
+                {vote ? <Button size="lg" variant="ghost" onClick={keep}>Keep my vote</Button> : null}
+              </div>
+            </form>
+          ) : (
+            <section aria-labelledby="poll-results" className="flex flex-col items-start gap-6">
+              <div className="flex flex-col gap-1">
+                <h2 id="poll-results" ref={results} tabIndex={-1} className="m-0 text-lg font-semibold outline-none">{closed ? 'Results' : 'Results so far'}</h2>
+                {votedFor ? <p className="m-0 text-fg-secondary">You voted for “{votedFor}”.</p> : null}
+              </div>
+              <ul role="list" className="m-0 flex w-full list-none flex-col gap-6 p-0">
+                {rows.map((r) => (
+                  <li key={r.id}>
+                    <Meter label={r.label} showValue value={r.percent} max={100}
+                      formatValue={() => `${votesWords(r.votes)}, ${formatNumber(r.percent / 100, locale, { style: 'percent' })}`} />
+                  </li>
+                ))}
+              </ul>
+              {!closed ? <Button size="lg" variant="secondary" onClick={() => { changing.current = true; setChoice(vote ?? ''); setVoting(true); }}>Change your vote</Button> : null}
+            </section>
+          )}
         </Stack>
       </Container>
     </div>

@@ -9,7 +9,7 @@ const latin = (t: string | null | undefined) => (t ?? '').replace(/[٠-٩]/g, (c
 const active = () => document.activeElement as HTMLElement;
 const alertText = () => [...document.querySelectorAll('[role="alert"]')].map((e) => e.textContent).join(' ');
 const described = (el: Element) => (el.getAttribute('aria-describedby') ?? '').split(' ').map((id) => document.getElementById(id)?.textContent ?? '').join(' ');
-const rows = () => [...document.querySelectorAll('tbody tr')].map((r) => r.querySelectorAll('td')[1]?.firstChild?.textContent);
+const rows = () => [...document.querySelectorAll('tbody tr')].map((r) => r.querySelector('td .font-medium')?.textContent);
 const today = '2026-02-12';
 const expenses: Expense[] = [
   { id: 'a', date: '2026-02-03', category: 'travel', what: 'Train', amount: 18 },
@@ -36,7 +36,7 @@ describe('Patterns/Expense report', () => {
     expect(active().getAttribute('href')).toBe('#main');
     expect([document.querySelectorAll('main').length, document.querySelectorAll('h1').length]).toEqual([1, 1]);
     expect(document.querySelector('caption')?.textContent).toBe('Expenses in this report, with the total');
-    expect(document.querySelector('tfoot td')?.textContent).toBe('Total');
+    expect(document.querySelectorAll('tfoot td')[1]?.textContent).toBe('Total');
     expect(document.querySelector('tfoot')?.textContent).toMatch(/82|٨٢/);
     expect([...document.querySelectorAll('tbody tr')].map((r) => r.querySelectorAll('td')[3]?.textContent)).toEqual(['Not needed', 'Receipt needed']);
   });
@@ -139,7 +139,7 @@ describe('ExpenseReport on a phone', () => {
     await page.viewport(360, 720);
     try {
       await render(<ExpenseReport />);
-      for (const t of document.querySelectorAll('td time')) expect(linesOf(t), t.textContent ?? '').toBe(1);
+      for (const t of [...document.querySelectorAll('td time')].filter((d) => d.getClientRects().length)) expect(linesOf(t), t.textContent ?? '').toBe(1);
       const frame = document.querySelector('table')!.parentElement!.getBoundingClientRect();
       const buttons = [...document.querySelectorAll('td button')].filter((b) => /^Remove/.test(b.getAttribute('aria-label') ?? ''));
       expect(buttons.length).toBeGreaterThan(0);

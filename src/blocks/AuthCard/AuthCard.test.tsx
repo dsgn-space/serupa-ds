@@ -166,6 +166,22 @@ describe('Blocks/Auth card', () => {
   });
 });
 
+describe('AuthCard: bare', () => {
+  test('bare has no edge and no padding of its own, and a larger title; the section keeps its name', async () => {
+    const look = () => {
+      const c = getComputedStyle(page.getByRole('region', { name: 'Sign in' }).element());
+      return [c.borderTopWidth, c.paddingLeft].map(parseFloat).every((n) => n === 0);
+    };
+    const size = () => parseFloat(getComputedStyle(page.getByRole('heading', { name: 'Sign in' }).element()).fontSize);
+    const screen = await render(<AuthCard check={() => true} forgotHref="#" />);
+    expect(look()).toBe(false);
+    const inCard = size();
+    await screen.rerender(<AuthCard bare check={() => true} forgotHref="#" />);
+    expect(look()).toBe(true);
+    expect(size()).toBeGreaterThan(inCard);
+  });
+});
+
 describe('AuthCard: Gemini, 24 December, AUD-002', () => {
   test('a new code still on its way at Back leaves the next round idle and says nothing when it comes', async () => {
     let finishResend!: () => void;

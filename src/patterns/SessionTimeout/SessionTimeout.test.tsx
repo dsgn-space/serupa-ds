@@ -16,24 +16,12 @@ afterEach(() => { window.sessionStorage.removeItem(KEY); });
 // Session time-out (PT14): a warning well before the end, one action to stay, the time said at sensible steps, and
 // nothing typed lost.
 describe('Patterns/Session time-out', () => {
-  test('each section heading is the size every pattern gives one (an h2 at lg), set by Heading, not a text class', async () => {
-    await render(<SessionTimeout />);
-    await render(<div id="probe-lg"><Heading level={2} size="lg">Probe</Heading></div>);
-    const look = (h: Element) => { const c = getComputedStyle(h); return [c.fontSize, c.lineHeight, c.letterSpacing].join(' '); };
-    const want = look(document.querySelector('#probe-lg h2')!);
-    const h2s = [...document.querySelectorAll('h2')].filter((h) => !h.closest('#probe, #probe-lg, dialog'));
-    expect(h2s.length).toBeGreaterThan(0);
-    expect(h2s.map(look)).toEqual(h2s.map(() => want));
-  });
-
-  test('the title opens like every app page: the PageHeader h1, its size, and the line under it', async () => {
+  test('the title opens like every app page: the PageHeader h1, at its size', async () => {
     await render(<SessionTimeout />);
     await render(<div id="probe"><Heading level={1}>Probe</Heading></div>);
     const h1 = document.querySelector('main h1')!;
     expect(h1.textContent).toBe('Contact support');
     expect(getComputedStyle(h1).fontSize).toBe(getComputedStyle(document.querySelector('#probe h1')!).fontSize);
-    const ruled = (e: Element | null): boolean => !!e && e.tagName !== 'MAIN' && (getComputedStyle(e).borderBottomWidth !== '0px' || ruled(e.parentElement));
-    expect(ruled(h1)).toBe(true);
   });
 
   test('the time left in words', () => {

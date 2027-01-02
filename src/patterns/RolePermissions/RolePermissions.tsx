@@ -1,10 +1,8 @@
 'use client';
 import * as React from 'react';
-import { SkipLink } from '../../components/SkipLink/SkipLink';
 import { Alert } from '../../components/Alert/Alert';
 import { Button } from '../../components/Button/Button';
 import { Checkbox } from '../../components/Checkbox/Checkbox';
-import { Link } from '../../components/Link/Link';
 import { Table, TableHead, TableBody, TableRow, TableHeaderCell, TableCell } from '../../components/Table/Table';
 import { formatNumber } from '../../components/FormattedNumber/formatNumber';
 import { useLocale } from '../../internal/provider';
@@ -14,8 +12,8 @@ import { Skeleton } from '../../components/Skeleton/Skeleton';
 import { Card } from '../../components/Card/Card';
 import { PageHeader } from '../../blocks/PageHeader/PageHeader';
 import { OfflineBanner } from '../../components/OfflineBanner/OfflineBanner';
-import { Container } from '../../components/Container/Container';
 import { Stack } from '../../components/Stack/Stack';
+import { Workspace } from '../../blocks/Workspace/Workspace';
 
 /* Roles and permissions: what each role in a workspace can do, as a grid of checkboxes, where a permission that needs
    another brings it along, and nothing changes until Save. For an app to copy. What it carries (WCAG 2.2):
@@ -30,7 +28,9 @@ import { Stack } from '../../components/Stack/Stack';
    Storing the roles is the app's job: onSave gets every role's permissions; reject when they can't be saved. */
 
 export interface Role { id: string; name: string; locked?: boolean | undefined }
-export interface Permission { id: string; label: string; allows: string; needs?: string[] | undefined }
+export interface Permission { id: string; label: string; allows: string; needs?: string[] | undefined;
+  /** Beside its name. */
+  icon?: string | undefined }
 export type Grants = Record<string, string[]>;
 
 export interface RolePermissionsProps {
@@ -58,12 +58,12 @@ const demoRoles: Role[] = [
   { id: 'guest', name: 'Guest' },
 ];
 const demoPerms: Permission[] = [
-  { id: 'view', label: 'View projects', allows: 'Open projects and read their tasks and comments' },
-  { id: 'comment', label: 'Comment', allows: 'Add comments to tasks', needs: ['view'] },
-  { id: 'edit', label: 'Edit projects', allows: 'Add, change and move tasks', needs: ['view'] },
-  { id: 'delete', label: 'Delete projects', allows: 'Delete a project and everything in it', needs: ['edit'] },
-  { id: 'invite', label: 'Invite people', allows: 'Invite people to the workspace and set their role', needs: ['view'] },
-  { id: 'billing', label: 'Manage billing', allows: 'Change the plan and see invoices' },
+  { id: 'view', icon: 'visibility', label: 'View projects', allows: 'Open projects and read their tasks and comments' },
+  { id: 'comment', icon: 'chat_bubble', label: 'Comment', allows: 'Add comments to tasks', needs: ['view'] },
+  { id: 'edit', icon: 'edit', label: 'Edit projects', allows: 'Add, change and move tasks', needs: ['view'] },
+  { id: 'delete', icon: 'delete', label: 'Delete projects', allows: 'Delete a project and everything in it', needs: ['edit'] },
+  { id: 'invite', icon: 'person_add', label: 'Invite people', allows: 'Invite people to the workspace and set their role', needs: ['view'] },
+  { id: 'billing', icon: 'credit_card', label: 'Manage billing', allows: 'Change the plan and see invoices' },
 ];
 const all = demoPerms.map((p) => p.id);
 const demoGrants: Grants = { owner: all, admin: ['view', 'comment', 'edit', 'delete', 'invite'], member: ['view', 'comment', 'edit'], guest: ['view'] };
@@ -93,7 +93,7 @@ export function countChanges(before: Grants, after: Grants) {
   }, 0);
 }
 
-/** The page: a skip link, a header, then main with the h1, the grid, and Save. */
+/** The page: the app’s frame, then main with the h1, the grid, and Save. */
 export function RolePermissions({ roles = demoRoles, permissions = demoPerms, grants = demoGrants, onSave, loading = false, loadFailed = false, onRetry, online }: RolePermissionsProps) {
   const locale = useLocale();
   const [saved, setSaved] = React.useState(grants);
@@ -147,13 +147,7 @@ export function RolePermissions({ roles = demoRoles, permissions = demoPerms, gr
   };
 
   return (
-    <div className="min-h-screen bg-bg text-fg">
-      <SkipLink />
-      <header className="flex flex-wrap items-center justify-between gap-3 border-b border-separator bg-bg-raised px-4 py-3">
-        <p className="m-0 text-base font-semibold">Acme Projects</p>
-        <Link underline="hover" href="#workspace">Workspace settings</Link>
-      </header>
-      <Container as="main" size="lg" className="py-8 outline-none" id="main" aria-busy={loading && !loadFailed ? true : undefined}>
+    <Workspace current="Settings" busy={loading && !loadFailed}>
         <Stack gap={0}>
           <OfflineBanner online={online} placement="inline" className="mb-6">Your changes stay here. Saving them needs a connection.</OfflineBanner>
           <PageHeader breadcrumb={[{ label: 'Workspace settings', href: '#workspace' }, { label: 'Roles' }]} title="Roles and permissions"
@@ -171,8 +165,12 @@ export function RolePermissions({ roles = demoRoles, permissions = demoPerms, gr
                 {permissions.map((p) => (
                   <TableRow key={p.id}>
                     <TableHeaderCell scope="row" className="min-w-40 font-normal whitespace-normal">
-                      <span className="block font-semibold">{p.label}</span>
-                      <span className="block text-sm text-fg-secondary">{p.allows}{p.needs?.length ? `. Needs ${p.needs.map(label).join(' and ')}` : ''}.</span>
+                      <span className="flex items-start gap-3">
+                        <span className="min-w-0">
+                          <span className="block font-semibold">{p.label}</span>
+                          <span className="block text-sm text-fg-secondary">{p.allows}{p.needs?.length ? `. Needs ${p.needs.map(label).join(' and ')}` : ''}.</span>
+                        </span>
+                      </span>
                     </TableHeaderCell>
                     {roles.map((r) => (
                       <TableCell key={r.id} align="center">
@@ -201,7 +199,6 @@ export function RolePermissions({ roles = demoRoles, permissions = demoPerms, gr
           </div>
           </>)}
         </Stack>
-      </Container>
-    </div>
+    </Workspace>
   );
 }

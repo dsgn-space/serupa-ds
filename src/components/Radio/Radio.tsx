@@ -29,8 +29,9 @@ export interface RadioGroupProps<V extends string | number = string | number> ex
   /** The radios' size, unless a Radio sets its own. */
   size?: 'sm' | 'md' | 'lg' | undefined;
   /** 'plain' (a radio beside its label) or 'card' (each radio a bordered card, for plans, delivery options and
-   *  other choices with a description), unless a Radio sets its own. Default: 'plain'. */
-  variant?: 'plain' | 'card' | undefined;
+   *  other choices with a description) or 'tile' (a small centered card with no circle, for short answers such as a
+   *  size, an amount or a face), unless a Radio sets its own. Default: 'plain'. */
+  variant?: 'plain' | 'card' | 'tile' | undefined;
   /** 'end' (each label after its circle, default) or 'start' (the circle at the end of the row or card, every one in
    *  a line at the edge), unless a Radio sets its own. */
   labelPlacement?: 'start' | 'end' | undefined;
@@ -55,8 +56,9 @@ export interface RadioProps extends Omit<React.InputHTMLAttributes<HTMLInputElem
   /** A danger border (while unchecked) and focus ring, and aria-invalid. In a group, set invalid on the RadioGroup. */
   invalid?: boolean | undefined;
   /** 'plain' or 'card': the radio, label and description in a bordered card that's pressed as a whole, with a
-   *  primary border and tint once checked. In a RadioGroup, the group's variant by default. */
-  variant?: 'plain' | 'card' | undefined;
+   *  primary border and tint once checked. 'tile' is a small centered card with no circle. In a RadioGroup, the
+   *  group's variant by default. */
+  variant?: 'plain' | 'card' | 'tile' | undefined;
   /** 'end' (the label after the circle, default) or 'start' (the circle at the end of the row or card). In a RadioGroup, the group's by default. */
   labelPlacement?: 'start' | 'end' | undefined;
   /** An icon before the label, in a column of its own, so the label and description share one edge: an Icon's icon,
@@ -76,7 +78,7 @@ interface RadioContextValue {
   readOnly: boolean;
   select(value: unknown, event: React.ChangeEvent<HTMLInputElement>): void;
 }
-const VARIANTS = ['plain', 'card'] as const;
+const VARIANTS = ['plain', 'card', 'tile'] as const;
 const PLACEMENTS = ['end', 'start'] as const;
 const RadioContext = /* @__PURE__ */ React.createContext<RadioContextValue | null>(null);
 
@@ -130,7 +132,7 @@ function RadioGroupRender({ ref, ...props }: RadioGroupProps & React.RefAttribut
   });
   return (
     <div {...rest} ref={groupRef} role="radiogroup" aria-invalid={invalid || undefined} aria-required={props.required || rest['aria-required'] || undefined} aria-disabled={props.disabled || undefined} aria-readonly={(props.readOnly && !props.disabled) || undefined}
-      className={cn('srp-radio-group', 'srp-radio-group--' + orientation, props.variant === 'card' && 'srp-radio-group--card', props.labelPlacement === 'start' && 'srp-radio-group--label-start', invalid && 'srp-radio-group--invalid', props.className)} data-component="radio-group" data-orientation={orientation}>
+      className={cn('srp-radio-group', 'srp-radio-group--' + orientation, (props.variant === 'card' || props.variant === 'tile') && 'srp-radio-group--card', props.variant === 'tile' && 'srp-radio-group--tile', props.variant !== 'tile' && props.labelPlacement === 'start' && 'srp-radio-group--label-start', invalid && 'srp-radio-group--invalid', props.className)} data-component="radio-group" data-orientation={orientation}>
       <RadioContext.Provider value={ctx}>{props.children}</RadioContext.Provider>
     </div>
   );
@@ -152,8 +154,8 @@ function RadioRender({ ref, ...props }: RadioProps & React.RefAttributes<HTMLInp
   const rest = omit(props, OWN);
   const outer = useControlSize<'sm' | 'md' | 'lg'>(undefined);   // a SerupaProvider's size, for one outside a group
   const size = oneOf(SIZES, props.size, oneOf(SIZES, ctx ? ctx.size : outer, 'md'));
-  const card = oneOf(VARIANTS, props.variant, oneOf(VARIANTS, ctx && ctx.variant, 'plain')) === 'card';
-  const labelFirst = oneOf(PLACEMENTS, props.labelPlacement, oneOf(PLACEMENTS, ctx && ctx.labelPlacement, 'end')) === 'start';
+  const variant = oneOf(VARIANTS, props.variant, oneOf(VARIANTS, ctx && ctx.variant, 'plain')), card = variant !== 'plain';
+  const labelFirst = variant !== 'tile' && oneOf(PLACEMENTS, props.labelPlacement, oneOf(PLACEMENTS, ctx && ctx.labelPlacement, 'end')) === 'start';
   const invalid = isInvalid(props.invalid, rest['aria-invalid']);
   if (invalid) rest['aria-invalid'] = true;   // a group's invalid is on the group
   if (ctx) {
@@ -184,7 +186,7 @@ function RadioRender({ ref, ...props }: RadioProps & React.RefAttributes<HTMLInp
   if (hasDesc) rest['aria-describedby'] = cn(rest['aria-describedby'], descId);
   if (hasDesc && hasLabel && rest['aria-label'] == null && rest['aria-labelledby'] == null) rest['aria-labelledby'] = labelId;   // the description stays out of the name
   return (
-    <label className={cn('srp-radio', 'srp-radio--size-' + size, card && 'srp-radio--card', labelFirst && 'srp-radio--label-start', (invalid || (ctx && ctx.invalid)) && 'srp-radio--invalid', rest.disabled && 'srp-radio--disabled', readOnly && 'srp-radio--readonly', !hasLabel && !hasDesc && 'srp-radio--bare', props.className)} data-invalid={(invalid || (ctx && ctx.invalid)) ? '' : undefined} data-readonly={readOnly ? '' : undefined} style={props.style} data-component="radio" data-size={size as string}>
+    <label className={cn('srp-radio', 'srp-radio--size-' + size, card && 'srp-radio--card', variant === 'tile' && 'srp-radio--tile', labelFirst && 'srp-radio--label-start', (invalid || (ctx && ctx.invalid)) && 'srp-radio--invalid', rest.disabled && 'srp-radio--disabled', readOnly && 'srp-radio--readonly', !hasLabel && !hasDesc && 'srp-radio--bare', props.className)} data-invalid={(invalid || (ctx && ctx.invalid)) ? '' : undefined} data-readonly={readOnly ? '' : undefined} style={props.style} data-component="radio" data-size={size as string}>
       <span className="srp-radio__control" key="control">
         <input {...rest} ref={nameRef} type="radio" className="srp-radio__input" key="input" />
         <span className="srp-radio__dot" aria-hidden key="dot" />

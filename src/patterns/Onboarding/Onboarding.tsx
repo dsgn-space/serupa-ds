@@ -1,9 +1,9 @@
 'use client';
 import * as React from 'react';
-import { SkipLink } from '../../components/SkipLink/SkipLink';
 import { Heading } from '../../components/Heading/Heading';
 import { Card } from '../../components/Card/Card';
 import { Button } from '../../components/Button/Button';
+import { Badge } from '../../components/Badge/Badge';
 import { Checkbox } from '../../components/Checkbox/Checkbox';
 import { Skeleton } from '../../components/Skeleton/Skeleton';
 import { Progress } from '../../components/Progress/Progress';
@@ -11,10 +11,10 @@ import { EmptyState } from '../../components/EmptyState/EmptyState';
 import { formatNumber } from '../../components/FormattedNumber/formatNumber';
 import { useLocale } from '../../internal/provider';
 import { announce } from '../../internal/announce';
+import { Workspace } from '../../blocks/Workspace/Workspace';
 import { PageHeader } from '../../blocks/PageHeader/PageHeader';
 import { EmptyLoadFailed } from '../../blocks/EmptyStates/EmptyStates';
 import { OfflineBanner } from '../../components/OfflineBanner/OfflineBanner';
-import { Container } from '../../components/Container/Container';
 import { Stack } from '../../components/Stack/Stack';
 import { Tour, type TourStep } from '../../components/Tour/Tour';
 
@@ -25,7 +25,8 @@ import { Tour, type TourStep } from '../../components/Tour/Tour';
    - 1.3.1: the steps are an ordered list, each a heading (h3 under the checklist's h2), so a screen reader can list
      and jump between them, and hears "1 of 4".
    - 1.4.10: a long title or a URL in a description wraps inside its card at 320 px, not past it.
-   - 1.4.1: a done step says "Done" in words beside its tick, not by color or a strike-through alone.
+   - 1.4.1: a done step says "Done" in words as well as its tick, not by color or a strike-through alone.
+   - 2.4.6, 4.1.2: each step's checkbox is named with its step ("Mark “Invite your team” as done").
    - 4.1.3: ticking a step says the new count ("2 of 4 steps done") politely, without moving focus. The last tick says
      "You're all set" once, and the page shows what's next.
    - 2.4.3: hiding the checklist moves focus to "Show the checklist", which takes its place; showing it again moves
@@ -109,7 +110,7 @@ const TOUR: TourStep[] = [
   { title: 'That’s the tour', content: 'Take it again any time from Take a quick tour at the top of this page.' },
 ];
 
-export function Onboarding({ name = 'Ada', steps = demoSteps, initial, saveKey, onChange, dashboardHref = '#dashboard', loading = false, loadFailed = false, onRetry, online }: OnboardingProps) {
+export function Onboarding({ name = 'Ana', steps = demoSteps, initial, saveKey, onChange, dashboardHref = '#dashboard', loading = false, loadFailed = false, onRetry, online }: OnboardingProps) {
   const locale = useLocale();
   const start = (stored = true): OnboardingState => {
     const saved = (stored ? load(saveKey) : null) ?? initial ?? {};
@@ -131,6 +132,7 @@ export function Onboarding({ name = 'Ada', steps = demoSteps, initial, saveKey, 
   const count = (n: number) => `${formatNumber(n, locale)} of ${formatNumber(steps.length, locale)} steps done`;
   // What's done, counted from the steps there are now: each once, and none that has been taken away.
   const doneIds = steps.map((s) => s.id).filter((x) => state.done.includes(x));
+  const nextId = steps.find((s) => !state.done.includes(s.id))?.id;
   const finished = steps.length > 0 && doneIds.length === steps.length;
 
   const tick = (id: string, on: boolean) => {
@@ -152,16 +154,11 @@ export function Onboarding({ name = 'Ada', steps = demoSteps, initial, saveKey, 
   const setHidden = (hidden: boolean) => { moved.current = true; update({ ...state, hidden }); };
 
   return (
-    <div className="min-h-screen bg-bg text-fg">
-      <SkipLink />
-      <header className="border-b border-separator bg-bg-raised px-4 py-3">
-        <p className="m-0 text-base font-semibold">Acme</p>
-      </header>
-      <Container as="main" size="md" className="py-8 outline-none" id="main" aria-busy={loading && !loadFailed ? true : undefined}>
+    <Workspace current="Dashboard" busy={loading && !loadFailed}>
         <Stack gap={6}>
           <OfflineBanner online={online} placement="inline">Your progress is kept on this device. Some steps need a connection.</OfflineBanner>
-          <PageHeader title={`Welcome to Acme, ${name}`} description="A few steps get your workspace ready. Do them in any order, now or later: we keep your place."
-            primary={{ label: 'Take a quick tour', onSelect: () => setTouring(true) }} />
+          <PageHeader title={`Welcome to Acme, ${name}`} description="A few steps, in any order. We keep your place."
+            primary={{ label: 'Take a quick tour', icon: 'explore', variant: 'secondary', onSelect: () => setTouring(true) }} />
           <Tour open={touring} onOpenChange={setTouring} steps={TOUR} />
 
           {loadFailed ? <EmptyLoadFailed title="Couldn’t load your setup checklist" onRetry={onRetry} headingLevel={2} />
@@ -187,27 +184,29 @@ export function Onboarding({ name = 'Ada', steps = demoSteps, initial, saveKey, 
                       actions={<Button href={dashboardHref}>Go to your dashboard</Button>} />
                   </Card>
                 ) : null}
-                <ol role="list" className="m-0 flex list-none flex-col gap-3 p-0">
-                  {steps.map((s, i) => {
-                    const done = state.done.includes(s.id);
-                    return (
-                      <Card as="li" key={s.id} padding="md" className="flex min-w-0 flex-col gap-3 wrap-anywhere" aria-labelledby={`step-${s.id}`}>
-                        <div className="flex flex-col gap-1">
-                          <Heading level={3} size="base" id={`step-${s.id}`}>
-                            <span className="text-fg-secondary">{formatNumber(i + 1, locale)}. </span>{s.title}
-                          </Heading>
-                          <p className="m-0 text-sm text-fg-secondary">{s.description}</p>
-                        </div>
-                        <div className="flex flex-wrap items-center gap-x-6 gap-y-2">
-                          <Button href={s.action.href} variant={done ? 'secondary' : 'primary'} size="sm">{s.action.label}</Button>
-                          <Checkbox checked={done} onCheckedChange={(on) => tick(s.id, on)} description={done ? 'Done' : 'To do'}>
-                            Mark “{s.title}” as done
-                          </Checkbox>
-                        </div>
-                      </Card>
-                    );
-                  })}
-                </ol>
+                <Card padding="none">
+                  <ol role="list" className="m-0 flex list-none flex-col divide-y divide-separator p-0">
+                    {steps.map((s) => {
+                      const done = state.done.includes(s.id);
+                      // One step at a time: the next one to do has the page's main button, the others wait their turn.
+                      return (
+                        <li key={s.id} className="flex min-w-0 items-start gap-3 p-4 wrap-anywhere" aria-labelledby={`step-${s.id}`}>
+                          <Checkbox size="lg" checked={done} onCheckedChange={(on) => tick(s.id, on)} aria-label={`Mark “${s.title}” as done`} />
+                          <div className="flex min-w-0 flex-1 flex-col items-start gap-x-4 gap-y-3 sm:flex-row sm:items-center">
+                            <div className="flex min-w-0 flex-1 flex-col gap-1">
+                              <div className="flex flex-wrap items-center gap-2">
+                                <Heading level={3} size="base" id={`step-${s.id}`} className={done ? 'text-fg-secondary' : undefined}>{s.title}</Heading>
+                                {done ? <Badge tone="success">Done</Badge> : null}
+                              </div>
+                              <p className="m-0 text-sm text-fg-secondary">{s.description}</p>
+                            </div>
+                            <Button href={s.action.href} variant={done ? 'ghost' : s.id === nextId ? 'primary' : 'outline'} size="sm">{s.action.label}</Button>
+                          </div>
+                        </li>
+                      );
+                    })}
+                  </ol>
+                </Card>
               </>
             )}
           </section>
@@ -218,11 +217,10 @@ export function Onboarding({ name = 'Ada', steps = demoSteps, initial, saveKey, 
             <Card variant="filled">
               <EmptyState icon="folder_open" size="sm" headingLevel={3} title="No projects yet"
                 description="A project holds a piece of work: its tasks, its files and the talk about them. Start with one you’re doing now."
-                actions={<Button href="#new-project">Create a project</Button>} />
+                actions={<Button variant="outline" startIcon="add" href="#new-project">Create a project</Button>} />
             </Card>
           </section>
         </Stack>
-      </Container>
-    </div>
+    </Workspace>
   );
 }

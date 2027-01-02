@@ -7,7 +7,7 @@ import { SerupaProvider } from '../../internal/provider';
 
 const active = () => document.activeElement as HTMLElement;
 const norm = (t: string | null | undefined) => (t ?? '').replace(/[٠-٩]/g, (c) => String(c.charCodeAt(0) - 0x660)).replace(/٫/g, '.').replace(/٬/g, ',');
-const headings = () => [...document.querySelectorAll('main h3')].map((h) => h.textContent);
+const headings = () => [...document.querySelectorAll('main h3')].map((h) => h.getAttribute('aria-label'));
 
 // Approvals: requests as articles named by who and what, Approve with Undo and nothing sent until the toast goes,
 // Decline asking for a reason, focus on the next request, and Waiting and Decided saying how many they hold.
@@ -29,12 +29,18 @@ describe('Patterns/Approvals', () => {
     expect(norm(document.getElementById('approvals-shown')!.textContent)).toBe('3 waiting');
   });
 
+  test('a request shows what it\u2019s weighed against and what was attached', async () => {
+    const screen = await render(<Approvals />);
+    await expect.element(screen.getByRole('link', { name: 'taxi-receipt.pdf' })).toHaveAttribute('href', '#taxi-receipt');
+    await expect.element(screen.getByText('12 days left this year')).toBeVisible();
+  });
+
   test('approving moves it to Decided at once, focuses the next request, and sends it only when the toast goes', async () => {
     const onDecide = vi.fn();
     const screen = await render(<Approvals onDecide={onDecide} />);
     await screen.getByRole('button', { name: /^Approve Dewi/ }).click();
     expect(headings()).toEqual(['Kofi Mensah: Annual leave, 22 to 26 December', 'Lena Vogel: A second monitor for design work']);
-    await expect.poll(() => active().textContent).toBe('Kofi Mensah: Annual leave, 22 to 26 December');
+    await expect.poll(() => active().getAttribute('aria-label')).toBe('Kofi Mensah: Annual leave, 22 to 26 December');
     expect(onDecide).not.toHaveBeenCalled();
     await screen.getByRole('button', { name: 'Dismiss' }).click();
     await expect.poll(() => onDecide.mock.calls).toEqual([[{ id: 'r1', approved: true }]]);
@@ -59,9 +65,9 @@ describe('Patterns/Approvals', () => {
     const onDecide = vi.fn();
     const screen = await render(<Approvals onDecide={onDecide} />);
     await screen.getByRole('button', { name: /^Approve Lena/ }).click();
-    await expect.poll(() => active().textContent).toBe('Kofi Mensah: Annual leave, 22 to 26 December');
+    await expect.poll(() => active().getAttribute('aria-label')).toBe('Kofi Mensah: Annual leave, 22 to 26 December');
     await screen.getByRole('button', { name: 'Undo' }).click();
-    await expect.poll(() => active().textContent).toBe('Lena Vogel: A second monitor for design work');
+    await expect.poll(() => active().getAttribute('aria-label')).toBe('Lena Vogel: A second monitor for design work');
     expect(headings()).toHaveLength(3);
     expect(onDecide).not.toHaveBeenCalled();
   });
@@ -76,7 +82,7 @@ describe('Patterns/Approvals', () => {
     await expect.element(dialog.getByRole('textbox', { name: /Why are you declining it/ })).toHaveAccessibleDescription(/Say why, so Kofi Mensah knows what to change/);
     await dialog.getByRole('textbox').fill('We’re short that week. Could you take the week after?');
     await dialog.getByRole('button', { name: 'Decline' }).click();
-    await expect.poll(() => active().textContent).toBe('Lena Vogel: A second monitor for design work');
+    await expect.poll(() => active().getAttribute('aria-label')).toBe('Lena Vogel: A second monitor for design work');
     await screen.getByRole('button', { name: 'Dismiss' }).click();
     await expect.poll(() => onDecide.mock.calls).toEqual([[{ id: 'r2', approved: false, reason: 'We’re short that week. Could you take the week after?' }]]);
     await screen.getByRole('radio', { name: 'Decided' }).click();

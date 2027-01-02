@@ -1,6 +1,5 @@
 'use client';
 import * as React from 'react';
-import { SkipLink } from '../../components/SkipLink/SkipLink';
 import { Alert } from '../../components/Alert/Alert';
 import { Button } from '../../components/Button/Button';
 import { Card } from '../../components/Card/Card';
@@ -15,8 +14,11 @@ import { formatNumber } from '../../components/FormattedNumber/formatNumber';
 import { useLocale } from '../../internal/provider';
 import { PageHeader } from '../../blocks/PageHeader/PageHeader';
 import { OfflineBanner } from '../../components/OfflineBanner/OfflineBanner';
-import { Container } from '../../components/Container/Container';
+import { Avatar } from '../../components/Avatar/Avatar';
+import { IconTile } from '../../components/IconTile/IconTile';
 import { Stack } from '../../components/Stack/Stack';
+import { CHEN, DEWI, LENA } from './sendMoneyPictures';
+import { Workspace, type WorkspaceGroup } from '../../blocks/Workspace/Workspace';
 
 // The decimals a currency is shown in (none for yen or rupiah), as formatNumber writes it in every engine.
 const shownDigits = (currency: string) => (formatNumber(0, 'en-US', { format: 'currency', currency, currencyDisplay: 'code' }).split('.')[1] ?? '').length;
@@ -32,7 +34,7 @@ const shownDigits = (currency: string) => (formatNumber(0, 'en-US', { format: 'c
    - 3.3.4, 4.1.3: Send shows it's busy; a transfer that can't be sent says nothing moved and stays on the review.
    Moving the money is the app's job: onSend gets the transfer; reject when it can't be sent. */
 
-export interface Recipient { id: string; name: string; bank: string; currency: string; rate: number; arrives: string }
+export interface Recipient { id: string; name: string; bank: string; photo?: string | undefined; currency: string; rate: number; arrives: string }
 export interface Transfer { to: string; amount: number; fee: number; receives: number; reference: string }
 
 export interface SendMoneyProps {
@@ -40,6 +42,9 @@ export interface SendMoneyProps {
   account?: { currency: string; balance: number } | undefined;
   /** The people you've sent to before. */
   recipients?: Recipient[] | undefined;
+  /** Who and how much to start with, as from “Send again” on an earlier transfer: a recipient’s id and an amount. Default: nothing chosen. */
+  defaultTo?: string | undefined;
+  defaultAmount?: number | undefined;
   /** The fee: a share of the amount and a smallest fee. Default: 0.5% and 1. */
   fee?: { rate: number; min: number } | undefined;
   /** Sends the money. Reject when it can't be sent. */
@@ -50,9 +55,9 @@ export interface SendMoneyProps {
 }
 
 const demoRecipients: Recipient[] = [
-  { id: 'dewi', name: 'Dewi Lestari', bank: 'Bank Mandiri, account ending 4821', currency: 'IDR', rate: 15890, arrives: 'Today, within an hour' },
-  { id: 'chen', name: 'Chen Wei', bank: 'Bank of China, account ending 0037', currency: 'CNY', rate: 7.12, arrives: 'In 1 to 2 working days' },
-  { id: 'lena', name: 'Lena Vogel', bank: 'Sparkasse, IBAN ending 3104', currency: 'EUR', rate: 0.92, arrives: 'Tomorrow' },
+  { id: 'dewi', photo: DEWI, name: 'Dewi Lestari', bank: 'Bank Mandiri, account ending 4821', currency: 'IDR', rate: 15890, arrives: 'Today, within an hour' },
+  { id: 'chen', photo: CHEN, name: 'Chen Wei', bank: 'Bank of China, account ending 0037', currency: 'CNY', rate: 7.12, arrives: 'In 1 to 2 working days' },
+  { id: 'lena', photo: LENA, name: 'Lena Vogel', bank: 'Sparkasse, IBAN ending 3104', currency: 'EUR', rate: 0.92, arrives: 'Tomorrow' },
 ];
 const FIELDS = ['to', 'amount'] as const;
 type Problems = Partial<Record<(typeof FIELDS)[number], string>>;
@@ -74,13 +79,22 @@ export function transferProblems(to: string, amount: number | null, total: numbe
   return out;
 }
 
-/** The send money page: a skip link, a header, then main with the h1, and the form, the review or the answer. */
-export function SendMoney({ account = { currency: 'USD', balance: 1240.5 }, recipients = demoRecipients, fee = { rate: 0.005, min: 1 }, onSend, online }: SendMoneyProps) {
+// The places in this app. Yours go here.
+const PLACES: WorkspaceGroup[] = [{ links: [
+  { label: 'Home', href: '#home', icon: 'home' },
+  { label: 'Accounts', href: '#accounts', icon: 'account_balance' },
+  { label: 'Payments', href: '#payments', icon: 'swap_horiz' },
+  { label: 'Cards', href: '#cards', icon: 'credit_card' },
+  { label: 'Savings', href: '#savings', icon: 'savings' },
+] }, { title: 'You', links: [{ label: 'Messages', href: '#messages', icon: 'mail' }, { label: 'Settings', href: '#settings', icon: 'settings' }] }];
+
+/** The send money page: the app’s frame, then main with the h1, and the form, the review or the answer. */
+export function SendMoney({ defaultTo = '', defaultAmount, account = { currency: 'USD', balance: 1240.5 }, recipients = demoRecipients, fee = { rate: 0.005, min: 1 }, onSend, online }: SendMoneyProps) {
   const locale = useLocale();
   // Pinned to the decimals each currency is shown in, the same in every engine (rupiah has none).
   const money = (n: number, currency = account.currency) => formatNumber(n, locale, { format: 'currency', currency });
-  const [to, setTo] = React.useState('');
-  const [amount, setAmount] = React.useState<number | null>(null);
+  const [to, setTo] = React.useState(defaultTo);
+  const [amount, setAmount] = React.useState<number | null>(defaultAmount ?? null);
   const [reference, setReference] = React.useState('');
   const [step, setStep] = React.useState<'form' | 'review' | 'sent'>('form');
   const [problems, setProblems] = React.useState<Problems>({});
@@ -120,44 +134,56 @@ export function SendMoney({ account = { currency: 'USD', balance: 1240.5 }, reci
   const h2 = 'm-0 text-lg font-semibold outline-none';
 
   return (
-    <div className="min-h-screen bg-bg text-fg">
-      <SkipLink />
-      <header className="flex flex-wrap items-center justify-between gap-3 border-b border-separator bg-bg-raised px-4 py-3">
-        <p className="m-0 text-base font-semibold">Acme Bank</p>
-        <Link underline="hover" href="#accounts">Accounts</Link>
-      </header>
-      <Container as="main" size="prose" className="py-8 outline-none" id="main">
+    <Workspace current="Payments" product="Acme Bank" nav={PLACES}>
         <Stack gap={0}>
           <OfflineBanner online={online} placement="inline" className="mb-6">Your transfer stays here. Sending it needs a connection, and the fee is checked again first.</OfflineBanner>
           <PageHeader breadcrumb={[{ label: 'Accounts', href: '#accounts' }, { label: 'Send money' }]} title="Send money"
             description={`You have ${money(account.balance)} in your account.`} />
-          <div className="flex flex-col gap-5 pt-6">
+          <div className="pt-6">
             {view === 'form' ? (
-              <form onSubmit={review} noValidate aria-labelledby="send-form" className="flex flex-col gap-4">
+              <form onSubmit={review} noValidate aria-labelledby="send-form" className="grid items-start gap-8 lg:grid-cols-5">
+                <div className="flex min-w-0 flex-col gap-5 lg:col-span-3">
                 <h2 id="send-form" ref={heading} tabIndex={-1} className={h2}>Who and how much</h2>
                 <ErrorSummary key={tries} errors={errors} />
-                <p className="m-0 text-fg-secondary">Fields marked * are required.</p>
+                <p className="m-0 text-sm text-fg-secondary">Fields marked * are required.</p>
                 <Field label="Send to" group error={problems.to} required>
                   <RadioGroup id="send-to" name="send-to" variant="card" value={to} onValueChange={(v: string) => { setTo(v); setFailed(false); }}>
-                    {recipients.map((r) => <Radio key={r.id} value={r.id} description={r.bank}>{r.name}</Radio>)}
+                    {recipients.map((r) => <Radio key={r.id} value={r.id} description={r.bank}><span className="flex items-center gap-2"><Avatar size="xs" name={r.name} src={r.photo} alt="" />{r.name}</span></Radio>)}
                   </RadioGroup>
                 </Field>
                 <Field label={`Amount in ${account.currency}`} id="send-amount" hint={`Up to ${money(account.balance)}, with the fee.`} error={problems.amount} required>
                   <NumberInput currency={account.currency} min={0} value={amount} onValueChange={setAmount} className="max-w-56" />
                 </Field>
-                <Card padding="sm" variant="filled">
-                  <p className="m-0" id="send-quote" aria-live="polite">
-                    {who && amount ? <>{who.name} gets <strong>{money(q.receives, who.currency)}</strong>. Fee {money(q.fee)}; {money(q.total)} leaves your account. 1 {account.currency} = {formatNumber(who.rate, locale)} {who.currency}.</>
-                      : 'Choose who and how much to see what they get.'}
-                  </p>
-                </Card>
                 <Field label="Reference" id="send-reference" hint="They see this on their statement." optional>
                   <Input maxLength={35} value={reference} onChange={(e) => setReference(e.target.value)} />
                 </Field>
-                <div><Button type="submit">Review</Button></div>
+                </div>
+                <Card className="lg:col-span-2">
+                  <div className="flex items-center gap-3">
+                    {who ? <Avatar size="lg" name={who.name} src={who.photo} alt="" /> : <IconTile icon="currency_exchange" tone="primary" />}
+                    <p className="m-0 min-w-0">
+                      <span className="block text-sm text-fg-secondary">{who ? `${who.name} gets` : 'They get'}</span>
+                      <span className="text-2xl font-semibold tabular-nums wrap-anywhere">{who && amount ? money(q.receives, who.currency) : '–'}</span>
+                    </p>
+                  </div>
+                  {who && amount ? (
+                    <DescriptionList layout="split">
+                      <DescriptionItem term="You send">{money(amount)}</DescriptionItem>
+                      <DescriptionItem term="Fee">{money(q.fee)}</DescriptionItem>
+                      <DescriptionItem term="Rate">1 {account.currency} = {formatNumber(who.rate, locale)} {who.currency}</DescriptionItem>
+                      <DescriptionItem term="Leaves your account" emphasis>{money(q.total)}</DescriptionItem>
+                    </DescriptionList>
+                  ) : null}
+                  <p className={who && amount ? 'sr-only' : 'm-0 text-fg-secondary'} id="send-quote" aria-live="polite">
+                    {who && amount ? <>{who.name} gets <strong>{money(q.receives, who.currency)}</strong>. Fee {money(q.fee)}; {money(q.total)} leaves your account. 1 {account.currency} = {formatNumber(who.rate, locale)} {who.currency}.</>
+                      : 'Choose who and how much to see what they get.'}
+                  </p>
+                  {who ? <p className="m-0 text-sm text-fg-secondary">{who.arrives}</p> : null}
+                  <Button type="submit" className="w-full">Review</Button>
+                </Card>
               </form>
             ) : view === 'review' && who ? (
-              <section aria-labelledby="send-review" className="flex flex-col items-start gap-4">
+              <section aria-labelledby="send-review" className="flex max-w-prose flex-col items-start gap-4">
                 <h2 id="send-review" ref={heading} tabIndex={-1} className={h2}>Check and send</h2>
                 <p className="m-0">Nothing has moved yet. Once you send, it can’t be stopped.</p>
                 <DescriptionList layout="split" className="w-full max-w-md">
@@ -177,6 +203,7 @@ export function SendMoney({ account = { currency: 'USD', balance: 1240.5 }, reci
               </section>
             ) : done ? (
               <section aria-labelledby="send-done" className="flex flex-col items-start gap-3">
+                <IconTile icon="check_circle" tone="success" size="lg" />
                 <h2 id="send-done" ref={heading} tabIndex={-1} className="m-0 text-2xl font-semibold outline-none">Sent to {done.who.name}</h2>
                 <p className="m-0">{money(done.receives, done.who.currency)} arrives {done.who.arrives.toLowerCase()}. We’ve emailed you a receipt.</p>
                 <div className="flex flex-wrap gap-3">
@@ -187,7 +214,6 @@ export function SendMoney({ account = { currency: 'USD', balance: 1240.5 }, reci
             ) : null}
           </div>
         </Stack>
-      </Container>
-    </div>
+    </Workspace>
   );
 }

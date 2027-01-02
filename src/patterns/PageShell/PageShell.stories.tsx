@@ -11,7 +11,14 @@ import { AppShell } from '../../components/AppShell/AppShell';
 import { Card } from '../../components/Card/Card';
 import { Stack } from '../../components/Stack/Stack';
 import { Text } from '../../components/Text/Text';
-import { useName } from '../../../.storybook/content';
+import { Badge } from '../../components/Badge/Badge';
+import { AvatarGroup } from '../../components/AvatarGroup/AvatarGroup';
+import { Grid } from '../../components/Grid/Grid';
+import { Link } from '../../components/Link/Link';
+import { Progress } from '../../components/Progress/Progress';
+import { Brand } from '../../blocks/AppHeader/AppHeader';
+import { useName, useNameMap } from '../../../.storybook/content';
+import { ANA, BUDI, CHEN, DEWI } from './pageShellPictures';
 
 /* Patterns are whole screens built from the components, for apps to copy (FEC1). Unlike a component's stories they
    are pages, so tools/test/storybook.mjs also runs the page rules on them: one main landmark, everything inside a
@@ -34,13 +41,22 @@ const commands: Command[] = [
   { id: 'billing', label: 'Billing migration', group: 'Projects', href: '#projects/billing-migration' },
 ];
 
-const rows = ['Website redesign', 'Mobile app', 'Billing migration', 'Design tokens v2', 'Onboarding emails', 'Status page', 'Help center', 'Pricing page', 'Search', 'Invoices', 'Team settings', 'Audit log'];
+const PROJECTS = [
+  { name: 'Website redesign', about: 'New home page, help center and pricing.', done: 70, state: 'On track', tone: 'success', due: 'Due 14 March', team: ['Ana Lima', 'Chen Wei', 'Dewi Lestari'] },
+  { name: 'Mobile app', about: 'Sign in with a passkey, and work offline.', done: 45, state: 'At risk', tone: 'warning', due: 'Due 2 April', team: ['Budi Santoso', 'Chen Wei'] },
+  { name: 'Billing migration', about: 'Every customer on the new invoices.', done: 80, state: 'On track', tone: 'success', due: 'Due 21 March', team: ['Dewi Lestari', 'Ana Lima'] },
+  { name: 'Design tokens v2', about: 'One set of names across web, iOS and Android.', done: 25, state: 'On track', tone: 'success', due: 'Due 30 May', team: ['Ana Lima', 'Budi Santoso'] },
+  { name: 'Onboarding emails', about: 'Five short emails in the first two weeks.', done: 10, state: 'Just started', tone: 'neutral', due: 'Due 18 April', team: ['Dewi Lestari'] },
+  { name: 'Status page', about: 'What’s up, what’s down, and since when.', done: 95, state: 'In review', tone: 'info', due: 'Due 8 March', team: ['Chen Wei', 'Budi Santoso'] },
+] as const;
+const PEOPLE = ['Ana Lima', 'Budi Santoso', 'Chen Wei', 'Dewi Lestari'];
+const PHOTOS: Record<string, string> = { 'Ana Lima': ANA, 'Budi Santoso': BUDI, 'Chen Wei': CHEN, 'Dewi Lestari': DEWI };
 
 /* The page shell: a skip link first, a sticky Navbar (the banner), a Sidebar beside main, and a footer. The Navbar
    and the Sidebar are both navigation landmarks, so the Sidebar gets its own name ("Workspace"), told apart from the
    Navbar's "Main navigation". main takes the SkipLink's focus, and the Navbar's scroll-padding keeps
    it below the bar. The signed-in person follows Storybook's Content menu (.storybook/content.ts). */
-const Me = () => <Avatar name={useName('Ada Lovelace')} size="sm" />;
+const Me = () => <Avatar name={useName('Ana Lima')} src={ANA} size="sm" />;
 /* Whether the window is at least this wide now, following it as it resizes. */
 function useWide(query: string) {
   const subscribe = React.useCallback((done: () => void) => { const m = window.matchMedia(query); m.addEventListener('change', done); return () => m.removeEventListener('change', done); }, [query]);
@@ -51,6 +67,7 @@ function Shell({ collapsed = false, adaptive = false }: { collapsed?: boolean; a
   // Adaptive: the full Sidebar from 1024px, its icon rail from 768px, and a BottomNav below that.
   const wide = useWide('(min-width: 1024px)');
   const rail = adaptive ? !wide : collapsed;
+  const names = useNameMap(PEOPLE);
   // Search: ⌘K or Ctrl+K anywhere, or the Search button, opens a CommandPalette of the workspace's pages and projects.
   const [searching, setSearching] = React.useState(false);
   // AppShell lays it out: the skip link, the sticky Navbar, the Sidebar beside main and the footer (sticking below the
@@ -59,7 +76,7 @@ function Shell({ collapsed = false, adaptive = false }: { collapsed?: boolean; a
     <AppShell
       sidebarFrom={adaptive ? 'md' : 'sm'}
       header={<Navbar sticky
-        brand={<a href="#home" className="text-base font-semibold text-fg no-underline">Acme</a>}
+        brand={<a href="#home" className="text-base font-semibold text-fg no-underline"><Brand /></a>}
         actions={<><Button variant="ghost" size="sm" startIcon="search" aria-keyshortcuts="Control+K Meta+K" onClick={() => setSearching(true)}>Search</Button>
           <Button variant="ghost" size="sm">Docs</Button><Me /></>}>
         <NavbarLink href="#dashboard" current>Dashboard</NavbarLink>
@@ -88,15 +105,30 @@ function Shell({ collapsed = false, adaptive = false }: { collapsed?: boolean; a
         </BottomNav>
       ) : null}>
       <Stack gap={6}>
-        <Stack gap={2}>
-          <Heading level={1}>Projects</Heading>
-          <Text tone="muted" size="sm">Twelve active projects in the Acme workspace.</Text>
-        </Stack>
-        <Stack as="section" gap={3} aria-labelledby="recent">
-          <Heading level={2} size="lg" id="recent">Recent</Heading>
-          <Stack as="ul" gap={3}>
-            {rows.map((r) => <Card as="li" key={r} padding="sm">{r}</Card>)}
+        <div className="flex flex-wrap items-end justify-between gap-4">
+          <Stack gap={1}>
+            <Heading level={1}>Projects</Heading>
+            <Text tone="muted">Six active projects in the Acme workspace.</Text>
           </Stack>
+          <Button startIcon="add">New project</Button>
+        </div>
+        <Stack as="section" gap={3} aria-labelledby="recent">
+          <Heading level={2} size="lg" id="recent">Changed this week</Heading>
+          <Grid as="ul" columns={{ base: 1, md: 2, lg: 3 }} gap={4}>
+            {PROJECTS.map((p) => (
+              <Card as="li" key={p.name} className="flex flex-col gap-4">
+                <div className="flex flex-col gap-1">
+                    <Heading level={3} size="base"><Link tone="neutral" underline="hover" href={`#projects/${p.name.toLowerCase().replaceAll(' ', '-')}`}>{p.name}</Link></Heading>
+                    <Text tone="muted" size="sm">{p.about}</Text>
+                </div>
+                <Progress size="sm" value={p.done} showValue label="Done so far" />
+                <div className="mt-auto flex flex-wrap items-center justify-between gap-2">
+                  <span className="flex flex-wrap items-center gap-2"><Badge tone={p.tone}>{p.state}</Badge><Text as="span" tone="muted" size="sm">{p.due}</Text></span>
+                  <AvatarGroup size="sm" aria-label="Team">{p.team.map((n) => <Avatar key={n} name={names(n)} src={PHOTOS[n]} />)}</AvatarGroup>
+                </div>
+              </Card>
+            ))}
+          </Grid>
         </Stack>
       </Stack>
       <CommandPalette open={searching} onOpenChange={setSearching} commands={commands} placeholder="Search pages and projects" />

@@ -23,6 +23,8 @@ Who is on a team and what each person may do: change a role in place, invite peo
 ## What each part is for
 
 - **Each role picker is named with the member**, "Role for Budi Santoso", so a screen reader moving through the list doesn't hear "Role" four times (2.4.6). A changed role is said: "Budi Santoso is now a Viewer" (4.1.3).
+- **What each role can do is said above the list**, so nobody has to change a role to find out.
+- **Remove is an icon button named with the person**, "Remove Budi Santoso", with the name in its tooltip: the same word on every row would be louder than the people (1.1.1, 2.4.6).
 - **The owner can't be removed or demoted here**, and the row says so in words, "Owner, can’t be removed", rather than only leaving the buttons out. Handing over ownership is a separate, deliberate flow.
 - **Removing someone happens at once, with Undo** in a toast. It's done for good only when the toast goes, so nothing needs "Are you sure?" first (3.3.4). Focus moves to the next person's Remove, or the list's heading when none are left, never to the top of the page (2.4.3). Revoking an invite works the same way.
 - **Invite people** opens a dialog that takes several addresses at once, separated by commas or new lines, and one role for them all. The role's hint says what it allows.

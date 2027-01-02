@@ -128,6 +128,19 @@
 - checkbox "Disabled and checked" [checked] [disabled]
 - text: Disabled and checked
 
+# Tiles
+- group "Remind me on":
+  - checkbox "Mon" [checked]
+  - text: Mon
+  - checkbox "Tue"
+  - text: Tue
+  - checkbox "Wed" [checked]
+  - text: Wed
+  - checkbox "Thu"
+  - text: Thu
+  - checkbox "Fri"
+  - text: Fri
+
 # WithDescription
 - checkbox "Email me about updates"
 - text: Email me about updates About once a month. Unsubscribe any time.

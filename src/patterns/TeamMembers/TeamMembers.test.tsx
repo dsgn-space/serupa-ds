@@ -107,6 +107,7 @@ describe('Patterns/Team members', () => {
     await screen.getByRole('button', { name: 'Resend the invite to eko@example.com' }).click();
     expect(onResend).toHaveBeenCalledWith('eko@example.com');
     await expect.poll(() => !!toastOf('Sent the invite to eko@example.com again')).toBe(true);
+    await page.elementLocator(toastOf('Sent the invite to eko@example.com again')).getByRole('button', { name: 'Dismiss' }).click();
     await screen.getByRole('button', { name: 'Revoke the invite to eko@example.com' }).click();
     await expect.poll(() => latin(active().textContent)).toBe('Invites (0)');
     await expect.element(screen.getByText('No invites waiting.')).toBeVisible();

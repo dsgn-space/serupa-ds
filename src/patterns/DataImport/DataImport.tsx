@@ -1,9 +1,7 @@
 'use client';
 import * as React from 'react';
-import { SkipLink } from '../../components/SkipLink/SkipLink';
 import { Heading } from '../../components/Heading/Heading';
 import { Button } from '../../components/Button/Button';
-import { Card } from '../../components/Card/Card';
 import { Link } from '../../components/Link/Link';
 import { Field } from '../../components/Field/Field';
 import { Select } from '../../components/Select/Select';
@@ -19,8 +17,8 @@ import { formatNumber } from '../../components/FormattedNumber/formatNumber';
 import { useLocale } from '../../internal/provider';
 import { PageHeader } from '../../blocks/PageHeader/PageHeader';
 import { OfflineBanner } from '../../components/OfflineBanner/OfflineBanner';
-import { Container } from '../../components/Container/Container';
 import { Stack } from '../../components/Stack/Stack';
+import { Workspace, type WorkspaceGroup } from '../../blocks/Workspace/Workspace';
 
 /* Data import: a CSV file of customers, its columns matched to the app's fields, every row checked and shown before
    anything is saved, then what happened in words. For an app to copy. What it carries (WCAG 2.2):
@@ -141,6 +139,15 @@ const DEMO_EXISTING = ['ani@example.com', 'budi@example.com'];
 const STEPS = [{ title: 'Choose a file' }, { title: 'Match columns' }, { title: 'Check rows' }, { title: 'Done' }];
 const ORDER: DataImportStep[] = ['upload', 'match', 'check', 'done'];
 
+// The places in this app. Yours go here.
+const PLACES: WorkspaceGroup[] = [{ links: [
+  { label: 'Dashboard', href: '#dashboard', icon: 'dashboard' },
+  { label: 'Customers', href: '#customers', icon: 'group' },
+  { label: 'Deals', href: '#deals', icon: 'handshake' },
+  { label: 'Invoices', href: '#invoices', icon: 'receipt_long' },
+  { label: 'Settings', href: '#settings', icon: 'settings' },
+] }];
+
 /** The import page: a skip link, then main with the Stepper and the step's form. */
 export function DataImport({ start = 'upload', file: given, existing = DEMO_EXISTING, onImport, online }: DataImportProps) {
   const locale = useLocale();
@@ -208,17 +215,12 @@ export function DataImport({ start = 'upload', file: given, existing = DEMO_EXIS
   const h2 = (text: string) => <Heading level={2} size="lg" ref={heading} tabIndex={-1} className="outline-none">{text}</Heading>;
 
   return (
-    <div className="min-h-screen bg-bg text-fg">
-      <SkipLink />
-      <header className="border-b border-separator bg-bg-raised px-4 py-3">
-        <p className="m-0 text-base font-semibold">Acme</p>
-      </header>
-      <Container as="main" size="lg" className="py-8 outline-none" id="main">
+    <Workspace current="Customers" nav={PLACES}>
         <Stack gap={6}>
           <OfflineBanner online={online} placement="inline">Your file and columns stay here. Importing needs a connection.</OfflineBanner>
           <PageHeader title="Import customers" />
           <Stepper current={ORDER.indexOf(step) + (step === 'done' ? 1 : 0)} steps={STEPS} size="sm" />
-          <Card className="flex flex-col gap-4" style={{ viewTransitionName: 'data-import-step', viewTransitionClass: 'step' }}>
+          <div className="flex flex-col gap-4" style={{ viewTransitionName: 'data-import-step', viewTransitionClass: 'step' }}>
             {step === 'upload' ? (
               <>
                 {h2('Choose a file')}
@@ -310,9 +312,8 @@ export function DataImport({ start = 'upload', file: given, existing = DEMO_EXIS
                 </div>
               </>
             )}
-          </Card>
+          </div>
         </Stack>
-      </Container>
-    </div>
+    </Workspace>
   );
 }

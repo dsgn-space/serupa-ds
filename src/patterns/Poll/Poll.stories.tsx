@@ -1,7 +1,7 @@
 import type { Meta, StoryObj } from '@storybook/react-vite';
 import { Poll, recount } from './Poll';
 
-/* Poll: one question, a vote, then the results so far with yours marked. Poll.mdx says why each part is there and
+/* Poll: one question, a vote, then the results so far with your answer named. Poll.mdx says why each part is there and
    what stays the app's job. */
 const meta = {
   title: 'Patterns/Poll',
@@ -14,7 +14,7 @@ type Story = StoryObj<typeof meta>;
 /** Not voted yet. */
 export const Default: Story = {};
 
-/** Voted: the results so far, yours marked. */
+/** Voted: the results so far, with your answer named. */
 export const Voted: Story = { args: { defaultVote: 'boat' } };
 
 /** Closed: the results only. */

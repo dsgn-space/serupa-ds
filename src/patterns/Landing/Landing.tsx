@@ -5,9 +5,15 @@ import { Navbar, NavbarLink } from '../../components/Navbar/Navbar';
 import { Heading } from '../../components/Heading/Heading';
 import { Button } from '../../components/Button/Button';
 import { Link } from '../../components/Link/Link';
-import { IconTile } from '../../components/IconTile/IconTile';
 import { PageSection } from '../../components/PageSection/PageSection';
 import { Grid } from '../../components/Grid/Grid';
+import { AvatarGroup } from '../../components/AvatarGroup/AvatarGroup';
+import { Badge } from '../../components/Badge/Badge';
+import { Card } from '../../components/Card/Card';
+import { Icon } from '../../components/Icon/Icon';
+import { Progress } from '../../components/Progress/Progress';
+import { ANA, BUDI, CHEN, DEWI, HILLS, KOFI } from './landingPictures';
+import { Brand } from '../../blocks/AppHeader/AppHeader';
 import { Stack } from '../../components/Stack/Stack';
 import { Logo, type LogoProps } from '../../components/Logo/Logo';
 import { Quote } from '../../components/Quote/Quote';
@@ -35,24 +41,19 @@ export interface LandingFeature {
   title: string;
   /** What that means for the person, in a sentence. */
   description: string;
-  icon: React.ComponentProps<typeof IconTile>['icon'];
+  icon: React.ComponentProps<typeof Icon>['icon'];
 }
 
-// The made-up brand's logo, drawn for light and dark backgrounds: swap in your own files.
-const drawn = (w: number, body: string) => 'data:image/svg+xml,' + encodeURIComponent(`<svg xmlns="http://www.w3.org/2000/svg" width="${w}" height="32" viewBox="0 0 ${w} 32">${body}</svg>`);
-const mark = (bg: string, fg: string) => `<rect width="32" height="32" rx="8" fill="${bg}"/><path d="M9 23 16 8l7 15h-4l-3-7-3 7z" fill="${fg}"/>`;
-const word = (fill: string) => `<text x="42" y="23" font-family="Arial, Helvetica, sans-serif" font-size="20" font-weight="700" fill="${fill}">Acme</text>`;
-const acmeLogo = { src: drawn(104, mark('#1d4ed8', '#fff') + word('#0f172a')), darkSrc: drawn(104, mark('#60a5fa', '#0f172a') + word('#f8fafc')),
-  markSrc: drawn(32, mark('#1d4ed8', '#fff')), markDarkSrc: drawn(32, mark('#60a5fa', '#0f172a')) };
-
-export interface LandingQuote { id: string; text: string; author: string; source: string }
+export interface LandingQuote { id: string; text: string; author: string; source: string;
+  /** Their photo; without one, their initials. */
+  src?: string | undefined }
 
 export interface LandingProps {
   /** The product's name, in the header and the footer. Default: "Acme". */
   product?: string | undefined;
-  /** The product's logo in the header (a Logo's sources), its small mark on a phone. null shows the name as text.
-      Default: Acme's. */
-  logo?: Pick<LogoProps, 'src' | 'darkSrc' | 'markSrc' | 'markDarkSrc'> | null | undefined;
+  /** The product's logo in the header (a Logo's sources), its small mark on a phone. Without one, the mark and name
+      AppHeader shows. */
+  logo?: Pick<LogoProps, 'src' | 'darkSrc' | 'markSrc' | 'markDarkSrc'> | undefined;
   /** The h1: what the product does for the person, in their words. */
   headline?: string | undefined;
   /** The line under it: who it's for and what changes. */
@@ -69,6 +70,8 @@ export interface LandingProps {
   /** What customers say, two or three: their words, name and role. An empty list leaves the section out. */
   quotes?: readonly LandingQuote[] | undefined;
   footer?: readonly FooterLinkGroup[] | undefined;
+  /** The product, shown under the hero. null leaves it out. Default: a demo board built from the components. */
+  preview?: React.ReactNode;
   /** The call to action was pressed (in the hero, the header or the last section). */
   onStart?: (() => void) | undefined;
   /** A plan's button was pressed. */
@@ -87,8 +90,8 @@ const demoPlans: PricingPlan[] = [
   { id: 'business', name: 'Business', description: 'For a company with rules to follow.', monthly: 30, yearly: 300, features: ['Everything in Team', 'Sign-in with your company account', 'An audit log'] },
 ];
 const demoQuotes: LandingQuote[] = [
-  { id: 'q1', text: 'We stopped asking “where is this at?” in meetings. The board answers it.', author: 'Dewi Lestari', source: 'Head of Product, Kopi Co' },
-  { id: 'q2', text: 'Set up on a Monday, the whole team was in it by Wednesday. Nobody needed training.', author: 'Chen Wei', source: 'Engineering Manager, Orbit Labs' },
+  { id: 'q1', text: 'We stopped asking “where is this at?” in meetings. The board answers it.', author: 'Dewi Lestari', src: DEWI, source: 'Head of Product, Kopi Co' },
+  { id: 'q2', text: 'Set up on a Monday, the whole team was in it by Wednesday. Nobody needed training.', author: 'Chen Wei', src: CHEN, source: 'Engineering Manager, Orbit Labs' },
 ];
 
 const demoQuestions: FaqGroup[] = [
@@ -103,16 +106,63 @@ const demoFooter: FooterLinkGroup[] = [
   { title: 'Company', links: [{ label: 'About', href: '#about' }, { label: 'Blog', href: '#blog' }, { label: 'Contact', href: '#contact' }] },
 ];
 
+const PLACES = ['dashboard', 'inbox', 'folder', 'view_kanban', 'calendar_month', 'settings'] as const;
+const NUMBERS = [{ label: 'Done this week', value: '24', note: '6 more than last week' }, { label: 'In progress', value: '9', note: '2 due today' }, { label: 'On time', value: '96%', note: 'Best month so far' }];
+const COLUMNS = [
+  { title: 'To do', tasks: [{ title: 'Write the release notes', tag: 'Content', tone: 'neutral', who: 'Dewi Lestari', src: DEWI }, { title: 'Test on a slow phone', tag: 'Quality', tone: 'info', who: 'Kofi Mensah', src: KOFI }] },
+  { title: 'In progress', tasks: [{ title: 'New sign-up in three steps', tag: 'Design', tone: 'primary', who: 'Ana Lima', src: ANA, done: 70 }, { title: 'Faster search', tag: 'Build', tone: 'warning', who: 'Chen Wei', src: CHEN, done: 40 }] },
+  { title: 'Done', tasks: [{ title: 'Move files to the new storage', tag: 'Build', tone: 'success', who: 'Budi Santoso', src: BUDI }, { title: 'Five customer calls', tag: 'Research', tone: 'success', who: 'Ana Lima', src: ANA }] },
+] as const;
+const PREVIEW = 'A project board in the product: tasks to do, in progress and done, each with its owner';
+
+/** The product itself under the hero, built from the components rather than a screenshot, so it follows the theme. It's
+    one picture to a screen reader, and nothing in it takes focus. */
+function ProductPreview() {
+  return (
+    <div role="img" aria-label={PREVIEW} className="w-full overflow-hidden rounded-lg border border-separator bg-bg-sunken text-start shadow-lg">
+      <div inert className="flex">
+        <div className="hidden flex-col items-center gap-3 border-e border-separator bg-bg-raised p-3 sm:flex">
+          <span className="mb-2 text-base font-semibold"><Brand product="" /></span>
+          {PLACES.map((p, i) => <span key={p} className={i === 3 ? 'flex rounded-md bg-accent-subtle p-2 text-fg' : 'flex p-2 text-fg-secondary'}><Icon name={p} /></span>)}
+        </div>
+        <div className="flex min-w-0 flex-1 flex-col gap-4 p-4 sm:p-6">
+          <div className="flex items-center justify-between gap-3">
+            <span className="text-lg font-semibold">Website redesign</span>
+            <AvatarGroup size="sm" max={4}>{[['Ana Lima', ANA], ['Budi Santoso', BUDI], ['Chen Wei', CHEN], ['Dewi Lestari', DEWI]].map(([who, src]) => <Avatar key={who} name={who} src={src} />)}</AvatarGroup>
+          </div>
+          <div className="hidden gap-4 sm:grid sm:grid-cols-3">
+            {NUMBERS.map((x) => <div key={x.label} className="flex flex-col rounded-lg border border-separator bg-bg-raised p-4"><span className="text-sm text-fg-secondary">{x.label}</span><span className="text-2xl font-semibold tabular-nums">{x.value}</span><span className="text-sm text-fg-secondary">{x.note}</span></div>)}
+          </div>
+          <div className="grid gap-4 sm:grid-cols-3">
+            {COLUMNS.map((c, i) => (
+              <div key={c.title} className={i === 1 ? 'flex flex-col gap-3' : 'hidden flex-col gap-3 sm:flex'}>
+                <span className="text-sm font-semibold">{c.title}</span>
+                {c.tasks.map((t) => (
+                  <div key={t.title} className="flex flex-col gap-3 rounded-lg border border-separator bg-bg-raised p-3 text-sm">
+                    <span className="font-medium">{t.title}</span>
+                    {'done' in t ? <Progress size="sm" value={t.done} /> : null}
+                    <span className="flex items-center justify-between gap-2"><Badge tone={t.tone}>{t.tag}</Badge><Avatar size="xs" name={t.who} src={t.src} /></span>
+                  </div>
+                ))}
+              </div>
+            ))}
+          </div>
+        </div>
+      </div>
+    </div>
+  );
+}
+
 /** A product's landing page: header, hero, features, pricing, what customers say, questions, a last call to action and the footer. */
-export function Landing({ product = 'Acme', logo = acmeLogo, headline = 'Plan the work, and see it get done', lead = 'One place for your team’s projects, from the first idea to the release. No setup, no training.',
+export function Landing({ product = 'Acme', logo, headline = 'Plan the work, and see it get done', lead = 'One place for your team’s projects, from the first idea to the release. No setup, no training.',
   action = 'Start free trial', actionNote = '14 days free. No card needed.', features = demoFeatures, plans = demoPlans, currency = 'USD',
-  questions = demoQuestions, quotes = demoQuotes, footer = demoFooter, onStart, onChoose }: LandingProps) {
+  questions = demoQuestions, quotes = demoQuotes, footer = demoFooter, preview = <ProductPreview />, onStart, onChoose }: LandingProps) {
   const start = <Button onClick={onStart}>{action}</Button>;
   return (
     <div className="min-h-screen bg-bg text-fg">
       <SkipLink />
-      <Navbar brand={<a href="#top" aria-label={logo ? product : undefined} className="text-base font-semibold text-fg no-underline">
-        {logo ? <Logo {...logo} alt="" variant="auto" /> : product}
+      <Navbar size="lg" brand={<a href="#top" aria-label={logo ? product : undefined} className="flex min-w-0 text-base font-semibold text-fg no-underline">
+        {logo ? <Logo {...logo} alt="" variant="auto" /> : <Brand product={product} />}
       </a>} actions={<>
         {/* Side by side on a phone the two push Start past the bar's edge: there, Sign in goes in the menu. */}
         <Button variant="ghost" href="#sign-in" className="hidden sm:inline-flex">Sign in</Button>
@@ -124,8 +174,8 @@ export function Landing({ product = 'Acme', logo = acmeLogo, headline = 'Plan th
         <NavbarLink href="#sign-in" className="sm:hidden">Sign in</NavbarLink>
       </Navbar>
       <main id="main" className="outline-none">
-        <PageSection spacing="lg" size="md" align="center" gap={6} aria-labelledby="landing-title">
-          <Heading level={1} size="4xl" id="landing-title" className="text-balance">{headline}</Heading>
+        <PageSection spacing="lg" size="lg" align="center" gap={6} aria-labelledby="landing-title">
+          <Heading level={1} size="4xl" id="landing-title" className="max-w-3xl text-balance">{headline}</Heading>
           <p className="m-0 max-w-2xl text-lg text-fg-secondary">{lead}</p>
           <Stack gap={2} align="center">
             <Stack direction="row" wrap gap={3} justify="center">
@@ -134,19 +184,18 @@ export function Landing({ product = 'Acme', logo = acmeLogo, headline = 'Plan th
             </Stack>
             <p className="m-0 text-sm text-fg-secondary">{actionNote}</p>
           </Stack>
+          {preview}
         </PageSection>
 
         <PageSection id="features" tone="muted" divider size="lg" aria-labelledby="landing-features" className="scroll-mt-16">
           <Heading level={2} size="2xl" id="landing-features">What it does</Heading>
-          <Grid as="ul" columns={{ base: 1, sm: 2 }} gap={8}>
+          <Grid as="ul" columns={{ base: 1, sm: 2 }} gap={6}>
             {features.map((f) => (
-              <li key={f.id}>
-                <Stack direction="row" gap={4} align="start">
-                  <IconTile icon={f.icon} tone="primary" />
-                  <Stack gap={1}>
-                    <Heading level={3} size="lg">{f.title}</Heading>
-                    <p className="m-0 text-fg-secondary">{f.description}</p>
-                  </Stack>
+              <li key={f.id} className="flex flex-col gap-3">
+                <Icon icon={f.icon} className="text-fg-secondary" />
+                <Stack gap={1}>
+                  <Heading level={3} size="lg">{f.title}</Heading>
+                  <p className="m-0 text-fg-secondary">{f.description}</p>
                 </Stack>
               </li>
             ))}
@@ -164,8 +213,8 @@ export function Landing({ product = 'Acme', logo = acmeLogo, headline = 'Plan th
         {quotes.length ? (
           <PageSection tone="muted" divider size="lg" aria-labelledby="landing-quotes">
             <Heading level={2} size="2xl" id="landing-quotes">What teams say</Heading>
-            <Grid columns={{ base: 1, md: 2 }} gap={8}>
-              {quotes.map((q) => <Quote key={q.id} author={q.author} source={q.source} avatar={<Avatar name={q.author} alt="" />}>{q.text}</Quote>)}
+            <Grid columns={{ base: 1, md: 2 }} gap={6}>
+              {quotes.map((q) => <Card key={q.id} padding="lg"><Quote author={q.author} source={q.source} avatar={<Avatar name={q.author} src={q.src} alt="" />}>{q.text}</Quote></Card>)}
             </Grid>
           </PageSection>
         ) : null}
@@ -175,10 +224,16 @@ export function Landing({ product = 'Acme', logo = acmeLogo, headline = 'Plan th
             contact={<p className="m-0">Something else? <Link href="#contact">Write to us</Link> and a person answers within a day.</p>} />
         </PageSection>
 
-        <PageSection tone="muted" divider size="md" align="center" gap={4} aria-labelledby="landing-last">
-          <Heading level={2} size="2xl" id="landing-last">Try it with your team</Heading>
-          {start}
-          <p className="m-0 text-sm text-fg-secondary">{actionNote}</p>
+        <PageSection tone="muted" divider size="lg" aria-labelledby="landing-last">
+          <Card padding="none" className="grid overflow-hidden md:grid-cols-2">
+            <div className="flex flex-col items-start justify-center gap-4 p-6 sm:p-10">
+              <Heading level={2} size="2xl" id="landing-last">Try it with your team</Heading>
+              <p className="m-0 text-fg-secondary">Bring one project and two people. You’ll know by Friday.</p>
+              {start}
+              <p className="m-0 text-sm text-fg-secondary">{actionNote}</p>
+            </div>
+            <img src={HILLS} alt="" className="order-first block h-40 w-full object-cover md:order-none md:h-full" />
+          </Card>
         </PageSection>
       </main>
       <Footer groups={footer} legal={<p className="m-0">© 2026 {product}, Inc. <Link href="#terms">Terms</Link> · <Link href="#privacy">Privacy</Link></p>} />

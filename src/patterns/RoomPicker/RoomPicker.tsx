@@ -94,7 +94,7 @@ export function RoomPicker({ rooms = demoRooms, today = '2026-03-11', defaultDat
             <div className="sm:col-span-2"><Field label="When are you coming?"><DateRangePicker min={today} startLabel="Arrive" endLabel="Leave" value={picked} onValueChange={(_, { iso }) => setPicked(iso)} /></Field></div>
             <Field label="How many guests?"><NumberInput min={1} max={Math.max(...rooms.map((r) => r.sleeps), 1)} value={guestCount} onValueChange={setGuests} /></Field>
           </div>
-          {loadFailed ? <Card><EmptyLoadFailed title="Couldn’t load the rooms" onRetry={onRetry} headingLevel={2} /></Card> : loading ? <Card><Skeleton shape="text" lines={8} label="Loading the rooms" /></Card> : (
+          {loadFailed ? <EmptyLoadFailed title="Couldn’t load the rooms" onRetry={onRetry} headingLevel={2} /> : loading ? <Card><Skeleton shape="text" lines={8} label="Loading the rooms" /></Card> : (
             <ul role="list" className="m-0 flex list-none flex-col gap-4 p-0">
               {[...rooms].sort((a, b) => Number(b.sleeps >= guests) - Number(a.sleeps >= guests)).map((r) => {
                 const small = r.sleeps < guests, missing = dates ? fullNights(r, dates) : [], [photo] = r.photos;

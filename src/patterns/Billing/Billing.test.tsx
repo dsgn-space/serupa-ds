@@ -27,7 +27,7 @@ describe('Patterns/Billing', () => {
     expect(main().textContent).toContain('Renews on 1 December 2026 for US$24.00.');
     await expect.element(screen.getByRole('meter', { name: 'Seats' })).toHaveAttribute('aria-valuetext', '4 of 10 seats');
     await expect.element(screen.getByRole('meter', { name: 'Storage' })).toHaveAttribute('aria-valuetext', '8.6 GB of 10 GB, almost full');
-    expect(main().textContent).toContain('Visa ending 4242, expires April 2028');
+    expect(main().textContent).toContain('Visa ending 4242Expires April 2028');
     await expect.element(screen.getByRole('table', { name: 'Invoices' })).toBeVisible();
     expect(screen.getByRole('link', { name: /^Download the invoice of/ }).elements().map((e) => e.getAttribute('aria-label')))
       .toEqual(['Download the invoice of 1 November 2026', 'Download the invoice of 1 October 2026', 'Download the invoice of 1 September 2026']);
@@ -132,7 +132,7 @@ describe('Patterns/Billing', () => {
   test('loading: busy, the parts\' headings, one placeholder named "Loading billing"; a failed load says so with Try again', async () => {
     const onRetry = vi.fn();
     const screen = await render(<Billing loading />);
-    expect(main().getAttribute('aria-busy')).toBe('true');
+    expect(main().firstElementChild!.getAttribute('aria-busy')).toBe('true');
     expect(screen.getByRole('heading', { level: 2 }).elements().map((h) => h.textContent)).toEqual(['Plan', 'Usage', 'Invoices']);
     await expect.poll(() => page.getByRole('progressbar').elements().map((e) => e.getAttribute('aria-label'))).toEqual(['Loading billing']);
     await screen.rerender(<Billing loading loadFailed onRetry={onRetry} />);
@@ -148,14 +148,15 @@ describe('Patterns/Billing', () => {
     const card = document.querySelector('#billing-card')!.nextElementSibling!;
     const text = [...card.querySelectorAll('p')].find((p) => p.textContent?.startsWith('Visa'))!;
     expect(sideBySide(text, card.querySelector('a')!)).toBe(true);
-    expect(Math.abs(text.getBoundingClientRect().left - card.getBoundingClientRect().left)).toBeLessThan(40);
+    const mark = card.querySelector('svg')!.parentElement!;   // the card brand's mark, at the start, then its words
+    expect([sideBySide(mark, text), mark.getBoundingClientRect().left - card.getBoundingClientRect().left < 40, text.getBoundingClientRect().left - mark.getBoundingClientRect().right < 40]).toEqual([true, true, true]);
     const plan = document.querySelector('#billing-plan')!.nextElementSibling!;
     expect(sideBySide(plan.querySelector('p')!, [...plan.querySelectorAll('a, button')].find((b) => b.textContent === 'Change plan')!)).toBe(true);
   });
 });
 
 // How many lines an element's text takes on screen.
-const linesOf = (el: Element) => { const r = document.createRange(); r.selectNodeContents(el); return new Set([...r.getClientRects()].filter((x) => x.width > 0).map((x) => Math.round(x.top))).size; };
+const linesOf = (el: Element) => { const walk = document.createTreeWalker(el, NodeFilter.SHOW_TEXT), r = document.createRange(), tops = new Set<number>(); while (walk.nextNode()) { r.selectNodeContents(walk.currentNode); for (const x of r.getClientRects()) if (x.width > 0) tops.add(Math.round(x.top)); } return tops.size; };
 
 describe('Billing on a phone', () => {
   test('on a phone, each invoice’s date and its Download link stay whole, and Download stays in view while the table scrolls', async () => {

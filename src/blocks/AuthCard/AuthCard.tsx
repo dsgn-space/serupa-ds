@@ -111,6 +111,10 @@ export interface AuthCardProps {
   defaultEmail?: string | undefined;
   /** For docs and tests only, to show a failed try. Never prefill a real password. */
   defaultPassword?: string | undefined;
+  /** Other ways in, under the password form: a passkey, the company's sign-in. */
+  more?: React.ReactNode;
+  /** No edge and no padding of its own, for a page that holds nothing else, such as AuthLayout. Default: false. */
+  bare?: boolean | undefined;
   labels?: Partial<AuthCardLabels> | undefined;
 }
 
@@ -124,10 +128,14 @@ function answer(out: boolean | PromiseLike<boolean>, then: (ok: boolean) => void
   out.then((ok) => { if (alive.current) { busy(false); then(ok); } }, () => { if (alive.current) { busy(false); failed(); } });
 }
 
+const CardFrame = (props: React.ComponentProps<'section'>) => <Card as="section" {...props} />;
+const BareFrame = (props: React.ComponentProps<'section'>) => <section {...props} />;
+
 /** The sign-in card: email and password, then a one-time code, then signed in. */
-export function AuthCard({ check, verify, onResend, onSignedIn, forgotHref, doneHref, idPrefix, headingLevel = 1, start = 'password', failed, defaultEmail = '', defaultPassword = '', labels }: AuthCardProps) {
+export function AuthCard({ check, verify, onResend, onSignedIn, forgotHref, doneHref, idPrefix, headingLevel = 1, start = 'password', failed, defaultEmail = '', defaultPassword = '', more, bare = false, labels }: AuthCardProps) {
   const l = { ...english, ...labels };
   const own = React.useId(), p = idPrefix ?? own;
+  const Frame = bare ? BareFrame : CardFrame;
   const ids = { title: `${p}-title`, email: `${p}-email`, password: `${p}-password`, code: `${p}-code` };
   const problems = (email: string, password: string): ErrorSummaryItem[] => {
     const out: ErrorSummaryItem[] = [];
@@ -216,10 +224,10 @@ export function AuthCard({ check, verify, onResend, onSignedIn, forgotHref, done
       go('done');
     }, (on) => { if (mine !== round.current) return; if (on) waited = true; setBusy(on); }, () => { if (mine === round.current) fail(); }, alive);
   };
-  const title = (text: string) => <Heading level={headingLevel} size="xl" id={ids.title} ref={heading} tabIndex={-1} className="outline-none">{text}</Heading>;
+  const title = (text: string) => <Heading level={headingLevel} size={bare ? '3xl' : 'xl'} id={ids.title} ref={heading} tabIndex={-1} className="outline-none">{text}</Heading>;
 
   return step === 'password' ? (
-    <Card as="section" aria-labelledby={ids.title} className="flex flex-col gap-6">
+    <Frame aria-labelledby={ids.title} className="flex flex-col gap-6">
       {title(l.title)}
       {errors.length ? <ErrorSummary key={tries} errors={errors} headingLevel={(headingLevel + 1) as 2 | 3 | 4} /> : null}
       <form noValidate onSubmit={signIn} className="flex flex-col gap-4" aria-labelledby={ids.title}>
@@ -233,9 +241,10 @@ export function AuthCard({ check, verify, onResend, onSignedIn, forgotHref, done
         <Button type="submit" loading={busy}>{l.signIn}</Button>
         {failure ? <p className="m-0 text-sm text-fg-danger">{l.failed}</p> : null}
       </form>
-    </Card>
+      {more}
+    </Frame>
   ) : step === 'code' ? (
-    <Card as="section" aria-labelledby={ids.title} className="flex flex-col gap-6">
+    <Frame aria-labelledby={ids.title} className="flex flex-col gap-6">
       {title(l.codeTitle)}
       <p className="m-0 text-sm text-fg-secondary">{l.codeSent}</p>
       <form noValidate onSubmit={confirm} className="flex flex-col gap-4" aria-labelledby={ids.title}>
@@ -254,12 +263,12 @@ export function AuthCard({ check, verify, onResend, onSignedIn, forgotHref, done
           <Button type="button" variant="ghost" onClick={() => { drop(); setCode(''); setCodeError(null); setSent(0); setFailure(false); setPassword(''); go('password'); }}>{l.back}</Button>
         </div>
       </form>
-    </Card>
+    </Frame>
   ) : (
-    <Card as="section" aria-labelledby={ids.title} className="flex flex-col gap-4">
+    <Frame aria-labelledby={ids.title} className="flex flex-col gap-4">
       {title(l.doneTitle)}
       <Alert tone="success">{l.doneMessage}</Alert>
       {doneHref ? <Link href={doneHref} className="self-start">{l.doneLink}</Link> : null}
-    </Card>
+    </Frame>
   );
 }

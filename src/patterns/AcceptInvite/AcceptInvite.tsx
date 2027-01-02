@@ -1,19 +1,19 @@
 'use client';
 import * as React from 'react';
-import { Logo } from '../../components/Logo/Logo';
 import { SkipLink } from '../../components/SkipLink/SkipLink';
 import { Button } from '../../components/Button/Button';
 import { Alert } from '../../components/Alert/Alert';
 import { Avatar } from '../../components/Avatar/Avatar';
 import { AvatarGroup } from '../../components/AvatarGroup/AvatarGroup';
-import { Card } from '../../components/Card/Card';
 import { DescriptionList, DescriptionItem } from '../../components/DescriptionList/DescriptionList';
 import { Link } from '../../components/Link/Link';
 import { formatNumber } from '../../components/FormattedNumber/formatNumber';
 import { FormattedDate } from '../../components/FormattedDate/FormattedDate';
 import { useLocale } from '../../internal/provider';
 import { OfflineBanner } from '../../components/OfflineBanner/OfflineBanner';
+import { AppHeader } from '../../blocks/AppHeader/AppHeader';
 import { Container } from '../../components/Container/Container';
+import { CHEN, DEWI, EKO, SARA } from './acceptInvitePictures';
 import { Stack } from '../../components/Stack/Stack';
 
 /* Accept invite: the page a workspace invite links to. Who invited you, to what, as what, and Join or Decline; or
@@ -27,11 +27,6 @@ import { Stack } from '../../components/Stack/Stack';
    - 2.4.3: after Join or Decline, the answer's heading takes focus and says what happened, with where to go.
    - An invite that has ended or been used says why in the h1, and who to ask, rather than a bare error.
    Joining and declining are the app's: onJoin and onDecline; reject onJoin when it can't. */
-
-// The made-up brand's logo, drawn for light and dark backgrounds: swap in your own files.
-const drawn = (w: number, body: string) => 'data:image/svg+xml,' + encodeURIComponent(`<svg xmlns="http://www.w3.org/2000/svg" width="${w}" height="32" viewBox="0 0 ${w} 32">${body}</svg>`);
-const mark = (bg: string, fg: string) => `<rect width="32" height="32" rx="8" fill="${bg}"/><path d="M9 23 16 8l7 15h-4l-3-7-3 7z" fill="${fg}"/>`;
-const word = (fill: string) => `<text x="42" y="23" font-family="Arial, Helvetica, sans-serif" font-size="20" font-weight="700" fill="${fill}">Acme</text>`;
 
 export interface WorkspaceInvite {
   from: string;
@@ -67,6 +62,8 @@ export interface AcceptInviteProps {
   online?: boolean | undefined;
 }
 
+// The members' pictures, by name; anyone else shows initials.
+const PHOTOS: Record<string, string> = { 'Dewi Lestari': DEWI, 'Chen Wei': CHEN, 'Eko Prasetyo': EKO, 'Sara Haddad': SARA };
 const demo: WorkspaceInvite = {
   from: 'Dewi Lestari', workspace: 'Acme Design', role: 'Editor', roleCan: 'Edit files and comment; only admins invite people or change billing.',
   email: 'ana@example.com', members: ['Dewi Lestari', 'Chen Wei', 'Eko Prasetyo', 'Sara Haddad', 'Lena Vogel', 'Tomás Ruiz', 'Kofi Mensah'],
@@ -110,17 +107,14 @@ export function AcceptInvite({ invite = demo, signedInAs = invite.email, now, on
   return (
     <div className="min-h-screen bg-bg text-fg">
       <SkipLink />
-      <header className="flex flex-wrap items-center justify-between gap-3 border-b border-separator bg-bg-raised px-4 py-3">
-        <Logo src={drawn(104, mark('#1d4ed8', '#fff') + word('#0f172a'))} darkSrc={drawn(104, mark('#60a5fa', '#0f172a') + word('#f8fafc'))} alt="Acme" />
-        <Link underline="hover" href="#help">Help</Link>
-      </header>
+      <AppHeader size="prose"><Link underline="hover" href="#help">Help</Link></AppHeader>
       <Container as="main" size="prose" className="py-8 outline-none" id="main">
         <Stack gap={0}>
           <OfflineBanner online={online} placement="inline" className="mb-6">You can read the invitation; joining needs a connection.</OfflineBanner>
-          <Card padding="lg" className="flex flex-col gap-4 wrap-anywhere">
+          <div className="flex flex-col gap-6 pt-4 wrap-anywhere">
             {done ? (
               <section aria-labelledby="invite-answer" className="flex flex-col items-start gap-3">
-                <h1 id="invite-answer" ref={answer} tabIndex={-1} className="m-0 text-2xl font-semibold outline-none">
+                <h1 id="invite-answer" ref={answer} tabIndex={-1} className="m-0 text-3xl font-semibold outline-none">
                   {done === 'joined' ? `You’ve joined ${invite.workspace}` : 'Invite declined'}
                 </h1>
                 <p className="m-0">{done === 'joined' ? `Your role is ${invite.role}. ${invite.from} can see you’ve joined.` : `${invite.from} won’t be told. If you change your mind, ask them for a new invite.`}</p>
@@ -128,7 +122,7 @@ export function AcceptInvite({ invite = demo, signedInAs = invite.email, now, on
               </section>
             ) : state !== 'open' ? (
               <>
-                <h1 className="m-0 text-2xl font-semibold">{state === 'used' ? 'This invite has been used' : 'This invite has ended'}</h1>
+                <h1 className="m-0 text-3xl font-semibold">{state === 'used' ? 'This invite has been used' : 'This invite has ended'}</h1>
                 <p className="m-0">
                   {state === 'used' ? `Someone has already joined ${invite.workspace} with it. If that was you, sign in to open it.` : <>Invites last 7 days, and this one ended on {ends}.</>}
                   {' '}Ask {invite.from} for a new one if you still need to join.
@@ -137,16 +131,16 @@ export function AcceptInvite({ invite = demo, signedInAs = invite.email, now, on
               </>
             ) : (
               <>
-                <div className="flex flex-wrap items-center gap-3">
-                  <Avatar name={invite.from} size="lg" />
-                  <h1 className="m-0 min-w-0 text-2xl font-semibold wrap-anywhere">{invite.from} invited you to join {invite.workspace}</h1>
+                <div className="flex flex-col items-start gap-5">
+                  <Avatar name={invite.from} src={PHOTOS[invite.from]} size="xl" alt="" />
+                  <h1 className="m-0 min-w-0 text-3xl font-semibold text-balance wrap-anywhere">{invite.from} invited you to join {invite.workspace}</h1>
                 </div>
                 <DescriptionList>
                   <DescriptionItem term="Your role">{invite.role}: {invite.roleCan}</DescriptionItem>
                   <DescriptionItem term="Members">
                     <span className="flex flex-wrap items-center gap-2">
                       <AvatarGroup size="sm" max={4} total={invite.members.length} aria-label={`Members of ${invite.workspace}`}>
-                        {shown.map((m, i) => <Avatar key={`${i}:${m}`} name={m} />)}
+                        {shown.map((m, i) => <Avatar key={`${i}:${m}`} name={m} src={PHOTOS[m]} />)}
                       </AvatarGroup>
                       <span>{formatNumber(invite.members.length, locale)} {invite.members.length === 1 ? 'person' : 'people'}</span>
                     </span>
@@ -163,12 +157,12 @@ export function AcceptInvite({ invite = demo, signedInAs = invite.email, now, on
                 </p>
                 {failed ? <Alert tone="danger">Couldn’t join {invite.workspace}. Nothing has changed; try again.</Alert> : null}
                 <div className="flex flex-wrap gap-2">
-                  <Button loading={busy} onClick={join}>Join {invite.workspace}</Button>
-                  <Button variant="secondary" disabled={busy} disabledReason={`Joining ${invite.workspace}`} onClick={decline}>Decline</Button>
+                  <Button size="lg" loading={busy} onClick={join}>Join {invite.workspace}</Button>
+                  <Button size="lg" variant="ghost" disabled={busy} disabledReason={`Joining ${invite.workspace}`} onClick={decline}>Decline</Button>
                 </div>
               </>
             )}
-          </Card>
+          </div>
         </Stack>
       </Container>
     </div>

@@ -100,6 +100,14 @@ export const Cards: Story = {
     </CheckboxGroup>
   </Field>,
 };
+/** Small centered cards with no box, for answers people know at a glance. */
+export const Tiles: Story = {
+  render: () => (
+    <CheckboxGroup aria-label="Remind me on" variant="tile" orientation="horizontal" defaultValue={['mon', 'wed']}>
+      {['Mon', 'Tue', 'Wed', 'Thu', 'Fri'].map((d) => <Checkbox key={d} value={d.toLowerCase()}>{d}</Checkbox>)}
+    </CheckboxGroup>
+  ),
+};
 /** The box at the end of each card, with the titles lined up at the edge. */
 export const CardsLabelFirst: Story = {
   render: () => <div className="max-w-sm"><Field group label="Add-ons">

@@ -99,14 +99,14 @@ export function MemberCheckIn({ members: start = demoMembers, defaultSearch = ''
   };
 
   return (
-    <div className="min-h-screen bg-bg-sunken text-fg">
+    <div className="min-h-screen bg-bg text-fg">
       <SkipLink />
       <main id="main" className="outline-none" aria-busy={loading && !loadFailed ? true : undefined}>
         <Container size="xl" className="flex flex-col gap-8 py-8">
           <OfflineBanner online={online} placement="inline">You can find people in the list as it was. Letting them in is saved when you’re back.</OfflineBanner>
           <Heading level={1}>Who’s here?</Heading>
-          {waiting ? <Card>{loadFailed ? <EmptyLoadFailed title="Couldn’t load the members" onRetry={onRetry} headingLevel={2} /> : <Skeleton shape="text" lines={8} label="Loading the members" />}</Card>
-            : !members.length ? <Card><EmptyState icon="group" headingLevel={2} title="No members yet" description="People show up here when they join." /></Card> : (
+          {waiting ? (loadFailed ? <EmptyLoadFailed title="Couldn’t load the members" onRetry={onRetry} headingLevel={2} /> : <Card><Skeleton shape="text" lines={8} label="Loading the members" /></Card>)
+            : !members.length ? <EmptyState icon="group" headingLevel={2} title="No members yet" description="People show up here when they join." /> : (
               <div className="grid grid-cols-1 items-start gap-8 lg:grid-cols-3">
                 <div className="flex min-w-0 flex-col gap-5 lg:col-span-2">
                   <form role="search" onSubmit={(e) => { e.preventDefault(); if (shown && !shown.stop && !shown.cameIn) save(shown, 'in'); }}>
@@ -137,7 +137,7 @@ export function MemberCheckIn({ members: start = demoMembers, defaultSearch = ''
                           )}
                       </div>
                     </Card>
-                  ) : text.trim() ? <Card><EmptyState icon="person_search" headingLevel={2} title={`Nobody called “${text.trim()}”`} description="Try their phone number, or the number on their card." /></Card>
+                  ) : text.trim() ? <EmptyState icon="person_search" headingLevel={2} title={`Nobody called “${text.trim()}”`} description="Try their phone number, or the number on their card." />
                     : welcome ? (
                       <Card className="flex flex-row flex-wrap items-center gap-5 bg-success-subtle">
                         <Avatar size="xl" name={welcome.name} aria-hidden="true" />

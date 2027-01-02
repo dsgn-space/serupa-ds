@@ -1,6 +1,5 @@
 'use client';
 import * as React from 'react';
-import { SkipLink } from '../../components/SkipLink/SkipLink';
 import { Heading } from '../../components/Heading/Heading';
 import { Button } from '../../components/Button/Button';
 import { Badge } from '../../components/Badge/Badge';
@@ -25,8 +24,8 @@ import { formatNumber } from '../../components/FormattedNumber/formatNumber';
 import { useLocale } from '../../internal/provider';
 import { formatDate } from '../../components/FormattedDate/FormattedDate';
 import { OfflineBanner } from '../../components/OfflineBanner/OfflineBanner';
-import { Container } from '../../components/Container/Container';
 import { Stack } from '../../components/Stack/Stack';
+import { Workspace } from '../../blocks/Workspace/Workspace';
 
 /* Account security: changing the password, turning two-step verification on and off, and the devices signed in, each
    with Sign out. For an app to copy. What it carries (WCAG 2.2):
@@ -54,6 +53,8 @@ export interface SignedInDevice {
   id: string;
   /** "Firefox on a Windows PC". */
   name: string;
+  /** What kind of device it is, for its picture. Default: a picture for any device. */
+  kind?: 'computer' | 'phone' | 'tablet' | undefined;
   /** "Jakarta, Indonesia". */
   place: string;
   /** When it was last used: a Date, a time in ms, or an ISO string. */
@@ -110,9 +111,9 @@ export interface AccountSecurityProps {
 const MIN = 12;
 const now = Date.now();
 const demoDevices: SignedInDevice[] = [
-  { id: 'd1', name: 'Chrome on a Mac', place: 'Jakarta, Indonesia', lastActive: now, current: true },
-  { id: 'd2', name: 'Safari on an iPhone', place: 'Jakarta, Indonesia', lastActive: now - 3 * 3600_000 },
-  { id: 'd3', name: 'Firefox on a Windows PC', place: 'Bandung, Indonesia', lastActive: now - 6 * 86400_000 },
+  { id: 'd1', name: 'Chrome on a Mac', kind: 'computer', place: 'Jakarta, Indonesia', lastActive: now, current: true },
+  { id: 'd2', name: 'Safari on an iPhone', kind: 'phone', place: 'Jakarta, Indonesia', lastActive: now - 3 * 3600_000 },
+  { id: 'd3', name: 'Firefox on a Windows PC', kind: 'computer', place: 'Bandung, Indonesia', lastActive: now - 6 * 86400_000 },
 ];
 const demoCodes = ['4f7k-2m9q', 'x8p3-n6tz', 'h2c5-w7rb', 'q9d4-j3vy', 'm6s8-k2fe', 't3g7-r5xa'];
 
@@ -139,7 +140,7 @@ export function passwordProblems(current: string, next: string): ErrorSummaryIte
   return found;
 }
 
-/** The security page: a skip link, a header with the way back, then main with the h1 and a section per part. */
+/** The security page: the app’s frame, then main with the h1 and a section per part. */
 export function AccountSecurity({ twoStep: on0 = false, setupKey = 'JBSW Y3DP EHPK 3PXP', recoveryCodes = demoCodes, devices = demoDevices,
   onChangePassword, onEnableTwoStep, onDisableTwoStep, onSignOut, onSignOutOthers, email = 'ana@example.com', dataHref = '#export', onDeleteAccount,
   deleteAfter, deletionDate, onKeepAccount, plan, loading = false, loadFailed = false, onRetry, online }: AccountSecurityProps) {
@@ -277,13 +278,7 @@ export function AccountSecurity({ twoStep: on0 = false, setupKey = 'JBSW Y3DP EH
 
   const part = 'grid grid-cols-1 gap-4 border-b border-separator py-6 md:grid-cols-3 md:gap-8';
   return (
-    <div className="min-h-screen bg-bg text-fg">
-      <SkipLink />
-      <header className="flex flex-wrap items-center justify-between gap-3 border-b border-separator bg-bg-raised px-4 py-3">
-        <p className="m-0 text-base font-semibold">Acme</p>
-        <Link underline="hover" href="#settings">Back to settings</Link>
-      </header>
-      <Container as="main" size="lg" className="py-8 outline-none" id="main">
+    <Workspace current="Settings">
         <Stack gap={0}>
           <OfflineBanner online={online} placement="inline" className="mb-6">This is how your account was set up when the page loaded. Changes need a connection.</OfflineBanner>
           {deleted ? (
@@ -316,8 +311,10 @@ export function AccountSecurity({ twoStep: on0 = false, setupKey = 'JBSW Y3DP EH
               <Heading level={2} size="lg" id="two-step">Two-step verification</Heading>
               <p className="m-0 text-sm text-fg-secondary">A code from an app on your phone, as well as your password, when you sign in on a new device.</p>
             </div>
-            <div className="flex flex-col items-start gap-3 md:col-span-2">
-              <p className="m-0">{on ? <><Badge tone="success">On</Badge> With an authenticator app.</> : <><Badge>Off</Badge> Only your password protects this account.</>}</p>
+            <div className="flex flex-wrap items-center justify-between gap-3 self-start md:col-span-2">
+              <div className="flex items-center gap-3">
+                <p className="m-0">{on ? <><Badge tone="success">On</Badge> With an authenticator app.</> : <><Badge>Off</Badge> Only your password protects this account.</>}</p>
+              </div>
               {on ? <Button ref={twoStepButton} variant="outline" onClick={() => setAsking(true)}>Turn off</Button>
                 : <Button ref={twoStepButton} onClick={() => openSetup(true)}>Turn on</Button>}
             </div>
@@ -338,7 +335,7 @@ export function AccountSecurity({ twoStep: on0 = false, setupKey = 'JBSW Y3DP EH
               <ul role="list" className="m-0 flex list-none flex-col divide-y divide-separator p-0">
                 {shown.map((d) => (
                   <li key={d.id} className="flex flex-wrap items-center gap-3 py-3">
-                    <div className="flex min-w-0 flex-1 flex-col">
+                    <div className="flex min-w-0 grow basis-40 flex-col">
                       <span className="font-medium">{d.name}{d.current ? <Badge tone="primary" className="ms-2">This device</Badge> : null}</span>
                       <span className="text-sm text-fg-secondary">{d.place}, {d.current ? 'active now' : <>last active <RelativeTime date={d.lastActive} /></>}</span>
                     </div>
@@ -362,7 +359,7 @@ export function AccountSecurity({ twoStep: on0 = false, setupKey = 'JBSW Y3DP EH
                 ? <p className="m-0 max-w-prose">Your account will be deleted on {when}. Keep it from the message at the top of this page.</p>
                 : <p className="m-0 max-w-prose">Deleting removes your projects, files and settings for good, and signs you out everywhere.{planGoes} Download your data first if you want to keep a copy.</p>}
               <div className="flex min-w-0 max-w-full flex-wrap gap-2">
-                <Button href={dataHref} variant="outline">Download your data</Button>
+                <Button href={dataHref} variant="outline" startIcon="download">Download your data</Button>
                 {scheduled ? null : <Button variant="outline" destructive onClick={() => askDelete(true)}>Delete account</Button>}
               </div>
             </div>
@@ -415,8 +412,7 @@ export function AccountSecurity({ twoStep: on0 = false, setupKey = 'JBSW Y3DP EH
           </Dialog>
           </>}
         </Stack>
-      </Container>
       <Toaster />
-    </div>
+    </Workspace>
   );
 }

@@ -14,8 +14,13 @@ import { EmptyLoadFailed } from '../../blocks/EmptyStates/EmptyStates';
 import { Skeleton } from '../../components/Skeleton/Skeleton';
 import { PageHeader } from '../../blocks/PageHeader/PageHeader';
 import { OfflineBanner } from '../../components/OfflineBanner/OfflineBanner';
+import { SiteHeader } from '../../blocks/SiteHeader/SiteHeader';
 import { Container } from '../../components/Container/Container';
+import { IconTile } from '../../components/IconTile/IconTile';
 import { Stack } from '../../components/Stack/Stack';
+
+// The pages of this site. Yours go here.
+const LINKS = [{ label: 'Product', href: '#product' }, { label: 'Pricing', href: '#pricing' }, { label: 'Help', href: '#help' }];
 
 /* Help center: the topics people come for, the common questions with a search, and a way to write to a person that
    says when they'll answer. For an app to copy. What it carries (WCAG 2.2):
@@ -116,13 +121,11 @@ export function HelpCenter({ topics = demoTopics, questions = demoQuestions, ema
   };
 
   return (
-    <div className="min-h-screen bg-bg-sunken text-fg">
+    <div className="min-h-screen bg-bg text-fg">
       <SkipLink />
-      <header className="border-b border-separator bg-bg-raised px-4 py-3">
-        <p className="m-0 text-base font-semibold">Acme</p>
-      </header>
+      <SiteHeader links={LINKS} current="Help" />
       <Container as="main" size="lg" className="py-8 outline-none" id="main" aria-busy={loading && !loadFailed ? true : undefined}>
-        <Stack gap={6}>
+        <Stack gap={10}>
           <OfflineBanner online={online} placement="inline">You can read the answers already loaded. Searching for more and sending a question need a connection.</OfflineBanner>
           <PageHeader title="Help" description={<>Find an answer, or <Link href="#contact">write to us</Link>. We answer {replyTime}.</>} />
           {loadFailed ? <div><EmptyLoadFailed title="Couldn’t load the help articles" onRetry={onRetry} headingLevel={2} /></div>
@@ -130,7 +133,7 @@ export function HelpCenter({ topics = demoTopics, questions = demoQuestions, ema
 
           <section aria-labelledby="help-topics" className="flex flex-col gap-4">
             <Heading level={2} size="lg" id="help-topics">Topics</Heading>
-            <ul role="list" className="m-0 grid list-none grid-cols-1 gap-6 p-0 sm:grid-cols-2">
+            <ul role="list" className="m-0 grid list-none grid-cols-1 gap-6 p-0 sm:grid-cols-2 lg:grid-cols-4">
               {topics.map((t) => (
                 <li key={t.id} className="flex">
                   <Card href={t.href} className="w-full">
@@ -141,12 +144,12 @@ export function HelpCenter({ topics = demoTopics, questions = demoQuestions, ema
             </ul>
           </section>
 
-          <Faq groups={questions} headingLevel={2}
-            contact={<p className="m-0"><Link href="#contact">Write to us</Link>. We answer {replyTime}.</p>} />
+          <Faq groups={questions} headingLevel={2} />
 
           <section id="contact" aria-labelledby="help-contact" className="flex flex-col gap-4">
             {state === 'sent' ? (
               <>
+                <IconTile icon="check_circle" tone="success" size="lg" />
                 <Heading level={2} size="lg" id="help-contact" ref={sentHeading} tabIndex={-1} className="outline-none">We got your message</Heading>
                 <p className="m-0">We answer {replyTime}, by email to <strong>{email}</strong>. You don’t need to do anything else.</p>
               </>
@@ -156,7 +159,7 @@ export function HelpCenter({ topics = demoTopics, questions = demoQuestions, ema
                 <p className="m-0 text-fg-secondary">A person reads every message and answers {replyTime}, by email to {email}.</p>
                 <form noValidate onSubmit={send} className="flex max-w-xl flex-col gap-4">
                   {state === 'failed' ? <Alert tone="danger">Couldn’t send your message. Try again: your words are still here.</Alert> : null}
-                  <p className="m-0 text-fg-secondary">Fields marked * are required.</p>
+                  <p className="m-0 text-sm text-fg-secondary">Fields marked * are required.</p>
                   <Field label="What is it about?" error={problem('topic')} required>
                     <Select id="help-topic" placeholder="Choose one" value={value.topic} options={TOPICS.map((t) => ({ value: t, label: t }))}
                       onChange={(e) => set({ topic: e.target.value })} />

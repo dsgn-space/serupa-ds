@@ -1,7 +1,10 @@
 'use client';
 import * as React from 'react';
-import { SkipLink } from '../../components/SkipLink/SkipLink';
 import { Heading } from '../../components/Heading/Heading';
+import { Avatar } from '../../components/Avatar/Avatar';
+import { Checkbox } from '../../components/Checkbox/Checkbox';
+import { Icon } from '../../components/Icon/Icon';
+import { Progress } from '../../components/Progress/Progress';
 import { Button } from '../../components/Button/Button';
 import { Card } from '../../components/Card/Card';
 import { Link } from '../../components/Link/Link';
@@ -19,8 +22,9 @@ import { PageHeader } from '../../blocks/PageHeader/PageHeader';
 import { EmptyLoadFailed } from '../../blocks/EmptyStates/EmptyStates';
 import { formatDate } from '../../components/FormattedDate/FormattedDate';
 import { OfflineBanner } from '../../components/OfflineBanner/OfflineBanner';
-import { Container } from '../../components/Container/Container';
 import { Stack } from '../../components/Stack/Stack';
+import { ANA, BUDI, CHEN } from './detailPagePictures';
+import { Workspace } from '../../blocks/Workspace/Workspace';
 
 /* Detail page: one thing (a project) with where it sits, its name and details editable in place, its parts in tabs,
    small removals that can be undone, and a delete that can't, behind typing its name. For an app to copy. What it
@@ -38,14 +42,28 @@ import { Stack } from '../../components/Stack/Stack';
      its heading; it sits beside the tabs on a wide screen and drops below them on a narrow one, in reading order.
    Storing the changes is the app's job: onRename, onRemoveTask and onDelete get them. */
 
-export interface ProjectTask { id: string; title: string }
-export interface Project { name: string; description: string; owner: string; created: string; tasks: readonly ProjectTask[] }
+export interface ProjectTask {
+  id: string;
+  title: string;
+  /** It's done. */
+  done?: boolean | undefined;
+  /** Who has it, and their photo. */
+  who?: string | undefined;
+  photo?: string | undefined;
+}
+export interface Project { name: string; description: string; owner: string;
+  /** The owner's photo; without one, their initials. */
+  ownerPhoto?: string | undefined; created: string;
+  /** The day it should be done. */
+  due?: string | undefined; tasks: readonly ProjectTask[] }
 
 export interface DetailPageProps {
   /** The project shown. Default: a demo project. */
   project?: Project | undefined;
   /** A new name or description was saved. */
   onRename?: ((field: 'name' | 'description', value: string) => void) | undefined;
+  /** A task was ticked, or unticked. */
+  onTaskDone?: ((id: string, done: boolean) => void) | undefined;
   /** A removed task's toast closed without Undo: remove it for good. */
   onRemoveTask?: ((id: string) => void) | undefined;
   /** The project's name was typed and Delete pressed. Return its promise, so the button shows it's busy. */
@@ -67,10 +85,10 @@ export interface DetailPageProps {
 }
 
 const demo: Project = {
-  name: 'Website redesign', description: 'New pages for the marketing site, with the updated brand.', owner: 'Ana Lima', created: '2026-09-14',
+  name: 'Website redesign', description: 'New pages for the marketing site, with the updated brand.', owner: 'Ana Lima', ownerPhoto: ANA, created: '2026-09-14', due: '2026-12-11',
   tasks: [
-    { id: 't1', title: 'Draft the home page copy' }, { id: 't2', title: 'Pick the photos' },
-    { id: 't3', title: 'Review the pricing page' }, { id: 't4', title: 'Check the forms with a screen reader' },
+    { id: 't1', title: 'Draft the home page copy', done: true, who: 'Ana Lima', photo: ANA }, { id: 't2', title: 'Pick the photos', done: true, who: 'Budi Santoso', photo: BUDI },
+    { id: 't3', title: 'Review the pricing page', who: 'Chen Wei', photo: CHEN }, { id: 't4', title: 'Check the forms with a screen reader', who: 'Ana Lima', photo: ANA },
   ],
 };
 
@@ -84,8 +102,8 @@ function day(iso: string, locale: string): string {
 
 const english = /* @__PURE__ */ new Intl.PluralRules('en');
 
-/** The detail page: a skip link, a header, then main with the breadcrumb, the h1, the tabs and the danger zone. */
-export function DetailPage({ project = demo, onRename, onRemoveTask, onDelete, deleteFailed, loading = false, loadFailed = false, onRetry, aside, online }: DetailPageProps) {
+/** The detail page: the app’s frame, then main with the breadcrumb, the h1, the tabs and the danger zone. */
+export function DetailPage({ project = demo, onRename, onTaskDone, onRemoveTask, onDelete, deleteFailed, loading = false, loadFailed = false, onRetry, aside, online }: DetailPageProps) {
   const [name, setName] = React.useState(project.name);
   const [description, setDescription] = React.useState(project.description);
   // A new name or description from the app (another project opened, or the saved one coming back) replaces the one
@@ -110,6 +128,10 @@ export function DetailPage({ project = demo, onRename, onRemoveTask, onDelete, d
   const tasksHeading = React.useRef<HTMLHeadingElement>(null);
   const goneHeading = React.useRef<HTMLHeadingElement>(null);
   const tasks = project.tasks.filter((t) => !hidden.has(t.id));
+  const [ticked, setTicked] = React.useState<Readonly<Record<string, boolean>>>({});
+  const isDone = (t: ProjectTask) => ticked[t.id] ?? !!t.done;
+  const tick = (t: ProjectTask) => (on: boolean) => { setTicked((now) => ({ ...now, [t.id]: on })); onTaskDone?.(t.id, on); };
+  const done = tasks.filter(isDone).length, next = tasks.filter((t) => !isDone(t));
   const later = (f: () => void) => requestAnimationFrame(f);
   const removeButton = (id: string) => () => document.getElementById(`task-${id}`)?.focus();
 
@@ -150,12 +172,7 @@ export function DetailPage({ project = demo, onRename, onRemoveTask, onDelete, d
     : 'its files';
 
   return (
-    <div className="min-h-screen bg-bg-sunken text-fg">
-      <SkipLink />
-      <header className="border-b border-separator bg-bg-raised px-4 py-3">
-        <p className="m-0 text-base font-semibold">Acme</p>
-      </header>
-      <Container as="main" size={aside ? 'xl' : 'lg'} className="py-8 outline-none" id="main" aria-busy={loading && !loadFailed ? true : undefined}>
+    <Workspace current="Projects" busy={loading && !loadFailed}>
         <Stack gap={6}>
           <OfflineBanner online={online} placement="inline">This is the project as it was when the page loaded. Changes need a connection.</OfflineBanner>
           {loadFailed || loading ? (
@@ -175,7 +192,7 @@ export function DetailPage({ project = demo, onRename, onRemoveTask, onDelete, d
           ) : (
             <>
               <PageHeader breadcrumb={[{ label: 'Projects', href: '#projects' }, { label: name }]} title={name} description={description}
-                primary={{ label: 'Share', href: '#share' }} />
+                primary={{ label: 'Share', icon: 'ios_share', href: '#share' }} />
 
               <div className={aside ? 'grid grid-cols-1 items-start gap-6 lg:grid-cols-3' : 'contents'}>
               <Tabs defaultValue="overview" className={aside ? 'min-w-0 lg:col-span-2' : undefined}>
@@ -186,17 +203,37 @@ export function DetailPage({ project = demo, onRename, onRemoveTask, onDelete, d
                 </TabList>
 
                 <TabPanel value="overview" className="pt-4">
-                  <Card>
-                    <DescriptionList>
+                  <div className={aside ? 'flex flex-col gap-6' : 'grid grid-cols-1 items-start gap-6 lg:grid-cols-5'}>
+                  <Card className="lg:col-span-3">
+                    <Heading level={2} size="lg">Progress</Heading>
+                    {tasks.length ? <Progress value={done} max={tasks.length} label="Tasks" formatValue={() => `${formatNumber(done, locale)} of ${formatNumber(tasks.length, locale)} done`} showValue /> : <p className="m-0 text-fg-secondary">No tasks yet.</p>}
+                    {next.length ? (
+                      <>
+                        <Heading level={3} size="base">Up next</Heading>
+                        <ul role="list" className="m-0 flex list-none flex-col divide-y divide-separator p-0">
+                          {next.slice(0, 3).map((t) => (
+                            <li key={t.id} className="flex items-center justify-between gap-3 py-3">
+                              <span className="min-w-0">{t.title}</span>{t.who ? <Avatar size="xs" name={t.who} src={t.photo} /> : null}
+                            </li>
+                          ))}
+                        </ul>
+                      </>
+                    ) : tasks.length ? <p className="m-0 flex items-center gap-2"><Icon name="check_circle" size="md" />Every task is done.</p> : null}
+                  </Card>
+                  <Card className="lg:col-span-2">
+                    <Heading level={2} size="lg">Details</Heading>
+                    <DescriptionList layout="stacked">
                       <DescriptionItem term="Name">
                         <InlineEdit label="Project name" value={name} onValueChange={save('name', setName)}
                           validate={(v) => (v.trim() ? null : 'Enter a name for the project.')} />
                       </DescriptionItem>
                       <DescriptionItem term="Description"><InlineEdit label="Description" value={description} onValueChange={save('description', setDescription)} /></DescriptionItem>
-                      <DescriptionItem term="Owner">{project.owner}</DescriptionItem>
+                      <DescriptionItem term="Owner"><span className="flex items-center gap-2"><Avatar size="xs" name={project.owner} src={project.ownerPhoto} alt="" />{project.owner}</span></DescriptionItem>
+                      {project.due ? <DescriptionItem term="Due"><time dateTime={project.due}>{day(project.due, locale)}</time></DescriptionItem> : null}
                       <DescriptionItem term="Created"><time dateTime={project.created}>{day(project.created, locale)}</time></DescriptionItem>
                     </DescriptionList>
                   </Card>
+                  </div>
                 </TabPanel>
 
                 <TabPanel value="tasks" className="pt-4">
@@ -206,7 +243,8 @@ export function DetailPage({ project = demo, onRename, onRemoveTask, onDelete, d
                       <ul role="list" className="m-0 flex list-none flex-col divide-y divide-separator p-0">
                         {tasks.map((t) => (
                           <li key={t.id} className="flex flex-wrap items-center justify-between gap-3 py-2">
-                            <span className="min-w-0">{t.title}</span>
+                            <Checkbox checked={isDone(t)} onCheckedChange={tick(t)} className="min-w-0 grow">{t.title}</Checkbox>
+                            {t.who ? <Avatar size="xs" name={t.who} src={t.photo} /> : null}
                             <Button id={`task-${t.id}`} size="sm" variant="ghost" aria-label={`Remove ${t.title}`} onClick={() => remove(t)}>Remove</Button>
                           </li>
                         ))}
@@ -241,8 +279,7 @@ export function DetailPage({ project = demo, onRename, onRemoveTask, onDelete, d
             </>
           )}
         </Stack>
-      </Container>
       <Toaster />
-    </div>
+    </Workspace>
   );
 }

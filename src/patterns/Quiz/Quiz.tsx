@@ -2,33 +2,29 @@
 import * as React from 'react';
 import { SkipLink } from '../../components/SkipLink/SkipLink';
 import { Button } from '../../components/Button/Button';
-import { Alert } from '../../components/Alert/Alert';
+import { Heading } from '../../components/Heading/Heading';
 import { Link } from '../../components/Link/Link';
-import { Card } from '../../components/Card/Card';
 import { Skeleton } from '../../components/Skeleton/Skeleton';
-import { Field } from '../../components/Field/Field';
 import { RadioGroup, Radio } from '../../components/Radio/Radio';
 import { CheckboxGroup, Checkbox } from '../../components/Checkbox/Checkbox';
-import { ErrorSummary, type ErrorSummaryItem } from '../../components/ErrorSummary/ErrorSummary';
 import { formatNumber } from '../../components/FormattedNumber/formatNumber';
 import { useLocale } from '../../internal/provider';
-import { PageHeader } from '../../blocks/PageHeader/PageHeader';
+import { AppHeader } from '../../blocks/AppHeader/AppHeader';
+import { Icon } from '../../components/Icon/Icon';
 import { EmptyLoadFailed } from '../../blocks/EmptyStates/EmptyStates';
 import { OfflineBanner } from '../../components/OfflineBanner/OfflineBanner';
 import { Container } from '../../components/Container/Container';
-import { Stack } from '../../components/Stack/Stack';
 
-/* Quiz: a few questions to check what was learned, all on one page, then the score and, for each question, whether
-   it was right and why. For an app to copy. What it carries (WCAG 2.2):
-   - 1.3.1, 3.3.2: each question is a fieldset whose legend is the question; one with more than one answer says
-     "Choose all that apply" in its legend, and uses checkboxes, not radios.
-   - 4.1.3: how many are answered is said in a status line as answers are chosen.
-   - 3.3.1, 2.4.3: checking with questions left shows a summary at the top that takes focus, each a link to its
-     question's first answer.
-   - 2.4.3, 1.4.1: once checked, the score's heading takes focus; each question says "Right" or "Not quite" in words,
-     with the right answer and why, not by color alone. The answers can't be changed until Try again.
+/* Quiz: one question at a time, whether the answer was right and why straight after it, then the score and every
+   question again. For an app to copy. What it carries (WCAG 2.2):
+   - 1.3.1, 3.3.2: each question is a heading that names its group of answers; one with more than one answer says
+     "Choose all that apply" and uses checkboxes, not radios.
+   - 2.4.3: what happened takes focus after each step: "Right" or "Not quite" once checked, the next question's
+     heading after Next, and the score at the end.
+   - 1.4.1: right and wrong are said in words and drawn as a check or a cross, not by color alone, in the bar on top too.
+   - 3.3.1: checking with nothing chosen says "Choose an answer." beside the answers and puts focus on the first.
    - 2.2.1: there's no time limit.
-   Saving the score is the app's job: onCheck gets the answers and the score. */
+   Saving the score is the app's job: onCheck gets the answers and the score after the last question. */
 
 export interface QuizQuestion {
   id: string;
@@ -36,7 +32,7 @@ export interface QuizQuestion {
   options: { value: string; label: string }[];
   /** The right answers: one for a radio question, more for "Choose all that apply". */
   answer: string[];
-  /** Why that's the answer, shown once checked. */
+  /** Why that's the answer, shown right after it. */
   why: string;
 }
 
@@ -49,7 +45,10 @@ export interface QuizProps {
   questions?: QuizQuestion[] | undefined;
   /** How many right to pass. Default: 4 of 5, or 80% of the questions rounded up. */
   pass?: number | undefined;
-  /** Told the answers and the score once checked. */
+  /** Where they left off: the answers so far. The quiz opens on the first question without one, or on the score when
+      each has one. Default: none, the first question. */
+  saved?: QuizAnswers | undefined;
+  /** Told the answers and the score after the last question. */
   onCheck?: ((answers: QuizAnswers, score: number) => void) | undefined;
   /** Still loading: a placeholder shows instead of the questions. Default: false. */
   loading?: boolean | undefined;
@@ -83,106 +82,146 @@ export function scoreQuiz(questions: readonly QuizQuestion[], answers: QuizAnswe
   }).length;
 }
 
-/** The quiz page: a skip link, a header, then main with the h1, the questions, and the score once checked. */
-export function Quiz({ title = 'Accessible forms: check what you learned', questions = demo, pass = Math.ceil(questions.length * 0.8), onCheck, loading = false, loadFailed = false, onRetry, online }: QuizProps) {
+/** The quiz page: a skip link, a header, then main with the lesson as its h1, one question at a time, and the score. */
+export function Quiz({ title = 'Accessible forms: a quick check', questions = demo, pass = Math.ceil(questions.length * 0.8), saved = {}, onCheck, loading = false, loadFailed = false, onRetry, online }: QuizProps) {
   const locale = useLocale();
-  const [answers, setAnswers] = React.useState<QuizAnswers>({});
-  const [missing, setMissing] = React.useState<string[]>([]);
-  const [tries, setTries] = React.useState(0);
-  // The summary takes focus for a submit; an answer that fixes an error after it doesn't pull focus out of the field.
-  const [editedAt, setEditedAt] = React.useState(-1);
-  const [score, setScore] = React.useState<number | null>(null);
-  const result = React.useRef<HTMLHeadingElement>(null);
-  const top = React.useRef<HTMLFormElement>(null);
-  const answered = questions.filter((q) => answers[q.id]?.length).length;
+  const [answers, setAnswers] = React.useState<QuizAnswers>(saved);
+  const [at, setAt] = React.useState(() => { const i = questions.findIndex((x) => !saved[x.id]?.length); return i < 0 ? questions.length : i; });
+  const [checked, setChecked] = React.useState(false);
+  const [missing, setMissing] = React.useState(false);
+  const heading = React.useRef<HTMLHeadingElement>(null);
+  const verdict = React.useRef<HTMLHeadingElement>(null);
+  const group = React.useRef<HTMLDivElement>(null);
   const n = (x: number) => formatNumber(x, locale);
-  const choose = (id: string, v: string[]) => { setAnswers((a) => ({ ...a, [id]: v })); setMissing((m) => m.filter((x) => x !== id)); setEditedAt(tries); };
-  const errors: ErrorSummaryItem[] = missing.map((id) => ({ field: `quiz-${id}`, message: `Answer question ${n(questions.findIndex((q) => q.id === id) + 1)}.` }));
+  const q = questions[at];
+  const done = questions.length > 0 && at >= questions.length;
+  const score = scoreQuiz(questions, answers);
+  const isRight = (x: QuizQuestion) => scoreQuiz([x], answers) === 1;
+  const mine = q ? answers[q.id] ?? [] : [];
+  const choose = (v: string[]) => { if (!q || checked) return; setAnswers((a) => ({ ...a, [q.id]: v })); setMissing(false); };
 
-  // Scored once: a second press before the score shows sends nothing more, until Try again. A quiz with no
-  // questions has nothing to check, so no pass.
-  const scored = React.useRef(false);
+  // What happened takes focus: the verdict once checked, the next question (or the score) after Next. Not on arrival.
+  const moved = React.useRef(false);
+  React.useEffect(() => { if (moved.current) (checked ? verdict : heading).current?.focus(); }, [at, checked]);
+
   const check = (e: React.FormEvent) => {
     e.preventDefault();
-    if (scored.current || !questions.length) return;
-    const left = questions.filter((q) => !answers[q.id]?.length).map((q) => q.id);
-    setMissing(left);
-    setTries((t) => t + 1);
-    if (left.length) return;
-    const s = scoreQuiz(questions, answers);
-    scored.current = true;
-    setScore(s);
-    onCheck?.(answers, s);
+    if (checked) return;
+    if (!mine.length) { setMissing(true); group.current?.querySelector<HTMLInputElement>('input')?.focus(); return; }
+    moved.current = true;
+    setChecked(true);
   };
-  const again = () => { scored.current = false; setAnswers({}); setScore(null); setMissing([]); requestAnimationFrame(() => top.current?.querySelector<HTMLInputElement>('input')?.focus()); };
-  React.useEffect(() => { if (score !== null) result.current?.focus(); }, [score]);
-  const checked = score !== null;
+  // The second click of a double press lands here too: on Check answer it doesn't skip what was just said, and on this
+  // button it leaves the question once.
+  const left = React.useRef(-1);
+  const next = (e: React.MouseEvent) => {
+    if (e.detail > 1 || left.current === at) return;
+    left.current = at;
+    setChecked(false);
+    setAt(at + 1);
+    if (at + 1 === questions.length) onCheck?.(answers, score);
+  };
+  const again = () => { moved.current = true; left.current = -1; setAnswers({}); setChecked(false); setMissing(false); setAt(0); };
+
+  const option = (o: QuizQuestion['options'][number]) => {
+    const right = q!.answer.includes(o.value), chose = mine.includes(o.value), mark = checked && (right || chose);
+    return {
+      value: o.value,
+      className: `items-center ${mark ? (right ? 'border-success bg-success-subtle' : 'border-danger bg-danger-subtle') : ''}`,
+      children: <span className="flex items-center gap-3"><span className="min-w-0 flex-1">{o.label}</span>
+        {mark ? <><span className="sr-only">{right ? 'Right answer' : 'Your answer'}</span><Icon name={right ? 'check_circle' : 'cancel'} className={right ? 'text-success' : 'text-danger'} /></> : null}</span>,
+    };
+  };
+
+  const answer = (x: QuizQuestion) => x.options.filter((o) => x.answer.includes(o.value)).map((o) => o.label).join(', and ');
+  const names = { id: 'quiz-answers', 'aria-labelledby': 'quiz-question', 'aria-describedby': missing ? 'quiz-error' : undefined, variant: 'card', size: 'lg', invalid: missing, readOnly: checked } as const;
 
   return (
-    <div className="min-h-screen bg-bg text-fg">
+    <div className="flex min-h-screen flex-col bg-bg text-fg">
       <SkipLink />
-      <header className="flex flex-wrap items-center justify-between gap-3 border-b border-separator bg-bg-raised px-4 py-3">
-        <p className="m-0 text-base font-semibold">Acme learning</p>
-        <Link underline="hover" href="#course">Back to the course</Link>
-      </header>
-      <Container as="main" size="prose" className="py-8 outline-none" id="main" aria-busy={loading && !loadFailed ? true : undefined}>
-        <Stack gap={0}>
-          <OfflineBanner online={online} placement="inline" className="mb-6">Your answers stay here. Checking them needs a connection.</OfflineBanner>
-          <PageHeader breadcrumb={[{ label: 'Accessible forms', href: '#course' }, { label: 'Quiz' }]} title={title}
-            description={loading || loadFailed ? undefined : `${n(questions.length)} ${questions.length === 1 ? 'question' : 'questions'}, no time limit. Get ${n(pass)} right to pass; you can try as many times as you like. Questions marked * need an answer.`} />
-          {loadFailed ? <div className="pt-6"><EmptyLoadFailed title="Couldn’t load the quiz" onRetry={onRetry} headingLevel={2} /></div>
-            : loading ? <Card className="mt-6"><Skeleton shape="text" lines={6} label="Loading the quiz" /></Card> : (
-          <div className="flex flex-col gap-6 pt-6">
-            {checked ? (
-              <section aria-labelledby="quiz-score" className="flex flex-col items-start gap-3">
-                <h2 id="quiz-score" ref={result} tabIndex={-1} className="m-0 text-2xl font-semibold outline-none">
-                  {score >= pass ? 'You passed' : 'Not passed yet'}: {n(score)} of {n(questions.length)} right
-                </h2>
-                <p className="m-0">{score >= pass ? 'The next lesson is open.' : `Get ${n(pass)} right to pass. Each question below says why its answer is right.`}</p>
-                <div className="flex flex-wrap gap-2">
-                  {score >= pass ? <Link href="#next">Go to the next lesson</Link> : null}
-                  <Button variant={score >= pass ? 'secondary' : 'primary'} onClick={again}>Try again</Button>
+      <AppHeader product="Acme Learning" size="prose"><Link href="#course">Back to the course</Link></AppHeader>
+      <Container as="main" size="prose" className="flex flex-col gap-8 py-8 outline-none" id="main" aria-busy={loading && !loadFailed ? true : undefined}>
+        <OfflineBanner online={online} placement="inline">Your answers stay here. Your score needs a connection to save.</OfflineBanner>
+        <div className="flex flex-col gap-3">
+          <div className="flex flex-wrap items-baseline justify-between gap-x-4 gap-y-1">
+            <h1 className="m-0 text-base font-semibold">{title}</h1>
+            {q && !loading && !loadFailed ? <p className="m-0 text-sm text-fg-secondary">Question {n(at + 1)} of {n(questions.length)}</p> : null}
+          </div>
+          {loading || loadFailed || !questions.length ? null : (
+            <div aria-hidden="true" className="flex gap-1.5">
+              {questions.map((x, i) => {
+                const known = i < at || (i === at && checked);
+                return <span key={x.id} className={`h-2 flex-1 rounded-full ${known ? (isRight(x) ? 'bg-success' : 'bg-danger') : i === at ? 'bg-accent' : 'bg-border'}`} />;
+              })}
+            </div>
+          )}
+        </div>
+        {loadFailed ? <EmptyLoadFailed title="Couldn’t load the quiz" onRetry={onRetry} headingLevel={2} />
+          : loading ? <Skeleton shape="text" lines={6} label="Loading the quiz" />
+          : q ? (
+            <form key={q.id} onSubmit={check} noValidate aria-label="Quiz" className="flex flex-col gap-6">
+              <div className="flex flex-col gap-2">
+                <Heading level={2} size="2xl" id="quiz-question" ref={heading} tabIndex={-1} className="text-balance outline-none">{q.question}{q.answer.length > 1 ? <span className="sr-only"> Choose all that apply.</span> : null}</Heading>
+                <p className="m-0 text-fg-secondary" aria-hidden={q.answer.length > 1 ? true : undefined}>{q.answer.length > 1 ? 'Choose all that apply.' : 'Choose one.'}</p>
+              </div>
+              <div ref={group} className="flex flex-col gap-3">
+                {q.answer.length > 1 ? (
+                  <CheckboxGroup {...names} value={mine} onValueChange={(v: string[]) => choose(v)}>
+                    {q.options.map((o) => <Checkbox key={o.value} {...option(o)} />)}
+                  </CheckboxGroup>
+                ) : (
+                  <RadioGroup {...names} name={`quiz-${q.id}`} value={mine[0] ?? ''} onValueChange={(v: string) => choose([v])}>
+                    {q.options.map((o) => <Radio key={o.value} {...option(o)} />)}
+                  </RadioGroup>
+                )}
+                {missing ? <p id="quiz-error" role="alert" className="m-0 flex items-center gap-2 text-sm font-medium text-danger"><Icon name="error" size="sm" />Choose an answer.</p> : null}
+              </div>
+              {checked ? (
+                <div className={`flex flex-col gap-4 rounded-lg p-5 ${isRight(q) ? 'bg-success-subtle' : 'bg-danger-subtle'}`}>
+                  <div className="flex flex-col gap-1">
+                    <h3 ref={verdict} tabIndex={-1} className="m-0 text-lg font-semibold outline-none">{isRight(q) ? 'Right' : 'Not quite'}</h3>
+                    <p className="m-0">{isRight(q) ? '' : `The answer: ${answer(q)}. `}{q.why}</p>
+                  </div>
+                  <Button key="next" size="lg" className="self-start" onClick={next}>{at + 1 < questions.length ? 'Next question' : 'See your score'}</Button>
+                </div>
+              ) : (
+                <div className="flex flex-wrap items-center gap-4">
+                  <Button key="check" type="submit" size="lg">Check answer</Button>
+                  <p className="m-0 text-sm text-fg-secondary">No time limit. Get {n(pass)} right to pass.</p>
+                </div>
+              )}
+            </form>
+          ) : done ? (
+            <div className="flex flex-col gap-10">
+              <section aria-labelledby="quiz-score" className="flex flex-col items-start gap-5">
+                <div className="flex flex-col gap-2">
+                  <Heading level={2} size="2xl" id="quiz-score" ref={heading} tabIndex={-1} className="outline-none">
+                    {score >= pass ? 'You passed' : 'Not passed yet'}: {n(score)} of {n(questions.length)} right
+                  </Heading>
+                  <p className="m-0 max-w-prose text-lg text-fg-secondary">{score >= pass ? 'The next lesson is open.' : `Get ${n(pass)} right to pass. Read why below, then try again as many times as you like.`}</p>
+                </div>
+                <div className="flex flex-wrap items-center gap-3">
+                  {score >= pass ? <Button size="lg" href="#next">Go to the next lesson</Button> : null}
+                  <Button size="lg" variant={score >= pass ? 'secondary' : 'primary'} onClick={again}>Try again</Button>
                 </div>
               </section>
-            ) : (
-              <p id="quiz-progress" role="status" className="m-0 text-sm text-fg-secondary">{n(answered)} of {n(questions.length)} answered</p>
-            )}
-            <form ref={top} onSubmit={check} noValidate aria-label="Quiz" className="flex flex-col gap-6">
-              <ErrorSummary key={tries} errors={errors} {...(editedAt === tries ? { autoFocus: false } : null)} />
-              <ol role="list" className="m-0 flex list-none flex-col gap-6 p-0">
-                {questions.map((q, i) => {
-                  const many = q.answer.length > 1;
-                  const mine = answers[q.id] ?? [];
-                  const right = checked && scoreQuiz([q], answers) === 1;
-                  const label = `${n(i + 1)}. ${q.question}${many ? ' Choose all that apply.' : ''}`;
-                  const error = missing.includes(q.id) ? 'Choose an answer.' : undefined;
-                  return (
-                    <li key={q.id} className="flex flex-col gap-3">
-                      <Field label={label} error={error} group required disabled={checked}>
-                        {many ? (
-                          <CheckboxGroup id={`quiz-${q.id}`} value={mine} onValueChange={(v: string[]) => choose(q.id, v)}>
-                            {q.options.map((o) => <Checkbox key={o.value} value={o.value}>{o.label}</Checkbox>)}
-                          </CheckboxGroup>
-                        ) : (
-                          <RadioGroup id={`quiz-${q.id}`} name={`quiz-${q.id}`} value={mine[0] ?? ''} onValueChange={(v: string) => choose(q.id, [v])}>
-                            {q.options.map((o) => <Radio key={o.value} value={o.value}>{o.label}</Radio>)}
-                          </RadioGroup>
-                        )}
-                      </Field>
-                      {checked ? (
-                        <Alert tone={right ? 'success' : 'warning'} title={right ? 'Right' : 'Not quite'}>
-                          {right ? '' : `The answer: ${q.options.filter((o) => q.answer.includes(o.value)).map((o) => o.label).join(', and ')}. `}{q.why}
-                        </Alert>
-                      ) : null}
+              <section aria-labelledby="quiz-review" className="flex flex-col gap-2">
+                <Heading level={2} size="lg" id="quiz-review">Your answers</Heading>
+                <ol role="list" className="m-0 flex list-none flex-col divide-y divide-separator p-0">
+                  {questions.map((x) => (
+                    <li key={x.id} className="flex gap-3 py-5">
+                      <Icon name={isRight(x) ? 'check_circle' : 'cancel'} className={`mt-0.5 shrink-0 ${isRight(x) ? 'text-success' : 'text-danger'}`} />
+                      <div className="flex min-w-0 flex-col gap-1">
+                        <h3 className="m-0 text-base font-semibold">{x.question}</h3>
+                        <p className="m-0"><span className="font-medium">{isRight(x) ? 'Right' : 'Not quite'}.</span> {answer(x)}.</p>
+                        <p className="m-0 text-sm text-fg-secondary">{x.why}</p>
+                      </div>
                     </li>
-                  );
-                })}
-              </ol>
-              {checked || !questions.length ? null : <Button type="submit" className="self-start">Check answers</Button>}
-            </form>
-          </div>
-          )}
-        </Stack>
+                  ))}
+                </ol>
+              </section>
+            </div>
+          ) : null}
       </Container>
     </div>
   );

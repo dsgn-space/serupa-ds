@@ -1,11 +1,9 @@
 'use client';
 import * as React from 'react';
-import { SkipLink } from '../../components/SkipLink/SkipLink';
 import { Heading } from '../../components/Heading/Heading';
 import { Button } from '../../components/Button/Button';
 import { Avatar } from '../../components/Avatar/Avatar';
 import { Badge } from '../../components/Badge/Badge';
-import { Card } from '../../components/Card/Card';
 import { Dialog } from '../../components/Dialog/Dialog';
 import { Field } from '../../components/Field/Field';
 import { Select } from '../../components/Select/Select';
@@ -19,8 +17,10 @@ import { formatNumber } from '../../components/FormattedNumber/formatNumber';
 import { useLocale } from '../../internal/provider';
 import { announce } from '../../internal/announce';
 import { OfflineBanner } from '../../components/OfflineBanner/OfflineBanner';
-import { Container } from '../../components/Container/Container';
 import { Stack } from '../../components/Stack/Stack';
+import { Workspace } from '../../blocks/Workspace/Workspace';
+import { IconButton } from '../../components/IconButton/IconButton';
+import { ANA, BUDI, CHEN, DEWI } from './teamMembersPictures';
 
 /* Team members: who is on the team, what each may do, inviting more people, and removing someone. For an app to copy.
    What it carries (WCAG 2.2):
@@ -70,10 +70,10 @@ export interface TeamMembersProps {
 }
 
 const demoMembers: TeamMember[] = [
-  { id: 'u1', name: 'Ana Lima', email: 'ana@example.com', role: 'owner', you: true },
-  { id: 'u2', name: 'Budi Santoso', email: 'budi@example.com', role: 'admin' },
-  { id: 'u3', name: 'Chen Wei', email: 'chen@example.com', role: 'member' },
-  { id: 'u4', name: 'Dewi Lestari', email: 'dewi@example.com', role: 'viewer' },
+  { id: 'u1', name: 'Ana Lima', email: 'ana@example.com', role: 'owner', you: true, avatar: ANA },
+  { id: 'u2', name: 'Budi Santoso', email: 'budi@example.com', role: 'admin', avatar: BUDI },
+  { id: 'u3', name: 'Chen Wei', email: 'chen@example.com', role: 'member', avatar: CHEN },
+  { id: 'u4', name: 'Dewi Lestari', email: 'dewi@example.com', role: 'viewer', avatar: DEWI },
 ];
 const demoInvites: TeamInvite[] = [{ email: 'eko@example.com', role: 'member' }];
 
@@ -101,7 +101,7 @@ export function inviteProblem(emails: readonly string[], taken: readonly string[
   return null;
 }
 
-/** The team page: a skip link, a header, then main with the h1 and Invite people, the members, and the open invites. */
+/** The team page: the app’s frame, then main with the h1 and Invite people, the members, and the open invites. */
 export function TeamMembers({ members = demoMembers, invites = demoInvites, onInvite, onRoleChange, onRemove, onResend, onRevoke, loading = false, loadFailed = false, onRetry, invitesFailed = false, online }: TeamMembersProps) {
   const locale = useLocale();
   // A role changed here, with the role `members` had then: once `members` brings another role, that one is shown,
@@ -199,35 +199,31 @@ export function TeamMembers({ members = demoMembers, invites = demoInvites, onIn
   };
 
   return (
-    <div className="min-h-screen bg-bg-sunken text-fg">
-      <SkipLink />
-      <header className="border-b border-separator bg-bg-raised px-4 py-3">
-        <p className="m-0 text-base font-semibold">Acme</p>
-      </header>
-      <Container as="main" size="lg" className="py-8 outline-none" id="main">
-        <Stack gap={6}>
+    <Workspace current="Team">
+        <Stack gap={8}>
           <OfflineBanner online={online} placement="inline">These are the members loaded before you went offline. Inviting and changing roles need a connection.</OfflineBanner>
           <PageHeader title="Team" description="Who can see and change this workspace."
-            primary={{ label: 'Invite people', onSelect: () => ask(true) }} />
+            primary={{ label: 'Invite people', icon: 'person_add', onSelect: () => ask(true) }} />
 
           {loadFailed ? <EmptyLoadFailed title="Couldn’t load your team" onRetry={onRetry} headingLevel={2} /> : loading ? (
-            <Card className="flex flex-col gap-4">
+            <section className="flex flex-col gap-4">
               <Heading level={2} size="lg">Members</Heading>
               <ul role="list" aria-busy="true" className="m-0 flex list-none flex-col gap-4 p-0">
                 {/* One name for all of them: the first row is named, the others are only pictures. */}
                 {[0, 1, 2].map((i) => <li key={i}><Skeleton shape="text" size="sm" lines={2} label={i === 0 ? 'Loading members' : ''} /></li>)}
               </ul>
-            </Card>
+            </section>
           ) : <>
-          <Card className="flex flex-col gap-4">
+          <section className="flex flex-col gap-4">
             <Heading level={2} size="lg" ref={membersHeading} tabIndex={-1} className="outline-none">Members ({formatNumber(shown.length, locale)})</Heading>
-            <ul role="list" className="m-0 flex list-none flex-col divide-y divide-separator p-0">
+            <p className="-mt-3 mb-0 text-sm text-fg-secondary">Admins can invite and remove people, members can edit projects, and viewers can only look.</p>
+            <ul role="list" className="m-0 flex list-none flex-col divide-y divide-separator border-y border-separator p-0">
               {shown.map((m) => {
                 const mine = roles[m.id];
                 const r = m.role === 'owner' ? 'owner' : mine && mine.from === m.role ? mine.to : m.role;
                 return (
                   <li key={m.id} className="flex flex-wrap items-center gap-3 py-3">
-                    <Avatar size="sm" name={m.name} src={m.avatar} alt="" />
+                    <Avatar size="md" name={m.name} src={m.avatar} alt="" />
                     <div className="flex min-w-0 grow basis-40 flex-col">
                       <span className="font-medium">{m.name}{m.you ? <Badge className="ms-2">You</Badge> : null}</span>
                       <span className="text-sm wrap-break-word text-fg-secondary">{m.email}</span>
@@ -238,24 +234,24 @@ export function TeamMembers({ members = demoMembers, invites = demoInvites, onIn
                       <div className="flex items-center gap-3">
                         <Select size="sm" aria-label={`Role for ${m.name}`} value={r} options={options}
                           onChange={(e) => change(m, e.target.value as TeamRole)} className="w-32" />
-                        <Button id={`remove-${m.id}`} size="sm" variant="ghost" aria-label={`Remove ${m.name}`} onClick={() => remove(m)}>Remove</Button>
+                        <IconButton id={`remove-${m.id}`} size="sm" variant="ghost" icon="person_remove" label={`Remove ${m.name}`} onClick={() => remove(m)} />
                       </div>
                     )}
                   </li>
                 );
               })}
             </ul>
-          </Card>
+          </section>
 
-          <Card className="flex flex-col gap-4">
+          <section className="flex flex-col gap-4">
             <Heading level={2} size="lg" ref={invitesHeading} tabIndex={-1} className="outline-none">{invitesFailed ? 'Invites' : `Invites (${formatNumber(open.length, locale)})`}</Heading>
             {invitesFailed ? <EmptyLoadFailed size="sm" headingLevel={3} title="Couldn’t load the invites" description="The members above are up to date." onRetry={onRetry} />
             : open.length ? (
-              <ul role="list" className="m-0 flex list-none flex-col divide-y divide-separator p-0">
+              <ul role="list" className="m-0 flex list-none flex-col divide-y divide-separator border-y border-separator p-0">
                 {open.map((i) => (
                   <li key={i.email} className="flex flex-wrap items-center gap-3 py-3">
                     <div className="flex min-w-0 grow basis-40 flex-col">
-                      <span className="wrap-break-word">{i.email}</span>
+                      <span className="font-medium wrap-break-word">{i.email}</span>
                       <span className="text-sm text-fg-secondary">Invited as {roleName(i.role)}, not joined yet</span>
                     </div>
                     <div className="flex items-center gap-3">
@@ -266,14 +262,14 @@ export function TeamMembers({ members = demoMembers, invites = demoInvites, onIn
                 ))}
               </ul>
             ) : <p className="m-0 text-fg-secondary">No invites waiting.</p>}
-          </Card>
+          </section>
 
           </>}
 
           <Dialog open={inviting} onOpenChange={ask} title="Invite people" description="They get an email with a link to join. It works for 7 days.">
             <form onSubmit={send} noValidate className="flex flex-col gap-4">
               {failed ? <Alert tone="danger">Couldn’t send the invites. Try again.</Alert> : null}
-              <p className="m-0 text-fg-secondary">Fields marked * are required.</p>
+              <p className="m-0 text-sm text-fg-secondary">Fields marked * are required.</p>
               <Field label="Email addresses" id="invite-emails" hint="Separate them with commas or new lines." error={problem ?? undefined} required>
                 <Textarea rows={3} value={text} onChange={(e) => { setText(e.target.value); if (problem) setProblem(null); }} autoComplete="off" inputMode="email" autoCapitalize="off" autoCorrect="off" spellCheck={false} />
               </Field>
@@ -284,8 +280,7 @@ export function TeamMembers({ members = demoMembers, invites = demoInvites, onIn
             </form>
           </Dialog>
         </Stack>
-      </Container>
       <Toaster />
-    </div>
+    </Workspace>
   );
 }

@@ -1,12 +1,7 @@
 'use client';
 import * as React from 'react';
-import { Logo } from '../../components/Logo/Logo';
-import { SkipLink } from '../../components/SkipLink/SkipLink';
-import { Center } from '../../components/Center/Center';
-import { Stack } from '../../components/Stack/Stack';
 import { Heading } from '../../components/Heading/Heading';
 import { Button } from '../../components/Button/Button';
-import { Card } from '../../components/Card/Card';
 import { Link } from '../../components/Link/Link';
 import { Field } from '../../components/Field/Field';
 import { Input } from '../../components/Input/Input';
@@ -19,6 +14,7 @@ import { ErrorSummary, type ErrorSummaryItem } from '../../components/ErrorSumma
 import { Alert } from '../../components/Alert/Alert';
 import { announce } from '../../internal/announce';
 import { OfflineBanner } from '../../components/OfflineBanner/OfflineBanner';
+import { AuthLayout } from '../../blocks/AuthLayout/AuthLayout';
 
 /* Sign-up: name, email, an optional phone, a password whose rules are shown before typing, and the terms; then a
    code sent by email; then done. For an app to copy. What it carries (WCAG 2.2):
@@ -35,10 +31,6 @@ import { OfflineBanner } from '../../components/OfflineBanner/OfflineBanner';
    - 2.4.3, 4.1.3: each new step puts focus on its heading, so the change is said and Tab goes on from there.
    Creating the account and sending the code are the app's job: onSubmit and verify stand in for them. */
 
-// The made-up brand's logo, drawn for light and dark backgrounds: swap in your own files.
-const drawn = (w: number, body: string) => 'data:image/svg+xml,' + encodeURIComponent(`<svg xmlns="http://www.w3.org/2000/svg" width="${w}" height="32" viewBox="0 0 ${w} 32">${body}</svg>`);
-const mark = (bg: string, fg: string) => `<rect width="32" height="32" rx="8" fill="${bg}"/><path d="M9 23 16 8l7 15h-4l-3-7-3 7z" fill="${fg}"/>`;
-const word = (fill: string) => `<text x="42" y="23" font-family="Arial, Helvetica, sans-serif" font-size="20" font-weight="700" fill="${fill}">Acme</text>`;
 
 export interface SignUpValues { name: string; email: string; phone: string; password: string; terms: boolean }
 export type SignUpStep = 'form' | 'code' | 'done';
@@ -148,19 +140,15 @@ export function SignUp({ start = 'form', initial, onSubmit, failed: startFailed,
   };
 
   return (
-    <div className="min-h-screen bg-bg text-fg">
-      <SkipLink />
-      <Center as="main" id="main" vertical className="outline-none">
-        <Stack gap={6}>
+    <AuthLayout>
           <OfflineBanner online={online} placement="inline">Your details stay here. Creating the account needs a connection.</OfflineBanner>
-        <Logo src={drawn(104, mark('#1d4ed8', '#fff') + word('#0f172a'))} darkSrc={drawn(104, mark('#60a5fa', '#0f172a') + word('#f8fafc'))} alt="Acme" />
-        <Card className="flex flex-col gap-4">
+        <div className="flex flex-col gap-5">
           {step === 'form' ? (
             <>
-              <Heading level={1} size="xl" ref={heading} tabIndex={-1} className="outline-none">Create your account</Heading>
+              <Heading level={1} size="3xl" ref={heading} tabIndex={-1} className="outline-none">Create your account</Heading>
               {errors.length ? <ErrorSummary key={tries} errors={errors} headingLevel={2} /> : null}
               <form noValidate onSubmit={submit} className="flex flex-col gap-4">
-                <p className="m-0 text-fg-secondary">Fields marked * are required.</p>
+                <p className="m-0 text-sm text-fg-secondary">Fields marked * are required.</p>
                 <Field label="Name" error={error('sign-up-name')} required>
                   <Input id="sign-up-name" name="name" autoComplete="name" value={v.name} onChange={(e) => set('name')(e.target.value)} />
                 </Field>
@@ -195,7 +183,7 @@ export function SignUp({ start = 'form', initial, onSubmit, failed: startFailed,
             </>
           ) : step === 'code' ? (
             <>
-              <Heading level={1} size="xl" ref={heading} tabIndex={-1} className="outline-none">Check your email</Heading>
+              <Heading level={1} size="3xl" ref={heading} tabIndex={-1} className="outline-none">Check your email</Heading>
               <p className="m-0">We sent a 6-digit code to <strong>{v.email || 'your email'}</strong>. It works for 10 minutes.</p>
               <form noValidate onSubmit={check} className="flex flex-col gap-4">
                 <Field label="Code" error={codeError || undefined}>
@@ -214,14 +202,12 @@ export function SignUp({ start = 'form', initial, onSubmit, failed: startFailed,
             </>
           ) : (
             <>
-              <Heading level={1} size="xl" ref={heading} tabIndex={-1} className="outline-none">Your account is ready</Heading>
+              <Heading level={1} size="3xl" ref={heading} tabIndex={-1} className="outline-none">Your account is ready</Heading>
               <p className="m-0">Welcome, {v.name.trim() || 'there'}. You can change your details later in Settings.</p>
               <Link href="#dashboard">Go to your dashboard</Link>
             </>
           )}
-        </Card>
-        </Stack>
-      </Center>
-    </div>
+        </div>
+    </AuthLayout>
   );
 }

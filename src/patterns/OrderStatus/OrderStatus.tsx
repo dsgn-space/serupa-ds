@@ -2,7 +2,7 @@
 import * as React from 'react';
 import { SkipLink } from '../../components/SkipLink/SkipLink';
 import { Button } from '../../components/Button/Button';
-import { Link } from '../../components/Link/Link';
+import { Heading } from '../../components/Heading/Heading';
 import { Dialog } from '../../components/Dialog/Dialog';
 import { Alert } from '../../components/Alert/Alert';
 import { Card } from '../../components/Card/Card';
@@ -15,16 +15,18 @@ import { FormattedNumber } from '../../components/FormattedNumber/FormattedNumbe
 import { formatNumber } from '../../components/FormattedNumber/formatNumber';
 import { FormattedDate } from '../../components/FormattedDate/FormattedDate';
 import { useLocale } from '../../internal/provider';
+import { SiteHeader } from '../../blocks/SiteHeader/SiteHeader';
 import { PageHeader } from '../../blocks/PageHeader/PageHeader';
 import { EmptyLoadFailed } from '../../blocks/EmptyStates/EmptyStates';
 import { OfflineBanner } from '../../components/OfflineBanner/OfflineBanner';
 import { Container } from '../../components/Container/Container';
 import { Stack } from '../../components/Stack/Stack';
+import { LINEN, TOTE } from './orderStatusPictures';
 
 /* Order status: where an order is, after it's placed: its stage in words, the steps it goes through, what happened
    and when, what was bought, and a way to cancel while that's still possible. For an app to copy. What it carries
    (WCAG 2.2):
-   - 1.4.1, 1.3.1: the stage is a sentence first ("On its way", "Arriving Tuesday, March 4"), so nobody has to read
+   - 1.4.1, 1.3.1: the day it arrives and the stage are sentences first ("Arriving Tuesday, March 4", "On its way"), so nobody has to read
      it off a row of dots. The Stepper under it says which steps are done and which is the current one in words.
    - 1.3.1: what happened is an ordered list, newest first, each event with a time a machine can read.
    - 4.1.3: a delay says so in a warning above the steps, with the reason and the new day.
@@ -54,6 +56,8 @@ export interface OrderItem {
   quantity: number;
   /** The price of one, in the currency's main unit. */
   price: number;
+  /** Its picture. The name is beside it, so it's hidden from screen readers. */
+  picture?: string | undefined;
 }
 export interface OrderInfo {
   /** What the shop calls it: "1042". */
@@ -105,8 +109,8 @@ const demo: OrderInfo = {
     { id: 'e1', at: '2025-02-28T19:22:00', title: 'Order placed', detail: 'Paid by card ending 4242' },
   ],
   items: [
-    { id: 'i1', name: 'Linen shirt, Sand, M', quantity: 2, price: 39 },
-    { id: 'i2', name: 'Canvas tote', quantity: 1, price: 18 },
+    { id: 'i1', name: 'Linen shirt, Sand, M', quantity: 2, price: 39, picture: LINEN },
+    { id: 'i2', name: 'Canvas tote', quantity: 1, price: 18, picture: TOTE },
   ],
   delivery: 0,
   address: ['Ana Lima', 'Jl. Braga No. 12', 'Bandung 40111', 'Indonesia'],
@@ -115,14 +119,14 @@ const demo: OrderInfo = {
 const STAGES: readonly OrderStage[] = ['placed', 'packed', 'shipped', 'delivered'];
 const STEPS = [{ title: 'Placed' }, { title: 'Packed' }, { title: 'Shipped' }, { title: 'Delivered' }];
 
-/** The stage as a sentence, and what comes next: { title: "On its way", detail: "Arriving Tuesday, March 4." }. */
+/** The day it arrives first, as that's what people come to check, then the stage: { title: "Arriving Tuesday, March 4",
+    detail: "On its way: the courier has it." }. Without a day, or once it's done, the stage leads. */
 export function stageWords(order: Pick<OrderInfo, 'stage' | 'cancelled' | 'arriving'>): { title: string; detail: string } {
   if (order.cancelled) return { title: 'Canceled', detail: 'Anything you paid goes back to you within 5 working days.' };
   if (order.stage === 'delivered') return { title: 'Delivered', detail: 'It’s been handed over at the address below.' };
-  const due = order.arriving ? ` Arriving ${order.arriving}.` : '';
-  if (order.stage === 'shipped') return { title: 'On its way', detail: `The courier has it.${due}` };
-  if (order.stage === 'packed') return { title: 'Packed', detail: `It’s waiting for the courier.${due}` };
-  return { title: 'Order placed', detail: `We’re getting it ready.${due}` };
+  const [stage, detail] = order.stage === 'shipped' ? ['On its way', 'The courier has it.']
+    : order.stage === 'packed' ? ['Packed', 'It’s waiting for the courier.'] : ['Order placed', 'We’re getting it ready.'];
+  return order.arriving ? { title: `Arriving ${order.arriving}`, detail: `${stage}. ${detail}` } : { title: stage, detail: detail };
 }
 
 /** Whether the order can still be canceled: only before it has shipped. */
@@ -166,65 +170,83 @@ export function OrderStatus({ order: start = demo, currency = 'USD', onCancel, l
   React.useEffect(() => { if (order.cancelled && !was.current) heading.current?.focus(); was.current = !!order.cancelled; }, [order.cancelled]);
 
   const section = 'flex flex-col gap-4';
-  const h2 = 'm-0 text-lg font-semibold';
+  // The courier's page, once the parcel has left.
+  const track = !order.cancelled && !canCancel(order) ? order.carrier : undefined;
   return (
     <div className="min-h-screen bg-bg text-fg">
       <SkipLink />
-      <header className="flex flex-wrap items-center justify-between gap-3 border-b border-separator bg-bg-raised px-4 py-3">
-        <p className="m-0 text-base font-semibold">Acme</p>
-      </header>
-      <Container as="main" size="md" className="py-8 outline-none" id="main" aria-busy={loading && !loadFailed ? true : undefined}>
+      <SiteHeader bag={2} />
+      <Container as="main" size="lg" className="py-8 outline-none" id="main" aria-busy={loading && !loadFailed ? true : undefined}>
         <Stack gap={0}>
           <OfflineBanner online={online} placement="inline" className="mb-6">This is where your order was when the page loaded. Canceling needs a connection.</OfflineBanner>
           <PageHeader breadcrumb={[{ label: 'Orders', href: '#orders' }, { label: name }]} title={name} headingRef={heading} />
 
-          <div className="flex flex-col gap-8 pt-6">
+          <div className={loading || loadFailed ? 'pt-6' : 'grid grid-cols-1 items-start gap-6 pt-6 lg:grid-cols-3'}>
             {loadFailed ? <EmptyLoadFailed title="Couldn’t load the order" onRetry={onRetry} headingLevel={2} />
               : loading ? <Card><Skeleton shape="text" lines={5} label="Loading order" /></Card> : <>
-                <section aria-labelledby="stage" className={section}>
-                  <h2 id="stage" className="m-0 text-2xl font-semibold">{words.title}</h2>
-                  <p className="m-0 text-fg-secondary">{words.detail}</p>
-                  {order.delay && !order.cancelled ? <Alert tone="warning" title="It’s running late">{order.delay}</Alert> : null}
-                  {order.cancelled ? null : <Stepper aria-label="Order progress" steps={STEPS} current={order.stage === 'delivered' ? STEPS.length : STAGES.indexOf(order.stage)} />}
-                  <div className="flex flex-wrap items-center gap-3">
-                    {order.carrier && !order.cancelled && order.stage !== 'placed' && order.stage !== 'packed'
-                      ? <Link href={order.carrier.href} external>Track the parcel with {order.carrier.name}</Link> : null}
-                    {onCancel && canCancel(order) ? <Button variant="outline" destructive onClick={() => ask(true)} data-print="hide">Cancel order</Button> : null}
-                  </div>
-                  {!order.cancelled && !canCancel(order) && order.stage === 'shipped'
-                    ? <p className="m-0 text-sm text-fg-secondary">It has shipped, so it can’t be canceled. You can send it back once it arrives.</p> : null}
-                </section>
+                <div className="flex min-w-0 flex-col gap-6 lg:col-span-2">
+                  <Card>
+                    <section aria-labelledby="stage" className="flex flex-col gap-5">
+                      <div className="flex flex-wrap items-start gap-4">
+                        <div className="flex min-w-0 grow basis-48 flex-col gap-1">
+                          <Heading level={2} size="2xl" id="stage">{words.title}</Heading>
+                          <p className="m-0 text-fg-secondary">{words.detail}</p>
+                        </div>
+                      </div>
+                      {order.delay && !order.cancelled ? <Alert tone="warning" title="It’s running late">{order.delay}</Alert> : null}
+                      {order.cancelled ? null : <Stepper aria-label="Order progress" steps={STEPS} current={order.stage === 'delivered' ? STEPS.length : STAGES.indexOf(order.stage)} />}
+                      {track || (onCancel && canCancel(order)) ? (
+                        <div className="flex flex-wrap items-center gap-3">
+                          {track ? <Button href={track.href} target="_blank" endIcon="open_in_new">Track the parcel with {track.name}</Button> : null}
+                          {onCancel && canCancel(order) ? <Button variant="outline" destructive onClick={() => ask(true)} data-print="hide">Cancel order</Button> : null}
+                        </div>
+                      ) : null}
+                      {!order.cancelled && !canCancel(order) && order.stage === 'shipped'
+                        ? <p className="m-0 text-sm text-fg-secondary">It has shipped, so it can’t be canceled. You can send it back once it arrives.</p> : null}
+                    </section>
+                  </Card>
 
-                <section aria-labelledby="happened" className={section}>
-                  <h2 id="happened" className={h2}>What’s happened</h2>
-                  <Timeline aria-labelledby="happened">
-                    {order.events.map((e, i) => (
-                      <TimelineItem key={e.id} title={e.title} time={<FormattedDate value={e.at} timeStyle="short" />} tone={i === 0 ? (order.cancelled ? 'danger' : 'primary') : 'neutral'}>{e.detail}</TimelineItem>
-                    ))}
-                  </Timeline>
-                </section>
+                  <Card>
+                    <section aria-labelledby="happened" className={section}>
+                      <Heading level={2} size="lg" id="happened">What’s happened</Heading>
+                      <Timeline aria-labelledby="happened">
+                        {order.events.map((e, i) => (
+                          <TimelineItem key={e.id} title={e.detail ? <>{e.title}<span className="font-normal text-fg-secondary"> · {e.detail}</span></> : e.title}
+                            time={<FormattedDate value={e.at} timeStyle="short" />} tone={i === 0 ? (order.cancelled ? 'danger' : 'primary') : 'neutral'} />
+                        ))}
+                      </Timeline>
+                    </section>
+                  </Card>
+                </div>
 
-                <section aria-labelledby="items" className={section}>
-                  <h2 id="items" className={h2}>Items</h2>
-                  <ul role="list" className="m-0 flex list-none flex-col gap-2 p-0">
-                    {order.items.map((i) => (
-                      <li key={i.id} className="flex flex-wrap justify-between gap-3 border-b border-separator pb-2">
-                        <span>{formatNumber(i.quantity, locale)} × {i.name}</span>
-                        <span>{money(i.price * i.quantity)}</span>
-                      </li>
-                    ))}
-                  </ul>
-                  <DescriptionList layout="split">
-                    <DescriptionItem term="Subtotal">{money(sum)}</DescriptionItem>
-                    <DescriptionItem term="Delivery">{order.delivery ? money(order.delivery) : 'Free'}</DescriptionItem>
-                    <DescriptionItem term="Total" emphasis>{money(sum + order.delivery)}</DescriptionItem>
-                  </DescriptionList>
-                </section>
+                <div className="flex min-w-0 flex-col gap-6">
+                  <Card>
+                    <section aria-labelledby="items" className={section}>
+                      <Heading level={2} size="lg" id="items">Items</Heading>
+                      <ul role="list" className="m-0 flex list-none flex-col gap-4 p-0">
+                        {order.items.map((i) => (
+                          <li key={i.id} className="flex items-center gap-3">
+                            {i.picture ? <img src={i.picture} alt="" className="size-14 shrink-0 rounded-md border border-separator object-cover" /> : null}
+                            <span className="min-w-0 flex-1 text-sm wrap-break-word"><span className="text-fg-secondary">{formatNumber(i.quantity, locale)} × </span>{i.name}</span>
+                            <span className="text-sm tabular-nums">{money(i.price * i.quantity)}</span>
+                          </li>
+                        ))}
+                      </ul>
+                      <DescriptionList layout="split" className="gap-2 border-t border-separator pt-4 text-sm">
+                        <DescriptionItem term="Subtotal">{money(sum)}</DescriptionItem>
+                        <DescriptionItem term="Delivery">{order.delivery ? money(order.delivery) : 'Free'}</DescriptionItem>
+                        <DescriptionItem term="Total" emphasis>{money(sum + order.delivery)}</DescriptionItem>
+                      </DescriptionList>
+                    </section>
+                  </Card>
 
-                <section aria-labelledby="address" className={section}>
-                  <h2 id="address" className={h2}>Delivery address</h2>
-                  <address className="not-italic">{order.address.map((line, i) => <div key={i}>{line}</div>)}</address>
-                </section>
+                  <Card>
+                    <section aria-labelledby="address" className={section}>
+                      <Heading level={2} size="lg" id="address">Delivery address</Heading>
+                      <address className="text-sm not-italic">{order.address.map((line, i) => <div key={i}>{line}</div>)}</address>
+                    </section>
+                  </Card>
+                </div>
               </>}
           </div>
 

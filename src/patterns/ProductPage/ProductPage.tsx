@@ -23,12 +23,14 @@ import { formatNumber } from '../../components/FormattedNumber/formatNumber';
 import { useLocale } from '../../internal/provider';
 import { EmptyLoadFailed } from '../../blocks/EmptyStates/EmptyStates';
 import { OfflineBanner } from '../../components/OfflineBanner/OfflineBanner';
+import { SiteHeader } from '../../blocks/SiteHeader/SiteHeader';
 import { Container } from '../../components/Container/Container';
+import { Avatar } from '../../components/Avatar/Avatar';
 import { Stack } from '../../components/Stack/Stack';
-import { LINEN, LINEN_BACK, LINEN_NAVY } from './productPagePictures';
+import { ANA, CHEN, LINEN, LINEN_BACK, LINEN_NAVY } from './productPagePictures';
 
 /* Product page: one product in a shop, with its pictures, its price, the choices to make (color, size), how many,
-   and Add to cart. For an app to copy. What it carries (WCAG 2.2):
+   and Add to bag. For an app to copy. What it carries (WCAG 2.2):
    - 1.1.1: every picture has its own alt text, which says what that picture shows that the others don't. The
      pictures are a Carousel that never moves on its own, and View full size opens a Lightbox at the one showing,
      which goes through them all by arrows or swipe, and back to the same picture in the Carousel.
@@ -36,11 +38,11 @@ import { LINEN, LINEN_BACK, LINEN_NAVY } from './productPagePictures';
      strike-through alone. The rating is one image named by its value, with the number of reviews as a link to them.
    - 1.3.1, 4.1.2: each choice is a group of radios named by its legend ("Size"). A choice that's sold out stays in
      the group, can't be picked, and says "Sold out" in words.
-   - 3.3.1, 3.3.3: Add to cart with a choice missing says which ("Choose a size.") next to that group, and focus
+   - 3.3.1, 3.3.3: Add to bag with a choice missing says which ("Choose a size.") next to that group, and focus
      goes to its first radio. Nothing is picked for the shopper.
    - 3.3.2, 3.3.4: the quantity is a NumberInput that keeps to what's in stock, and says how many are left when few.
    - 4.1.3: adding shows the button busy, then a toast says what was added, in full ("2 × Linen shirt, Sand, M"),
-     and the cart link's name carries the new count. An add that fails says so above the button, and keeps every choice.
+     and the bag link's name carries the new count. An add that fails says so above the button, and keeps every choice.
    - 2.4.6, 1.3.1: the product's name is the h1; Details, Delivery and Reviews are h2 sections.
    - 4.1.3, 3.3.1: while the product loads, placeholders named once; a failed load says so, with Try again.
    The cart is the app's job: onAddToCart gets the choices and the quantity; reject its promise when adding fails. */
@@ -68,6 +70,8 @@ export interface ProductOption {
 export interface ProductReview {
   id: string;
   author: string;
+  /** Their picture; left out, their initials show. */
+  photo?: string | undefined;
   /** Out of 5. */
   rating: number;
   /** When it was written: an ISO date. */
@@ -87,15 +91,17 @@ export interface ProductInfo {
   rating?: number | undefined;
   pictures: readonly ProductPicture[];
   options: readonly ProductOption[];
-  /** How many are in stock. 0 says "Sold out" in place of Add to cart; 5 or fewer says how many are left. */
+  /** How many are in stock. 0 says "Sold out" in place of Add to bag; 5 or fewer says how many are left. */
   left?: number | undefined;
   /** Facts in pairs: "Fabric" and "100% linen". */
   details: readonly { term: string; value: string }[];
   /** Delivery and returns, in a sentence or two. */
   delivery: string;
+  /** A few short reasons to buy: delivery, returns, care. Left out, none show. */
+  perks?: string[] | undefined;
   reviews: readonly ProductReview[];
 }
-/** What goes in the cart: the choice made for each option, by the option's id, and how many. */
+/** What goes in the bag: the choice made for each option, by the option's id, and how many. */
 export interface ProductCartLine {
   options: Record<string, string>;
   quantity: number;
@@ -106,9 +112,9 @@ export interface ProductPageProps {
   product?: ProductInfo | undefined;
   /** An ISO 4217 code. Default: "USD". */
   currency?: string | undefined;
-  /** How many items the cart holds as the page opens. Default: 0. */
+  /** How many items the bag holds as the page opens. Default: 0. */
   cartCount?: number | undefined;
-  /** Adds to the cart. Return its promise: a rejection says the add failed and keeps every choice. */
+  /** Adds to the bag. Return its promise: a rejection says the add failed and keeps every choice. */
   onAddToCart?: ((line: ProductCartLine) => unknown) | undefined;
   /** The product is on its way: placeholders, named once ("Loading product"). Default: false. */
   loading?: boolean | undefined;
@@ -140,12 +146,14 @@ const demo: ProductInfo = {
     { term: 'Care', value: 'Machine wash at 30 °C, dry on a line' },
     { term: 'Made in', value: 'Bandung, Indonesia' },
   ],
+  perks: ['Free delivery, 3 to 5 working days', 'Free returns for 30 days', 'Washed linen, made in Bandung'],
   delivery: 'Free delivery in 3 to 5 working days. Send it back within 30 days, unworn, and the return is free.',
   reviews: [
-    { id: 'r1', author: 'Ana Lima', rating: 5, date: '2025-02-18', title: 'Soft from the first wear', body: 'Lighter than I expected and it doesn’t cling. The M fits like my other shirts.' },
-    { id: 'r2', author: 'Chen Wei', rating: 4, date: '2025-01-30', title: 'Good shirt, creases fast', body: 'It’s linen, so it creases by lunch. The color is exactly as in the pictures.' },
+    { id: 'r1', author: 'Ana Lima', photo: ANA, rating: 5, date: '2025-02-18', title: 'Soft from the first wear', body: 'Lighter than I expected and it doesn’t cling. The M fits like my other shirts.' },
+    { id: 'r2', author: 'Chen Wei', photo: CHEN, rating: 4, date: '2025-01-30', title: 'Good shirt, creases fast', body: 'It’s linen, so it creases by lunch. The color is exactly as in the pictures.' },
   ],
 };
+
 
 /** The saving on a sale price as a whole percentage, or null when it isn't a sale: saving(39, 52) is 25. */
 export const saving = (price: number, was?: number): number | null => (was != null && was > price ? Math.round((1 - price / was) * 100) : null);
@@ -163,7 +171,7 @@ export function lineName(product: ProductInfo, line: ProductCartLine, count: str
 /** "1 item" or "3 items": English's rule, since the words are English; an app translating them uses its own. */
 export const countItems = (n: number, formatted: string = String(n)): string => (n === 1 ? `${formatted} item` : `${formatted} items`);
 
-/** The product page: a skip link, a header with the cart, then main with the pictures, the product's h1 and its form. */
+/** The product page: a skip link, a header with the bag, then main with the pictures, the product's h1 and its form. */
 export function ProductPage({ product = demo, currency = 'USD', cartCount = 0, onAddToCart, loading = false, loadFailed = false, onRetry, online }: ProductPageProps) {
   const locale = useLocale(undefined);
   const money = (n: number) => <FormattedNumber value={n} format="currency" currency={currency} />;
@@ -185,7 +193,7 @@ export function ProductPage({ product = demo, currency = 'USD', cartCount = 0, o
   const [viewing, setViewing] = React.useState(false);
   const [busy, setBusy] = React.useState(false);
   const inFlight = React.useRef(false);
-  // What's added here counts on top of cartCount; a new cartCount from the app is the cart as it is now.
+  // What's added here counts on top of cartCount; a new cartCount from the app is the bag as it is now.
   const [inCart, setInCart] = React.useState(cartCount);
   const [wasCount, setWasCount] = React.useState(cartCount);
   if (wasCount !== cartCount) { setWasCount(cartCount); setInCart(cartCount); }
@@ -208,7 +216,7 @@ export function ProductPage({ product = demo, currency = 'USD', cartCount = 0, o
     setBusy(true);
     void Promise.resolve().then(() => onAddToCart?.(line)).then(() => {
       setInCart((n) => n + line.quantity);
-      toast({ title: 'Added to your cart', description: lineName(product, line, formatNumber(line.quantity, locale)), tone: 'success' });
+      toast({ title: 'Added to your bag', description: lineName(product, line, formatNumber(line.quantity, locale)), tone: 'success' });
     }, () => setFailed(true)).finally(() => { inFlight.current = false; setBusy(false); });
   };
 
@@ -226,19 +234,31 @@ export function ProductPage({ product = demo, currency = 'USD', cartCount = 0, o
       </div>
     </div>
   ) : (<>
-    <div className="grid grid-cols-1 gap-6 md:grid-cols-2">
-      <div className="flex min-w-0 flex-col items-start gap-3">
+    <div className="grid grid-cols-1 items-start gap-8 md:grid-cols-2 lg:gap-12">
+      <div className="flex min-w-0 flex-col items-start gap-3 top-6 md:sticky">
         <Carousel aria-label={`Pictures of ${product.name}`} index={picture} onIndexChange={setPicture} className="w-full">
           {product.pictures.map((p, i) => <Image key={p.src} src={p.src} alt={p.alt} ratio="square" priority={i === 0} />)}
         </Carousel>
+        {product.pictures.length > 1 ? (
+          <ul role="list" aria-label="Choose a picture" className="m-0 flex list-none flex-wrap gap-3 p-0">
+            {product.pictures.map((p, i) => (
+              <li key={p.src}>
+                <button type="button" aria-label={p.alt} aria-current={i === picture || undefined} onClick={() => setPicture(i)}
+                  className={`block size-16 cursor-pointer overflow-hidden rounded-md border-2 bg-transparent p-0 ${i === picture ? 'border-accent' : 'border-separator'}`}>
+                  <img src={p.src} alt="" className="block size-full object-cover" />
+                </button>
+              </li>
+            ))}
+          </ul>
+        ) : null}
         {product.pictures.length ? <>
-          <Button variant="outline" size="sm" startIcon="zoom_in" onClick={() => setViewing(true)}>View full size</Button>
+          <Button variant="ghost" size="sm" onClick={() => setViewing(true)}>View full size</Button>
           <Lightbox items={product.pictures} open={viewing} onOpenChange={setViewing} index={picture} onIndexChange={setPicture} />
         </> : null}
       </div>
 
-      <div className="flex flex-col gap-4">
-        <h1 className="m-0 text-3xl font-semibold">{product.name}</h1>
+      <div className="flex min-w-0 flex-col gap-5">
+        <h1 className="m-0 text-4xl font-semibold text-balance">{product.name}</h1>
         {product.rating != null ? (
           <div className="flex flex-wrap items-center gap-2 text-sm">
             <Rating readOnly value={product.rating} size="sm" aria-label="Rating" />
@@ -246,7 +266,7 @@ export function ProductPage({ product = demo, currency = 'USD', cartCount = 0, o
           </div>
         ) : null}
         <p className="m-0 flex flex-wrap items-baseline gap-2">
-          <span className="text-2xl font-semibold">{money(product.price)}</span>
+          <span className="text-3xl font-semibold tabular-nums">{money(product.price)}</span>
           {off != null ? <>
             <span className="text-fg-secondary">Was {money(product.was!)}</span>
             {/* Under half a percent rounds to 0: no badge, since "0% off" would say there's none. */}
@@ -256,10 +276,10 @@ export function ProductPage({ product = demo, currency = 'USD', cartCount = 0, o
         <p className="m-0 text-fg-secondary">{product.summary}</p>
 
         {soldOut ? <Alert tone="neutral" title="Sold out">None are left in any size or color.</Alert> : (
-          <form onSubmit={add} noValidate className="flex flex-col gap-4">
+          <form onSubmit={add} noValidate className="flex flex-col gap-5">
             {product.options.map((o) => (
               <Field key={o.id} group label={o.label} required error={missing.includes(o.id) ? `Choose a ${o.label.toLowerCase()}.` : undefined}>
-                <RadioGroup name={`option-${o.id}`} variant="card" orientation="horizontal" value={picked[o.id] ?? null} onValueChange={(v) => pick(o.id, String(v))}>
+                <RadioGroup name={`option-${o.id}`} variant="tile" orientation="horizontal" value={picked[o.id] ?? null} onValueChange={(v) => pick(o.id, String(v))}>
                   {o.choices.map((c) => <Radio key={c.value} value={c.value} disabled={!!c.soldOut} description={c.soldOut ? 'Sold out' : undefined}>
                     {c.swatch ? <span aria-hidden="true" className="inline-block size-4 me-2 align-text-bottom rounded-full border border-border" style={{ backgroundColor: c.swatch }} /> : null}{c.label}
                   </Radio>)}
@@ -269,10 +289,15 @@ export function ProductPage({ product = demo, currency = 'USD', cartCount = 0, o
             <Field label="Quantity" id={quantityId} hint={max != null && max <= 5 ? `Only ${formatNumber(max, locale)} left.` : undefined} className="max-w-40">
               <NumberInput name="quantity" value={quantity} onValueChange={setQuantity} min={1} max={max} steppers="split" />
             </Field>
-            {failed ? <Alert tone="danger">Couldn’t add it to your cart. Try again.</Alert> : null}
-            <div><Button type="submit" size="lg" startIcon="shopping_cart" loading={busy}>Add to cart</Button></div>
+            {failed ? <Alert tone="danger">Couldn’t add it to your bag. Try again.</Alert> : null}
+            <Button type="submit" size="lg" loading={busy} className="w-full">Add to bag</Button>
           </form>
         )}
+        {product.perks?.length ? (
+          <ul role="list" className="m-0 flex list-none flex-col gap-2 border-t border-separator p-0 pt-5 text-sm text-fg-secondary">
+            {product.perks.map((p) => <li key={p}>{p}</li>)}
+          </ul>
+        ) : null}
       </div>
     </div>
 
@@ -291,13 +316,13 @@ export function ProductPage({ product = demo, currency = 'USD', cartCount = 0, o
     <section aria-labelledby={reviewsId} className="flex flex-col gap-4">
       <h2 id={reviewsId} tabIndex={-1} className="m-0 text-lg font-semibold outline-none">Reviews</h2>
       {product.reviews.length ? (
-        <ul className="m-0 flex list-none flex-col gap-4 p-0" role="list">
+        <ul className="m-0 grid list-none gap-x-16 gap-y-10 p-0 md:grid-cols-2" role="list">
           {product.reviews.map((r) => (
-            <li key={r.id} className="flex flex-col gap-1 border-b border-separator pb-4">
+            <li key={r.id} className="flex flex-col gap-2">
               <Rating readOnly value={r.rating} size="sm" aria-label="Rating" />
               <h3 className="m-0 text-base font-semibold">{r.title}</h3>
               <p className="m-0">{r.body}</p>
-              <p className="m-0 text-sm text-fg-secondary">{r.author}, <RelativeTime date={r.date} /></p>
+              <p className="m-0 flex flex-wrap items-center gap-2 text-sm text-fg-secondary"><Avatar size="xs" name={r.author} src={r.photo} alt="" />{r.author}, <RelativeTime date={r.date} /></p>
             </li>
           ))}
         </ul>
@@ -308,10 +333,7 @@ export function ProductPage({ product = demo, currency = 'USD', cartCount = 0, o
   return (
     <div className="min-h-screen bg-bg text-fg">
       <SkipLink />
-      <header className="flex flex-wrap items-center justify-between gap-3 border-b border-separator bg-bg-raised px-4 py-3">
-        <p className="m-0 text-base font-semibold">Acme</p>
-        <Link underline="hover" href="#cart">Cart, {countItems(inCart, formatNumber(inCart, locale))}</Link>
-      </header>
+      <SiteHeader current="Clothes" bag={inCart} person={null} />
       <Container as="main" size="lg" className="py-8 outline-none" id="main">
         <Stack gap={6}>
           <OfflineBanner online={online} placement="inline">This price and stock are from when the page loaded. Adding to your bag needs a connection.</OfflineBanner>

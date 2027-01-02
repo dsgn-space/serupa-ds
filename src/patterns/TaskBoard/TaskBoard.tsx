@@ -1,6 +1,8 @@
 'use client';
 import * as React from 'react';
-import { SkipLink } from '../../components/SkipLink/SkipLink';
+import { Avatar } from '../../components/Avatar/Avatar';
+import { FormattedDate } from '../../components/FormattedDate/FormattedDate';
+import { Icon } from '../../components/Icon/Icon';
 import { Button } from '../../components/Button/Button';
 import { Badge } from '../../components/Badge/Badge';
 import { Dialog } from '../../components/Dialog/Dialog';
@@ -15,8 +17,9 @@ import { useLocale } from '../../internal/provider';
 import { PageHeader } from '../../blocks/PageHeader/PageHeader';
 import { EmptyLoadFailed } from '../../blocks/EmptyStates/EmptyStates';
 import { OfflineBanner } from '../../components/OfflineBanner/OfflineBanner';
-import { Container } from '../../components/Container/Container';
 import { Stack } from '../../components/Stack/Stack';
+import { ANA, BUDI, CHEN } from './taskBoardPictures';
+import { Workspace } from '../../blocks/Workspace/Workspace';
 
 /* Task board: a team's tasks in columns, moved between stages and saved as they move, with a way to add one. For an
    app to copy. What it carries (WCAG 2.2):
@@ -39,6 +42,10 @@ export interface BoardTask {
   title: string;
   /** Who has it: "Ana Lima". */
   assignee?: string | undefined;
+  /** Their photo; without one, their initials. */
+  photo?: string | undefined;
+  /** The day it's due: "2026-11-20". */
+  due?: string | undefined;
   /** A word for its kind: "Bug". */
   tag?: string | undefined;
 }
@@ -71,16 +78,16 @@ export interface TaskBoardProps {
 
 const demo: BoardColumn[] = [
   { id: 'todo', title: 'To do', items: [
-    { id: 't1', title: 'Fix login on Safari', assignee: 'Budi Santoso', tag: 'Bug' },
-    { id: 't2', title: 'Write the release notes', assignee: 'Ana Lima' },
-    { id: 't3', title: 'Translate checkout into Indonesian' },
+    { id: 't1', title: 'Fix login on Safari', due: '2026-11-13', assignee: 'Budi Santoso', photo: BUDI, tag: 'Bug' },
+    { id: 't2', title: 'Write the release notes', assignee: 'Ana Lima', photo: ANA },
+    { id: 't3', title: 'Translate checkout into Indonesian', tag: 'Copy', due: '2026-11-20' },
   ] },
   { id: 'doing', title: 'In progress', limit: 2, items: [
-    { id: 't4', title: 'Dark mode for charts', assignee: 'Ana Lima' },
-    { id: 't5', title: 'Invoice PDF export', assignee: 'Chen Wei' },
+    { id: 't4', title: 'Dark mode for charts', tag: 'Design', due: '2026-11-17', assignee: 'Ana Lima', photo: ANA },
+    { id: 't5', title: 'Invoice PDF export', due: '2026-11-14', assignee: 'Chen Wei', photo: CHEN },
   ] },
-  { id: 'review', title: 'In review', limit: 3, items: [{ id: 't6', title: 'Cart summary block', assignee: 'Budi Santoso' }] },
-  { id: 'done', title: 'Done', items: [{ id: 't7', title: 'Audit form labels', assignee: 'Chen Wei' }] },
+  { id: 'review', title: 'In review', limit: 3, items: [{ id: 't6', title: 'Cart summary block', tag: 'Design', assignee: 'Budi Santoso', photo: BUDI }] },
+  { id: 'done', title: 'Done', items: [{ id: 't7', title: 'Audit form labels', assignee: 'Chen Wei', photo: CHEN }] },
 ];
 
 /** "1 task" or "3 tasks": English's rule, since the words are English; an app translating them uses its own. */
@@ -100,7 +107,7 @@ export function overLimit(columns: readonly BoardColumn[], locale = 'en-US'): st
   return columns.filter((c) => c.limit != null && c.items.length > c.limit).map((c) => `${c.title} has ${countTasks(c.items.length, locale)}, over its limit of ${formatNumber(c.limit!, locale)}.`);
 }
 
-/** The task board: a skip link, a header, then main with the board's h1, New task and the columns. */
+/** The task board: the app’s frame, then main with the board's h1, New task and the columns. */
 export function TaskBoard({ title = 'Sprint 42', columns: start = demo, onMove, onAdd, loading = false, loadFailed = false, onRetry, online }: TaskBoardProps) {
   const locale = useLocale();
   const [columns, setColumns] = React.useState<readonly BoardColumn[]>(start);
@@ -161,23 +168,19 @@ export function TaskBoard({ title = 'Sprint 42', columns: start = demo, onMove, 
   };
 
   const card = (t: BoardTask) => (
-    <div className="flex flex-col items-start gap-1">
-      <span>{t.title}</span>
-      {t.assignee || t.tag ? (
+    <div className="flex flex-col gap-3">
+      <span className="font-medium">{t.title}</span>
+      {t.assignee || t.tag || t.due ? (
         <span className="flex flex-wrap items-center gap-2 text-sm text-fg-secondary">
           {t.tag ? <Badge tone={t.tag === 'Bug' ? 'danger' : 'info'}>{t.tag}</Badge> : null}
-          {t.assignee}
+          {t.due ? <span className="inline-flex items-center gap-1"><Icon name="event" size="sm" /><FormattedDate value={t.due} options={{ month: 'short', day: 'numeric', timeZone: 'UTC' }} /></span> : null}
+          {t.assignee ? <Avatar size="xs" name={t.assignee} src={t.photo} className="ms-auto" /> : null}
         </span>
       ) : null}
     </div>
   );
   return (
-    <div className="min-h-screen bg-bg text-fg">
-      <SkipLink />
-      <header className="flex flex-wrap items-center justify-between gap-3 border-b border-separator bg-bg-raised px-4 py-3">
-        <p className="m-0 text-base font-semibold">Acme</p>
-      </header>
-      <Container as="main" size="xl" className="py-8 outline-none" id="main">
+    <Workspace current="Boards" size="full">
         <Stack gap={0}>
           <OfflineBanner online={online} placement="inline" className="mb-6">This is the board as it was when the page loaded. Moving or adding cards needs a connection.</OfflineBanner>
           <PageHeader breadcrumb={[{ label: 'Boards', href: '#boards' }, { label: title }]} title={title}
@@ -189,7 +192,7 @@ export function TaskBoard({ title = 'Sprint 42', columns: start = demo, onMove, 
               {!loading && over.length ? (
                 <Alert tone="warning" role="status" title={over.join(' ')}>Finish or move a task before starting another.</Alert>
               ) : null}
-              <Kanban aria-label={title} headingLevel={2} dragFrom="item" loading={loading} loadingLabel="Loading tasks"
+              <Kanban style={{ '--kanban-column-width': 'var(--spacing-56)' } as React.CSSProperties} aria-label={title} headingLevel={2} dragFrom="item" loading={loading} loadingLabel="Loading tasks"
                 columns={loading ? columns.map((c) => ({ ...c, items: [] })) : columns}
                 getKey={(t) => t.id} getLabel={(t) => t.title} renderCard={card} onMove={move} />
             </>}
@@ -198,7 +201,7 @@ export function TaskBoard({ title = 'Sprint 42', columns: start = demo, onMove, 
           <Dialog open={adding} onOpenChange={ask} title="New task">
             <form onSubmit={add} noValidate className="flex flex-col gap-4">
               {addFailed ? <Alert tone="danger">Couldn’t add the task. Try again.</Alert> : null}
-              <p className="m-0 text-fg-secondary">Fields marked * are required.</p>
+              <p className="m-0 text-sm text-fg-secondary">Fields marked * are required.</p>
               <Field label="Title" id="task-title" hint="A few words that say what’s to be done." error={titleError ?? undefined} required>
                 <Input name="title" value={draft.title} autoComplete="off" onChange={(e) => { setDraft({ ...draft, title: e.target.value }); if (titleError) setTitleError(null); }} />
               </Field>
@@ -212,8 +215,7 @@ export function TaskBoard({ title = 'Sprint 42', columns: start = demo, onMove, 
             </form>
           </Dialog>
         </Stack>
-      </Container>
       <Toaster />
-    </div>
+    </Workspace>
   );
 }

@@ -100,7 +100,7 @@ export function StayPage({ place = demoPlace, today = '2026-03-11', defaultDates
         <main id="main" className="outline-none" aria-busy={loading && !loadFailed ? true : undefined}>
           <Container size="xl" className="py-8">
             <Heading level={1} className="sr-only">A place to stay</Heading>
-            {loadFailed ? <Card><EmptyLoadFailed title="Couldn’t load this place" onRetry={onRetry} headingLevel={2} /></Card> : <Skeleton shape="text" lines={10} label="Loading the place" />}
+            {loadFailed ? <EmptyLoadFailed title="Couldn’t load this place" onRetry={onRetry} headingLevel={2} /> : <Skeleton shape="text" lines={10} label="Loading the place" />}
           </Container>
         </main>
       </div>

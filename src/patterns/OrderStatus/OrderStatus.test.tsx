@@ -18,9 +18,9 @@ const order = (over: Partial<OrderInfo> = {}): OrderInfo => ({
 // order that has shipped says why it can't be canceled.
 describe('Patterns/Order status', () => {
   test('the stage in words, whether it can be canceled, and what the items cost', () => {
-    expect(stageWords({ stage: 'placed', arriving: 'Friday' })).toEqual({ title: 'Order placed', detail: 'We’re getting it ready. Arriving Friday.' });
+    expect(stageWords({ stage: 'placed', arriving: 'Friday' })).toEqual({ title: 'Arriving Friday', detail: 'Order placed. We’re getting it ready.' });
     expect(stageWords({ stage: 'packed' })).toEqual({ title: 'Packed', detail: 'It’s waiting for the courier.' });
-    expect(stageWords({ stage: 'shipped', arriving: 'Friday' }).title).toBe('On its way');
+    expect(stageWords({ stage: 'shipped' }).title).toBe('On its way');
     expect(stageWords({ stage: 'delivered', arriving: 'Friday' }).detail).not.toContain('Arriving');
     expect(stageWords({ stage: 'shipped', cancelled: true }).title).toBe('Canceled');
     expect([canCancel({ stage: 'placed' }), canCancel({ stage: 'packed' }), canCancel({ stage: 'shipped' }), canCancel({ stage: 'delivered' }), canCancel({ stage: 'placed', cancelled: true })]).toEqual([true, true, false, false, false]);
@@ -30,8 +30,8 @@ describe('Patterns/Order status', () => {
   test('one main and h1 named by the order, the skip link first, the stage as the first h2, and the steps named', async () => {
     const screen = await render(<OrderStatus order={order()} />);
     expect([document.querySelectorAll('main').length, document.querySelector('h1')?.textContent]).toEqual([1, 'Order 77']);
-    expect(screen.getByRole('heading', { level: 2 }).elements().map((h) => h.textContent)).toEqual(['Packed', 'What’s happened', 'Items', 'Delivery address']);
-    expect(document.body.textContent).toContain('It’s waiting for the courier. Arriving Friday.');
+    expect(screen.getByRole('heading', { level: 2 }).elements().map((h) => h.textContent)).toEqual(['Arriving Friday', 'What’s happened', 'Items', 'Delivery address']);
+    expect(document.body.textContent).toContain('Packed. It’s waiting for the courier.');
     await expect.element(screen.getByRole('navigation', { name: 'Order progress' })).toBeVisible();
     await userEvent.tab();
     expect(active().getAttribute('href')).toBe('#main');
@@ -65,7 +65,7 @@ describe('Patterns/Order status', () => {
     await dialog.getByRole('button', { name: 'Keep order' }).click();
     await expect.poll(() => active()).toBe(open.element());
     expect(onCancel).not.toHaveBeenCalled();
-    expect(document.querySelector('h2')?.textContent).toBe('Packed');
+    expect(document.querySelector('h2')?.textContent).toBe('Arriving Friday');
   });
 
   test('confirming cancels: the stage says so, the steps and the button go, focus is on the h1, and a toast says so', async () => {
@@ -90,7 +90,7 @@ describe('Patterns/Order status', () => {
     const dialog = screen.getByRole('dialog');
     await dialog.getByRole('button', { name: 'Cancel order' }).click();
     await expect.element(dialog.getByRole('alert').filter({ hasText: 'Couldn’t cancel the order. Try again.' })).toBeVisible();
-    expect(document.querySelector('h2')?.textContent).toBe('Packed');
+    expect(document.querySelector('h2')?.textContent).toBe('Arriving Friday');
     // Asking again starts without the old message.
     await dialog.getByRole('button', { name: 'Keep order' }).click();
     await screen.getByRole('button', { name: 'Cancel order' }).click();

@@ -1,6 +1,5 @@
 'use client';
 import * as React from 'react';
-import { SkipLink } from '../../components/SkipLink/SkipLink';
 import { Button } from '../../components/Button/Button';
 import { SplitButton } from '../../components/SplitButton/SplitButton';
 import { MenuItem } from '../../components/Menu/Menu';
@@ -24,8 +23,11 @@ import { ErrorSummary, type ErrorSummaryItem } from '../../components/ErrorSumma
 import { FormattedDate } from '../../components/FormattedDate/FormattedDate';
 import { PageHeader } from '../../blocks/PageHeader/PageHeader';
 import { OfflineBanner } from '../../components/OfflineBanner/OfflineBanner';
-import { Container } from '../../components/Container/Container';
+import { Icon } from '../../components/Icon/Icon';
+import { IconButton } from '../../components/IconButton/IconButton';
+import { IconTile } from '../../components/IconTile/IconTile';
 import { Stack } from '../../components/Stack/Stack';
+import { Workspace, type WorkspaceGroup } from '../../blocks/Workspace/Workspace';
 
 /* Expense report: add what you spent, one expense at a time, see them in a table with the total, and send the report
    to be paid back. For an app to copy. What it carries (WCAG 2.2):
@@ -108,7 +110,17 @@ export function expenseProblems(d: Draft, today: string, receiptOver: number): P
 /** The expenses that need a receipt and have none. */
 export const missingReceipts = (expenses: readonly Expense[], receiptOver: number) => expenses.filter((e) => e.amount > receiptOver && !e.receipt);
 
-/** The report's page: a skip link, a header, then main with the h1, the add form, the expenses and Send. */
+/** The report's page: the app’s frame, then main with the h1, the add form, the expenses and Send. */
+// The places in this app. Yours go here.
+const PLACES: WorkspaceGroup[] = [{ links: [
+  { label: 'Home', href: '#home', icon: 'home' },
+  { label: 'Time off', href: '#time-off', icon: 'beach_access' },
+  { label: 'Timesheets', href: '#timesheets', icon: 'schedule' },
+  { label: 'Expenses', href: '#expenses', icon: 'receipt_long' },
+  { label: 'Approvals', href: '#approvals', icon: 'task_alt' },
+  { label: 'Your team', href: '#team', icon: 'group' },
+] }];
+
 /** The add form's parts, in the order they show. */
 const PARTS = ['date', 'category', 'what', 'amount', 'receipt'] as const;
 
@@ -178,13 +190,7 @@ export function ExpenseReport({ title = 'Trip to Bandung, February', expenses = 
   React.useEffect(() => { if (sent) answer.current?.focus(); }, [sent]);
 
   return (
-    <div className="min-h-screen bg-bg text-fg">
-      <SkipLink />
-      <header className="flex flex-wrap items-center justify-between gap-3 border-b border-separator bg-bg-raised px-4 py-3">
-        <p className="m-0 text-base font-semibold">Acme expenses</p>
-        <Link underline="hover" href="#reports">Your reports</Link>
-      </header>
-      <Container as="main" size="lg" className="py-8 outline-none" id="main" aria-busy={loading && !loadFailed ? true : undefined}>
+    <Workspace current="Expenses" product="Acme People" nav={PLACES} busy={loading && !loadFailed}>
         <Stack gap={0}>
           <OfflineBanner online={online} placement="inline" className="mb-6">Your expenses stay here. Sending the report needs a connection.</OfflineBanner>
           <PageHeader breadcrumb={[{ label: 'Your reports', href: '#reports' }, { label: title }]} title={title}
@@ -194,17 +200,58 @@ export function ExpenseReport({ title = 'Trip to Bandung, February', expenses = 
           <div className="flex flex-col gap-8 pt-6">
             {sent ? (
               <section aria-labelledby="report-sent" className="flex flex-col items-start gap-3">
+                <IconTile icon="check_circle" tone="success" size="lg" />
                 <h2 id="report-sent" ref={answer} tabIndex={-1} className="m-0 text-2xl font-semibold outline-none">Sent for approval</h2>
                 <p className="m-0">{`${formatNumber(sent.length, locale)} ${sent.length === 1 ? 'expense' : 'expenses'}`}, {money(sent.reduce((s, e) => s + e.amount, 0))} in all. Once your manager approves it, it’s paid with your next salary; we’ll email you either way.</p>
                 <Link href="#reports">Back to your reports</Link>
               </section>
             ) : (
               <>
+                <div className="grid items-start gap-6 lg:grid-cols-3">
+                <div className="flex min-w-0 flex-col gap-8 lg:col-span-2">
+                <section aria-labelledby="expenses" className="flex flex-col gap-4">
+                  <h2 id="expenses" className="m-0 text-lg font-semibold">Expenses</h2>
+                  {list.length ? (
+                    <Table caption="Expenses in this report, with the total" hideCaption pinEnd>
+                      <TableHead><TableRow>
+                        {/* On a phone the date goes under each expense rather than in a column of its own. */}
+                        <TableHeaderCell className="hidden sm:table-cell">Date</TableHeaderCell>
+                        <TableHeaderCell>What</TableHeaderCell>
+                        <TableHeaderCell align="end">Amount</TableHeaderCell>
+                        <TableHeaderCell>Receipt</TableHeaderCell>
+                        <TableHeaderCell data-print="hide"><span className="sr-only">Remove</span></TableHeaderCell>
+                      </TableRow></TableHead>
+                      <TableBody>
+                        {list.map((x) => (
+                          <TableRow key={x.id}>
+                            <TableCell className="hidden whitespace-nowrap sm:table-cell"><FormattedDate value={x.date} /></TableCell>
+                            <TableCell className="wrap-break-word">
+                              <span className="flex items-center gap-3">
+                                <span className="min-w-0"><span className="font-medium">{x.what}</span><span className="block text-sm text-fg-secondary">{label(x.category)}<span className="whitespace-nowrap sm:hidden"> · <FormattedDate value={x.date} /></span></span></span>
+                              </span>
+                            </TableCell>
+                            <TableCell className="text-end tabular-nums">{money(x.amount)}</TableCell>
+                            <TableCell>{x.receipt ? <span className="flex items-center gap-1 wrap-anywhere"><span className="hidden shrink-0 text-fg-secondary sm:inline-flex"><Icon name="attach_file" size="sm" /></span>{x.receipt}</span> : x.amount > receiptOver ? <Badge tone="warning">Receipt needed</Badge> : <span className="text-fg-secondary">Not needed</span>}</TableCell>
+                            <TableCell data-print="hide"><IconButton id={`expense-remove-${x.id}`} icon="delete" size="sm" variant="ghost" onClick={() => remove(x)} label={`Remove: ${x.what}`} /></TableCell>
+                          </TableRow>
+                        ))}
+                      </TableBody>
+                      <TableFoot>
+                        <TableRow>
+                          <TableCell className="hidden sm:table-cell" /><TableCell className="font-semibold">Total</TableCell>
+                          <TableCell className="text-end font-semibold tabular-nums">{money(total)}</TableCell>
+                          <TableCell /><TableCell data-print="hide" />
+                        </TableRow>
+                      </TableFoot>
+                    </Table>
+                  ) : <p className="m-0 text-fg-secondary">None yet. Each one you add shows here, with the total.</p>}
+                </section>
+
                 <Card data-print="hide">
                   <form onSubmit={add} noValidate aria-labelledby="add-expense" className="flex flex-col gap-4">
                     <h2 id="add-expense" className="m-0 text-lg font-semibold">Add an expense</h2>
                     <ErrorSummary key={tries} errors={errors} headingLevel={3} />
-                    <p className="m-0 text-fg-secondary">Fields marked * are required.</p>
+                    <p className="m-0 text-sm text-fg-secondary">Fields marked * are required.</p>
                     <div className="grid gap-4 sm:grid-cols-2">
                       <Field label="Date" error={problems.date} required>
                         <DateField id="expense-date" value={d.date} max={today} onValueChange={(v) => edit({ date: v })} />
@@ -223,56 +270,28 @@ export function ExpenseReport({ title = 'Trip to Bandung, February', expenses = 
                       <FileUpload id="expense-receipt" accept="image/*,.pdf" maxSize={10 * 1024 * 1024} hint={`A photo or PDF. Needed over ${money(receiptOver)}.`}
                         files={d.receipt ? [d.receipt] : []} onFilesChange={(f) => edit({ receipt: f.at(-1) ?? null })} />
                     </Field>
-                    <Button type="submit" variant="secondary" className="self-start">Add expense</Button>
+                    <Button type="submit" variant="secondary" startIcon="add" className="self-start">Add expense</Button>
                   </form>
                 </Card>
-
-                <section aria-labelledby="expenses" className="flex flex-col gap-4">
-                  <h2 id="expenses" className="m-0 text-lg font-semibold">Expenses</h2>
-                  {list.length ? (
-                    <Table caption="Expenses in this report, with the total" hideCaption pinEnd>
-                      <TableHead><TableRow>
-                        <TableHeaderCell>Date</TableHeaderCell>
-                        <TableHeaderCell>What</TableHeaderCell>
-                        <TableHeaderCell align="end">Amount</TableHeaderCell>
-                        <TableHeaderCell>Receipt</TableHeaderCell>
-                        <TableHeaderCell data-print="hide"><span className="sr-only">Remove</span></TableHeaderCell>
-                      </TableRow></TableHead>
-                      <TableBody>
-                        {list.map((x) => (
-                          <TableRow key={x.id}>
-                            <TableCell className="whitespace-nowrap"><FormattedDate value={x.date} /></TableCell>
-                            <TableCell className="wrap-break-word">{x.what}<span className="block text-sm text-fg-secondary">{label(x.category)}</span></TableCell>
-                            <TableCell className="text-end tabular-nums">{money(x.amount)}</TableCell>
-                            <TableCell>{x.receipt ? <span className="wrap-anywhere">{x.receipt}</span> : x.amount > receiptOver ? <Badge tone="warning">Receipt needed</Badge> : <span className="text-fg-secondary">Not needed</span>}</TableCell>
-                            <TableCell data-print="hide"><Button id={`expense-remove-${x.id}`} size="sm" variant="ghost" onClick={() => remove(x)} aria-label={`Remove: ${x.what}`}>Remove</Button></TableCell>
-                          </TableRow>
-                        ))}
-                      </TableBody>
-                      <TableFoot>
-                        <TableRow>
-                          <TableCell colSpan={2} className="font-semibold">Total</TableCell>
-                          <TableCell className="text-end font-semibold tabular-nums">{money(total)}</TableCell>
-                          <TableCell /><TableCell data-print="hide" />
-                        </TableRow>
-                      </TableFoot>
-                    </Table>
-                  ) : <p className="m-0 text-fg-secondary">None yet. Each one you add shows here, with the total.</p>}
-                </section>
-
-                <div data-print="hide" className="flex flex-col items-start gap-3">
+                </div>
+                <Card className="top-6 lg:sticky">
+                  <div className="flex items-center gap-3">
+                    <p className="m-0"><span className="block text-sm text-fg-secondary">To be paid back</span><span className="text-2xl font-semibold tabular-nums">{money(total)}</span></p>
+                  </div>
+                  <div data-print="hide" className="flex flex-col items-start gap-3">
                   {reportProblem ? <Alert tone="danger">{reportProblem}</Alert> : null}
                   {failed ? <Alert tone="danger">Couldn’t send the report. Try again; nothing is lost.</Alert> : null}
                   {draftFailed ? <Alert tone="danger">Couldn’t save the draft. Try again; nothing is lost.</Alert> : null}
                   <SplitButton loading={busy} onClick={send} menuLabel="More ways to save the report"
                     menu={<MenuItem icon="draft" onSelect={saveDraft}>Save as draft</MenuItem>}>Send for approval</SplitButton>
+                  </div>
+                </Card>
                 </div>
               </>
             )}
           </div>
           </>)}
         </Stack>
-      </Container>
-    </div>
+    </Workspace>
   );
 }

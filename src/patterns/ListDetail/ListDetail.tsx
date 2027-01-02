@@ -1,8 +1,10 @@
 'use client';
 import * as React from 'react';
 import { flushSync } from 'react-dom';
-import { AppShell } from '../../components/AppShell/AppShell';
-import { Center } from '../../components/Center/Center';
+import { Avatar } from '../../components/Avatar/Avatar';
+import { IconTile } from '../../components/IconTile/IconTile';
+import { Workspace } from '../../blocks/Workspace/Workspace';
+import { ANA, BUDI, CHEN, DEWI } from './listDetailPictures';
 import { Stack } from '../../components/Stack/Stack';
 import { Heading } from '../../components/Heading/Heading';
 import { Button } from '../../components/Button/Button';
@@ -37,7 +39,11 @@ import { OfflineBanner } from '../../components/OfflineBanner/OfflineBanner';
    View Transitions are missing they swap at once. The browser's own Back swaps at once: it may animate on its own.
    Loading the messages is the app's job: pass them as `messages`, and onSelect hears which one is open. */
 
-export interface Message { id: string; from: string; subject: string; date: string; body: string }
+export interface Message { id: string; from: string; subject: string; date: string; body: string;
+  /** The sender's photo; without one, their initials. */
+  photo?: string | undefined;
+  /** What came with it. */
+  files?: readonly { name: string; size: string; href: string }[] | undefined }
 
 export interface ListDetailProps {
   /** The messages, newest first. Default: a demo inbox. */
@@ -58,10 +64,10 @@ export interface ListDetailProps {
 }
 
 const demo: Message[] = [
-  { id: 'm1', from: 'Ana Lima', subject: 'Launch checklist', date: '2026-11-06', body: 'Three of five steps are done. The pricing page and the forms are still to check.' },
-  { id: 'm2', from: 'Budi Santoso', subject: 'Invoice for October', date: '2026-11-05', body: 'The invoice is attached. It is due at the end of the month.' },
-  { id: 'm3', from: 'Chen Wei', subject: 'New photos for the home page', date: '2026-11-04', body: 'Here are twelve photos from the shoot. Pick three for the home page.' },
-  { id: 'm4', from: 'Dewi Lestari', subject: 'Help center: new articles', date: '2026-11-02', body: 'Four new articles are ready for review: billing, exports, teams and sign-in.' },
+  { id: 'm1', from: 'Ana Lima', subject: 'Launch checklist', date: '2026-11-06', body: 'Three of five steps are done. The pricing page and the forms are still to check.\n\nThe pricing page needs the new plan names and one more look at the yearly prices. For the forms, I’d like someone to go through them with the keyboard only, from sign-up to the first invoice.\n\nIf both are done by Tuesday we can go live on Thursday morning.', photo: ANA, files: [{ name: 'Launch checklist.pdf', size: '240 kB', href: '#launch-checklist' }] },
+  { id: 'm2', from: 'Budi Santoso', subject: 'Invoice for October', date: '2026-11-05', body: 'The invoice is attached. It is due at the end of the month.', photo: BUDI, files: [{ name: 'Invoice October.pdf', size: '86 kB', href: '#invoice-october' }] },
+  { id: 'm3', from: 'Chen Wei', subject: 'New photos for the home page', date: '2026-11-04', body: 'Here are twelve photos from the shoot. Pick three for the home page.', photo: CHEN },
+  { id: 'm4', from: 'Dewi Lestari', subject: 'Help center: new articles', date: '2026-11-02', body: 'Four new articles are ready for review: billing, exports, teams and sign-in.', photo: DEWI },
 ];
 
 // "6 Nov 2026" (medium) or "6 November 2026" (long) in the reader's locale for "2026-11-06", read as that calendar
@@ -77,7 +83,7 @@ const subscribe = (f: () => void) => { const m = matchMedia(WIDE); m.addEventLis
 /** Whether the screen is wide enough for both panes. */
 function useWide() { return React.useSyncExternalStore(subscribe, () => matchMedia(WIDE).matches, () => true); }
 
-/** The list-and-detail page: a skip link, a header, then main with the list and the open message. */
+/** The list-and-detail page: the app’s frame, then main with the list and the open message. */
 export function ListDetail({ messages = demo, defaultSelected, onSelect, loading = false, loadFailed = false, onRetry, online }: ListDetailProps) {
   const locale = useLocale();
   const wide = useWide();
@@ -131,27 +137,36 @@ export function ListDetail({ messages = demo, defaultSelected, onSelect, loading
       <Heading level={2} size="lg" id="messages-title">Messages ({formatNumber(messages.length, locale)})</Heading>
       <List divided>
         {messages.map((m) => (
-          <ListItem key={m.id} title={subject(m.id, m.subject)} description={<>{m.from} · <time dateTime={m.date}>{day(m.date, locale, 'medium')}</time></>} href={`#${m.id}`}
+          <ListItem key={m.id} leading={<Avatar size="sm" name={m.from} src={m.photo} alt="" />} title={subject(m.id, m.subject)} description={<>{m.from} · <time dateTime={m.date}>{day(m.date, locale, 'medium')}</time></>} href={`#${m.id}`}
             linkProps={{ id: `message-${m.id}` }} selected={open?.id === m.id} onClick={choose(m)} />
         ))}
       </List>
     </section>
   );
   const detail = open ? (
-    <section aria-labelledby="message-title" className="flex min-w-0 flex-col gap-3 p-4">
+    <section aria-labelledby="message-title" className="flex min-w-0 flex-col gap-4 p-4 lg:p-6">
       {/* Pulled back by a ghost button's padding, so its arrow lines up with the heading under it. */}
       {wide ? null : <div className="-ms-3"><Button variant="ghost" startIcon="arrow_back" onClick={back}>Back to messages</Button></div>}
       <Heading level={2} size="lg" id="message-title" ref={heading} tabIndex={-1} className="outline-none">{subject(open.id, open.subject)}</Heading>
-      <p className="m-0 text-sm text-fg-secondary">From {open.from}, <time dateTime={open.date}>{day(open.date, locale, 'long')}</time></p>
-      <p className="m-0 max-w-prose">{open.body}</p>
+      <div className="flex items-center gap-3 border-b border-separator pb-4">
+        <Avatar name={open.from} src={open.photo} alt="" />
+        <p className="m-0 text-sm text-fg-secondary">From {open.from}, <time dateTime={open.date}>{day(open.date, locale, 'long')}</time></p>
+      </div>
+      <p className="m-0 max-w-prose whitespace-pre-line">{open.body}</p>
+      {open.files?.length ? (
+        <ul role="list" aria-label="Attachments" className="m-0 flex list-none flex-wrap gap-3 p-0">
+          {open.files.map((f) => (
+            <li key={f.name}><a href={f.href} className="flex items-center gap-3 rounded-lg border border-separator p-3 text-sm text-fg no-underline">
+              <IconTile icon="attach_file" size="sm" /><span className="flex flex-col"><span className="font-medium">{f.name}</span><span className="text-fg-secondary">{f.size}</span></span>
+            </a></li>
+          ))}
+        </ul>
+      ) : null}
     </section>
   ) : null;
 
   return (
-    <AppShell background="muted" header={<header className="border-b border-separator bg-bg-raised px-4 py-3">
-      <p className="m-0 text-base font-semibold">Acme</p>
-    </header>}>
-      <Center maxWidth="container-6xl" padded={false}>
+    <Workspace current="Inbox" size="full">
         <Stack gap={6}>
           <OfflineBanner online={online} placement="inline">These are the messages loaded before you went offline. New ones show when you’re back.</OfflineBanner>
         <PageHeader title="Inbox" />
@@ -167,7 +182,7 @@ export function ListDetail({ messages = demo, defaultSelected, onSelect, loading
           </section>
         ) : messages.length ? <div className="min-w-0 rounded-lg border border-separator bg-bg-raised">
           {wide ? (
-            <Splitter defaultSize={35} min={25} max={60} separatorLabel="Resize the message list" className="h-96">
+            <Splitter defaultSize={35} min={25} max={60} separatorLabel="Resize the message list" className="min-h-96">
               {list}{detail}
             </Splitter>
           ) : <div style={pane}>{showing && open ? detail : list}</div>}
@@ -176,7 +191,6 @@ export function ListDetail({ messages = demo, defaultSelected, onSelect, loading
             description="When someone writes to you, their message shows up here." />
         )}
         </Stack>
-      </Center>
-    </AppShell>
+    </Workspace>
   );
 }

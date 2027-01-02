@@ -3,11 +3,10 @@ import * as React from 'react';
 import { SkipLink } from '../../components/SkipLink/SkipLink';
 import { Button } from '../../components/Button/Button';
 import { Alert } from '../../components/Alert/Alert';
-import { Card } from '../../components/Card/Card';
-import { Link } from '../../components/Link/Link';
 import { Switch } from '../../components/Switch/Switch';
 import { PageHeader } from '../../blocks/PageHeader/PageHeader';
 import { OfflineBanner } from '../../components/OfflineBanner/OfflineBanner';
+import { SiteHeader } from '../../blocks/SiteHeader/SiteHeader';
 import { Container } from '../../components/Container/Container';
 import { Stack } from '../../components/Stack/Stack';
 
@@ -111,32 +110,29 @@ export function EmailPreferences({ email = 'ana@example.com', topics = demo, onS
   }, [stopped]);
 
   return (
-    <div className="min-h-screen bg-bg-sunken text-fg">
+    <div className="min-h-screen bg-bg text-fg">
       <SkipLink />
-      <header className="flex flex-wrap items-center justify-between gap-3 border-b border-separator bg-bg-raised px-4 py-3">
-        <p className="m-0 text-base font-semibold">Acme</p>
-        <Link underline="hover" href="#shop">Go to the shop</Link>
-      </header>
+      <SiteHeader bag={2} />
       <Container as="main" size="prose" className="py-8 outline-none" ref={page} id="main">
         <Stack gap={0}>
           <OfflineBanner online={online} placement="inline" className="mb-6">Your choices stay here. Saving them needs a connection.</OfflineBanner>
           <PageHeader title="Emails from Acme" description={`Choose what comes to ${email}. Changes take effect within a day.`} />
-          <Card padding="lg" className="mt-6">
+          <div className="pt-6">
             {stopped ? (
-              <section aria-labelledby="stopped" className="flex flex-col items-start gap-3">
+              <section aria-labelledby="stopped" className="flex flex-col items-start gap-4">
                 <h2 id="stopped" ref={answer} tabIndex={-1} className="m-0 text-2xl font-semibold outline-none">You won’t get these emails any more</h2>
-                <p className="m-0">We’ll still send receipts, delivery updates and security alerts, as they’re about orders and your account.</p>
+                <p className="m-0 text-fg-secondary">We’ll still send receipts, delivery updates and security alerts, as they’re about orders and your account.</p>
                 {failed ? <Alert tone="danger">Couldn’t turn them back on. Try again.</Alert> : null}
                 <Button variant="secondary" loading={busy} onClick={turnBack}>Turn them back on</Button>
               </section>
             ) : (
-              <form onSubmit={submit} aria-labelledby="choose" className="flex flex-col gap-4">
-                <h2 id="choose" className="m-0 text-lg font-semibold">What we send</h2>
-                <div className="flex flex-col gap-4">
+              <form onSubmit={submit} aria-labelledby="choose" className="flex flex-col gap-6">
+                <h2 id="choose" className="sr-only">What we send</h2>
+                <div className="flex flex-col divide-y divide-separator border-y border-separator">
                   {topics.map((t) => (
-                    <Switch key={t.id} checked={!!choices[t.id]} description={t.about}
+                    <Switch key={t.id} size="lg" labelPlacement="start" className="w-full justify-between py-5" checked={!!choices[t.id]} description={t.about}
                       onCheckedChange={(on) => { setChoices((c) => ({ ...c, [t.id]: on })); setSaid(''); setFailed(false); }}>
-                      {t.label}
+                      <span className="font-medium">{t.label}</span>
                     </Switch>
                   ))}
                 </div>
@@ -144,12 +140,12 @@ export function EmailPreferences({ email = 'ana@example.com', topics = demo, onS
                 {failed ? <Alert tone="danger">Couldn’t save your choices. Try again; they’re still set as you left them.</Alert> : null}
                 <div className="flex flex-wrap gap-x-2 gap-y-3">
                   <Button type="submit" loading={busy}>Save choices</Button>
-                  <Button variant="secondary" disabled={busy} disabledReason="Your choices are being saved" onClick={stopAll}>Stop all emails</Button>
+                  <Button variant="ghost" disabled={busy} disabledReason="Your choices are being saved" onClick={stopAll}>Stop all emails</Button>
                   <p id="email-saved" role="status" className="m-0 self-center">{said ? `Saved. ${said}` : ''}</p>
                 </div>
               </form>
             )}
-          </Card>
+          </div>
         </Stack>
       </Container>
     </div>

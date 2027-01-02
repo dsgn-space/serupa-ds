@@ -80,7 +80,7 @@ export function RepaymentSchedule({ plans: startPlans = demoPlans, bank = 'BCA, 
           {waiting ? (
             <div className="flex flex-col gap-6">
               <Heading level={1}>Your payments</Heading>
-              <Card>{loadFailed ? <EmptyLoadFailed title="Couldn’t load your payments" onRetry={onRetry} headingLevel={2} /> : <Skeleton shape="text" lines={8} label="Loading your payments" />}</Card>
+              {loadFailed ? <EmptyLoadFailed title="Couldn’t load your payments" onRetry={onRetry} headingLevel={2} /> : <Card><Skeleton shape="text" lines={8} label="Loading your payments" /></Card>}
             </div>
           ) : (
             <div className="flex flex-col items-start gap-4">
@@ -88,7 +88,7 @@ export function RepaymentSchedule({ plans: startPlans = demoPlans, bank = 'BCA, 
               {next ? <><p className="m-0 text-fg-secondary">{`For the ${next.plan.item.toLowerCase()}, payment ${next.n} of ${next.plan.of}. We take it from ${bank}.`}</p><Button size="lg" aria-haspopup="dialog" onClick={() => question(next.plan, false)}>Pay it now</Button></> : null}
             </div>
           )}
-          {waiting ? null : !next ? <Card><EmptyState icon="savings" headingLevel={2} title="Nothing to pay back" description="When you borrow or pay a shop later, every payment shows up here, month by month." /></Card> : (
+          {waiting ? null : !next ? <EmptyState icon="savings" headingLevel={2} title="Nothing to pay back" description="When you borrow or pay a shop later, every payment shows up here, month by month." /> : (
             <>
               <PayMonths lines={lines} money={money} />
               <section aria-labelledby={id} className="flex flex-col gap-4">

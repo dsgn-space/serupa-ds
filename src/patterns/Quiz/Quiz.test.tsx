@@ -12,8 +12,11 @@ const questions: QuizQuestion[] = [
   { id: 'b', question: 'Pick two', options: [{ value: 'p', label: 'Pea' }, { value: 'q', label: 'Queue' }, { value: 'r', label: 'Are' }], answer: ['p', 'q'], why: 'Because p and q.' },
 ];
 
-// Quiz: each question a fieldset named by its question, how many are answered said as they're chosen, a summary of
-// the questions left that takes focus, and once checked the score's heading takes focus, with right or not in words.
+const pick = async (screen: Awaited<ReturnType<typeof render>>, role: 'radio' | 'checkbox', ...names: string[]) => { for (const name of names) await screen.getByRole(role, { name }).click(); };
+const check = (screen: Awaited<ReturnType<typeof render>>) => screen.getByRole('button', { name: 'Check answer' }).click();
+
+// Quiz: one question at a time, its heading naming its answers; whether it was right takes focus and says so in words,
+// then the next question's heading does, and the score's at the end.
 describe('Patterns/Quiz', () => {
   test('the score: every right option chosen and no other', () => {
     expect(scoreQuiz(questions, { a: ['x'], b: ['q', 'p'] })).toBe(2);
@@ -22,53 +25,62 @@ describe('Patterns/Quiz', () => {
     expect(scoreQuiz(questions, {})).toBe(0);
   });
 
-  test('one main and h1, the skip link first, each question a fieldset, and "Choose all that apply" with checkboxes', async () => {
-    const screen = await render(<Quiz />);
+  test('one main and h1, the skip link first, and one question, named by its heading', async () => {
+    const screen = await render(<Quiz questions={questions} />);
     await userEvent.tab();
     expect(active().getAttribute('href')).toBe('#main');
     expect([document.querySelectorAll('main').length, document.querySelectorAll('h1').length]).toEqual([1, 1]);
-    expect(document.querySelectorAll('main fieldset')).toHaveLength(5);
-    expect(screen.getByRole('group', { name: /Choose all that apply/ }).element().querySelectorAll('input[type="checkbox"]')).toHaveLength(3);
-    expect(document.body.textContent).toContain('no time limit');
+    expect(screen.getByRole('radiogroup', { name: 'Pick one' }).elements()).toHaveLength(1);
+    expect(document.body.textContent).not.toContain('Pick two');
+    expect(latin(document.querySelector('main')!.textContent)).toContain('Question 1 of 2');
+    expect(document.body.textContent).toContain('No time limit.');
   });
 
-  test('how many are answered is said; Check with questions left: a summary takes focus and its links reach each question', async () => {
-    const onCheck = vi.fn();
-    const screen = await render(<Quiz questions={questions} onCheck={onCheck} />);
-    await screen.getByRole('radio', { name: 'Ex' }).click();
-    await expect.poll(() => document.getElementById('quiz-progress')?.textContent).toMatch(/^\S+ of \S+ answered$/);
-    expect(document.getElementById('quiz-progress')?.getAttribute('role')).toBe('status');
-    await screen.getByRole('button', { name: 'Check answers' }).click();
-    await expect.poll(() => active().textContent).toMatch(/^There is a problem|^There are/);
-    await screen.getByRole('link', { name: /^Answer question/ }).click();
-    await expect.poll(() => active().getAttribute('type')).toBe('checkbox');
-    expect(document.body.textContent).toContain('Choose an answer.');
-    await screen.getByRole('checkbox', { name: 'Pea' }).click();
+  test('Check answer with nothing chosen says so beside the answers and puts focus on the first', async () => {
+    const screen = await render(<Quiz questions={questions} />);
+    await check(screen);
+    await expect.element(screen.getByRole('alert')).toHaveTextContent('Choose an answer.');
+    expect((active() as HTMLInputElement).value).toBe('x');
+    expect(screen.getByRole('radiogroup').element().getAttribute('aria-describedby')).toContain('quiz-error');
+    await pick(screen, 'radio', 'Ex');
     await expect.poll(() => document.body.textContent).not.toContain('Choose an answer.');
-    expect(onCheck).not.toHaveBeenCalled();
   });
 
-  test('Check: the score takes focus, each question says right or not in words, and Try again starts over', async () => {
+  test('a right answer, then a wrong one, then the score: each takes focus and says it in words; Try again starts over', async () => {
     const onCheck = vi.fn();
     const screen = await render(<Quiz questions={questions} pass={2} onCheck={onCheck} />);
-    await screen.getByRole('radio', { name: 'Ex' }).click();
-    await screen.getByRole('checkbox', { name: 'Pea' }).click();
-    await screen.getByRole('button', { name: 'Check answers' }).click();
+    await pick(screen, 'radio', 'Ex');
+    await check(screen);
+    await expect.poll(() => active().textContent).toBe('Right');
+    expect(document.body.textContent).toContain('Because x.');
+    // Once checked, the answer stays as it was.
+    await screen.getByRole('radio', { name: 'Why' }).click();
+    expect(document.querySelector<HTMLInputElement>('input[value="x"]')?.checked).toBe(true);
+    await screen.getByRole('button', { name: 'Next question' }).click();
+    await expect.poll(() => active().id).toBe('quiz-question');
+    expect(screen.getByRole('group', { name: 'Pick two Choose all that apply.' }).element().querySelectorAll('input[type="checkbox"]')).toHaveLength(3);
+    await pick(screen, 'checkbox', 'Pea');
+    await check(screen);
+    await expect.poll(() => active().textContent).toBe('Not quite');
+    expect(document.body.textContent).toContain('The answer: Pea, and Queue. Because p and q.');
+    expect(onCheck).not.toHaveBeenCalled();
+    await screen.getByRole('button', { name: 'See your score' }).click();
     await expect.poll(() => active().id).toBe('quiz-score');
-    expect(active().textContent).toMatch(/^Not passed yet: /);
+    expect(latin(active().textContent)).toBe('Not passed yet: 1 of 2 right');
     expect(onCheck).toHaveBeenCalledWith({ a: ['x'], b: ['p'] }, 1);
-    expect(document.body.textContent).toContain('RightBecause x.');
-    expect(document.body.textContent).toContain('Not quiteThe answer: Pea, and Queue. Because p and q.');
-    expect(document.querySelector('input[value="y"]')?.matches(':disabled')).toBe(true);
     await screen.getByRole('button', { name: 'Try again' }).click();
-    await expect.poll(() => (active() as HTMLInputElement).value).toBe('x');
+    await expect.poll(() => active().textContent).toBe('Pick one');
     expect([...document.querySelectorAll('input')].some((i) => i.checked)).toBe(false);
-    await screen.getByRole('radio', { name: 'Ex' }).click();
-    await screen.getByRole('checkbox', { name: 'Pea' }).click();
-    await screen.getByRole('checkbox', { name: 'Queue' }).click();
-    await screen.getByRole('button', { name: 'Check answers' }).click();
-    await expect.poll(() => active().textContent).toMatch(/^You passed: /);
-    expect(screen.getByRole('link', { name: 'Go to the next lesson' }).elements()).toHaveLength(1);
+  });
+
+  test('saved answers open on the first question without one, and on the score when each has one', async () => {
+    const screen = await render(<Quiz questions={questions} saved={{ a: ['x'] }} />);
+    expect(screen.getByRole('heading', { level: 2, name: /^Pick two/ }).elements()).toHaveLength(1);
+    await screen.unmount();
+    const whole = await render(<Quiz questions={questions} saved={{ a: ['x'], b: ['p', 'q'] }} />);
+    expect(whole.getByRole('heading', { level: 2, name: /^You passed: / }).elements()).toHaveLength(1);
+    expect(whole.getByRole('link', { name: 'Go to the next lesson' }).elements()).toHaveLength(1);
+    expect(whole.getByRole('heading', { level: 3 }).elements().map((h) => h.textContent)).toEqual(['Pick one', 'Pick two']);
   });
 
   test('while loading, one placeholder; a failed load says so, with Try again', async () => {
@@ -84,30 +96,34 @@ describe('Patterns/Quiz', () => {
 });
 
 describe('Quiz: Gemini, 24 December', () => {
-  test('BUG-005: two quick presses of Check answers score once, and Try again lets it score again', async () => {
+  test('BUG-005: two quick presses of See your score tell the app once, and Try again lets it score again', async () => {
     const onCheck = vi.fn();
-    const screen = await render(<Quiz questions={questions} pass={2} onCheck={onCheck} />);
-    await screen.getByRole('radio', { name: 'Ex' }).click();
-    await screen.getByRole('checkbox', { name: 'Pea' }).click();
-    const btn = screen.getByRole('button', { name: 'Check answers' }).element() as HTMLButtonElement;
-    btn.click();
-    btn.click();
+    const screen = await render(<Quiz questions={questions.slice(0, 1)} onCheck={onCheck} />);
+    const go = async () => {
+      await pick(screen, 'radio', 'Ex');
+      await check(screen);
+      const btn = screen.getByRole('button', { name: 'See your score' }).element() as HTMLButtonElement;
+      btn.click();
+      btn.click();
+    };
+    await go();
     expect(onCheck).toHaveBeenCalledTimes(1);
     await screen.getByRole('button', { name: 'Try again' }).click();
-    await screen.getByRole('radio', { name: 'Ex' }).click();
-    await screen.getByRole('checkbox', { name: 'Pea' }).click();
-    await screen.getByRole('button', { name: 'Check answers' }).click();
+    await go();
     expect(onCheck).toHaveBeenCalledTimes(2);
   });
-  test('BUG-009: a quiz with no questions offers nothing to check and never says passed', async () => {
-    const screen = await render(<Quiz questions={[]} />);
-    expect(screen.getByRole('button', { name: 'Check answers' }).elements()).toHaveLength(0);
-    expect(document.body.textContent).not.toContain('You passed');
+
+  test('a double press on Check answer doesn’t skip what it says', async () => {
+    const screen = await render(<Quiz questions={questions} />);
+    await pick(screen, 'radio', 'Ex');
+    await screen.getByRole('button', { name: 'Check answer' }).dblClick();
+    await expect.poll(() => active().textContent).toBe('Right');
+    expect(screen.getByRole('button', { name: 'Next question' }).elements()).toHaveLength(1);
   });
 
-  test('a quiz of one question says one question', async () => {
-    const screen = await render(<Quiz questions={questions.slice(0, 1)} />);
-    expect(latin(document.querySelector('main')!.textContent)).toContain('1 question, no time limit.');
-    await screen.unmount();
+  test('BUG-009: a quiz with no questions offers nothing to check and never says passed', async () => {
+    const screen = await render(<Quiz questions={[]} />);
+    expect(screen.getByRole('button', { name: 'Check answer' }).elements()).toHaveLength(0);
+    expect(document.body.textContent).not.toContain('You passed');
   });
 });
