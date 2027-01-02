@@ -169,7 +169,7 @@ export function JobApplication({ job = demoJob, onApply, online }: JobApplicatio
               </section>
             ) : (
               <form onSubmit={apply} noValidate aria-labelledby="apply" className="flex flex-col gap-6">
-                <h2 id="apply" className="m-0 text-xl font-semibold">Apply</h2>
+                <h2 id="apply" className="m-0 text-lg font-semibold">Apply</h2>
                 <ErrorSummary key={tries} errors={errors} />
                 <p className="m-0 text-sm text-fg-secondary">Fields marked * are required.</p>
                 <Field label="Full name" id="job-name" error={problems.name} required>

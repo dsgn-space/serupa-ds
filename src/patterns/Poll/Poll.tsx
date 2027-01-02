@@ -5,6 +5,7 @@ import { Alert } from '../../components/Alert/Alert';
 import { Button } from '../../components/Button/Button';
 import { Field } from '../../components/Field/Field';
 import { Meter } from '../../components/Meter/Meter';
+import { Stack } from '../../components/Stack/Stack';
 import { RadioGroup, Radio } from '../../components/Radio/Radio';
 import { ErrorSummary } from '../../components/ErrorSummary/ErrorSummary';
 import { formatNumber } from '../../components/FormattedNumber/formatNumber';
@@ -137,7 +138,7 @@ export function Poll({ question = 'Where should the summer party be?', options =
       <SkipLink />
       <SiteHeader links={LINKS} current="Polls" search={false} />
       <Container as="main" size="prose" className="py-8 outline-none sm:py-12" id="main">
-        <div className="flex flex-col gap-8">
+        <Stack gap={8}>
           <OfflineBanner online={online} placement="inline">These results are from when the page loaded. Voting needs a connection.</OfflineBanner>
           <PageHeader breadcrumb={[{ label: 'Polls', href: '#polls' }, { label: question }]} title={question}
             description={closed ? `This poll has closed. ${votesWords(total)}, until ${closeDay}.` : `${votesWords(total)} so far. Open until ${closeDay}.`} />
@@ -158,7 +159,7 @@ export function Poll({ question = 'Where should the summer party be?', options =
           ) : (
             <section aria-labelledby="poll-results" className="flex flex-col items-start gap-6">
               <div className="flex flex-col gap-1">
-                <h2 id="poll-results" ref={results} tabIndex={-1} className="m-0 text-xl font-semibold outline-none">{closed ? 'Results' : 'Results so far'}</h2>
+                <h2 id="poll-results" ref={results} tabIndex={-1} className="m-0 text-lg font-semibold outline-none">{closed ? 'Results' : 'Results so far'}</h2>
                 {votedFor ? <p className="m-0 text-fg-secondary">You voted for “{votedFor}”.</p> : null}
               </div>
               <ul role="list" className="m-0 flex w-full list-none flex-col gap-6 p-0">
@@ -172,7 +173,7 @@ export function Poll({ question = 'Where should the summer party be?', options =
               {!closed ? <Button size="lg" variant="secondary" onClick={() => { changing.current = true; setChoice(vote ?? ''); setVoting(true); }}>Change your vote</Button> : null}
             </section>
           )}
-        </div>
+        </Stack>
       </Container>
     </div>
   );

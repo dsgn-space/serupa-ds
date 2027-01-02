@@ -207,7 +207,7 @@ export function TeamMembers({ members = demoMembers, invites = demoInvites, onIn
 
           {loadFailed ? <EmptyLoadFailed title="Couldn’t load your team" onRetry={onRetry} headingLevel={2} /> : loading ? (
             <section className="flex flex-col gap-4">
-              <Heading level={2} size="xl">Members</Heading>
+              <Heading level={2} size="lg">Members</Heading>
               <ul role="list" aria-busy="true" className="m-0 flex list-none flex-col gap-4 p-0">
                 {/* One name for all of them: the first row is named, the others are only pictures. */}
                 {[0, 1, 2].map((i) => <li key={i}><Skeleton shape="text" size="sm" lines={2} label={i === 0 ? 'Loading members' : ''} /></li>)}
@@ -215,7 +215,7 @@ export function TeamMembers({ members = demoMembers, invites = demoInvites, onIn
             </section>
           ) : <>
           <section className="flex flex-col gap-4">
-            <Heading level={2} size="xl" ref={membersHeading} tabIndex={-1} className="outline-none">Members ({formatNumber(shown.length, locale)})</Heading>
+            <Heading level={2} size="lg" ref={membersHeading} tabIndex={-1} className="outline-none">Members ({formatNumber(shown.length, locale)})</Heading>
             <p className="-mt-3 mb-0 text-sm text-fg-secondary">Admins can invite and remove people, members can edit projects, and viewers can only look.</p>
             <ul role="list" className="m-0 flex list-none flex-col divide-y divide-separator border-y border-separator p-0">
               {shown.map((m) => {
@@ -244,7 +244,7 @@ export function TeamMembers({ members = demoMembers, invites = demoInvites, onIn
           </section>
 
           <section className="flex flex-col gap-4">
-            <Heading level={2} size="xl" ref={invitesHeading} tabIndex={-1} className="outline-none">{invitesFailed ? 'Invites' : `Invites (${formatNumber(open.length, locale)})`}</Heading>
+            <Heading level={2} size="lg" ref={invitesHeading} tabIndex={-1} className="outline-none">{invitesFailed ? 'Invites' : `Invites (${formatNumber(open.length, locale)})`}</Heading>
             {invitesFailed ? <EmptyLoadFailed size="sm" headingLevel={3} title="Couldn’t load the invites" description="The members above are up to date." onRetry={onRetry} />
             : open.length ? (
               <ul role="list" className="m-0 flex list-none flex-col divide-y divide-separator border-y border-separator p-0">

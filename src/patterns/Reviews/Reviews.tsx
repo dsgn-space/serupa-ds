@@ -117,7 +117,7 @@ export function Reviews({ product = 'Featherlight jacket', reviews = demo, pageS
             : loading ? <Card className="mt-6"><Skeleton shape="text" lines={6} label="Loading reviews" /></Card> : (<>
           <div className="grid grid-cols-1 gap-x-16 gap-y-8 pt-6 md:grid-cols-3">
             <section aria-labelledby="reviews-summary" className="flex flex-col gap-4 top-6 md:sticky md:self-start">
-              <h2 id="reviews-summary" className="m-0 text-xl font-semibold">Overall</h2>
+              <h2 id="reviews-summary" className="m-0 text-lg font-semibold">Overall</h2>
               <div className="flex flex-wrap items-center gap-4">
                 <span aria-hidden="true" className="text-6xl font-semibold tabular-nums">{formatNumber(average, locale, { minimumFractionDigits: 1 })}</span>
                 <div className="flex flex-col gap-1">
@@ -136,7 +136,7 @@ export function Reviews({ product = 'Featherlight jacket', reviews = demo, pageS
               <Button href="#write" variant="secondary" className="self-start">Write a review</Button>
             </section>
             <section aria-labelledby="reviews-list" className="flex flex-col gap-6 md:col-span-2">
-              <h2 id="reviews-list" className="m-0 text-xl font-semibold">What people say</h2>
+              <h2 id="reviews-list" className="m-0 text-lg font-semibold">What people say</h2>
               <div className="flex flex-wrap items-end gap-3">
                 <Field label="Show">
                   <Select value={stars} onChange={(e) => { setStars(e.target.value); setPages(1); }}

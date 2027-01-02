@@ -190,7 +190,7 @@ export function Booking({ place = demo, currency = 'USD', today = '2026-11-05', 
   // Booked, focus goes to the confirmation; "Book other dates" takes it to the form's first heading, not <body>.
   React.useEffect(() => { if (booked) done.current?.focus(); else if (again.current) { again.current = false; datesHeading.current?.focus(); } }, [booked]);
 
-  const h2 = 'm-0 text-xl font-semibold';
+  const h2 = 'm-0 text-lg font-semibold';
   return (
     <div className="min-h-screen bg-bg text-fg">
       <SkipLink />

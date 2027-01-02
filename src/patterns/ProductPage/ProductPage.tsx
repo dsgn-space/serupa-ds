@@ -302,7 +302,7 @@ export function ProductPage({ product = demo, currency = 'USD', cartCount = 0, o
     </div>
 
     <section aria-labelledby={aboutId} className="flex flex-col gap-4">
-      <h2 id={aboutId} className="m-0 text-xl font-semibold">About this product</h2>
+      <h2 id={aboutId} className="m-0 text-lg font-semibold">About this product</h2>
       <Accordion selectionMode="multiple" defaultValue={['details']} headingLevel={3}>
         <AccordionItem value="details" title="Details">
           <DescriptionList layout="inline">
@@ -314,7 +314,7 @@ export function ProductPage({ product = demo, currency = 'USD', cartCount = 0, o
     </section>
 
     <section aria-labelledby={reviewsId} className="flex flex-col gap-4">
-      <h2 id={reviewsId} tabIndex={-1} className="m-0 text-xl font-semibold outline-none">Reviews</h2>
+      <h2 id={reviewsId} tabIndex={-1} className="m-0 text-lg font-semibold outline-none">Reviews</h2>
       {product.reviews.length ? (
         <ul className="m-0 grid list-none gap-x-16 gap-y-10 p-0 md:grid-cols-2" role="list">
           {product.reviews.map((r) => (

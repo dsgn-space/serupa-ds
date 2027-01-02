@@ -222,7 +222,7 @@ export function EventRegistration({ event = demo, currency = 'USD', onRegister, 
               </section>
             ) : (
               <form onSubmit={register} noValidate aria-labelledby="register" className="flex flex-col gap-6">
-                <h2 id="register" className="m-0 text-xl font-semibold">{full ? 'Join the waiting list' : 'Get tickets'}</h2>
+                <h2 id="register" className="m-0 text-lg font-semibold">{full ? 'Join the waiting list' : 'Get tickets'}</h2>
                 {full ? <p className="m-0">It’s full. Leave your name, and we’ll email you if a place comes free.</p> : null}
                 <ErrorSummary key={tries} errors={errors} />
                 <p className="m-0 text-sm text-fg-secondary">Fields marked * are required.</p>

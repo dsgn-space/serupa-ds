@@ -176,3 +176,16 @@
   - radio "Pro" [checked]
   - text: Pro Unlimited projects
 
+# Tiles
+- radiogroup "Size":
+  - radio "XS"
+  - text: XS
+  - radio "S"
+  - text: S
+  - radio "M" [checked]
+  - text: M
+  - radio "L"
+  - text: L
+  - radio "XL" [disabled]
+  - text: XL
+

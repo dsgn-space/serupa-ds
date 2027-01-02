@@ -153,7 +153,6 @@ export function Notifications({ items = demo, onMarkRead, onMarkAllRead, setting
         {unread ? <Badge count={unread} /> : null}
       </Button>
     )}>
-      <NotificationCenter items={all.slice(0, 5)} open={open} onOpenChange={setOpen} onMarkRead={(id) => markRead(id)} onMarkAllRead={() => markAll()} />
         <Stack gap={6}>
           <OfflineBanner online={online} placement="inline">These are the notifications loaded before you went offline. New ones show when you’re back.</OfflineBanner>
           <PageHeader title="Notifications" headingRef={heading}
@@ -188,6 +187,7 @@ export function Notifications({ items = demo, onMarkRead, onMarkAllRead, setting
             <p className="m-0 rounded-lg border border-separator bg-bg-raised p-6 text-center text-fg-secondary">No unread notifications. You’re all caught up.</p>
           )}
         </Stack>
+      <NotificationCenter items={all.slice(0, 5)} open={open} onOpenChange={setOpen} onMarkRead={(id) => markRead(id)} onMarkAllRead={() => markAll()} />
     </Workspace>
   );
 }

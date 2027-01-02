@@ -156,12 +156,12 @@ export function StatusPage({ services = demoServices, incidents = demoIncidents,
             </Alert>
             {open.length ? (
               <section aria-labelledby="status-now" className="flex flex-col gap-2">
-                <h2 id="status-now" className="m-0 text-xl font-semibold">Open incidents</h2>
+                <h2 id="status-now" className="m-0 text-lg font-semibold">Open incidents</h2>
                 <div className="divide-y divide-separator">{open.map((i) => <div key={i.id} className="py-5">{incident(i)}</div>)}</div>
               </section>
             ) : null}
             <section aria-labelledby="status-services" className="flex flex-col gap-4">
-              <h2 id="status-services" className="m-0 text-xl font-semibold">Services</h2>
+              <h2 id="status-services" className="m-0 text-lg font-semibold">Services</h2>
               <ul role="list" className="m-0 flex list-none flex-col divide-y divide-separator border-y border-separator p-0">
                 {services.map((s, n) => (
                   <li key={s.id} className="flex flex-col gap-3 py-5">
@@ -176,12 +176,12 @@ export function StatusPage({ services = demoServices, incidents = demoIncidents,
             </section>
             {past.length ? (
               <section aria-labelledby="status-past" className="flex flex-col gap-2">
-                <h2 id="status-past" className="m-0 text-xl font-semibold">Past incidents</h2>
+                <h2 id="status-past" className="m-0 text-lg font-semibold">Past incidents</h2>
                 <div className="divide-y divide-separator">{past.map((i) => <div key={i.id} className="py-5">{incident(i)}</div>)}</div>
               </section>
             ) : null}
             <section aria-labelledby="status-updates" className="flex flex-col gap-4">
-              <h2 id="status-updates" className="m-0 text-xl font-semibold">Get updates by email</h2>
+              <h2 id="status-updates" className="m-0 text-lg font-semibold">Get updates by email</h2>
               <form onSubmit={subscribe} noValidate className="flex max-w-md flex-col items-start gap-3" aria-labelledby="status-updates">
                 <Field label="Email" id="status-email" hint="We email when an incident starts, changes or ends. Unsubscribe from any email." error={problem || undefined} className="w-full">
                   <Input type="email" autoComplete="email" value={email} onChange={(e) => { setEmail(e.target.value); setProblem(''); }} />

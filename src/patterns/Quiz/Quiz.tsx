@@ -161,7 +161,7 @@ export function Quiz({ title = 'Accessible forms: a quick check', questions = de
           : q ? (
             <form key={q.id} onSubmit={check} noValidate aria-label="Quiz" className="flex flex-col gap-6">
               <div className="flex flex-col gap-2">
-                <Heading level={2} size="3xl" id="quiz-question" ref={heading} tabIndex={-1} className="text-balance outline-none">{q.question}{q.answer.length > 1 ? <span className="sr-only"> Choose all that apply.</span> : null}</Heading>
+                <Heading level={2} size="2xl" id="quiz-question" ref={heading} tabIndex={-1} className="text-balance outline-none">{q.question}{q.answer.length > 1 ? <span className="sr-only"> Choose all that apply.</span> : null}</Heading>
                 <p className="m-0 text-fg-secondary" aria-hidden={q.answer.length > 1 ? true : undefined}>{q.answer.length > 1 ? 'Choose all that apply.' : 'Choose one.'}</p>
               </div>
               <div ref={group} className="flex flex-col gap-3">
@@ -195,7 +195,7 @@ export function Quiz({ title = 'Accessible forms: a quick check', questions = de
             <div className="flex flex-col gap-10">
               <section aria-labelledby="quiz-score" className="flex flex-col items-start gap-5">
                 <div className="flex flex-col gap-2">
-                  <Heading level={2} size="3xl" id="quiz-score" ref={heading} tabIndex={-1} className="outline-none">
+                  <Heading level={2} size="2xl" id="quiz-score" ref={heading} tabIndex={-1} className="outline-none">
                     {score >= pass ? 'You passed' : 'Not passed yet'}: {n(score)} of {n(questions.length)} right
                   </Heading>
                   <p className="m-0 max-w-prose text-lg text-fg-secondary">{score >= pass ? 'The next lesson is open.' : `Get ${n(pass)} right to pass. Read why below, then try again as many times as you like.`}</p>

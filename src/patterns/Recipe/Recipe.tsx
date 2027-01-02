@@ -107,7 +107,7 @@ export function Recipe({ recipe = demo }: RecipeProps) {
             </div>
             <div className="grid grid-cols-1 items-start gap-x-16 gap-y-10 md:grid-cols-3">
               <section aria-labelledby="recipe-ingredients" className="top-6 flex flex-col gap-4 md:sticky">
-                <h2 id="recipe-ingredients" className="m-0 text-xl font-semibold">Ingredients</h2>
+                <h2 id="recipe-ingredients" className="m-0 text-lg font-semibold">Ingredients</h2>
                 <Field label="Servings" hint={`From ${num(1)} to ${num(24)}.`} id="recipe-serves">
                   <NumberInput min={1} max={24} value={serves} onValueChange={setServes} className="max-w-32" />
                 </Field>
@@ -122,7 +122,7 @@ export function Recipe({ recipe = demo }: RecipeProps) {
                 </ul>
               </section>
               <section aria-labelledby="recipe-steps" className="flex flex-col gap-4 md:col-span-2">
-                <h2 id="recipe-steps" className="m-0 text-xl font-semibold">Method</h2>
+                <h2 id="recipe-steps" className="m-0 text-lg font-semibold">Method</h2>
                 <p className="m-0 text-fg-secondary">{done.length === recipe.steps.length ? 'Every step done. Enjoy!' : `${num(done.length)} of ${num(recipe.steps.length)} ${recipe.steps.length === 1 ? 'step' : 'steps'} done.`}</p>
                 <ol role="list" className="m-0 flex list-none flex-col p-0">
                   {recipe.steps.map((s, n) => (

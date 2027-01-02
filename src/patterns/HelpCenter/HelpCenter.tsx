@@ -132,7 +132,7 @@ export function HelpCenter({ topics = demoTopics, questions = demoQuestions, ema
             : loading ? <Card><Skeleton shape="text" lines={6} label="Loading help articles" /></Card> : (<>
 
           <section aria-labelledby="help-topics" className="flex flex-col gap-4">
-            <Heading level={2} size="xl" id="help-topics">Topics</Heading>
+            <Heading level={2} size="lg" id="help-topics">Topics</Heading>
             <ul role="list" className="m-0 grid list-none grid-cols-1 gap-6 p-0 sm:grid-cols-2 lg:grid-cols-4">
               {topics.map((t) => (
                 <li key={t.id} className="flex">
@@ -150,12 +150,12 @@ export function HelpCenter({ topics = demoTopics, questions = demoQuestions, ema
             {state === 'sent' ? (
               <>
                 <IconTile icon="check_circle" tone="success" size="lg" />
-                <Heading level={2} size="xl" id="help-contact" ref={sentHeading} tabIndex={-1} className="outline-none">We got your message</Heading>
+                <Heading level={2} size="lg" id="help-contact" ref={sentHeading} tabIndex={-1} className="outline-none">We got your message</Heading>
                 <p className="m-0">We answer {replyTime}, by email to <strong>{email}</strong>. You don’t need to do anything else.</p>
               </>
             ) : (
               <>
-                <Heading level={2} size="xl" id="help-contact">Write to us</Heading>
+                <Heading level={2} size="lg" id="help-contact">Write to us</Heading>
                 <p className="m-0 text-fg-secondary">A person reads every message and answers {replyTime}, by email to {email}.</p>
                 <form noValidate onSubmit={send} className="flex max-w-xl flex-col gap-4">
                   {state === 'failed' ? <Alert tone="danger">Couldn’t send your message. Try again: your words are still here.</Alert> : null}
