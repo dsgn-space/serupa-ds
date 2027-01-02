@@ -1,9 +1,7 @@
 'use client';
 import * as React from 'react';
-import { SkipLink } from '../../components/SkipLink/SkipLink';
 import { Avatar } from '../../components/Avatar/Avatar';
 import { Badge } from '../../components/Badge/Badge';
-import { Link } from '../../components/Link/Link';
 import { SegmentedControl } from '../../components/SegmentedControl/SegmentedControl';
 import { Table, TableHead, TableBody, TableRow, TableHeaderCell, TableCell } from '../../components/Table/Table';
 import { formatNumber } from '../../components/FormattedNumber/formatNumber';
@@ -14,8 +12,10 @@ import { Card } from '../../components/Card/Card';
 import { PageHeader } from '../../blocks/PageHeader/PageHeader';
 import { OfflineBanner } from '../../components/OfflineBanner/OfflineBanner';
 import { EmptyState } from '../../components/EmptyState/EmptyState';
-import { Container } from '../../components/Container/Container';
+import { Icon } from '../../components/Icon/Icon';
 import { Stack } from '../../components/Stack/Stack';
+import { ANA, CHEN, DEWI, KOFI, LENA, SARA } from './leaderboardPictures';
+import { Workspace, type WorkspaceGroup } from '../../blocks/Workspace/Workspace';
 
 /* Leaderboard: who's ahead this week, this month or of all time, where you are, and who's moving. For an app to copy.
    What it carries (WCAG 2.2):
@@ -28,7 +28,7 @@ import { Stack } from '../../components/Stack/Stack';
    Scoring is the app's job: pass the people and their points for each period. */
 
 export type Period = 'week' | 'month' | 'all';
-export interface Player { id: string; name: string; points: Record<Period, number>; moved?: Partial<Record<Period, number>> | undefined }
+export interface Player { id: string; name: string; photo?: string | undefined; points: Record<Period, number>; moved?: Partial<Record<Period, number>> | undefined }
 
 export interface LeaderboardProps {
   players?: Player[] | undefined;
@@ -47,17 +47,17 @@ export interface LeaderboardProps {
   online?: boolean | undefined;
 }
 
-const P = (id: string, name: string, week: number, month: number, all: number, moved: Partial<Record<Period, number>> = {}): Player => ({ id, name, points: { week, month, all }, moved });
+const P = (id: string, name: string, week: number, month: number, all: number, moved: Partial<Record<Period, number>> = {}, photo?: string): Player => ({ id, name, photo, points: { week, month, all }, moved });
 const demo: Player[] = [
-  P('dewi', 'Dewi Lestari', 420, 1630, 18210, { week: 1, month: 0 }),
-  P('chen', 'Chen Wei', 410, 1720, 20480, { week: -1, month: 2 }),
-  P('sara', 'Sara Haddad', 380, 1490, 15020, { week: 3 }),
-  P('kofi', 'Kofi Mensah', 380, 1210, 9900, { week: 0, month: -1 }),
-  P('lena', 'Lena Vogel', 300, 1490, 12040, { week: -2 }),
+  P('dewi', 'Dewi Lestari', 420, 1630, 18210, { week: 1, month: 0 }, DEWI),
+  P('chen', 'Chen Wei', 410, 1720, 20480, { week: -1, month: 2 }, CHEN),
+  P('sara', 'Sara Haddad', 380, 1490, 15020, { week: 3 }, SARA),
+  P('kofi', 'Kofi Mensah', 380, 1210, 9900, { week: 0, month: -1 }, KOFI),
+  P('lena', 'Lena Vogel', 300, 1490, 12040, { week: -2 }, LENA),
   P('tomas', 'Tomás Ruiz', 260, 980, 8800),
   P('eko', 'Eko Prasetyo', 240, 900, 7700, { week: 1 }),
   P('maya', 'Maya Chen', 200, 870, 6100),
-  P('ana', 'Ana Lima', 150, 640, 4300, { week: -1, month: 1 }),
+  P('ana', 'Ana Lima', 150, 640, 4300, { week: -1, month: 1 }, ANA),
 ];
 const PERIODS: { value: Period; label: string; long: string }[] = [
   { value: 'week', label: 'This week', long: 'this week' },
@@ -81,7 +81,28 @@ export function ordinal(n: number) {
   return `${n}${s}`;
 }
 
-/** The leaderboard page: a skip link, a header, then main with the h1, the period, and the board. */
+// The places in this app. Yours go here.
+const PLACES: WorkspaceGroup[] = [{ links: [
+  { label: 'Today', href: '#today', icon: 'directions_walk' },
+  { label: 'Challenges', href: '#challenges', icon: 'trophy' },
+  { label: 'Friends', href: '#friends', icon: 'group' },
+  { label: 'History', href: '#history', icon: 'bar_chart' },
+] }];
+
+/** How many places someone moved: an arrow and the words. */
+function Moved({ by, words, short }: { by: number; words: string; short: string }) {
+  return (
+    <span className="flex items-center gap-1 whitespace-nowrap">
+      <Icon name={by > 0 ? 'arrow_upward' : by < 0 ? 'arrow_downward' : 'remove'} size="sm" className={by > 0 ? 'text-success' : by < 0 ? 'text-danger' : undefined} />
+      {/* On a phone the arrow and the number, so the table fits; the words are still there for a screen reader. */}
+      <span className="sr-only">{words}</span>
+      <span aria-hidden="true" className="sm:hidden">{short}</span>
+      <span aria-hidden="true" className="hidden sm:inline">{words}</span>
+    </span>
+  );
+}
+
+/** The leaderboard page: the app’s frame, then main with the h1, the period, and the board. */
 export function Leaderboard({ players = demo, me = 'ana', top = 5, loading = false, loadFailed = false, onRetry, online }: LeaderboardProps) {
   const locale = useLocale();
   const num = (n: number) => formatNumber(n, locale);
@@ -97,27 +118,28 @@ export function Leaderboard({ players = demo, me = 'ana', top = 5, loading = fal
 
   const row = (r: (typeof ranked)[number]) => (
     <TableRow key={r.id} selected={r.id === me}>
-      <TableCell>{placeWords(r)}</TableCell>
+      <TableCell className="whitespace-nowrap">
+        <span className="flex items-center gap-2">
+          {r.place <= 3 ? <span className="hidden sm:inline-flex"><Icon name="trophy" size="sm" className={r.place === 1 ? 'text-accent' : 'text-fg-secondary'} /></span> : null}
+          {placeWords(r)}
+        </span>
+      </TableCell>
       <TableHeaderCell scope="row" className="font-normal">
         <span className="flex items-center gap-2">
-          <Avatar name={r.name} alt="" size="sm" />
-          <span className="min-w-0 wrap-break-word">{r.name}</span>
-          {r.id === me ? <Badge tone="primary">You</Badge> : null}
+          <Avatar name={r.name} src={r.photo} alt="" size="sm" />
+          <span className="flex min-w-0 flex-wrap items-center gap-x-2">
+            <span className="min-w-0 font-medium wrap-break-word">{r.name}</span>
+            {r.id === me ? <Badge tone="primary">You</Badge> : null}
+          </span>
         </span>
       </TableHeaderCell>
-      <TableCell align="end">{num(r.points[period])}</TableCell>
-      <TableCell className="text-fg-secondary">{period === 'all' ? '' : movedWords(r.moved?.[period])}</TableCell>
+      <TableCell align="end" className="font-semibold tabular-nums">{num(r.points[period])}</TableCell>
+      <TableCell className="text-fg-secondary">{period === 'all' ? '' : <Moved by={r.moved?.[period] ?? 0} words={movedWords(r.moved?.[period])} short={r.moved?.[period] ? num(Math.abs(r.moved[period])) : ''} />}</TableCell>
     </TableRow>
   );
 
   return (
-    <div className="min-h-screen bg-bg text-fg">
-      <SkipLink />
-      <header className="flex flex-wrap items-center justify-between gap-3 border-b border-separator bg-bg-raised px-4 py-3">
-        <p className="m-0 text-base font-semibold">Acme Steps</p>
-        <Link underline="hover" href="#challenges">Challenges</Link>
-      </header>
-      <Container as="main" size="md" className="py-8 outline-none" id="main" aria-busy={loading && !loadFailed ? true : undefined}>
+    <Workspace current="Challenges" product="Acme Steps" nav={PLACES} size="md" busy={loading && !loadFailed}>
         <Stack gap={0}>
           <OfflineBanner online={online} placement="inline" className="mb-6">These scores are from when the page loaded. They update when you’re back.</OfflineBanner>
           <PageHeader breadcrumb={[{ label: 'Challenges', href: '#challenges' }, { label: 'Leaderboard' }]} title="Leaderboard"
@@ -130,7 +152,19 @@ export function Leaderboard({ players = demo, me = 'ana', top = 5, loading = fal
             <SegmentedControl aria-label="Period" value={period} onValueChange={setPeriod} options={PERIODS.map(({ value, label }) => ({ value, label }))} />
             <p role="status" id="board-period" className="m-0 text-sm text-fg-secondary">Showing points {long}</p>
           </div>
-          <div className="pt-4">
+          {ranked.length >= 3 ? (
+            <ol role="list" aria-label={`First three, points ${long}`} className="m-0 grid list-none grid-cols-3 gap-3 p-0 pt-6">
+              {ranked.slice(0, 3).map((r) => (
+                <li key={r.id} className={`flex min-w-0 flex-col items-center gap-2 rounded-lg border border-separator px-2 py-5 text-center${r.place === 1 ? ' bg-accent-subtle' : ''}`}>
+                  <Avatar name={r.name} src={r.photo} alt="" size="xl" />
+                  <span className="max-w-full font-semibold wrap-break-word">{r.name}</span>
+                  <span className="text-2xl font-semibold tabular-nums">{num(r.points[period])}</span>
+                  <Badge tone={r.place === 1 ? 'primary' : 'neutral'} startIcon="trophy">{placeWords(r)}</Badge>
+                </li>
+              ))}
+            </ol>
+          ) : null}
+          <div className="pt-6">
             <Table caption={`Leaderboard, points ${long}`} hideCaption>
               <TableHead><TableRow>
                 <TableHeaderCell>Place</TableHeaderCell>
@@ -155,7 +189,6 @@ export function Leaderboard({ players = demo, me = 'ana', top = 5, loading = fal
           </div>
           </>)}
         </Stack>
-      </Container>
-    </div>
+    </Workspace>
   );
 }

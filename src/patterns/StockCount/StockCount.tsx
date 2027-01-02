@@ -1,12 +1,10 @@
 'use client';
 import * as React from 'react';
-import { SkipLink } from '../../components/SkipLink/SkipLink';
 import { Alert } from '../../components/Alert/Alert';
 import { Button } from '../../components/Button/Button';
 import { DataGrid, type DataGridCellChange, type DataGridColumn } from '../../components/DataGrid/DataGrid';
 import { Dialog } from '../../components/Dialog/Dialog';
 import { EmptyState } from '../../components/EmptyState/EmptyState';
-import { Link } from '../../components/Link/Link';
 import { MenuItem } from '../../components/Menu/Menu';
 import { Menubar, MenubarMenu } from '../../components/Menubar/Menubar';
 import { ToggleButton } from '../../components/ToggleButton/ToggleButton';
@@ -18,8 +16,9 @@ import { useLocale } from '../../internal/provider';
 import { EmptyLoadFailed } from '../../blocks/EmptyStates/EmptyStates';
 import { PageHeader } from '../../blocks/PageHeader/PageHeader';
 import { OfflineBanner } from '../../components/OfflineBanner/OfflineBanner';
-import { Container } from '../../components/Container/Container';
+import { Progress } from '../../components/Progress/Progress';
 import { Stack } from '../../components/Stack/Stack';
+import { Workspace, type WorkspaceGroup } from '../../blocks/Workspace/Workspace';
 
 /* StockCount: a shop's stock counted shelf by shelf, typed into a grid like a spreadsheet, with what differs from
    the record said as it goes. For an app to copy. What it carries (WCAG 2.2):
@@ -105,7 +104,16 @@ export function countProgress(items: StockItem[]) {
   return { counted: counted.length, differ: counted.filter((it) => it.counted !== it.expected).length };
 }
 
-/** The page: a skip link, a header, then main with the h1, the count's progress, the view toolbar, the grid and Save. */
+// The places in this app. Yours go here.
+const PLACES: WorkspaceGroup[] = [{ links: [
+  { label: 'Overview', href: '#overview', icon: 'dashboard' },
+  { label: 'Products', href: '#products', icon: 'inventory_2' },
+  { label: 'Counts', href: '#counts', icon: 'fact_check' },
+  { label: 'Orders', href: '#orders', icon: 'local_shipping' },
+  { label: 'Shops', href: '#shops', icon: 'storefront' },
+] }];
+
+/** The page: the app’s frame, then main with the h1, the count's progress, the view toolbar, the grid and Save. */
 export function StockCount({ items: initial = demo, place = 'Main Street shop', onSave, onDownload, loading = false, loadFailed = false, onRetry, online }: StockCountProps) {
   const locale = useLocale();
   const num = (n: number) => formatNumber(n, locale);
@@ -147,13 +155,7 @@ export function StockCount({ items: initial = demo, place = 'Main Street shop', 
   };
 
   return (
-    <div className="min-h-screen bg-bg text-fg">
-      <SkipLink />
-      <header className="flex flex-wrap items-center justify-between gap-3 border-b border-separator bg-bg-raised px-4 py-3">
-        <p className="m-0 text-base font-semibold">Acme Stock</p>
-        <Link underline="hover" href="#counts">All counts</Link>
-      </header>
-      <Container as="main" size="xl" className="py-8 outline-none" id="main">
+    <Workspace current="Counts" product="Acme Stock" nav={PLACES} size="xl">
         <Stack gap={6}>
           <OfflineBanner online={online} placement="inline">Keep counting: every count stays here. Saving them needs a connection.</OfflineBanner>
           <PageHeader breadcrumb={[{ label: 'All counts', href: '#counts' }, { label: place }]} title={`Stock count: ${place}`}
@@ -172,7 +174,8 @@ export function StockCount({ items: initial = demo, place = 'Main Street shop', 
               </MenubarMenu>
             </Menubar>
             <div className="flex flex-wrap items-center justify-between gap-3">
-              <p role="status" id="sc-progress" className="m-0">
+              {items.length && !loading ? <Progress aria-labelledby="sc-progress" value={progress.counted} max={items.length} className="w-full" /> : null}
+              <p role="status" id="sc-progress" className="m-0 font-medium">
                 {loading ? 'Loading the stock…' : !items.length ? 'No products to count yet.'
                   : `Counted ${num(progress.counted)} of ${num(items.length)} products. ${num(progress.differ)} ${progress.differ === 1 ? 'differs' : 'differ'} from the record.`}
               </p>
@@ -194,12 +197,11 @@ export function StockCount({ items: initial = demo, place = 'Main Street shop', 
               <div className="flex flex-col items-start gap-3">
                 {result === 'failed' ? <Alert tone="danger">Couldn’t save the counts. Try again; every count is still here.</Alert>
                   : result === 'saved' ? <Alert tone="success">Counts saved.</Alert> : null}
-                <Button onClick={save} loading={busy}>Save counts</Button>
+                <Button startIcon="check" onClick={save} loading={busy}>Save counts</Button>
               </div>
             ) : null}
           </>)}
         </Stack>
-      </Container>
       <Dialog alert initialFocus={keep} open={clearing} onOpenChange={setClearing} title="Clear all counts?" description={`The ${num(progress.counted)} ${progress.counted === 1 ? 'count typed so far goes' : 'counts typed so far go'}, and every product is to count again.`}
         footer={<>
           <Button ref={keep} variant="outline" onClick={() => setClearing(false)}>Keep them</Button>
@@ -209,6 +211,6 @@ export function StockCount({ items: initial = demo, place = 'Main Street shop', 
         footer={<Button onClick={() => setChoosing(false)}>Done</Button>}>
         <TransferList aria-label="Columns" options={OPTIONAL} value={shown} onValueChange={setShown} availableLabel="Hidden" chosenLabel="Shown" />
       </Dialog>
-    </div>
+    </Workspace>
   );
 }

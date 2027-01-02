@@ -4,7 +4,6 @@ import { SkipLink } from '../../components/SkipLink/SkipLink';
 import { Badge } from '../../components/Badge/Badge';
 import { Button } from '../../components/Button/Button';
 import { Field } from '../../components/Field/Field';
-import { Link } from '../../components/Link/Link';
 import { Meter } from '../../components/Meter/Meter';
 import { Rating } from '../../components/Rating/Rating';
 import { Select } from '../../components/Select/Select';
@@ -17,7 +16,11 @@ import { Card } from '../../components/Card/Card';
 import { FormattedDate } from '../../components/FormattedDate/FormattedDate';
 import { PageHeader } from '../../blocks/PageHeader/PageHeader';
 import { OfflineBanner } from '../../components/OfflineBanner/OfflineBanner';
+import { SiteHeader } from '../../blocks/SiteHeader/SiteHeader';
 import { Container } from '../../components/Container/Container';
+import { ANA, CHEN, KOFI, LENA, SARA } from './reviewsPictures';
+import { Avatar } from '../../components/Avatar/Avatar';
+import { Icon } from '../../components/Icon/Icon';
 import { Stack } from '../../components/Stack/Stack';
 
 /* Reviews: the average and how the stars split, then the reviews themselves, filtered by stars and sorted, a few at a
@@ -31,7 +34,7 @@ import { Stack } from '../../components/Stack/Stack';
    - 2.4.3: Show more reviews moves focus to the first one it adds.
    Loading and counting are the app's job: pass the reviews; onHelpful hears each press. */
 
-export interface Review { id: string; stars: number; title: string; body: string; author: string; date: string; bought: boolean; helpful: number }
+export interface Review { id: string; stars: number; title: string; body: string; author: string; photo?: string | undefined; date: string; bought: boolean; helpful: number }
 
 export interface ReviewsProps {
   product?: string | undefined;
@@ -52,11 +55,11 @@ export interface ReviewsProps {
 }
 
 const demo: Review[] = [
-  { id: 'r1', stars: 5, title: 'Warm without the bulk', body: 'I wore it on a week of winter hikes. Warm when I stopped, never sweaty when I moved, and it packs into its own pocket.', author: 'Ana L.', date: '2026-02-20', bought: true, helpful: 14 },
-  { id: 'r2', stars: 4, title: 'Great, but runs small', body: 'Lovely jacket. I usually wear a medium and needed a large to fit a jumper underneath.', author: 'Chen W.', date: '2026-02-11', bought: true, helpful: 31 },
-  { id: 'r3', stars: 2, title: 'Zip broke in a month', body: 'The jacket itself is good, but the zip came off its track after a few weeks. Customer service replaced it quickly.', author: 'Sara H.', date: '2026-01-30', bought: true, helpful: 9 },
-  { id: 'r4', stars: 5, title: 'Light and warm', body: 'Exactly what I wanted for travel.', author: 'Kofi M.', date: '2026-01-18', bought: false, helpful: 2 },
-  { id: 'r5', stars: 3, title: 'Fine for the price', body: 'Not as warm as my old down jacket, but fine for autumn and spring.', author: 'Lena V.', date: '2026-01-05', bought: true, helpful: 5 },
+  { id: 'r1', stars: 5, title: 'Warm without the bulk', body: 'I wore it on a week of winter hikes. Warm when I stopped, never sweaty when I moved, and it packs into its own pocket.', author: 'Ana L.', photo: ANA, date: '2026-02-20', bought: true, helpful: 14 },
+  { id: 'r2', stars: 4, title: 'Great, but runs small', body: 'Lovely jacket. I usually wear a medium and needed a large to fit a jumper underneath.', author: 'Chen W.', photo: CHEN, date: '2026-02-11', bought: true, helpful: 31 },
+  { id: 'r3', stars: 2, title: 'Zip broke in a month', body: 'The jacket itself is good, but the zip came off its track after a few weeks. Customer service replaced it quickly.', author: 'Sara H.', photo: SARA, date: '2026-01-30', bought: true, helpful: 9 },
+  { id: 'r4', stars: 5, title: 'Light and warm', body: 'Exactly what I wanted for travel.', author: 'Kofi M.', photo: KOFI, date: '2026-01-18', bought: false, helpful: 2 },
+  { id: 'r5', stars: 3, title: 'Fine for the price', body: 'Not as warm as my old down jacket, but fine for autumn and spring.', author: 'Lena V.', photo: LENA, date: '2026-01-05', bought: true, helpful: 5 },
 ];
 type Sort = 'recent' | 'helpful' | 'high' | 'low';
 
@@ -106,22 +109,22 @@ export function Reviews({ product = 'Featherlight jacket', reviews = demo, pageS
   return (
     <div className="min-h-screen bg-bg text-fg">
       <SkipLink />
-      <header className="flex flex-wrap items-center justify-between gap-3 border-b border-separator bg-bg-raised px-4 py-3">
-        <p className="m-0 text-base font-semibold">Acme Outdoors</p>
-        <Link underline="hover" href="#bag">Bag</Link>
-      </header>
+      <SiteHeader current="Clothes" product="Acme Outdoors" bag={2} person={null} />
       <Container as="main" size="lg" className="py-8 outline-none" id="main" aria-busy={loading && !loadFailed ? true : undefined}>
         <Stack gap={0}>
           <OfflineBanner online={online} placement="inline" className="mb-6">These are the reviews loaded before you went offline. Marking one helpful needs a connection.</OfflineBanner>
           <PageHeader breadcrumb={[{ label: product, href: '#product' }, { label: 'Reviews' }]} title={`Reviews of the ${product}`} />
           {loadFailed ? <div className="pt-6"><EmptyLoadFailed title="Couldn’t load the reviews" onRetry={onRetry} headingLevel={2} /></div>
             : loading ? <Card className="mt-6"><Skeleton shape="text" lines={6} label="Loading reviews" /></Card> : (<>
-          <div className="grid grid-cols-1 gap-6 pt-6 md:grid-cols-3">
-            <section aria-labelledby="reviews-summary" className="flex flex-col gap-4">
+          <div className="grid grid-cols-1 gap-8 pt-6 md:grid-cols-3">
+            <section aria-labelledby="reviews-summary" className="flex flex-col gap-4 top-6 md:sticky md:self-start">
               <h2 id="reviews-summary" className="m-0 text-lg font-semibold">Overall</h2>
-              <div className="flex flex-wrap items-center gap-3">
-                <Rating readOnly value={average} allowHalf size="lg" />
-                <p className="m-0 text-fg-secondary">{formatNumber(average, locale, { minimumFractionDigits: 1 })} from {reviewsWords(reviews.length)}</p>
+              <div className="flex flex-wrap items-center gap-4">
+                <span aria-hidden="true" className="text-6xl font-semibold tabular-nums">{formatNumber(average, locale, { minimumFractionDigits: 1 })}</span>
+                <div className="flex flex-col gap-1">
+                  <Rating readOnly value={average} allowHalf />
+                  <p className="m-0 text-sm text-fg-secondary"><span className="sr-only">{formatNumber(average, locale, { minimumFractionDigits: 1 })} </span>from {reviewsWords(reviews.length)}</p>
+                </div>
               </div>
               <ul role="list" className="m-0 flex list-none flex-col gap-2 p-0">
                 {counts.map((c) => (
@@ -131,7 +134,7 @@ export function Reviews({ product = 'Featherlight jacket', reviews = demo, pageS
                   </li>
                 ))}
               </ul>
-              <Link href="#write">Write a review</Link>
+              <Button href="#write" variant="secondary" startIcon="edit" className="self-start">Write a review</Button>
             </section>
             <section aria-labelledby="reviews-list" className="flex flex-col gap-4 md:col-span-2">
               <h2 id="reviews-list" className="m-0 text-lg font-semibold">What people say</h2>
@@ -149,15 +152,15 @@ export function Reviews({ product = 'Featherlight jacket', reviews = demo, pageS
               {visible.map((r) => {
                 const on = pressed.includes(r.id);
                 return (
-                  <article key={r.id} aria-labelledby={`review-${r.id}`} className="flex flex-col gap-2 border-b border-separator pb-4">
+                  <article key={r.id} aria-labelledby={`review-${r.id}`} className="flex flex-col gap-3 rounded-lg border border-separator p-5">
                     <Rating readOnly value={r.stars} size="sm" />
                     <h3 id={`review-${r.id}`} tabIndex={-1} className="m-0 text-base font-semibold outline-none">{r.title}</h3>
                     <p className="m-0 flex flex-wrap items-center gap-2 text-sm text-fg-secondary">
-                      <span>{r.author}</span>·<FormattedDate value={r.date} dateStyle="long" />{r.bought ? <Badge tone="success">Bought it</Badge> : null}
+                      <Avatar size="sm" name={r.author} src={r.photo} alt="" /><span className="font-medium text-fg">{r.author}</span>·<FormattedDate value={r.date} dateStyle="long" />{r.bought ? <Badge tone="success" startIcon="verified">Bought it</Badge> : null}
                     </p>
                     <p className="m-0">{r.body}</p>
                     <div className="flex flex-wrap items-center gap-3">
-                      <ToggleButton size="sm" variant="outline" pressed={on} onPressedChange={(v) => press(r.id, v)} aria-label={`Helpful: ${r.title}`}>Helpful</ToggleButton>
+                      <ToggleButton size="sm" variant="outline" pressed={on} onPressedChange={(v) => press(r.id, v)} aria-label={`Helpful: ${r.title}`}><Icon name="thumb_up" size="sm" />Helpful</ToggleButton>
                       <span className="text-sm text-fg-secondary">{helpfulWords(r.helpful + (on ? 1 : 0))}</span>
                     </div>
                   </article>

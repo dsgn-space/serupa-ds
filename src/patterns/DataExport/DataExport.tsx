@@ -1,13 +1,12 @@
 'use client';
 import * as React from 'react';
-import { SkipLink } from '../../components/SkipLink/SkipLink';
 import { Alert } from '../../components/Alert/Alert';
 import { Badge } from '../../components/Badge/Badge';
+import { IconTile } from '../../components/IconTile/IconTile';
 import { Button } from '../../components/Button/Button';
 import { Card } from '../../components/Card/Card';
 import { Checkbox, CheckboxGroup } from '../../components/Checkbox/Checkbox';
 import { Field } from '../../components/Field/Field';
-import { Link } from '../../components/Link/Link';
 import { RadioGroup, Radio } from '../../components/Radio/Radio';
 import { ErrorSummary, type ErrorSummaryItem } from '../../components/ErrorSummary/ErrorSummary';
 import { formatNumber } from '../../components/FormattedNumber/formatNumber';
@@ -18,8 +17,8 @@ import { Skeleton } from '../../components/Skeleton/Skeleton';
 import { PageHeader } from '../../blocks/PageHeader/PageHeader';
 import { formatDate } from '../../components/FormattedDate/FormattedDate';
 import { OfflineBanner } from '../../components/OfflineBanner/OfflineBanner';
-import { Container } from '../../components/Container/Container';
 import { Stack } from '../../components/Stack/Stack';
+import { Workspace } from '../../blocks/Workspace/Workspace';
 
 /* Download your data: choose what to include and in which format, see how big it will be, ask for it, and download
    it once it's ready, before its link runs out. For an app to copy. What it carries (WCAG 2.2):
@@ -91,7 +90,7 @@ export function sizeWords(bytes: number, locale?: string) {
 
 const PREPARING = 'We’re preparing your data. We’ll email you when it’s ready to download.';
 
-/** The page: a skip link, a header, then main with the h1, the choices, and the exports asked for before. */
+/** The page: the app’s frame, then main with the h1, the choices, and the exports asked for before. */
 export function DataExport({ parts = demoParts, exports = demoExports, today, onRequest, loading = false, loadFailed = false, onRetry, online }: DataExportProps) {
   const locale = useLocale();
   const day = (iso: string) => formatDate(iso, locale, { dateStyle: 'long' });
@@ -138,13 +137,7 @@ export function DataExport({ parts = demoParts, exports = demoExports, today, on
   React.useEffect(() => { if (asked) listHeading.current?.focus(); }, [asked]);
 
   return (
-    <div className="min-h-screen bg-bg text-fg">
-      <SkipLink />
-      <header className="flex flex-wrap items-center justify-between gap-3 border-b border-separator bg-bg-raised px-4 py-3">
-        <p className="m-0 text-base font-semibold">Acme Projects</p>
-        <Link underline="hover" href="#settings">Settings</Link>
-      </header>
-      <Container as="main" size="prose" className="py-8 outline-none" id="main" aria-busy={loading && !loadFailed ? true : undefined}>
+    <Workspace current="Settings" size="prose" busy={loading && !loadFailed}>
         <Stack gap={0}>
           <OfflineBanner online={online} placement="inline" className="mb-6">This is what was loaded before you went offline. Requesting an export needs a connection.</OfflineBanner>
           <PageHeader breadcrumb={[{ label: 'Settings', href: '#settings' }, { label: 'Download your data' }]} title="Download your data"
@@ -161,7 +154,7 @@ export function DataExport({ parts = demoParts, exports = demoExports, today, on
               </CheckboxGroup>
             </Field>
             <Field label="Format" group>
-              <RadioGroup name="export-format" value={format} onValueChange={(v: string) => setFormat(v as ExportFormat)}>
+              <RadioGroup name="export-format" variant="card" orientation="horizontal" value={format} onValueChange={(v: string) => setFormat(v as ExportFormat)}>
                 {FORMATS.map((f) => <Radio key={f.value} value={f.value} description={f.opens}>{f.label}</Radio>)}
               </RadioGroup>
             </Field>
@@ -172,7 +165,7 @@ export function DataExport({ parts = demoParts, exports = demoExports, today, on
             </Card>
             <div className="flex flex-col items-start gap-3">
               {failed ? <Alert tone="danger">Couldn’t ask for your data. Try again; your choices are still here.</Alert> : null}
-              <Button type="submit" loading={busy}>Ask for my data</Button>
+              <Button type="submit" startIcon="download" loading={busy}>Ask for my data</Button>
             </div>
           </form>
           <section aria-labelledby="export-list" className="flex flex-col gap-4 pt-6">
@@ -183,7 +176,8 @@ export function DataExport({ parts = demoParts, exports = demoExports, today, on
                 {list.map((x) => (
                   <li key={x.id}>
                     <Card padding="sm" className="flex-row flex-wrap items-start justify-between gap-3">
-                      <div className="flex min-w-0 flex-col gap-1">
+                      <IconTile icon="folder_zip" tone={x.state === 'ready' ? 'success' : 'neutral'} />
+                      <div className="flex min-w-0 grow basis-40 flex-col gap-1">
                         <p className="m-0 font-semibold">Asked for on {day(x.asked)}</p>
                         <p className="m-0 text-sm text-fg-secondary">{x.parts.map(labelOf).join(', ')}. {x.format.toUpperCase()}, about {size(x.bytes)}.</p>
                         {x.state === 'ready' && x.expires ? <p className="m-0 text-sm">The link works until {day(x.expires)}.</p> : null}
@@ -192,7 +186,7 @@ export function DataExport({ parts = demoParts, exports = demoExports, today, on
                       <div className="flex flex-wrap items-center gap-3">
                         <Badge tone={STATE[x.state].tone}>{STATE[x.state].word}</Badge>
                         {x.state === 'ready' && x.href ? (
-                          <Button href={x.href} variant="outline" size="sm" aria-label={`Download export of ${day(x.asked)}, ${size(x.bytes)}`}>Download</Button>
+                          <Button href={x.href} variant="outline" size="sm" startIcon="download" aria-label={`Download export of ${day(x.asked)}, ${size(x.bytes)}`}>Download</Button>
                         ) : null}
                       </div>
                     </Card>
@@ -203,7 +197,6 @@ export function DataExport({ parts = demoParts, exports = demoExports, today, on
           </section>
           </>)}
         </Stack>
-      </Container>
-    </div>
+    </Workspace>
   );
 }

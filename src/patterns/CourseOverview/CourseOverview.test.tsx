@@ -34,7 +34,7 @@ describe('Patterns/Course overview', () => {
     await userEvent.tab();
     expect(active().getAttribute('href')).toBe('#main');
     expect([document.querySelectorAll('main').length, document.querySelector('h1')?.textContent]).toEqual([1, 'Typography for the screen']);
-    expect(document.querySelectorAll('h2')).toHaveLength(3);
+    expect(screen.getByRole('heading', { level: 2 }).elements()).toHaveLength(3);
     expect(screen.getByRole('button', { name: /Setting text/ }).element().getAttribute('aria-expanded')).toBe('true');
     expect(screen.getByRole('button', { name: /Seeing type/ }).element().getAttribute('aria-expanded')).toBe('false');
     expect(bar().getAttribute('aria-valuetext')).toMatch(/^(4|٤) of (10|١٠) lessons$/);

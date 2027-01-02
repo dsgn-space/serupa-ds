@@ -5,7 +5,6 @@ import { Alert } from '../../components/Alert/Alert';
 import { Badge } from '../../components/Badge/Badge';
 import { Card } from '../../components/Card/Card';
 import { Field } from '../../components/Field/Field';
-import { Link } from '../../components/Link/Link';
 import { Select } from '../../components/Select/Select';
 import { Tabs, TabList, Tab, TabPanel } from '../../components/Tabs/Tabs';
 import { ToggleButton } from '../../components/ToggleButton/ToggleButton';
@@ -18,8 +17,16 @@ import { PageHeader } from '../../blocks/PageHeader/PageHeader';
 import { formatDate } from '../../components/FormattedDate/FormattedDate';
 import { OfflineBanner } from '../../components/OfflineBanner/OfflineBanner';
 import { EmptyState } from '../../components/EmptyState/EmptyState';
+import { SiteHeader } from '../../blocks/SiteHeader/SiteHeader';
 import { Container } from '../../components/Container/Container';
+import { Button } from '../../components/Button/Button';
+import { ANA, CHEN, DEWI, EKO, KOFI, LENA, SARA, TOMAS } from './agendaPictures';
+import { Avatar } from '../../components/Avatar/Avatar';
+import { Icon } from '../../components/Icon/Icon';
 import { Stack } from '../../components/Stack/Stack';
+
+// The pages of this site. Yours go here.
+const LINKS = [{ label: 'Agenda', href: '#agenda' }, { label: 'Speakers', href: '#speakers' }, { label: 'Venue', href: '#venue' }];
 
 /* Conference agenda: the sessions of each day by time, filtered by track, saved to your own agenda, with clashes said.
    For an app to copy. What it carries (WCAG 2.2):
@@ -49,6 +56,8 @@ export interface AgendaProps {
 }
 
 const S = (id: string, day: string, start: string, end: string, title: string, speakers: string, room: string, track: string): Session => ({ id, day, start, end, title, speakers, room, track });
+// The speakers' pictures, by name; anyone else shows initials.
+const PHOTOS: Record<string, string> = { 'Dewi Lestari': DEWI, 'Chen Wei': CHEN, 'Sara Haddad': SARA, 'Kofi Mensah': KOFI, 'Lena Vogel': LENA, 'Tomás Ruiz': TOMAS, 'Ana Lima': ANA, 'Eko Prasetyo': EKO };
 const demo: Session[] = [
   S('k1', '2026-05-14', '09:00', '09:45', 'Opening keynote: Design for the slow connection', 'Dewi Lestari', 'Main hall', 'Keynote'),
   S('a1', '2026-05-14', '10:00', '10:45', 'Forms that forgive', 'Chen Wei', 'Room A', 'Accessibility'),
@@ -113,6 +122,8 @@ export function Agenda({ sessions = demo, defaultSaved = [], onSavedChange, load
           <Card key={s.id} padding="sm">
             <article aria-labelledby={`${scope}-session-${s.id}`} className="flex flex-col gap-2">
               <div className="flex flex-wrap items-start justify-between gap-3">
+                <div className="flex min-w-0 grow basis-60 items-start gap-4">
+                <span className="hidden shrink-0 gap-1 sm:flex">{s.speakers.split(', ').map((n) => <Avatar key={n} name={n} src={PHOTOS[n]} alt="" size="lg" />)}</span>
                 <div className="flex min-w-0 flex-col gap-1">
                   <h4 id={`${scope}-session-${s.id}`} className="m-0 text-base font-semibold wrap-anywhere">{s.title}</h4>
                   <p className="m-0 text-sm wrap-anywhere">{s.speakers}</p>
@@ -120,7 +131,8 @@ export function Agenda({ sessions = demo, defaultSaved = [], onSavedChange, load
                     <span className="min-w-0 wrap-anywhere">{time(s.day, s.start)} to {time(s.day, s.end)} · {s.room}</span><Badge>{s.track}</Badge>
                   </p>
                 </div>
-                <ToggleButton id={`${scope}-save-${s.id}`} size="sm" pressed={on} onPressedChange={(v) => toggle(s.id, v, scope)} aria-label={`Save: ${s.title}`}>Save</ToggleButton>
+                </div>
+                <ToggleButton id={`${scope}-save-${s.id}`} size="sm" pressed={on} onPressedChange={(v) => toggle(s.id, v, scope)} aria-label={`Save: ${s.title}`}><Icon name={on ? 'bookmark' : 'bookmark_add'} size="sm" />Save</ToggleButton>
               </div>
               {clash[s.id]?.length ? <Alert tone="warning">Clashes with {clash[s.id]!.join(' and ')}.</Alert> : null}
             </article>
@@ -133,10 +145,9 @@ export function Agenda({ sessions = demo, defaultSaved = [], onSavedChange, load
   return (
     <div className="min-h-screen bg-bg-sunken text-fg">
       <SkipLink />
-      <header className="flex flex-wrap items-center justify-between gap-3 border-b border-separator bg-bg-raised px-4 py-3">
-        <p className="m-0 text-base font-semibold">Acme Design Days</p>
-        <Link underline="hover" href="#tickets">Tickets</Link>
-      </header>
+      <SiteHeader product="Acme Design Days" links={LINKS} current="Agenda" search={false} person={null}>
+        <Button href="#tickets" size="sm">Tickets</Button>
+      </SiteHeader>
       <Container as="main" size="md" className="py-8 outline-none" id="main" aria-busy={loading && !loadFailed ? true : undefined}>
         <Stack gap={0}>
           <OfflineBanner online={online} placement="inline" className="mb-6">This is the agenda as it was when the page loaded. Saving a session needs a connection.</OfflineBanner>

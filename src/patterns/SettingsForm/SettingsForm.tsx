@@ -1,7 +1,7 @@
 'use client';
 import * as React from 'react';
-import { AppShell } from '../../components/AppShell/AppShell';
-import { Center } from '../../components/Center/Center';
+import { Workspace } from '../../blocks/Workspace/Workspace';
+import { Icon } from '../../components/Icon/Icon';
 import { Stack } from '../../components/Stack/Stack';
 import { Heading } from '../../components/Heading/Heading';
 import { Link } from '../../components/Link/Link';
@@ -122,7 +122,7 @@ function useSection<K extends keyof SettingsValues>(key: K, saved0: SettingsValu
   return { draft, set, dirty, errors, status, savedAt, save: () => void save() };
 }
 
-/** The settings page: a skip link, a header with the way back, then main with the h1 and a section per group. */
+/** The settings page: the app’s frame, then main with the h1 and a section per group. */
 export function SettingsForm({ loading = false, loadFailed = false, onRetry, online, ...props }: SettingsFormProps) {
   // The form takes `initial` when it mounts, so it mounts once the settings are in, not before.
   return loading || loadFailed ? <Loading failed={loadFailed} onRetry={onRetry} online={online} /> : <Loaded {...props} online={online} />;
@@ -132,11 +132,7 @@ export function SettingsForm({ loading = false, loadFailed = false, onRetry, onl
 // they failed to load: the page says so in the sections' place, with Try again.
 function Loading({ failed, onRetry, online }: { failed: boolean; onRetry: SettingsFormProps['onRetry']; online: boolean | undefined }) {
   return (
-    <AppShell header={<header className="flex flex-wrap items-center justify-between gap-3 border-b border-separator bg-bg-raised px-4 py-3">
-      <p className="m-0 text-base font-semibold">Acme</p>
-      <Link underline="hover" href="#dashboard">Back to the dashboard</Link>
-    </header>}>
-      <Center maxWidth="container-4xl" padded={false} aria-busy={failed ? undefined : true}>
+    <Workspace current="Settings" size="md" busy={!failed}>
         <Stack gap={6}>
           <OfflineBanner online={online} placement="inline">Saving needs a connection.</OfflineBanner>
         <PageHeader title="Settings" description="Fields marked * are required." />
@@ -147,8 +143,7 @@ function Loading({ failed, onRetry, online }: { failed: boolean; onRetry: Settin
           </Stack>
         ))}
         </Stack>
-      </Center>
-    </AppShell>
+    </Workspace>
   );
 }
 
@@ -166,12 +161,9 @@ function Loaded({ initial = demo, onSave, onLeave, online }: Omit<SettingsFormPr
   };
 
   return (
-    <AppShell header={<header className="flex flex-wrap items-center justify-between gap-3 border-b border-separator bg-bg-raised px-4 py-3">
-      <p className="m-0 text-base font-semibold">Acme</p>
-      <Link underline="hover" href="#dashboard" onClick={(e) => void leave(e)}>Back to the dashboard</Link>
-    </header>}>
-      <Center maxWidth="container-4xl" padded={false}>
+    <Workspace current="Settings" size="md">
         <OfflineBanner online={online} placement="inline" className="mb-6">Your changes stay here. Saving them needs a connection.</OfflineBanner>
+        <Link underline="hover" href="#dashboard" onClick={(e) => void leave(e)} className="mb-4 inline-flex items-center gap-1 text-sm"><Icon name="arrow_back" size="sm" />Back to the dashboard</Link>
         <PageHeader title="Settings" description="Fields marked * are required." />
         <SettingsSection title="Profile" description="How you appear to your team." onSave={profile.save}
           errors={profile.errors} status={profile.status} savedAt={profile.savedAt} onRetry={profile.save} saveLabel="Save profile">
@@ -199,7 +191,6 @@ function Loaded({ initial = demo, onSave, onLeave, online }: Omit<SettingsFormPr
           <Switch checked={n.news} onCheckedChange={(on) => notes.set({ news: on })} description="New features, at most once a month.">Product news</Switch>
         </SettingsSection>
         {dialog}
-      </Center>
-    </AppShell>
+    </Workspace>
   );
 }

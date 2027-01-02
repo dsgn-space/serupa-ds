@@ -1,6 +1,5 @@
 'use client';
 import * as React from 'react';
-import { SkipLink } from '../../components/SkipLink/SkipLink';
 import { Field } from '../../components/Field/Field';
 import { Select } from '../../components/Select/Select';
 import { SearchInput } from '../../components/SearchInput/SearchInput';
@@ -9,15 +8,14 @@ import { Avatar } from '../../components/Avatar/Avatar';
 import { Badge } from '../../components/Badge/Badge';
 import { EmptyState } from '../../components/EmptyState/EmptyState';
 import { Table, TableHead, TableBody, TableRow, TableHeaderCell, TableCell, TableLoadingRows } from '../../components/Table/Table';
-import { AppHeader } from '../../blocks/AppHeader/AppHeader';
 import { PageHeader } from '../../blocks/PageHeader/PageHeader';
 import { EmptyLoadFailed, EmptyNoResults } from '../../blocks/EmptyStates/EmptyStates';
 import { formatNumber } from '../../components/FormattedNumber/formatNumber';
 import { FormattedDate } from '../../components/FormattedDate/FormattedDate';
 import { useLocale } from '../../internal/provider';
 import { OfflineBanner } from '../../components/OfflineBanner/OfflineBanner';
-import { Container } from '../../components/Container/Container';
 import { Stack } from '../../components/Stack/Stack';
+import { Workspace } from '../../blocks/Workspace/Workspace';
 import { ANA, BUDI, CHEN, DEWI } from './activityLogPictures';
 
 /* Activity log: what people did in a workspace, newest first, with a search, a type filter, more on request, and an
@@ -93,7 +91,7 @@ export function matchEvents(events: readonly ActivityEvent[], query: string, kin
     && words.every((w) => `${e.actor} ${e.action}`.toLocaleLowerCase().includes(w)));
 }
 
-/** The activity page: a skip link, a header, then main with the h1, the search and filter, and the events. */
+/** The activity page: the app’s frame, then main with the h1, the search and filter, and the events. */
 export function ActivityLog({ events = demo, pageSize = 8, onExport, loading = false, loadFailed = false, onRetry, online }: ActivityLogProps) {
   const locale = useLocale();
   const [query, setQuery] = React.useState('');
@@ -109,10 +107,7 @@ export function ActivityLog({ events = demo, pageSize = 8, onExport, loading = f
   const count = loading ? 'Loading activity' : `${formatNumber(found.length, locale)} ${found.length === 1 ? 'event' : 'events'}`;
 
   return (
-    <div className="min-h-screen bg-bg-sunken text-fg">
-      <SkipLink />
-      <AppHeader />
-      <Container as="main" size="lg" className="py-8 outline-none" id="main">
+    <Workspace current="Settings" background="muted">
         <Stack gap={6}>
           <OfflineBanner online={online} placement="inline">These are the events loaded before you went offline. New ones show when you’re back.</OfflineBanner>
           <PageHeader title="Activity log" description="What people did in this workspace, newest first. Kept for a year."
@@ -167,7 +162,6 @@ export function ActivityLog({ events = demo, pageSize = 8, onExport, loading = f
             </>}
           </>}
         </Stack>
-      </Container>
-    </div>
+    </Workspace>
   );
 }

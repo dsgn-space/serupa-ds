@@ -21,8 +21,9 @@ const pages = (files: Record<string, string>) => {
   for (const [file, src] of Object.entries(files)) {
     if (/\.(test|stories)\.tsx$/.test(file)) continue;
     const m = /className="min-h-screen (bg-bg(?:-sunken)?)\b/.exec(src);
-    // A page on AppShell takes its background prop: muted with background="muted", plain without.
-    const shell = /<AppShell\b([^>]*?)>/.exec(src);
+    // A page on AppShell or the Workspace block takes its background prop: muted with background="muted", plain
+    // without. One on the Auth layout block is plain.
+    const shell = /<(?:AppShell|Workspace|AuthLayout)\b([^>]*?)>/.exec(src);
     if (m) out[file.split('/')[2]!] = m[1]!;
     else if (shell) out[file.split('/')[2]!] = /background="muted"/.test(shell[1]!) ? 'bg-bg-sunken' : 'bg-bg';
   }
@@ -39,8 +40,8 @@ describe('Page background', () => {
   test('the check reads the list and finds a page on the wrong side', () => {
     expect(listed('{/* muted-pages: Billing, Dashboard */}')).toEqual(['Billing', 'Dashboard']);
     const bg = pages({ '../patterns/SignIn/SignIn.tsx': '<div className="min-h-screen bg-bg-sunken text-fg">', '../patterns/SignIn/SignIn.test.tsx': 'min-h-screen bg-bg',
-      '../patterns/Inbox/Inbox.tsx': '<AppShell background="muted" header={x}>', '../patterns/Form/Form.tsx': '<AppShell>' });
-    expect(bg).toEqual({ SignIn: 'bg-bg-sunken', Inbox: 'bg-bg-sunken', Form: 'bg-bg' });
+      '../patterns/Inbox/Inbox.tsx': '<AppShell background="muted" header={x}>', '../patterns/Form/Form.tsx': '<AppShell>', '../patterns/Team/Team.tsx': '<Workspace current="Team" background="muted">' });
+    expect(bg).toEqual({ SignIn: 'bg-bg-sunken', Inbox: 'bg-bg-sunken', Form: 'bg-bg', Team: 'bg-bg-sunken' });
   });
   test('the pages built from Cards draw it: the muted page under a raised header, so each Card stands off the page', async () => {
     const pages: [string, React.ReactElement][] = [['AddressBook', <AddressBook />], ['Agenda', <Agenda />], ['Approvals', <Approvals />],
@@ -48,7 +49,10 @@ describe('Page background', () => {
     const seen: string[] = [];
     for (const [name, el] of pages) {
       const screen = await render(el);
-      const header = document.querySelector('header')!, root = header.parentElement!;
+      const header = document.querySelector('header')!;
+      // What the Cards stand on: main, or the page's root behind a main that draws nothing.
+      const main = document.querySelector('main')!;
+      const root = getComputedStyle(main).backgroundColor === 'rgba(0, 0, 0, 0)' ? header.parentElement! : main;
       seen.push(`${name} ${getComputedStyle(root).backgroundColor === color('var(--bg-sunken)')} ${getComputedStyle(header).backgroundColor === color('var(--bg-raised)')}`);
       await screen.unmount();
     }

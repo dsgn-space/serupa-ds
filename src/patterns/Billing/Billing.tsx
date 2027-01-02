@@ -1,6 +1,5 @@
 'use client';
 import * as React from 'react';
-import { SkipLink } from '../../components/SkipLink/SkipLink';
 import { Heading } from '../../components/Heading/Heading';
 import { Button } from '../../components/Button/Button';
 import { Badge } from '../../components/Badge/Badge';
@@ -12,15 +11,14 @@ import { Alert } from '../../components/Alert/Alert';
 import { Skeleton } from '../../components/Skeleton/Skeleton';
 import { Table, TableHead, TableBody, TableRow, TableHeaderCell, TableCell } from '../../components/Table/Table';
 import { Toaster, toast } from '../../components/Toast/Toast';
-import { AppHeader } from '../../blocks/AppHeader/AppHeader';
 import { PageHeader } from '../../blocks/PageHeader/PageHeader';
 import { EmptyLoadFailed } from '../../blocks/EmptyStates/EmptyStates';
 import { useLocale } from '../../internal/provider';
 import { formatNumber } from '../../components/FormattedNumber/formatNumber';
 import { formatDate } from '../../components/FormattedDate/FormattedDate';
 import { OfflineBanner } from '../../components/OfflineBanner/OfflineBanner';
-import { Container } from '../../components/Container/Container';
 import { Stack } from '../../components/Stack/Stack';
+import { Workspace } from '../../blocks/Workspace/Workspace';
 import { IconTile } from '../../components/IconTile/IconTile';
 import { CARD_LOGOS } from './billingLogos';
 
@@ -122,7 +120,7 @@ export function methodText(m: BillingPaymentMethod): string {
 
 const STATUS = { paid: ['Paid', 'success'], due: ['Due', 'warning'], failed: ['Failed', 'danger'] } as const;
 
-/** The billing page: a skip link, a header, then main with the h1, the plan, usage, the card and the invoices. */
+/** The billing page: the app’s frame, then main with the h1, the plan, usage, the card and the invoices. */
 export function Billing({ plan = demoPlan, usage = demoUsage, card = demoCard, paymentMethod, invoices = demoInvoices, onCancel, onResume,
   changePlanHref = '#plans', updateCardHref = '#card', loading = false, loadFailed = false, onRetry, invoicesFailed = false, online }: BillingProps) {
   const locale = useLocale();
@@ -165,10 +163,7 @@ export function Billing({ plan = demoPlan, usage = demoUsage, card = demoCard, p
   const resumeButton = React.useRef<HTMLButtonElement>(null);
 
   return (
-    <div className="min-h-screen bg-bg-sunken text-fg">
-      <SkipLink />
-      <AppHeader />
-      <Container as="main" size="lg" className="py-8 outline-none" id="main" aria-busy={loading && !loadFailed ? true : undefined}>
+    <Workspace current="Billing" background="muted" busy={loading && !loadFailed}>
         <Stack gap={6}>
           <OfflineBanner online={online} placement="inline">This is your plan as it was when the page loaded. Changes and payments need a connection.</OfflineBanner>
           <PageHeader title="Billing" description="Your plan, what it costs, and what you’ve paid." />
@@ -271,8 +266,7 @@ export function Billing({ plan = demoPlan, usage = demoUsage, card = demoCard, p
             </div>
           </Dialog>
         </Stack>
-      </Container>
       <Toaster />
-    </div>
+    </Workspace>
   );
 }

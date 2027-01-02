@@ -17,7 +17,7 @@ import { FormattedNumber } from '../../components/FormattedNumber/FormattedNumbe
 import { formatNumber } from '../../components/FormattedNumber/formatNumber';
 import { FormattedDate } from '../../components/FormattedDate/FormattedDate';
 import { useLocale } from '../../internal/provider';
-import { AppHeader } from '../../blocks/AppHeader/AppHeader';
+import { SiteHeader } from '../../blocks/SiteHeader/SiteHeader';
 import { PageHeader } from '../../blocks/PageHeader/PageHeader';
 import { EmptyLoadFailed } from '../../blocks/EmptyStates/EmptyStates';
 import { OfflineBanner } from '../../components/OfflineBanner/OfflineBanner';
@@ -178,7 +178,7 @@ export function OrderStatus({ order: start = demo, currency = 'USD', onCancel, l
   return (
     <div className="min-h-screen bg-bg-sunken text-fg">
       <SkipLink />
-      <AppHeader />
+      <SiteHeader bag={2} />
       <Container as="main" size="lg" className="py-8 outline-none" id="main" aria-busy={loading && !loadFailed ? true : undefined}>
         <Stack gap={0}>
           <OfflineBanner online={online} placement="inline" className="mb-6">This is where your order was when the page loaded. Canceling needs a connection.</OfflineBanner>

@@ -1,10 +1,8 @@
 'use client';
 import * as React from 'react';
-import { SkipLink } from '../../components/SkipLink/SkipLink';
 import { Heading } from '../../components/Heading/Heading';
 import { Avatar } from '../../components/Avatar/Avatar';
 import { AvatarGroup } from '../../components/AvatarGroup/AvatarGroup';
-import { Navbar, NavbarLink } from '../../components/Navbar/Navbar';
 import { Card } from '../../components/Card/Card';
 import { Badge, type BadgeTone } from '../../components/Badge/Badge';
 import { Link } from '../../components/Link/Link';
@@ -18,13 +16,12 @@ import { ActivityFeed, type ActivityEvent } from '../../blocks/ActivityFeed/Acti
 import { EmptyFirstRun, EmptyLoadFailed } from '../../blocks/EmptyStates/EmptyStates';
 import { useLocale } from '../../internal/provider';
 import { formatNumber } from '../../components/FormattedNumber/formatNumber';
-import { Brand } from '../../blocks/AppHeader/AppHeader';
 import { PageHeader } from '../../blocks/PageHeader/PageHeader';
 import { FabMenu } from '../../components/FabMenu/FabMenu';
 import { formatDate } from '../../components/FormattedDate/FormattedDate';
 import { OfflineBanner } from '../../components/OfflineBanner/OfflineBanner';
-import { Container } from '../../components/Container/Container';
 import { Stack } from '../../components/Stack/Stack';
+import { Workspace } from '../../blocks/Workspace/Workspace';
 import { ANA, BUDI, CHEN, DEWI } from './dashboardPictures';
 
 /* Dashboard: the page an account lands on. Key numbers, how much of the plan is used, the latest projects and what
@@ -135,7 +132,7 @@ const PAGE = 4;
 // In the provider's locale, as the days are, so the server's render and the browser's agree.
 const gb = (n: number, locale: string) => `${formatNumber(n, locale, { maximumFractionDigits: 1 })} GB`;
 
-/** The dashboard page: a skip link, a header, then main with the h1 and its parts. */
+/** The dashboard page: the app’s frame, then main with the h1 and its parts. */
 export function Dashboard({ data = demo, loading = false, loadFailed = false, onRetry, name = 'Ana', avatar = ANA, onCreateProject, onInvite, onUpload, onLoadMoreActivity, hasMoreActivity = false, activityFailed = false, online }: DashboardProps) {
   const locale = useLocale();
   const [shown, setShown] = React.useState(PAGE);
@@ -146,14 +143,7 @@ export function Dashboard({ data = demo, loading = false, loadFailed = false, on
   const staffed = data.projects.some((p) => p.people?.length);
 
   return (
-    <div className="min-h-screen bg-bg-sunken text-fg">
-      <SkipLink />
-      <Navbar brand={<Brand />} actions={<Avatar size="sm" name={name} src={avatar} />}>
-        <NavbarLink href="#dashboard" current>Dashboard</NavbarLink>
-        <NavbarLink href="#projects">Projects</NavbarLink>
-        <NavbarLink href="#team">Team</NavbarLink>
-      </Navbar>
-      <Container as="main" size="xl" className="py-8 outline-none" id="main" aria-busy={loading && !loadFailed ? true : undefined}>
+    <Workspace current="Dashboard" person={{ name, detail: 'Acme Design', src: avatar }} size="xl" background="muted" busy={loading && !loadFailed}>
         <Stack gap={6}>
           <OfflineBanner online={online} placement="inline">These numbers are from when the page loaded. They update when you’re back.</OfflineBanner>
           <PageHeader title={`Good morning, ${name}`} primary={firstRun ? undefined : { label: 'New project', icon: 'add', onSelect: () => onCreateProject?.() }} />
@@ -254,7 +244,6 @@ export function Dashboard({ data = demo, loading = false, loadFailed = false, on
             </>
           )}
         </Stack>
-      </Container>
-    </div>
+    </Workspace>
   );
 }

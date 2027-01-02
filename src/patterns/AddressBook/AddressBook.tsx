@@ -20,7 +20,9 @@ import { announce } from '../../internal/announce';
 import { PageHeader } from '../../blocks/PageHeader/PageHeader';
 import { EmptyLoadFailed } from '../../blocks/EmptyStates/EmptyStates';
 import { OfflineBanner } from '../../components/OfflineBanner/OfflineBanner';
+import { SiteHeader } from '../../blocks/SiteHeader/SiteHeader';
 import { Container } from '../../components/Container/Container';
+import { IconTile } from '../../components/IconTile/IconTile';
 import { Stack } from '../../components/Stack/Stack';
 
 /* Address book: the addresses you've saved for delivery, one of them the default, each edited, removed or made the
@@ -83,6 +85,8 @@ const SAY: Record<(typeof REQUIRED)[number], string> = {
   label: 'Give the address a name, like Home.', name: 'Enter the name of who it’s for.', line1: 'Enter the street and number.',
   city: 'Enter the town or city.', postalCode: 'Enter the postal code.', country: 'Choose the country.',
 };
+/** The icon for an address by its name: a house, an office, or a pin for any other. */
+const placeIcon = (label: string) => (/home|house/i.test(label) ? 'home' : /office|work/i.test(label) ? 'apartment' : 'location_on');
 type Draft = Omit<SavedAddress, 'id'> & { id?: string | undefined };
 const blank: Draft = { label: '', name: '', line1: '', line2: '', city: '', postalCode: '', country: '', phone: '' };
 
@@ -162,15 +166,13 @@ export function AddressBook({ addresses: start = demo, defaultId, countries = CO
   return (
     <div className="min-h-screen bg-bg-sunken text-fg">
       <SkipLink />
-      <header className="flex flex-wrap items-center justify-between gap-3 border-b border-separator bg-bg-raised px-4 py-3">
-        <p className="m-0 text-base font-semibold">Acme</p>
-      </header>
+      <SiteHeader bag={2} />
       <Container as="main" size="lg" className="py-8 outline-none" id="main" aria-busy={loading && !loadFailed ? true : undefined}>
         <Stack gap={0}>
           <OfflineBanner online={online} placement="inline" className="mb-6">These are your saved addresses. Saving a change needs a connection.</OfflineBanner>
           <PageHeader breadcrumb={[{ label: 'Account', href: '#account' }, { label: 'Addresses' }]} title="Addresses"
             description="Where we deliver. The default one is chosen for you at checkout."
-            primary={loading || loadFailed ? undefined : { label: 'Add address', onSelect: () => open(blank) }} />
+            primary={loading || loadFailed ? undefined : { label: 'Add address', icon: 'add', onSelect: () => open(blank) }} />
           <section aria-labelledby="saved" className="flex flex-col gap-4 pt-6">
             <h2 id="saved" ref={heading} tabIndex={-1} className="m-0 text-lg font-semibold outline-none">Saved addresses ({formatNumber(shown.length, locale)})</h2>
             {loadFailed ? <EmptyLoadFailed title="Couldn’t load your addresses" onRetry={onRetry} headingLevel={3} />
@@ -183,20 +185,21 @@ export function AddressBook({ addresses: start = demo, defaultId, countries = CO
                     return (
                       <li key={a.id} className="flex">
                         <Card className="flex w-full min-w-0 flex-col gap-3 wrap-anywhere">
-                          <div className="flex flex-wrap items-center gap-2">
-                            <h3 className="m-0 text-base font-semibold">{a.label}</h3>
-                            {isDef ? <Badge tone="info">Default</Badge> : null}
+                          <div className="flex flex-wrap items-center gap-3">
+                            <IconTile icon={placeIcon(a.label)} tone={isDef ? 'primary' : 'neutral'} />
+                            <h3 className="m-0 text-lg font-semibold">{a.label}</h3>
+                            {isDef ? <Badge tone="info" startIcon="check">Default</Badge> : null}
                           </div>
-                          <address className="not-italic">
-                            <div>{a.name}</div><div>{a.line1}</div>{a.line2 ? <div>{a.line2}</div> : null}
+                          <address className="text-fg-secondary not-italic">
+                            <div className="font-medium text-fg">{a.name}</div><div>{a.line1}</div>{a.line2 ? <div>{a.line2}</div> : null}
                             <div>{a.city} {a.postalCode}</div><div>{a.country}</div>
                             {a.phone ? <div>{a.phone}</div> : null}
                           </address>
                           {isDef && shown.length > 1 ? <p className="m-0 text-sm text-fg-secondary">To remove it, make another address the default first.</p> : null}
                           <div className="mt-auto flex flex-wrap gap-2">
-                            <Button id={`edit-${a.id}`} size="sm" variant="outline" aria-label={`Edit ${a.label}`} onClick={() => open(a)}>Edit</Button>
-                            {isDef && shown.length > 1 ? null : <Button id={`remove-${a.id}`} size="sm" variant="ghost" aria-label={`Remove ${a.label}`} onClick={() => remove(a)}>Remove</Button>}
-                            {isDef ? null : <Button size="sm" variant="ghost" aria-label={`Make default: ${a.label}`} onClick={() => makeDef(a)}>Make default</Button>}
+                            <Button id={`edit-${a.id}`} size="sm" variant="outline" startIcon="edit" aria-label={`Edit ${a.label}`} onClick={() => open(a)}>Edit</Button>
+                            {isDef && shown.length > 1 ? null : <Button id={`remove-${a.id}`} size="sm" variant="ghost" startIcon="delete" aria-label={`Remove ${a.label}`} onClick={() => remove(a)}>Remove</Button>}
+                            {isDef ? null : <Button size="sm" variant="ghost" startIcon="push_pin" aria-label={`Make default: ${a.label}`} onClick={() => makeDef(a)}>Make default</Button>}
                           </div>
                         </Card>
                       </li>

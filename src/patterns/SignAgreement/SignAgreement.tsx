@@ -6,15 +6,19 @@ import { Button } from '../../components/Button/Button';
 import { Checkbox } from '../../components/Checkbox/Checkbox';
 import { Field } from '../../components/Field/Field';
 import { Heading } from '../../components/Heading/Heading';
-import { Link } from '../../components/Link/Link';
 import { Prose } from '../../components/Prose/Prose';
 import { ScrollArea } from '../../components/ScrollArea/ScrollArea';
 import { SignaturePad, type SignatureValue } from '../../components/SignaturePad/SignaturePad';
 import { ErrorSummary, type ErrorSummaryItem } from '../../components/ErrorSummary/ErrorSummary';
 import { PageHeader } from '../../blocks/PageHeader/PageHeader';
 import { OfflineBanner } from '../../components/OfflineBanner/OfflineBanner';
+import { SiteHeader } from '../../blocks/SiteHeader/SiteHeader';
 import { Container } from '../../components/Container/Container';
+import { IconTile } from '../../components/IconTile/IconTile';
 import { Stack } from '../../components/Stack/Stack';
+
+// The pages of this site. Yours go here.
+const LINKS = [{ label: 'Documents', href: '#documents' }, { label: 'Templates', href: '#templates' }];
 
 /* Sign agreement: an agreement to read in a box of its own, a box to tick that you agree, and your signature, drawn or
    typed. For an app to copy. What it carries (WCAG 2.2):
@@ -97,10 +101,7 @@ export function SignAgreement({ title = 'Design work agreement', children = demo
   return (
     <div className="min-h-screen bg-bg text-fg">
       <SkipLink />
-      <header className="flex flex-wrap items-center justify-between gap-3 border-b border-separator bg-bg-raised px-4 py-3">
-        <p className="m-0 text-base font-semibold">Acme</p>
-        <Link underline="hover" href="#documents">Documents</Link>
-      </header>
+      <SiteHeader links={LINKS} current="Documents" search={false} />
       <Container as="main" size="md" className="py-8 outline-none" id="main">
         <Stack gap={6}>
           <OfflineBanner online={online} placement="inline">You can read the agreement. Signing it needs a connection.</OfflineBanner>
@@ -108,13 +109,14 @@ export function SignAgreement({ title = 'Design work agreement', children = demo
             description={`For ${signer} to sign. Read it through, then sign at the end.`} />
           {signed ? (
             <section aria-labelledby="sign-done" className="flex flex-col items-start gap-3">
+              <IconTile icon="check_circle" tone="success" size="lg" />
               <Heading level={2} size="lg" id="sign-done" ref={answer} tabIndex={-1} className="outline-none">Signed</Heading>
               <p className="m-0">Thanks, {signer}. We’ve emailed you a copy of the signed agreement.</p>
               <Button href="#documents" variant="secondary">Back to documents</Button>
             </section>
           ) : (
             <>
-              <ScrollArea aria-label={title} fade className="max-h-96 rounded-lg border border-separator p-4">
+              <ScrollArea aria-label={title} fade className="max-h-96 rounded-lg border border-separator bg-bg-raised p-6 shadow-sm">
                 <Prose>{children}</Prose>
               </ScrollArea>
               <form onSubmit={sign} noValidate aria-label="Sign" className="flex flex-col gap-4">
@@ -130,7 +132,7 @@ export function SignAgreement({ title = 'Design work agreement', children = demo
                 <div className="flex flex-col items-start gap-3">
                   {failed ? <Alert tone="danger">Couldn’t send your signature. Try again; nothing is lost.</Alert> : null}
                   <p className="m-0 text-sm text-fg-secondary">Signing here is the same as signing on paper.</p>
-                  <Button type="submit" loading={busy}>Sign the agreement</Button>
+                  <Button type="submit" size="lg" startIcon="draw" loading={busy}>Sign the agreement</Button>
                 </div>
               </form>
             </>

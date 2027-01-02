@@ -7,7 +7,6 @@ import { Button } from '../../components/Button/Button';
 import { Card } from '../../components/Card/Card';
 import { Field } from '../../components/Field/Field';
 import { Input } from '../../components/Input/Input';
-import { Link } from '../../components/Link/Link';
 import { StatusTracker, type StatusDay, type StatusState } from '../../components/StatusTracker/StatusTracker';
 import { formatNumber } from '../../components/FormattedNumber/formatNumber';
 import { useLocale } from '../../internal/provider';
@@ -16,8 +15,12 @@ import { Skeleton } from '../../components/Skeleton/Skeleton';
 import { FormattedDate } from '../../components/FormattedDate/FormattedDate';
 import { PageHeader } from '../../blocks/PageHeader/PageHeader';
 import { OfflineBanner } from '../../components/OfflineBanner/OfflineBanner';
+import { SiteHeader } from '../../blocks/SiteHeader/SiteHeader';
 import { Container } from '../../components/Container/Container';
 import { Stack } from '../../components/Stack/Stack';
+
+// The pages of this site. Yours go here.
+const LINKS = [{ label: 'Status', href: '#status' }, { label: 'History', href: '#history' }, { label: 'Contact support', href: '#support' }];
 
 /* Status page: is it working now, each service's last 90 days, what's being done about a problem, and email updates.
    For an app to copy. What it carries (WCAG 2.2):
@@ -82,10 +85,10 @@ const demoIncidents: Incident[] = [
     { at: '2026-02-06T14:34', status: 'Investigating', text: 'The API is returning errors. The dashboard can’t sign people in.' },
   ] },
 ];
-const STATE: Record<ServiceState, { word: string; tone: 'success' | 'warning' | 'danger' }> = {
-  up: { word: 'Working', tone: 'success' },
-  degraded: { word: 'Slow or partly working', tone: 'warning' },
-  down: { word: 'Not working', tone: 'danger' },
+const STATE: Record<ServiceState, { word: string; tone: 'success' | 'warning' | 'danger'; icon: string }> = {
+  up: { word: 'Working', tone: 'success', icon: 'check' },
+  degraded: { word: 'Slow or partly working', tone: 'warning', icon: 'warning' },
+  down: { word: 'Not working', tone: 'danger', icon: 'close' },
 };
 const TITLE: Record<ServiceState, string> = {
   up: 'Everything is working',
@@ -140,10 +143,7 @@ export function StatusPage({ services = demoServices, incidents = demoIncidents,
   return (
     <div className="min-h-screen bg-bg-sunken text-fg">
       <SkipLink />
-      <header className="flex flex-wrap items-center justify-between gap-3 border-b border-separator bg-bg-raised px-4 py-3">
-        <p className="m-0 text-base font-semibold">Acme status</p>
-        <Link underline="hover" href="#support">Contact support</Link>
-      </header>
+      <SiteHeader product="Acme status" links={LINKS} current="Status" search={false} person={null} />
       <Container as="main" size="md" className="py-8 outline-none" id="main" aria-busy={loading && !loadFailed ? true : undefined}>
         <Stack gap={0}>
           <OfflineBanner online={online} placement="inline" className="mb-6">This is the status from when the page loaded. It may have changed.</OfflineBanner>
@@ -162,24 +162,24 @@ export function StatusPage({ services = demoServices, incidents = demoIncidents,
             ) : null}
             <section aria-labelledby="status-services" className="flex flex-col gap-4">
               <h2 id="status-services" className="m-0 text-lg font-semibold">Services</h2>
-              <ul role="list" className="m-0 flex list-none flex-col gap-4 p-0">
+              <Card padding="none">
+              <ul role="list" className="m-0 flex list-none flex-col divide-y divide-separator p-0">
                 {services.map((s, n) => (
-                  <li key={s.id}>
-                    <Card className="flex flex-col gap-3">
-                      <div className="flex flex-wrap items-center justify-between gap-2">
-                        <h3 className="m-0 text-base font-semibold">{s.name}</h3>
-                        <Badge tone={STATE[s.state].tone}>{STATE[s.state].word}</Badge>
-                      </div>
-                      <StatusTracker label={s.name} days={s.days} legend={n === services.length - 1} />
-                    </Card>
+                  <li key={s.id} className="flex flex-col gap-3 p-5">
+                    <div className="flex flex-wrap items-center justify-between gap-2">
+                      <h3 className="m-0 text-base font-semibold">{s.name}</h3>
+                      <Badge tone={STATE[s.state].tone} startIcon={STATE[s.state].icon}>{STATE[s.state].word}</Badge>
+                    </div>
+                    <StatusTracker label={s.name} days={s.days} legend={n === services.length - 1} />
                   </li>
                 ))}
               </ul>
+              </Card>
             </section>
             {past.length ? (
               <section aria-labelledby="status-past" className="flex flex-col gap-4">
                 <h2 id="status-past" className="m-0 text-lg font-semibold">Past incidents</h2>
-                {past.map((i) => incident(i))}
+                {past.map((i) => <Card key={i.id}>{incident(i)}</Card>)}
               </section>
             ) : null}
             <section aria-labelledby="status-updates" className="flex flex-col gap-4">
@@ -188,7 +188,7 @@ export function StatusPage({ services = demoServices, incidents = demoIncidents,
                 <Field label="Email" id="status-email" hint="We email when an incident starts, changes or ends. Unsubscribe from any email." error={problem || undefined} className="w-full">
                   <Input type="email" autoComplete="email" value={email} onChange={(e) => { setEmail(e.target.value); setProblem(''); }} />
                 </Field>
-                <Button type="submit" loading={busy}>Subscribe</Button>
+                <Button type="submit" startIcon="notifications" loading={busy}>Subscribe</Button>
               </form>
               <p role="status" id="status-subscribed" className="m-0">{done}</p>
             </section>

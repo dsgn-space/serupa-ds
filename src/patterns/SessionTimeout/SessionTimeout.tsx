@@ -12,8 +12,11 @@ import { Alert } from '../../components/Alert/Alert';
 import { formatNumber } from '../../components/FormattedNumber/formatNumber';
 import { useLocale } from '../../internal/provider';
 import { announce } from '../../internal/announce';
+import { IconTile } from '../../components/IconTile/IconTile';
+import { Progress } from '../../components/Progress/Progress';
 import { PageHeader } from '../../blocks/PageHeader/PageHeader';
 import { OfflineBanner } from '../../components/OfflineBanner/OfflineBanner';
+import { AppHeader } from '../../blocks/AppHeader/AppHeader';
 import { Container } from '../../components/Container/Container';
 import { Stack } from '../../components/Stack/Stack';
 
@@ -59,6 +62,7 @@ export interface SessionTimeoutProps {
 
 interface Draft { subject: string; message: string }
 const TICK = 1000;
+const REMAINING = 'Time left';
 
 /** Words for a time left: "2 minutes", "1 minute 30 seconds", "45 seconds". */
 export function timeLeft(seconds: number, locale = 'en-US'): string {
@@ -231,20 +235,19 @@ export function SessionTimeout({ duration = 1200, warnBefore = 120, activityEver
   return (
     <div className="min-h-screen bg-bg text-fg">
       <SkipLink />
-      <header className="border-b border-separator bg-bg-raised px-4 py-3">
-        <p className="m-0 text-base font-semibold">Acme</p>
-      </header>
+      <AppHeader product="Acme" />
       <Container as="main" size="prose" className="py-8 outline-none" id="main">
         <Stack gap={6}>
           <OfflineBanner online={online} placement="inline">Your work stays here. Staying signed in needs a connection.</OfflineBanner>
           {expired ? (
-            <div className="flex flex-col gap-3">
+            <Card className="flex flex-col items-start gap-3">
+              <IconTile icon="lock" tone="neutral" />
               <Heading level={1} ref={signedOut} tabIndex={-1} className="outline-none">{byChoice ? 'You’ve signed out' : 'You’ve been signed out'}</Heading>
               <p className="m-0">{byChoice
                 ? 'What you typed is cleared from this computer, so nobody else finds it.'
                 : `We signed you out because nothing happened for ${timeLeft(duration, locale)}. What you typed is kept: sign in again to carry on where you left off.`}</p>
-              <div><Button onClick={restart}>Sign in again</Button></div>
-            </div>
+              <div className="pt-2"><Button startIcon="login" onClick={restart}>Sign in again</Button></div>
+            </Card>
           ) : (
             <>
               <PageHeader title="Contact support"
@@ -261,7 +264,7 @@ export function SessionTimeout({ duration = 1200, warnBefore = 120, activityEver
                     <Textarea name="message" rows={6} value={draft.message} onChange={type('message')} />
                   </Field>
                   {outcome === 'failed' ? <Alert tone="danger">The message wasn’t sent. What you typed is kept: try again.</Alert> : null}
-                  <div><Button type="submit" loading={sending}>Send message</Button></div>
+                  <div><Button type="submit" startIcon="send" loading={sending}>Send message</Button></div>
                 </form>
               </Card>
             </>
@@ -274,7 +277,11 @@ export function SessionTimeout({ duration = 1200, warnBefore = 120, activityEver
           <Button variant="secondary" onClick={signOut}>Sign out</Button>
           <Button data-autofocus loading={extending} onClick={() => void extend()}>Stay signed in</Button>
         </>}>
-        <p className="m-0">You’ll be signed out in <strong>{timeLeft(left, locale)}</strong> because nothing has happened for a while.</p>
+        <div className="flex items-start gap-4">
+          <IconTile icon="timer" tone="warning" />
+          <p className="m-0 min-w-0 flex-1">You’ll be signed out in <strong>{timeLeft(left, locale)}</strong> because nothing has happened for a while.</p>
+        </div>
+        <Progress className="mt-4" value={left} max={warnBefore} tone="warning" aria-label={REMAINING} />
         <p className="m-0 mt-2 text-sm text-fg-secondary">If the time runs out, what you’ve typed is kept. Signing out clears it.</p>
         {extendFailed ? <p className="m-0 mt-2 text-sm text-fg-danger">Couldn’t keep you signed in. Check your connection and try again.</p> : null}
       </Dialog>

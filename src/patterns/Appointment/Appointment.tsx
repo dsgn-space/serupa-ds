@@ -18,8 +18,16 @@ import { PageHeader } from '../../blocks/PageHeader/PageHeader';
 import { EmptyLoadFailed } from '../../blocks/EmptyStates/EmptyStates';
 import { OfflineBanner } from '../../components/OfflineBanner/OfflineBanner';
 import { EmptyState } from '../../components/EmptyState/EmptyState';
+import { SiteHeader } from '../../blocks/SiteHeader/SiteHeader';
 import { Container } from '../../components/Container/Container';
+import { SARI } from './appointmentPictures';
+import { Icon } from '../../components/Icon/Icon';
+import { IconTile } from '../../components/IconTile/IconTile';
+import { Avatar } from '../../components/Avatar/Avatar';
 import { Stack } from '../../components/Stack/Stack';
+
+// The pages of this site. Yours go here.
+const LINKS = [{ label: 'Services', href: '#services' }, { label: 'Our people', href: '#people' }, { label: 'Visit us', href: '#visit' }];
 
 /* Appointment: a time with someone, picked by day and then by time, with your details and a confirmation. For an
    app to copy. What it carries (WCAG 2.2):
@@ -45,6 +53,8 @@ export interface AppointmentService {
   minutes: number;
   /** Who it's with: "Dr. Sari Wijaya". */
   with: string;
+  /** Their picture, beside their name. */
+  photo?: string | undefined;
   /** Where: "Jl. Riau 21, Bandung". */
   where: string;
 }
@@ -82,7 +92,7 @@ export interface AppointmentProps {
   online?: boolean | undefined;
 }
 
-const demoService: AppointmentService = { name: 'Eye test', minutes: 30, with: 'Dr. Sari Wijaya', where: 'Jl. Riau 21, Bandung' };
+const demoService: AppointmentService = { name: 'Eye test', minutes: 30, with: 'Dr. Sari Wijaya', photo: SARI, where: 'Jl. Riau 21, Bandung' };
 const times = (free: string[], taken: string[] = []): AppointmentSlot[] =>
   [...free.map((time) => ({ time, free: true })), ...taken.map((time) => ({ time, free: false }))].sort((a, b) => (a.time < b.time ? -1 : 1));
 const demoSlots: Record<string, AppointmentSlot[]> = {
@@ -135,6 +145,9 @@ export function detailProblems(d: Pick<AppointmentRequest, 'name' | 'email'>): P
   else if (!/^[^\s@]+@[^\s@.]+(\.[^\s@.]+)+$/.test(d.email.trim())) out.email = 'Enter an email address like name@example.com.';
   return out;
 }
+
+// A fact's name with its icon.
+const fact = (icon: string, term: string) => <span className="flex items-center gap-2"><Icon name={icon} size="sm" />{term}</span>;
 
 /** The booking page: a skip link, a header, then main with the service's h1, the day and time, your details and Book. */
 export function Appointment({ service = demoService, slots = demoSlots, today = '2025-03-03', onBook, loading = false, loadFailed = false, onRetry, online }: AppointmentProps) {
@@ -200,9 +213,7 @@ export function Appointment({ service = demoService, slots = demoSlots, today = 
   return (
     <div className="min-h-screen bg-bg text-fg">
       <SkipLink />
-      <header className="flex flex-wrap items-center justify-between gap-3 border-b border-separator bg-bg-raised px-4 py-3">
-        <p className="m-0 text-base font-semibold">Acme Clinic</p>
-      </header>
+      <SiteHeader product="Acme Clinic" links={LINKS} current="Services" search={false} />
       <Container as="main" size="lg" className="py-8 outline-none" id="main" aria-busy={loading && !loadFailed ? true : undefined}>
         <Stack gap={0}>
           <OfflineBanner online={online} placement="inline" className="mb-6">These times are from when the page loaded and may have gone. Booking needs a connection.</OfflineBanner>
@@ -216,7 +227,8 @@ export function Appointment({ service = demoService, slots = demoSlots, today = 
                   description={`${service.with} has no free times in the weeks ahead. New times open every Monday.`} />
               : booked ? (
                 <section aria-labelledby="booked" className="flex flex-col items-start gap-3">
-                  <h2 id="booked" ref={done} tabIndex={-1} className="m-0 max-w-full text-2xl font-semibold outline-none wrap-anywhere">You’re booked for {slotWords(booked.day, booked.time, locale)}</h2>
+                  <IconTile icon="check_circle" tone="success" size="lg" />
+                <h2 id="booked" ref={done} tabIndex={-1} className="m-0 max-w-full text-2xl font-semibold outline-none wrap-anywhere">You’re booked for {slotWords(booked.day, booked.time, locale)}</h2>
                   <p className="m-0 max-w-full wrap-anywhere">We’ve sent the details to {booked.email}. To change the time, use the link in that email.</p>
                   <Button variant="outline" onClick={() => { again.current = true; setBooked(null); setPicked(null); setTime(null); }}>Book another time</Button>
                 </section>
@@ -257,17 +269,21 @@ export function Appointment({ service = demoService, slots = demoSlots, today = 
                       </Field>
                     </section>
                   </div>
-                  <Card>
+                  <Card className="top-6 md:sticky">
                     <section aria-labelledby="summary" className="flex flex-col gap-4">
                       <h2 id="summary" className={h2}>Your appointment</h2>
+                      <div className="flex items-center gap-3">
+                        <Avatar size="lg" name={service.with} src={service.photo} alt="" />
+                        <p className="m-0 min-w-0"><span className="block font-semibold">{service.with}</span><span className="text-sm text-fg-secondary">{service.name}</span></p>
+                      </div>
                       <DescriptionList>
-                        <DescriptionItem term="What">{service.name}, {formatNumber(service.minutes, locale)} minutes</DescriptionItem>
-                        <DescriptionItem term="With">{service.with}</DescriptionItem>
-                        <DescriptionItem term="When">{picked && time ? slotWords(picked, time, locale) : picked ? `${dayName(picked)}, time to choose` : 'Choose a day and a time'}</DescriptionItem>
-                        <DescriptionItem term="Where">{service.where}</DescriptionItem>
+                        <DescriptionItem term={fact('medical_services', 'What')}>{service.name}, {formatNumber(service.minutes, locale)} minutes</DescriptionItem>
+                        <DescriptionItem term={fact('person', 'With')}>{service.with}</DescriptionItem>
+                        <DescriptionItem term={fact('schedule', 'When')}>{picked && time ? slotWords(picked, time, locale) : picked ? `${dayName(picked)}, time to choose` : 'Choose a day and a time'}</DescriptionItem>
+                        <DescriptionItem term={fact('location_on', 'Where')}>{service.where}</DescriptionItem>
                       </DescriptionList>
                       {failed ? <Alert tone="danger">Couldn’t book this time. Try again, or choose another.</Alert> : null}
-                      <Button type="submit" loading={busy}>Book</Button>
+                      <Button type="submit" size="lg" startIcon="event_available" loading={busy}>Book</Button>
                     </section>
                   </Card>
                 </form>

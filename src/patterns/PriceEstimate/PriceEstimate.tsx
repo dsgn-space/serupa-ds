@@ -14,8 +14,12 @@ import { formatNumber } from '../../components/FormattedNumber/formatNumber';
 import { useLocale } from '../../internal/provider';
 import { PageHeader } from '../../blocks/PageHeader/PageHeader';
 import { OfflineBanner } from '../../components/OfflineBanner/OfflineBanner';
+import { SiteHeader } from '../../blocks/SiteHeader/SiteHeader';
 import { Container } from '../../components/Container/Container';
 import { Stack } from '../../components/Stack/Stack';
+
+// The pages of this site. Yours go here.
+const LINKS = [{ label: 'Product', href: '#product' }, { label: 'Pricing', href: '#pricing' }, { label: 'Help', href: '#help' }];
 
 // The decimals a currency is shown in (none for yen or rupiah), as formatNumber writes it in every engine.
 const shownDigits = (currency: string) => (formatNumber(0, 'en-US', { format: 'currency', currency, currencyDisplay: 'code' }).split('.')[1] ?? '').length;
@@ -87,17 +91,16 @@ export function PriceEstimate({ currency = 'USD', plans = demoPlans, extras = de
   return (
     <div className="min-h-screen bg-bg text-fg">
       <SkipLink />
-      <header className="flex flex-wrap items-center justify-between gap-3 border-b border-separator bg-bg-raised px-4 py-3">
-        <p className="m-0 text-base font-semibold">Acme Boards</p>
-        <Link underline="hover" href="#pricing">Pricing</Link>
-      </header>
+      <SiteHeader product="Acme Boards" links={LINKS} current="Pricing" search={false} person={null}>
+        <Button href="#sign-in" size="sm" variant="secondary">Sign in</Button>
+      </SiteHeader>
       <Container as="main" size="lg" className="py-8 outline-none" id="main">
         <Stack gap={0}>
           <OfflineBanner online={online} placement="inline" className="mb-6">The estimate works offline. Starting a trial needs a connection.</OfflineBanner>
           <PageHeader breadcrumb={[{ label: 'Pricing', href: '#pricing' }, { label: 'Price estimate' }]} title="What would it cost?"
             description="Choose a plan, how many people and any extras. Prices are per month, before tax." />
-          <div className="grid grid-cols-1 gap-6 pt-6 md:grid-cols-2">
-            <div className="flex flex-col gap-4">
+          <div className="grid grid-cols-1 gap-8 pt-6 md:grid-cols-2">
+            <div className="flex flex-col gap-6">
               <Field label="Plan" group>
                 <RadioGroup name={planName} variant="card" value={planId} onValueChange={(v: string) => setPlanId(v)}>
                   {plans.map((p) => <Radio key={p.id} value={p.id} description={`${money(p.perSeat)} a person. ${p.about}.`}>{p.name}</Radio>)}
@@ -113,9 +116,10 @@ export function PriceEstimate({ currency = 'USD', plans = demoPlans, extras = de
               </Field>
               <Switch checked={yearly} onCheckedChange={setYearly} description={`${pct} off when you pay for a year at once.`}>Pay yearly</Switch>
             </div>
-            <section aria-labelledby="estimate-title" className="flex flex-col gap-4 md:self-start">
+            <section aria-labelledby="estimate-title" className="top-6 flex flex-col gap-4 md:sticky md:self-start">
               <Card className="flex flex-col gap-4">
                 <h2 id="estimate-title" className="m-0 text-lg font-semibold">Your estimate</h2>
+                <p aria-hidden="true" className="m-0 flex items-baseline gap-2"><span className="text-5xl font-semibold tabular-nums">{money(e.monthly)}</span><span className="text-fg-secondary">a month</span></p>
                 <Table caption="Your estimate, a month at a time" hideCaption size="sm">
                   <TableBody>
                     {e.lines.map((l) => (
@@ -142,7 +146,7 @@ export function PriceEstimate({ currency = 'USD', plans = demoPlans, extras = de
                   {yearly ? `${money(e.monthly)} a month, billed as ${money(e.yearlyTotal)} once a year. You save ${money(e.off * 12)} a year.` : `${money(e.monthly)} a month, billed monthly.`}
                 </p>
                 <div className="flex flex-wrap items-center gap-3">
-                  <Button href={`${trialHref}?${query.toString()}`}>Start a 14-day trial</Button>
+                  <Button size="lg" endIcon="arrow_forward" href={`${trialHref}?${query.toString()}`}>Start a 14-day trial</Button>
                   <Link href="#sales">Talk to sales</Link>
                 </div>
                 <p className="m-0 text-sm text-fg-secondary">The trial is free and needs no card. You choose the plan when it ends.</p>

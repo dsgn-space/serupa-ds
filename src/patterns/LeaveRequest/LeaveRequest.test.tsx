@@ -125,12 +125,11 @@ describe('Patterns/Leave request', () => {
     expect(onRetry).toHaveBeenCalledTimes(1);
   });
 
-  test('right to left, the holidays list keeps its bullets inside, on the right', async () => {
+  test('right to left, each holiday’s icon comes before its day, on the right', async () => {
     await render(<div dir="rtl">{page()}</div>);
     const heading = [...document.querySelectorAll('h3')].find((h) => h.textContent === 'Holidays')!;
-    const list = document.querySelector<HTMLElement>(`ul[aria-labelledby="${CSS.escape(heading.id)}"]`)!;
-    expect(getComputedStyle(list).paddingRight).not.toBe('0px');
-    expect(getComputedStyle(list).paddingLeft).toBe('0px');
+    const row = document.querySelector<HTMLElement>(`ul[aria-labelledby="${CSS.escape(heading.id)}"] li`)!;
+    expect(row.firstElementChild!.getBoundingClientRect().left).toBeGreaterThan(row.querySelector('time')!.getBoundingClientRect().left);
   });
 
   test('the requests that arrive once loading ends are the ones shown', async () => {

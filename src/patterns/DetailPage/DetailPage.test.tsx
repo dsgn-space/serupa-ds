@@ -16,7 +16,7 @@ const active = () => document.activeElement as HTMLElement;
 const h1 = () => document.querySelector('main h1')?.textContent;
 // The toast that says text: its Undo has no aria-label (its words name it), its close button is "Dismiss".
 const toastOf = (text: string) => [...document.querySelectorAll('li')].filter((e) => latin(e.textContent).includes(latin(text)) && e.querySelector('button[aria-label="Dismiss"]')).at(-1) as HTMLElement;
-const crumbs = () => [...document.querySelectorAll('nav[aria-label] li')].map((li) => li.textContent?.trim());
+const crumbs = () => [...document.querySelectorAll('main nav[aria-label] li')].map((li) => li.textContent?.trim());
 
 // Detail page: where it sits, the name as the h1 and editable in place, tabs, removals with Undo that keep focus in
 // the list, and a delete behind typing the name that ends on a page saying it's gone.
@@ -36,19 +36,19 @@ describe('Patterns/Detail page', () => {
     const screen = await render(<DetailPage loading />);
     expect([document.querySelectorAll('h1').length, h1()]).toEqual([1, 'Project']);
     await expect.element(screen.getByRole('link', { name: 'Back to projects' })).toHaveAttribute('href', '#projects');
-    expect(document.querySelector('main')!.getAttribute('aria-busy')).toBe('true');
+    expect(document.querySelector('main > div')!.getAttribute('aria-busy')).toBe('true');
     await expect.poll(() => screen.getByRole('progressbar').elements().map((e) => e.getAttribute('aria-label'))).toEqual(['Loading project']);
     expect(screen.getByRole('tab').elements()).toHaveLength(0);
     await screen.rerender(<DetailPage />);
     expect(h1()).toBe('Website redesign');
-    expect(document.querySelector('main')!.hasAttribute('aria-busy')).toBe(false);
+    expect(document.querySelector('main > div')!.hasAttribute('aria-busy')).toBe(false);
   });
 
   test('a failed load says so in place of the page, and Try again calls onRetry', async () => {
     const onRetry = vi.fn();
     const screen = await render(<DetailPage loading loadFailed onRetry={onRetry} />);
     await expect.element(screen.getByRole('heading', { level: 2, name: 'Couldn’t load this project' })).toBeVisible();
-    expect(document.querySelector('main')!.hasAttribute('aria-busy')).toBe(false);
+    expect(document.querySelector('main > div')!.hasAttribute('aria-busy')).toBe(false);
     expect(screen.getByRole('tab').elements()).toHaveLength(0);
     await screen.getByRole('button', { name: 'Try again' }).click();
     expect(onRetry).toHaveBeenCalledOnce();
@@ -265,7 +265,7 @@ describe('Patterns/Detail page', () => {
 
   test('GR181: Created shows the day in the reader\'s locale and keeps the ISO date in dateTime', async () => {
     await render(<SerupaProvider locale="en-GB"><DetailPage /></SerupaProvider>);
-    const time = document.querySelector('main time') as HTMLTimeElement;
+    const time = document.querySelector('main time[datetime="2026-09-14"]') as HTMLTimeElement;
     expect([time.textContent, time.dateTime]).toEqual(['14 September 2026', '2026-09-14']);
   });
 

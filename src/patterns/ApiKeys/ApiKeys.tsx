@@ -1,8 +1,8 @@
 'use client';
 import * as React from 'react';
-import { SkipLink } from '../../components/SkipLink/SkipLink';
 import { Heading } from '../../components/Heading/Heading';
 import { Button } from '../../components/Button/Button';
+import { IconTile } from '../../components/IconTile/IconTile';
 import { Badge } from '../../components/Badge/Badge';
 import { Card } from '../../components/Card/Card';
 import { Dialog } from '../../components/Dialog/Dialog';
@@ -22,8 +22,8 @@ import { formatNumber } from '../../components/FormattedNumber/formatNumber';
 import { useLocale } from '../../internal/provider';
 import { FormattedDate } from '../../components/FormattedDate/FormattedDate';
 import { OfflineBanner } from '../../components/OfflineBanner/OfflineBanner';
-import { Container } from '../../components/Container/Container';
 import { Stack } from '../../components/Stack/Stack';
+import { Workspace } from '../../blocks/Workspace/Workspace';
 import { MaskedValue } from '../../components/MaskedValue/MaskedValue';
 import { ContextualHelp } from '../../components/ContextualHelp/ContextualHelp';
 
@@ -110,7 +110,7 @@ export function keyNameProblem(name: string, taken: readonly string[]): string |
   return null;
 }
 
-/** The API keys page: a skip link, a header, then main with the h1 and Create key, and the keys. */
+/** The API keys page: the app’s frame, then main with the h1 and Create key, and the keys. */
 export function ApiKeys({ keys = demo, onCreate, onRevoke, loading = false, loadFailed = false, onRetry, online }: ApiKeysProps) {
   const locale = useLocale();
   const [made, setMade] = React.useState<ApiKey[]>([]);
@@ -203,16 +203,11 @@ export function ApiKeys({ keys = demo, onCreate, onRevoke, loading = false, load
   );
 
   return (
-    <div className="min-h-screen bg-bg-sunken text-fg">
-      <SkipLink />
-      <header className="border-b border-separator bg-bg-raised px-4 py-3">
-        <p className="m-0 text-base font-semibold">Acme</p>
-      </header>
-      <Container as="main" size="lg" className="py-8 outline-none" id="main">
+    <Workspace current="Settings" background="muted">
         <Stack gap={6}>
           <OfflineBanner online={online} placement="inline">These are the keys loaded before you went offline. Creating or revoking one needs a connection.</OfflineBanner>
           <PageHeader title="API keys" description="Keys let your scripts and tools use this workspace. Keep each one secret, like a password."
-            primary={loading || loadFailed ? undefined : { label: 'Create key', onSelect: () => openCreate(true) }} />
+            primary={loading || loadFailed ? undefined : { label: 'Create key', icon: 'add', onSelect: () => openCreate(true) }} />
 
           {loadFailed ? <EmptyLoadFailed title="Couldn’t load your API keys" onRetry={onRetry} headingLevel={2} /> : (
             <Card className="flex flex-col gap-4">
@@ -229,9 +224,9 @@ export function ApiKeys({ keys = demo, onCreate, onRevoke, loading = false, load
                   {head}
                   <TableBody>{shown.map((k) => (
                     <TableRow key={k.id}>
-                      <TableCell className="font-medium">{k.name}</TableCell>
+                      <TableCell className="font-medium"><span className="flex items-center gap-3"><IconTile icon="key" size="sm" tone={k.access === 'write' ? 'primary' : 'neutral'} />{k.name}</span></TableCell>
                       <TableCell className="whitespace-nowrap font-mono"><MaskedValue value={HIDDEN + k.ends} label={`${k.name} key`} /></TableCell>
-                      <TableCell><Badge>{accessLabel(k.access)}</Badge></TableCell>
+                      <TableCell><Badge startIcon={k.access === 'write' ? 'edit' : 'visibility'} tone={k.access === 'write' ? 'primary' : 'neutral'}>{accessLabel(k.access)}</Badge></TableCell>
                       <TableCell className="whitespace-nowrap">{date(k.created)}</TableCell>
                       <TableCell className="whitespace-nowrap">{k.lastUsed == null ? 'Never' : date(k.lastUsed)}</TableCell>
                       <TableCell className="whitespace-nowrap">{k.expires == null ? 'Never' : date(k.expires)}</TableCell>
@@ -292,8 +287,7 @@ export function ApiKeys({ keys = demo, onCreate, onRevoke, loading = false, load
             </div>
           </Dialog>
         </Stack>
-      </Container>
       <Toaster />
-    </div>
+    </Workspace>
   );
 }

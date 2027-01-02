@@ -132,7 +132,7 @@ describe('Patterns/Billing', () => {
   test('loading: busy, the parts\' headings, one placeholder named "Loading billing"; a failed load says so with Try again', async () => {
     const onRetry = vi.fn();
     const screen = await render(<Billing loading />);
-    expect(main().getAttribute('aria-busy')).toBe('true');
+    expect(main().firstElementChild!.getAttribute('aria-busy')).toBe('true');
     expect(screen.getByRole('heading', { level: 2 }).elements().map((h) => h.textContent)).toEqual(['Plan', 'Usage', 'Invoices']);
     await expect.poll(() => page.getByRole('progressbar').elements().map((e) => e.getAttribute('aria-label'))).toEqual(['Loading billing']);
     await screen.rerender(<Billing loading loadFailed onRetry={onRetry} />);

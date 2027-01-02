@@ -10,7 +10,7 @@ const said = () => [...document.querySelectorAll('[aria-live="polite"],[role="st
 // Settings form (PT3): each section saves alone, says what's wrong with links to the fields, says when it's saved,
 // and asks before unsaved changes are lost.
 // Whether main, or the content inside it, is marked busy.
-const busy = () => document.querySelector('main[aria-busy="true"], main [aria-busy="true"]') !== null;
+const busy = () => document.querySelector('main > div[aria-busy="true"], main [aria-busy="true"]') !== null;
 
 describe('Patterns/Settings form', () => {
   test('the profile rules, in the order of the fields', () => {

@@ -14,7 +14,11 @@ import { FormattedNumber } from '../../components/FormattedNumber/FormattedNumbe
 import { ErrorSummary, type ErrorSummaryItem } from '../../components/ErrorSummary/ErrorSummary';
 import { PageHeader } from '../../blocks/PageHeader/PageHeader';
 import { OfflineBanner } from '../../components/OfflineBanner/OfflineBanner';
+import { SiteHeader } from '../../blocks/SiteHeader/SiteHeader';
 import { Container } from '../../components/Container/Container';
+import { BEANIE, LINEN, TOTE } from './returnRequestPictures';
+import { Icon } from '../../components/Icon/Icon';
+import { IconTile } from '../../components/IconTile/IconTile';
 import { Stack } from '../../components/Stack/Stack';
 
 /* Return request: sending back some of an order, with why, how it goes back and where the money goes, and what
@@ -37,6 +41,8 @@ export interface ReturnItem {
   /** What was chosen: "Sand, M". */
   options?: string | undefined;
   price: number;
+  /** Its picture, beside its name. */
+  picture?: string | undefined;
   /** Why it can't be returned, when it can't: "Worn items can't be returned." */
   notReturnable?: string | undefined;
 }
@@ -66,9 +72,9 @@ export interface ReturnRequestProps {
 }
 
 const demo: ReturnItem[] = [
-  { id: 'i1', name: 'Linen shirt', options: 'Sand, M', price: 48 },
-  { id: 'i2', name: 'Canvas tote', options: 'Natural', price: 18 },
-  { id: 'i3', name: 'Wool socks', options: 'Gray, 39–42', price: 12, notReturnable: 'Socks can’t be returned once opened.' },
+  { id: 'i1', name: 'Linen shirt', options: 'Sand, M', price: 48, picture: LINEN },
+  { id: 'i2', name: 'Canvas tote', options: 'Natural', price: 18, picture: TOTE },
+  { id: 'i3', name: 'Wool beanie', options: 'Gray', price: 12, picture: BEANIE, notReturnable: 'Sale items can’t be returned.' },
 ];
 const REASONS = [
   { value: 'size', label: 'It doesn’t fit' },
@@ -141,9 +147,7 @@ export function ReturnRequest({ order = 'A-10432', items = demo, currency = 'USD
   return (
     <div className="min-h-screen bg-bg text-fg">
       <SkipLink />
-      <header className="flex flex-wrap items-center justify-between gap-3 border-b border-separator bg-bg-raised px-4 py-3">
-        <p className="m-0 text-base font-semibold">Acme</p>
-      </header>
+      <SiteHeader bag={2} />
       <Container as="main" size="md" className="py-8 outline-none" id="main">
         <Stack gap={0}>
           <OfflineBanner online={online} placement="inline" className="mb-6">Your choices stay here. Sending the request needs a connection.</OfflineBanner>
@@ -152,6 +156,7 @@ export function ReturnRequest({ order = 'A-10432', items = demo, currency = 'USD
           <div className="pt-6">
             {sent != null ? (
               <section aria-labelledby="next" className="flex flex-col items-start gap-3">
+                <IconTile icon="check_circle" tone="success" size="lg" />
                 <h2 id="next" ref={next} tabIndex={-1} className="m-0 text-2xl font-semibold outline-none">Return {sent ? `${sent} ` : ''}started</h2>
                 <ol className="m-0 flex flex-col gap-2 ps-5">
                   <li>{method === 'pickup' ? 'A courier will email you to pick a day to collect it.' : 'Print the label from the email we’ve sent, or show its code at a drop-off point.'}</li>
@@ -168,38 +173,41 @@ export function ReturnRequest({ order = 'A-10432', items = demo, currency = 'USD
                   <Field label="What are you returning?" id="return-items" error={problems['return-items']} group required>
                     <div id="return-items" className="flex flex-col gap-4">
                       {items.map((i) => (
-                        <div key={i.id} className="flex flex-col gap-2">
+                        <div key={i.id} className="flex items-start gap-4 rounded-lg border border-separator p-4">
+                          {i.picture ? <img src={i.picture} alt="" className="size-16 shrink-0 rounded-md border border-separator object-cover" /> : null}
+                          <div className="flex min-w-0 grow flex-col gap-3">
                           <Checkbox value={i.id} checked={chosen.includes(i.id)} disabled={!!i.notReturnable}
                             onCheckedChange={(on) => toggle(on ? [...chosen, i.id] : chosen.filter((x) => x !== i.id))}
                             description={i.notReturnable ?? i.options}>
                             {i.name} <span className="text-fg-secondary">· {money(i.price)}</span>
                           </Checkbox>
                           {chosen.includes(i.id) ? (
-                            <Field label={`Why are you returning the ${i.name}?`} id={`reason-${i.id}`} error={problems[`reason-${i.id}`]} required className="ms-7">
+                            <Field label={`Why are you returning the ${i.name}?`} id={`reason-${i.id}`} error={problems[`reason-${i.id}`]} required >
                               <Select placeholder="Choose a reason" options={REASONS} value={reasons[i.id] ?? ''}
                                 onChange={(e) => { setReasons((r) => ({ ...r, [i.id]: e.target.value })); clear(`reason-${i.id}`); setFailed(false); }} />
                             </Field>
                           ) : null}
+                          </div>
                         </div>
                       ))}
                     </div>
                   </Field>
                   <Field label="How will you send it back?" group>
-                    <RadioGroup name="return-method" value={method} onValueChange={(v: string) => setMethod(v as ReturnChoice['method'])}>
-                      <Radio value="dropoff" description="At any post office or parcel locker.">Drop it off, free</Radio>
+                    <RadioGroup name="return-method" variant="card" value={method} onValueChange={(v: string) => setMethod(v as ReturnChoice['method'])}>
+                      <Radio value="dropoff" description="At any post office or parcel locker."><span className="flex items-center gap-2"><Icon name="package_2" size="sm" />Drop it off, free</span></Radio>
                       <Radio value="pickup" description="Free when it arrived damaged or wasn’t what you ordered.">
-                        Have it picked up, {money(pickupFee)} off the refund
+                        <span className="flex items-center gap-2"><Icon name="local_shipping" size="sm" /><span>Have it picked up, {money(pickupFee)} off the refund</span></span>
                       </Radio>
                     </RadioGroup>
                   </Field>
                   <Field label="Where should the money go?" group>
-                    <RadioGroup name="return-refund" value={refundTo} onValueChange={(v: string) => setRefundTo(v as ReturnChoice['refund'])}>
-                      <Radio value="original" description="Up to 5 working days after it’s back.">Back to how you paid</Radio>
-                      <Radio value="credit" description="The same day it’s back, to spend here.">Store credit</Radio>
+                    <RadioGroup name="return-refund" variant="card" value={refundTo} onValueChange={(v: string) => setRefundTo(v as ReturnChoice['refund'])}>
+                      <Radio value="original" description="Up to 5 working days after it’s back."><span className="flex items-center gap-2"><Icon name="credit_card" size="sm" />Back to how you paid</span></Radio>
+                      <Radio value="credit" description="The same day it’s back, to spend here."><span className="flex items-center gap-2"><Icon name="redeem" size="sm" />Store credit</span></Radio>
                     </RadioGroup>
                   </Field>
                 </div>
-                <Card>
+                <Card className="top-6 md:sticky">
                   <section aria-labelledby="refund" className="flex flex-col gap-4">
                     <h2 id="refund" className="m-0 text-lg font-semibold">Your refund</h2>
                     {chosen.length ? (
@@ -210,7 +218,7 @@ export function ReturnRequest({ order = 'A-10432', items = demo, currency = 'USD
                       </DescriptionList>
                     ) : <p className="m-0 text-fg-secondary">Choose an item to see what comes back.</p>}
                     {failed ? <Alert tone="danger">Couldn’t start the return. Try again; your choices are still here.</Alert> : null}
-                    <Button type="submit" loading={busy}>Start return</Button>
+                    <Button type="submit" startIcon="undo" loading={busy}>Start return</Button>
                   </section>
                 </Card>
               </form>

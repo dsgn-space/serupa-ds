@@ -1,6 +1,5 @@
 'use client';
 import * as React from 'react';
-import { SkipLink } from '../../components/SkipLink/SkipLink';
 import { Badge } from '../../components/Badge/Badge';
 import { Button } from '../../components/Button/Button';
 import { Card } from '../../components/Card/Card';
@@ -18,12 +17,11 @@ import { useLocale } from '../../internal/provider';
 import { announce } from '../../internal/announce';
 import { EmptyLoadFailed } from '../../blocks/EmptyStates/EmptyStates';
 import { Skeleton } from '../../components/Skeleton/Skeleton';
-import { AppHeader } from '../../blocks/AppHeader/AppHeader';
 import { PageHeader } from '../../blocks/PageHeader/PageHeader';
 import { formatDate } from '../../components/FormattedDate/FormattedDate';
 import { OfflineBanner } from '../../components/OfflineBanner/OfflineBanner';
-import { Container } from '../../components/Container/Container';
 import { Stack } from '../../components/Stack/Stack';
+import { Workspace, type WorkspaceGroup } from '../../blocks/Workspace/Workspace';
 import { DEWI, KOFI, LENA } from './approvalsPictures';
 
 /* Approvals: the requests waiting on you (expenses, leave, purchases), each with what you need to decide, approved in
@@ -91,7 +89,17 @@ export function nextAfter(ids: string[], id: string): string | null {
   return rest[Math.min(Math.max(i, 0), rest.length - 1)]!;
 }
 
-/** The approvals page: a skip link, a header, then main with the h1, Waiting or Decided, and the requests. */
+// The places in this app. Yours go here.
+const PLACES: WorkspaceGroup[] = [{ links: [
+  { label: 'Home', href: '#home', icon: 'home' },
+  { label: 'Time off', href: '#time-off', icon: 'beach_access' },
+  { label: 'Timesheets', href: '#timesheets', icon: 'schedule' },
+  { label: 'Expenses', href: '#expenses', icon: 'receipt_long' },
+  { label: 'Approvals', href: '#approvals', icon: 'task_alt' },
+  { label: 'Your team', href: '#team', icon: 'group' },
+] }];
+
+/** The approvals page: the app’s frame, then main with the h1, Waiting or Decided, and the requests. */
 export function Approvals({ requests = demo, currency = 'USD', onDecide, loading = false, loadFailed = false, onRetry, online }: ApprovalsProps) {
   const locale = useLocale();
   const money = (n: number) => formatNumber(n, locale, { style: 'currency', currency });
@@ -165,12 +173,7 @@ export function Approvals({ requests = demo, currency = 'USD', onDecide, loading
   );
 
   return (
-    <div className="min-h-screen bg-bg-sunken text-fg">
-      <SkipLink />
-      <AppHeader product="Acme People">
-        <Link underline="hover" href="#team">Your team</Link>
-      </AppHeader>
-      <Container as="main" size="md" className="py-8 outline-none" id="main" aria-busy={loading && !loadFailed ? true : undefined}>
+    <Workspace current="Approvals" product="Acme People" nav={PLACES} size="md" background="muted" busy={loading && !loadFailed}>
         <Stack gap={0}>
           <OfflineBanner online={online} placement="inline" className="mb-6">These are the requests loaded before you went offline. Approving or declining needs a connection.</OfflineBanner>
           <PageHeader title="Approvals" description={loading || loadFailed ? undefined : waiting.length ? `${formatNumber(waiting.length, locale)} ${waiting.length === 1 ? 'request is' : 'requests are'} waiting on you.` : 'Nothing is waiting on you.'} />
@@ -219,8 +222,7 @@ export function Approvals({ requests = demo, currency = 'USD', onDecide, loading
           </Dialog>
           </>)}
         </Stack>
-      </Container>
       <Toaster />
-    </div>
+    </Workspace>
   );
 }

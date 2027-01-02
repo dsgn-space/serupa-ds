@@ -11,7 +11,10 @@ import { RadioGroup, Radio } from '../../components/Radio/Radio';
 import { Checkbox, CheckboxGroup } from '../../components/Checkbox/Checkbox';
 import { PageHeader } from '../../blocks/PageHeader/PageHeader';
 import { OfflineBanner } from '../../components/OfflineBanner/OfflineBanner';
+import { AppHeader } from '../../blocks/AppHeader/AppHeader';
 import { Container } from '../../components/Container/Container';
+import { IconTile } from '../../components/IconTile/IconTile';
+import { Icon } from '../../components/Icon/Icon';
 import { Stack } from '../../components/Stack/Stack';
 
 /* Feedback survey: a few questions after something happened (a visit, an order, a call): a rating, what you came to
@@ -53,16 +56,16 @@ export interface FeedbackSurveyProps {
 }
 
 const REASONS = [
-  { value: 'buy', label: 'To buy something' },
-  { value: 'return', label: 'To return or change something' },
-  { value: 'ask', label: 'To ask a question' },
-  { value: 'browse', label: 'Just to look around' },
+  { value: 'buy', label: 'To buy something', icon: 'shopping_bag' },
+  { value: 'return', label: 'To return or change something', icon: 'undo' },
+  { value: 'ask', label: 'To ask a question', icon: 'help' },
+  { value: 'browse', label: 'Just to look around', icon: 'visibility' },
 ];
 const BETTER = [
-  { value: 'wait', label: 'Waiting time' },
-  { value: 'staff', label: 'Help from staff' },
-  { value: 'stock', label: 'What was in stock' },
-  { value: 'price', label: 'Prices' },
+  { value: 'wait', label: 'Waiting time', icon: 'schedule' },
+  { value: 'staff', label: 'Help from staff', icon: 'group' },
+  { value: 'stock', label: 'What was in stock', icon: 'inventory_2' },
+  { value: 'price', label: 'Prices', icon: 'sell' },
 ];
 const empty: SurveyAnswers = { rating: null, reason: '', better: [], comments: '', contact: false, email: '' };
 
@@ -108,9 +111,7 @@ export function FeedbackSurvey({ about = 'your visit', onSend, online }: Feedbac
   return (
     <div className="min-h-screen bg-bg text-fg">
       <SkipLink />
-      <header className="flex flex-wrap items-center justify-between gap-3 border-b border-separator bg-bg-raised px-4 py-3">
-        <p className="m-0 text-base font-semibold">Acme</p>
-      </header>
+      <AppHeader />
       <Container as="main" size="prose" className="py-8 outline-none" id="main">
         <Stack gap={0}>
           <OfflineBanner online={online} placement="inline" className="mb-6">Your answers stay here. Sending them needs a connection.</OfflineBanner>
@@ -118,6 +119,7 @@ export function FeedbackSurvey({ about = 'your visit', onSend, online }: Feedbac
           <div className="pt-6">
             {sent ? (
               <section aria-labelledby="thanks" className="flex flex-col items-start gap-3">
+                <IconTile icon="check_circle" tone="success" size="lg" />
                 <h2 id="thanks" ref={thanks} tabIndex={-1} className="m-0 text-2xl font-semibold outline-none">Thank you</h2>
                 <p className="m-0">We read every answer. {sent.contact ? 'If we write back, it’ll be to the address you gave.' : 'You won’t hear from us about this.'}</p>
               </section>
@@ -128,13 +130,13 @@ export function FeedbackSurvey({ about = 'your visit', onSend, online }: Feedbac
                   <Rating ref={rating} value={answers.rating} onValueChange={(v) => { edit({ rating: v }); setProblems((p) => ({ ...p, rating: undefined })); }} invalid={!!problems.rating} size="lg" />
                 </Field>
                 <Field label="What did you come to do?" optional group>
-                  <RadioGroup name="survey-reason" value={answers.reason || null} onValueChange={(v: string) => edit({ reason: v })}>
-                    {REASONS.map((r) => <Radio key={r.value} value={r.value}>{r.label}</Radio>)}
+                  <RadioGroup name="survey-reason" variant="card" orientation="horizontal" value={answers.reason || null} onValueChange={(v: string) => edit({ reason: v })}>
+                    {REASONS.map((r) => <Radio key={r.value} value={r.value}><span className="flex items-center gap-2"><Icon name={r.icon} size="sm" />{r.label}</span></Radio>)}
                   </RadioGroup>
                 </Field>
                 <Field label="What could be better?" hint="Choose any." optional group>
                   <CheckboxGroup name="survey-better" value={answers.better} onValueChange={(v: string[]) => edit({ better: v })}>
-                    {BETTER.map((b) => <Checkbox key={b.value} value={b.value}>{b.label}</Checkbox>)}
+                    {BETTER.map((b) => <Checkbox key={b.value} value={b.value}><span className="flex items-center gap-2"><Icon name={b.icon} size="sm" />{b.label}</span></Checkbox>)}
                   </CheckboxGroup>
                 </Field>
                 <Field label="Anything else?" optional>
@@ -149,7 +151,7 @@ export function FeedbackSurvey({ about = 'your visit', onSend, online }: Feedbac
                 ) : null}
                 <div className="flex flex-col items-start gap-3">
                   {failed ? <Alert tone="danger">Couldn’t send your answers. Try again; they’re all still here.</Alert> : null}
-                  <Button type="submit" loading={busy}>Send</Button>
+                  <Button type="submit" startIcon="send" loading={busy}>Send</Button>
                 </div>
               </form>
             )}

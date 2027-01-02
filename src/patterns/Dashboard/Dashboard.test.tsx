@@ -78,7 +78,7 @@ describe('Patterns/Dashboard', () => {
 
   test('loading: main is busy, and each part has one named skeleton', async () => {
     const screen = await render(<Dashboard loading />);
-    expect(document.querySelector('main')?.getAttribute('aria-busy')).toBe('true');
+    expect(document.querySelector('main > div')?.getAttribute('aria-busy')).toBe('true');
     // A skeleton waits a moment before it shows (Loader's delay), so a fast load never flashes.
     const names = () => [...document.querySelectorAll('main [aria-label^="Loading"]')].map((e) => e.getAttribute('aria-label'));
     await expect.poll(names).toEqual(['Loading: This month', 'Loading: Recent projects', 'Loading: Usage', 'Loading: Activity']);
@@ -244,6 +244,6 @@ describe('Dashboard: a goal or a plan of 0 (Gemini 1 Jan)', () => {
   });
   test('a load that failed while loading is still set is not busy', async () => {
     await render(<SerupaProvider locale="en-US"><Dashboard loading loadFailed /></SerupaProvider>);
-    expect(document.querySelector('main')!.hasAttribute('aria-busy')).toBe(false);
+    expect(document.querySelector('main > div')!.hasAttribute('aria-busy')).toBe(false);
   });
 });

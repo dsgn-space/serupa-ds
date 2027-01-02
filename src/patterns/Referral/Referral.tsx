@@ -17,7 +17,10 @@ import { useLocale } from '../../internal/provider';
 import { PageHeader } from '../../blocks/PageHeader/PageHeader';
 import { StatsRow } from '../../blocks/StatsRow/StatsRow';
 import { OfflineBanner } from '../../components/OfflineBanner/OfflineBanner';
+import { SiteHeader } from '../../blocks/SiteHeader/SiteHeader';
 import { Container } from '../../components/Container/Container';
+import { Heading } from '../../components/Heading/Heading';
+import { IconTile } from '../../components/IconTile/IconTile';
 import { Stack } from '../../components/Stack/Stack';
 
 /* Referral: invite friends with your own link or by email, and see who joined and what you've earned. For an app to
@@ -63,10 +66,10 @@ const demo: ReferralInvite[] = [
   { email: 'dewi@example.com', state: 'joined', invited: '2025-02-26' },
   { email: 'eko@example.com', state: 'invited', invited: '2025-03-02' },
 ];
-const STATE: Record<ReferralState, { label: string; tone: BadgeTone }> = {
-  invited: { label: 'Invited', tone: 'neutral' },
-  joined: { label: 'Joined', tone: 'info' },
-  rewarded: { label: 'Earned you', tone: 'success' },
+const STATE: Record<ReferralState, { label: string; tone: BadgeTone; icon: string }> = {
+  invited: { label: 'Invited', tone: 'neutral', icon: 'schedule' },
+  joined: { label: 'Joined', tone: 'info', icon: 'person' },
+  rewarded: { label: 'Earned you', tone: 'success', icon: 'check' },
 };
 const EMAIL = /^[^\s@]+@[^\s@.]+(\.[^\s@.]+)+$/;
 
@@ -121,20 +124,28 @@ export function Referral({ link = 'https://acme.example/r/ana-7k2', reward = 10,
   return (
     <div className="min-h-screen bg-bg text-fg">
       <SkipLink />
-      <header className="flex flex-wrap items-center justify-between gap-3 border-b border-separator bg-bg-raised px-4 py-3">
-        <p className="m-0 text-base font-semibold">Acme</p>
-      </header>
+      <SiteHeader bag={2} />
       <Container as="main" size="lg" className="py-8 outline-none" id="main">
         <Stack gap={0}>
           <OfflineBanner online={online} placement="inline" className="mb-6">You can copy your link. Sending invites needs a connection.</OfflineBanner>
           <PageHeader breadcrumb={[{ label: 'Account', href: '#account' }, { label: 'Invite friends' }]} title="Invite friends"
             description={`Give ${money(reward)}, get ${money(reward)}. A friend gets ${money(reward)} off their first order, and you get ${money(reward)} in credit once it ships.`} />
           <div className="flex flex-col gap-8 pt-6">
-            <StatsRow title="So far" stats={[
-              { label: 'Invited', value: formatNumber(list.length, locale) },
-              { label: 'Joined', value: formatNumber(joined, locale) },
-              { label: 'Earned', value: money(earned) },
-            ]} />
+            <section aria-labelledby="how" className="flex flex-col gap-4">
+              <Heading level={2} size="lg" id="how">How it works</Heading>
+              <ol role="list" className="m-0 grid list-none gap-4 p-0 sm:grid-cols-3">
+                {[
+                  { icon: 'send', title: 'Send your link', text: 'To anyone who hasn’t ordered from us.' },
+                  { icon: 'redeem', title: `They get ${money(reward)} off`, text: 'Taken off their first order for them.' },
+                  { icon: 'account_balance_wallet', title: `You get ${money(reward)}`, text: 'In credit, once their order ships.' },
+                ].map((s) => (
+                  <li key={s.icon} className="flex items-start gap-3 rounded-lg bg-bg-sunken p-5">
+                    <IconTile icon={s.icon} tone="primary" />
+                    <div className="min-w-0"><p className="m-0 font-semibold">{s.title}</p><p className="m-0 text-sm text-fg-secondary">{s.text}</p></div>
+                  </li>
+                ))}
+              </ol>
+            </section>
 
             <Card>
               <section aria-labelledby="share" className="flex flex-col gap-4">
@@ -154,10 +165,16 @@ export function Referral({ link = 'https://acme.example/r/ana-7k2', reward = 10,
                     <Textarea rows={3} autoComplete="off" inputMode="email" autoCapitalize="off" autoCorrect="off" spellCheck={false} value={text} onChange={(e) => { setText(e.target.value); if (problem) setProblem(null); setFailed(false); }} />
                   </Field>
                   {failed ? <Alert tone="danger">Couldn’t send the invites. Try again; the addresses are still here.</Alert> : null}
-                  <Button type="submit" loading={busy}>Send invites</Button>
+                  <Button type="submit" startIcon="send" loading={busy}>Send invites</Button>
                 </form>
               </section>
             </Card>
+
+            <StatsRow title="So far" stats={[
+              { label: 'Invited', value: formatNumber(list.length, locale) },
+              { label: 'Joined', value: formatNumber(joined, locale) },
+              { label: 'Earned', value: money(earned) },
+            ]} />
 
             <section aria-labelledby="invited" className="flex flex-col gap-4">
               <h2 id="invited" className="m-0 text-lg font-semibold">Who you’ve invited</h2>
@@ -173,7 +190,7 @@ export function Referral({ link = 'https://acme.example/r/ana-7k2', reward = 10,
                       {/* On a phone an address breaks after its @, not past the screen's edge. */}
                       <TableCell className="wrap-break-word">{r.email.includes('@') ? <>{r.email.slice(0, r.email.indexOf('@') + 1)}<wbr />{r.email.slice(r.email.indexOf('@') + 1)}</> : r.email}</TableCell>
                       <TableCell className="whitespace-nowrap"><FormattedDate value={r.invited} /></TableCell>
-                      <TableCell><Badge tone={STATE[r.state].tone}>{r.state === 'rewarded' ? `${STATE.rewarded.label} ${money(reward)}` : STATE[r.state].label}</Badge></TableCell>
+                      <TableCell><Badge tone={STATE[r.state].tone} startIcon={STATE[r.state].icon}>{r.state === 'rewarded' ? `${STATE.rewarded.label} ${money(reward)}` : STATE[r.state].label}</Badge></TableCell>
                     </TableRow>
                   ))}</TableBody>
                 </Table>

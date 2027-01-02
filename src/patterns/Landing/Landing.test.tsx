@@ -59,15 +59,12 @@ describe('Patterns/Landing page', () => {
     await page.viewport(1280, 800);
   });
 
-  test('the header brand is the Logo inside a link named for the product', async () => {
-    const screen = await render(<Landing />);
-    const home = screen.getByRole('link', { name: 'Acme' });
-    expect([home.element().getAttribute('href'), home.element().querySelector('img')?.getAttribute('alt')]).toEqual(['#top', '']);
-  });
-
-  test('logo={null}: the header brand is the product’s name as text', async () => {
-    const screen = await render(<Landing product="Orbit" logo={null} />);
-    expect(screen.getByRole('link', { name: 'Orbit' }).element().querySelector('img')).toBeNull();
+  test('the header brand leads home: the product\'s mark and name, or your own logo named for the product', async () => {
+    const screen = await render(<Landing product="Orbit" />);
+    const home = screen.getByRole('link', { name: 'Orbit' });
+    expect([home.element().getAttribute('href'), home.element().querySelector('img')]).toEqual(['#top', null]);
+    await screen.rerender(<Landing product="Orbit" logo={{ src: 'data:image/gif;base64,R0lGODlhAQABAAAAACw=' }} />);
+    expect(screen.getByRole('link', { name: 'Orbit' }).element().querySelector('img')?.getAttribute('alt')).toBe('');
   });
 
   test('what customers say: each Quote with who said it and their role; quotes={[]} leaves the section out', async () => {

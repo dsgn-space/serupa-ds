@@ -29,6 +29,7 @@ The [Sign-in pattern](?path=/docs/patterns-sign-in--docs) explains each field, t
 - **Skips the code step without `verify`.** A right password then ends on "You’re signed in".
 - **Tells you when it's done.** `onSignedIn` runs once, as the done step appears. `onResend` runs each time "Send a new code" is pressed.
 - **Keeps its ids yours.** `idPrefix` starts each field's id, which the error summary's links point at. Without it, the ids are React's own, so two cards on a page never clash.
+- **Has room for other ways in.** `more` goes under the password form: a passkey, or the company's sign-in.
 - **Another language**: every word is in `labels`, with English defaults, the error messages too.
 
 ## What stays your app's job

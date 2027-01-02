@@ -131,7 +131,7 @@ describe('Patterns/Messages', () => {
     await expect.element(thread).toBeVisible();
     expect(thread.element().textContent).toContain('Here now');
     expect(thread.getByText(/Mar.*2025/).elements()).toHaveLength(2);   // a day above each group
-    expect(thread.element().querySelectorAll('.srp-avatar')).toHaveLength(3);   // the header's, and one for each run
+    expect(thread.getByText('AL', { exact: true }).elements()).toHaveLength(3);   // the header's, and one for each run
   });
 
   test('the conversations the app passes once loading ends are shown', async () => {

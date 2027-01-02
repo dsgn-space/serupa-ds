@@ -16,8 +16,11 @@ import { Stepper } from '../../components/Stepper/Stepper';
 import { useSteps } from '../../components/Stepper/useSteps';
 import { DescriptionList, DescriptionItem } from '../../components/DescriptionList/DescriptionList';
 import { ErrorSummary, type ErrorSummaryItem } from '../../components/ErrorSummary/ErrorSummary';
+import { Icon } from '../../components/Icon/Icon';
+import { IconTile } from '../../components/IconTile/IconTile';
 import { PageHeader } from '../../blocks/PageHeader/PageHeader';
 import { OfflineBanner } from '../../components/OfflineBanner/OfflineBanner';
+import { AppHeader } from '../../blocks/AppHeader/AppHeader';
 import { Container } from '../../components/Container/Container';
 import { Stack } from '../../components/Stack/Stack';
 
@@ -184,9 +187,7 @@ export function MultiStepForm({ initial, start = 0, failed: startFailed, sent: s
   return (
     <div className="min-h-screen bg-bg text-fg">
       <SkipLink />
-      <header className="border-b border-separator bg-bg-raised px-4 py-3">
-        <p className="m-0 text-base font-semibold">Acme</p>
-      </header>
+      <AppHeader product="Acme Bank">{sent ? null : <Link href="#save">Save and finish later</Link>}</AppHeader>
       <Container as="main" size="md" className="py-8 outline-none" id="main">
         <Stack gap={6}>
           <OfflineBanner online={online} placement="inline">Your answers stay here. Sending them needs a connection.</OfflineBanner>
@@ -194,6 +195,7 @@ export function MultiStepForm({ initial, start = 0, failed: startFailed, sent: s
           <Stepper {...s.stepperProps} current={sent ? STEPS.length : s.current} onStepClick={sent || busy ? undefined : s.stepperProps.onStepClick} size="sm" aria-label="Application steps" />
           {sent ? (
             <Card className="flex flex-col gap-4">
+              <IconTile icon="check" tone="success" />
               <Heading level={2} size="2xl" ref={done} tabIndex={-1} className="outline-none">Application sent</Heading>
               <p className="m-0 wrap-anywhere">We’ve emailed a copy to <bdi dir="ltr">{a.email}</bdi>. Your reference is <strong>BA-20418</strong>.</p>
               <Heading level={3} size="base">What happens next</Heading>
@@ -212,10 +214,10 @@ export function MultiStepForm({ initial, start = 0, failed: startFailed, sent: s
                   {summary(0)}
                   {text(0, 'business', 'Business name', 'organization', {}, 'As it’s registered, or your own name for a sole trader.')}
                   <Field label="Type of business" group required error={fieldError(0, 'apply-type-sole')}>
-                    <RadioGroup name="type" value={a.type} onValueChange={(v) => set('type')(v)} invalid={!!fieldError(0, 'apply-type-sole')}>
-                      <Radio id="apply-type-sole" value="sole" description="One person runs it and is the business.">{TYPES.sole}</Radio>
-                      <Radio value="company" description="Registered with its own registration number.">{TYPES.company}</Radio>
-                      <Radio value="partnership" description="Two or more people run it together.">{TYPES.partnership}</Radio>
+                    <RadioGroup name="type" variant="card" value={a.type} onValueChange={(v) => set('type')(v)} invalid={!!fieldError(0, 'apply-type-sole')}>
+                      <Radio id="apply-type-sole" value="sole" description="One person runs it and is the business."><span className="flex items-center gap-2"><Icon name="person" size="sm" />{TYPES.sole}</span></Radio>
+                      <Radio value="company" description="Registered with its own registration number."><span className="flex items-center gap-2"><Icon name="domain" size="sm" />{TYPES.company}</span></Radio>
+                      <Radio value="partnership" description="Two or more people run it together."><span className="flex items-center gap-2"><Icon name="handshake" size="sm" />{TYPES.partnership}</span></Radio>
                     </RadioGroup>
                   </Field>
                   {a.type === 'company' ? text(0, 'registration', 'Company registration number', 'off', { spellCheck: false, autoCapitalize: 'characters', className: 'max-w-64' }, 'On the certificate of registration, like 8120001234567.') : null}
@@ -266,7 +268,7 @@ export function MultiStepForm({ initial, start = 0, failed: startFailed, sent: s
                     <Select id={id('currency')} name="currency" value={a.currency} onChange={(e) => set('currency')(e.target.value)} options={CURRENCIES} />
                   </Field>
                   <Field label="About how many payments will the business make?" group required error={fieldError(2, 'apply-payments-few')}>
-                    <RadioGroup name="payments" value={a.payments} onValueChange={(v) => set('payments')(v)} invalid={!!fieldError(2, 'apply-payments-few')}>
+                    <RadioGroup name="payments" variant="card" value={a.payments} onValueChange={(v) => set('payments')(v)} invalid={!!fieldError(2, 'apply-payments-few')}>
                       <Radio id="apply-payments-few" value="few">{PAYMENTS.few}</Radio>
                       <Radio value="some">{PAYMENTS.some}</Radio>
                       <Radio value="many">{PAYMENTS.many}</Radio>
@@ -312,8 +314,8 @@ export function MultiStepForm({ initial, start = 0, failed: startFailed, sent: s
             </form>
           )}
           {/* The same help, in the same place, on every step (3.2.6). */}
-          <aside aria-labelledby="apply-help" className="flex flex-col gap-1 text-sm">
-            <Heading level={2} id="apply-help" size="base">Need help?</Heading>
+          <aside aria-labelledby="apply-help" className="flex flex-col gap-1 rounded-lg bg-bg-sunken p-4 text-sm">
+            <Heading level={2} id="apply-help" size="base"><span className="flex items-center gap-2"><Icon name="support_agent" />Need help?</span></Heading>
             <p className="m-0">Call <Link href="tel:+62215550100">+62 21 555 0100</Link>, Monday to Friday, 8 am to 6 pm, or <Link href="#chat">chat with us</Link>.</p>
           </aside>
         </Stack>

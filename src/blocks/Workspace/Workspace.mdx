@@ -1,0 +1,36 @@
+import { Meta, Canvas, Stories as Examples } from '@storybook/addon-docs/blocks';
+import * as Stories from './Workspace.stories';
+
+<Meta of={Stories} />
+
+# Workspace
+
+The frame around every screen of an app people are signed in to: the places they move between down the side, the product above them and the person below. On a phone it folds into a bar with a menu.
+
+<Canvas of={Stories.Default} />
+
+## When to use it
+
+- Around every screen of a signed-in app with four or more places: projects, an inbox, billing, settings.
+
+## When not to use it
+
+- Not for a page that does one job, such as a checkout or a form in steps: use the [App header](?path=/docs/blocks-app-header--docs), so nothing leads away from the task.
+- Not for a shop or a public site: use the [Site header](?path=/docs/blocks-site-header--docs).
+- Not when you need your own bar at the top as well: start from [AppShell](?path=/docs/components-layout-and-type-appshell--docs), which this is built on.
+
+<Examples title="Examples" includePrimary={false} />
+
+## What each part is for
+
+- **The places** are one navigation landmark, in titled groups. Each has an icon to find it by and a word to know it by, and the one people are on is shaded as well as marked for a screen reader (1.3.1, 1.4.1).
+- **The same order everywhere.** `nav` is the same on each screen and only `current` changes, so people learn it once (3.2.3).
+- **A count beside a place** says something is waiting there. Pass a count Badge as `badge`.
+- **The person** is at the bottom, with their team or account, and leads to their account. `null` leaves it out.
+- **On a phone** the side folds into a bar with a Menu button under 1024px. The menu is a Drawer: focus goes into it, Escape closes it, and focus comes back to the button (1.4.10, 2.4.3).
+- **The background**: `muted` for a page built from Cards, `plain` for one people read or fill in.
+
+## What stays your app's job
+
+- Your places, and where each link leads. Give `current` the label of the page people are on.
+- Which places a person may see.

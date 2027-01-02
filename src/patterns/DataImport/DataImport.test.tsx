@@ -43,7 +43,7 @@ describe('Patterns/Data import', () => {
     await render(<DataImport />);
     expect([document.querySelectorAll('main').length, document.querySelectorAll('h1').length]).toEqual([1, 1]);
     // The app's header, as on the other app pages, a banner landmark before main.
-    expect(document.querySelector('header')?.textContent).toBe('Acme');
+    expect(document.querySelector('header p')?.textContent).toBe('Acme');
     // The page's title in the same type as every app page's h1, in the page header with its line under it.
     const probe = document.createElement('h1'); probe.className = 'srp-heading srp-heading--1'; document.body.append(probe);
     expect(getComputedStyle(document.querySelector('main h1')!).fontSize).toBe(getComputedStyle(probe).fontSize);

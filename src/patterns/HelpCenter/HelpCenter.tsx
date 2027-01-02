@@ -14,8 +14,13 @@ import { EmptyLoadFailed } from '../../blocks/EmptyStates/EmptyStates';
 import { Skeleton } from '../../components/Skeleton/Skeleton';
 import { PageHeader } from '../../blocks/PageHeader/PageHeader';
 import { OfflineBanner } from '../../components/OfflineBanner/OfflineBanner';
+import { SiteHeader } from '../../blocks/SiteHeader/SiteHeader';
 import { Container } from '../../components/Container/Container';
+import { IconTile } from '../../components/IconTile/IconTile';
 import { Stack } from '../../components/Stack/Stack';
+
+// The pages of this site. Yours go here.
+const LINKS = [{ label: 'Product', href: '#product' }, { label: 'Pricing', href: '#pricing' }, { label: 'Help', href: '#help' }];
 
 /* Help center: the topics people come for, the common questions with a search, and a way to write to a person that
    says when they'll answer. For an app to copy. What it carries (WCAG 2.2):
@@ -28,7 +33,7 @@ import { Stack } from '../../components/Stack/Stack';
      field and moves focus to the first, and a send that fails says so and keeps every word.
    Sending the message is the app's job: onSend gets it. */
 
-export interface HelpTopic { id: string; title: string; description: string; href: string }
+export interface HelpTopic { id: string; title: string; description: string; href: string; icon?: string | undefined }
 export interface HelpMessage { topic: string; message: string }
 
 export interface HelpCenterProps {
@@ -60,10 +65,10 @@ export interface HelpCenterProps {
 }
 
 const demoTopics: HelpTopic[] = [
-  { id: 'start', title: 'Getting started', description: 'Set up a workspace, invite your team and make a first project.', href: '#help-start' },
-  { id: 'account', title: 'Your account', description: 'Sign-in, two-step verification, and changing your email.', href: '#help-account' },
-  { id: 'billing', title: 'Billing', description: 'Plans, invoices, refunds and canceling.', href: '#help-billing' },
-  { id: 'data', title: 'Your data', description: 'Exports, imports, and where your data is kept.', href: '#help-data' },
+  { id: 'start', title: 'Getting started', description: 'Set up a workspace, invite your team and make a first project.', href: '#help-start', icon: 'rocket_launch' },
+  { id: 'account', title: 'Your account', description: 'Sign-in, two-step verification, and changing your email.', href: '#help-account', icon: 'person' },
+  { id: 'billing', title: 'Billing', description: 'Plans, invoices, refunds and canceling.', href: '#help-billing', icon: 'credit_card' },
+  { id: 'data', title: 'Your data', description: 'Exports, imports, and where your data is kept.', href: '#help-data', icon: 'database' },
 ];
 const demoQuestions: FaqGroup[] = [
   { id: 'q-account', title: 'Your account', questions: [
@@ -118,9 +123,7 @@ export function HelpCenter({ topics = demoTopics, questions = demoQuestions, ema
   return (
     <div className="min-h-screen bg-bg-sunken text-fg">
       <SkipLink />
-      <header className="border-b border-separator bg-bg-raised px-4 py-3">
-        <p className="m-0 text-base font-semibold">Acme</p>
-      </header>
+      <SiteHeader links={LINKS} current="Help" />
       <Container as="main" size="lg" className="py-8 outline-none" id="main" aria-busy={loading && !loadFailed ? true : undefined}>
         <Stack gap={6}>
           <OfflineBanner online={online} placement="inline">You can read the answers already loaded. Searching for more and sending a question need a connection.</OfflineBanner>
@@ -130,10 +133,11 @@ export function HelpCenter({ topics = demoTopics, questions = demoQuestions, ema
 
           <section aria-labelledby="help-topics" className="flex flex-col gap-4">
             <Heading level={2} size="lg" id="help-topics">Topics</Heading>
-            <ul role="list" className="m-0 grid list-none grid-cols-1 gap-6 p-0 sm:grid-cols-2">
+            <ul role="list" className="m-0 grid list-none grid-cols-1 gap-6 p-0 sm:grid-cols-2 lg:grid-cols-4">
               {topics.map((t) => (
                 <li key={t.id} className="flex">
                   <Card href={t.href} className="w-full">
+                    <IconTile icon={t.icon ?? 'help'} tone="primary" />
                     <CardHeader title={t.title} description={t.description} headingLevel={3} />
                   </Card>
                 </li>
@@ -147,6 +151,7 @@ export function HelpCenter({ topics = demoTopics, questions = demoQuestions, ema
           <section id="contact" aria-labelledby="help-contact" className="flex flex-col gap-4">
             {state === 'sent' ? (
               <>
+                <IconTile icon="check_circle" tone="success" size="lg" />
                 <Heading level={2} size="lg" id="help-contact" ref={sentHeading} tabIndex={-1} className="outline-none">We got your message</Heading>
                 <p className="m-0">We answer {replyTime}, by email to <strong>{email}</strong>. You don’t need to do anything else.</p>
               </>
@@ -164,7 +169,7 @@ export function HelpCenter({ topics = demoTopics, questions = demoQuestions, ema
                   <Field label="Your message" hint="What happened, and what you expected. Add the page or project name if it helps." error={problem('message')} required>
                     <Textarea id="help-message" rows={5} value={value.message} onChange={(e) => set({ message: e.target.value })} />
                   </Field>
-                  <Button type="submit" className="self-start" loading={state === 'sending'}>Send</Button>
+                  <Button type="submit" startIcon="send" className="self-start" loading={state === 'sending'}>Send</Button>
                 </form>
               </>
             )}

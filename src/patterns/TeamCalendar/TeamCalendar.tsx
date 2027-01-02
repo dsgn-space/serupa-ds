@@ -1,6 +1,5 @@
 'use client';
 import * as React from 'react';
-import { SkipLink } from '../../components/SkipLink/SkipLink';
 import { Button } from '../../components/Button/Button';
 import { Dialog } from '../../components/Dialog/Dialog';
 import { Field } from '../../components/Field/Field';
@@ -17,8 +16,8 @@ import { useLocale } from '../../internal/provider';
 import { PageHeader } from '../../blocks/PageHeader/PageHeader';
 import { EmptyLoadFailed } from '../../blocks/EmptyStates/EmptyStates';
 import { OfflineBanner } from '../../components/OfflineBanner/OfflineBanner';
-import { Container } from '../../components/Container/Container';
 import { Stack } from '../../components/Stack/Stack';
+import { Workspace } from '../../blocks/Workspace/Workspace';
 
 /* Team calendar: a team's events by month, week, day or as a list, with a way to add one, open one, move one and
    delete one. For an app to copy. What it carries (WCAG 2.2):
@@ -120,7 +119,7 @@ export function whenWords(e: Pick<CalendarEvent, 'start' | 'end' | 'allDay'>, lo
   return `${day.format(from)}, ${time.format(from)} to ${day.format(to)}, ${time.format(to)}`;
 }
 
-/** The team calendar: a skip link, a header, then main with the calendar's h1, New event and the calendar. */
+/** The team calendar: the app’s frame, then main with the calendar's h1, New event and the calendar. */
 export function TeamCalendar({ title = 'Team calendar', events: start = demo, defaultMonth = new Date(2025, 2, 1), onAdd, onMove, onDelete, loading = false, loadFailed = false, onRetry, online }: TeamCalendarProps) {
   const locale = useLocale(undefined);
   const [events, setEvents] = React.useState<readonly CalendarEvent[]>(start);
@@ -215,12 +214,7 @@ export function TeamCalendar({ title = 'Team calendar', events: start = demo, de
   };
 
   return (
-    <div className="min-h-screen bg-bg text-fg">
-      <SkipLink />
-      <header className="flex flex-wrap items-center justify-between gap-3 border-b border-separator bg-bg-raised px-4 py-3">
-        <p className="m-0 text-base font-semibold">Acme</p>
-      </header>
-      <Container as="main" size="xl" className="py-8 outline-none" id="main" aria-busy={loading && !loadFailed ? true : undefined}>
+    <Workspace current="Calendar" size="full" busy={loading && !loadFailed}>
         <Stack gap={0}>
           <OfflineBanner online={online} placement="inline" className="mb-6">This is the calendar as it was when the page loaded. Adding or moving events needs a connection.</OfflineBanner>
           <PageHeader title={title}
@@ -272,8 +266,7 @@ export function TeamCalendar({ title = 'Team calendar', events: start = demo, de
             ) : null}
           </Dialog>
         </Stack>
-      </Container>
       <Toaster />
-    </div>
+    </Workspace>
   );
 }

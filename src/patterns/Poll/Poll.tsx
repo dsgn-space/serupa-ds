@@ -6,7 +6,6 @@ import { Badge } from '../../components/Badge/Badge';
 import { Button } from '../../components/Button/Button';
 import { Card } from '../../components/Card/Card';
 import { Field } from '../../components/Field/Field';
-import { Link } from '../../components/Link/Link';
 import { Meter } from '../../components/Meter/Meter';
 import { RadioGroup, Radio } from '../../components/Radio/Radio';
 import { ErrorSummary } from '../../components/ErrorSummary/ErrorSummary';
@@ -15,8 +14,13 @@ import { useLocale } from '../../internal/provider';
 import { PageHeader } from '../../blocks/PageHeader/PageHeader';
 import { formatDate } from '../../components/FormattedDate/FormattedDate';
 import { OfflineBanner } from '../../components/OfflineBanner/OfflineBanner';
+import { SiteHeader } from '../../blocks/SiteHeader/SiteHeader';
 import { Container } from '../../components/Container/Container';
+import { Icon } from '../../components/Icon/Icon';
 import { Stack } from '../../components/Stack/Stack';
+
+// The pages of this site. Yours go here.
+const LINKS = [{ label: 'Home', href: '#home' }, { label: 'Polls', href: '#polls' }, { label: 'News', href: '#news' }];
 
 /* Poll: one question, a few answers, a vote, then the results so far, with yours marked, and a way to change it while
    it's open. For an app to copy. What it carries (WCAG 2.2):
@@ -29,7 +33,7 @@ import { Stack } from '../../components/Stack/Stack';
      focused, as the button it was pressed on goes.
    Counting is the app's job: onVote gets the answer and resolves with the new counts. */
 
-export interface PollOption { id: string; label: string }
+export interface PollOption { id: string; label: string; icon?: string | undefined }
 
 export interface PollProps {
   question?: string | undefined;
@@ -50,10 +54,10 @@ export interface PollProps {
 }
 
 const demoOptions: PollOption[] = [
-  { id: 'beach', label: 'A day at the beach' },
-  { id: 'boat', label: 'A boat trip on the river' },
-  { id: 'garden', label: 'Barbecue in the office garden' },
-  { id: 'escape', label: 'Escape rooms, then dinner' },
+  { id: 'beach', label: 'A day at the beach', icon: 'beach_access' },
+  { id: 'boat', label: 'A boat trip on the river', icon: 'sailing' },
+  { id: 'garden', label: 'Barbecue in the office garden', icon: 'outdoor_grill' },
+  { id: 'escape', label: 'Escape rooms, then dinner', icon: 'lock' },
 ];
 const demoCounts = { beach: 9, boat: 14, garden: 5, escape: 2 };
 
@@ -135,10 +139,7 @@ export function Poll({ question = 'Where should the summer party be?', options =
   return (
     <div className="min-h-screen bg-bg text-fg">
       <SkipLink />
-      <header className="flex flex-wrap items-center justify-between gap-3 border-b border-separator bg-bg-raised px-4 py-3">
-        <p className="m-0 text-base font-semibold">Acme</p>
-        <Link underline="hover" href="#polls">Polls</Link>
-      </header>
+      <SiteHeader links={LINKS} current="Polls" search={false} />
       <Container as="main" size="prose" className="py-8 outline-none" id="main">
         <Stack gap={0}>
           <OfflineBanner online={online} placement="inline" className="mb-6">These results are from when the page loaded. Voting needs a connection.</OfflineBanner>
@@ -149,14 +150,14 @@ export function Poll({ question = 'Where should the summer party be?', options =
               <form ref={answers} onSubmit={send} noValidate aria-label="Your vote" className="flex flex-col gap-4">
                 <ErrorSummary key={tries} errors={missing ? [{ field: 'poll-choice', message: 'Choose an answer.' }] : []} />
                 <Field label="Your answer" group error={missing ? 'Choose an answer.' : undefined} required>
-                  <RadioGroup id="poll-choice" name="poll-choice" value={choice} onValueChange={(v: string) => { setChoice(v); setMissing(false); setFailed(false); }}>
-                    {options.map((o) => <Radio key={o.id} value={o.id}>{o.label}</Radio>)}
+                  <RadioGroup id="poll-choice" name="poll-choice" variant="card" value={choice} onValueChange={(v: string) => { setChoice(v); setMissing(false); setFailed(false); }}>
+                    {options.map((o) => <Radio key={o.id} value={o.id}><span className="flex items-center gap-2">{o.icon ? <Icon name={o.icon} size="sm" /> : null}{o.label}</span></Radio>)}
                   </RadioGroup>
                 </Field>
                 <div className="flex flex-col items-start gap-3">
                   {failed ? <Alert tone="danger">Couldn’t send your vote. Try again; your answer is still chosen.</Alert> : null}
                   <div className="flex flex-wrap gap-3">
-                    <Button type="submit" loading={busy}>{vote ? 'Change vote' : 'Vote'}</Button>
+                    <Button type="submit" startIcon="how_to_vote" loading={busy}>{vote ? 'Change vote' : 'Vote'}</Button>
                     {vote ? <Button variant="secondary" onClick={keep}>Keep my vote</Button> : null}
                   </div>
                 </div>
@@ -171,7 +172,7 @@ export function Poll({ question = 'Where should the summer party be?', options =
                   {rows.map((r) => (
                     <li key={r.id}>
                       <Card padding="sm" className="flex flex-col gap-2">
-                        {r.id === vote ? <Badge tone="info" className="self-start">Your vote</Badge> : null}
+                        {r.id === vote ? <Badge tone="info" startIcon="check" className="self-start">Your vote</Badge> : null}
                         <Meter label={r.label} showValue value={r.percent} max={100}
                           formatValue={() => `${votesWords(r.votes)}, ${formatNumber(r.percent / 100, locale, { style: 'percent' })}`} />
                       </Card>

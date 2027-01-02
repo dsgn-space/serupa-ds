@@ -9,14 +9,19 @@ import { Card } from '../../components/Card/Card';
 import { DescriptionList, DescriptionItem } from '../../components/DescriptionList/DescriptionList';
 import { Field } from '../../components/Field/Field';
 import { FileUpload } from '../../components/FileUpload/FileUpload';
-import { Link } from '../../components/Link/Link';
 import { Textarea } from '../../components/Textarea/Textarea';
 import { Toaster, toast } from '../../components/Toast/Toast';
 import { FormattedDate } from '../../components/FormattedDate/FormattedDate';
 import { PageHeader } from '../../blocks/PageHeader/PageHeader';
 import { OfflineBanner } from '../../components/OfflineBanner/OfflineBanner';
+import { SiteHeader } from '../../blocks/SiteHeader/SiteHeader';
 import { Container } from '../../components/Container/Container';
+import { ANA, RINA } from './supportTicketPictures';
+import { Icon } from '../../components/Icon/Icon';
 import { Stack } from '../../components/Stack/Stack';
+
+// The pages of this site. Yours go here.
+const LINKS = [{ label: 'Help center', href: '#help' }, { label: 'Your requests', href: '#tickets' }];
 
 /* Support ticket: one request to a support team, as the person who asked sees it. Where it's got to, the
    conversation so far, and a reply box; or a way to reopen it once solved. For an app to copy. What it carries
@@ -39,6 +44,8 @@ export interface TicketMessage {
   id: string;
   /** "you" for the person who asked; otherwise the agent's name. */
   from: string;
+  /** Their picture; left out, their initials show. */
+  photo?: string | undefined;
   body: string;
   /** When: an ISO date and time. */
   at: string;
@@ -73,14 +80,14 @@ export interface SupportTicketProps {
 const demo: Ticket = {
   reference: 'SR-30418', subject: 'Refund hasn’t arrived for order A-10432', state: 'waiting', opened: '2026-02-10T09:12:00Z', priority: 'Normal',
   messages: [
-    { id: 'm1', from: 'you', body: 'I returned two items on 2 February and the tracking says they arrived, but I haven’t had the refund yet.', at: '2026-02-10T09:12:00Z' },
-    { id: 'm2', from: 'Rina Wijaya', body: 'Thanks for writing. I can see the parcel arrived on 6 February. Could you send a photo of the bank statement where the refund should be, so I can check it with our payments team?', at: '2026-02-10T13:40:00Z' },
+    { id: 'm1', from: 'you', photo: ANA, body: 'I returned two items on 2 February and the tracking says they arrived, but I haven’t had the refund yet.', at: '2026-02-10T09:12:00Z' },
+    { id: 'm2', from: 'Rina Wijaya', photo: RINA, body: 'Thanks for writing. I can see the parcel arrived on 6 February. Could you send a photo of the bank statement where the refund should be, so I can check it with our payments team?', at: '2026-02-10T13:40:00Z' },
   ],
 };
-const STATE: Record<TicketState, { label: string; tone: BadgeTone; means: string }> = {
-  open: { label: 'Open', tone: 'info', means: 'We’re looking into it, and will reply here.' },
-  waiting: { label: 'Waiting on you', tone: 'warning', means: 'We’ve asked you something. Reply below, and we’ll pick it up again.' },
-  solved: { label: 'Solved', tone: 'success', means: 'Closed. Reopen it within 30 days if it isn’t sorted.' },
+const STATE: Record<TicketState, { label: string; tone: BadgeTone; icon: string; means: string }> = {
+  open: { label: 'Open', tone: 'info', icon: 'forum', means: 'We’re looking into it, and will reply here.' },
+  waiting: { label: 'Waiting on you', tone: 'warning', icon: 'reply', means: 'We’ve asked you something. Reply below, and we’ll pick it up again.' },
+  solved: { label: 'Solved', tone: 'success', icon: 'check', means: 'Closed. Reopen it within 30 days if it isn’t sorted.' },
 };
 const LIMIT = 4000;
 
@@ -139,10 +146,7 @@ export function SupportTicket({ ticket = demo, onReply, onSolve, onReopen, onlin
   return (
     <div className="min-h-screen bg-bg text-fg">
       <SkipLink />
-      <header className="flex flex-wrap items-center justify-between gap-3 border-b border-separator bg-bg-raised px-4 py-3">
-        <p className="m-0 text-base font-semibold">Acme help</p>
-        <Link underline="hover" href="#tickets">Your requests</Link>
-      </header>
+      <SiteHeader product="Acme help" links={LINKS} current="Your requests" />
       <Container as="main" size="md" className="py-8 outline-none" id="main">
         <Stack gap={0}>
           <OfflineBanner online={online} placement="inline" className="mb-6">Your reply stays here. Sending it needs a connection.</OfflineBanner>
@@ -152,7 +156,7 @@ export function SupportTicket({ ticket = demo, onReply, onSolve, onReopen, onlin
               <section aria-labelledby="ticket-state" className="flex flex-col gap-4">
                 <div className="flex flex-wrap items-center gap-3">
                   <h2 id="ticket-state" className="m-0 text-lg font-semibold">Where it’s got to</h2>
-                  <Badge tone={STATE[state].tone}>{STATE[state].label}</Badge>
+                  <Badge tone={STATE[state].tone} startIcon={STATE[state].icon}>{STATE[state].label}</Badge>
                 </div>
                 <p className="m-0">{STATE[state].means}</p>
                 <DescriptionList>
@@ -172,15 +176,15 @@ export function SupportTicket({ ticket = demo, onReply, onSolve, onReopen, onlin
                   return (
                     <li key={m.id}>
                       <article aria-labelledby={`msg-${m.id}`} className="flex gap-3">
-                        <Avatar name={mine ? 'You' : m.from} size="sm" />
-                        <div className="flex min-w-0 flex-1 flex-col gap-1">
+                        <Avatar name={mine ? 'You' : m.from} src={m.photo} alt="" />
+                        <div className={`flex min-w-0 flex-1 flex-col gap-1 rounded-lg p-4 ${mine ? 'bg-accent-subtle' : 'bg-bg-sunken'}`}>
                           <h3 id={`msg-${m.id}`} className="m-0 flex flex-wrap items-baseline gap-x-2 text-sm font-semibold">
                             <span>{who}</span>
                             {/* Yours is named "You" already, so only the time follows; theirs says "Support" too. */}
                             <span className="font-normal text-fg-secondary">{mine ? null : 'Support, '}<FormattedDate value={m.at} timeStyle="short" /></span>
                           </h3>
                           <p className="m-0 whitespace-pre-line wrap-break-word">{m.body}</p>
-                          {m.files?.length ? <p className="m-0 text-sm text-fg-secondary">Attached: {m.files.join(', ')}</p> : null}
+                          {m.files?.length ? <p className="m-0 flex items-center gap-1 text-sm text-fg-secondary"><Icon name="attach_file" size="sm" />Attached: {m.files.join(', ')}</p> : null}
                         </div>
                       </article>
                     </li>
@@ -193,7 +197,7 @@ export function SupportTicket({ ticket = demo, onReply, onSolve, onReopen, onlin
               <section aria-labelledby="solved" className="flex flex-col items-start gap-3">
                 <h2 id="solved" ref={solvedHeading} tabIndex={-1} className="m-0 text-lg font-semibold outline-none">This request is solved</h2>
                 <p className="m-0">If it isn’t sorted after all, reopen it and reply; it goes back to the same person.</p>
-                <Button variant="secondary" onClick={reopen}>Reopen</Button>
+                <Button variant="secondary" startIcon="replay" onClick={reopen}>Reopen</Button>
               </section>
             ) : (
               <form onSubmit={send} noValidate aria-labelledby="reply-heading" className="flex flex-col gap-4">
@@ -207,8 +211,8 @@ export function SupportTicket({ ticket = demo, onReply, onSolve, onReopen, onlin
                 </Field>
                 {failed ? <Alert tone="danger">Couldn’t send your reply. Try again; your words and files are still here.</Alert> : null}
                 <div className="flex flex-wrap gap-2">
-                  <Button type="submit" loading={busy}>Send reply</Button>
-                  <Button variant="ghost" disabled={busy} disabledReason="Your reply is being sent" onClick={solve}>Mark as solved</Button>
+                  <Button type="submit" startIcon="send" loading={busy}>Send reply</Button>
+                  <Button variant="ghost" startIcon="check" disabled={busy} disabledReason="Your reply is being sent" onClick={solve}>Mark as solved</Button>
                 </div>
               </form>
             )}

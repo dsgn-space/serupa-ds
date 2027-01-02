@@ -1,6 +1,5 @@
 'use client';
 import * as React from 'react';
-import { SkipLink } from '../../components/SkipLink/SkipLink';
 import { Heading } from '../../components/Heading/Heading';
 import { Button } from '../../components/Button/Button';
 import { Badge } from '../../components/Badge/Badge';
@@ -18,7 +17,6 @@ import { Alert } from '../../components/Alert/Alert';
 import type { ErrorSummaryItem } from '../../components/ErrorSummary/ErrorSummary';
 import type { SaveState } from '../../components/SaveStatus/SaveStatus';
 import { SettingsSection } from '../../blocks/SettingsSection/SettingsSection';
-import { AppHeader } from '../../blocks/AppHeader/AppHeader';
 import { PageHeader } from '../../blocks/PageHeader/PageHeader';
 import { Skeleton } from '../../components/Skeleton/Skeleton';
 import { EmptyLoadFailed } from '../../blocks/EmptyStates/EmptyStates';
@@ -26,8 +24,8 @@ import { formatNumber } from '../../components/FormattedNumber/formatNumber';
 import { useLocale } from '../../internal/provider';
 import { formatDate } from '../../components/FormattedDate/FormattedDate';
 import { OfflineBanner } from '../../components/OfflineBanner/OfflineBanner';
-import { Container } from '../../components/Container/Container';
 import { Stack } from '../../components/Stack/Stack';
+import { Workspace } from '../../blocks/Workspace/Workspace';
 import { IconTile } from '../../components/IconTile/IconTile';
 
 /* Account security: changing the password, turning two-step verification on and off, and the devices signed in, each
@@ -144,7 +142,7 @@ export function passwordProblems(current: string, next: string): ErrorSummaryIte
   return found;
 }
 
-/** The security page: a skip link, a header with the way back, then main with the h1 and a section per part. */
+/** The security page: the app’s frame, then main with the h1 and a section per part. */
 export function AccountSecurity({ twoStep: on0 = false, setupKey = 'JBSW Y3DP EHPK 3PXP', recoveryCodes = demoCodes, devices = demoDevices,
   onChangePassword, onEnableTwoStep, onDisableTwoStep, onSignOut, onSignOutOthers, email = 'ana@example.com', dataHref = '#export', onDeleteAccount,
   deleteAfter, deletionDate, onKeepAccount, plan, loading = false, loadFailed = false, onRetry, online }: AccountSecurityProps) {
@@ -282,12 +280,7 @@ export function AccountSecurity({ twoStep: on0 = false, setupKey = 'JBSW Y3DP EH
 
   const part = 'grid grid-cols-1 gap-4 border-b border-separator py-6 md:grid-cols-3 md:gap-8';
   return (
-    <div className="min-h-screen bg-bg text-fg">
-      <SkipLink />
-      <AppHeader>
-        <Link underline="hover" href="#settings">Back to settings</Link>
-      </AppHeader>
-      <Container as="main" size="lg" className="py-8 outline-none" id="main">
+    <Workspace current="Settings">
         <Stack gap={0}>
           <OfflineBanner online={online} placement="inline" className="mb-6">This is how your account was set up when the page loaded. Changes need a connection.</OfflineBanner>
           {deleted ? (
@@ -423,8 +416,7 @@ export function AccountSecurity({ twoStep: on0 = false, setupKey = 'JBSW Y3DP EH
           </Dialog>
           </>}
         </Stack>
-      </Container>
       <Toaster />
-    </div>
+    </Workspace>
   );
 }

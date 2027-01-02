@@ -1,6 +1,5 @@
 'use client';
 import * as React from 'react';
-import { Logo } from '../../components/Logo/Logo';
 import { SkipLink } from '../../components/SkipLink/SkipLink';
 import { Button } from '../../components/Button/Button';
 import { Alert } from '../../components/Alert/Alert';
@@ -13,7 +12,10 @@ import { formatNumber } from '../../components/FormattedNumber/formatNumber';
 import { FormattedDate } from '../../components/FormattedDate/FormattedDate';
 import { useLocale } from '../../internal/provider';
 import { OfflineBanner } from '../../components/OfflineBanner/OfflineBanner';
+import { AppHeader } from '../../blocks/AppHeader/AppHeader';
 import { Container } from '../../components/Container/Container';
+import { CHEN, DEWI, EKO, SARA } from './acceptInvitePictures';
+import { Icon } from '../../components/Icon/Icon';
 import { Stack } from '../../components/Stack/Stack';
 
 /* Accept invite: the page a workspace invite links to. Who invited you, to what, as what, and Join or Decline; or
@@ -27,11 +29,6 @@ import { Stack } from '../../components/Stack/Stack';
    - 2.4.3: after Join or Decline, the answer's heading takes focus and says what happened, with where to go.
    - An invite that has ended or been used says why in the h1, and who to ask, rather than a bare error.
    Joining and declining are the app's: onJoin and onDecline; reject onJoin when it can't. */
-
-// The made-up brand's logo, drawn for light and dark backgrounds: swap in your own files.
-const drawn = (w: number, body: string) => 'data:image/svg+xml,' + encodeURIComponent(`<svg xmlns="http://www.w3.org/2000/svg" width="${w}" height="32" viewBox="0 0 ${w} 32">${body}</svg>`);
-const mark = (bg: string, fg: string) => `<rect width="32" height="32" rx="8" fill="${bg}"/><path d="M9 23 16 8l7 15h-4l-3-7-3 7z" fill="${fg}"/>`;
-const word = (fill: string) => `<text x="42" y="23" font-family="Arial, Helvetica, sans-serif" font-size="20" font-weight="700" fill="${fill}">Acme</text>`;
 
 export interface WorkspaceInvite {
   from: string;
@@ -67,6 +64,8 @@ export interface AcceptInviteProps {
   online?: boolean | undefined;
 }
 
+// The members' pictures, by name; anyone else shows initials.
+const PHOTOS: Record<string, string> = { 'Dewi Lestari': DEWI, 'Chen Wei': CHEN, 'Eko Prasetyo': EKO, 'Sara Haddad': SARA };
 const demo: WorkspaceInvite = {
   from: 'Dewi Lestari', workspace: 'Acme Design', role: 'Editor', roleCan: 'Edit files and comment; only admins invite people or change billing.',
   email: 'ana@example.com', members: ['Dewi Lestari', 'Chen Wei', 'Eko Prasetyo', 'Sara Haddad', 'Lena Vogel', 'Tomás Ruiz', 'Kofi Mensah'],
@@ -78,6 +77,9 @@ export function inviteState(invite: WorkspaceInvite, now: Date): InviteState {
   if (invite.used) return 'used';
   return new Date(invite.expires).getTime() <= now.getTime() ? 'ended' : 'open';
 }
+
+// A fact's name with its icon.
+const fact = (icon: string, term: string) => <span className="flex items-center gap-2"><Icon name={icon} size="sm" />{term}</span>;
 
 /** The invite page: a skip link, a header, then main with the invite, or why it can't be used, or the answer. */
 export function AcceptInvite({ invite = demo, signedInAs = invite.email, now, onJoin, onDecline, online }: AcceptInviteProps) {
@@ -110,10 +112,7 @@ export function AcceptInvite({ invite = demo, signedInAs = invite.email, now, on
   return (
     <div className="min-h-screen bg-bg text-fg">
       <SkipLink />
-      <header className="flex flex-wrap items-center justify-between gap-3 border-b border-separator bg-bg-raised px-4 py-3">
-        <Logo src={drawn(104, mark('#1d4ed8', '#fff') + word('#0f172a'))} darkSrc={drawn(104, mark('#60a5fa', '#0f172a') + word('#f8fafc'))} alt="Acme" />
-        <Link underline="hover" href="#help">Help</Link>
-      </header>
+      <AppHeader><Link underline="hover" href="#help">Help</Link></AppHeader>
       <Container as="main" size="prose" className="py-8 outline-none" id="main">
         <Stack gap={0}>
           <OfflineBanner online={online} placement="inline" className="mb-6">You can read the invitation; joining needs a connection.</OfflineBanner>
@@ -138,20 +137,20 @@ export function AcceptInvite({ invite = demo, signedInAs = invite.email, now, on
             ) : (
               <>
                 <div className="flex flex-wrap items-center gap-3">
-                  <Avatar name={invite.from} size="lg" />
+                  <Avatar name={invite.from} src={PHOTOS[invite.from]} size="xl" alt="" />
                   <h1 className="m-0 min-w-0 text-2xl font-semibold wrap-anywhere">{invite.from} invited you to join {invite.workspace}</h1>
                 </div>
                 <DescriptionList>
-                  <DescriptionItem term="Your role">{invite.role}: {invite.roleCan}</DescriptionItem>
-                  <DescriptionItem term="Members">
+                  <DescriptionItem term={fact('badge', 'Your role')}>{invite.role}: {invite.roleCan}</DescriptionItem>
+                  <DescriptionItem term={fact('group', 'Members')}>
                     <span className="flex flex-wrap items-center gap-2">
                       <AvatarGroup size="sm" max={4} total={invite.members.length} aria-label={`Members of ${invite.workspace}`}>
-                        {shown.map((m, i) => <Avatar key={`${i}:${m}`} name={m} />)}
+                        {shown.map((m, i) => <Avatar key={`${i}:${m}`} name={m} src={PHOTOS[m]} />)}
                       </AvatarGroup>
                       <span>{formatNumber(invite.members.length, locale)} {invite.members.length === 1 ? 'person' : 'people'}</span>
                     </span>
                   </DescriptionItem>
-                  <DescriptionItem term="Invite ends">{ends}</DescriptionItem>
+                  <DescriptionItem term={fact('schedule', 'Invite ends')}>{ends}</DescriptionItem>
                 </DescriptionList>
                 {other ? (
                   <Alert tone="warning" title="You’re signed in with another account">
@@ -163,8 +162,8 @@ export function AcceptInvite({ invite = demo, signedInAs = invite.email, now, on
                 </p>
                 {failed ? <Alert tone="danger">Couldn’t join {invite.workspace}. Nothing has changed; try again.</Alert> : null}
                 <div className="flex flex-wrap gap-2">
-                  <Button loading={busy} onClick={join}>Join {invite.workspace}</Button>
-                  <Button variant="secondary" disabled={busy} disabledReason={`Joining ${invite.workspace}`} onClick={decline}>Decline</Button>
+                  <Button size="lg" startIcon="group_add" loading={busy} onClick={join}>Join {invite.workspace}</Button>
+                  <Button size="lg" variant="secondary" disabled={busy} disabledReason={`Joining ${invite.workspace}`} onClick={decline}>Decline</Button>
                 </div>
               </>
             )}

@@ -1,6 +1,5 @@
 'use client';
 import * as React from 'react';
-import { SkipLink } from '../../components/SkipLink/SkipLink';
 import { Heading } from '../../components/Heading/Heading';
 import { Button } from '../../components/Button/Button';
 import { Avatar } from '../../components/Avatar/Avatar';
@@ -13,15 +12,14 @@ import { Textarea } from '../../components/Textarea/Textarea';
 import { Alert } from '../../components/Alert/Alert';
 import { Toaster, toast } from '../../components/Toast/Toast';
 import { Skeleton } from '../../components/Skeleton/Skeleton';
-import { AppHeader } from '../../blocks/AppHeader/AppHeader';
 import { PageHeader } from '../../blocks/PageHeader/PageHeader';
 import { EmptyLoadFailed } from '../../blocks/EmptyStates/EmptyStates';
 import { formatNumber } from '../../components/FormattedNumber/formatNumber';
 import { useLocale } from '../../internal/provider';
 import { announce } from '../../internal/announce';
 import { OfflineBanner } from '../../components/OfflineBanner/OfflineBanner';
-import { Container } from '../../components/Container/Container';
 import { Stack } from '../../components/Stack/Stack';
+import { Workspace } from '../../blocks/Workspace/Workspace';
 import { IconButton } from '../../components/IconButton/IconButton';
 import { IconTile } from '../../components/IconTile/IconTile';
 import { ANA, BUDI, CHEN, DEWI } from './teamMembersPictures';
@@ -105,7 +103,7 @@ export function inviteProblem(emails: readonly string[], taken: readonly string[
   return null;
 }
 
-/** The team page: a skip link, a header, then main with the h1 and Invite people, the members, and the open invites. */
+/** The team page: the app’s frame, then main with the h1 and Invite people, the members, and the open invites. */
 export function TeamMembers({ members = demoMembers, invites = demoInvites, onInvite, onRoleChange, onRemove, onResend, onRevoke, loading = false, loadFailed = false, onRetry, invitesFailed = false, online }: TeamMembersProps) {
   const locale = useLocale();
   // A role changed here, with the role `members` had then: once `members` brings another role, that one is shown,
@@ -203,10 +201,7 @@ export function TeamMembers({ members = demoMembers, invites = demoInvites, onIn
   };
 
   return (
-    <div className="min-h-screen bg-bg-sunken text-fg">
-      <SkipLink />
-      <AppHeader />
-      <Container as="main" size="lg" className="py-8 outline-none" id="main">
+    <Workspace current="Team" background="muted">
         <Stack gap={6}>
           <OfflineBanner online={online} placement="inline">These are the members loaded before you went offline. Inviting and changing roles need a connection.</OfflineBanner>
           <PageHeader title="Team" description="Who can see and change this workspace."
@@ -288,8 +283,7 @@ export function TeamMembers({ members = demoMembers, invites = demoInvites, onIn
             </form>
           </Dialog>
         </Stack>
-      </Container>
       <Toaster />
-    </div>
+    </Workspace>
   );
 }

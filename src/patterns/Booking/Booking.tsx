@@ -15,8 +15,15 @@ import { useLocale } from '../../internal/provider';
 import { PageHeader } from '../../blocks/PageHeader/PageHeader';
 import { EmptyLoadFailed } from '../../blocks/EmptyStates/EmptyStates';
 import { OfflineBanner } from '../../components/OfflineBanner/OfflineBanner';
+import { SiteHeader } from '../../blocks/SiteHeader/SiteHeader';
 import { Container } from '../../components/Container/Container';
+import { NOON, SEA, SUNSET } from './bookingPictures';
+import { IconTile } from '../../components/IconTile/IconTile';
+import { Badge } from '../../components/Badge/Badge';
 import { Stack } from '../../components/Stack/Stack';
+
+// The pages of this site. Yours go here.
+const LINKS = [{ label: 'Stays', href: '#stays' }, { label: 'Saved', href: '#saved' }, { label: 'Trips', href: '#trips' }];
 
 /* Booking: a stay at one place, picked on two months side by side, with the nights counted, the nights already
    booked named, the price worked out and a way to reserve. For an app to copy. What it carries (WCAG 2.2):
@@ -48,6 +55,8 @@ export interface BookingPlace {
   minNights: number;
   /** Nights already booked, each the "yyyy-mm-dd" of the day it starts. */
   taken: readonly string[];
+  /** Pictures of it, the main one first: each with what it shows. Up to three show. */
+  pictures?: readonly { src: string; alt: string }[] | undefined;
 }
 /** A stay: the day the guests arrive and the day they leave, as "yyyy-mm-dd", and how many come. */
 export interface BookingStay {
@@ -79,6 +88,7 @@ export interface BookingProps {
 const demo: BookingPlace = {
   name: 'Sea-view room', where: 'Canggu, Bali', price: 120, cleaning: 40, maxGuests: 3, minNights: 2,
   taken: ['2026-11-12', '2026-11-13', '2026-11-14', '2026-11-26', '2026-11-27', '2026-12-24', '2026-12-25', '2026-12-26'],
+  pictures: [{ src: SEA, alt: 'The sea from the window, with a sailing boat' }, { src: SUNSET, alt: 'The hills behind the house at sunset' }, { src: NOON, alt: 'The path to the beach by day' }],
 };
 
 // A "yyyy-mm-dd" day at local midnight, the day n days on from d, and a day as "yyyy-mm-dd".
@@ -185,9 +195,7 @@ export function Booking({ place = demo, currency = 'USD', today = '2026-11-05', 
   return (
     <div className="min-h-screen bg-bg text-fg">
       <SkipLink />
-      <header className="flex flex-wrap items-center justify-between gap-3 border-b border-separator bg-bg-raised px-4 py-3">
-        <p className="m-0 text-base font-semibold">Acme Stays</p>
-      </header>
+      <SiteHeader product="Acme Stays" links={LINKS} current="Stays" />
       <Container as="main" size="lg" className="py-8 outline-none" id="main" aria-busy={loading && !loadFailed ? true : undefined}>
         <Stack gap={0}>
           <OfflineBanner online={online} placement="inline" className="mb-6">These dates are from when the page loaded and may have gone. Reserving needs a connection.</OfflineBanner>
@@ -199,11 +207,23 @@ export function Booking({ place = demo, currency = 'USD', today = '2026-11-05', 
               : loading ? <Card><Skeleton shape="text" lines={6} label="Loading place" /></Card>
               : booked ? (
                 <section aria-labelledby="booked" className="flex flex-col items-start gap-3">
-                  <h2 id="booked" ref={done} tabIndex={-1} className="m-0 text-2xl font-semibold outline-none">You’re booked</h2>
+                  <IconTile icon="check_circle" tone="success" size="lg" />
+                <h2 id="booked" ref={done} tabIndex={-1} className="m-0 text-2xl font-semibold outline-none">You’re booked</h2>
                   <p className="m-0">{words(locale, booked.start, booked.end)}, {nightWords(nightsBetween(booked.start, booked.end))}, for {formatNumber(booked.guests, locale)} {booked.guests === 1 ? 'guest' : 'guests'}. We’ve sent the details to your email.</p>
                   <Button variant="outline" onClick={() => { again.current = true; setBooked(null); setStay(null); setAsked(false); }}>Book other dates</Button>
                 </section>
               ) : (
+                <div className="flex flex-col gap-8">
+                {place.pictures?.length ? (
+                  <div className={place.pictures.length > 1 ? 'grid gap-3 sm:grid-cols-3' : 'grid'}>
+                    <img src={place.pictures[0]!.src} alt={place.pictures[0]!.alt} className="block h-64 w-full rounded-lg object-cover sm:col-span-2" />
+                    {place.pictures.length > 1 ? (
+                      <div className="hidden h-64 flex-col gap-3 sm:flex">
+                        {place.pictures.slice(1, 3).map((p) => <img key={p.src} src={p.src} alt={p.alt} className="block min-h-0 w-full flex-1 rounded-lg object-cover" />)}
+                      </div>
+                    ) : null}
+                  </div>
+                ) : null}
                 <div className="grid items-start gap-6 md:grid-cols-3">
                   <div className="flex flex-col gap-8 md:col-span-2">
                     <section aria-labelledby="dates" className="flex flex-col gap-4">
@@ -216,8 +236,8 @@ export function Booking({ place = demo, currency = 'USD', today = '2026-11-05', 
                       {place.taken.length ? (
                         <div className="flex flex-col gap-1">
                           <h3 id="taken" className="m-0 text-base font-semibold">Already booked</h3>
-                          <ul aria-labelledby="taken" className="m-0 flex flex-col gap-1 ps-5">
-                            {bookedStays(place.taken).map((b) => <li key={b.start}>{words(locale, b.start, b.end)}</li>)}
+                          <ul aria-labelledby="taken" role="list" className="m-0 flex list-none flex-wrap gap-2 p-0">
+                            {bookedStays(place.taken).map((b) => <li key={b.start}><Badge startIcon="event_busy">{words(locale, b.start, b.end)}</Badge></li>)}
                           </ul>
                           <p className="m-0 text-sm text-fg-secondary">A stay can end on the day one of these starts, and start on the day one ends.</p>
                         </div>
@@ -230,9 +250,10 @@ export function Booking({ place = demo, currency = 'USD', today = '2026-11-05', 
                       </Field>
                     </section>
                   </div>
-                  <Card>
+                  <Card className="top-6 md:sticky">
                     <section aria-labelledby="price" className="flex flex-col gap-4">
                       <h2 id="price" className={h2}>Your stay</h2>
+                      <p className="m-0"><span className="text-3xl font-semibold tabular-nums">{money(place.price)}</span> <span className="text-fg-secondary">a night</span></p>
                       {stay && !problem ? (
                         <DescriptionList layout="split">
                           <DescriptionItem term="Arrive">{words(locale, stay.start)}</DescriptionItem>
@@ -243,10 +264,11 @@ export function Booking({ place = demo, currency = 'USD', today = '2026-11-05', 
                         </DescriptionList>
                       ) : <p className="m-0 text-fg-secondary">Choose your dates to see the price.</p>}
                       {failed ? <Alert tone="danger">Couldn’t book these dates. Try again.</Alert> : null}
-                      <Button loading={busy} onClick={reserve}>Reserve</Button>
+                      <Button size="lg" startIcon="event_available" loading={busy} onClick={reserve} className="w-full">Reserve</Button>
                       <p className="m-0 text-sm text-fg-secondary">You won’t pay until the host confirms.</p>
                     </section>
                   </Card>
+                </div>
                 </div>
               )}
           </div>

@@ -29,9 +29,9 @@ describe('Patterns/Return request', () => {
     expect([document.querySelectorAll('main').length, document.querySelector('h1')?.textContent]).toEqual([1, 'Return items from order A-10432']);
     const group = screen.getByRole('group', { name: /What are you returning/ });
     expect(group.getByRole('checkbox').elements()).toHaveLength(3);
-    const socks = screen.getByRole('checkbox', { name: /Wool socks/ }).element();
+    const socks = screen.getByRole('checkbox', { name: /Wool beanie/ }).element();
     expect((socks as HTMLInputElement).disabled).toBe(true);
-    expect(described(socks)).toContain('Socks can’t be returned once opened.');
+    expect(described(socks)).toContain('Sale items can’t be returned.');
     expect(screen.getByRole('group', { name: /How will you send it back/ }).elements()).toHaveLength(1);
     expect(screen.getByRole('combobox').elements()).toHaveLength(0);
   });

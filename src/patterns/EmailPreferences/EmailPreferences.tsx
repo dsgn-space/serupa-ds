@@ -4,11 +4,12 @@ import { SkipLink } from '../../components/SkipLink/SkipLink';
 import { Button } from '../../components/Button/Button';
 import { Alert } from '../../components/Alert/Alert';
 import { Card } from '../../components/Card/Card';
-import { Link } from '../../components/Link/Link';
 import { Switch } from '../../components/Switch/Switch';
 import { PageHeader } from '../../blocks/PageHeader/PageHeader';
 import { OfflineBanner } from '../../components/OfflineBanner/OfflineBanner';
+import { SiteHeader } from '../../blocks/SiteHeader/SiteHeader';
 import { Container } from '../../components/Container/Container';
+import { IconTile } from '../../components/IconTile/IconTile';
 import { Stack } from '../../components/Stack/Stack';
 
 /* Email preferences: the page an email's "Manage emails" or "Unsubscribe" link opens, with no sign-in. Which emails
@@ -31,6 +32,8 @@ export interface EmailTopic {
   /** How often it comes, and what's in it: "Weekly: what's new in the shop". */
   about: string;
   on: boolean;
+  /** An icon for what it’s about. */
+  icon?: string | undefined;
 }
 
 export interface EmailPreferencesProps {
@@ -46,10 +49,10 @@ export interface EmailPreferencesProps {
 }
 
 const demo: EmailTopic[] = [
-  { id: 'news', label: 'News and offers', about: 'Weekly: what’s new in the shop, and sales before anyone else.', on: true },
-  { id: 'back', label: 'Back in stock', about: 'When something you saved can be bought again.', on: true },
-  { id: 'tips', label: 'Tips for what you bought', about: 'Now and then: how to look after it, and what goes with it.', on: false },
-  { id: 'survey', label: 'Surveys', about: 'A few times a year: tell us how we’re doing.', on: true },
+  { id: 'news', label: 'News and offers', about: 'Weekly: what’s new in the shop, and sales before anyone else.', icon: 'campaign', on: true },
+  { id: 'back', label: 'Back in stock', about: 'When something you saved can be bought again.', icon: 'inventory_2', on: true },
+  { id: 'tips', label: 'Tips for what you bought', about: 'Now and then: how to look after it, and what goes with it.', icon: 'lightbulb', on: false },
+  { id: 'survey', label: 'Surveys', about: 'A few times a year: tell us how we’re doing.', icon: 'rate_review', on: true },
 ];
 
 /** What changed between two sets of choices, as the names turned on and off. */
@@ -113,10 +116,7 @@ export function EmailPreferences({ email = 'ana@example.com', topics = demo, onS
   return (
     <div className="min-h-screen bg-bg-sunken text-fg">
       <SkipLink />
-      <header className="flex flex-wrap items-center justify-between gap-3 border-b border-separator bg-bg-raised px-4 py-3">
-        <p className="m-0 text-base font-semibold">Acme</p>
-        <Link underline="hover" href="#shop">Go to the shop</Link>
-      </header>
+      <SiteHeader bag={2} />
       <Container as="main" size="prose" className="py-8 outline-none" ref={page} id="main">
         <Stack gap={0}>
           <OfflineBanner online={online} placement="inline" className="mb-6">Your choices stay here. Saving them needs a connection.</OfflineBanner>
@@ -132,19 +132,22 @@ export function EmailPreferences({ email = 'ana@example.com', topics = demo, onS
             ) : (
               <form onSubmit={submit} aria-labelledby="choose" className="flex flex-col gap-4">
                 <h2 id="choose" className="m-0 text-lg font-semibold">What we send</h2>
-                <div className="flex flex-col gap-4">
+                <div className="flex flex-col divide-y divide-separator">
                   {topics.map((t) => (
-                    <Switch key={t.id} checked={!!choices[t.id]} description={t.about}
+                    <div key={t.id} className="flex items-start gap-4 py-4">
+                    <IconTile icon={t.icon ?? 'mail'} tone={choices[t.id] ? 'primary' : 'neutral'} />
+                    <Switch checked={!!choices[t.id]} description={t.about}
                       onCheckedChange={(on) => { setChoices((c) => ({ ...c, [t.id]: on })); setSaid(''); setFailed(false); }}>
                       {t.label}
                     </Switch>
+                    </div>
                   ))}
                 </div>
                 <p className="m-0 text-sm text-fg-secondary">Receipts, delivery updates and security alerts always come, as they’re about your orders and your account.</p>
                 {failed ? <Alert tone="danger">Couldn’t save your choices. Try again; they’re still set as you left them.</Alert> : null}
                 <div className="flex flex-wrap gap-x-2 gap-y-3">
-                  <Button type="submit" loading={busy}>Save choices</Button>
-                  <Button variant="secondary" disabled={busy} disabledReason="Your choices are being saved" onClick={stopAll}>Stop all emails</Button>
+                  <Button type="submit" startIcon="check" loading={busy}>Save choices</Button>
+                  <Button variant="secondary" startIcon="notifications_off" disabled={busy} disabledReason="Your choices are being saved" onClick={stopAll}>Stop all emails</Button>
                   <p id="email-saved" role="status" className="m-0 self-center">{said ? `Saved. ${said}` : ''}</p>
                 </div>
               </form>

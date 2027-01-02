@@ -1,0 +1,32 @@
+import { Meta, Canvas, Stories as Examples } from '@storybook/addon-docs/blocks';
+import * as Stories from './AuthLayout.stories';
+
+<Meta of={Stories} />
+
+# Sign-in page
+
+The page around a sign-in, sign-up or password form: your logo and the form on one side, a picture and a customer's words on the other. The [Sign-in](?path=/docs/patterns-sign-in--docs), [Sign-up](?path=/docs/patterns-sign-up--docs) and [Password reset](?path=/docs/patterns-password-reset--docs) patterns all stand on it.
+
+<Canvas of={Stories.Default} />
+
+## When to use it
+
+- For every page people pass through before they're signed in, so they look like one place.
+
+## When not to use it
+
+- Not for a sign-in step inside another flow, such as a checkout: place the [Sign-in card](?path=/docs/blocks-sign-in-card--docs) there on its own.
+
+<Examples title="Examples" includePrimary={false} />
+
+## What each part is for
+
+- **The form comes first** in the page, whatever side it's drawn on, so a keyboard and a screen reader reach it straight away (2.4.3).
+- **The picture** is decoration, and passed by. Under 1024px it goes, and the form has the whole width (1.1.1, 1.4.10).
+- **The customer's words** sit on a solid card, not on the picture itself, so they're readable over any picture (1.4.3). `null` leaves them out.
+- **Help, privacy and terms** are in the same place on every one of these pages (3.2.6).
+
+## What stays your app's job
+
+- Your logo, your picture, and a real customer's words with their permission.
+- The form inside, with the page's one h1.

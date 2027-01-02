@@ -16,7 +16,10 @@ import { ErrorSummary, type ErrorSummaryItem } from '../../components/ErrorSumma
 import { FormattedDate } from '../../components/FormattedDate/FormattedDate';
 import { PageHeader } from '../../blocks/PageHeader/PageHeader';
 import { OfflineBanner } from '../../components/OfflineBanner/OfflineBanner';
+import { SiteHeader } from '../../blocks/SiteHeader/SiteHeader';
 import { Container } from '../../components/Container/Container';
+import { Icon } from '../../components/Icon/Icon';
+import { IconTile } from '../../components/IconTile/IconTile';
 import { Stack } from '../../components/Stack/Stack';
 import { LINEN } from './writeReviewPictures';
 
@@ -102,24 +105,22 @@ export function WriteReview({ product = demo, defaultName = 'Ana L.', onSend, on
   return (
     <div className="min-h-screen bg-bg text-fg">
       <SkipLink />
-      <header className="flex flex-wrap items-center justify-between gap-3 border-b border-separator bg-bg-raised px-4 py-3">
-        <p className="m-0 text-base font-semibold">Acme</p>
-        <Link underline="hover" href="#orders">Your orders</Link>
-      </header>
+      <SiteHeader bag={2} />
       <Container as="main" size="prose" className="py-8 outline-none" id="main">
         <Stack gap={0}>
           <OfflineBanner online={online} placement="inline" className="mb-6">Your review stays here. Sending it needs a connection.</OfflineBanner>
           <PageHeader breadcrumb={[{ label: 'Your orders', href: '#orders' }, { label: 'Write a review' }]} title="Write a review" />
           <div className="flex flex-col gap-6 pt-6">
             <Card padding="sm" className="flex flex-row items-center gap-4">
-              <Image src={product.image} alt="" ratio="square" rounded className="w-16 shrink-0" />
+              <Image src={product.image} alt="" ratio="square" rounded className="w-24 shrink-0" />
               <div className="min-w-0">
-                <p className="m-0 font-semibold wrap-break-word">{product.name}</p>
+                <p className="m-0 text-lg font-semibold wrap-break-word">{product.name}</p>
                 <p className="m-0 text-sm text-fg-secondary">Bought <FormattedDate value={product.bought} dateStyle="long" /></p>
               </div>
             </Card>
             {sent ? (
               <section aria-labelledby="review-sent" className="flex flex-col items-start gap-3">
+                <IconTile icon="check_circle" tone="success" size="lg" />
                 <h2 id="review-sent" ref={answer} tabIndex={-1} className="m-0 text-2xl font-semibold outline-none">Thank you for your review</h2>
                 <p className="m-0">We read every review before it shows, usually within 2 days. It will show as {sent.name}; we’ll email you if we can’t show it, and why.</p>
                 <Link href="#orders">Back to your orders</Link>
@@ -138,9 +139,9 @@ export function WriteReview({ product = demo, defaultName = 'Ana L.', onSend, on
                   <Textarea rows={6} maxLength={MAX} showCount value={r.body} onChange={(e) => edit({ body: e.target.value })} />
                 </Field>
                 <Field label="Would you recommend it?" group optional>
-                  <RadioGroup name="review-recommend" orientation="horizontal" value={r.recommend} onValueChange={(v: string) => edit({ recommend: v })}>
-                    <Radio value="yes">Yes</Radio>
-                    <Radio value="no">No</Radio>
+                  <RadioGroup name="review-recommend" variant="card" orientation="horizontal" style={{ '--radio-card-min-width': 'var(--spacing-32)' } as React.CSSProperties} value={r.recommend} onValueChange={(v: string) => edit({ recommend: v })}>
+                    <Radio value="yes"><span className="flex items-center gap-2"><Icon name="thumb_up" size="sm" />Yes</span></Radio>
+                    <Radio value="no"><span className="flex items-center gap-2"><Icon name="thumb_down" size="sm" />No</span></Radio>
                   </RadioGroup>
                 </Field>
                 <Field label="Photos" optional>
@@ -152,7 +153,7 @@ export function WriteReview({ product = demo, defaultName = 'Ana L.', onSend, on
                 </Field>
                 <div className="flex flex-col items-start gap-3">
                   {failed ? <Alert tone="danger">Couldn’t send your review. Try again; everything, the photos too, is still here.</Alert> : null}
-                  <Button type="submit" loading={busy}>Send review</Button>
+                  <Button type="submit" startIcon="send" loading={busy}>Send review</Button>
                 </div>
               </form>
             )}

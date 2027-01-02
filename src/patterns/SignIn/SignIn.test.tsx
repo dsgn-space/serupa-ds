@@ -1,5 +1,5 @@
 import * as React from 'react';
-import { describe, expect, test } from 'vitest';
+import { describe, expect, test, vi } from 'vitest';
 import { render } from 'vitest-browser-react';
 import { userEvent } from 'vitest/browser';
 import { SignIn } from './SignIn';
@@ -103,10 +103,13 @@ describe('Patterns/Sign in', () => {
     }
   });
 
-  test('the product is its Logo, named by its alt, above the card', async () => {
-    const screen = await render(<SignIn />);
-    const logo = screen.getByRole('img', { name: 'Acme' });
-    await expect.element(logo).toBeVisible();
-    expect(logo.element().getAttribute('data-component')).toBe('logo');
+  test('the product is named above the card, and the other ways in are under the password form', async () => {
+    const onPasskey = vi.fn();
+    const screen = await render(<SignIn onPasskey={onPasskey} />);
+    await expect.element(screen.getByRole('banner').getByText('Acme')).toBeVisible();
+    await screen.getByRole('button', { name: 'Use a passkey' }).click();
+    expect(onPasskey).toHaveBeenCalledTimes(1);
+    await expect.element(screen.getByRole('link', { name: 'Use your company account' })).toBeVisible();
+    await expect.element(screen.getByRole('link', { name: 'Create an account' })).toHaveAttribute('href', '#sign-up');
   });
 });

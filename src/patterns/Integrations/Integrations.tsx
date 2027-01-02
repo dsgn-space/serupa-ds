@@ -1,6 +1,5 @@
 'use client';
 import * as React from 'react';
-import { SkipLink } from '../../components/SkipLink/SkipLink';
 import { Heading } from '../../components/Heading/Heading';
 import { Button } from '../../components/Button/Button';
 import { Badge } from '../../components/Badge/Badge';
@@ -14,12 +13,11 @@ import { Skeleton } from '../../components/Skeleton/Skeleton';
 import { Toaster, toast } from '../../components/Toast/Toast';
 import { formatNumber } from '../../components/FormattedNumber/formatNumber';
 import { useLocale } from '../../internal/provider';
-import { AppHeader } from '../../blocks/AppHeader/AppHeader';
 import { PageHeader } from '../../blocks/PageHeader/PageHeader';
 import { EmptyLoadFailed, EmptyNoResults } from '../../blocks/EmptyStates/EmptyStates';
 import { OfflineBanner } from '../../components/OfflineBanner/OfflineBanner';
-import { Container } from '../../components/Container/Container';
 import { Stack } from '../../components/Stack/Stack';
+import { Workspace } from '../../blocks/Workspace/Workspace';
 import { GITHUB, GOOGLE_CALENDAR, GOOGLE_DRIVE, SLACK, STRIPE, ZAPIER } from './integrationLogos';
 
 /* Integrations: the other apps a workspace can connect, which are connected, connecting one and disconnecting one.
@@ -84,7 +82,7 @@ export function matchIntegrations(apps: readonly Integration[], query: string): 
   return apps.filter((a) => words.every((w) => `${a.name} ${a.description}`.toLocaleLowerCase().includes(w)));
 }
 
-/** The integrations page: a skip link, a header, then main with the h1, a search, and the connected and available apps. */
+/** The integrations page: the app’s frame, then main with the h1, a search, and the connected and available apps. */
 export function Integrations({ apps = demo, onConnect, onDisconnect, loading = false, loadFailed = false, onRetry, online }: IntegrationsProps) {
   const locale = useLocale();
   // Connected or not as changed here, with what `apps` said then: once `apps` says otherwise, that is shown, and
@@ -177,10 +175,7 @@ export function Integrations({ apps = demo, onConnect, onDisconnect, loading = f
   );
 
   return (
-    <div className="min-h-screen bg-bg-sunken text-fg">
-      <SkipLink />
-      <AppHeader />
-      <Container as="main" size="lg" className="py-8 outline-none" id="main">
+    <Workspace current="Integrations" background="muted">
         <Stack gap={6}>
           <OfflineBanner online={online} placement="inline">These are the apps loaded before you went offline. Connecting or disconnecting needs a connection.</OfflineBanner>
           <PageHeader title="Integrations" description="Connect the other apps your team uses. Only admins can connect or disconnect them." />
@@ -218,8 +213,7 @@ export function Integrations({ apps = demo, onConnect, onDisconnect, loading = f
             </div>
           </Dialog>
         </Stack>
-      </Container>
       <Toaster />
-    </div>
+    </Workspace>
   );
 }

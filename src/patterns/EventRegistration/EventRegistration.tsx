@@ -3,7 +3,6 @@ import * as React from 'react';
 import { SkipLink } from '../../components/SkipLink/SkipLink';
 import { Button } from '../../components/Button/Button';
 import { Alert } from '../../components/Alert/Alert';
-import { Link } from '../../components/Link/Link';
 import { Card } from '../../components/Card/Card';
 import { Meter } from '../../components/Meter/Meter';
 import { DescriptionList, DescriptionItem } from '../../components/DescriptionList/DescriptionList';
@@ -17,8 +16,17 @@ import { formatNumber } from '../../components/FormattedNumber/formatNumber';
 import { useLocale } from '../../internal/provider';
 import { PageHeader } from '../../blocks/PageHeader/PageHeader';
 import { OfflineBanner } from '../../components/OfflineBanner/OfflineBanner';
+import { SiteHeader } from '../../blocks/SiteHeader/SiteHeader';
 import { Container } from '../../components/Container/Container';
+import { ANA, CHEN, COVER, DEWI, KOFI } from './eventRegistrationPictures';
+import { Icon } from '../../components/Icon/Icon';
+import { IconTile } from '../../components/IconTile/IconTile';
+import { Avatar } from '../../components/Avatar/Avatar';
+import { AvatarGroup } from '../../components/AvatarGroup/AvatarGroup';
 import { Stack } from '../../components/Stack/Stack';
+
+// The pages of this site. Yours go here.
+const LINKS = [{ label: 'All events', href: '#events' }, { label: 'Calendar', href: '#calendar' }, { label: 'Host one', href: '#host' }];
 
 /* Event registration: what, when and where an event is, how many places are left, and a short form to get tickets,
    or to join the waiting list once it's full. For an app to copy. What it carries (WCAG 2.2):
@@ -46,6 +54,9 @@ export interface EventDetails {
   /** That time zone's name for people: "Jakarta time (UTC+7)". */
   zone: string;
   place: string;
+  /** A picture across the top, and some of the people going: a name and a photo each. */
+  cover?: string | undefined;
+  going?: readonly { name: string; photo?: string | undefined }[] | undefined;
   /** Places in all, and places taken. */
   capacity: number;
   taken: number;
@@ -77,7 +88,8 @@ export interface EventRegistrationProps {
 
 const demo: EventDetails = {
   title: 'Design systems meetup', start: '2026-03-12T18:30:00+07:00', end: '2026-03-12T21:00:00+07:00', timeZone: 'Asia/Jakarta', zone: 'Jakarta time (UTC+7)',
-  place: 'Acme office, 5th floor, Jl. Sudirman 21, Jakarta', capacity: 60, taken: 47,
+  place: 'Acme office, 5th floor, Jl. Sudirman 21, Jakarta', capacity: 60, taken: 47, cover: COVER,
+  going: [{ name: 'Ana Lima', photo: ANA }, { name: 'Chen Wei', photo: CHEN }, { name: 'Dewi Lestari', photo: DEWI }, { name: 'Kofi Mensah', photo: KOFI }],
   tickets: [
     { value: 'general', label: 'General', price: 12, who: 'Talks, dinner and drinks' },
     { value: 'student', label: 'Student', price: 5, who: 'The same, with a student card at the door' },
@@ -125,6 +137,9 @@ export function icsFor(e: EventDetails): string {
     'END:VEVENT', 'END:VCALENDAR'].join('\r\n');
 }
 
+// A fact's name with its icon.
+const fact = (icon: string, term: string) => <span className="flex items-center gap-2"><Icon name={icon} size="sm" />{term}</span>;
+
 /** The event's page: a skip link, a header, then main with the h1, when and where, places left, and the form, or the answer. */
 export function EventRegistration({ event = demo, currency = 'USD', onRegister, online }: EventRegistrationProps) {
   const locale = useLocale();
@@ -167,36 +182,47 @@ export function EventRegistration({ event = demo, currency = 'USD', onRegister, 
   return (
     <div className="min-h-screen bg-bg text-fg">
       <SkipLink />
-      <header className="flex flex-wrap items-center justify-between gap-3 border-b border-separator bg-bg-raised px-4 py-3">
-        <p className="m-0 text-base font-semibold">Acme events</p>
-        <Link underline="hover" href="#events">All events</Link>
-      </header>
-      <Container as="main" size="prose" className="py-8 outline-none" id="main">
+      <SiteHeader product="Acme events" links={LINKS} current="All events" />
+      <Container as="main" size="lg" className="py-8 outline-none" id="main">
         <Stack gap={0}>
           <OfflineBanner online={online} placement="inline" className="mb-6">Your details stay here. Registering needs a connection, and the places left may have changed.</OfflineBanner>
+          {event.cover ? <img src={event.cover} alt="" className="mb-6 block h-48 w-full rounded-lg object-cover" /> : null}
           <PageHeader breadcrumb={[{ label: 'Events', href: '#events' }, { label: event.title }]} title={event.title}
             description="An evening of short talks on design systems, then dinner. Talks are in English, with live captions on the screen." />
-          <div className="flex flex-col gap-8 pt-6">
-            <Card>
+          <div className="grid items-start gap-8 pt-6 lg:grid-cols-5">
+            <Card className="top-6 lg:sticky lg:order-2 lg:col-span-2">
               <section aria-labelledby="event-facts" className="flex flex-col gap-4">
                 <h2 id="event-facts" className="m-0 text-lg font-semibold">When and where</h2>
+                <div className="flex items-center gap-4">
+                  <div aria-hidden="true" className="flex w-16 shrink-0 flex-col overflow-hidden rounded-lg border border-separator text-center">
+                    <span className="bg-accent py-1 text-xs font-semibold text-fg-on-accent">{time(event.start, { month: 'short' })}</span>
+                    <span className="py-1 text-2xl font-semibold tabular-nums">{time(event.start, { day: 'numeric' })}</span>
+                  </div>
+                  <p className="m-0 font-medium"><time dateTime={event.start}>{when}</time>, {event.zone}</p>
+                </div>
                 <DescriptionList>
-                  <DescriptionItem term="When"><time dateTime={event.start}>{when}</time>, {event.zone}</DescriptionItem>
-                  <DescriptionItem term="Where">{event.place}</DescriptionItem>
-                  <DescriptionItem term="Getting in">Step-free, with a lift to the 5th floor</DescriptionItem>
+                  <DescriptionItem term={fact('location_on', 'Where')}>{event.place}</DescriptionItem>
+                  <DescriptionItem term={fact('accessible', 'Getting in')}>Step-free, with a lift to the 5th floor</DescriptionItem>
                 </DescriptionList>
                 <Meter label="Places" value={event.taken} max={event.capacity} high={event.capacity * 0.8} optimum={0}
                   formatValue={() => placesWords(left, locale)} showValue />
+                {event.going?.length ? (
+                  <div className="flex flex-wrap items-center gap-3">
+                    <AvatarGroup size="sm" max={4} total={event.taken} aria-label="Some of the people going">{event.going.map((g) => <Avatar key={g.name} name={g.name} src={g.photo} />)}</AvatarGroup>
+                    <span className="text-sm text-fg-secondary">{formatNumber(event.taken, locale)} {event.taken === 1 ? 'person is going' : 'people are going'}</span>
+                  </div>
+                ) : null}
               </section>
             </Card>
-
+            <div className="flex min-w-0 flex-col gap-8 lg:order-1 lg:col-span-3">
             {done ? (
               <section aria-labelledby="registered" className="flex flex-col items-start gap-3">
+                <IconTile icon="check_circle" tone="success" size="lg" />
                 <h2 id="registered" ref={answer} tabIndex={-1} className="m-0 text-2xl font-semibold outline-none">{done.waitlist ? 'You’re on the waiting list' : 'You’re going'}</h2>
                 {done.waitlist
                   ? <p className="m-0">We’ll email {done.email} as soon as a place comes free, and hold it for you for 24 hours.</p>
                   : <p className="m-0">{`${formatNumber(done.count, locale)} ${ticket!.label} ${done.count === 1 ? 'ticket' : 'tickets'}`}, {money(ticket!.price * done.count)} in all. The tickets are on their way to {done.email}; show them on your phone at the door.</p>}
-                {done.waitlist ? null : <Link href={`data:text/calendar;charset=utf-8,${encodeURIComponent(icsFor(event))}`} download="event.ics">Add to your calendar</Link>}
+                {done.waitlist ? null : <Button variant="secondary" startIcon="event" href={`data:text/calendar;charset=utf-8,${encodeURIComponent(icsFor(event))}`} download="event.ics">Add to your calendar</Button>}
               </section>
             ) : (
               <form onSubmit={register} noValidate aria-labelledby="register" className="flex flex-col gap-4">
@@ -230,10 +256,11 @@ export function EventRegistration({ event = demo, currency = 'USD', onRegister, 
                 </Field>
                 <div className="flex flex-col items-start gap-3">
                   {failed ? <Alert tone="danger">Couldn’t register you. Try again; everything you entered is still here.</Alert> : null}
-                  <Button type="submit" loading={busy}>{full ? 'Join the waiting list' : 'Register'}</Button>
+                  <Button type="submit" size="lg" startIcon="confirmation_number" loading={busy}>{full ? 'Join the waiting list' : 'Register'}</Button>
                 </div>
               </form>
             )}
+            </div>
           </div>
         </Stack>
       </Container>

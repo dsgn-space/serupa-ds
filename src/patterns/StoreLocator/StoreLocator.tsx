@@ -8,7 +8,6 @@ import { Card } from '../../components/Card/Card';
 import { Accordion, AccordionItem } from '../../components/Accordion/Accordion';
 import { DescriptionList, DescriptionItem } from '../../components/DescriptionList/DescriptionList';
 import { Field } from '../../components/Field/Field';
-import { Link } from '../../components/Link/Link';
 import { SearchInput } from '../../components/SearchInput/SearchInput';
 import { Switch } from '../../components/Switch/Switch';
 import { EmptyState } from '../../components/EmptyState/EmptyState';
@@ -18,7 +17,9 @@ import { EmptyLoadFailed } from '../../blocks/EmptyStates/EmptyStates';
 import { Skeleton } from '../../components/Skeleton/Skeleton';
 import { PageHeader } from '../../blocks/PageHeader/PageHeader';
 import { OfflineBanner } from '../../components/OfflineBanner/OfflineBanner';
+import { SiteHeader } from '../../blocks/SiteHeader/SiteHeader';
 import { Container } from '../../components/Container/Container';
+import { Icon } from '../../components/Icon/Icon';
 import { Stack } from '../../components/Stack/Stack';
 
 /* Store locator: find a shop by town or postcode, or by where you are, with each one's distance, whether it's open
@@ -70,7 +71,7 @@ const demo: Store[] = [
   { id: 's1', name: 'Acme Kemang', address: 'Jl. Kemang Raya 8, South Jakarta 12730', area: 'Kemang South Jakarta 12730', lat: -6.2607, lng: 106.8137, hours: week('10:00', '21:00'), phone: '+62 21 555 0101' },
   { id: 's2', name: 'Acme Sudirman', address: 'Jl. Jend. Sudirman 21, Central Jakarta 10220', area: 'Sudirman Central Jakarta 10220', lat: -6.2088, lng: 106.8227, hours: week('08:00', '20:00', null), phone: '+62 21 555 0102' },
   { id: 's3', name: 'Acme Kelapa Gading', address: 'Jl. Boulevard Raya 3, North Jakarta 14240', area: 'Kelapa Gading North Jakarta 14240', lat: -6.1588, lng: 106.9056, hours: week('10:00', '22:00'), phone: '+62 21 555 0103' },
-  { id: 's4', name: 'Acme Bandung', address: 'Jl. Braga 40, Bandung 40111', area: 'Braga Bandung 40111', lat: -6.9175, lng: 107.6191, hours: week('09:00', '21:00'), phone: '+62 22 555 0104' },
+  { id: 's4', name: 'Acme Bintaro', address: 'Jl. Bintaro Utama 5, South Jakarta 12330', area: 'Bintaro South Jakarta 12330', lat: -6.2737, lng: 106.7428, hours: week('09:00', '21:00'), phone: '+62 21 555 0104' },
 ];
 const DAYS = ['Sunday', 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday'];
 
@@ -110,6 +111,31 @@ const everyMinute = (tick: () => void) => { const t = setInterval(tick, 60000); 
 const thisMinute = () => Math.floor(Date.now() / 60000);
 const noClock = () => null;
 
+/** Where the shops are beside each other, each pin with its number in the list. Drawn from the shops' own places, so it
+    loads nothing: put your map provider's map here. Hidden from screen readers, as the list says it all. */
+function StoreMap({ stores, here }: { stores: readonly Store[]; here: { lat: number; lng: number } | null }) {
+  const locale = useLocale();
+  const all = here ? [...stores, here] : stores;
+  const lats = all.map((s) => s.lat), lngs = all.map((s) => s.lng);
+  // 12 to 88 percent of the box, so a pin at the edge isn't cut off; shops close together are spread a little.
+  const along = (v: number, of: number[]) => { const a = Math.min(...of), b = Math.max(...of); return b - a < 0.0001 ? 50 : 12 + ((v - a) / (b - a)) * 76; };
+  const at = (s: { lat: number; lng: number }) => ({ left: `${along(s.lng, lngs)}%`, top: `${100 - along(s.lat, lats)}%` });
+  return (
+    <div aria-hidden="true" data-print="hide" className="relative hidden h-96 overflow-hidden rounded-lg border border-separator bg-bg-raised top-6 lg:sticky lg:block">
+      <svg viewBox="0 0 400 300" preserveAspectRatio="xMidYMid slice" className="absolute inset-0 size-full">
+        <path className="fill-accent-subtle" d="M0 0h400v36c-60 22-110 4-170 20S90 34 0 64z" />
+        <g className="fill-success-subtle"><path d="M262 92h72v58h-72z" /><path d="M36 196h88v52H36z" /></g>
+        <g fill="none" className="stroke-separator" strokeWidth="10"><path d="M0 130c90-20 170 30 400 0" /><path d="M150 50c-20 90 40 150 10 250" /></g>
+        <g fill="none" className="stroke-separator" strokeWidth="4"><path d="M0 180h400M0 260h400M60 64v236M240 56v244M340 50v250M0 92h400" /></g>
+      </svg>
+      {here ? <span className="absolute size-4 -translate-x-1/2 -translate-y-1/2 rounded-full border-2 border-bg-raised bg-accent" style={at(here)} /> : null}
+      {stores.map((s, i) => (
+        <span key={s.id} className="absolute flex size-8 -translate-x-1/2 -translate-y-1/2 items-center justify-center rounded-full border-2 border-bg-raised bg-accent text-sm font-semibold text-fg-on-accent shadow-md" style={at(s)}>{formatNumber(i + 1, locale)}</span>
+      ))}
+    </div>
+  );
+}
+
 /** The store locator: a skip link, a header, then main with the h1, the search, and the shops. */
 export function StoreLocator({ stores = demo, now, locate = fromBrowser, loading = false, loadFailed = false, onRetry, online }: StoreLocatorProps) {
   const locale = useLocale();
@@ -134,11 +160,8 @@ export function StoreLocator({ stores = demo, now, locate = fromBrowser, loading
   return (
     <div className="min-h-screen bg-bg-sunken text-fg">
       <SkipLink />
-      <header className="flex flex-wrap items-center justify-between gap-3 border-b border-separator bg-bg-raised px-4 py-3">
-        <p className="m-0 text-base font-semibold">Acme</p>
-        <Link underline="hover" href="#help">Help</Link>
-      </header>
-      <Container as="main" size="md" className="py-8 outline-none" id="main" aria-busy={loading && !loadFailed ? true : undefined}>
+      <SiteHeader bag={2} />
+      <Container as="main" size="lg" className="py-8 outline-none" id="main" aria-busy={loading && !loadFailed ? true : undefined}>
         <Stack gap={0}>
           <OfflineBanner online={online} placement="inline" className="mb-6">These stores and hours are from when the page loaded. Finding stores near you needs a connection.</OfflineBanner>
           <PageHeader title="Find a shop" description="Collect an order, return something, or try it on first." />
@@ -150,7 +173,7 @@ export function StoreLocator({ stores = demo, now, locate = fromBrowser, loading
                 <Field label="Town or postcode" className="min-w-0 flex-1">
                   <SearchInput value={q} onChange={(e) => setQ(e.target.value)} onClear={() => setQ('')} />
                 </Field>
-                <Button variant="secondary" loading={locating} onClick={findMe}>Use my location</Button>
+                <Button variant="secondary" startIcon="my_location" loading={locating} onClick={findMe}>Use my location</Button>
               </div>
               {noLocation ? <Alert tone="warning">Couldn’t get your location. Your browser may have been asked not to share it; search by town or postcode instead.</Alert> : null}
               <Switch checked={openOnly} onCheckedChange={setOpenOnly}>Open now only</Switch>
@@ -159,19 +182,21 @@ export function StoreLocator({ stores = demo, now, locate = fromBrowser, loading
               {`${formatNumber(shown.length, locale)} ${shown.length === 1 ? 'shop' : 'shops'}`}{here && shown.length ? ', nearest first' : ''}
             </p>
             {shown.length ? (
-              <ul role="list" className="m-0 flex list-none flex-col gap-4 p-0">
-                {shown.map((s) => {
+              <div className="grid items-start gap-6 lg:grid-cols-2">
+              <ol role="list" className="m-0 flex list-none flex-col gap-4 p-0">
+                {shown.map((s, i) => {
                   const st = at ? openState(s, at) : null;
                   return (
                     <Card as="li" key={s.id} aria-labelledby={`store-${s.id}`} className="flex flex-col gap-3">
-                      <div className="flex flex-wrap items-baseline justify-between gap-2">
-                        <h2 id={`store-${s.id}`} className="m-0 text-lg font-semibold">{s.name}</h2>
+                      <div className="flex flex-wrap items-center gap-3">
+                        <span className="flex size-8 shrink-0 items-center justify-center rounded-full bg-accent text-sm font-semibold text-fg-on-accent" aria-hidden="true">{formatNumber(i + 1, locale)}</span>
+                        <h2 id={`store-${s.id}`} className="m-0 min-w-0 grow text-lg font-semibold">{s.name}</h2>
                         {here ? <span className="text-fg-secondary">{km(s)} km away</span> : null}
                       </div>
-                      <p className="m-0">{s.address}</p>
+                      <p className="m-0 flex items-start gap-2"><Icon name="location_on" size="sm" className="mt-1 shrink-0 text-fg-secondary" />{s.address}</p>
                       {st ? (
                         <p className="m-0 flex flex-wrap items-center gap-2">
-                          <Badge tone={st.open ? 'success' : 'neutral'}>{st.open ? 'Open now' : 'Closed now'}</Badge>
+                          <Badge tone={st.open ? 'success' : 'neutral'} startIcon={st.open ? 'check' : 'schedule'}>{st.open ? 'Open now' : 'Closed now'}</Badge>
                           <span className="text-fg-secondary">{st.words}</span>
                         </p>
                       ) : null}
@@ -187,14 +212,16 @@ export function StoreLocator({ stores = demo, now, locate = fromBrowser, loading
                           </DescriptionList>
                         </AccordionItem>
                       </Accordion>
-                      <p className="m-0 flex flex-wrap gap-x-4 gap-y-2">
-                        <Link href={`https://www.openstreetmap.org/directions?to=${s.lat}%2C${s.lng}`} aria-label={`Directions: ${s.name}`}>Directions</Link>
-                        <Link href={`tel:${s.phone.replace(/\s/g, '')}`} aria-label={`Call ${s.phone}: ${s.name}`}>Call {s.phone}</Link>
-                      </p>
+                      <div className="flex flex-wrap gap-2">
+                        <Button size="sm" variant="secondary" startIcon="directions" href={`https://www.openstreetmap.org/directions?to=${s.lat}%2C${s.lng}`} aria-label={`Directions: ${s.name}`}>Directions</Button>
+                        <Button size="sm" variant="outline" startIcon="call" href={`tel:${s.phone.replace(/\s/g, '')}`} aria-label={`Call ${s.phone}: ${s.name}`}>Call {s.phone}</Button>
+                      </div>
                     </Card>
                   );
                 })}
-              </ul>
+              </ol>
+              <StoreMap stores={shown} here={here} />
+              </div>
             ) : (
               <EmptyState icon="search_off" headingLevel={2} title="No shops match"
                 description={openOnly ? 'None that match are open now. Turn off “Open now only” to see the rest.' : 'Try a town or a postcode near you, or use your location.'} />

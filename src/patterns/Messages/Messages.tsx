@@ -1,7 +1,5 @@
 'use client';
 import * as React from 'react';
-import { cn } from '../../internal/cn';
-import { SkipLink } from '../../components/SkipLink/SkipLink';
 import { Heading } from '../../components/Heading/Heading';
 import { Button } from '../../components/Button/Button';
 import { Avatar, type AvatarStatus } from '../../components/Avatar/Avatar';
@@ -13,12 +11,11 @@ import { Chat, ChatDivider, ChatMessage, ChatComposer } from '../../components/C
 import { formatNumber } from '../../components/FormattedNumber/formatNumber';
 import { useLocale } from '../../internal/provider';
 import { announce } from '../../internal/announce';
-import { AppHeader } from '../../blocks/AppHeader/AppHeader';
 import { PageHeader } from '../../blocks/PageHeader/PageHeader';
 import { EmptyLoadFailed } from '../../blocks/EmptyStates/EmptyStates';
 import { OfflineBanner } from '../../components/OfflineBanner/OfflineBanner';
-import { Container } from '../../components/Container/Container';
 import { Stack } from '../../components/Stack/Stack';
+import { Workspace } from '../../blocks/Workspace/Workspace';
 import { RelativeTime } from '../../components/RelativeTime/RelativeTime';
 import { ANA, BUDI, CHEN, DEWI, LENA } from './messagesPictures';
 
@@ -111,7 +108,7 @@ const WIDE = '(min-width: 48rem)';
 const subscribe = (f: () => void) => { const m = matchMedia(WIDE); m.addEventListener('change', f); return () => m.removeEventListener('change', f); };
 function useWide() { return React.useSyncExternalStore(subscribe, () => matchMedia(WIDE).matches, () => true); }
 
-/** The messages page: a skip link, a header, then main with the conversations beside the open one. */
+/** The messages page: the app’s frame, then main with the conversations beside the open one. */
 export function Messages({ conversations: start = demo, defaultOpen, onOpen, onSend, loading = false, loadFailed = false, onRetry, online }: MessagesProps) {
   const locale = useLocale(undefined);
   const wide = useWide();
@@ -188,7 +185,7 @@ export function Messages({ conversations: start = demo, defaultOpen, onOpen, onS
   };
 
   const rows = (
-    <section aria-labelledby="conversations-title" className={cn('flex min-w-0 flex-col gap-2 md:p-3', wide && 'border-e border-separator')}>
+    <section aria-labelledby="conversations-title" className={`flex min-w-0 flex-col gap-2 md:p-3${wide ? ' border-e border-separator' : ''}`}>
       <Heading level={2} size="base" id="conversations-title" className="md:px-3 md:py-2">Conversations</Heading>
       <List divided={false}>
         {list.map((c) => {
@@ -228,15 +225,12 @@ export function Messages({ conversations: start = demo, defaultOpen, onOpen, onS
         })}
       </Chat>
       {/* Keyed to the conversation: another person's thread starts with an empty field, never the text typed to someone else. */}
-      <div className={cn('md:p-4', wide && 'border-t border-separator')}><ChatComposer key={open.id} aria-label={`Message to ${open.name}`} placeholder={`Write to ${open.name}`} onSend={send} /></div>
+      <div className={`md:p-4${wide ? ' border-t border-separator' : ''}`}><ChatComposer key={open.id} aria-label={`Message to ${open.name}`} placeholder={`Write to ${open.name}`} onSend={send} /></div>
     </section>
   ) : null;
 
   return (
-    <div className="min-h-screen bg-bg-sunken text-fg">
-      <SkipLink />
-      <AppHeader />
-      <Container as="main" size="xl" className="py-8 outline-none" id="main" aria-busy={loading && !loadFailed ? true : undefined}>
+    <Workspace current="Inbox" size="full" background="muted" busy={loading && !loadFailed}>
         <Stack gap={0}>
           <OfflineBanner online={online} placement="inline" className="mb-6">These are the conversations loaded before you went offline. Sending needs a connection.</OfflineBanner>
           <PageHeader title="Messages" />
@@ -250,7 +244,6 @@ export function Messages({ conversations: start = demo, defaultOpen, onOpen, onS
               : showing && thread ? thread : rows}
           </div>
         </Stack>
-      </Container>
-    </div>
+    </Workspace>
   );
 }

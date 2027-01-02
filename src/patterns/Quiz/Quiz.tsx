@@ -12,6 +12,9 @@ import { CheckboxGroup, Checkbox } from '../../components/Checkbox/Checkbox';
 import { ErrorSummary, type ErrorSummaryItem } from '../../components/ErrorSummary/ErrorSummary';
 import { formatNumber } from '../../components/FormattedNumber/formatNumber';
 import { useLocale } from '../../internal/provider';
+import { AppHeader } from '../../blocks/AppHeader/AppHeader';
+import { IconTile } from '../../components/IconTile/IconTile';
+import { Icon } from '../../components/Icon/Icon';
 import { PageHeader } from '../../blocks/PageHeader/PageHeader';
 import { EmptyLoadFailed } from '../../blocks/EmptyStates/EmptyStates';
 import { OfflineBanner } from '../../components/OfflineBanner/OfflineBanner';
@@ -118,13 +121,19 @@ export function Quiz({ title = 'Accessible forms: check what you learned', quest
   React.useEffect(() => { if (score !== null) result.current?.focus(); }, [score]);
   const checked = score !== null;
 
+  // Once checked, the right answer carries a check and a wrong choice a cross; the alert under the question says it in words.
+  const option = (q: QuizQuestion, o: QuizQuestion['options'][number]) => {
+    const right = q.answer.includes(o.value), chose = answers[q.id]?.includes(o.value);
+    return !checked || (!right && !chose) ? o.label : (
+      <span className="flex items-start gap-2"><span className="min-w-0 flex-1">{o.label}</span>
+        <Icon name={right ? 'check_circle' : 'cancel'} className={right ? 'text-fg-success' : 'text-fg-danger'} /></span>
+    );
+  };
+
   return (
-    <div className="min-h-screen bg-bg text-fg">
+    <div className="min-h-screen bg-bg-sunken text-fg">
       <SkipLink />
-      <header className="flex flex-wrap items-center justify-between gap-3 border-b border-separator bg-bg-raised px-4 py-3">
-        <p className="m-0 text-base font-semibold">Acme learning</p>
-        <Link underline="hover" href="#course">Back to the course</Link>
-      </header>
+      <AppHeader product="Acme Learning"><Link href="#course">Back to the course</Link></AppHeader>
       <Container as="main" size="prose" className="py-8 outline-none" id="main" aria-busy={loading && !loadFailed ? true : undefined}>
         <Stack gap={0}>
           <OfflineBanner online={online} placement="inline" className="mb-6">Your answers stay here. Checking them needs a connection.</OfflineBanner>
@@ -134,18 +143,28 @@ export function Quiz({ title = 'Accessible forms: check what you learned', quest
             : loading ? <Card className="mt-6"><Skeleton shape="text" lines={6} label="Loading the quiz" /></Card> : (
           <div className="flex flex-col gap-6 pt-6">
             {checked ? (
-              <section aria-labelledby="quiz-score" className="flex flex-col items-start gap-3">
-                <h2 id="quiz-score" ref={result} tabIndex={-1} className="m-0 text-2xl font-semibold outline-none">
-                  {score >= pass ? 'You passed' : 'Not passed yet'}: {n(score)} of {n(questions.length)} right
-                </h2>
-                <p className="m-0">{score >= pass ? 'The next lesson is open.' : `Get ${n(pass)} right to pass. Each question below says why its answer is right.`}</p>
-                <div className="flex flex-wrap gap-2">
-                  {score >= pass ? <Link href="#next">Go to the next lesson</Link> : null}
-                  <Button variant={score >= pass ? 'secondary' : 'primary'} onClick={again}>Try again</Button>
+              <Card as="section" aria-labelledby="quiz-score" className="flex flex-col items-start gap-4">
+                <div className="flex items-start gap-4">
+                  <IconTile icon={score >= pass ? 'trophy' : 'replay'} tone={score >= pass ? 'success' : 'warning'} size="lg" />
+                  <div className="flex min-w-0 flex-1 flex-col gap-1">
+                    <h2 id="quiz-score" ref={result} tabIndex={-1} className="m-0 text-2xl font-semibold outline-none">
+                      {score >= pass ? 'You passed' : 'Not passed yet'}: {n(score)} of {n(questions.length)} right
+                    </h2>
+                    <p className="m-0 text-fg-secondary">{score >= pass ? 'The next lesson is open.' : `Get ${n(pass)} right to pass. Each question below says why its answer is right.`}</p>
+                  </div>
                 </div>
-              </section>
+                <div className="flex flex-wrap items-center gap-4">
+                  <Button variant={score >= pass ? 'secondary' : 'primary'} startIcon="replay" onClick={again}>Try again</Button>
+                  {score >= pass ? <Link href="#next">Go to the next lesson</Link> : null}
+                </div>
+              </Card>
             ) : (
-              <p id="quiz-progress" role="status" className="m-0 text-sm text-fg-secondary">{n(answered)} of {n(questions.length)} answered</p>
+              <div className="sticky top-0 z-10 flex flex-col gap-2 bg-bg-sunken py-3">
+                <p id="quiz-progress" role="status" className="m-0 text-sm font-medium">{n(answered)} of {n(questions.length)} answered</p>
+                <div aria-hidden="true" className="flex gap-1">
+                  {questions.map((q) => <span key={q.id} className={`h-2 flex-1 rounded-full ${answers[q.id]?.length ? 'bg-accent' : 'border border-border-strong bg-bg-raised'}`} />)}
+                </div>
+              </div>
             )}
             <form ref={top} onSubmit={check} noValidate aria-label="Quiz" className="flex flex-col gap-6">
               <ErrorSummary key={tries} errors={errors} {...(editedAt === tries ? { autoFocus: false } : null)} />
@@ -157,15 +176,15 @@ export function Quiz({ title = 'Accessible forms: check what you learned', quest
                   const label = `${n(i + 1)}. ${q.question}${many ? ' Choose all that apply.' : ''}`;
                   const error = missing.includes(q.id) ? 'Choose an answer.' : undefined;
                   return (
-                    <li key={q.id} className="flex flex-col gap-3">
+                    <Card as="li" key={q.id} className="flex flex-col gap-4">
                       <Field label={label} error={error} group required disabled={checked}>
                         {many ? (
-                          <CheckboxGroup id={`quiz-${q.id}`} value={mine} onValueChange={(v: string[]) => choose(q.id, v)}>
-                            {q.options.map((o) => <Checkbox key={o.value} value={o.value}>{o.label}</Checkbox>)}
+                          <CheckboxGroup variant="card" id={`quiz-${q.id}`} value={mine} onValueChange={(v: string[]) => choose(q.id, v)}>
+                            {q.options.map((o) => <Checkbox key={o.value} value={o.value}>{option(q, o)}</Checkbox>)}
                           </CheckboxGroup>
                         ) : (
-                          <RadioGroup id={`quiz-${q.id}`} name={`quiz-${q.id}`} value={mine[0] ?? ''} onValueChange={(v: string) => choose(q.id, [v])}>
-                            {q.options.map((o) => <Radio key={o.value} value={o.value}>{o.label}</Radio>)}
+                          <RadioGroup variant="card" id={`quiz-${q.id}`} name={`quiz-${q.id}`} value={mine[0] ?? ''} onValueChange={(v: string) => choose(q.id, [v])}>
+                            {q.options.map((o) => <Radio key={o.value} value={o.value}>{option(q, o)}</Radio>)}
                           </RadioGroup>
                         )}
                       </Field>
@@ -174,11 +193,11 @@ export function Quiz({ title = 'Accessible forms: check what you learned', quest
                           {right ? '' : `The answer: ${q.options.filter((o) => q.answer.includes(o.value)).map((o) => o.label).join(', and ')}. `}{q.why}
                         </Alert>
                       ) : null}
-                    </li>
+                    </Card>
                   );
                 })}
               </ol>
-              {checked || !questions.length ? null : <Button type="submit" className="self-start">Check answers</Button>}
+              {checked || !questions.length ? null : <Button type="submit" size="lg" className="self-start">Check answers</Button>}
             </form>
           </div>
           )}

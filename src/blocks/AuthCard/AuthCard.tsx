@@ -111,6 +111,8 @@ export interface AuthCardProps {
   defaultEmail?: string | undefined;
   /** For docs and tests only, to show a failed try. Never prefill a real password. */
   defaultPassword?: string | undefined;
+  /** Other ways in, under the password form: a passkey, the company's sign-in. */
+  more?: React.ReactNode;
   labels?: Partial<AuthCardLabels> | undefined;
 }
 
@@ -125,7 +127,7 @@ function answer(out: boolean | PromiseLike<boolean>, then: (ok: boolean) => void
 }
 
 /** The sign-in card: email and password, then a one-time code, then signed in. */
-export function AuthCard({ check, verify, onResend, onSignedIn, forgotHref, doneHref, idPrefix, headingLevel = 1, start = 'password', failed, defaultEmail = '', defaultPassword = '', labels }: AuthCardProps) {
+export function AuthCard({ check, verify, onResend, onSignedIn, forgotHref, doneHref, idPrefix, headingLevel = 1, start = 'password', failed, defaultEmail = '', defaultPassword = '', more, labels }: AuthCardProps) {
   const l = { ...english, ...labels };
   const own = React.useId(), p = idPrefix ?? own;
   const ids = { title: `${p}-title`, email: `${p}-email`, password: `${p}-password`, code: `${p}-code` };
@@ -233,6 +235,7 @@ export function AuthCard({ check, verify, onResend, onSignedIn, forgotHref, done
         <Button type="submit" loading={busy}>{l.signIn}</Button>
         {failure ? <p className="m-0 text-sm text-fg-danger">{l.failed}</p> : null}
       </form>
+      {more}
     </Card>
   ) : step === 'code' ? (
     <Card as="section" aria-labelledby={ids.title} className="flex flex-col gap-6">

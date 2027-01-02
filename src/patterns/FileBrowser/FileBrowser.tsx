@@ -1,6 +1,6 @@
 'use client';
 import * as React from 'react';
-import { SkipLink } from '../../components/SkipLink/SkipLink';
+import { IconTile, type IconTileTone } from '../../components/IconTile/IconTile';
 import { Button } from '../../components/Button/Button';
 import { IconButton } from '../../components/IconButton/IconButton';
 import { Dialog } from '../../components/Dialog/Dialog';
@@ -20,8 +20,8 @@ import { EmptyLoadFailed } from '../../blocks/EmptyStates/EmptyStates';
 import { formatNumber } from '../../components/FormattedNumber/formatNumber';
 import { useLocale } from '../../internal/provider';
 import { OfflineBanner } from '../../components/OfflineBanner/OfflineBanner';
-import { Container } from '../../components/Container/Container';
 import { Stack } from '../../components/Stack/Stack';
+import { Workspace } from '../../blocks/Workspace/Workspace';
 
 /* File browser: one folder's files as a list people pick from, to move or delete several at once, with rename, move
    and delete on each row too. For an app to copy. What it carries (WCAG 2.2):
@@ -111,6 +111,8 @@ const findFolder = (list: readonly BrowserFolder[], id: string): BrowserFolder |
   for (const d of list) { const hit = d.id === id ? d : d.children && findFolder(d.children, id); if (hit) return hit; }
   return undefined;
 };
+/** Each kind's color, so a folder of mixed files scans by shape and by color; its name's ending says the kind in words. */
+const TONE: Record<FileKind, IconTileTone> = { folder: 'primary', image: 'info', pdf: 'danger', doc: 'neutral', sheet: 'success', other: 'neutral' };
 const ICON: Record<FileKind, string> = { folder: 'folder', image: 'image', pdf: 'picture_as_pdf', doc: 'description', sheet: 'table_chart', other: 'draft' };
 
 /** "1 file" or "3 files": English's rule, since the words are English; an app translating them uses its own. */
@@ -124,7 +126,7 @@ export function nameProblem(name: string, id: string, files: readonly BrowserFil
   return null;
 }
 
-/** The file browser: a skip link, a header, then main with the folder's h1, the selection bar and the list. */
+/** The file browser: the app’s frame, then main with the folder's h1, the selection bar and the list. */
 export function FileBrowser({ folder = 'Brand assets', path = [{ label: 'Files', href: '#files' }], files: all = demoFiles, folders = demoFolders,
   defaultSelected, onDelete, onMove, onRename, onUpload, loading = false, loadFailed = false, onRetry, online }: FileBrowserProps) {
   const locale = useLocale();
@@ -219,12 +221,7 @@ export function FileBrowser({ folder = 'Brand assets', path = [{ label: 'Files',
 
   const upload = { label: 'Upload files', icon: 'upload', onSelect: () => onUpload?.() };
   return (
-    <div className="min-h-screen bg-bg text-fg">
-      <SkipLink />
-      <header className="flex flex-wrap items-center justify-between gap-3 border-b border-separator bg-bg-raised px-4 py-3">
-        <p className="m-0 text-base font-semibold">Acme</p>
-      </header>
-      <Container as="main" size="lg" className="py-8 outline-none" id="main">
+    <Workspace current="Files">
         <Stack gap={0}>
           <OfflineBanner online={online} placement="inline" className="mb-6">These are the files loaded before you went offline. Opening, moving or uploading needs a connection.</OfflineBanner>
           <PageHeader breadcrumb={[...path, { label: folder }]} title={folder} headingRef={title} primary={upload}
@@ -248,7 +245,7 @@ export function FileBrowser({ folder = 'Brand assets', path = [{ label: 'Files',
                 <List id="file-list" aria-label={`Files in ${folder}`} variant="card" loading={loading} selectionMode={loading ? 'none' : 'multiple'}
                   selected={chosen} onSelectedChange={setPicked}>
                   {loading ? <ListLoadingItems rows={5} showDescription leading="icon" label="Loading files" /> : files.map((f) => (
-                    <ListItem key={f.id} value={f.id} href={f.href} leading={ICON[f.kind ?? 'other']} title={f.name}
+                    <ListItem key={f.id} value={f.id} href={f.href} leading={<IconTile icon={ICON[f.kind ?? 'other']} tone={TONE[f.kind ?? 'other']} />} title={f.name}
                       description={<>{f.kind === 'folder' ? 'Folder' : f.bytes != null ? formatFileSize(f.bytes, locale) : null}{f.kind === 'folder' || f.bytes != null ? ', ' : null}<span className="whitespace-nowrap">changed <RelativeTime date={f.modified} /></span></>}
                       trailing={(
                         <Menu placement="bottom-end" trigger={<IconButton id={`more-${f.id}`} icon="more_vert" label={`More for ${f.name}`} size="sm" variant="ghost" hideTitle />}>
@@ -291,8 +288,7 @@ export function FileBrowser({ folder = 'Brand assets', path = [{ label: 'Files',
             </form>
           </Dialog>
         </Stack>
-      </Container>
       <Toaster />
-    </div>
+    </Workspace>
   );
 }

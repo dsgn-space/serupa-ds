@@ -1,11 +1,11 @@
 'use client';
 import * as React from 'react';
-import { SkipLink } from '../../components/SkipLink/SkipLink';
 import { Button } from '../../components/Button/Button';
 import { Alert } from '../../components/Alert/Alert';
 import { Avatar } from '../../components/Avatar/Avatar';
 import { Card } from '../../components/Card/Card';
 import { Field } from '../../components/Field/Field';
+import { Icon } from '../../components/Icon/Icon';
 import { Input } from '../../components/Input/Input';
 import { Textarea } from '../../components/Textarea/Textarea';
 import { FileUpload } from '../../components/FileUpload/FileUpload';
@@ -15,8 +15,9 @@ import { ErrorSummary, type ErrorSummaryItem } from '../../components/ErrorSumma
 import { PageHeader } from '../../blocks/PageHeader/PageHeader';
 import { EmptyLoadFailed } from '../../blocks/EmptyStates/EmptyStates';
 import { OfflineBanner } from '../../components/OfflineBanner/OfflineBanner';
-import { Container } from '../../components/Container/Container';
 import { Stack } from '../../components/Stack/Stack';
+import { ANA } from './profilePictures';
+import { Workspace } from '../../blocks/Workspace/Workspace';
 import { TimeZonePicker } from '../../components/TimeZonePicker/TimeZonePicker';
 import { ImageCropper, type CropArea } from '../../components/ImageCropper/ImageCropper';
 
@@ -67,7 +68,7 @@ export interface ProfileProps {
   online?: boolean | undefined;
 }
 
-const demo: ProfileInfo = { name: 'Ana Lima', bio: 'Product designer. I draw interfaces, maps and the odd cat.', location: 'Bandung, Indonesia', website: 'https://ana.example.com', photo: '', timeZone: 'Asia/Jakarta' };
+const demo: ProfileInfo = { name: 'Ana Lima', bio: 'Product designer. I draw interfaces, maps and the odd cat.', location: 'Bandung, Indonesia', website: 'https://ana.example.com', photo: ANA, timeZone: 'Asia/Jakarta' };
 
 /** What's wrong with the profile, by field, or {} when it can be saved. */
 export function profileProblems(p: Pick<ProfileInfo, 'name' | 'website' | 'bio'>, bioLimit = 160): Partial<Record<'name' | 'website' | 'bio', string>> {
@@ -83,7 +84,7 @@ export function profileProblems(p: Pick<ProfileInfo, 'name' | 'website' | 'bio'>
 export const profileChanged = (a: ProfileInfo, b: ProfileInfo): boolean =>
   a.name !== b.name || a.bio !== b.bio || a.location !== b.location || a.website !== b.website || a.photo !== b.photo || (a.timeZone ?? '') !== (b.timeZone ?? '');
 
-/** The profile page: a skip link, a header, then main with the h1, the form and a preview. */
+/** The profile page: the app’s frame, then main with the h1, the form and a preview. */
 /** The fields that can have a problem, in the order they show. */
 const PARTS = ['name', 'bio', 'website'] as const;
 
@@ -148,12 +149,7 @@ export function Profile({ profile: start = demo, bioLimit = 160, onSave, loading
   };
 
   return (
-    <div className="min-h-screen bg-bg text-fg">
-      <SkipLink />
-      <header className="flex flex-wrap items-center justify-between gap-3 border-b border-separator bg-bg-raised px-4 py-3">
-        <p className="m-0 text-base font-semibold">Acme</p>
-      </header>
-      <Container as="main" size="lg" className="py-8 outline-none" id="main" aria-busy={loading && !loadFailed ? true : undefined}>
+    <Workspace current="Settings" busy={loading && !loadFailed}>
         <Stack gap={0}>
           <OfflineBanner online={online} placement="inline" className="mb-6">Your changes stay here. Saving them needs a connection.</OfflineBanner>
           <PageHeader breadcrumb={[{ label: 'Settings', href: '#settings' }, { label: 'Profile' }]} title="Profile"
@@ -162,8 +158,8 @@ export function Profile({ profile: start = demo, bioLimit = 160, onSave, loading
           <div className="pt-6">
             {loadFailed ? <EmptyLoadFailed title="Couldn’t load your profile" onRetry={onRetry} headingLevel={2} />
               : loading ? <Card><Skeleton shape="text" lines={6} label="Loading profile" /></Card> : (
-                <div className="grid items-start gap-6 md:grid-cols-3">
-                  <form onSubmit={save} noValidate aria-labelledby="edit" className="flex flex-col gap-4 md:col-span-2">
+                <div className="grid items-start gap-8 lg:grid-cols-3">
+                  <form onSubmit={save} noValidate aria-labelledby="edit" className="flex flex-col gap-4 lg:col-span-2">
                     <h2 id="edit" className="m-0 text-lg font-semibold">Edit {saved.name ? `${saved.name}’s` : 'your'} profile</h2>
                     <ErrorSummary key={tries} errors={errors} headingLevel={3} />
                     <p className="m-0 text-fg-secondary">Fields marked * are required.</p>
@@ -204,18 +200,17 @@ export function Profile({ profile: start = demo, bioLimit = 160, onSave, loading
                   <Card>
                     <section aria-labelledby="preview" className="flex flex-col items-start gap-4">
                       <h2 id="preview" className="m-0 text-lg font-semibold">How others see it</h2>
-                      <Avatar size="lg" name={draft.name || saved.name} src={photo || undefined} alt="" />
+                      <Avatar size="xl" name={draft.name || saved.name} src={photo || undefined} alt="" />
                       <p className="m-0 text-base font-semibold">{draft.name.trim() || 'Your name'}</p>
                       {draft.bio ? <p className="m-0 wrap-break-word">{draft.bio}</p> : null}
-                      {draft.location.trim() ? <p className="m-0 text-sm text-fg-secondary">{draft.location.trim()}</p> : null}
-                      {draft.website.trim() && !profileProblems(draft, bioLimit).website ? <p className="m-0 text-sm wrap-break-word">{draft.website.trim().replace(/^https?:\/\//, '')}</p> : null}
+                      {draft.location.trim() ? <p className="m-0 flex items-center gap-2 text-sm text-fg-secondary"><Icon name="location_on" size="sm" />{draft.location.trim()}</p> : null}
+                      {draft.website.trim() && !profileProblems(draft, bioLimit).website ? <p className="m-0 flex items-center gap-2 text-sm wrap-break-word"><Icon name="link" size="sm" />{draft.website.trim().replace(/^https?:\/\//, '')}</p> : null}
                     </section>
                   </Card>
                 </div>
               )}
           </div>
         </Stack>
-      </Container>
-    </div>
+    </Workspace>
   );
 }

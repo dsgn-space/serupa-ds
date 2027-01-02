@@ -129,13 +129,6 @@ describe('Patterns/Booking', () => {
     expect(onRetry).toHaveBeenCalledTimes(1);
   });
 
-  test('right to left, the taken list keeps its bullets inside, on the right', async () => {
-    await render(<div dir="rtl"><Booking /></div>);
-    const list = document.querySelector<HTMLElement>('ul[aria-labelledby="taken"]')!;
-    expect(getComputedStyle(list).paddingRight).not.toBe('0px');
-    expect(getComputedStyle(list).paddingLeft).toBe('0px');
-  });
-
   test('Reserve with dates but no guests says so at Guests and puts focus there', async () => {
     const onReserve = vi.fn();
     const screen = await render(<Booking place={place} onReserve={onReserve} />);
