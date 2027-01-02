@@ -2,6 +2,7 @@ import * as React from 'react';
 import { describe, expect, test, vi } from 'vitest';
 import { render } from 'vitest-browser-react';
 import { page, userEvent } from 'vitest/browser';
+import { SerupaProvider } from '../../internal/provider';
 import { MemberCheckIn } from './MemberCheckIn';
 import { demoMembers, findMembers } from './gymMembers';
 
@@ -10,6 +11,8 @@ const button = (name: string | RegExp) => page.getByRole('button', { name });
 const field = () => page.getByRole('searchbox');
 const heading = (name: string) => page.getByRole('heading', { level: 2, name });
 const part = (fields: object) => expect.objectContaining(fields) as unknown;
+// In English whatever the browser's language, so a date or an amount is written one way.
+const show = (ui: React.ReactElement) => render(ui, { wrapper: ({ children }) => <SerupaProvider locale="en-US">{children}</SerupaProvider> });
 
 describe('Patterns/Member check-in', () => {
   test('people are found by name, card or phone, first names first', () => {
@@ -22,7 +25,7 @@ describe('Patterns/Member check-in', () => {
 
   test('Enter lets in the one that shows, the field is ready again, and it can be undone', async () => {
     const onChange = vi.fn<(change: unknown) => unknown>();
-    await render(<MemberCheckIn focusOnLoad onChange={onChange} />);
+    await show(<MemberCheckIn focusOnLoad onChange={onChange} />);
     await expect.element(field()).toHaveFocus();
     await userEvent.keyboard('kenj{Enter}');
     await expect.element(heading('Kenji Tanaka is in')).toBeInTheDocument();
@@ -35,7 +38,7 @@ describe('Patterns/Member check-in', () => {
   });
 
   test('another match is one press away', async () => {
-    await render(<MemberCheckIn defaultSearch="an" />);
+    await show(<MemberCheckIn defaultSearch="an" />);
     await button('Kenji Tanaka').click();
     await expect.element(heading('Kenji Tanaka')).toBeInTheDocument();
     await expect.element(field()).toHaveFocus();
@@ -45,7 +48,7 @@ describe('Patterns/Member check-in', () => {
 
   test('Enter never passes a stop, and paying puts it right', async () => {
     const onChange = vi.fn<(change: unknown) => unknown>();
-    await render(<MemberCheckIn onChange={onChange} />);
+    await show(<MemberCheckIn onChange={onChange} />);
     await field().fill('andi');
     await userEvent.keyboard('{Enter}');
     await expect.element(page.getByText('The card ran out on March 20.')).toBeInTheDocument();
@@ -59,7 +62,7 @@ describe('Patterns/Member check-in', () => {
   });
 
   test('someone already in says when, and nobody found says what to try', async () => {
-    await render(<MemberCheckIn />);
+    await show(<MemberCheckIn />);
     await field().fill('maya');
     await expect.element(page.getByText('Came in at 5:41 PM')).toBeInTheDocument();
     await button('Undo the check-in').click();
@@ -68,7 +71,7 @@ describe('Patterns/Member check-in', () => {
   });
 
   test('a check-in that can’t be saved is put back, and members that load later show up', async () => {
-    const screen = await render(<MemberCheckIn loading members={[]} onChange={() => Promise.reject(new Error('offline'))} />);
+    const screen = await show(<MemberCheckIn loading members={[]} onChange={() => Promise.reject(new Error('offline'))} />);
     await screen.rerender(<MemberCheckIn onChange={() => Promise.reject(new Error('offline'))} />);
     await field().fill('ana');
     await userEvent.keyboard('{Enter}');

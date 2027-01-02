@@ -2,6 +2,7 @@ import * as React from 'react';
 import { describe, expect, test, vi } from 'vitest';
 import { render } from 'vitest-browser-react';
 import { page } from 'vitest/browser';
+import { SerupaProvider } from '../../internal/provider';
 import { MembershipChange } from './MembershipChange';
 import { demoPlans, totalOf, yearOf } from './membership';
 
@@ -9,6 +10,8 @@ import { demoPlans, totalOf, yearOf } from './membership';
 const button = (name: string) => page.getByRole('button', { name });
 const title = (name: string) => page.getByRole('heading', { level: 1, name });
 const open = (name: string) => page.getByRole('radio', { name, exact: true }).click();
+// In English whatever the browser's language, so a date or an amount is written one way.
+const show = (ui: React.ReactElement) => render(ui, { wrapper: ({ children }) => <SerupaProvider locale="en-US">{children}</SerupaProvider> });
 
 describe('Patterns/Membership change', () => {
   test('the year: a pause skips its months, a plan changes the price, and a cancel takes nothing', () => {
@@ -22,7 +25,7 @@ describe('Patterns/Membership change', () => {
 
   test('a pause says until when, and can be taken back', async () => {
     const onChange = vi.fn<(change: unknown) => unknown>();
-    await render(<MembershipChange onChange={onChange} />);
+    await show(<MembershipChange onChange={onChange} />);
     await page.getByRole('radio', { name: '2 months' }).click();
     await expect.element(page.getByText(/^Rp\s900,000 less than now/)).toBeInTheDocument();
     await button('Pause until June 5').click();
@@ -34,7 +37,7 @@ describe('Patterns/Membership change', () => {
 
   test('a larger plan says it costs more', async () => {
     const onChange = vi.fn<(change: unknown) => unknown>();
-    await render(<MembershipChange onChange={onChange} />);
+    await show(<MembershipChange onChange={onChange} />);
     await open('Change plan');
     await page.getByRole('radio', { name: 'Classes' }).click();
     await expect.element(page.getByText(/^Rp\s2,400,000 more than now/)).toBeInTheDocument();
@@ -45,7 +48,7 @@ describe('Patterns/Membership change', () => {
 
   test('cancelling is one button, and a failure changes nothing', async () => {
     const onChange = vi.fn<(change: unknown) => unknown>().mockRejectedValueOnce(new Error('offline'));
-    await render(<MembershipChange defaultTab="cancel" onChange={onChange} />);
+    await show(<MembershipChange defaultTab="cancel" onChange={onChange} />);
     await button('Cancel my membership').click();
     await expect.element(page.getByText('Nothing has changed')).toBeInTheDocument();
     await button('Cancel my membership').click();

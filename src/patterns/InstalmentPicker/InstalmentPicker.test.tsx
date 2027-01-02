@@ -2,11 +2,14 @@ import * as React from 'react';
 import { describe, expect, test, vi } from 'vitest';
 import { render } from 'vitest-browser-react';
 import { page } from 'vitest/browser';
+import { SerupaProvider } from '../../internal/provider';
 import { InstalmentPicker, type InstalmentPlan } from './InstalmentPicker';
 import { addMonths, monthsAhead, payDays, quote } from './instalments';
 
 // Instalment picker: every choice with its whole cost, the months ahead, and an order that says what was agreed.
 const agree = (amount: RegExp) => page.getByRole('button', { name: amount });
+// In English whatever the browser's language, so a date or an amount is written one way.
+const show = (ui: React.ReactElement) => render(ui, { wrapper: ({ children }) => <SerupaProvider locale="en-US">{children}</SerupaProvider> });
 
 describe('Patterns/Instalment picker', () => {
   test('the sums: one payment is free, days stay at the month’s end, and the months go on to the last thing owed', () => {
@@ -19,7 +22,7 @@ describe('Patterns/Instalment picker', () => {
 
   test('a choice changes what next month comes to, and agreeing says what was agreed', async () => {
     const onAgree = vi.fn<(plan: InstalmentPlan) => unknown>();
-    await render(<InstalmentPicker onAgree={onAgree} />);
+    await show(<InstalmentPicker onAgree={onAgree} />);
     await expect.element(page.getByText(/^is what April comes to\. It’s Rp\s1,595,000 without this/)).toBeInTheDocument();
     await page.getByRole('radio', { name: /3 payments of Rp\s1,484,000/ }).click();
     await expect.element(page.getByText(/^Rp\s3,079,000$/)).toBeInTheDocument();
@@ -31,7 +34,7 @@ describe('Patterns/Instalment picker', () => {
 
   test('an order that can’t go through says nothing is owed, and can be tried again', async () => {
     const onAgree = vi.fn<(plan: InstalmentPlan) => unknown>().mockRejectedValueOnce(new Error('offline'));
-    await render(<InstalmentPicker owed={{}} onAgree={onAgree} />);
+    await show(<InstalmentPicker owed={{}} onAgree={onAgree} />);
     await agree(/^Agree to pay/).click();
     await expect.element(page.getByText('The order didn’t go through')).toBeInTheDocument();
     await agree(/^Agree to pay/).click();

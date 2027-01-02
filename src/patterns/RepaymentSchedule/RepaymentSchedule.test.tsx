@@ -2,6 +2,7 @@ import * as React from 'react';
 import { describe, expect, test, vi } from 'vitest';
 import { render } from 'vitest-browser-react';
 import { page } from 'vitest/browser';
+import { SerupaProvider } from '../../internal/provider';
 import { RepaymentSchedule } from './RepaymentSchedule';
 import { demoPlans, linesOf, payOff } from './payPlans';
 
@@ -9,6 +10,8 @@ import { demoPlans, linesOf, payOff } from './payPlans';
 const button = (name: string | RegExp) => page.getByRole('button', { name });
 const title = (name: RegExp) => page.getByRole('heading', { level: 1, name });
 const part = (fields: object) => expect.objectContaining(fields) as unknown;
+// In English whatever the browser's language, so a date or an amount is written one way.
+const show = (ui: React.ReactElement) => render(ui, { wrapper: ({ children }) => <SerupaProvider locale="en-US">{children}</SerupaProvider> });
 
 describe('Patterns/Repayment schedule', () => {
   test('the sums: payments in order of their day, and paying early saves the months that haven’t come', () => {
@@ -20,7 +23,7 @@ describe('Patterns/Repayment schedule', () => {
   });
 
   test('a month says what it’s made of', async () => {
-    await render(<RepaymentSchedule />);
+    await show(<RepaymentSchedule />);
     await expect.element(button(/^Mar, Rp\s645,000/)).toHaveAttribute('aria-pressed', 'true');
     await button(/^Apr, Rp\s1,595,000/).click();
     const made = page.getByRole('region', { name: 'You’re done on August 5' });
@@ -30,7 +33,7 @@ describe('Patterns/Repayment schedule', () => {
 
   test('the next payment is confirmed, taken, and followed by the one after it', async () => {
     const onPay = vi.fn<(payment: unknown) => unknown>();
-    await render(<RepaymentSchedule onPay={onPay} />);
+    await show(<RepaymentSchedule onPay={onPay} />);
     await button('Pay it now').click();
     const dialog = page.getByRole('dialog', { name: 'Pay for the phone' });
     await expect.element(dialog.getByText('BCA, ending in 4021')).toBeInTheDocument();
@@ -41,7 +44,7 @@ describe('Patterns/Repayment schedule', () => {
   });
 
   test('a plan paid off goes, and with nothing left the page says so', async () => {
-    await render(<RepaymentSchedule plans={demoPlans.slice(0, 1)} />);
+    await show(<RepaymentSchedule plans={demoPlans.slice(0, 1)} />);
     await button(/^Pay it off: phone/).click();
     const dialog = page.getByRole('dialog', { name: 'Pay off the phone' });
     await expect.element(dialog.getByText('Saved by paying early')).toBeInTheDocument();
@@ -51,7 +54,7 @@ describe('Patterns/Repayment schedule', () => {
   });
 
   test('a payment that fails says nothing was paid, and Cancel leaves it', async () => {
-    await render(<RepaymentSchedule onPay={() => Promise.reject(new Error('offline'))} />);
+    await show(<RepaymentSchedule onPay={() => Promise.reject(new Error('offline'))} />);
     await button('Pay it now').click();
     const dialog = page.getByRole('dialog');
     await dialog.getByRole('button', { name: /^Pay Rp/ }).click();
@@ -62,7 +65,7 @@ describe('Patterns/Repayment schedule', () => {
   });
 
   test('plans that load later replace what was there', async () => {
-    const screen = await render(<RepaymentSchedule loading plans={[]} />);
+    const screen = await show(<RepaymentSchedule loading plans={[]} />);
     await expect.element(title(/Your payments/)).toBeInTheDocument();
     await screen.rerender(<RepaymentSchedule />);
     await expect.element(title(/Rp\s645,000 on Sunday, March 29/)).toBeInTheDocument();

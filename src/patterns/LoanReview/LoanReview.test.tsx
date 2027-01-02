@@ -2,12 +2,15 @@ import * as React from 'react';
 import { describe, expect, test, vi } from 'vitest';
 import { render } from 'vitest-browser-react';
 import { page, userEvent } from 'vitest/browser';
+import { SerupaProvider } from '../../internal/provider';
 import { LoanReview, type LoanAnswer } from './LoanReview';
 import { affordable, affordableOne, lateElsewhere, nextStep, paperMissing, shareOf, tooMuch } from './loanSums';
 
 // Loan application review: the amount that fits, an answer that can be taken back, and a no that shows its letter.
 const button = (name: string | RegExp) => page.getByRole('button', { name, exact: typeof name === 'string' });
 const heading = (name: string | RegExp) => page.getByRole('heading', { name });
+// In English whatever the browser's language, so a date or an amount is written one way.
+const show = (ui: React.ReactElement) => render(ui, { wrapper: ({ children }) => <SerupaProvider locale="en-US">{children}</SerupaProvider> });
 
 describe('Patterns/Loan application review', () => {
   test('the sums: the most that fits stays under the limit, and nothing fits without an income', () => {
@@ -20,7 +23,7 @@ describe('Patterns/Loan application review', () => {
 
   test('the amount that fits is ready to offer, more than that says why not, and the answer can be taken back', async () => {
     const onAnswer = vi.fn<(answer: LoanAnswer | null) => unknown>();
-    await render(<LoanReview onAnswer={onAnswer} />);
+    await show(<LoanReview onAnswer={onAnswer} />);
     const slider = page.getByRole('slider', { name: 'How much to lend' });
     (slider.element() as HTMLElement).focus();
     await userEvent.keyboard('{ArrowRight}');
@@ -35,7 +38,7 @@ describe('Patterns/Loan application review', () => {
 
   test('a no shows the letter, needs a reason, and sends the reasons the customer reads', async () => {
     const onAnswer = vi.fn<(answer: LoanAnswer | null) => unknown>();
-    await render(<LoanReview application={lateElsewhere} onAnswer={onAnswer} />);
+    await show(<LoanReview application={lateElsewhere} onAnswer={onAnswer} />);
     await expect.element(page.getByRole('slider')).not.toBeInTheDocument();
     await button('Say no').click();
     const dialog = page.getByRole('dialog', { name: 'Say no to Joko Susilo' });
@@ -52,7 +55,7 @@ describe('Patterns/Loan application review', () => {
 
   test('a no can be given up, and a missing paper is asked for', async () => {
     const onAnswer = vi.fn<(answer: LoanAnswer | null) => unknown>();
-    const screen = await render(<LoanReview onAnswer={onAnswer} />);
+    const screen = await show(<LoanReview onAnswer={onAnswer} />);
     await button('Say no').click();
     await page.getByRole('dialog').getByRole('button', { name: 'Cancel' }).click();
     await expect.element(page.getByRole('dialog')).not.toBeInTheDocument();
@@ -63,7 +66,7 @@ describe('Patterns/Loan application review', () => {
   });
 
   test('an answer that can’t be saved is taken back and says so', async () => {
-    await render(<LoanReview application={affordableOne} onAnswer={() => Promise.reject(new Error('offline'))} />);
+    await show(<LoanReview application={affordableOne} onAnswer={() => Promise.reject(new Error('offline'))} />);
     await button(/^Lend Rp\s12,000,000/).click();
     await expect.element(page.getByText('Your answer wasn’t saved').first()).toBeInTheDocument();
     await expect.element(button(/^Lend Rp\s12,000,000/)).toBeInTheDocument();
