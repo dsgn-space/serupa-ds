@@ -14,7 +14,7 @@ The documentation is Storybook: run `npm run storybook` in this repo and open ht
 ### 1. Install a released version from GitHub
 
 ```sh
-npm install github:dsgn-space/serupa-ds#v21.4.0
+npm install github:dsgn-space/serupa-ds#v21.5.0
 ```
 
 Each release is a tag on [GitHub](https://github.com/dsgn-space/serupa-ds). From 14.3.0, the Releases page also carries the release file, its SHA-256 and a build attestation, GitHub's signed record that this repository's Release workflow built the file from the tagged commit.
@@ -32,14 +32,14 @@ npm install @diki-stwn/serupa-ds
 
 Installed either way, the package is `@diki-stwn/serupa-ds` in your imports (`import { Button } from '@diki-stwn/serupa-ds'`). Before 15.0.0 it was `serupa-ds`: `npx serupa-migrate src --from 14 --write` rewrites the imports.
 
-Always pin a tag (`#v21.4.0`), never `#main`, so an update only reaches your project when you choose it. Each release tag is prebuilt: it carries `dist/` and nothing runs on install, so npm only copies files. Released versions and what changed in each are in [CHANGELOG.md](CHANGELOG.md) and on the repository's Releases page.
+Always pin a tag (`#v21.5.0`), never `#main`, so an update only reaches your project when you choose it. Each release tag is prebuilt: it carries `dist/` and nothing runs on install, so npm only copies files. Released versions and what changed in each are in [CHANGELOG.md](CHANGELOG.md) and on the repository's Releases page.
 
 To update later, change the tag in `package.json` (or run the install again with the new tag) and read the changelog entries in between. Major versions come with migration notes, collected under Upgrading on the docs' Changelog page, and `npx serupa-migrate src --from <your major>` makes the renames a script can make.
 
 **Starting a new app?** `serupa-create` makes one with React, Vite and TypeScript, this release already installed, the stylesheets loaded in order, `theme.js` first in the page, a skip link and main landmark, a theme switch, and the CSS trimmed in `npm run build`:
 
 ```sh
-npx --package=github:dsgn-space/serupa-ds#v21.4.0 serupa-create my-app
+npx --package=github:dsgn-space/serupa-ds#v21.5.0 serupa-create my-app
 cd my-app
 npm install
 npm run dev
@@ -344,7 +344,7 @@ Storybook's sidebar lists them by group: Actions, Forms, Feedback, Overlays, Nav
 | Component | What it's for |
 | --- | --- |
 | [Alert](src/components/Alert/README.md) | A message about the page or a task: something saved, something to know, something that went wrong. |
-| [Badge](src/components/Badge/README.md) | A short label for status, counts and categories, optionally clickable. |
+| [Badge](src/components/Badge/README.md) | A short label for a status, a count or a category. |
 | [EmptyState](src/components/EmptyState/README.md) | What a page or a panel shows when there's nothing in it yet, or nothing matches: an icon, a few words saying what's empty, what it means, and the action that fills it. |
 | [ErrorBoundary](src/components/ErrorBoundary/README.md) | Catches an error thrown while rendering anything inside it and shows a message with "Try again" in its place, so one broken widget doesn't blank the whole page. |
 | [Illustration](src/components/Illustration/README.md) (beta) | A small pixel drawing for an empty state, an error page or a finished flow. |
@@ -362,7 +362,7 @@ Storybook's sidebar lists them by group: Actions, Forms, Feedback, Overlays, Nav
 | --- | --- |
 | [Calendar](src/components/Calendar/README.md) | A month of days to pick one from, with full keyboard navigation. |
 | [CascadeSelect](src/components/CascadeSelect/README.md) (beta) | One choice made through a hierarchy, such as Provinsi › Kabupaten/Kota › Kecamatan or Category › Subcategory › Item. |
-| [Checkbox](src/components/Checkbox/README.md) | A native checkbox with its label, for turning one option on or off, or picking any number from a list. |
+| [Checkbox](src/components/Checkbox/README.md) | A native checkbox with its label, for turning one option on or off, or picking any number from a list: as plain rows, as cards with a sentence or a price, or as small tiles. |
 | [ColorPicker](src/components/ColorPicker/README.md) | Picks a color from a set of swatches, or any color by its hex code or with the browser's own picker. |
 | [Combobox](src/components/Combobox/README.md) | A text field with a list of options that narrows as you type: pick a country, an assignee, a project. |
 | [DateField](src/components/DateField/README.md) (beta) | A date people know or copy from a document, such as a date of birth or a passport's expiry, typed as day, month and year in three boxes, in the locale's order. |
@@ -376,23 +376,23 @@ Storybook's sidebar lists them by group: Actions, Forms, Feedback, Overlays, Nav
 | [Form](src/components/Form/README.md) (beta) | A `<form>` checked against one schema. |
 | [ImageCropper](src/components/ImageCropper/README.md) (beta) | A picture in a frame of a fixed shape, which people move and zoom to choose the part to keep: a profile photo, a team logo, a cover. |
 | [InlineEdit](src/components/InlineEdit/README.md) | Text people can change where it is: a project name, a card title, a slug. |
-| [Input](src/components/Input/README.md) | A single-line text field: a native `<input>` in a box that can hold icons. |
+| [Input](src/components/Input/README.md) | A single-line text field in three sizes (24, 32 and 44px, like Button), with room for icons, a prefix or suffix, a mask, a count and buttons inside it. |
 | [MentionInput](src/components/MentionInput/README.md) (beta) | A multi-line text field where typing "@" opens a list of people to mention, at the caret. |
 | [NumberInput](src/components/NumberInput/README.md) | A field for a number, with − and + buttons at the end. |
 | [PasswordInput](src/components/PasswordInput/README.md) | A password field with a button at the end that shows and hides what was typed, so people can check it before they submit. |
 | [PeriodPicker](src/components/PeriodPicker/README.md) (beta) | A month, a quarter or a year, picked from a grid: for a report's month, a billing period or a dashboard's quarter. |
 | [PhoneInput](src/components/PhoneInput/README.md) | A phone number field with a country menu at the start. |
 | [PinInput](src/components/PinInput/README.md) | A one-time code or PIN, shown as one box per character, such as the 6-digit code texted at sign-in. |
-| [Radio](src/components/Radio/README.md) | Native radios for one choice from a short list. |
+| [Radio](src/components/Radio/README.md) | Native radios for one choice from a short list: as plain rows, as cards with a sentence or a price, or as small tiles. |
 | [RangeCalendar](src/components/RangeCalendar/README.md) (beta) | A calendar on the page that picks a range of days: the check-in and check-out of a booking, a report's period, the first and last day of a leave request. |
 | [Rating](src/components/Rating/README.md) | Stars to pick a score (how was your stay, how useful was this article) or to show one (a product's average). |
 | [SearchInput](src/components/SearchInput/README.md) | A search field: a search icon at the start, and a × at the end once something is typed. |
 | [SegmentedControl](src/components/SegmentedControl/README.md) | Picks one of a few options shown side by side, such as a view (List, Board) or a period (Day, Week, Month). |
-| [Select](src/components/Select/README.md) | A native `<select>` styled like Input: the same three heights (24, 32 and 44px), colors, focus ring and states, with a chevron and an optional start icon. |
+| [Select](src/components/Select/README.md) | A native `<select>` in Input's three sizes, with a chevron and an optional start icon. |
 | [SignaturePad](src/components/SignaturePad/README.md) (beta) | A place to sign: people draw their signature with a mouse, pen or finger, or type their full name instead. |
 | [Slider](src/components/Slider/README.md) | Picks a number, or a range with two thumbs, by dragging along a track or with the keyboard. |
 | [Switch](src/components/Switch/README.md) | An on/off setting that takes effect at once. |
-| [Textarea](src/components/Textarea/README.md) | A multi-line text field, Input's sibling: a native `<textarea>` in a box. |
+| [Textarea](src/components/Textarea/README.md) | A multi-line text field, Input's sibling. |
 | [TimePicker](src/components/TimePicker/README.md) | A time-of-day field: people type a time, or pick one from a list. |
 | [TimeZonePicker](src/components/TimeZonePicker/README.md) (beta) | A searchable list of time zones, by city, with each one's offset now and its name in the reader's language. |
 | [TransferList](src/components/TransferList/README.md) | Two lists, Available and Chosen, with Add and Remove between them, for picking a set out of many: the columns a table shows, the permissions a role has, the people on a team. |
