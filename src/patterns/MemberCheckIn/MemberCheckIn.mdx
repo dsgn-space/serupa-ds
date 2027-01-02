@@ -1,0 +1,37 @@
+import { Meta, Canvas, Stories as Examples } from '@storybook/addon-docs/blocks';
+import * as Stories from './MemberCheckIn.stories';
+
+<Meta of={Stories} />
+
+# Member check-in
+
+The desk at the door. Scan a card or type a few letters, press Enter, and the field is ready for the next person.
+
+<Canvas of={Stories.Default} />
+
+## When to use it
+
+- Staff let people in one after another: a gym, an event, a shared office.
+
+## When not to use it
+
+- Not for guests with a room: that's the [Front desk pattern](?path=/docs/patterns-front-desk--docs).
+- Not for people who sign up themselves: that's the [Event registration pattern](?path=/docs/patterns-event-registration--docs).
+
+<Examples title="Examples" includePrimary={false} />
+
+## What each part is for
+
+- **One field does it all.** Set `focusOnLoad` and it has focus from the start. It takes a name, a phone number or a card. A card scanner types and presses Enter, so it works without any setup (2.1.1).
+- **The best match is large**, because the desk looks at the person, not the screen. The others are one press away.
+- **Enter lets them in**, and focus comes back to the field (2.4.3). It never lets in someone with a stop (3.3.4).
+- **A stop says why and what to do**: what they owe, or when they can come. The person at the desk can still let them in this once (3.3.3).
+- **Who came in stays on the page** with Undo until the next search, and a screen reader hears it (4.1.3).
+- **A note** is for what makes people feel known: a first visit, a class in ten minutes.
+
+## What stays your app's job
+
+- **Saving.** `onChange` gets the member and what happened. Reject its promise when it can't be saved.
+- **Taking a payment.** They paid only says that it happened. Connect your card reader.
+- **The stops.** Your system works out who has one. Pass the words the desk should see.
+- **Many members.** With more than a few thousand, search on your server and pass what it finds.

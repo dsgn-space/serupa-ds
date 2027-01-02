@@ -1,0 +1,38 @@
+import { Meta, Canvas, Stories as Examples } from '@storybook/addon-docs/blocks';
+import * as Stories from './LoanReview.stories';
+
+<Meta of={Stories} />
+
+# Loan application review
+
+One person's application, what was checked, and whether they can afford it. The answer sits beside it, with the amount that fits already set.
+
+<Canvas of={Stories.Default} />
+
+## When to use it
+
+- A person decides on a loan, a credit limit or a payment plan.
+
+## When not to use it
+
+- Not for the customer's side: that's the [Instalment picker pattern](?path=/docs/patterns-instalment-picker--docs).
+- Not for a list of requests to say yes or no to: that's the [Approvals pattern](?path=/docs/patterns-approvals--docs).
+
+<Examples title="Examples" includePrimary={false} />
+
+## What each part is for
+
+- **The sentence under the name** is the whole request: how much, for how long, and what for.
+- **Each check says what was found**, and its mark has a name: Fine, Missing or Problem (1.4.1).
+- **The month with this loan** splits their income into what they pay back already, this loan, and what's left to live on. The limit is a line on the bar.
+- **The amount starts at the most that fits.** Drag it, or use the arrow keys, and the month follows (2.5.7). Past the limit the button says why it can't be used.
+- **Say no shows the letter first**, with the real reasons in words the customer can act on. One has to be chosen (3.3.1).
+- **An answer waits before it goes out**, and Take it back undoes it. Focus goes to the answer (3.3.4, 2.4.3).
+- **When a paper is missing**, there's one button: ask for a new one.
+
+## What stays your app's job
+
+- **Sending.** `onAnswer` gets the answer, or null when it's taken back. Send it at `sendsAt`, and reject the promise when saving fails.
+- **Your rules.** What a loan costs and the share of income you lend against are two numbers in `loanSums.ts`.
+- **The checks.** Pass what your systems found. `letter` is what the customer reads when a check is the reason for a no.
+- **The law.** Many countries say what a refusal has to tell people. Check yours.

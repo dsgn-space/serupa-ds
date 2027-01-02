@@ -1,0 +1,34 @@
+import { Meta, Canvas, Stories as Examples } from '@storybook/addon-docs/blocks';
+import * as Stories from './MembershipChange.stories';
+
+<Meta of={Stories} />
+
+# Membership change
+
+Pause it, change the plan or cancel, in one place. Each one says what it does and what the year then comes to.
+
+<Canvas of={Stories.Default} />
+
+## When to use it
+
+- A subscription that people may need to stop for a while.
+
+## When not to use it
+
+- Not for cards and invoices: that's the [Billing pattern](?path=/docs/patterns-billing--docs).
+- Not for choosing a first plan: that's the [Price estimate pattern](?path=/docs/patterns-price-estimate--docs).
+
+<Examples title="Examples" includePrimary={false} />
+
+## What each part is for
+
+- **Three choices of the same size.** Cancel isn't hidden, and takes as few steps as a pause. A pause comes first because it's often what people need.
+- **What the year comes to** is said again when it changes, with the difference (4.1.3).
+- **One sentence says what happens and when**, right before the button, and the button repeats it (3.3.2, 3.3.4).
+- **Take it back** stays on the page after it's done, and focus goes to the heading that says what changed (2.4.3).
+
+## What stays your app's job
+
+- **Saving.** `onChange` gets the change, or null when it's taken back. Reject its promise when it can't be saved.
+- **Keeping it this short.** Don't add a call, a form or an offer before the button. In many countries, canceling can't take more steps than joining did.
+- **Your plans and rules.** Pass `plans`, `current`, `nextPayment` and `longestPause`.
