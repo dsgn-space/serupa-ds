@@ -139,4 +139,8 @@ describe('Pricing: Gemini, 26 December', () => {
   test('AUD-003: the default plans fit 320px at 200% zoom', async () => {
     expect((await narrow(<SerupaProvider locale="en-US"><Pricing plans={plans} currency="USD" onChoose={() => {}} /></SerupaProvider>, true)).width).toBe(320);
   });
+  test('the yearly saving is written in the locale\'s digits, as the prices are', async () => {
+    await render(<SerupaProvider locale="ar-EG"><Pricing plans={plans} currency="USD" onChoose={() => {}} /></SerupaProvider>);
+    await expect.element(page.getByRole('radio', { name: /save/ })).toHaveAccessibleName(/^Yearly, save (up to )?[٠-٩]+%$/);
+  });
 });

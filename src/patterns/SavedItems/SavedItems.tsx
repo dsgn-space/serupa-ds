@@ -93,10 +93,15 @@ export function sortSaved(items: readonly SavedItem[], sort: SavedSort): SavedIt
 }
 
 /** What changed since it was saved, in words, or null. */
-export function savedChange(item: SavedItem): { label: string; tone: 'success' | 'warning' | 'neutral' } | null {
+export function savedChange(item: SavedItem): ReturnType<typeof changeOf> {
+  return changeOf(item, 'en-US');
+}
+
+// The same, with numbers in the locale's digits.
+function changeOf(item: SavedItem, locale: string | undefined): { label: string; tone: 'success' | 'warning' | 'neutral' } | null {
   if (item.left === 0) return { label: 'Sold out', tone: 'neutral' };
   if (item.price < item.savedPrice) return { label: 'Price dropped', tone: 'success' };
-  if (item.left !== undefined && item.left <= 5) return { label: `Only ${item.left} left`, tone: 'warning' };
+  if (item.left !== undefined && item.left <= 5) return { label: `Only ${formatNumber(item.left, locale)} left`, tone: 'warning' };
   return null;
 }
 
@@ -169,7 +174,7 @@ export function SavedItems({ items = demo, currency = 'USD', onMoveToCart, onRem
             {shown.length ? (
               <ul role="list" className="m-0 grid list-none grid-cols-1 gap-6 p-0 sm:grid-cols-2 lg:grid-cols-4">
                 {shown.map((item) => {
-                  const change = savedChange(item);
+                  const change = changeOf(item, locale);
                   const out = item.left === 0;
                   return (
                     <Card as="li" key={item.id} padding="none" aria-labelledby={`saved-${item.id}`} className="flex min-w-0 flex-col overflow-hidden wrap-anywhere">

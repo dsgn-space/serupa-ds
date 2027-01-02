@@ -141,4 +141,8 @@ describe('SavedItems: Gemini, 25 December (the kind of AddressBook AUD-002)', ()
     await new Promise((r) => setTimeout(r, 30));
     expect([both, buttons[1]!.getAttribute('aria-busy')]).toEqual([['true', 'true'], 'true']);
   });
+  test('"Only … left" is written in the locale\'s digits', async () => {
+    const screen = await render(<SerupaProvider locale="ar-EG"><SavedItems items={[{ ...items[1]!, left: 3 }]} onRemove={() => {}} /></SerupaProvider>);
+    await expect.element(screen.getByText('Only ٣ left')).toBeInTheDocument();
+  });
 });

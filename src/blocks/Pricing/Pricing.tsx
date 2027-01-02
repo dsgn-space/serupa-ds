@@ -47,8 +47,9 @@ export interface PricingLabels {
   period: string;
   monthly: string;
   /** The yearly option. savingPercent is the biggest saving yearly billing gives across the plans, rounded down (0
-      for none); upTo is true when the plans save different amounts, so the words must say "up to" (GR138). */
-  yearly: (savingPercent: number, upTo: boolean) => string;
+      for none); upTo is true when the plans save different amounts, so the words must say "up to" (GR138); formatted is
+      savingPercent in the locale's digits, to show. */
+  yearly: (savingPercent: number, upTo: boolean, formatted: string) => string;
   perMonth: string;
   /** Under a yearly price per month: what is paid once a year. */
   billedYearly: (total: string) => string;
@@ -67,7 +68,7 @@ export interface PricingLabels {
 const english: PricingLabels = {
   period: 'Billing period',
   monthly: 'Monthly',
-  yearly: (saving, upTo) => (saving > 0 ? `Yearly, save ${upTo ? 'up to ' : ''}${saving}%` : 'Yearly'),
+  yearly: (saving, upTo, formatted) => (saving > 0 ? `Yearly, save ${upTo ? 'up to ' : ''}${formatted}%` : 'Yearly'),
   perMonth: 'per month',
   billedYearly: (total) => `${total} billed yearly`,
   current: 'Your current plan',
@@ -116,7 +117,7 @@ export function Pricing({ plans, currency, period, defaultPeriod = 'monthly', on
   return (
     <div className="flex flex-col gap-6">
       <SegmentedControl<PricingPeriod> aria-label={l.period} value={shown} onValueChange={change} className="self-center"
-        options={[{ value: 'monthly', label: l.monthly }, { value: 'yearly', label: l.yearly(best, saved.some((x) => x !== best)) }]} />
+        options={[{ value: 'monthly', label: l.monthly }, { value: 'yearly', label: l.yearly(best, saved.some((x) => x !== best), formatNumber(best, locale)) }]} />
       <ul role="list" className="m-0 grid list-none grid-cols-1 gap-6 p-0 md:grid-cols-3">
         {plans.map((plan) => {
           const perMonth = shown === 'yearly' ? plan.yearly / 12 : plan.monthly;

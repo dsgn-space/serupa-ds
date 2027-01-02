@@ -11,6 +11,8 @@ import { MentionInput, mentionsIn, type MentionOption } from '../../components/M
 import { toast } from '../../components/Toast/Toast';
 import { EmptyLoadFailed } from '../EmptyStates/EmptyStates';
 import { announce } from '../../internal/announce';
+import { formatNumber } from '../../components/FormattedNumber/formatNumber';
+import { useLocale } from '../../internal/provider';
 
 // Kept in this file, not imported from the package's own code, so an app that copies the block needs nothing else.
 // A key pressed while an input method is still composing a word (Japanese, Chinese, Korean) belongs to the word.
@@ -52,8 +54,8 @@ export interface CommentThreadLabels {
   /** In place of the list and the reply box when the comments failed to load. */
   loadFailed: string;
   reply: string;
-  /** Under the reply box: the limit in words. */
-  replyHint: (max: number) => string;
+  /** Under the reply box: the limit in words. formatted is max in the locale's digits, to show. */
+  replyHint: (max: number, formatted: string) => string;
   /** Under the reply box, after the limit, when people can be mentioned. */
   mentionHint: string;
   post: string;
@@ -81,7 +83,7 @@ const english: CommentThreadLabels = {
   loading: 'Loading comments',
   loadFailed: 'Couldn’t load the comments',
   reply: 'Reply',
-  replyHint: (max) => `Up to ${max} characters.`,
+  replyHint: (_max, formatted) => `Up to ${formatted} characters.`,
   mentionHint: 'Type @ to mention someone.',
   post: 'Post reply',
   posted: 'Reply posted',
@@ -161,6 +163,7 @@ const settle = (out: void | PromiseLike<unknown>, done: () => void, failed: () =
 /** Comments with who and when, a reply box with a character count, and edit and delete with undo for your own. */
 export function CommentThread({ comments, onReply, onEdit, onDelete, people, maxLength = 1000, headingLevel = 2, loading = false, loadingCount = 2, loadFailed = false, onRetry, labels }: CommentThreadProps) {
   const l = { ...english, ...labels };
+  const locale = useLocale();
   const id = React.useId();
   const [hidden, setHidden] = React.useState<ReadonlySet<string>>(new Set());
   const [editing, setEditing] = React.useState<string | null>(null);
@@ -292,7 +295,7 @@ export function CommentThread({ comments, onReply, onEdit, onDelete, people, max
         </ol>
       )}
       {!loadFailed && <form onSubmit={post} noValidate className="flex flex-col gap-2">
-        <Field label={l.reply} id={`${id}-reply`} hint={people ? l.replyHint(maxLength) + ' ' + l.mentionHint : l.replyHint(maxLength)} error={error ? l.empty : undefined}>
+        <Field label={l.reply} id={`${id}-reply`} hint={people ? l.replyHint(maxLength, formatNumber(maxLength, locale)) + ' ' + l.mentionHint : l.replyHint(maxLength, formatNumber(maxLength, locale))} error={error ? l.empty : undefined}>
           <Box people={people} value={reply} onValue={(v) => { setReply(v); if (error && v.trim()) setError(false); }} maxLength={maxLength} rows={3} />
         </Field>
         <Button type="submit" className="self-start" loading={busy}>{l.post}</Button>

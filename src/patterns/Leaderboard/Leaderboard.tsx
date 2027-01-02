@@ -113,7 +113,7 @@ export function Leaderboard({ players = demo, me = 'ana', top = 5, loading = fal
   const apart = mine && mine.index >= top ? mine : null;
   const between = apart ? apart.index - top : 0;
   const long = PERIODS.find((p) => p.value === period)!.long;
-  const placeWords = (r: (typeof ranked)[number]) => `${r.joint ? 'Joint ' : ''}${ordinal(r.place)}`;
+  const placeWords = (r: (typeof ranked)[number]) => `${r.joint ? 'Joint ' : ''}${num(r.place)}${ordinal(r.place).slice(String(r.place).length)}`;
   const movedWords = (m: number | undefined) => (!m ? 'No change' : m > 0 ? `Up ${num(m)}` : `Down ${num(-m)}`);
 
   const row = (r: (typeof ranked)[number]) => (
