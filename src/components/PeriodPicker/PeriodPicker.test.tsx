@@ -2,7 +2,7 @@ import * as React from 'react';
 import { afterEach, beforeEach, describe, expect, test, vi, type MockInstance } from 'vitest';
 import { render } from 'vitest-browser-react';
 import { page, userEvent } from 'vitest/browser';
-import { color, css, lowContrast, settle } from '../../../tools/test/vitest/helpers';
+import { color, css, lowContrast, press, settle, settled } from '../../../tools/test/vitest/helpers';
 import { Field } from '../Field/Field';
 import { SerupaProvider } from '../../internal/provider';
 import { idLabels } from '../../internal/labels';
@@ -261,6 +261,15 @@ describe('PeriodPicker', () => {
     expect(button().textContent).toBe('April 2025');
     await userEvent.click(page.getByRole('button', { name: 'Reset' }));
     await until(() => button().textContent === 'January 2025');
+  });
+
+  test('held down, a period fills one step past its hover', async () => {
+    await render(<EnUS><PeriodPicker aria-label="Report month" defaultValue="2025-03" /></EnUS>);
+    await userEvent.click(button());
+    const may = page.getByRole('button', { name: /^May/ }).element() as HTMLElement;
+    await userEvent.hover(may); await settled(may);
+    expect(css(may).backgroundColor).toBe(color('var(--fill-secondary)'));
+    expect(await press(may, () => css(may).backgroundColor)).toBe(color('var(--fill)'));
   });
 
   test('hover: the edge darkens from border to border-strong (period-picker-border-hover), with no fill laid over it; invalid keeps its danger edge', async () => {

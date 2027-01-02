@@ -15,6 +15,9 @@ import { Field } from '../src/components/Field/Field';
 import { Select } from '../src/components/Select/Select';
 import { Table, TableBody, TableCell, TableHead, TableHeaderCell, TableRow } from '../src/components/Table/Table';
 import { customIcons, isIconData } from '../src/icons';
+import { Check, ContentCopy } from '../src/material/builtin';
+import { announce } from '../src/internal/announce';
+import { writeText } from '../src/internal/clipboard';
 import type { IconData } from '../src/material/types';
 import { DEFAULT_LABELS, idLabels, type SerupaLabels } from '../src/internal/labels';
 import labelsSource from '../src/internal/labels.ts?raw';
@@ -335,18 +338,44 @@ export function TokenTable({ group, preview }: { group: string; preview?: 'space
 }
 
 const SHADES = /^([a-z]+)-(50|100|200|300|400|500|600|700|800|900|950)$/;
+/** Black or white, whichever reads better over a hex color. */
+const inkOn = (hex: string) => {
+  const [r, g, b] = [1, 3, 5].map((i) => parseInt(hex.slice(i, i + 2), 16) / 255).map((c) => c <= 0.04045 ? c / 12.92 : ((c + 0.055) / 1.055) ** 2.4);
+  return 0.2126 * r! + 0.7152 * g! + 0.0722 * b! > 0.179 ? '#000' : '#fff';
+};
+/** One family's shades: a press on one copies its hex value. The row is one Tab stop, and the arrow keys go along it. */
+function Shades({ family, list }: { family: string; list: Token[] }) {
+  const [at, setAt] = React.useState(0);
+  const [copied, setCopied] = React.useState('');
+  React.useEffect(() => { if (!copied) return; const t = setTimeout(() => setCopied(''), 2000); return () => clearTimeout(t); }, [copied]);
+  const copy = async (t: Token, hex: string, button: Element) => {
+    try { await writeText(hex, button); } catch { announce(`Couldn’t copy ${hex}`); return; }
+    setCopied(t.name); announce(`Copied ${hex}`);
+  };
+  const keys = (e: React.KeyboardEvent<HTMLElement>) => {
+    const all = [...e.currentTarget.querySelectorAll('button')], from = all.indexOf(e.target as HTMLButtonElement);
+    const step = (e.key === 'ArrowRight' ? 1 : e.key === 'ArrowLeft' ? -1 : 0) * (getComputedStyle(e.currentTarget).direction === 'rtl' ? -1 : 1);
+    const to = e.key === 'Home' ? 0 : e.key === 'End' ? all.length - 1 : step ? from + step : -1;
+    if (from < 0 || !all[to] || e.altKey || e.ctrlKey || e.metaKey) return;
+    e.preventDefault(); all[to].focus();
+  };
+  return <div className="sb-palette__row" role="toolbar" aria-label={`${family} shades`} onKeyDown={keys}>
+    {list.map((t, i) => {
+      const hex = String(val(t.value)), done = copied === t.name;
+      return <button key={t.name} type="button" className="sb-palette__shade" tabIndex={i === at ? 0 : -1} data-copied={done || undefined} aria-label={`Copy ${t.name} ${hex}`}
+        onFocus={() => setAt(i)} onClick={(e) => void copy(t, hex, e.currentTarget)}>
+        <span className="sb-palette__swatch" style={{ background: `var(--${t.name})`, color: inkOn(hex) }}><Icon icon={done ? Check : ContentCopy} /></span>
+        <span>{t.name.split('-')[1]}</span><code>{hex}</code>
+      </button>;
+    })}
+  </div>;
+}
 /** The palette: every color family, 50 to 950. */
 export function Palette() {
   const fam: Record<string, Token[]> = {};
   for (const t of T.color.tokens) { const m = SHADES.exec(t.name); if (m && (typeof t.value === 'string' || Object.keys(t.value).length === 1)) (fam[m[1]] ||= []).push(t); }
-  return <div data-token-sheet="palette" style={{ display: 'grid', gap: 8 }}>
-    {/* The family's name on the swatches' line, and a hairline inside each swatch, so 50 on a light page and 950 on a
-        dark one still show their edge (as an image's outline does). On a phone the name stands above its shades, which
-        take two lines: in one line the dark half was past the edge, with nothing to say there was more. */}
-    {Object.entries(fam).map(([f, list]) => <div key={f} style={{ display: 'flex', flexWrap: 'wrap', columnGap: 4, fontSize: 12 }}>
-      <strong style={{ flex: '0 0 80px', lineHeight: '36px' }}>{f}</strong>
-      <div style={{ flex: '1 1 20rem', minWidth: 0, display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(44px, 1fr))', gap: 4 }}>{list.map((t) => <div key={t.name} title={`--${t.name}: ${val(t.value)}`}><div style={{ height: 36, borderRadius: 6, background: `var(--${t.name})`, boxShadow: 'inset 0 0 0 1px color-mix(in srgb, var(--fg) 10%, transparent)' }} /><div>{t.name.split('-')[1]}</div><code style={{ fontSize: 10 }}>{val(t.value)}</code></div>)}</div>
-    </div>)}
+  return <div data-token-sheet="palette" className="sb-unstyled sb-palette">
+    {Object.entries(fam).map(([f, list]) => <div key={f} className="sb-palette__family"><strong>{f}</strong><Shades family={f} list={list} /></div>)}
   </div>;
 }
 

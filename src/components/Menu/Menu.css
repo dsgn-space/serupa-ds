@@ -108,11 +108,16 @@
 .srp-menu__item--destructive:focus { background: var(--menu-danger-bg-active, var(--danger-subtle)); }
 /* A disabled item the pointer rests on takes focus, so the keys go on from there, but no highlight: it can't be chosen,
    so nothing lights up under the pointer, as in the system's menus. Reached with the keys, it shows the highlight. */
-@media (hover: hover) { .srp-menu__item[aria-disabled="true"]:focus:hover { background: transparent; } }
+@media (hover: hover) { .srp-menu__item[aria-disabled="true"]:focus:hover { background: var(--srp-menu-rest, transparent); } }
+/* A checked item has the brand tint, as Select's and Combobox's chosen option: once more while highlighted, twice more
+   while held. */
+.srp-menu__item[aria-checked="true"] { --srp-menu-rest: var(--menu-item-bg-checked, var(--accent-subtle)); background: var(--srp-menu-rest); }
+.srp-menu__item[aria-checked="true"]:focus { background: linear-gradient(var(--srp-menu-rest), var(--srp-menu-rest)), var(--srp-menu-rest); }
+.srp-menu__item[aria-checked="true"]:active:not([aria-disabled="true"], .srp-menu__item--destructive) { background: linear-gradient(var(--srp-menu-rest), var(--srp-menu-rest)), linear-gradient(var(--srp-menu-rest), var(--srp-menu-rest)), var(--srp-menu-rest); }
 /* On a touch screen the item with focus is one nobody pointed at: opened by a tap, the menu showed its first item gray, as
    if chosen already. It shows its fill while it's held, and from the keyboard (:focus-visible). */
 @media (hover: none) {
-  .srp-menu__item:focus:not(:active, :focus-visible:not([data-srp-quiet]), [aria-expanded="true"]) { background: transparent; }
+  .srp-menu__item:focus:not(:active, :focus-visible:not([data-srp-quiet]), [aria-expanded="true"]) { background: var(--srp-menu-rest, transparent); }
   .srp-menu__item:focus:not(:active, :focus-visible:not([data-srp-quiet])) .srp-menu__shortcut { color: var(--menu-muted, var(--fg-secondary)); }
 }
 .srp-menu__item[aria-disabled="true"], .srp-menu__item[aria-disabled="true"] * { color: var(--menu-text-disabled, var(--fg-tertiary)); cursor: var(--cursor-disabled); }

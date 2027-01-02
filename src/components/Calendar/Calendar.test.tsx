@@ -250,25 +250,21 @@ describe('Calendar', () => {
     await expect.poll(() => look('tok-old')).not.toContain('rgb(1, 2, 3)');
   });
 
-  test('held down, a day and a month keep the fill they have under the pointer; the heading and a shortcut take the held fill', async () => {
+  test('held down, a day, a month, the heading and a shortcut take the held fill', async () => {
     await render(<Calendar data-testid="cal" locale="en-US" defaultValue={new Date(2025, 2, 10)} weekStartsOn={0} presets={[{ label: 'First', value: new Date(2025, 2, 1) }, { label: 'Tenth', value: new Date(2025, 2, 10) }]} />);
-    const same = async (b: HTMLElement) => {
+    const held = async (b: HTMLElement) => {
       await userEvent.hover(b);
       await settled(b);
-      const look = () => css(b).backgroundColor + css(b).backgroundImage, before = look();
-      await press(b, async () => { await settled(b); expect(look(), b.textContent).toBe(before); });
-    };
-    await same(cal('[data-date="2025-03-12"]'));
-    // The heading last: letting go of it opens the months.
-    for (const b of [page.getByRole('button', { name: 'First', exact: true }).element(), page.getByRole('button', { name: /^March 2025/ }).element()] as HTMLElement[]) {
-      await userEvent.hover(b);
-      await settled(b);
-      expect(css(b).backgroundColor).toBe(color('var(--fill-secondary)'));
+      expect(css(b).backgroundColor, b.textContent).toBe(color('var(--fill-secondary)'));
       expect(await press(b, async () => { await settled(b); return css(b).backgroundColor; }), b.textContent).toBe(color('var(--fill)'));
-    }
+    };
+    await held(cal('[data-date="2025-03-12"]'));
+    // The heading last: letting go of it opens the months.
+    await held(page.getByRole('button', { name: 'First', exact: true }).element() as HTMLElement);
+    await held(page.getByRole('button', { name: /^March 2025/ }).element() as HTMLElement);
     const may = page.getByRole('button', { name: /^May/ });
     await expect.element(may).toBeVisible();
-    await same(may.element() as HTMLElement);
+    await held(may.element() as HTMLElement);
   });
 
   test('a month arrow that reaches min or max hands focus to the other arrow, rather than drop it to the page (FJ1)', async () => {

@@ -13,14 +13,17 @@ import { DateField } from '../components/DateField/DateField';
 import { InlineEdit } from '../components/InlineEdit/InlineEdit';
 import { Input } from '../components/Input/Input';
 import { List, ListItem } from '../components/List/List';
+import { Menu, MenuCheckboxItem, MenuItem } from '../components/Menu/Menu';
 import { PeriodPicker } from '../components/PeriodPicker/PeriodPicker';
 import { Radio, RadioGroup } from '../components/Radio/Radio';
+import { RangeCalendar } from '../components/RangeCalendar/RangeCalendar';
 import { Select } from '../components/Select/Select';
 import { Sidebar, SidebarItem } from '../components/Sidebar/Sidebar';
 import { Table, TableBody, TableCell, TableRow } from '../components/Table/Table';
 import { TagGroup } from '../components/TagGroup/TagGroup';
 import { TimePicker } from '../components/TimePicker/TimePicker';
 import { TimeZonePicker } from '../components/TimeZonePicker/TimeZonePicker';
+import { ToggleButton } from '../components/ToggleButton/ToggleButton';
 import { TreeView } from '../components/TreeView/TreeView';
 
 // Rounded alike: a color the page mixes is computed in color(srgb …), to more digits.
@@ -29,14 +32,17 @@ const fillOf = (e: Element) => plain(readFill(e)), tinted = (times: 1 | 2 | 3) =
 // A chosen item is tinted (accent-subtle). Under the pointer the tint is laid once more, and held twice more: it gets
 // stronger in its own color and never turns gray (docs/foundations.md, the interaction states).
 const q = (s: string) => document.querySelector<HTMLElement>(s)!;
-const CHOSEN: Record<string, { ui: React.ReactElement; at: string; on?: string; held?: 2 }> = {
+const CHOSEN: Record<string, { ui: React.ReactElement; at: string; on?: string }> = {
   Sidebar: { ui: <Sidebar aria-label="Main"><SidebarItem href="#a" label="Home" current /></Sidebar>, at: '[aria-current="page"]' },
   BottomNav: { ui: <BottomNav aria-label="Main"><BottomNavLink href="#a" icon="home" current>Home</BottomNavLink><BottomNavLink href="#b" icon="inbox">Inbox</BottomNavLink></BottomNav>, at: '.srp-bottom-nav__link[data-current] .srp-bottom-nav__icon', on: '.srp-bottom-nav__link[data-current]' },
+  ToggleButton: { ui: <ToggleButton defaultPressed>Bold</ToggleButton>, at: '[aria-pressed=true]' },
+  Menu: { ui: <Menu open onOpenChange={() => {}} trigger={<button>View</button>}><MenuItem>Close</MenuItem><MenuCheckboxItem checked onCheckedChange={() => {}}>Ruler</MenuCheckboxItem></Menu>, at: '[role=menuitemcheckbox]' },
   TreeView: { ui: <TreeView aria-label="Files" items={[{ id: 'a', label: 'One' }, { id: 'b', label: 'Two' }]} defaultValue={['a']} />, at: '.srp-tree-view__item[data-selected] > .srp-tree-view__row' },
   List: { ui: <List aria-label="People"><ListItem href="#a" title="Ada" selected /></List>, at: '.srp-list__item' },
   Table: { ui: <Table aria-label="People"><TableBody><TableRow href="#a" selected><TableCell>Ada</TableCell></TableRow></TableBody></Table>, at: 'tbody tr' },
   TagGroup: { ui: <TagGroup aria-label="Topics" items={[{ id: 'a', label: 'Design' }]} selectionMode="multiple" defaultSelected={['a']} />, at: '.srp-tag-group__tag' },
-  'Calendar preset': { ui: <Calendar aria-label="Day" presets defaultValue={new Date()} />, at: '.srp-calendar__preset[aria-pressed="true"]', held: 2 },   // a held shortcut keeps the fill it has
+  'Calendar preset': { ui: <Calendar aria-label="Day" presets defaultValue={new Date()} />, at: '.srp-calendar__preset[aria-pressed="true"]' },
+  'Calendar range day': { ui: <RangeCalendar aria-label="Dates" defaultValue={{ start: new Date(2025, 2, 10), end: new Date(2025, 2, 14) }} />, at: '[data-date="2025-03-12"]' },
   'Checkbox card': { ui: <CheckboxGroup name="c" variant="card" aria-label="Extras" defaultValue={['a']}><Checkbox value="a">Wrap</Checkbox></CheckboxGroup>, at: '.srp-checkbox--card' },
   'Radio card': { ui: <RadioGroup name="r" variant="card" aria-label="Plan" defaultValue="a"><Radio value="a">Basic</Radio></RadioGroup>, at: '.srp-radio--card' },
 };
@@ -51,8 +57,8 @@ describe('a chosen item: its tint gets stronger on hover and again when held', (
   beforeEach(async () => { await page.viewport(414, 800); });
   afterEach(async () => { await userEvent.unhover(document.body); });
 
-  for (const [name, { ui, at, on, held = 3 }] of Object.entries(CHOSEN)) {
-    test(`${name}: once more under the pointer, ${held === 3 ? 'twice more held' : 'and no more held'}`, async () => {
+  for (const [name, { ui, at, on }] of Object.entries(CHOSEN)) {
+    test(`${name}: once more under the pointer, twice more held`, async () => {
       await render(<div style={{ padding: 40, maxWidth: 700 }}>{ui}</div>);
       const n = q(at), target = q(on ?? at);   // the icon carries BottomNav's tint, and its link takes the pointer
       await userEvent.unhover(document.body);
@@ -60,7 +66,7 @@ describe('a chosen item: its tint gets stronger on hover and again when held', (
       expect(fillOf(n), 'at rest').toBe(tinted(1));
       await userEvent.hover(target);
       await expect.poll(() => fillOf(n), { message: 'hovered' }).toBe(tinted(2));
-      await press(target, () => expect.poll(() => fillOf(n), { message: 'held' }).toBe(tinted(held)));
+      await press(target, () => expect.poll(() => fillOf(n), { message: 'held' }).toBe(tinted(3)));
     });
   }
   for (const [name, { ui, field }] of Object.entries(LISTS)) {

@@ -2,7 +2,7 @@ import * as React from 'react';
 import { beforeAll, describe, expect, test } from 'vitest';
 import { render } from 'vitest-browser-react';
 import { userEvent } from 'vitest/browser';
-import { THEMES, color, contrast, fillOf, press, settled } from '../../../tools/test/vitest/helpers';
+import { THEMES, color, contrast, fillOf, plain, press, settled, tinted } from '../../../tools/test/vitest/helpers';
 import { ButtonGroup } from '../ButtonGroup/ButtonGroup';
 import { ToggleButton } from './ToggleButton';
 
@@ -35,33 +35,37 @@ describe('ToggleButton', () => {
     expect(ref.current).toBe(e);
   });
 
-  test('pressing it turns it on: aria-pressed="true", accent-subtle with accent text and border; hover keeps the pressed colors; Space turns it off again', async () => {
+  test('pressing it turns it on: aria-pressed="true", accent-subtle with accent text and border; hover lays the tint once more; Space turns it off again', async () => {
     await render(<Formatting />);
     await userEvent.click(el('tbold'));
     const s = getComputedStyle(el('tbold')), on = [s.backgroundColor, s.color, s.borderTopColor];
     expect(pressed('tbold')).toBe('true');
     expect(on).toEqual([color('var(--accent-subtle)'), color('var(--fg-accent)'), color('var(--fg-accent)')]);
     await userEvent.hover(el('tbold'));
-    expect(getComputedStyle(el('tbold')).backgroundColor).toBe(on[0]);
+    expect(plain(fillOf(el('tbold')))).toBe(plain(tinted(2)));
     el('tbold').focus();
     await userEvent.keyboard(' ');
     expect(pressed('tbold')).toBe('false');
   });
 
-  test('held down, a toggle keeps its fill, on or off, at rest and under the pointer: no third color between the two looks', async () => {
-    await render(<><ToggleButton id="ho">Off</ToggleButton><ToggleButton id="hg" variant="ghost">Off</ToggleButton><ToggleButton id="hoo" defaultPressed>On</ToggleButton><ToggleButton id="hgo" variant="ghost" defaultPressed>On</ToggleButton></>);
-    for (const id of ['ho', 'hg', 'hoo', 'hgo']) {
-      await userEvent.unhover(document.body); await settled();
-      const rest = fillOf(el(id));
+  test('held down, a toggle that is off fills as a Button does and one that is on lays its tint twice more, by pointer or key, alone or in a group; letting go goes back at once', async () => {
+    const pair = (at: string) => <><ToggleButton id={at + '-off'}>Off</ToggleButton><ToggleButton id={at + '-ghost'} variant="ghost">Off</ToggleButton><ToggleButton id={at + '-on'} defaultPressed>On</ToggleButton><ToggleButton id={at + '-ghost-on'} variant="ghost" defaultPressed>On</ToggleButton></>;
+    await render(<>{pair('alone')}<ButtonGroup aria-label="Group">{pair('group')}</ButtonGroup><ButtonGroup attached aria-label="Attached">{pair('attached')}</ButtonGroup><button id="away">Away</button></>);
+    // The color on top of the fill: an off toggle's layer is the last image, over its own background.
+    const layer = (e: Element) => { const s = getComputedStyle(e), last = s.backgroundImage.match(/(rgba?|color|oklch)\((?:[^()])*\)/g); return plain(last?.at(-1) ?? s.backgroundColor); };
+    for (const at of ['alone', 'group', 'attached']) for (const kind of ['off', 'ghost', 'on', 'ghost-on']) {
+      const id = `${at}-${kind}`, on = kind.endsWith('on');
+      const look = () => on ? plain(fillOf(el(id))) : layer(el(id));
+      await userEvent.hover(el('away')); await settled();
+      const rest = look();
       el(id).setAttribute('data-pressed', '');   // held with Space or Enter
-      await settled();
-      expect(fillOf(el(id)), `${id} held with a key`).toBe(rest);
+      expect(look(), `${id} held with a key`).toBe(on ? plain(tinted(3)) : plain(color('var(--fill)')));
       el(id).removeAttribute('data-pressed');
+      expect(look(), `${id} let go`).toBe(rest);
       await userEvent.hover(el(id)); await settled();
-      const hovered = fillOf(el(id));
-      // On, the pointer adds nothing: a toggle just clicked is still under it, and a darker fill there reads as held.
-      if (pressed(id) === 'true') expect(hovered, `${id} hovered`).toBe(rest); else expect(hovered, `${id} hovered`).not.toBe(rest);
-      expect(await press(el(id), async () => { await settled(); return fillOf(el(id)); }), `${id} held`).toBe(hovered);
+      const hovered = look();
+      expect(hovered, `${id} hovered`).toBe(on ? plain(tinted(2)) : plain(color('var(--fill-secondary)')));
+      expect(await press(el(id), look), `${id} held`).toBe(on ? plain(tinted(3)) : plain(color('var(--fill)')));
     }
   });
 
