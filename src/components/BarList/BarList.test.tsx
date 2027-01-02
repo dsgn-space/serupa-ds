@@ -7,7 +7,8 @@ import { BarList, type BarListProps } from './BarList';
 
 const el = (id: string) => document.getElementById(id) as HTMLElement;
 const show = (props: Partial<BarListProps> & React.RefAttributes<HTMLDivElement> & { 'data-x'?: string } = {}) => draw(<SerupaProvider locale="en-US"><div style={{ inlineSize: 400 }}><BarList id="x" label="Pages" valueLabel="Visitors" items={[{ label: '/', value: 4000 }, { label: '/pricing', value: 1000 }, { label: '/none', value: 0 }]} {...props} /></div></SerupaProvider>);
-const widths = () => [...el('x').querySelectorAll<HTMLElement>('.srp-bar-list__bar')].map((b) => Math.round((b.getBoundingClientRect().width / b.parentElement!.getBoundingClientRect().width) * 100));
+const bars = () => [...el('x').querySelectorAll<HTMLElement>('li > * > :first-child')];
+const widths = () => bars().map((b) => Math.round((b.getBoundingClientRect().width / b.parentElement!.getBoundingClientRect().width) * 100));
 
 describe('BarList', () => {
   test('a list named by its two headings, each row read as its label and number; ref, className and other props reach the root', async () => {
@@ -16,7 +17,7 @@ describe('BarList', () => {
     expect([ref.current === el('x'), el('x').className, el('x').dataset.x, el('x').dataset.component]).toEqual([true, 'srp-bar-list extra', 'y', 'bar-list']);
     await expect.element(page.getByRole('list', { name: 'Pages Visitors' })).toBeVisible();
     expect([...el('x').querySelectorAll('li')].map((li) => li.textContent)).toEqual(['/ 4,000', '/pricing 1,000', '/none 0']);
-    expect([...el('x').querySelectorAll('.srp-bar-list__bar')].every((b) => b.getAttribute('aria-hidden') === 'true')).toBe(true);
+    expect(bars().every((b) => b.getAttribute('aria-hidden') === 'true')).toBe(true);
   });
 
   test('a bar is its value\'s share of the largest, or of max', async () => {
@@ -37,12 +38,12 @@ describe('BarList', () => {
     await show({ formatValue: (v) => '$' + v, items: [{ label: 'Shop', value: 12, href: '#shop', icon: 'search' }] });
     const link = page.getByRole('link', { name: 'Shop $12' });
     await expect.element(link).toHaveAttribute('href', '#shop');
-    expect(el('x').querySelector('.srp-bar-list__icon')!.getAttribute('aria-hidden')).toBe('true');
+    expect(el('x').querySelector('[data-icon]')!.closest('[aria-hidden="true"]')).not.toBeNull();
   });
 
   test('a long label ends in an ellipsis and the number stays in the row', async () => {
     await show({ items: [{ label: 'x'.repeat(200), value: 1204500 }] });
-    const row = el('x').querySelector('li')!.getBoundingClientRect(), value = el('x').querySelector('.srp-bar-list__value')!.getBoundingClientRect(), label = el('x').querySelector('.srp-bar-list__label')!;
+    const row = el('x').querySelector('li')!.getBoundingClientRect(), value = el('x').querySelector('li > * > :last-child')!.getBoundingClientRect(), label = el('x').querySelector('li [dir="auto"]')!;
     expect([label.scrollWidth > label.clientWidth, value.right <= row.right + 0.5]).toEqual([true, true]);
   });
 

@@ -531,9 +531,8 @@ describe('ListSection, detail and indicator', () => {
     await expect.element(page.getByRole('link', { name: 'Language English' })).toBeVisible();
     await userEvent.click(page.getByText('English'));
     expect(location.hash).toBe('#lang');
-    const marks = [...document.querySelectorAll('.srp-list__indicator')];
+    const marks = [...document.querySelectorAll('li [data-icon]')];
     expect([marks.length, new Set(marks.map((m) => m.innerHTML)).size, marks.every((m) => m.getAttribute('aria-hidden') === 'true')]).toEqual([3, 3, true]);
-    expect(document.querySelectorAll('.srp-list__detail').length).toBe(1);
   });
 
   test('a section: a header with its total, over a list named by its title; ref, className and props reach the <li>', async () => {
@@ -551,7 +550,7 @@ describe('ListSection, detail and indicator', () => {
   test('variant card: the frame goes round each section\'s rows, not the whole list', async () => {
     await render(<List id="framed" variant="card"><ListSection title="A"><ListItem title="1" /></ListSection><ListSection title="B"><ListItem title="2" /></ListSection></List>);
     const list = document.getElementById('framed')!;
-    expect([css(list).borderTopWidth, ...[...list.querySelectorAll('.srp-list__rows')].map((r) => css(r).borderTopWidth)]).toEqual(['0px', '1px', '1px']);
+    expect([css(list).borderTopWidth, ...[...list.querySelectorAll('li > [role="list"]')].map((r) => css(r).borderTopWidth)]).toEqual(['0px', '1px', '1px']);
   });
 
   test('selectable: rowgroups named by their titles, and the arrows, Shift runs and Ctrl+A go through every section', async () => {

@@ -34,7 +34,7 @@
       },
       "tab-bg-hover": {
         "$type": "color",
-        "$value": "{color.fill-tertiary}",
+        "$value": "{color.fill-secondary}",
         "$description": "A cell under the pointer.",
         "$extensions": {
           "com.serupa": {

@@ -91,7 +91,7 @@ Each is an optional override: set it on the page, a container or one StatTabs. T
 | `--stat-tabs-bg` | `bg-raised` | The card, and so the chosen number's cell and the panel. |
 | `--stat-tabs-border` | `separator` | The card's edge and the line between two cells. |
 | `--stat-tabs-tab-bg` | `fill-quaternary` | A cell that isn't chosen: a shade back from the card. |
-| `--stat-tabs-tab-bg-hover` | `fill-tertiary` | A cell under the pointer. |
+| `--stat-tabs-tab-bg-hover` | `fill-secondary` | A cell under the pointer. |
 | `--stat-tabs-label-text` | `fg-secondary` | The labels (4.5:1 on a cell). |
 | `--stat-tabs-stat-text` | `fg` | The numbers, and the chosen cell's label. |
 | `--stat-tabs-stat-weight` | `font-semibold` | The numbers' weight. |
