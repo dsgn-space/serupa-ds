@@ -123,7 +123,11 @@ async function checkDocs(e, w) {
   const out = [];
   const notReady = await open(w, e, 'blue-light');
   // What starts closed (Fold in docs/blocks.tsx) is checked too, here and in the dark theme below.
-  const unfold = () => w.page.evaluate(() => document.querySelectorAll('details.sb-fold').forEach((d) => d.setAttribute('open', '')));
+  const unfold = async () => {
+    await w.page.evaluate(() => document.querySelectorAll('.sb-fold > * > * > button[aria-expanded="false"]').forEach((b) => b instanceof HTMLElement && b.click()));
+    // Each panel grows to its height: a button half out of it is too small to press, for axe.
+    await w.page.waitForFunction(() => !document.getAnimations().some((a) => a.effect instanceof KeyframeEffect && a.effect.target?.closest('.sb-fold') && a.playState === 'running' && a.effect.getComputedTiming().iterations !== Infinity), null, { timeout: 5000 }).catch(() => {});
+  };
   await unfold();
   const ok = !notReady && await w.page.evaluate(() => !document.body.classList.contains('sb-show-errordisplay') && (document.querySelector('#storybook-docs')?.textContent || '').trim().length > 50);
   const missing = await w.page.evaluate(() => [...document.querySelectorAll('blockquote')].map((q) => q.textContent).filter((x) => /Missing README section/.test(x)));

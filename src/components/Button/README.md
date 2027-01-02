@@ -56,9 +56,9 @@ Drawn from the `Content` story.
 - A label that doesn't fit ends in an ellipsis, with the whole of it in the button's `title`. Keyboard focus and touch don't show a title, so pass `wrap` where a label may not fit, such as a narrow column or a long translation.
 - Over a photo, a video or a brand-colored panel, set `surface="dark"` or `surface="light"`, and put a scrim on the media so the button keeps 4.5:1.
 - For your router's links, call `configure({ link: Link })` once at startup, and every Button with an `href` uses it. React Router's link takes `to`, so map `href` to it.
-- For anything else that should look like a button, such as a file input's `<label>`, use Every button carries `data-component="button"`, `data-variant` and `data-size`, plus `data-destructive`, `data-icon-only`, `data-loading`, `data-success` and `data-disabled` when they apply. Use these in tests, analytics and styling, not the `srp-btn` class names.
+- For anything else that should look like a button, such as a file input's `<label>`, use `buttonClass({ variant, size, destructive })`.
 
-`buttonClass({ variant, size, destructive })`.
+Every button carries `data-component="button"`, `data-variant` and `data-size`, plus `data-destructive`, `data-icon-only`, `data-loading`, `data-success` and `data-disabled` when they apply. Use these in tests, analytics and styling, not the `srp-btn` class names.
 
 ### Do and don't
 
