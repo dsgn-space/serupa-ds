@@ -1,13 +1,14 @@
 import * as React from 'react';
 import type { Meta, StoryObj } from '@storybook/react-vite';
 import { Radio, RadioGroup } from './Radio';
+import { Apartment, Group, Person } from '../../material/icons';
 
 const meta = {
   title: 'Components/Forms/Radio',
   component: RadioGroup,
   subcomponents: { Radio },
   args: { 'aria-label': 'Plan', defaultValue: 'pro', orientation: 'vertical', size: 'md' },
-  argTypes: { variant: { control: 'inline-radio', options: ['plain', 'card'] }, orientation: { control: 'inline-radio', options: ['vertical', 'horizontal'] }, size: { control: 'inline-radio', options: ['sm', 'md', 'lg'] } },
+  argTypes: { variant: { control: 'inline-radio', options: ['plain', 'card'] }, labelPlacement: { control: 'inline-radio', options: ['end', 'start'] }, orientation: { control: 'inline-radio', options: ['vertical', 'horizontal'] }, size: { control: 'inline-radio', options: ['sm', 'md', 'lg'] } },
   render: (args) => <RadioGroup {...args}>
     <Radio value="free">Free</Radio>
     <Radio value="pro" description="Everything in Free, plus unlimited projects">Pro</Radio>
@@ -37,6 +38,26 @@ export const Cards: Story = {
     <Radio value="express" description="Next day, Rp 25.000">Express</Radio>
     <Radio value="pickup" description="Collect from the Bandung store today" disabled>Pick up</Radio>
   </RadioGroup>,
+};
+/** The radio at the end of each card, with the titles lined up at the edge. */
+export const CardsLabelFirst: Story = {
+  args: { 'aria-label': 'Delivery', variant: 'card', labelPlacement: 'start', defaultValue: 'standard' },
+  render: (args) => <div className="max-w-sm"><RadioGroup {...args}>
+    <Radio value="standard" description="3 to 5 days, free">Standard</Radio>
+    <Radio value="express" description="Next day, Rp 25.000">Express</Radio>
+    <Radio value="pickup" description="Collect from the Bandung store today" disabled>Pick up</Radio>
+  </RadioGroup></div>,
+};
+/** An icon in its own column: the title and description share one edge, whichever side the radio is on. */
+export const CardsWithIcon: Story = {
+  args: { 'aria-label': 'Type of business', variant: 'card', defaultValue: 'sole' },
+  render: (args) => <div className="grid gap-6 sm:grid-cols-2">
+    {(['end', 'start'] as const).map((side) => <RadioGroup key={side} {...args} aria-label={'Type of business, label at the ' + side} labelPlacement={side}>
+      <Radio value="sole" icon={Person} description="One person runs it and is the business.">Sole trader</Radio>
+      <Radio value="company" icon={Apartment} description="Registered with its own registration number.">Limited company</Radio>
+      <Radio value="partnership" icon={Group} description="Two or more people run it together.">Partnership</Radio>
+    </RadioGroup>)}
+  </div>,
 };
 /** The error turns every card's edge red. */
 export const CardsInvalid: Story = { args: { variant: 'card', invalid: true, defaultValue: undefined } };

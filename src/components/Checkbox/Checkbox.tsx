@@ -4,7 +4,8 @@ import { useControllable } from '../../internal/controllable';
 import { useControlSize } from '../../internal/controlSize';
 import { cn, domId, isInvalid, oneOf, omit, useMergedRef, SIZES, useIsoLayoutEffect, useLatest } from '../../internal/cn';
 import { useFormReset } from '../../internal/useFormReset';
-import { Icon } from '../Icon/Icon';
+import { Icon, type IconSource } from '../Icon/Icon';
+import { asIcon } from '../Icon/asIcon';
 import { named } from '../../internal/component';
 import { useFieldControl } from '../../internal/field';
 import { useSettings } from '../../internal/provider';
@@ -30,6 +31,11 @@ export interface CheckboxProps extends Omit<React.InputHTMLAttributes<HTMLInputE
   /** 'plain' or 'card': the box, label and description in a bordered card that's pressed as a whole, with a 2px
    *  primary border once checked. In a CheckboxGroup, the group's variant by default. */
   variant?: 'plain' | 'card' | undefined;
+  /** 'end' (the label after the box, default) or 'start' (the box at the end of the row or card). In a CheckboxGroup, the group's by default. */
+  labelPlacement?: 'start' | 'end' | undefined;
+  /** An icon before the label, in a column of its own, so the label and description share one edge: an Icon's icon,
+   *  or any element, such as a logo. Decoration only: the label says it too. */
+  icon?: IconSource | undefined;
   /** Focusable and read out (aria-readonly), but a click or Space doesn't change it; a checked box is still submitted. */
   readOnly?: boolean | undefined;
   /** In a CheckboxGroup: the box that checks or clears every other box. It's checked when all are, and indeterminate when some are. Leave out value. */
@@ -55,6 +61,9 @@ export interface CheckboxGroupProps<V extends string | number = string | number>
   /** 'plain' (a box beside its label) or 'card' (each box a bordered card, for add-ons, features and other choices
    *  with a description), unless a Checkbox sets its own. Default: 'plain'. */
   variant?: 'plain' | 'card' | undefined;
+  /** 'end' (each label after its box, default) or 'start' (the box at the end of the row or card, every one in
+   *  a line at the edge), unless a Checkbox sets its own. */
+  labelPlacement?: 'start' | 'end' | undefined;
   /** A danger border on every unchecked box, and aria-invalid on the group. Field sets it from its error. */
   invalid?: boolean | undefined;
   /** Disables every box. */
@@ -77,6 +86,7 @@ interface GroupState {
   none: boolean;
   size: unknown;
   variant: unknown;
+  labelPlacement: unknown;
   invalid: boolean;
   /** While invalid, the id of the message that says why: each box points at it and is described by it, as each carries aria-invalid. */
   errorMessage: string | undefined;
@@ -102,7 +112,7 @@ interface GroupContextValue {
 
 /** What a box draws from the group, as one string: it changes only when that box has to draw again. */
 function boxView(g: GroupState, key: string, all: boolean): string {
-  const head = [g.name, g.size, g.variant, g.invalid, g.errorMessage, g.disabled, g.required, g.readOnly, g.resets].join('|');
+  const head = [g.name, g.size, g.variant, g.labelPlacement, g.invalid, g.errorMessage, g.disabled, g.required, g.readOnly, g.resets].join('|');
   if (all) {
     let enabled = 0, on = 0;
     g.boxes.forEach((dis, k) => { if (!dis) { enabled++; if (g.on.has(k)) on++; } });
@@ -112,6 +122,7 @@ function boxView(g: GroupState, key: string, all: boolean): string {
 }
 
 const VARIANTS = ['plain', 'card'] as const;
+const PLACEMENTS = ['end', 'start'] as const;
 const noSubscribe = () => () => {};
 const GroupContext = /* @__PURE__ */ React.createContext<GroupContextValue | null>(null);
 
@@ -121,7 +132,7 @@ const GroupContext = /* @__PURE__ */ React.createContext<GroupContextValue | nul
    fieldset and legend), aria-label or aria-labelledby. role="group" supports neither aria-invalid nor
    aria-required, so invalid goes on each box and required is each box's native required while none is checked
    (Field group says "Required" in the legend too). */
-const GROUP_OWN = { name: 1, value: 1, defaultValue: 1, onValueChange: 1, orientation: 1, size: 1, variant: 1, invalid: 1, disabled: 1, required: 1, readOnly: 1, children: 1, className: 1, autoFocus: 1 } as const;
+const GROUP_OWN = { name: 1, value: 1, defaultValue: 1, onValueChange: 1, orientation: 1, size: 1, variant: 1, labelPlacement: 1, invalid: 1, disabled: 1, required: 1, readOnly: 1, children: 1, className: 1, autoFocus: 1 } as const;
 
 /** The value boxes among a group's children (inside plain elements too), with whether each is disabled. */
 function childBoxes(children: React.ReactNode, disabled: boolean, out = new Map<string, boolean>()): Map<string, boolean> {
@@ -182,7 +193,7 @@ function CheckboxGroupRender({ ref, ...props }: CheckboxGroupProps & React.RefAt
   const known = boxes.size ? boxes : childBoxes(props.children, !!props.disabled);
   const around = useControlSize(props.size);   // its own size, else a SerupaProvider's around it
   const values = raw.map(String);
-  const state: GroupState = { name: props.name || autoName, values, on: new Set(values), none: !values.some((v) => known.has(v)), size: around, variant: props.variant, invalid, errorMessage, disabled: !!props.disabled, required: !!props.required, readOnly: !!props.readOnly && !props.disabled, resets, boxes: known };
+  const state: GroupState = { name: props.name || autoName, values, on: new Set(values), none: !values.some((v) => known.has(v)), size: around, variant: props.variant, labelPlacement: props.labelPlacement, invalid, errorMessage, disabled: !!props.disabled, required: !!props.required, readOnly: !!props.readOnly && !props.disabled, resets, boxes: known };
   const api: GroupApi = {
     register(v: string | number, dis: boolean) {
       const k = String(v);
@@ -215,7 +226,7 @@ function CheckboxGroupRender({ ref, ...props }: CheckboxGroupProps & React.RefAt
   });
   return (
     <div {...rest} ref={groupRef} role="group" aria-disabled={props.disabled || undefined}
-      className={cn('srp-checkbox-group', 'srp-checkbox-group--' + orientation, props.variant === 'card' && 'srp-checkbox-group--card', invalid && 'srp-checkbox-group--invalid', props.className)} data-component="checkbox-group" data-orientation={orientation}>
+      className={cn('srp-checkbox-group', 'srp-checkbox-group--' + orientation, props.variant === 'card' && 'srp-checkbox-group--card', props.labelPlacement === 'start' && 'srp-checkbox-group--label-start', invalid && 'srp-checkbox-group--invalid', props.className)} data-component="checkbox-group" data-orientation={orientation}>
       <GroupContext.Provider value={st.ctx}>{props.children}</GroupContext.Provider>
     </div>
   );
@@ -229,7 +240,7 @@ export const CheckboxGroup = /* @__PURE__ */ named('CheckboxGroup', CheckboxGrou
    select-all box, drawn as a dash and announced as mixed); invalid. Renders <label class="srp-checkbox"> around the
    box and the text, so a click anywhere on it toggles: className and style go to the label, every other prop
    (checked, defaultChecked, onChange, name, value, disabled, required, aria-*…) and ref to the <input>. */
-const OWN = { size: 1, variant: 1, invalid: 1, indeterminate: 1, selectAll: 1, onCheckedChange: 1, description: 1, children: 1, className: 1, style: 1, type: 1 } as const;
+const OWN = { size: 1, icon: 1, variant: 1, labelPlacement: 1, invalid: 1, indeterminate: 1, selectAll: 1, onCheckedChange: 1, description: 1, children: 1, className: 1, style: 1, type: 1 } as const;
 
 function CheckboxRender({ ref, ...props }: CheckboxProps & React.RefAttributes<HTMLInputElement>) {
   const nameRef = useNameCheck('Checkbox', NAME_HOW.label);   // warns when it has no accessible name
@@ -247,6 +258,7 @@ function CheckboxRender({ ref, ...props }: CheckboxProps & React.RefAttributes<H
   const outer = useControlSize<'sm' | 'md' | 'lg'>(undefined);   // a SerupaProvider's size, for one outside a group
   const size = oneOf(SIZES, props.size, oneOf(SIZES, group ? group.size : outer, 'md'));
   const card = oneOf(VARIANTS, props.variant, oneOf(VARIANTS, group && group.variant, 'plain')) === 'card';
+  const labelFirst = oneOf(PLACEMENTS, props.labelPlacement, oneOf(PLACEMENTS, group && group.labelPlacement, 'end')) === 'start';
   const invalid = isInvalid(props.invalid, rest['aria-invalid']);
   // A group's invalid goes on each box: role="group" can't carry aria-invalid (TF1a).
   if (invalid || (group && group.invalid)) rest['aria-invalid'] = true;
@@ -339,11 +351,12 @@ function CheckboxRender({ ref, ...props }: CheckboxProps & React.RefAttributes<H
   // the description sits inside the <label> (so it's clickable too); naming by the label text alone keeps it out of the name
   if (hasDesc && hasLabel && rest['aria-label'] == null && rest['aria-labelledby'] == null) rest['aria-labelledby'] = labelId;
   return (
-    <label className={cn('srp-checkbox', 'srp-checkbox--size-' + size, card && 'srp-checkbox--card', (invalid || (group && group.invalid)) && 'srp-checkbox--invalid', rest.disabled && 'srp-checkbox--disabled', readOnly && 'srp-checkbox--readonly', !hasLabel && !hasDesc && 'srp-checkbox--bare', props.className)} data-invalid={(invalid || (group && group.invalid)) ? '' : undefined} data-readonly={readOnly ? '' : undefined} style={props.style} data-component="checkbox" data-size={size}>
+    <label className={cn('srp-checkbox', 'srp-checkbox--size-' + size, card && 'srp-checkbox--card', labelFirst && 'srp-checkbox--label-start', (invalid || (group && group.invalid)) && 'srp-checkbox--invalid', rest.disabled && 'srp-checkbox--disabled', readOnly && 'srp-checkbox--readonly', !hasLabel && !hasDesc && 'srp-checkbox--bare', props.className)} data-invalid={(invalid || (group && group.invalid)) ? '' : undefined} data-readonly={readOnly ? '' : undefined} style={props.style} data-component="checkbox" data-size={size}>
       <span className="srp-checkbox__control" key="control">
         <input {...rest} ref={setRefs} type="checkbox" className="srp-checkbox__input" data-indeterminate={mixed ? '' : undefined} key="input" />
         <span className="srp-checkbox__icon" aria-hidden key="icon"><Icon icon={mixed ? icons.Remove : icons.Check} /></span>
       </span>
+      {props.icon != null && (hasLabel || hasDesc) ? <span className="srp-checkbox__lead" aria-hidden key="lead">{asIcon(props.icon)}</span> : null}
       {hasLabel || hasDesc ? <span className="srp-checkbox__text" key="text">
         {hasLabel ? <span className="srp-checkbox__label" id={labelId} key="label">{props.children}</span> : null}
         {hasDesc ? <span className="srp-checkbox__description" id={descId} key="desc">{props.description}</span> : null}

@@ -384,6 +384,42 @@ describe('CheckboxGroup', () => {
     await render(tree);
     expect([input('ssr-m').indeterminate, input('ssr-m').hasAttribute('data-indeterminate'), input('ssr-all').indeterminate]).toEqual([true, false, true]);
   });
+  test('labelPlacement="start": the box at the end of each card, all in a line, right to left too; one can set its own, and a press on the text still picks it', async () => {
+    const screen = await render(<div style={{ width: 320 }}><CheckboxGroup aria-label="Plan" variant="card" labelPlacement="start" defaultValue={['a']}>
+      <Checkbox value="a" description="Up to three projects">Free</Checkbox>
+      <Checkbox value="b">Pro, with unlimited projects</Checkbox>
+      <Checkbox value="c" labelPlacement="end">Team</Checkbox>
+    </CheckboxGroup></div>);
+    const side = (name: RegExp) => { const i = screen.getByRole('checkbox', { name }).element(), at = i.getBoundingClientRect(), row = i.closest('label')!.getBoundingClientRect(); return [at.left - row.left, row.right - at.right].map(Math.round); };
+    expect([side(/Free/)[1], side(/Pro/)[1], side(/Team/)[0]]).toEqual([17, 17, 17]);   // the card's 16px padding and 1px edge
+    document.documentElement.dir = 'rtl';
+    try { expect([side(/Free/)[0], side(/Pro/)[0], side(/Team/)[1]]).toEqual([17, 17, 17]); } finally { document.documentElement.removeAttribute('dir'); }
+    await userEvent.click(screen.getByText('Pro, with unlimited projects'));
+    await expect.element(screen.getByRole('checkbox', { name: /Pro/ })).toBeChecked();
+  });
+
+  test('icon: in a column of its own, so the label and description share one edge, on either side of the box; it stays out of the name', async () => {
+    const screen = await render(<div style={{ width: 320 }}><CheckboxGroup aria-label="Type" variant="card">
+      <Checkbox value="a" icon={<svg width="16" height="16" />} description="One person runs it">Sole trader</Checkbox>
+      <Checkbox value="b" labelPlacement="start" icon={<svg width="16" height="16" />} description="Two or more people">Partnership</Checkbox>
+    </CheckboxGroup></div>);
+    const left = (text: string) => screen.getByText(text).element().getBoundingClientRect().left;
+    const icons = [...document.querySelectorAll('label > span > svg')].map((e) => e.getBoundingClientRect());
+    expect(left('Sole trader')).toBe(left('One person runs it'));
+    expect(left('Partnership')).toBe(left('Two or more people'));
+    expect(left('Sole trader')).toBeGreaterThan(icons[0]!.right);
+    expect(left('Partnership')).toBeGreaterThan(icons[1]!.right);
+    const at = screen.getByRole('checkbox', { name: 'Partnership', exact: true }).element().getBoundingClientRect();
+    expect(at.left).toBeGreaterThan(left('Partnership'));
+  });
+
+  test('variant card: the description is a text size smaller than the title; plain keeps one size', async () => {
+    const screen = await render(<>{(['sm', 'md', 'lg'] as const).map((size) => <CheckboxGroup key={size} aria-label={size} variant="card" size={size}><Checkbox value="a" description={'Note ' + size}>{'Title ' + size}</Checkbox></CheckboxGroup>)}
+      <CheckboxGroup aria-label="Plain"><Checkbox value="a" description="Note plain">Title plain</Checkbox></CheckboxGroup></>);
+    const sizes = (k: string) => ['Title ', 'Note '].map((t) => css(screen.getByText(t + k).element()).fontSize);
+    expect(['sm', 'md', 'lg', 'plain'].map(sizes)).toEqual([['12px', '12px'], ['14px', '12px'], ['16px', '14px'], ['14px', '14px']]);
+  });
+
   test('variant card: a checked card under the pointer keeps its primary border, not the gray hover edge', async () => {
     await render(<CheckboxGroup aria-label="Add-ons" variant="card" defaultValue={['a']}>
       <Checkbox value="a" description="Rp 15.000">Gift wrap</Checkbox>
