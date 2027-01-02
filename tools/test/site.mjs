@@ -723,7 +723,7 @@ await inParallel(opened, workers, async (p, w) => {
   const beside = await page.locator('.site-side').getByRole('link', { name: 'DataGrid', exact: true }).waitFor({ timeout: 5000 }).then(() => '', (e) => String(e.message).split('\n')[0]);
   t('widened, the page has its section\'s list beside it', !beside, beside);
   // The site's own pages load when someone goes to one.
-  const showcase = await page.locator('.srp-navbar').getByRole('link', { name: 'Showcase' }).click({ timeout: 5000 }).then(() => page.waitForFunction(() => /whole screens/i.test(document.querySelector('main h1')?.textContent ?? ''), null, { timeout: 10000 })).then(() => '', (e) => String(e.message).split('\n')[0]);
+  const showcase = await page.locator('.srp-navbar').getByRole('link', { name: 'Showcase' }).click({ timeout: 5000 }).then(() => page.waitForFunction(() => /^showcase$/i.test(document.querySelector('main h1')?.textContent ?? ''), null, { timeout: 10000 })).then(() => '', (e) => String(e.message).split('\n')[0]);
   t('a link from a docs page opens the showcase', !showcase && !errors.length, showcase || errors.join('; '));
   await context.close();
 }
