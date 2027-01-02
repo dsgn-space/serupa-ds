@@ -8,6 +8,7 @@ import { Heading } from '../../src/components/Heading/Heading';
 import { SearchInput } from '../../src/components/SearchInput/SearchInput';
 import { pageLanguage } from './language';
 import { COUNT, groupId, pagesOf, type NavSection, type Page } from './pages';
+import { Picture } from './Picture';
 import { Shell } from './Shell';
 import { englishProps, say } from './words';
 import { loadStories, StoryView, type StoryEntry } from './stories';
@@ -82,9 +83,13 @@ function Preview({ file }: { file: string }) {
   </div>;
 }
 
+// A pattern is a whole screen, as a laptop shows it. A block is a part of one, so it's drawn closer.
+const SCREEN = { pattern: { width: 1200, height: 750 }, block: { width: 880, height: 550 } };
+
 export function PageCard({ page, headingLevel = 3 }: { page: Page; headingLevel?: 2 | 3 }) {
   return <Card as="li" href={page.path} className="site-card" {...englishProps()}>
     {page.component && page.stories && <Preview file={page.stories} />}
+    {page.part && page.example && <Picture story={`${page.id}--${page.example}`} {...SCREEN[page.section === 'Patterns' ? 'pattern' : 'block']} />}
     {/* The status sits beside the name, not in the header's action column, which would hold the summary to a
         narrower column for the card's whole height. */}
     <CardHeader headingLevel={headingLevel} description={page.summary || undefined}
@@ -121,7 +126,7 @@ export function Index({ section }: { section: NavSection }) {
       </div>}
       {groups.map((g) => <section key={g.title} id={g.title ? groupId(g.title) : undefined} aria-label={say(g.title || section.label)} className="site-index__group">
         {g.title && <Heading level={2} className="site-h site-h2">{say(g.title)}</Heading>}
-        <ul className="site-grid" role="list" lang={englishProps().lang}>{g.pages.map((p) => <PageCard key={p.path} page={p} headingLevel={g.title ? 3 : 2} />)}</ul>
+        <ul className="site-grid" data-screens={g.pages.some((p) => p.part) || undefined} role="list" lang={englishProps().lang}>{g.pages.map((p) => <PageCard key={p.path} page={p} headingLevel={g.title ? 3 : 2} />)}</ul>
       </section>)}
       {!groups.length && <EmptyState announce icon="search_off" title={say('Nothing matches “{query}”', { query })} description={say(section.label === 'Components' ? 'Try a shorter word, or what the component does.' : 'Try a shorter word, or what it’s for.')} />}
     </div>
