@@ -22,16 +22,6 @@
   - /url: "#atlas"
 - text: Atlas. Updated 2 hours ago by the design team, 14 open tasks, due Friday.
 
-# FooterBand
-- heading "Workspace name" [level=3]
-- paragraph: Shown to everyone you invite.
-- textbox "Workspace name": Atlas Studio
-- paragraph: Up to 32 characters
-- button "Save"
-- heading "Delete workspace" [level=3]
-- paragraph: Removes every project and file. You can't undo this.
-- button "Delete workspace"
-
 # FooterLayouts
 - heading "Delete project?" [level=3]
 - paragraph: This removes every file in Atlas.

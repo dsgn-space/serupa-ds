@@ -149,14 +149,12 @@ export const CardBody = /* @__PURE__ */ named('CardBody', CardBodyRender);
 export interface CardFooterProps extends React.HTMLAttributes<HTMLDivElement> {
   /** Where the actions sit: 'end' (default), 'start' or 'between' (the first at the start, the rest at the end: give them a wrapper). */
   justify?: 'start' | 'end' | 'between' | undefined;
-  /** Sets the footer on its own band across the bottom of the card, a step grayer behind a line: for a settings card's Save. Put a short note first with justify="between". Default: false. */
-  band?: boolean | undefined;
 }
 
 function CardFooterRender({ ref, ...props }: CardFooterProps & React.RefAttributes<HTMLDivElement>) {
-  const rest = omit(props, { justify: 1, band: 1, className: 1 });
+  const rest = omit(props, { justify: 1, className: 1 });
   const j = oneOf(['start', 'end', 'between'] as const, props.justify, 'end');
-  return <div {...rest} ref={ref} className={cn('srp-card__footer', j !== 'end' && 'srp-card__footer--' + j, props.band && 'srp-card__footer--band', props.className)} />;
+  return <div {...rest} ref={ref} className={cn('srp-card__footer', j !== 'end' && 'srp-card__footer--' + j, props.className)} />;
 }
 
 /** The card's actions, in a wrapping row at the end. */

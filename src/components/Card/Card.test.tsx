@@ -225,21 +225,6 @@ describe('Card', () => {
     expect(flexAlign(css(q('#def .srp-card__footer')).justifyContent)).toBe('flex-end');
   });
 
-  test('footer band: reaches the card\'s edges at every padding, with its actions in line with the text above; only the band has a fill and a line', async () => {
-    await render(<Col>{(['none', 'sm', 'md', 'lg'] as const).map((p) => <Card key={p} id={'b' + p} padding={p}><CardBody>Name</CardBody><CardFooter band justify="start">Save</CardFooter></Card>)}
-      <Card padding="none" id="outer"><Card id="inner"><CardFooter band>Save</CardFooter></Card></Card>
-      <Card id="bare"><CardFooter>Save</CardFooter></Card></Col>);
-    for (const id of ['bnone', 'bsm', 'bmd', 'blg', 'inner']) {
-      const card = el(id).getBoundingClientRect(), f = el(id).lastElementChild!, r = f.getBoundingClientRect();
-      // Inside the card's 1px border, on three sides.
-      expect([r.left - card.left, card.right - r.right, card.bottom - r.bottom].map(Math.round), id).toEqual([1, 1, 1]);
-      if (id !== 'bnone' && id !== 'inner') expect(css(f).paddingLeft, id).toBe(css(el(id)).paddingLeft);
-      expect([css(f).backgroundColor, css(f).borderTopWidth], id).toEqual([color('var(--fill-tertiary)'), '1px']);
-    }
-    const bare = css(el('bare').lastElementChild);
-    expect([bare.backgroundColor, bare.borderTopWidth]).toEqual(['rgba(0, 0, 0, 0)', '0px']);
-  });
-
   test('href: the card stays a <div> (or as), and its CardHeader title is the link, named by the title only; its area covers the card; target _blank adds rel="noopener noreferrer"; ref is the card', async () => {
     const r = React.createRef<HTMLElement>();
     await render(<Col><Card id="lnk" ref={r} href="#here" as="article" data-x="y"><CardHeader title="Atlas" description="Updated" /><CardBody>Six tasks</CardBody></Card><Card id="blank" href="#x" target="_blank"><CardHeader title="Out" /></Card></Col>);

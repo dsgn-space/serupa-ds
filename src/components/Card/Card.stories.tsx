@@ -3,8 +3,6 @@ import type { Meta, StoryObj } from '@storybook/react-vite';
 import { Card, CardBody, CardFooter, CardHeader } from './Card';
 import { Badge } from '../Badge/Badge';
 import { Button } from '../Button/Button';
-import { Input } from '../Input/Input';
-import { Text } from '../Text/Text';
 
 const meta = {
   title: 'Components/Content/Card',
@@ -76,22 +74,6 @@ export const FooterLayouts: Story = {
   render: () => <div className="flex flex-col gap-4" style={{ maxWidth: 400 }}>
     <Card><CardHeader title="Delete project?" description="This removes every file in Atlas." /><CardFooter><Button variant="secondary">Cancel</Button><Button destructive>Delete</Button></CardFooter></Card>
     <Card><CardBody>Step 2 of 3</CardBody><CardFooter justify="between"><Button variant="ghost">Back</Button><div className="flex gap-2"><Button variant="secondary">Skip</Button><Button>Next</Button></div></CardFooter></Card>
-  </div>,
-};
-
-/** A settings card's Save on its own band, with a short note beside it. */
-export const FooterBand: Story = {
-  name: 'Footer on a band',
-  render: () => <div className="flex flex-col gap-4" style={{ maxWidth: 480 }}>
-    <Card>
-      <CardHeader title="Workspace name" description="Shown to everyone you invite." />
-      <CardBody><Input aria-label="Workspace name" defaultValue="Atlas Studio" /></CardBody>
-      <CardFooter band justify="between"><Text size="sm" tone="muted">Up to 32 characters</Text><Button size="sm">Save</Button></CardFooter>
-    </Card>
-    <Card variant="filled">
-      <CardHeader title="Delete workspace" description="Removes every project and file. You can't undo this." />
-      <CardFooter band><Button size="sm" destructive>Delete workspace</Button></CardFooter>
-    </Card>
   </div>,
 };
 
