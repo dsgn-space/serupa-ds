@@ -129,7 +129,7 @@ With Ctrl, ⌘ or Alt held, a resize handle leaves the arrows, Home and End to t
 | `loading` | boolean | `false` | Its rows are loading: sets `aria-busy` on the table. Pair it with `TableLoadingRows` |
 | `containerProps` | div props | none | Go to the scrolling frame, which has `data-component="table"`. An `aria-label` or `aria-labelledby` here names the frame only while it scrolls (when it's a region); a caption takes precedence |
 
-It leaves out `description` and `variant` of Checkbox's props. It takes no `children`.
+It leaves out `description` and `variant`, `labelPlacement`, `icon` of Checkbox's props. It takes no `children`.
 
 `className`, `ref` and everything else go to the `<table>`.
 

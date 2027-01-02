@@ -9,6 +9,7 @@ interface RadioGroupProps<V extends number | string = number | string> extends O
     orientation?: "horizontal" | "vertical" | undefined;
     size?: "lg" | "md" | "sm" | undefined;
     variant?: "card" | "plain" | undefined;
+    labelPlacement?: "end" | "start" | undefined;
     invalid?: boolean | undefined;
     disabled?: boolean | undefined;
     required?: boolean | undefined;
@@ -21,6 +22,8 @@ interface RadioProps extends Omit<React.InputHTMLAttributes<HTMLInputElement>, "
     description?: React.ReactNode | undefined;
     invalid?: boolean | undefined;
     variant?: "card" | "plain" | undefined;
+    labelPlacement?: "end" | "start" | undefined;
+    icon?: IconSource | undefined;
 }
 declare const RadioGroup: (<V extends number | string = number | string>(props: RadioGroupProps<V> & React.RefAttributes<HTMLDivElement>) => null | React.ReactElement) & {
     displayName?: string;

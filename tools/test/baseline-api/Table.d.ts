@@ -33,7 +33,7 @@ interface TableRowProps extends React.HTMLAttributes<HTMLTableRowElement> {
     target?: string | undefined;
     rel?: string | undefined;
 }
-interface TableSelectCellProps extends Omit<CheckboxProps, "children" | "description" | "size" | "variant"> {
+interface TableSelectCellProps extends Omit<CheckboxProps, "children" | "description" | "icon" | "labelPlacement" | "size" | "variant"> {
     label: string;
     inHeader?: boolean | undefined;
     cellProps?: React.TdHTMLAttributes<HTMLTableCellElement> | undefined;

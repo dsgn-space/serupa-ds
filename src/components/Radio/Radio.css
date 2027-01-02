@@ -55,6 +55,9 @@
 /* A required group with nothing picked once people try to send the form: as Input (:user-invalid). */
 .srp-radio__input:user-invalid { --srp-radio-bd: var(--radio-invalid, var(--danger)); --srp-radio-ring: var(--radio-invalid, var(--danger)); }
 @media (hover: hover) { .srp-radio:hover .srp-radio__input:user-invalid { --srp-radio-bd: var(--radio-invalid, var(--danger)); --srp-radio-ring: var(--radio-invalid, var(--danger)); } }
+/* icon: as big as the circle, centered on the label's first line, in a column of its own beside the text. */
+.srp-radio__lead { display: inline-flex; flex-shrink: 0; align-items: center; min-height: var(--srp-radio-lh); }
+.srp-radio__lead .srp-icon { font-size: var(--srp-radio-box); }
 .srp-radio__text { display: flex; flex-direction: column; min-width: var(--spacing-0); overflow-wrap: anywhere; }
 .srp-radio__description { color: var(--radio-description-color, var(--fg-secondary)); }
 /* Read-only: a default cursor and no hover or press change, since a click does nothing. */
@@ -78,6 +81,14 @@
   background: var(--radio-card-bg, var(--bg-raised));
 }
 .srp-radio--card .srp-radio__label { font-weight: var(--radio-card-label-weight, var(--font-medium)); }
+/* A card's description is a text size below its title; small's title is already the smallest. */
+.srp-radio--card .srp-radio__description { font-size: var(--text-xs); line-height: var(--text-xs--line-height); }
+.srp-radio--card.srp-radio--size-lg .srp-radio__description { font-size: var(--text-sm); line-height: var(--text-sm--line-height); }
+/* labelPlacement="start": the text first and the circle at the end of the row or card, as Switch's. The text takes the
+   room between them, and a stacked group stretches its rows, so the circles line up at the edge. The markup keeps its order. */
+.srp-radio--label-start .srp-radio__control { order: 1; }   /* stylelint-disable-line serupa/no-raw-value -- a place in the row, not a size */
+.srp-radio--label-start .srp-radio__text { flex: auto; }
+.srp-radio-group--label-start.srp-radio-group--vertical { align-items: stretch; }
 @media (hover: hover) { .srp-radio--card:hover:not([data-readonly], :has(.srp-radio__input:disabled), :has(.srp-radio__input:checked)) { border-color: var(--radio-card-border-hover, var(--border-strong)); } }
 .srp-radio--card:has(.srp-radio__input:checked) { --srp-radio-card-on: var(--radio-card-border-checked, var(--fg-accent)); border-color: var(--srp-radio-card-on); background: var(--radio-card-bg-checked, var(--accent-subtle)); }
 /* Under the pointer a checked card's tint is laid once more, and while held twice more. */

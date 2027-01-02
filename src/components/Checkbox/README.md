@@ -71,6 +71,16 @@ Drawn from the `WithDescription` story.
 </Field>
 ```
 
+- Pass an option's icon as `icon`, not inside the label: it gets its own column, and the description starts under the label rather than under the icon.
+- `labelPlacement="start"` puts the box at the end of each card, so the titles line up at the card's edge. Use it when the text leads, such as plans with a price, and keep one side for the whole group.
+
+```tsx
+<CheckboxGroup variant="card" labelPlacement="start" defaultValue={['wrap']}>
+  <Checkbox value="wrap" description="Rp 15.000">Gift wrap</Checkbox>
+  <Checkbox value="card" description="A printed note, free">Greeting card</Checkbox>
+</CheckboxGroup>
+```
+
 ### States
 
 | State | Look |
@@ -84,7 +94,7 @@ Drawn from the `WithDescription` story.
 | Invalid | `danger` border while unchecked, and a `danger` focus ring |
 | Read-only | Looks as it is, with a default cursor and no hover change |
 | Disabled | Neutral colors at full opacity: a `border` box, filled `fill-secondary` with a `fg-tertiary` tick when checked, and a `fg-tertiary` label; `not-allowed` cursor; also when a parent fieldset (`Field group disabled`) is disabled |
-| Card | A `bg-raised` card with a 1px `border` edge and 16px padding, the label in `font-medium`; `border-strong` under the pointer; checked, an `accent-subtle` fill and a `fg-accent` border (the tick shows it too); disabled, a `border-subtle` border, or a `fill-secondary` fill with a `border` edge when checked; the focus ring goes around the whole card; invalid, a `danger` border while unchecked; in forced colors, a checked card's border is Highlight |
+| Card | A `bg-raised` card with a 1px `border` edge and 16px padding, the label in `font-medium` and the description a text size smaller (`text-xs`, or `text-sm` in `lg`); `border-strong` under the pointer; checked, an `accent-subtle` fill and a `fg-accent` border (the tick shows it too); disabled, a `border-subtle` border, or a `fill-secondary` fill with a `border` edge when checked; the focus ring goes around the whole card; invalid, a `danger` border while unchecked; in forced colors, a checked card's border is Highlight |
 
 ### Do and don't
 
@@ -125,6 +135,8 @@ Drawn from the `WithDescription` story.
 | `indeterminate` | boolean | `false` | A dash, announced as "mixed". Set it from your state: a click clears it natively, and the next render puts it back if the prop is still true |
 | `invalid` | boolean | `false` | A danger border (while unchecked) and focus ring, and `aria-invalid` |
 | `variant` | `'plain'` \| `'card'` | the group's, or `'plain'` | `'card'`: the box, label and description in a bordered card pressed as a whole |
+| `labelPlacement` | `'end'` \| `'start'` | the group's, or `'end'` | The label after the box, or before it, which puts the box at the end of the row or card |
+| `icon` | icon \| node | | An icon, or a logo, before the label in a column of its own, so the label and description share one edge. Hidden from screen readers |
 | `readOnly` | boolean | `false` | Focusable and read out (`aria-readonly`), but clicks and Space don't change it; a checked box is still submitted |
 | `selectAll` | boolean | `false` | In a `CheckboxGroup`: checks or clears every other box; checked when all are, indeterminate when some are |
 
@@ -145,6 +157,7 @@ Everything else (`checked`, `defaultChecked`, `onChange`, `name`, `value`, `disa
 | `orientation` | `'vertical'` \| `'horizontal'` | `'vertical'` | Stacked, or a wrapping row |
 | `size` | `'sm'` \| `'md'` \| `'lg'` | | The boxes' size, unless a Checkbox sets its own |
 | `variant` | `'plain'` \| `'card'` | `'plain'` | Every box's look, unless one sets its own. Cards fill the column, or share a wrapping row (each at least 192px) with `orientation="horizontal"`, 12px apart |
+| `labelPlacement` | `'end'` \| `'start'` | `'end'` | Every label after its box, or before it, which puts the box at the end of the row or card. Unless one sets its own |
 | `invalid` | boolean | `false` | A danger border on every unchecked box, and `aria-invalid` on each box. Field's `error` sets it |
 | `disabled` | boolean | `false` | Disables every box |
 | `required` | boolean | `false` | At least one box must be checked |
