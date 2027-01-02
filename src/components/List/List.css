@@ -19,9 +19,9 @@
 /* divided="inset": the line starts where the row's text starts, after its avatar or icon, and runs to the row's end.
    It's the text's own ::before, placed at its static start and as wide as the row; the row clips the rest. */
 .srp-list--inset > .srp-list__item { overflow-x: clip; }
-.srp-list--inset > .srp-list__item + .srp-list__item .srp-list__text::before { --srp-list-rule: var(--sizing-full); content: ""; position: absolute; inset-block-start: var(--spacing-0); inline-size: var(--srp-list-rule); border-top: var(--list-border-width, var(--border-width-1)) solid var(--list-border, var(--separator)); pointer-events: none; }
+.srp-list--inset > .srp-list__item + .srp-list__item .srp-list__text::before { --srp-list-rule: var(--srp-list-line, var(--sizing-full)); content: ""; position: absolute; inset-block-start: var(--spacing-0); inline-size: var(--srp-list-rule); border-top: var(--list-border-width, var(--border-width-1)) solid var(--list-border, var(--separator)); pointer-events: none; }
 /* A row with nothing before its text, in a card: the line ends as far from the frame as it starts. */
-:where(.srp-list--card .srp-list--inset, .srp-list--card.srp-list--inset) > .srp-list__item + .srp-list__item:where(:not(:has(.srp-list__leading))) .srp-list__text::before { --srp-list-rule: calc(var(--sizing-full) - 2 * var(--srp-list-px)); }
+:where(.srp-list--card .srp-list--inset, .srp-list--card.srp-list--inset) > .srp-list__item:where(:not(:has(.srp-list__leading))) { --srp-list-line: calc(var(--sizing-full) - 2 * var(--srp-list-px)); }
 @property --srp-hover { syntax: '<number>'; inherits: false; initial-value: 0; }
 /* The pointer's tint fades in; picking a row is instant, so what fades is how much of the tint shows (--srp-hover). */
 .srp-list__item { position: relative; display: flex; align-items: center; gap: var(--list-gap, var(--spacing-3)); padding-inline-end: var(--srp-list-px); transition: --srp-hover var(--motion-hover) var(--ease-move); }
