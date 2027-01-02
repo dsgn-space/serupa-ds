@@ -137,7 +137,7 @@ export function Poll({ question = 'Where should the summer party be?', options =
     <div className="min-h-screen bg-bg text-fg">
       <SkipLink />
       <SiteHeader links={LINKS} current="Polls" search={false} />
-      <Container as="main" size="prose" className="py-8 outline-none sm:py-12" id="main">
+      <Container as="main" size="prose" className="py-8 outline-none" id="main">
         <Stack gap={8}>
           <OfflineBanner online={online} placement="inline">These results are from when the page loaded. Voting needs a connection.</OfflineBanner>
           <PageHeader breadcrumb={[{ label: 'Polls', href: '#polls' }, { label: question }]} title={question}

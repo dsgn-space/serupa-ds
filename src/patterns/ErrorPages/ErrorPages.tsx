@@ -93,7 +93,7 @@ export function ErrorPage({ kind, onRetry, home = '/', reference }: ErrorPagePro
       <header className="border-b border-separator bg-bg-raised">
         <Container size="lg" className="flex min-h-14 items-center"><a href={home} className="flex min-w-0 rounded-md text-base font-semibold text-fg no-underline"><Brand product={SITE} /></a></Container>
       </header>
-      <Container as="main" size="prose" className="py-12 outline-none" id="main">
+      <Container as="main" size="prose" className="py-8 outline-none" id="main">
         <Stack gap={4}>
           <EmptyState icon={<Illustration name={body.picture} size="lg" />} headingLevel={1} title={title} description={body.why} actions={body.actions} />
           {kind === 'not-found' ? (

@@ -140,7 +140,7 @@ export function Quiz({ title = 'Accessible forms: a quick check', questions = de
     <div className="flex min-h-screen flex-col bg-bg text-fg">
       <SkipLink />
       <AppHeader product="Acme Learning" size="prose"><Link href="#course">Back to the course</Link></AppHeader>
-      <Container as="main" size="prose" className="flex flex-col gap-8 py-8 outline-none sm:py-12" id="main" aria-busy={loading && !loadFailed ? true : undefined}>
+      <Container as="main" size="prose" className="flex flex-col gap-8 py-8 outline-none" id="main" aria-busy={loading && !loadFailed ? true : undefined}>
         <OfflineBanner online={online} placement="inline">Your answers stay here. Your score needs a connection to save.</OfflineBanner>
         <div className="flex flex-col gap-3">
           <div className="flex flex-wrap items-baseline justify-between gap-x-4 gap-y-1">
