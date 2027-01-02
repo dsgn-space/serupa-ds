@@ -4,6 +4,7 @@ import * as React from 'react';
 import { RangePickContext } from './pickContext';
 import { cn, domId, omit, useMergedRef, useIsoLayoutEffect } from '../../internal/cn';
 import { useAutoFocus } from '../../internal/focus';
+import { useServerStyles } from '../../internal/serverStyles';
 import { compare, isoDate, sameDay, toDay } from '../../internal/dates';
 import { calendarOf, type CalendarSystem } from '../../internal/calendars';
 import { named } from '../../internal/component';
@@ -62,7 +63,8 @@ function RangeCalendarRender({ ref, ...props }: RangeCalendarProps & React.RefAt
   const L = useSettings(words).labels;
   const rest = omit(props, { headingLevel: 1, weekNumbers: 1, value: 1, defaultValue: 1, onValueChange: 1, months: 1, month: 1, defaultMonth: 1, onMonthChange: 1, min: 1, max: 1, isDateDisabled: 1, locale: 1, calendar: 1, weekStartsOn: 1, autoFocus: 1, className: 1 } as const);
   const root = React.useRef<HTMLDivElement | null>(null);
-  const merged = useMergedRef(ref, (n: HTMLDivElement | null) => { root.current = n; });
+  // Under a strict CSP the server's style attributes are ignored, such as its own --calendar-day-size (serverStyles).
+  const merged = useServerStyles(useMergedRef(ref, (n: HTMLDivElement | null) => { root.current = n; }));
   // autoFocus lands on the first month's day that holds the Tab stop: the start, else today.
   useAutoFocus(props.autoFocus, () => root.current && root.current.querySelector<HTMLElement>('.srp-calendar__day[tabindex="0"]'));
   const locale = useLocale(props.locale);

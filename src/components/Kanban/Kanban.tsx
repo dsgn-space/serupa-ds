@@ -2,6 +2,7 @@
 import * as React from 'react';
 import { flushSync } from 'react-dom';
 import { cn, domId, omit, useMergedRef, useIsoLayoutEffect, useLatest } from '../../internal/cn';
+import { useServerStyles } from '../../internal/serverStyles';
 import { named } from '../../internal/component';
 import { announce } from '../../internal/announce';
 import { isComposing } from '../../internal/ime';
@@ -430,7 +431,8 @@ function KanbanRender({ ref, ...props }: KanbanProps<unknown> & React.RefAttribu
     setKept(targets);
   }
 
-  const mergedRef = useMergedRef(ref, (n) => { board.current = n; });
+  // Under a strict CSP the server's style attributes are ignored, such as a board's own --kanban-column-width (serverStyles).
+  const mergedRef = useServerStyles(useMergedRef(ref, (n) => { board.current = n; }));
   // Placeholders only for the first load: cards already shown stay while new ones load.
   const loading = props.loading && columns.every((c) => !c.items.length) ? (props.loadingLabel || L.loading) : null;
   const off = props.disabled || loading != null;
