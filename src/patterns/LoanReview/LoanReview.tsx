@@ -1,0 +1,157 @@
+'use client';
+import * as React from 'react';
+import { Badge } from '../../components/Badge/Badge';
+import { Button } from '../../components/Button/Button';
+import { Card } from '../../components/Card/Card';
+import { Container } from '../../components/Container/Container';
+import { Heading } from '../../components/Heading/Heading';
+import { Icon } from '../../components/Icon/Icon';
+import { OfflineBanner } from '../../components/OfflineBanner/OfflineBanner';
+import { Skeleton } from '../../components/Skeleton/Skeleton';
+import { SkipLink } from '../../components/SkipLink/SkipLink';
+import { Slider } from '../../components/Slider/Slider';
+import { Toaster, toast } from '../../components/Toast/Toast';
+import { EmptyLoadFailed } from '../../blocks/EmptyStates/EmptyStates';
+import { useLocale } from '../../internal/provider';
+import { LoanIncome } from './LoanIncome';
+import { LoanLetter } from './LoanLetter';
+import { MOST_OF_INCOME, monthly, nextStep, plural, shareOf, tooMuch, type LoanAnswer, type LoanApplication } from './loanSums';
+import { answerTime, money, percent } from './loanWords';
+
+/* Loan application review: one person's application, whether they can afford it, and the answer. For an app to copy.
+   What it carries (WCAG 2.2):
+   - 1.4.1: each check says Fine, Missing or Problem, and the income bar has its numbers in a list under it.
+   - 2.5.7: the amount moves with the keyboard as well as by dragging, and what's left to live on follows it.
+   - 3.3.4: an answer waits until it goes out, and can be taken back until then. A no shows the letter first.
+   - 2.4.3, 4.1.3: once there's an answer, focus goes to it, and one that can't be saved is taken back and says so.
+   Sending is the app's job: onAnswer gets each answer. Reject its promise when saving fails. */
+
+export type { LoanAnswer, LoanApplication } from './loanSums';
+export interface LoanReviewProps {
+  /** The application. Default: a demo of someone who asks for more than they can afford. */
+  application?: LoanApplication | undefined;
+  /** The answer given already, if any. */
+  defaultAnswer?: LoanAnswer | undefined;
+  /** The lender's day, "yyyy-mm-dd". Default: the demo's. */
+  today?: string | undefined;
+  /** When the answer goes out, "yyyy-mm-ddThh:mm". Until then it can be taken back. Default: the demo's. */
+  sendsAt?: string | undefined;
+  /** An answer was given, or taken back (null). Return its promise: a rejection puts it back and says so. */
+  onAnswer?: ((answer: LoanAnswer | null) => unknown) | undefined;
+  /** The application is on its way: one placeholder, named once. Default: false. */
+  loading?: boolean | undefined;
+  /** It failed to load: a message with Try again, which calls onRetry. Default: false. */
+  loadFailed?: boolean | undefined;
+  /** Loads it again, after a failed load. */
+  onRetry?: (() => void | Promise<unknown>) | undefined;
+  /** Whether the app can reach its server. Left out, it follows the browser; false shows “You’re offline” at the top of
+      the page, with what still works. */
+  online?: boolean | undefined;
+}
+
+const MARK = { yes: { name: 'check_circle', tone: 'text-success', word: 'Fine' }, no: { name: 'cancel', tone: 'text-danger', word: 'Problem' }, missing: { name: 'help', tone: 'text-warning', word: 'Missing' } } as const;
+
+/** One loan application, and the answer to it. */
+export function LoanReview({ application: a = tooMuch, defaultAnswer, today = '2026-03-25', sendsAt = '2026-03-25T18:00', onAnswer, loading = false, loadFailed = false, onRetry, online }: LoanReviewProps) {
+  const locale = useLocale(), ids = React.useId();
+  const step = nextStep(a), lends = step.kind === 'approve' || step.kind === 'offer';
+  const [amount, setAmount] = React.useState(lends ? step.amount : a.amount);
+  const [answer, setAnswer] = React.useState<LoanAnswer | null>(defaultAnswer ?? null);
+  const [refusing, setRefusing] = React.useState(false);
+  const decision = React.useRef<HTMLHeadingElement>(null), afterLetter = React.useRef<HTMLElement | null>(null);
+  // Another application starts with its own amount and no answer.
+  const [shown, setShown] = React.useState(a);
+  if (shown !== a) { setShown(a); setAmount(lends ? step.amount : a.amount); setAnswer(defaultAnswer ?? null); }
+
+  const drawn = React.useRef(true);
+  // every render: a press counts once for each time the page is drawn, so a double one sends once.
+  React.useEffect(() => { drawn.current = true; });
+  const save = (next: LoanAnswer | null) => {
+    if (!drawn.current) return;
+    drawn.current = false;
+    const before = answer;
+    setAnswer(next);
+    afterLetter.current = decision.current;   // the button that opened the letter is gone
+    setRefusing(false);
+    requestAnimationFrame(() => requestAnimationFrame(() => decision.current?.focus()));
+    void Promise.resolve().then(() => onAnswer?.(next)).catch(() => {
+      setAnswer((now) => (now === next ? before : now));
+      toast({ id: 'loan-answer', title: 'Your answer wasn’t saved', description: 'Nothing was sent. Try again.', tone: 'danger' });
+    });
+  };
+  const over = shareOf(a, amount) > MOST_OF_INCOME, first = a.person.split(' ')[0];
+
+  return (
+    <div className="min-h-screen bg-bg-sunken text-fg">
+      <SkipLink />
+      <main id="main" className="outline-none" aria-busy={loading && !loadFailed ? true : undefined}>
+        <Container size="xl" className="flex flex-col gap-8 py-8">
+          <OfflineBanner online={online} placement="inline">You can read the application. Answering it needs a connection.</OfflineBanner>
+          {loadFailed || loading ? (
+            <>
+              <Heading level={1}>Loan application</Heading>
+              <Card>{loadFailed ? <EmptyLoadFailed title="Couldn’t load the application" onRetry={onRetry} headingLevel={2} /> : <Skeleton shape="text" lines={8} label="Loading the application" />}</Card>
+            </>
+          ) : (
+            <>
+              <div className="flex flex-wrap items-start justify-between gap-4">
+                <div className="flex flex-col gap-2">
+                  <Heading level={1}>{a.person}</Heading>
+                  <p className="m-0 text-fg-secondary">{`Asks for ${money(a.amount, locale)} over ${plural(a.months, 'month')}, for ${a.purpose}.`}</p>
+                </div>
+                {answer ? null : <Badge tone={a.answerBy.slice(0, 10) === today ? 'warning' : 'neutral'}>{`Answer by ${answerTime(a.answerBy, today, locale)}`}</Badge>}
+              </div>
+              <div className="grid grid-cols-1 items-start gap-8 lg:grid-cols-5">
+                <div className="flex min-w-0 flex-col gap-8 lg:col-span-3">
+                  <section aria-labelledby={`${ids}-checks`} className="flex flex-col gap-4">
+                    <Heading level={2} size="lg" id={`${ids}-checks`}>What we checked</Heading>
+                    <Card padding="none">
+                      <ul role="list" className="m-0 list-none divide-y divide-separator p-0">
+                        {a.checks.map((c) => {
+                          const mark = c.ok ? MARK.yes : c.ok === null ? MARK.missing : MARK.no;
+                          return <li key={c.label} className="flex items-start gap-4 p-5"><Icon name={mark.name} size="lg" className={mark.tone} aria-label={mark.word} /><div className="min-w-0"><p className="m-0 font-semibold">{c.label}</p><p className="m-0 text-fg-secondary">{c.found}</p></div></li>;
+                        })}
+                      </ul>
+                    </Card>
+                  </section>
+                  <section aria-labelledby={`${ids}-month`} className="flex flex-col gap-4">
+                    <Heading level={2} size="lg" id={`${ids}-month`}>{`${first}’s month with this loan`}</Heading>
+                    <Card><LoanIncome application={a} amount={answer?.kind === 'yes' ? answer.amount : amount} /></Card>
+                  </section>
+                </div>
+                <Card as="section" variant="elevated" aria-labelledby={`${ids}-answer`} className="top-8 flex flex-col gap-5 lg:sticky lg:col-span-2">
+                  <Heading level={2} size="lg" id={`${ids}-answer`} ref={decision} tabIndex={-1} className="outline-none">
+                    {!answer ? 'Your answer' : answer.kind === 'yes' ? `You’re lending ${money(answer.amount, locale)}` : answer.kind === 'no' ? 'You said no' : `You asked for a new ${answer.missing}`}
+                  </Heading>
+                  {answer ? (
+                    <>
+                      <p className="m-0 text-fg-secondary">{`${first} hears at ${answerTime(sendsAt, today, locale)}. Until then you can change your mind.`}</p>
+                      <Button variant="secondary" className="w-full" onClick={() => save(null)}>Take it back</Button>
+                    </>
+                  ) : (
+                    <>
+                      {lends ? (
+                        <div className="flex flex-col gap-3">
+                          <p className="m-0"><span className="block text-4xl font-semibold tabular-nums">{money(amount, locale)}</span><span className="text-fg-secondary">{`${money(monthly(amount, a.months), locale)} a month`}</span></p>
+                          <Slider aria-label="How much to lend" min={500_000} max={a.amount} step={500_000} value={amount} onValueChange={setAmount} formatValue={(n) => money(n, locale)} />
+                          {step.kind === 'offer' ? <p className="m-0 text-sm text-fg-secondary">{`All ${money(a.amount, locale)} would take ${percent(shareOf(a, a.amount), locale)} of their income. ${money(step.amount, locale)} is the most that fits.`}</p> : null}
+                        </div>
+                      ) : <p className="m-0 text-fg-secondary">{step.kind === 'ask' ? `Nobody can decide without the ${step.missing}.` : a.checks.some((c) => c.ok === false) ? 'One of the checks is a reason to say no.' : 'No smaller amount would fit under our limit either.'}</p>}
+                      <div className="flex flex-col gap-3">
+                        {lends ? <Button size="lg" className="w-full" disabled={over} disabledReason={over ? `More than ${percent(MOST_OF_INCOME, locale)} of their income` : undefined} onClick={() => save({ kind: 'yes', amount })}>{`${amount === a.amount ? 'Lend' : 'Offer'} ${money(amount, locale)}`}</Button>
+                          : step.kind === 'ask' ? <Button size="lg" className="w-full" onClick={() => save({ kind: 'ask', missing: step.missing })}>{`Ask for a new ${step.missing}`}</Button> : null}
+                        {step.kind === 'no' || step.kind === 'offer' ? <Button size="lg" variant={step.kind === 'no' ? 'primary' : 'secondary'} className="w-full" aria-haspopup="dialog" onClick={() => { afterLetter.current = null; setRefusing(true); }}>Say no</Button> : null}
+                      </div>
+                    </>
+                  )}
+                </Card>
+              </div>
+            </>
+          )}
+        </Container>
+        <LoanLetter key={a.id} application={a} open={refusing} finalFocus={afterLetter} today={today} sendsAt={sendsAt} onClose={() => setRefusing(false)} onSend={(reasons) => save({ kind: 'no', reasons })} />
+        <Toaster />
+      </main>
+    </div>
+  );
+}

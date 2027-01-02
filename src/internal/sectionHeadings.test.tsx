@@ -14,6 +14,7 @@ const frame = () => new Promise((r) => requestAnimationFrame(() => requestAnimat
 // 24px h2s that don't take focus but are the screen's news, with why: "<Pattern>".
 const NEWS: Record<string, string> = {
   OrderStatus: "the order's state (\"On its way\") is the screen's headline, above the steps",
+  MemberCheckIn: 'who the person at the desk is, read from a step away',
   HelpCenter: "Faq's title, which sits above Faq's own 18px group headings, so it stays a step larger",
 };
 // Documents, where the page's own sections take the 24px page-section heading (and the invoice its 14px labels).

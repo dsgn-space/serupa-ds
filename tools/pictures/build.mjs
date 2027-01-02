@@ -43,6 +43,14 @@ export const PICTURES = {
   'src/components/Lightbox': { DUSK: () => hills('dusk', 100, 63), SEA: sea, TOWER: tower, FIELD: field },
   'src/components/Prose': { STEPS: steps },
 };
+/** Real photos, for the patterns where a drawing can't do the job: for each folder, the files of photos/ it uses. Who took
+    each one, and its license, is in photos/README.md. */
+export const PHOTOS = {
+  'src/patterns/StayPage': ['POOL', 'SEA_BED', 'PAVILION', 'REEF', 'SEA', 'TERRACE', 'PORCH', 'SUITE', 'GARDEN', 'BATHROOM'],
+  'src/patterns/RoomPicker': ['BATHROOM', 'GARDEN', 'PORCH', 'SEA', 'SEA_BED', 'SUITE', 'TERRACE'],
+  'src/patterns/StayCheckout': ['SEA_BED'],
+};
+const photo = (name) => fs.readFileSync(path.join(import.meta.dirname, 'photos', `${name}.avif`)).toString('base64');
 const uri = (p, scale) => 'data:image/png;base64,' + p.png(scale).toString('base64');
 const quoted = (k) => (/^\w+$/.test(k) ? k : `'${k}'`);
 const drawings = (set) => Object.entries(set).map(([k, f]) => `  ${quoted(k)}: '${text(f())}',\n`).join('');
@@ -56,6 +64,8 @@ export function files() {
   };
   for (const [dir, set] of Object.entries(PICTURES))
     out[`${dir}/${path.basename(dir).replace(/^./, (c) => c.toLowerCase())}Pictures.ts`] = `${BANNER}// The demo's pictures, inside the code so it loads nothing from another server.\n` + Object.entries(set).map(([k, f]) => `export const ${k} = '${uri(f(), 8)}';\n`).join('');
+  for (const [dir, names] of Object.entries(PHOTOS))
+    out[`${dir}/${path.basename(dir).replace(/^./, (c) => c.toLowerCase())}Photos.ts`] = '// Written by tools/pictures/build.mjs (npm run pictures) from tools/pictures/photos/: change the files there, not this one.\n// The demo\'s photos, inside the code so it loads nothing from another server. Each is CC BY 2.0: keep its credit.\n' + names.map((n) => `export const ${n} = 'data:image/avif;base64,${photo(n)}';\n`).join('');
   // A preview page is one plain HTML file, so its pictures go in it: every data URI marked with its picture's name.
   for (const [dir, set] of Object.entries(PICTURES)) {
     const file = `${dir}/preview.html`;
