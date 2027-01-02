@@ -37,7 +37,7 @@ describe('Patterns/Conference agenda', () => {
     const screen = await render(<Agenda onSavedChange={onSavedChange} />);
     // In Day 1's panel, the first: "Your agenda" holds a second Save for each saved session, in a kept panel hidden by
     // content-visibility, which Playwright's WebKit still counts as visible (it skips checkVisibility there).
-    const save = (title: string) => screen.getByRole('tabpanel').first().getByRole('button', { name: `Save: ${title}` });
+    const save = (title: string) => screen.getByRole('tabpanel').first().getByRole('button', { name: new RegExp(`^Saved?: ${title}$`) });
     await save('Tokens across five brands').click();
     expect(save('Tokens across five brands').element().getAttribute('aria-pressed')).toBe('true');
     await expect.poll(() => norm(document.body.textContent)).toContain('Saved. 1 session in your agenda.');

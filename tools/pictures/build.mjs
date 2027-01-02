@@ -55,7 +55,7 @@ export const PICTURES = {
   'src/patterns/Landing': { HILLS: () => hills('dusk', 200, 90), ANA: people.ana, BUDI: people.budi, CHEN: people.mei, DEWI: people.siti, KOFI: people.kofi },
   'src/patterns/ShareDialog': { ANA: people.ana, BUDI: people.budi, CHEN: people.mei },
   'src/patterns/PermissionRequest': { ANA: people.ana, BUDI: people.budi, CHEN: people.mei, DEWI: people.siti },
-  'src/patterns/PageShell': { ADA: people.ada, ANA: people.ana, BUDI: people.budi, CHEN: people.mei, DEWI: people.siti },
+  'src/patterns/PageShell': { ANA: people.ana, BUDI: people.budi, CHEN: people.mei, DEWI: people.siti },
   'src/patterns/Reviews': { ANA: people.ana, CHEN: people.mei, SARA: people.grace, KOFI: people.kofi, LENA: people.lena },
   'src/patterns/ReturnRequest': { LINEN: SHIRTS.LINEN, TOTE: () => tote('#e6cf9c', '#dbeafe'), BEANIE: () => beanie('#a1a1aa', '#ede9fe') },
   'src/patterns/Booking': { SEA: () => sea(160, 100), SUNSET: () => hills('sunset', 100, 63), NOON: () => hills('noon', 100, 63) },

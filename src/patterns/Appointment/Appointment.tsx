@@ -234,8 +234,10 @@ export function Appointment({ service = demoService, slots = demoSlots, today = 
                     <div className="flex flex-col gap-px overflow-hidden rounded-lg border border-separator bg-separator sm:flex-row">
                       <section aria-labelledby="day" className="flex flex-col gap-3 bg-bg p-5">
                         <h2 id="day" ref={dayHeading} tabIndex={-1} className={`${h2} outline-none`}>Day</h2>
-                        <Calendar ref={calendar} style={{ '--calendar-day-size': 'var(--spacing-10)' } as React.CSSProperties} className="mx-auto" aria-labelledby="day" aria-describedby="day-hint" value={picked} onValueChange={pickDay} min={today}
-                          defaultMonth={day(first ?? today)} isDateDisabled={closed} />
+                        <div className="-mx-3.5 sm:mx-0">
+                          <Calendar ref={calendar} style={{ '--calendar-day-size': 'var(--spacing-10)' } as React.CSSProperties} className="mx-auto" aria-labelledby="day" aria-describedby="day-hint" value={picked} onValueChange={pickDay} min={today}
+                            defaultMonth={day(first ?? today)} isDateDisabled={closed} />
+                        </div>
                         <p id="day-hint" className="m-0 text-sm text-fg-secondary">Days with no free times are struck through.</p>
                       </section>
                       <div className="flex min-w-0 flex-1 flex-col gap-4 bg-bg p-5">

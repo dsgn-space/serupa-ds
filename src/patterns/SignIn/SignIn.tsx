@@ -1,3 +1,4 @@
+'use client';
 import * as React from 'react';
 import { AuthCard, type AuthStep } from '../../blocks/AuthCard/AuthCard';
 import { OfflineBanner } from '../../components/OfflineBanner/OfflineBanner';

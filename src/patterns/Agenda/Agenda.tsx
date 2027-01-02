@@ -124,7 +124,7 @@ export function Agenda({ sessions = demo, defaultSaved = [], onSavedChange, load
               <p className="m-0 text-sm text-fg-secondary wrap-anywhere">{s.room} · Until {time(s.day, s.end)} · {s.track}</p>
               {clash[s.id]?.length ? <p className="m-0 pt-1 text-sm font-medium text-fg-warning">Clashes with {clash[s.id]!.join(' and ')}.</p> : null}
             </div>
-            <ToggleButton className="shrink-0" id={`${scope}-save-${s.id}`} size="sm" pressed={on} onPressedChange={(v) => toggle(s.id, v, scope)} aria-label={`Save: ${s.title}`}>{on ? 'Saved' : 'Save'}</ToggleButton>
+            <ToggleButton className="shrink-0" id={`${scope}-save-${s.id}`} size="sm" pressed={on} onPressedChange={(v) => toggle(s.id, v, scope)} aria-label={`${on ? 'Saved' : 'Save'}: ${s.title}`}>{on ? 'Saved' : 'Save'}</ToggleButton>
           </article>
         );
       })}

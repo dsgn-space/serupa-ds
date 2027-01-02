@@ -232,9 +232,11 @@ export function LeaveRequest({ balance = 12, holidays = demoHolidays, weekend = 
                       <h2 id={ids.dates} className={h2}>Dates</h2>
                       <p className="m-0 text-sm text-fg-secondary">Choose your first day away, then your last. Weekends and holidays are struck through and aren’t counted.</p>
                       <div className="flex flex-col gap-5 rounded-lg border border-separator p-5">
-                      <RangeCalendar ref={calendar} style={{ '--calendar-day-size': 'var(--spacing-10)' } as React.CSSProperties} className="mx-auto" aria-labelledby={ids.dates} aria-describedby={shownProblem ? ids.problem : undefined} months={2}
-                        month={month} onMonthChange={setMonth} min={today} isDateDisabled={closed} value={range}
-                        onValueChange={(_, { iso }) => { edited.current = true; setFailed(false); setRange(iso); }} />
+                      <div className="-mx-3.5 sm:mx-0">
+                        <RangeCalendar ref={calendar} style={{ '--calendar-day-size': 'var(--spacing-10)' } as React.CSSProperties} className="mx-auto" aria-labelledby={ids.dates} aria-describedby={shownProblem ? ids.problem : undefined} months={2}
+                          month={month} onMonthChange={setMonth} min={today} isDateDisabled={closed} value={range}
+                          onValueChange={(_, { iso }) => { edited.current = true; setFailed(false); setRange(iso); }} />
+                      </div>
                         {inView.length ? (
                           <div className="flex flex-col gap-2 border-t border-separator pt-4">
                             <h3 id={ids.holidays} className="m-0 text-sm font-semibold">Holidays</h3>
