@@ -39,6 +39,9 @@ export interface NumberInputProps extends Omit<InputProps, 'type' | 'actions' | 
       brought back within them (on blur or Enter), so a form can say "Quantity was reduced to 100"; "unreadable" when
       the text isn't a number and the previous one comes back, which is also said to screen readers. */
   onInvalidInput?: ((text: string, reason: 'range' | 'unreadable') => void) | undefined;
+  /** 'field' (default): the usual box. 'display': the amount is the page's main figure, large over a single line with no
+      box and no − and +, for a transfer, a top-up or a donation. */
+  variant?: 'field' | 'display' | undefined;
   /** The smallest allowed number. The field snaps to it when it loses focus. */
   min?: number | undefined;
   /** The largest allowed number. */
@@ -81,7 +84,7 @@ function NumberInputRender({ ref, ...props }: NumberInputProps & React.RefAttrib
   const sds = useSettings(words);
   // The callbacks read once: called through props, they could change props (and the options) for the compiler.
   const { onValueChange, onInvalidInput } = props;
-  const rest = omit(props, { size: 1, invalid: 1, startIcon: 1, prefix: 1, suffix: 1, className: 1, style: 1, value: 1, defaultValue: 1, onValueChange: 1, onInvalidInput: 1, min: 1, max: 1, step: 1, largeStep: 1, steppers: 1, clearable: 1, decrementLabel: 1, incrementLabel: 1, locale: 1, formatOptions: 1, numberingSystem: 1, currency: 1, minorUnits: 1 } as const);
+  const rest = omit(props, { size: 1, variant: 1, invalid: 1, startIcon: 1, prefix: 1, suffix: 1, className: 1, style: 1, value: 1, defaultValue: 1, onValueChange: 1, onInvalidInput: 1, min: 1, max: 1, step: 1, largeStep: 1, steppers: 1, clearable: 1, decrementLabel: 1, incrementLabel: 1, locale: 1, formatOptions: 1, numberingSystem: 1, currency: 1, minorUnits: 1 } as const);
   const size = oneOf(SIZES, useControlSize(props.size), 'md');
   const invalid = isInvalid(props.invalid, rest['aria-invalid']);
   // Without a locale from the prop or a provider: en-US on the server and while hydrating, then the browser's.
@@ -316,7 +319,9 @@ function NumberInputRender({ ref, ...props }: NumberInputProps & React.RefAttrib
   const longTouch = (e: React.MouseEvent) => { if (hold.current && hold.current.timer) e.preventDefault(); };   // a long touch
   const clickStep = (by: number) => { if (hold.current) hold.current = null; else press(by); };
   const mergedRef = useMergedRef(ref, nameRef, el);
-  const split = props.steppers === 'split';
+  const display = props.variant === 'display';
+  const steppers = display ? false : props.steppers;
+  const split = steppers === 'split';
   const clear = props.clearable && !locked && text !== '' ? <ClearButton field={el} onClear={() => { put(null); el.current?.focus(); }} /> : null;
   const minus = (
     <button type="button" tabIndex={-1} className="srp-number-input__step" aria-label={props.decrementLabel || sds.labels.decrease} aria-controls={rest.id}
@@ -326,7 +331,7 @@ function NumberInputRender({ ref, ...props }: NumberInputProps & React.RefAttrib
   );
   return (
     <>
-    <span className={cn('srp-input srp-number-input', 'srp-input--size-' + size, invalid && 'srp-input--invalid', rest.disabled && 'srp-input--disabled', readOnly && 'srp-input--readonly', props.steppers !== false && 'srp-number-input--steppers', split && 'srp-number-input--split', props.className)} data-invalid={invalid ? '' : undefined} data-disabled={rest.disabled ? '' : undefined} data-readonly={readOnly ? '' : undefined}
+    <span className={cn('srp-input srp-number-input', 'srp-input--size-' + size, invalid && 'srp-input--invalid', rest.disabled && 'srp-input--disabled', readOnly && 'srp-input--readonly', steppers !== false && 'srp-number-input--steppers', split && 'srp-number-input--split', display && 'srp-number-input--display', props.className)} data-invalid={invalid ? '' : undefined} data-disabled={rest.disabled ? '' : undefined} data-readonly={readOnly ? '' : undefined}
       style={props.style} data-component="number-input" data-size={size} onMouseDown={(e) => pressFocuses(el)(e)}>
       {split ? <span className="srp-number-input__steppers">{minus}</span> : null}
       {left != null && left !== false ? <span className="srp-input__icon srp-input__icon--start" aria-hidden>{left}</span> : null}
@@ -339,7 +344,7 @@ function NumberInputRender({ ref, ...props }: NumberInputProps & React.RefAttrib
         onChange={onChange} onBlur={onBlur} onKeyDown={onKeyDown} onFocus={rest.onFocus} />
       {affix.suffix}
       {name ? <input type="hidden" ref={raw} name={name} form={rest.form} disabled={rest.disabled} value={value == null ? '' : String(out(value))} /> : null}
-      {props.steppers !== false ? (
+      {steppers !== false ? (
         <span className="srp-number-input__steppers">
           {clear}
           {split ? null : minus}

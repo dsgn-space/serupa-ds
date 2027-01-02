@@ -40,10 +40,10 @@ describe('Patterns/Leave request', () => {
     expect([document.querySelectorAll('main').length, document.querySelector('h1')?.textContent]).toEqual([1, 'Request leave']);
     await expect.element(screen.getByRole('group', { name: 'Dates' })).toBeVisible();
     expect(screen.getByRole('radio').elements().map((r) => (r as HTMLInputElement).checked)).toEqual([true, false]);
-    expect([...document.querySelectorAll('dt')].map((d) => d.textContent)).toEqual(['You have', 'Waiting for approval', 'Left after those']);
+    expect([...document.querySelectorAll('dt')].map((d) => d.textContent)).toEqual(['Current balance', 'Pending approval', 'Remaining']);
     expect(dds()).toEqual(['12', '5', '7']);
     expect(screen.getByRole('list', { name: 'Holidays' }).getByRole('listitem').elements().map((li) => li.querySelector('time')?.getAttribute('datetime'))).toEqual(['2025-03-31', '2025-04-01', '2025-04-18']);
-    const mine = screen.getByRole('list', { name: 'Your requests' }).getByRole('listitem').elements();
+    const mine = screen.getByRole('list', { name: 'Recent requests' }).getByRole('listitem').elements();
     expect(mine.map((li) => li.textContent?.match(/Waiting|Approved|Declined/)?.[0])).toEqual(['Waiting', 'Approved']);
     await userEvent.tab();
     expect(active().getAttribute('href')).toBe('#main');
@@ -90,7 +90,7 @@ describe('Patterns/Leave request', () => {
     await screen.getByRole('button', { name: 'Send request' }).click();
     await expect.poll(() => onSubmit.mock.calls.length).toBe(1);
     expect(onSubmit).toHaveBeenCalledWith({ kind: 'annual', start: '2025-03-24', end: '2025-03-25', days: 2, note: 'Family visit' });
-    const list = screen.getByRole('list', { name: 'Your requests' });
+    const list = screen.getByRole('list', { name: 'Recent requests' });
     await expect.poll(() => active()).toBe(list.getByRole('listitem').first().element());
     expect(active().textContent).toContain('Waiting');
     expect(dds()).toEqual(['12', '7', '5']);
@@ -103,7 +103,7 @@ describe('Patterns/Leave request', () => {
     await pick('2025-03-24', '2025-03-25');
     await screen.getByRole('button', { name: 'Send request' }).click();
     await expect.poll(alertText).toBe('Couldn’t send the request. Try again.');
-    expect(screen.getByRole('list', { name: 'Your requests' }).getByRole('listitem').elements()).toHaveLength(2);
+    expect(screen.getByRole('list', { name: 'Recent requests' }).getByRole('listitem').elements()).toHaveLength(2);
     expect(day('2025-03-24').getAttribute('aria-label')).toContain(',');
     await screen.getByRole('radio', { name: /Unpaid leave/ }).click();
     await expect.poll(alertText).toBe('');
@@ -128,7 +128,7 @@ describe('Patterns/Leave request', () => {
   test('the requests that arrive once loading ends are the ones shown', async () => {
     const screen = await render(page({ loading: true, requests: [] }));
     await screen.rerender(page());
-    await expect.poll(() => screen.getByRole('list', { name: 'Your requests' }).getByRole('listitem').elements().length).toBe(2);
+    await expect.poll(() => screen.getByRole('list', { name: 'Recent requests' }).getByRole('listitem').elements().length).toBe(2);
   });
 });
 

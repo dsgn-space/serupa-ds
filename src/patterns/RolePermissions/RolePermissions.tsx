@@ -1,5 +1,7 @@
 'use client';
 import * as React from 'react';
+import { ChatBubble, CreditCard, Delete, Edit, PersonAdd, Visibility } from '../../material/outlined';
+import type { IconSource } from '../../components/Icon/Icon';
 import { Alert } from '../../components/Alert/Alert';
 import { Button } from '../../components/Button/Button';
 import { Checkbox } from '../../components/Checkbox/Checkbox';
@@ -30,7 +32,7 @@ import { Workspace } from '../../blocks/Workspace/Workspace';
 export interface Role { id: string; name: string; locked?: boolean | undefined }
 export interface Permission { id: string; label: string; allows: string; needs?: string[] | undefined;
   /** Beside its name. */
-  icon?: string | undefined }
+  icon?: IconSource | undefined }
 export type Grants = Record<string, string[]>;
 
 export interface RolePermissionsProps {
@@ -60,12 +62,12 @@ const demoRoles: Role[] = [
   { id: 'guest', name: 'Guest' },
 ];
 const demoPerms: Permission[] = [
-  { id: 'view', icon: 'visibility', label: 'View projects', allows: 'Open projects and read their tasks and comments' },
-  { id: 'comment', icon: 'chat_bubble', label: 'Comment', allows: 'Add comments to tasks', needs: ['view'] },
-  { id: 'edit', icon: 'edit', label: 'Edit projects', allows: 'Add, change and move tasks', needs: ['view'] },
-  { id: 'delete', icon: 'delete', label: 'Delete projects', allows: 'Delete a project and everything in it', needs: ['edit'] },
-  { id: 'invite', icon: 'person_add', label: 'Invite people', allows: 'Invite people to the workspace and set their role', needs: ['view'] },
-  { id: 'billing', icon: 'credit_card', label: 'Manage billing', allows: 'Change the plan and see invoices' },
+  { id: 'view', icon: Visibility, label: 'View projects', allows: 'See projects, tasks and comments' },
+  { id: 'comment', icon: ChatBubble, label: 'Comment', allows: 'Add comments to tasks', needs: ['view'] },
+  { id: 'edit', icon: Edit, label: 'Edit projects', allows: 'Create, edit and move tasks', needs: ['view'] },
+  { id: 'delete', icon: Delete, label: 'Delete projects', allows: 'Permanently delete projects and their tasks', needs: ['edit'] },
+  { id: 'invite', icon: PersonAdd, label: 'Invite people', allows: 'Invite members and set their role', needs: ['view'] },
+  { id: 'billing', icon: CreditCard, label: 'Manage billing', allows: 'Change the plan and view invoices' },
 ];
 const all = demoPerms.map((p) => p.id);
 const demoGrants: Grants = { owner: all, admin: ['view', 'comment', 'edit', 'delete', 'invite'], member: ['view', 'comment', 'edit'], guest: ['view'] };
@@ -153,10 +155,10 @@ export function RolePermissions({ roles = demoRoles, permissions = demoPerms, gr
         <Stack gap={0}>
           <OfflineBanner online={online} placement="inline" className="mb-6">Your changes stay here. Saving them needs a connection.</OfflineBanner>
           <PageHeader breadcrumb={[{ label: 'Workspace settings', href: '#workspace' }, { label: 'Roles' }]} title="Roles and permissions"
-            description="Choose what people in each role can do. Changes apply to everyone in the role once you save." />
+            description="Changes apply to everyone with the role." />
           {loadFailed ? <div className="pt-6"><EmptyLoadFailed title="Couldn’t load the roles" onRetry={onRetry} headingLevel={2} /></div>
             : loading ? <Card className="mt-6"><Skeleton shape="text" lines={6} label="Loading roles" /></Card> : (<>
-          {locked.length ? <p className="m-0 pt-6">{locked.map((r) => r.name).join(', ')} can do everything, and that can’t be changed, so the workspace always has someone who can.</p> : null}
+          {locked.length ? <p className="m-0 pt-6">{locked.map((r) => r.name).join(', ')} has full access. This can’t be changed.</p> : null}
           <div className="pt-4">
             <Table caption="What each role can do" hideCaption pinStart>
               <TableHead><TableRow>
@@ -170,7 +172,7 @@ export function RolePermissions({ roles = demoRoles, permissions = demoPerms, gr
                       <span className="flex items-start gap-3">
                         <span className="min-w-0">
                           <span className="block font-semibold">{p.label}</span>
-                          <span className="block text-sm text-fg-secondary">{p.allows}{p.needs?.length ? `. Needs ${p.needs.map(label).join(' and ')}` : ''}.</span>
+                          <span className="block text-sm text-fg-secondary">{p.allows}{p.needs?.length ? `. Requires ${p.needs.map(label).join(' and ')}.` : ''}</span>
                         </span>
                       </span>
                     </TableHeaderCell>
@@ -190,7 +192,7 @@ export function RolePermissions({ roles = demoRoles, permissions = demoPerms, gr
           <div className="flex flex-col items-start gap-3 pt-4">
             {failed ? <Alert tone="danger">Couldn’t save the roles. Try again; your changes are still here.</Alert> : null}
             <p className="m-0 text-sm text-fg-secondary" id="roles-changes" ref={changesLine} tabIndex={-1}>
-              {changes ? `${formatNumber(changes, locale)} ${changes === 1 ? 'change' : 'changes'} not saved yet.` : 'Everything is saved.'}
+              {changes ? `${formatNumber(changes, locale)} ${changes === 1 ? 'change' : 'changes'} not saved yet.` : 'All changes saved'}
             </p>
             {changes ? (
               <div className="flex flex-wrap gap-2">

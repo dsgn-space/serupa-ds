@@ -24,10 +24,10 @@ describe('Patterns/Billing', () => {
   test('one main and h1, the price and renewal day in the plan, usage in words, and each Download named with its invoice', async () => {
     const screen = await render(<SerupaProvider locale="en-GB"><Billing /></SerupaProvider>);
     expect([document.querySelectorAll('main').length, document.querySelector('h1')?.textContent]).toEqual([1, 'Billing']);
-    expect(main().textContent).toContain('Renews on 1 December 2026 for US$24.00.');
+    expect(main().textContent).toContain('4 seats at US$6.00 each. Renews on 1 December 2026.');
     await expect.element(screen.getByRole('meter', { name: 'Seats' })).toHaveAttribute('aria-valuetext', '4 of 10 seats');
     await expect.element(screen.getByRole('meter', { name: 'Storage' })).toHaveAttribute('aria-valuetext', '8.6 GB of 10 GB, almost full');
-    expect(main().textContent).toContain('Visa ending 4242Expires April 2028');
+    expect(main().textContent).toContain('Visa ending in 4242Expires April 2028');
     await expect.element(screen.getByRole('table', { name: 'Invoices' })).toBeVisible();
     expect(screen.getByRole('link', { name: /^Download the invoice of/ }).elements().map((e) => e.getAttribute('aria-label')))
       .toEqual(['Download the invoice of 1 November 2026', 'Download the invoice of 1 October 2026', 'Download the invoice of 1 September 2026']);
@@ -41,27 +41,35 @@ describe('Patterns/Billing', () => {
     const table = screen.getByRole('table');
     const heads = table.getByRole('columnheader').elements();
     const first = table.getByRole('row').elements()[1]!.querySelectorAll('td');
-    expect([heads[1], first[1], first[3]].map((c) => getComputedStyle(c!).textAlign)).toEqual(['end', 'end', 'end']);
+    expect([heads[2], first[2], first[4]].map((c) => getComputedStyle(c!).textAlign)).toEqual(['end', 'end', 'end']);
   });
 
-  test('a failed payment says so at the top with Update card, and its invoice says so in words', async () => {
-    const screen = await render(<Billing updateCardHref="#pay" invoices={[{ id: 'x', date: '2026-11-01', amount: 24, status: 'failed', href: '#x' }]} />);
+  test('who the invoices go to sits beside the payment method with Edit, and null leaves it out', async () => {
+    const screen = await render(<Billing editDetailsHref="#edit" />);
+    await expect.element(screen.getByText('billing@acme.example')).toBeVisible();
+    expect(screen.getByRole('link', { name: 'Edit billing details' }).element().getAttribute('href')).toBe('#edit');
+    await screen.rerender(<Billing details={null} />);
+    expect(screen.getByRole('heading', { name: 'Billing details' }).elements()).toHaveLength(0);
+  });
+
+  test('a failed payment says so at the top with Update, and its invoice says so in words', async () => {
+    const screen = await render(<Billing updateCardHref="#pay" invoices={[{ id: 'x', number: 'INV-0031', date: '2026-11-01', amount: 24, status: 'failed', href: '#x' }]} />);
     const alert = screen.getByRole('alert');
     await expect.element(alert.getByText(/^The payment on .+ failed$/)).toBeVisible();
-    await expect.element(alert.getByRole('link', { name: 'Update card' })).toHaveAttribute('href', '#pay');
+    await expect.element(alert.getByRole('link', { name: 'Update' })).toHaveAttribute('href', '#pay');
     await expect.element(screen.getByRole('table').getByText('Failed', { exact: true })).toBeVisible();
   });
 
   test('each way to pay is said in words, with the way to change it', async () => {
-    expect(methodText({ kind: 'card', brand: 'Visa', last4: '4242', expires: '2028-04' })).toBe('Visa ending 4242');
+    expect(methodText({ kind: 'card', brand: 'Visa', last4: '4242', expires: '2028-04' })).toBe('Visa ending in 4242');
     const screen = await render(<Billing updateCardHref="#pay" paymentMethod={{ kind: 'bank', bank: 'BCA', last4: '7781' }} />);
     const section = screen.getByRole('region', { name: 'Payment method' });
-    await expect.element(section.getByText('Direct debit from BCA, account ending 7781')).toBeVisible();
+    await expect.element(section.getByText('Direct debit from BCA, account ending in 7781')).toBeVisible();
     await expect.element(section.getByRole('link', { name: 'Change payment method' })).toHaveAttribute('href', '#pay');
-    expect(section.getByRole('link', { name: 'Update card' }).elements()).toHaveLength(0);
+    expect(section.getByRole('link', { name: 'Update' }).elements()).toHaveLength(0);
     await screen.rerender(<Billing paymentMethod={{ kind: 'ewallet', provider: 'GoPay', phoneLast4: '4410' }}
-      invoices={[{ id: 'x', date: '2026-11-01', amount: 24, status: 'failed', href: '#x' }]} />);
-    await expect.element(section.getByText('GoPay, phone ending 4410')).toBeVisible();
+      invoices={[{ id: 'x', number: 'INV-0031', date: '2026-11-01', amount: 24, status: 'failed', href: '#x' }]} />);
+    await expect.element(section.getByText('GoPay, phone ending in 4410')).toBeVisible();
     const alert = screen.getByRole('alert');
     await expect.element(alert.getByRole('link', { name: 'Change payment method' })).toBeVisible();
     expect(alert.element().textContent).toContain('Change your payment method to keep Team.');
@@ -72,8 +80,8 @@ describe('Patterns/Billing', () => {
     const screen = await render(<SerupaProvider locale="en-GB"><Billing paymentMethod={card} /></SerupaProvider>);
     const section = screen.getByRole('region', { name: 'Payment method' });
     await expect.element(section.getByText('Expires soon')).toBeVisible();
-    await expect.element(section.getByText('It runs out before the next payment on 1 December 2026. Update it to keep Team.')).toBeVisible();
-    await expect.element(section.getByRole('link', { name: 'Update card' })).toBeVisible();
+    await expect.element(section.getByText('This card expires before your next payment on 1 December 2026.')).toBeVisible();
+    await expect.element(section.getByRole('link', { name: 'Update' })).toBeVisible();
     // A card that lasts through the renewal month is fine.
     await screen.rerender(<SerupaProvider locale="en-GB"><Billing paymentMethod={{ ...card, expires: '2026-12' }} /></SerupaProvider>);
     expect(section.getByText('Expires soon').elements()).toHaveLength(0);
@@ -86,8 +94,8 @@ describe('Patterns/Billing', () => {
   test('with nothing on file, it says so, by when, and Add payment method', async () => {
     const screen = await render(<SerupaProvider locale="en-GB"><Billing paymentMethod={null} /></SerupaProvider>);
     const section = screen.getByRole('region', { name: 'Payment method' });
-    await expect.element(section.getByText('No payment method yet.')).toBeVisible();
-    await expect.element(section.getByText('Add one before 1 December 2026 to keep Team.')).toBeVisible();
+    await expect.element(section.getByText('No payment method', { exact: true })).toBeVisible();
+    await expect.element(section.getByText('Add one by 1 December 2026 to keep Team.')).toBeVisible();
     await expect.element(section.getByRole('link', { name: 'Add payment method' })).toBeVisible();
   });
 
@@ -96,7 +104,7 @@ describe('Patterns/Billing', () => {
     const screen = await render(<Billing onCancel={onCancel} />);
     await screen.getByRole('button', { name: 'Cancel plan' }).click();
     const dialog = screen.getByRole('alertdialog', { name: 'Cancel Team?' });
-    await expect.element(dialog.getByText(/stays active until .+ Nothing is deleted/)).toBeVisible();
+    await expect.element(dialog.getByText(/stays active until .+ your data is kept/)).toBeVisible();
     await dialog.getByRole('button', { name: 'Keep my plan' }).click();
     expect(screen.getByRole('alertdialog').elements()).toHaveLength(0);
     expect(onCancel).not.toHaveBeenCalled();
@@ -114,7 +122,7 @@ describe('Patterns/Billing', () => {
     fail = false;
     await dialog.getByRole('button', { name: 'Cancel plan' }).click();
     await expect.poll(() => screen.getByRole('alertdialog').elements()).toHaveLength(0);
-    expect(main().textContent).toContain('Active until 1 December 2026, then it stops. Nothing is deleted.');
+    expect(main().textContent).toContain('Active until 1 December 2026. Your data is kept after that.');
     await expect.poll(() => toasted('Canceled. Team stays active until 1 December 2026.')).toBe(true);
     await screen.getByRole('button', { name: 'Resume plan' }).click();
     expect(onResume).toHaveBeenCalledOnce();

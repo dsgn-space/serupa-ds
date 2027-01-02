@@ -28,7 +28,7 @@ describe('Patterns/Leaderboard', () => {
     expect(rows().slice(0, 5).map((r) => [r[0], r[1], r[3]])).toEqual([
       ['1st', 'Dewi Lestari', 'Up 1'], ['2nd', 'Chen Wei', 'Down 1'], ['Joint 3rd', 'Kofi Mensah', 'No change'], ['Joint 3rd', 'Sara Haddad', 'Up 3'], ['5th', 'Lena Vogel', 'Down 2'],
     ]);
-    expect(rows()[5]![0]).toBe('3 more people between');
+    expect(rows()[5]![0]).toBe('3 more members');
     expect(rows()[6]!.slice(0, 2)).toEqual(['9th', 'Ana LimaYou']);
     expect(norm(document.body.textContent)).toContain('You’re 9th of 9 this week, with 150 points.');
   });

@@ -1,5 +1,6 @@
 'use client';
 import * as React from 'react';
+import { Savings, Sell, Send as SendIcon } from '../../material/outlined';
 import { SkipLink } from '../../components/SkipLink/SkipLink';
 import { Button } from '../../components/Button/Button';
 import { Alert } from '../../components/Alert/Alert';
@@ -28,9 +29,9 @@ import { Stack } from '../../components/Stack/Stack';
      copies and says "Copied" when it has (4.1.3).
    - 3.3.2: the email box says how to separate addresses; 3.3.1: a bad one is named next to it, and one already
      invited is said so, before anything is sent.
-   - 3.3.4, 4.1.3: Send shows it's busy, and a toast says how many were sent; a send that fails says so next to the
+   - 3.3.4, 4.1.3: SendIcon shows it's busy, and a toast says how many were sent; a send that fails says so next to the
      button and keeps the addresses.
-   - 1.3.1, 1.4.1: who you've invited is a table with a caption; where each is ("Invited", "Joined", "Earned you $10")
+   - 1.3.1, 1.4.1: who you've invited is a table with a caption; where each is ("Invited", "Joined", "Earned $10")
      is said in words in a badge, not by color alone.
    - The rules are said in a sentence before the link: what each of you gets, and when.
    The invites are the app's: onInvite gets the addresses; reject its promise when they can't be sent. */
@@ -51,7 +52,7 @@ export interface ReferralProps {
   reward?: number | undefined;
   /** ISO 4217 currency. Default: "USD". */
   currency?: string | undefined;
-  /** Who you've invited, newest first. Default: demo invites. */
+  /** Your invites, newest first. Default: demo invites. */
   referrals?: ReferralInvite[] | undefined;
   /** Sends invites. Reject its promise when they can't be sent. */
   onInvite?: ((emails: string[]) => unknown) | undefined;
@@ -68,7 +69,7 @@ const demo: ReferralInvite[] = [
 const STATE: Record<ReferralState, { label: string; tone: BadgeTone }> = {
   invited: { label: 'Invited', tone: 'neutral' },
   joined: { label: 'Joined', tone: 'info' },
-  rewarded: { label: 'Earned you', tone: 'success' },
+  rewarded: { label: 'You earned', tone: 'success' },
 };
 const EMAIL = /^[^\s@]+@[^\s@.]+(\.[^\s@.]+)+$/;
 
@@ -128,7 +129,7 @@ export function Referral({ link = 'https://acme.example/r/ana-7k2', reward = 10,
         <Stack gap={0}>
           <OfflineBanner online={online} placement="inline" className="mb-6">You can copy your link. Sending invites needs a connection.</OfflineBanner>
           <PageHeader breadcrumb={[{ label: 'Account', href: '#account' }, { label: 'Invite friends' }]} title="Invite friends"
-            description={`Give ${money(reward)}, get ${money(reward)}. A friend gets ${money(reward)} off their first order, and you get ${money(reward)} in credit once it ships.`} />
+            description={`Your friend gets ${money(reward)} off their first order, and you get ${money(reward)} in credit.`} />
           <div className="flex flex-col gap-12 pt-6">
             <div className="grid items-start gap-x-12 gap-y-8 lg:grid-cols-5">
             <Card className="lg:col-span-3">
@@ -145,7 +146,7 @@ export function Referral({ link = 'https://acme.example/r/ana-7k2', reward = 10,
                   <CopyButton value={link} copiedLabel="Copied" size="md">Copy link</CopyButton>
                 </div>
                 <form onSubmit={send} noValidate aria-label="Invite by email" className="flex flex-col items-start gap-3">
-                  <Field label="Or invite by email" id="referral-emails" hint="Separate addresses with commas or new lines." error={problem ?? undefined} className="w-full">
+                  <Field label="Or invite by email" id="referral-emails" hint="Separate emails with commas or new lines." error={problem ?? undefined} className="w-full">
                     <Textarea rows={2} autoComplete="off" inputMode="email" autoCapitalize="off" autoCorrect="off" spellCheck={false} value={text} onChange={(e) => { setText(e.target.value); if (problem) setProblem(null); setFailed(false); }} />
                   </Field>
                   {failed ? <Alert tone="danger">Couldn’t send the invites. Try again; the addresses are still here.</Alert> : null}
@@ -157,9 +158,9 @@ export function Referral({ link = 'https://acme.example/r/ana-7k2', reward = 10,
               <Heading level={2} size="lg" id="how">How it works</Heading>
               <ol role="list" className="m-0 flex list-none flex-col gap-5 p-0">
                 {([
-                  { icon: 'send', title: 'Send your link', text: 'To anyone who hasn’t ordered from us.' },
-                  { icon: 'sell', title: `They get ${money(reward)} off`, text: 'Taken off their first order for them.' },
-                  { icon: 'savings', title: `You get ${money(reward)}`, text: 'In credit, once their order ships.' },
+                  { icon: SendIcon, title: 'Send your link', text: 'Share it with friends who are new to the store.' },
+                  { icon: Sell, title: `They get ${money(reward)} off`, text: 'Applied automatically to their first order.' },
+                  { icon: Savings, title: `You get ${money(reward)}`, text: 'Added to your account when their order ships.' },
                 ] as const).map((s) => (
                   <li key={s.title} className="flex items-start gap-4">
                     <IconTile icon={s.icon} />
@@ -171,7 +172,7 @@ export function Referral({ link = 'https://acme.example/r/ana-7k2', reward = 10,
             </div>
 
             <section aria-labelledby="invited" className="flex flex-col gap-4">
-              <h2 id="invited" className="m-0 text-lg font-semibold">Who you’ve invited</h2>
+              <h2 id="invited" className="m-0 text-lg font-semibold">Your invites</h2>
               {list.length ? (
                 <dl className="m-0 flex flex-wrap gap-x-12 gap-y-4">
                   {[

@@ -11,6 +11,15 @@
 /* split: − at the start, + at the end, as far from their edges, and the number in the middle. */
 .srp-number-input--split { padding-inline-start: var(--number-input-stepper-padding, var(--spacing-1)); }
 .srp-number-input--split .srp-input__field { text-align: center; }
+/* display: the amount as the page's main figure, large over one line. The line takes the focus and danger colors, and
+   grows to 2px. */
+.srp-number-input--display {
+  height: auto; min-height: var(--number-input-display-height, var(--spacing-16)); padding-inline: var(--spacing-0);
+  --input-border: var(--number-input-display-border, var(--border));
+  border-width: 0 0 var(--input-border-width, var(--border-width-1)); border-radius: var(--spacing-0); background: transparent;
+  font-size: var(--number-input-display-font-size, var(--text-4xl)); line-height: var(--text-4xl--line-height); font-weight: var(--number-input-display-font-weight, var(--font-semibold));
+}
+.srp-number-input--display:focus-within { box-shadow: inset 0 calc(var(--spacing-0) - var(--input-border-width, var(--border-width-1))) 0 var(--srp-input-ring); }
 .srp-number-input__steppers { display: inline-flex; align-items: center; gap: var(--number-input-stepper-gap, var(--spacing-0\.5)); flex-shrink: 0; }
 .srp-number-input__step {
   display: inline-flex; align-items: center; justify-content: center; padding: var(--number-input-stepper-padding, var(--spacing-1));

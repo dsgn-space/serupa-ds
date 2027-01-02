@@ -1,6 +1,6 @@
 {
   "All components (index.js)": [
-    0.1,
-    "+0.1 KiB on 2 Jan 2027: Radio and Checkbox tiles; Calendar and Kanban styles under a strict CSP"
+    0.2,
+    "+0.1 KiB on 2 Jan 2027: NumberInput's display variant and the StatusTracker summary; +0.1 KiB on 2 Jan 2027: Radio and Checkbox tiles; Calendar and Kanban styles under a strict CSP"
   ]
 }

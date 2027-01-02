@@ -1,5 +1,7 @@
 'use client';
 import * as React from 'react';
+import { CreditCard, Folder, Group, Shield } from '../../material/outlined';
+import type { IconData } from '../../material/types';
 import { Field } from '../../components/Field/Field';
 import { Select } from '../../components/Select/Select';
 import { SearchInput } from '../../components/SearchInput/SearchInput';
@@ -20,7 +22,7 @@ import { ANA, BUDI, CHEN, DEWI } from './activityLogPictures';
 
 /* Activity log: what people did in a workspace, newest first, with a search, a type filter, more on request, and an
    export. For an app to copy, as the record admins check after something changes. What it carries (WCAG 2.2):
-   - 1.3.1: the events are a table with a caption, so each cell is read with its column ("What happened", "Type", "When").
+   - 1.3.1: the events are a table with a caption, so each cell is read with its column ("Event", "Type", "When").
    - 1.3.1, 1.4.1: each event says what happened in a sentence ("changed Chen Wei's role to Admin"), and its type in
      words beside it, not only by color.
    - 4.1.3: how many events match is a status, so a search or a filter is said politely; Load more says what it added
@@ -61,9 +63,9 @@ export interface ActivityLogProps {
   online?: boolean | undefined;
 }
 
-const KINDS: { value: ActivityKind; label: string; icon: string }[] = [
-  { value: 'members', label: 'Members', icon: 'group' }, { value: 'billing', label: 'Billing', icon: 'credit_card' },
-  { value: 'security', label: 'Security', icon: 'shield' }, { value: 'projects', label: 'Projects', icon: 'folder' },
+const KINDS: { value: ActivityKind; label: string; icon: IconData }[] = [
+  { value: 'members', label: 'Members', icon: Group }, { value: 'billing', label: 'Billing', icon: CreditCard },
+  { value: 'security', label: 'Security', icon: Shield }, { value: 'projects', label: 'Projects', icon: Folder },
 ];
 const kindOf = (k: ActivityKind) => KINDS.find((x) => x.value === k)!;
 const kindLabel = (k: ActivityKind) => kindOf(k).label;
@@ -72,7 +74,7 @@ const kindLabel = (k: ActivityKind) => kindOf(k).label;
 const at = (hours: number) => Date.UTC(2026, 10, 12, 9) - hours * 3600_000;
 const demo: ActivityEvent[] = [
   { id: 'e1', time: at(1), actor: 'Ana Lima', avatar: ANA, action: 'changed Chen Wei’s role to Admin', kind: 'members' },
-  { id: 'e2', time: at(3), actor: 'Budi Santoso', avatar: BUDI, action: 'turned on two-step verification', kind: 'security' },
+  { id: 'e2', time: at(3), actor: 'Budi Santoso', avatar: BUDI, action: 'turned on two-factor authentication', kind: 'security' },
   { id: 'e3', time: at(5), actor: 'Ana Lima', avatar: ANA, action: 'invited fay@example.com as a Viewer', kind: 'members' },
   { id: 'e4', time: at(9), actor: 'Chen Wei', avatar: CHEN, action: 'created the project Website redesign', kind: 'projects' },
   { id: 'e5', time: at(26), actor: 'Ana Lima', avatar: ANA, action: 'changed the plan from Starter to Team', kind: 'billing' },
@@ -110,11 +112,11 @@ export function ActivityLog({ events = demo, pageSize = 8, onExport, loading = f
     <Workspace current="Settings">
         <Stack gap={6}>
           <OfflineBanner online={online} placement="inline">These are the events loaded before you went offline. New ones show when you’re back.</OfflineBanner>
-          <PageHeader title="Activity log" description="What people did in this workspace, newest first. Kept for a year."
+          <PageHeader title="Activity log" description="Events are kept for 12 months."
             primary={onExport && !loading && !loadFailed ? { label: 'Export', icon: 'download', variant: 'secondary', onSelect: () => onExport(found) } : undefined} />
           {loadFailed ? <EmptyLoadFailed title="Couldn’t load the activity log" onRetry={onRetry} headingLevel={2} /> : <>
             <div className="flex flex-wrap items-end gap-3">
-              <Field label="Search the log" className="min-w-0 grow basis-60">
+              <Field label="Search events" className="min-w-0 grow basis-60">
                 <SearchInput ref={search} value={query} onChange={(e) => refine(() => setQuery(e.target.value))} onClear={() => refine(() => setQuery(''))} clearLabel="Clear the search" />
               </Field>
               <Field label="Type" className="w-44">
@@ -126,22 +128,22 @@ export function ActivityLog({ events = demo, pageSize = 8, onExport, loading = f
 
             {loading ? (
               <Table caption="Events" hideCaption loading>
-                <TableHead><TableRow><TableHeaderCell>What happened</TableHeaderCell><TableHeaderCell>Type</TableHeaderCell><TableHeaderCell>When</TableHeaderCell></TableRow></TableHead>
+                <TableHead><TableRow><TableHeaderCell>Event</TableHeaderCell><TableHeaderCell>Type</TableHeaderCell><TableHeaderCell>When</TableHeaderCell></TableRow></TableHead>
                 <TableLoadingRows columns={3} rows={5} label="" />
               </Table>
             ) : !events.length ? (
               <EmptyState icon="history" title="Nothing has happened yet" headingLevel={2}
-                description="When people join, change settings or edit projects, it’s recorded here." />
+                description="Changes to members, settings and projects will appear here." />
             ) : !found.length ? (
               <EmptyNoResults query={query.trim() || kindLabel(kind as ActivityKind)} headingLevel={2}
                 title={(q) => (query.trim() ? `No events match “${q}”` : `No ${q.toLowerCase()} events`)}
-                description="Try other words, or another type." onClearFilters={() => {
+                description="Try a different search or type." onClearFilters={() => {
                   refine(() => { setQuery(''); setKind('all'); });
                   search.current?.focus();   // the button goes with the empty state: focus goes back to the search
                 }} />
             ) : <>
               <Table caption="Events" hideCaption>
-                <TableHead><TableRow><TableHeaderCell>What happened</TableHeaderCell><TableHeaderCell>Type</TableHeaderCell><TableHeaderCell>When</TableHeaderCell></TableRow></TableHead>
+                <TableHead><TableRow><TableHeaderCell>Event</TableHeaderCell><TableHeaderCell>Type</TableHeaderCell><TableHeaderCell>When</TableHeaderCell></TableRow></TableHead>
                 <TableBody>{rows.map((e) => (
                   <TableRow key={e.id}>
                     {/* No nowrap: the day and the time each keep to one line (FormattedDate), so on a phone the time goes

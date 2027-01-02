@@ -77,7 +77,7 @@ const sample = classNamesIn('<div className="flex  gap-2" /><p className={`p-3 $
 t('className="…" and the strings in className={…} are read, without a word glued to ${…}', JSON.stringify(sample.sort()) === JSON.stringify(['a', 'flex', 'gap-2', 'p-3', 'wrap-anywhere']), JSON.stringify(sample));
 const sel = classesIn('.md\\:flex, .hover\\:bg-x:hover > .a{color:red}\n@media (min-width: 40rem){.\\32 xl\\:p-1{background:url(a.png)}}');
 const inline = classesIn(inlineCss("<style>{'.page-shell__side { top: 0 }'}</style>"));
-t('a story\'s own <style> counts for that story (page-shell__side in PageShell.stories.tsx)', inline.has('page-shell__side'), JSON.stringify([...inline]));
+t('a story\'s own <style> counts for that story (page-shell__side, from a <style>)', inline.has('page-shell__side'), JSON.stringify([...inline]));
 t('a stylesheet\'s classes are read from its selectors, escapes included', ['md:flex', 'hover:bg-x', 'a', '2xl:p-1'].every((c) => sel.has(c)) && !sel.has('png') && sel.size === 4, JSON.stringify([...sel]));
 
 for (const f of files) {

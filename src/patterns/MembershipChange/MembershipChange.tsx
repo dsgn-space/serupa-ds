@@ -72,7 +72,7 @@ export function MembershipChange({ plans = demoPlans, current = 'anytime', nextP
     inFlight.current = true; setBusy(true); setFailed(false);
     void Promise.resolve().then(() => onChange?.(next)).then(() => { setDone(next); requestAnimationFrame(() => requestAnimationFrame(() => title.current?.focus())); }, () => setFailed(true)).finally(() => { inFlight.current = false; setBusy(false); });
   };
-  const says = tab === 'pause' ? `You pay nothing until ${date(back)}, and then it starts again by itself. We remind you a week before.`
+  const says = tab === 'pause' ? `You won’t be charged until ${date(back)}. We’ll remind you a week before it resumes.`
     : tab === 'plan' ? `It starts on ${date(nextPayment)}. Until then you have ${plan.name}, which is paid for.`
       : `You can come until ${date(dayBefore(nextPayment))}, which is paid for. After that we take nothing. No call and no form.`;
 
@@ -84,14 +84,14 @@ export function MembershipChange({ plans = demoPlans, current = 'anytime', nextP
         <Container size="md" className="flex flex-col gap-8 py-8">
           <OfflineBanner online={online} placement="inline">You can look at what each choice does. Changing anything needs a connection.</OfflineBanner>
           <div className="flex flex-col gap-2">
-            <Heading level={1} ref={title} tabIndex={-1} className="text-balance outline-none">{!done ? 'Your membership' : done.kind === 'pause' ? `Paused until ${date(back)}` : done.kind === 'plan' ? `${done.plan.name} from ${date(nextPayment)}` : `Your membership ends on ${date(dayBefore(nextPayment))}`}</Heading>
+            <Heading level={1} ref={title} tabIndex={-1} className="text-balance outline-none">{!done ? 'Manage membership' : done.kind === 'pause' ? `Paused until ${date(back)}` : done.kind === 'plan' ? `${done.plan.name} from ${date(nextPayment)}` : `Manage membership ends on ${date(dayBefore(nextPayment))}`}</Heading>
             <p className="m-0 text-fg-secondary">{done ? says : `${plan.name}, ${money(plan.price)} a month. The next payment is on ${date(nextPayment)}.`}</p>
           </div>
           {done ? null : (
             <div className="flex flex-col items-start gap-6">
               <SegmentedControl size="lg" aria-label="What would you like to do?" value={tab} onValueChange={(v) => { setTab(v); setFailed(false); }} options={[{ value: 'pause', label: 'Pause' }, { value: 'plan', label: 'Change plan' }, { value: 'cancel', label: 'Cancel' }]} />
               {tab === 'pause' ? (
-                <Field group label="How long?" className="w-full">
+                <Field group label="Pause for" className="w-full">
                   <RadioGroup variant="card" orientation="horizontal" value={String(months)} onValueChange={(v) => setMonths(Number(v))}>{Array.from({ length: longestPause }, (_, i) => i + 1).map((n) => <Radio key={n} value={String(n)} description={`Back on ${date(addMonths(nextPayment, n))}`}>{`${n} ${n === 1 ? 'month' : 'months'}`}</Radio>)}</RadioGroup>
                 </Field>
               ) : tab === 'plan' ? (
@@ -101,7 +101,7 @@ export function MembershipChange({ plans = demoPlans, current = 'anytime', nextP
               ) : null}
             </div>
           )}
-          {failed ? <Alert tone="danger" title="Nothing has changed">Something went wrong on our side. Your membership is as it was. Try again in a minute.</Alert> : null}
+          {failed ? <Alert tone="danger" title="Nothing has changed">Something went wrong on our side. Manage membership is as it was. Try again in a minute.</Alert> : null}
           <div className="flex flex-col items-start gap-4">
             {done ? <Button size="lg" variant="secondary" loading={busy} onClick={() => save(null)}>Take it back</Button> : (
               <>

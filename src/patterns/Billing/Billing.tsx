@@ -1,5 +1,6 @@
 'use client';
 import * as React from 'react';
+import { AccountBalance, AccountBalanceWallet, CreditCard } from '../../material/outlined';
 import { Heading } from '../../components/Heading/Heading';
 import { Button } from '../../components/Button/Button';
 import { Badge } from '../../components/Badge/Badge';
@@ -22,8 +23,8 @@ import { Workspace } from '../../blocks/Workspace/Workspace';
 import { IconTile } from '../../components/IconTile/IconTile';
 import { CARD_LOGOS } from './billingLogos';
 
-/* Billing: the plan with what it costs and when it renews, how much of it is used, how it's paid (a card, a direct
-   debit or an e-wallet), past invoices, and cancelling. For an app to copy. What it carries (WCAG 2.2, and the Ethical design rules):
+/* Billing: the plan with what it costs, how that adds up and when it renews, how much of it is used, how it's paid (a
+   card, a direct debit or an e-wallet), who the invoices go to, past invoices, and cancelling. For an app to copy. What it carries (WCAG 2.2, and the Ethical design rules):
    - The plan says what it costs and the day it renews, in the reader's locale, before anyone looks for it.
    - Cancelling takes no more steps than signing up: one button, then a dialog that says what changes and when, with
      Keep my plan and Cancel plan side by side, the same size. Nothing is deleted, and a canceled plan can be resumed.
@@ -44,6 +45,8 @@ export interface BillingPlan {
   price: number;
   currency: string;
   interval: 'month' | 'year';
+  /** The price of one seat per interval, for a plan paid by the seat: the plan says "4 seats at $6.00 each". */
+  seatPrice?: number | undefined;
   /** The next renewal, or the last day when canceled: "2026-12-01". */
   renews: string;
   /** Canceled: it stays active until `renews`, then stops. */
@@ -56,7 +59,9 @@ export type BillingPaymentMethod =
   | ({ kind: 'card' } & BillingCard)
   | { kind: 'bank'; bank: string; last4: string }
   | { kind: 'ewallet'; provider: string; phoneLast4: string };
-export interface BillingInvoice { id: string; date: string; amount: number; status: 'paid' | 'due' | 'failed'; href: string }
+/** Who the invoices are made out to, and the address they're sent to. */
+export interface BillingDetails { company: string; email: string; address: string }
+export interface BillingInvoice { id: string; /** Its number, as on the invoice: "INV-0031". */ number: string; date: string; amount: number; status: 'paid' | 'due' | 'failed'; href: string }
 
 export interface BillingProps {
   /** The plan. Default: a demo Team plan. */
@@ -67,6 +72,10 @@ export interface BillingProps {
   card?: BillingCard | undefined;
   /** How it's paid: a card, a direct debit or an e-wallet; null when nothing is on file yet. Wins over `card`. */
   paymentMethod?: BillingPaymentMethod | null | undefined;
+  /** Who the invoices are made out to and sent to; null leaves the section out. Default: a demo company. */
+  details?: BillingDetails | null | undefined;
+  /** Where Edit billing details leads. Default: "#billing-details". */
+  editDetailsHref?: string | undefined;
   /** Past invoices, newest first. */
   invoices?: readonly BillingInvoice[] | undefined;
   /** Cancel plan was confirmed. Return its promise: a rejection keeps the dialog open and says so. */
@@ -75,7 +84,7 @@ export interface BillingProps {
   onResume?: (() => void) | undefined;
   /** Where Change plan leads. Default: "#plans". */
   changePlanHref?: string | undefined;
-  /** Where Update card (or Change payment method, or Add payment method) leads. Default: "#card". */
+  /** Where Update (or Change payment method, or Add payment method) leads. Default: "#card". */
   updateCardHref?: string | undefined;
   /** Billing is on its way: placeholder parts, named once ("Loading billing"). Default: false. */
   loading?: boolean | undefined;
@@ -90,13 +99,14 @@ export interface BillingProps {
   online?: boolean | undefined;
 }
 
-const demoPlan: BillingPlan = { name: 'Team', price: 24, currency: 'USD', interval: 'month', renews: '2026-12-01' };
+const demoPlan: BillingPlan = { name: 'Team', price: 24, seatPrice: 6, currency: 'USD', interval: 'month', renews: '2026-12-01' };
 const demoUsage: BillingUsage = { seats: { used: 4, limit: 10 }, storageGb: { used: 8.6, limit: 10 } };
 const demoCard: BillingCard = { brand: 'Visa', last4: '4242', expires: '2028-04' };
+const demoDetails: BillingDetails = { company: 'Acme Inc.', email: 'billing@acme.example', address: 'Jl. Sudirman 21, Jakarta 12920, Indonesia' };
 const demoInvoices: BillingInvoice[] = [
-  { id: 'in3', date: '2026-11-01', amount: 24, status: 'paid', href: '#invoice-in3' },
-  { id: 'in2', date: '2026-10-01', amount: 24, status: 'paid', href: '#invoice-in2' },
-  { id: 'in1', date: '2026-09-01', amount: 24, status: 'paid', href: '#invoice-in1' },
+  { id: 'in3', number: 'INV-0031', date: '2026-11-01', amount: 24, status: 'paid', href: '#invoice-in3' },
+  { id: 'in2', number: 'INV-0030', date: '2026-10-01', amount: 24, status: 'paid', href: '#invoice-in2' },
+  { id: 'in1', number: 'INV-0029', date: '2026-09-01', amount: 24, status: 'paid', href: '#invoice-in1' },
 ];
 
 // "1 December 2026" in the reader's locale for "2026-12-01", read as that calendar day wherever the reader is; a
@@ -112,16 +122,16 @@ export function money(amount: number, currency: string, locale: string): string 
   return /^[a-z]{3}$/i.test(currency) ? formatNumber(amount, locale, { format: 'currency', currency }) : `${amount} ${currency}`;
 }
 
-/** The method in words: "Visa ending 4242", "Direct debit from BCA, account ending 7781", "GoPay, phone ending 4410". */
+/** The method in words: "Visa ending in 4242", "Direct debit from BCA, account ending in 7781", "GoPay, phone ending in 4410". */
 export function methodText(m: BillingPaymentMethod): string {
-  return m.kind === 'card' ? `${m.brand} ending ${m.last4}`
-    : m.kind === 'bank' ? `Direct debit from ${m.bank}, account ending ${m.last4}` : `${m.provider}, phone ending ${m.phoneLast4}`;
+  return m.kind === 'card' ? `${m.brand} ending in ${m.last4}`
+    : m.kind === 'bank' ? `Direct debit from ${m.bank}, account ending in ${m.last4}` : `${m.provider}, phone ending in ${m.phoneLast4}`;
 }
 
 const STATUS = { paid: ['Paid', 'success'], due: ['Due', 'warning'], failed: ['Failed', 'danger'] } as const;
 
 /** The billing page: the app’s frame, then main with the h1, the plan, usage, the card and the invoices. */
-export function Billing({ plan = demoPlan, usage = demoUsage, card = demoCard, paymentMethod, invoices = demoInvoices, onCancel, onResume,
+export function Billing({ plan = demoPlan, usage = demoUsage, card = demoCard, paymentMethod, details = demoDetails, editDetailsHref = '#billing-details', invoices = demoInvoices, onCancel, onResume,
   changePlanHref = '#plans', updateCardHref = '#card', loading = false, loadFailed = false, onRetry, invoicesFailed = false, online }: BillingProps) {
   const locale = useLocale();
   const [cancelled, setCancelled] = React.useState(!!plan.cancelled);
@@ -133,7 +143,7 @@ export function Billing({ plan = demoPlan, usage = demoUsage, card = demoCard, p
   const method = paymentMethod === undefined ? { kind: 'card' as const, ...card } : paymentMethod;
   const mark = method?.kind === 'card' ? CARD_LOGOS[method.brand.toLowerCase()] : undefined;
   // The way to fix the method names what it is: a card is updated, anything else is changed, and nothing is added.
-  const fix = !method ? 'Add payment method' : method.kind === 'card' ? 'Update card' : 'Change payment method';
+  const fix = !method ? 'Add payment method' : method.kind === 'card' ? 'Update' : 'Change payment method';
   // A card that runs out before the next payment ("2026-11" before a renewal on "2026-12-01") fails on that day.
   const runsOut = !cancelled && method?.kind === 'card' && method.expires < plan.renews.slice(0, 7);
 
@@ -166,7 +176,7 @@ export function Billing({ plan = demoPlan, usage = demoUsage, card = demoCard, p
     <Workspace current="Billing" busy={loading && !loadFailed}>
         <Stack gap={6}>
           <OfflineBanner online={online} placement="inline">This is your plan as it was when the page loaded. Changes and payments need a connection.</OfflineBanner>
-          <PageHeader title="Billing" description="Your plan, what it costs, and what you’ve paid." />
+          <PageHeader title="Billing" description="Manage your plan, payment method and invoices." />
           {loadFailed ? <EmptyLoadFailed title="Couldn’t load billing" onRetry={onRetry} headingLevel={2} /> : loading ? (
             ['Plan', 'Usage', 'Invoices'].map((t, i) => (
               <section key={t} aria-labelledby={`billing-loading-${i}`} className="flex flex-col gap-4">
@@ -189,16 +199,17 @@ export function Billing({ plan = demoPlan, usage = demoUsage, card = demoCard, p
                 <div className="flex flex-wrap items-center justify-between gap-3">
                   <p className="m-0 text-lg font-semibold wrap-anywhere">{plan.name}{cancelled ? <Badge tone="warning" className="ms-2">Canceled</Badge> : null}</p>
                   <div className="flex flex-wrap gap-2">
-                    {cancelled ? <Button ref={resumeButton} size="sm" onClick={resume}>Resume plan</Button> : <>
-                      <Button size="sm" href={changePlanHref} variant="outline">Change plan</Button>
-                      <Button size="sm" variant="ghost" onClick={() => ask(true)}>Cancel plan</Button>
+                    {cancelled ? <Button ref={resumeButton} onClick={resume}>Resume plan</Button> : <>
+                      <Button href={changePlanHref} variant="outline">Change plan</Button>
+                      <Button variant="ghost" onClick={() => ask(true)}>Cancel plan</Button>
                     </>}
                   </div>
                 </div>
                 <div className="mt-auto flex flex-col gap-1">
-                  <p className="m-0 text-fg-secondary"><span className="text-3xl font-semibold tabular-nums text-fg">{price}</span> a {plan.interval}</p>
+                  <p className="m-0 text-fg-secondary"><span className="text-3xl font-semibold tabular-nums text-fg">{price}</span> per {plan.interval}</p>
                   <p className="m-0 text-sm text-fg-secondary">
-                    {cancelled ? `Active until ${date(plan.renews)}, then it stops. Nothing is deleted.` : `Renews on ${date(plan.renews)} for ${price}.`}
+                    {cancelled ? `Active until ${date(plan.renews)}. Your data is kept after that.`
+                      : `${plan.seatPrice ? `${formatNumber(usage.seats.used, locale)} ${usage.seats.used === 1 ? 'seat' : 'seats'} at ${money(plan.seatPrice, plan.currency, locale)} each. ` : ''}Renews on ${date(plan.renews)}.`}
                   </p>
                 </div>
               </Card>
@@ -215,29 +226,44 @@ export function Billing({ plan = demoPlan, usage = demoUsage, card = demoCard, p
             </section>
             </div>
 
+            <div className={details ? 'grid grid-cols-1 gap-6 lg:grid-cols-2' : 'grid grid-cols-1 gap-6'}>
             <section aria-labelledby="billing-card" className="flex flex-col gap-4">
               <Heading level={2} size="lg" id="billing-card">Payment method</Heading>
-              <Card className="flex flex-row flex-wrap items-center gap-4">
+              <Card className="flex flex-1 flex-row flex-wrap items-center gap-4">
                 {/* A card shows its brand's mark, on white as on the card itself; anything else, what kind of thing it is. */}
                 {mark ? <span aria-hidden="true" className="inline-flex h-10 w-14 shrink-0 items-center justify-center rounded-md border border-separator bg-white p-2">{mark}</span>
-                  : <IconTile icon={method?.kind === 'bank' ? 'account_balance' : method?.kind === 'ewallet' ? 'account_balance_wallet' : 'credit_card'} />}
+                  : <IconTile icon={method?.kind === 'bank' ? AccountBalance : method?.kind === 'ewallet' ? AccountBalanceWallet : CreditCard} />}
                 <div className="flex min-w-0 grow basis-40 flex-col gap-0.5">
-                  <p className="m-0 font-medium wrap-anywhere">{method ? methodText(method) : 'No payment method yet.'}{runsOut ? <Badge tone="warning" className="ms-2">Expires soon</Badge> : null}</p>
+                  <p className="m-0 font-medium wrap-anywhere">{method ? methodText(method) : 'No payment method'}{runsOut ? <Badge tone="warning" className="ms-2">Expires soon</Badge> : null}</p>
                   {method?.kind === 'card' ? <p className="m-0 text-sm text-fg-secondary">Expires {date(method.expires)}</p> : null}
-                  {runsOut ? <p className="m-0 text-sm text-fg-secondary">It runs out before the next payment on {date(plan.renews)}. Update it to keep {plan.name}.</p>
-                    : !method && !cancelled ? <p className="m-0 text-sm text-fg-secondary">Add one before {date(plan.renews)} to keep {plan.name}.</p> : null}
+                  {runsOut ? <p className="m-0 text-sm text-fg-secondary">This card expires before your next payment on {date(plan.renews)}.</p>
+                    : !method && !cancelled ? <p className="m-0 text-sm text-fg-secondary">Add one by {date(plan.renews)} to keep {plan.name}.</p> : null}
                 </div>
-                <Button size="sm" variant="outline" href={updateCardHref}>{fix}</Button>
+                <Button variant="outline" href={updateCardHref}>{fix}</Button>
               </Card>
             </section>
+            {details ? (
+              <section aria-labelledby="billing-details" className="flex flex-col gap-4">
+                <Heading level={2} size="lg" id="billing-details">Billing details</Heading>
+                <Card className="flex flex-1 flex-row flex-wrap items-center gap-4">
+                  <div className="flex min-w-0 grow basis-40 flex-col gap-0.5">
+                    <p className="m-0 font-medium wrap-anywhere">{details.company}</p>
+                    <p className="m-0 text-sm text-fg-secondary wrap-anywhere">{details.email}</p>
+                    <p className="m-0 text-sm text-fg-secondary">{details.address}</p>
+                  </div>
+                  <Button variant="outline" href={editDetailsHref} aria-label="Edit billing details">Edit</Button>
+                </Card>
+              </section>
+            ) : null}
+            </div>
 
             <section aria-labelledby="billing-invoices" className="flex flex-col gap-4">
               <Heading level={2} size="lg" id="billing-invoices">Invoices</Heading>
-              {invoicesFailed ? <EmptyLoadFailed size="sm" headingLevel={3} title="Couldn’t load your invoices" description="Your plan and payment method above are up to date." onRetry={onRetry} />
+              {invoicesFailed ? <EmptyLoadFailed size="sm" headingLevel={3} title="Couldn’t load your invoices" description="Your plan and payment method aren’t affected." onRetry={onRetry} />
               : invoices.length ? (
                 <Table caption="Invoices" hideCaption pinEnd>
                   <TableHead><TableRow>
-                    <TableHeaderCell>Date</TableHeaderCell><TableHeaderCell align="end">Amount</TableHeaderCell>
+                    <TableHeaderCell>Date</TableHeaderCell><TableHeaderCell>Invoice</TableHeaderCell><TableHeaderCell align="end">Amount</TableHeaderCell>
                     <TableHeaderCell>Status</TableHeaderCell><TableHeaderCell align="end"><span className="sr-only">Download</span></TableHeaderCell>
                   </TableRow></TableHead>
                   <TableBody>{invoices.map((i) => (
@@ -245,6 +271,7 @@ export function Billing({ plan = demoPlan, usage = demoUsage, card = demoCard, p
                       {/* A table's dates are medium ("Nov 1, 2026"), as List search's, Referral's and Activity log's are: the long form
                           left Status past a phone's edge. Prose keeps the long form. */}
                       <TableCell className="whitespace-nowrap"><time dateTime={i.date}>{formatDate(i.date, locale, { dateStyle: 'medium' }) || i.date}</time></TableCell>
+                      <TableCell className="whitespace-nowrap">{i.number}</TableCell>
                       <TableCell align="end">{money(i.amount, plan.currency, locale)}</TableCell>
                       <TableCell><Badge tone={STATUS[i.status][1]}>{STATUS[i.status][0]}</Badge></TableCell>
                       <TableCell align="end" className="whitespace-nowrap"><Button size="sm" variant="ghost" startIcon="download" href={i.href} aria-label={`Download the invoice of ${date(i.date)}`}>Download</Button></TableCell>
@@ -256,7 +283,7 @@ export function Billing({ plan = demoPlan, usage = demoUsage, card = demoCard, p
           </>}
 
           <Dialog alert open={asking} onOpenChange={ask} finalFocus={resumeButton} title={`Cancel ${plan.name}?`}
-            description={`${plan.name} stays active until ${date(plan.renews)}, and you won’t be charged again. After that, the workspace moves to the Free plan. Nothing is deleted, and you can resume any time before then.`}>
+            description={`${plan.name} stays active until ${date(plan.renews)}, and you won’t be charged again. After that, your workspace moves to the Free plan and your data is kept.`}>
             <div className="flex flex-col gap-4">
               {failed ? <Alert tone="danger">Couldn’t cancel {plan.name}. Try again.</Alert> : null}
               <div className="flex flex-wrap gap-2">

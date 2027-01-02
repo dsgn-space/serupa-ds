@@ -32,9 +32,9 @@ export function LoanLetter({ application: a, open, today, sendsAt, finalFocus, o
   const reasons = all.filter((r) => !off.includes(r.id));
   const first = a.person.split(' ')[0];
   return (
-    <Dialog open={open} finalFocus={finalFocus} onOpenChange={(o) => { if (!o) onClose(); }} title={`Say no to ${a.person}`}
-      description={`It goes out at ${answerTime(sendsAt, today, locale)}. Until then you can take it back.`}
-      footer={<><Button variant="secondary" onClick={onClose}>Cancel</Button><Button type="submit" form={form}>Say no</Button></>}>
+    <Dialog open={open} finalFocus={finalFocus} onOpenChange={(o) => { if (!o) onClose(); }} title={`Decline to ${a.person}`}
+      description={`The applicant is notified at ${answerTime(sendsAt, today, locale)}. You can undo this until then.`}
+      footer={<><Button variant="secondary" onClick={onClose}>Cancel</Button><Button type="submit" form={form}>Decline</Button></>}>
       <form id={form} noValidate className="flex flex-col gap-6" onSubmit={(e) => { e.preventDefault(); setAsked(true); if (reasons.length) onSend(reasons.map((r) => r.letter)); }}>
         <Field group label="Why" error={asked && !reasons.length ? 'Choose at least one reason. They have a right to know why.' : undefined}>
           <CheckboxGroup value={reasons.map((r) => r.id)} onValueChange={(v) => setOff(all.filter((r) => !v.includes(r.id)).map((r) => r.id))}>

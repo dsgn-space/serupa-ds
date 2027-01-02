@@ -116,12 +116,12 @@ export function LatePayment({ payment = { item: 'Phone', amount: 645_000, due: '
             </div>
             <div className="grid grid-cols-1 items-start gap-8 lg:grid-cols-5">
               <div className="flex min-w-0 flex-col gap-5 lg:col-span-3">
-                <Field group label="What works for you?">
+                <Field group label="Payment options">
                   <RadioGroup variant="card" value={choice} onValueChange={(v) => { setChoice(v); setFailed(false); }}>
-                    <Radio value="now" description={`${money(owed)}, and it’s over.`}>Pay it today</Radio>
-                    <Radio value="split" description={`${money(half)} today and ${money(owed - half)} on ${date(secondHalf)}. No more fees.`}>Pay half today</Radio>
-                    <Radio value="later" description={`Any day until ${date(addDays(today, longest))}. The fee stops while you wait.`}>Pay on another day</Radio>
-                    <Radio value="help" description="We stop the fee for two weeks and call you to find a way.">I can’t pay this</Radio>
+                    <Radio value="now" description={`${money(owed)}. Clears your balance.`}>Pay it today</Radio>
+                    <Radio value="split" description={`${money(half)} today and ${money(owed - half)} on ${date(secondHalf)}. No further fees.`}>Pay half today</Radio>
+                    <Radio value="later" description={`Any day until ${date(addDays(today, longest))}. Late fees are paused until then.`}>Pay on another day</Radio>
+                    <Radio value="help" description="We’ll pause fees for two weeks and call you to agree on a plan.">I need more help</Radio>
                   </RadioGroup>
                 </Field>
                 {choice === 'later' ? (
@@ -131,11 +131,11 @@ export function LatePayment({ payment = { item: 'Phone', amount: 645_000, due: '
                 ) : null}
               </div>
               <Card as="section" variant="elevated" aria-labelledby={id} className="top-8 flex flex-col gap-5 lg:sticky lg:col-span-2">
-                <Heading level={2} size="lg" id={id}>What happens next</Heading>
+                <Heading level={2} size="lg" id={id}>Payment plan</Heading>
                 <div aria-live="polite">{next}</div>
                 {failed ? <Alert tone="danger" title="Nothing has changed">Something went wrong on our side, and no money was taken. Try again in a minute.</Alert> : null}
                 <Button size="lg" className="w-full" loading={busy} onClick={settle}>{answer.today ? `Pay ${money(answer.today)}` : choice === 'help' ? 'Call me' : to ? `Move it to ${date(to)}` : 'Move it'}</Button>
-                <p className="m-0 text-sm text-fg-secondary">Nobody else is told, and nobody will visit. Rather talk? Call <Link href={`tel:${phone.replace(/\s/g, '')}`}>{phone}</Link>.</p>
+                <p className="m-0 text-sm text-fg-secondary">Your information stays private. Need help? Call <Link href={`tel:${phone.replace(/\s/g, '')}`}>{phone}</Link>.</p>
               </Card>
             </div>
           </Container>

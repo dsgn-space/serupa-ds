@@ -41,7 +41,7 @@ export interface RecipeProps {
 }
 
 const demo: RecipeData = {
-  title: 'Red lentil soup', about: 'A thick, warming soup from the cupboard, ready in under an hour.', image: SOUP,
+  title: 'Red lentil soup', about: 'A hearty one-pot soup made with pantry staples.', image: SOUP,
   imageAlt: 'A bowl of orange lentil soup topped with herbs and a swirl of yoghurt',
   prep: 10, cook: 35, serves: 4,
   ingredients: [
@@ -104,7 +104,7 @@ export function Recipe({ recipe = demo }: RecipeProps) {
             <DescriptionList layout="split" className="md:col-span-2">
               <DescriptionItem term="Prep"><Duration value={recipe.prep} unit="minute" /></DescriptionItem>
               <DescriptionItem term="Cook"><Duration value={recipe.cook} unit="minute" /></DescriptionItem>
-              <DescriptionItem term="Ready in"><Duration value={recipe.prep + recipe.cook} unit="minute" /></DescriptionItem>
+              <DescriptionItem term="Total"><Duration value={recipe.prep + recipe.cook} unit="minute" /></DescriptionItem>
             </DescriptionList>
             </div>
             <div className="grid grid-cols-1 items-start gap-x-16 gap-y-10 md:grid-cols-3">

@@ -12,7 +12,7 @@ const meta = {
 export default meta;
 type Story = StoryObj<typeof meta>;
 
-/** Waiting on you: support asked for a photo. */
+/** Waiting for your reply: support asked for a photo. */
 export const Default: Story = {};
 
 /** Solved: Reopen instead of the reply box. */

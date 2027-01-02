@@ -1,5 +1,6 @@
 'use client';
 import * as React from 'react';
+import { Delete, Favorite } from '../../material/outlined';
 import { SkipLink } from '../../components/SkipLink/SkipLink';
 import { Button } from '../../components/Button/Button';
 import { Badge } from '../../components/Badge/Badge';
@@ -27,7 +28,7 @@ import { BEANIE, LINEN, POUR_OVER, TOTE } from './savedItemsPictures';
    - 1.3.1, 2.4.6: each item is a list item named by its heading, a link to the product that the whole card follows.
    - 1.4.1: what changed is said in words in a badge ("Price dropped", "Only 2 left", "Sold out"), and a lower price
      shows the old one struck through with "Was" in words.
-   - 2.5.3, 2.4.6: each button's name starts with its visible words and ends with the item it acts on ("Move to bag:
+   - 2.5.3, 2.4.6: each button's name starts with its visible words and ends with the item it acts on ("Add to bag:
      Linen shirt"), so a list of buttons read alone still says which is which.
    - 3.3.4: Remove acts at once and offers Undo in a toast, rather than "Are you sure?"; focus moves to the next
      item's button, or the heading when none is left (2.4.3).
@@ -77,13 +78,13 @@ const demo: SavedItem[] = [
   { id: 's4', name: 'Wool beanie', href: '#beanie', image: BEANIE, price: 18, savedPrice: 18, saved: '2026-01-21' },
 ];
 const SORTS: { value: SavedSort; label: string }[] = [
-  { value: 'newest', label: 'Newest saved first' },
+  { value: 'newest', label: 'Recently added' },
   { value: 'price-low', label: 'Price, low to high' },
   { value: 'price-high', label: 'Price, high to low' },
-  { value: 'dropped', label: 'Price dropped first' },
+  { value: 'dropped', label: 'Price drops' },
 ];
 
-/** The items in the order asked for; ties keep the newest saved first. */
+/** The items in the order asked for; ties keep the recently added. */
 export function sortSaved(items: readonly SavedItem[], sort: SavedSort): SavedItem[] {
   const newest = [...items].sort((a, b) => b.saved.localeCompare(a.saved));
   if (sort === 'price-low') return newest.sort((a, b) => a.price - b.price);
@@ -155,8 +156,7 @@ export function SavedItems({ items = demo, currency = 'USD', onMoveToCart, onRem
       <Container as="main" size="lg" className="py-8 outline-none" id="main" aria-busy={loading && !loadFailed ? true : undefined}>
         <Stack gap={0}>
           <OfflineBanner online={online} placement="inline" className="mb-6">These prices are from when the page loaded. Moving items to your bag needs a connection.</OfflineBanner>
-          <PageHeader breadcrumb={[{ label: 'Account', href: '#account' }, { label: 'Saved items' }]} title="Saved items" headingRef={heading}
-            description="Kept for later. We’ll show here when a price drops or few are left." />
+          <PageHeader breadcrumb={[{ label: 'Account', href: '#account' }, { label: 'Saved items' }]} title="Saved items" headingRef={heading} />
           {loadFailed ? <div className="pt-6"><EmptyLoadFailed title="Couldn’t load your saved items" onRetry={onRetry} headingLevel={2} /></div>
             : loading ? <Card className="mt-6"><Skeleton shape="text" lines={6} label="Loading saved items" /></Card> : (<>
           <div className="flex flex-col gap-4 pt-6">
@@ -188,9 +188,9 @@ export function SavedItems({ items = demo, currency = 'USD', onMoveToCart, onRem
                       </p>
                       <div className="mt-auto flex flex-wrap items-center justify-between gap-2">
                         {out ? <span /> : (
-                          <Button size="sm" variant="outline" loading={busy.has(item.id)} onClick={() => move(item)} aria-label={`Move to bag: ${item.name}`}>Move to bag</Button>
+                          <Button variant="outline" loading={busy.has(item.id)} onClick={() => move(item)} aria-label={`Add to bag: ${item.name}`}>Add to bag</Button>
                         )}
-                        <IconButton id={`remove-${item.id}`} icon="delete" variant="ghost" size="sm" onClick={() => remove(item)} label={`Remove: ${item.name}`} />
+                        <IconButton id={`remove-${item.id}`} icon={Delete} variant="ghost" onClick={() => remove(item)} label={`Remove: ${item.name}`} />
                       </div>
                       </div>
                     </Card>
@@ -198,8 +198,8 @@ export function SavedItems({ items = demo, currency = 'USD', onMoveToCart, onRem
                 })}
               </ul>
             ) : (
-              <EmptyState icon="favorite" headingLevel={2} title="Nothing saved yet"
-                description="Choose Save on any product to keep it here, with its price as it was."
+              <EmptyState icon={Favorite} headingLevel={2} title="Nothing saved yet"
+                description="Save products to find them here later."
                 actions={<Link href="#shop">Browse the shop</Link>} />
             )}
           </div>

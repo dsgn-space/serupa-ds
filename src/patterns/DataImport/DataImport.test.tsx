@@ -76,7 +76,7 @@ describe('Patterns/Data import', () => {
     await render(<DataImport start="match" file={FILE} />);
     await userEvent.selectOptions(select('import-email'), 'Not in the file');
     await userEvent.selectOptions(select('import-city'), 'Full name');
-    await userEvent.click(page.getByRole('button', { name: 'Check rows' }));
+    await userEvent.click(page.getByRole('button', { name: 'Review' }));
     await expect.poll(() => latin(active().textContent)).toMatch(/There are 2 problems/);
     await userEvent.click(page.getByRole('button', { name: 'Back' }));
     await userEvent.click(page.getByRole('button', { name: 'Continue' }));
@@ -205,8 +205,8 @@ describe('DataImport (bug hunt r4)', () => {
     await expect.poll(() => onImport.mock.calls.length).toBe(1);
     (page.getByRole('button', { name: 'Back' }).element() as HTMLButtonElement).click();
     await new Promise((r) => setTimeout(r, 100));
-    // Still on Check rows while it saves: going back to change the columns of rows already being saved can't be undone.
-    expect(page.getByRole('heading', { name: 'Check rows' }).elements()).toHaveLength(1);
+    // Still on Review while it saves: going back to change the columns of rows already being saved can't be undone.
+    expect(page.getByRole('heading', { name: 'Review' }).elements()).toHaveLength(1);
     done();
   });
 
@@ -235,8 +235,8 @@ describe('DataImport: another file, an unreadable one, a stale failure (Gemini 1
     ]);
     await userEvent.click(page.getByRole('button', { name: 'Continue' }));
     await expect.poll(() => active().textContent).toBe('Match columns');
-    await userEvent.click(page.getByRole('button', { name: 'Check rows' }));
-    await expect.poll(() => active().textContent).toBe('Check rows');
+    await userEvent.click(page.getByRole('button', { name: 'Review' }));
+    await expect.poll(() => active().textContent).toBe('Review');
     await userEvent.click(page.getByRole('checkbox', { name: digits('Skip the 1 row with problems') }));
     await userEvent.click(page.getByRole('button', { name: 'Back' }));
     await expect.poll(() => active().textContent).toBe('Match columns');
@@ -248,8 +248,8 @@ describe('DataImport: another file, an unreadable one, a stale failure (Gemini 1
     ]);
     await userEvent.click(page.getByRole('button', { name: 'Continue' }));
     await expect.poll(() => active().textContent).toBe('Match columns');
-    await userEvent.click(page.getByRole('button', { name: 'Check rows' }));
-    await expect.poll(() => active().textContent).toBe('Check rows');
+    await userEvent.click(page.getByRole('button', { name: 'Review' }));
+    await expect.poll(() => active().textContent).toBe('Review');
     // Waits for the new file's rows to be checked: .element() alone reads the page before they are.
     await expect.element(page.getByRole('checkbox', { name: digits('Skip the 2 rows with problems') })).not.toBeChecked();
     await userEvent.click(page.getByRole('button', { name: digits('Import 1 customer') }));
@@ -299,7 +299,7 @@ describe('DataImport: another file, an unreadable one, a stale failure (Gemini 1
     expect(page.getByRole('heading', { name: 'Choose a file' }).elements()).toHaveLength(1);
   });
 
-  test('failed import alert clears when going Back to Match columns and returning to Check rows', async () => {
+  test('failed import alert clears when going Back to Match columns and returning to Review', async () => {
     const onImport = vi.fn(() => Promise.reject(new Error('503')));
     await render(
       <SerupaProvider locale="en-US">
@@ -310,8 +310,8 @@ describe('DataImport: another file, an unreadable one, a stale failure (Gemini 1
     await expect.element(page.getByText('Nothing was saved. Check your connection and try again.')).toBeVisible();
     await userEvent.click(page.getByRole('button', { name: 'Back' }));
     await expect.poll(() => active().textContent).toBe('Match columns');
-    await userEvent.click(page.getByRole('button', { name: 'Check rows' }));
-    await expect.poll(() => active().textContent).toBe('Check rows');
+    await userEvent.click(page.getByRole('button', { name: 'Review' }));
+    await expect.poll(() => active().textContent).toBe('Review');
     expect(page.getByText('Nothing was saved. Check your connection and try again.').elements()).toHaveLength(0);
   });
 

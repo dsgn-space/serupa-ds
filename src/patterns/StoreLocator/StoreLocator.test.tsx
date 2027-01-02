@@ -16,7 +16,7 @@ const stores: Store[] = [
 ];
 const wed = (h: number, m = 0) => new Date(2026, 1, 11, h, m);
 
-// Store locator: shops as a list named by their headings, open or closed in words with when that changes, the count
+// Store locator: stores as a list named by their headings, open or closed in words with when that changes, the count
 // in a status line, sorting by where you are, and saying so when the browser won't share it.
 describe('Patterns/Store locator', () => {
   test('distance, open or closed with when it changes, and matching by name or area', () => {
@@ -34,7 +34,7 @@ describe('Patterns/Store locator', () => {
     const screen = await render(<StoreLocator now={wed(20, 30)} />);
     await userEvent.tab();
     expect(active().getAttribute('href')).toBe('#main');
-    expect([document.querySelectorAll('main').length, document.querySelector('h1')?.textContent]).toEqual([1, 'Find a shop']);
+    expect([document.querySelectorAll('main').length, document.querySelector('h1')?.textContent]).toEqual([1, 'Find a store']);
     expect(screen.getByRole('search', { name: 'Shops' }).elements()).toHaveLength(1);
     expect(screen.getByRole('listitem', { name: 'Acme Sudirman' }).element().textContent).toContain('Closed nowopens tomorrow 08:00');
     expect(screen.getByRole('link', { name: 'Directions: Acme Kemang' }).elements()).toHaveLength(1);
@@ -117,7 +117,7 @@ describe('Patterns/Store locator', () => {
     let found = (_p: { lat: number; lng: number }) => {};
     const screen = await render(<StoreLocator locate={() => new Promise((ok) => { found = ok; })} />);
     await screen.getByRole('button', { name: 'Use my location' }).click();
-    const box = screen.getByLabelText('Town or postcode').element();
+    const box = screen.getByLabelText('City or postcode').element();
     await userEvent.fill(box, 'Leeds');
     found({ lat: 53.8, lng: -1.55 });
     await new Promise((r) => setTimeout(r, 30));
@@ -127,6 +127,6 @@ describe('Patterns/Store locator', () => {
   test('one shop found is counted in the page’s digits, as two or three are', async () => {
     const screen = await render(<SerupaProvider locale="ar-EG"><StoreLocator stores={stores} now={wed(12)} /></SerupaProvider>);
     await screen.getByRole('searchbox').fill('Bandung');
-    await expect.poll(() => document.getElementById('store-count')?.textContent).toBe('١ shop');
+    await expect.poll(() => document.getElementById('store-count')?.textContent).toBe('١ store');
   });
 });

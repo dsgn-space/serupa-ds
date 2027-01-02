@@ -16,7 +16,7 @@ const items: SavedItem[] = [
 ];
 
 // Saved items: what changed since saving said in words, the sort said in a status line, buttons named by their
-// item, Move to bag, and Remove with Undo that moves focus on to the next item.
+// item, Add to bag, and Remove with Undo that moves focus on to the next item.
 describe('Patterns/Saved items', () => {
   test('the sorts, and what changed since saving in words', () => {
     expect(sortSaved(items, 'newest').map((i) => i.id)).toEqual(['a', 'b', 'c']);
@@ -33,14 +33,14 @@ describe('Patterns/Saved items', () => {
     expect(active().getAttribute('href')).toBe('#main');
     expect([document.querySelectorAll('main').length, document.querySelector('h1')?.textContent]).toEqual([1, 'Saved items']);
     expect(screen.getByRole('listitem', { name: 'Linen shirt' }).element().querySelector('del')?.parentElement?.textContent).toMatch(/^Was /);
-    expect(screen.getByRole('button', { name: 'Move to bag: Linen shirt' }).elements()).toHaveLength(1);
-    expect(screen.getByRole('button', { name: /^Move to bag: Ceramic/ }).elements()).toHaveLength(0);
+    expect(screen.getByRole('button', { name: 'Add to bag: Linen shirt' }).elements()).toHaveLength(1);
+    expect(screen.getByRole('button', { name: /^Add to bag: Ceramic/ }).elements()).toHaveLength(0);
     expect(document.body.textContent).toContain('Sold out');
   });
 
   test('the sort reorders the list and says so', async () => {
     const screen = await render(<SavedItems items={items} />);
-    expect(document.getElementById('saved-count')?.textContent).toMatch(/items, newest saved first$/);
+    expect(document.getElementById('saved-count')?.textContent).toMatch(/items, recently added$/);
     await screen.getByRole('combobox', { name: 'Sort by' }).selectOptions('price-high');
     await expect.poll(names).toEqual(['Pour-over set', 'Linen shirt', 'Tote bag']);
     expect(document.getElementById('saved-count')?.textContent).toMatch(/price, high to low$/);
@@ -62,13 +62,13 @@ describe('Patterns/Saved items', () => {
     await expect.poll(() => onRemove.mock.calls).toEqual([['c']]);
   });
 
-  test('Move to bag moves it and says so; one that can\'t says so and stays; the last one gone focuses the heading and an empty state', async () => {
+  test('Add to bag moves it and says so; one that can\'t says so and stays; the last one gone focuses the heading and an empty state', async () => {
     const onMoveToCart = vi.fn().mockRejectedValueOnce(new Error('offline')).mockResolvedValue(undefined);
     const screen = await render(<SavedItems items={[items[0]!]} onMoveToCart={onMoveToCart} />);
-    await screen.getByRole('button', { name: 'Move to bag: Linen shirt' }).click();
+    await screen.getByRole('button', { name: 'Add to bag: Linen shirt' }).click();
     await expect.poll(() => document.body.textContent).toContain('Couldn’t move Linen shirt to your bag.');
     expect(names()).toEqual(['Linen shirt']);
-    await screen.getByRole('button', { name: 'Move to bag: Linen shirt' }).click();
+    await screen.getByRole('button', { name: 'Add to bag: Linen shirt' }).click();
     await expect.poll(() => document.body.textContent).toContain('Moved Linen shirt to your bag');
     await expect.poll(() => active().textContent).toBe('Saved items');
     expect(document.body.textContent).toContain('Nothing saved yet');
@@ -105,10 +105,10 @@ describe('Patterns/Saved items', () => {
 
 describe('SavedItems: a second press before the first send settles sends nothing', () => {
   const twice = (l: { element: () => Element }) => { const b = l.element() as HTMLElement; b.click(); b.click(); };
-  test('pressing Move to bag twice moves once', async () => {
+  test('pressing Add to bag twice moves once', async () => {
     const onMoveToCart = vi.fn((..._a: unknown[]) => new Promise<never>(() => {}));
     const screen = await render(<SavedItems items={[items[0]!]} onMoveToCart={onMoveToCart} />);
-    twice(screen.getByRole('button', { name: 'Move to bag: Linen shirt' }));
+    twice(screen.getByRole('button', { name: 'Add to bag: Linen shirt' }));
     await expect.poll(() => onMoveToCart.mock.calls.length).toBe(1);
     await new Promise((r) => setTimeout(r, 50));
     expect(onMoveToCart).toHaveBeenCalledTimes(1);
@@ -133,7 +133,7 @@ describe('SavedItems: Gemini, 25 December (the kind of AddressBook AUD-002)', ()
   test('two items moving to the bag at once both show they are busy until each is done', async () => {
     const done: Record<string, () => void> = {};
     const screen = await render(<SavedItems onMoveToCart={(id: string) => new Promise<void>((ok) => { done[id] = ok; })} />);
-    const buttons = screen.getByRole('button', { name: /^Move to bag: / }).elements().slice(0, 2) as HTMLButtonElement[];
+    const buttons = screen.getByRole('button', { name: /^Add to bag: / }).elements().slice(0, 2) as HTMLButtonElement[];
     for (const b of buttons) b.click();
     await new Promise((r) => setTimeout(r, 30));
     const both = buttons.map((b) => b.getAttribute('aria-busy'));

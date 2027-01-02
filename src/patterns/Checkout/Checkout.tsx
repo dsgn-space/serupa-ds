@@ -1,6 +1,5 @@
 'use client';
 import * as React from 'react';
-import { SkipLink } from '../../components/SkipLink/SkipLink';
 import { Heading } from '../../components/Heading/Heading';
 import { Card } from '../../components/Card/Card';
 import { Button } from '../../components/Button/Button';
@@ -11,16 +10,14 @@ import { RadioGroup, Radio } from '../../components/Radio/Radio';
 import { NumberInput } from '../../components/NumberInput/NumberInput';
 import { FormattedNumber } from '../../components/FormattedNumber/FormattedNumber';
 import { formatNumber } from '../../components/FormattedNumber/formatNumber';
-import { useLocale } from '../../internal/provider';
+import { SerupaProvider, useLocale } from '../../internal/provider';
 import { DescriptionList, DescriptionItem } from '../../components/DescriptionList/DescriptionList';
 import { ErrorSummary, type ErrorSummaryItem } from '../../components/ErrorSummary/ErrorSummary';
 import { announce } from '../../internal/announce';
 import { minorDigits } from '../../internal/currency';
-import { AppHeader } from '../../blocks/AppHeader/AppHeader';
-import { PageHeader } from '../../blocks/PageHeader/PageHeader';
+import { FlowLayout } from '../../blocks/FlowLayout/FlowLayout';
 import { Badge } from '../../components/Badge/Badge';
 import { OfflineBanner } from '../../components/OfflineBanner/OfflineBanner';
-import { Container } from '../../components/Container/Container';
 import { Stack } from '../../components/Stack/Stack';
 import { BEANIE, TOTE } from './checkoutPictures';
 import {
@@ -34,7 +31,7 @@ export type { PaymentMethod, PaymentInstructions } from './payment';
    summary beside them, a review step and a confirmation. For an app to copy. What it carries (WCAG 2.2):
    - 1.3.5: every field about the person has its autocomplete token (name, address-line1, postal-code, country, email,
      tel, cc-number, cc-exp…), so the browser and password managers fill them and nobody types an address twice.
-   - 3.3.1, 3.3.3: "Review your order" checks every field at once. An ErrorSummary takes focus and links to each
+   - 3.3.1, 3.3.3: "Review order" checks every field at once. An ErrorSummary takes focus and links to each
      field, and each field says what to write ("Enter the expiry date as MM/YY, like 08/27"), not just "invalid".
    - 3.3.4: the review step shows everything before the order is placed, each part with a "Change" button that goes
      back with every answer kept and focus on that part's first field (3.3.7: nothing is asked twice).
@@ -137,6 +134,8 @@ export interface CheckoutProps {
   /** Whether the app can reach its server. Left out, it follows the browser; false shows “You’re offline” at the top of
       the page, with what still works. */
   online?: boolean | undefined;
+  /** Where Close leads: the bag they came from. Default: "#bag". */
+  closeHref?: string | undefined;
 }
 
 const demoLines: OrderLine[] = [
@@ -164,12 +163,12 @@ function checkoutProblems(d: CheckoutDetails, methods: readonly PaymentMethod[])
   const pickedCard = m?.kind === 'card' && d.savedCard && d.savedCard !== 'new' ? m.savedCards?.find((c) => c.id === d.savedCard) : undefined;
   const expiryForm = /^(0[1-9]|1[0-2])\/\d{2}$/.test(d.cardExpiry.trim());
   const rules: [keyof CheckoutDetails, boolean, string][] = [
+    ['email', !/^[^\s@]+@[^\s@.]+(\.[^\s@.]+)+$/.test(d.email.trim()), 'Enter an email address, like name@example.com'],
     ['name', !d.name.trim(), 'Enter your full name'],
     ['line1', !d.line1.trim(), 'Enter the first line of your address'],
     ['city', !d.city.trim(), 'Enter your town or city'],
     ['postcode', !d.postcode.trim(), 'Enter your postcode'],
     ['country', !d.country, 'Choose your country'],
-    ['email', !/^[^\s@]+@[^\s@.]+(\.[^\s@.]+)+$/.test(d.email.trim()), 'Enter an email address, like name@example.com'],
     ['method', !m || !!m.unavailable, 'Choose how you’d like to pay'],
     ['savedCard', m?.kind === 'card' && !!m.savedCards?.length && !d.savedCard, 'Choose a saved card, or a new card'],
     ['savedCard', !!pickedCard && expired(pickedCard.expiry), 'This card has expired: choose another card, or a new card'],
@@ -202,7 +201,7 @@ const later = (m: PaymentMethod | undefined) => m?.kind === 'bank' || m?.kind ==
 /** The checkout page: a skip link, a header, then main with the form (or the review, or the confirmation) and the order summary. */
 export function Checkout({
   lines = demoLines, currency = 'USD', expressPrice = 900, initial, startAtReview, failed: startFailed, placed, onPlaceOrder,
-  methods = demoMethods, instructions: startInstructions, onApplyPromo = demoPromo, promo: startPromo, online }: CheckoutProps) {
+  methods = demoMethods, instructions: startInstructions, onApplyPromo = demoPromo, promo: startPromo, online, closeHref = '#bag' }: CheckoutProps) {
   // The first method that can be used is chosen at first, and a saved card's first one that hasn't expired.
   const start = (): CheckoutDetails => {
     const s = { ...blank, ...initial };
@@ -287,8 +286,8 @@ export function Checkout({
     } finally { ordering.current = false; setBusy(false); }
   };
 
-  const steps: Record<Step, string> = { details: `Step ${formatNumber(1, locale)} of ${formatNumber(2, locale)}`, review: `Step ${formatNumber(2, locale)} of ${formatNumber(2, locale)}`, placed: 'Done' };
-  const titles: Record<Step, string> = { details: 'Delivery and payment', review: 'Check your order', placed: later(method) ? 'Your order is placed: now pay for it' : 'Thank you, your order is placed' };
+  const at: Record<Step, number> = { details: 0, review: 1, placed: 2 };
+  const titles: Record<Step, string> = { details: 'Delivery and payment', review: 'Review your order', placed: later(method) ? 'Complete your payment' : 'Order confirmed' };
   const change = (part: Part, label: string) => (
     <Button variant="secondary" size="sm" onClick={() => go('details', FIRST[part])} aria-label={`Change ${label}`} disabled={busy} disabledReason={placing}>Change</Button>
   );
@@ -301,24 +300,23 @@ export function Checkout({
   const country = COUNTRIES.find((c) => c.value === d.country)?.label;
 
   return (
-    <div className="min-h-screen bg-bg text-fg">
-      <SkipLink />
-      <AppHeader />
-      <Container as="main" size="lg" className="py-8 outline-none" id="main">
+    <FlowLayout size="lg" steps={['Details', 'Review', 'Confirmation']} current={at[step]} stepsLabel="Checkout steps" closeHref={closeHref}>
         <Stack gap={6}>
           <OfflineBanner online={online} placement="inline">Your details stay here. Placing the order needs a connection.</OfflineBanner>
-          <PageHeader title="Checkout" />
+          <Heading level={1}>Checkout</Heading>
           <div className="grid grid-cols-1 gap-6 lg:grid-cols-3">
             <section aria-labelledby="checkout-step" className="flex min-w-0 flex-col gap-6 lg:col-span-2">
-              <div className="flex flex-col gap-1">
-                <p className="m-0 text-sm text-fg-secondary">{steps[step]}</p>
-                <Heading level={2} size="lg" id="checkout-step" ref={stepHeading} tabIndex={-1} className="outline-none">{titles[step]}</Heading>
-              </div>
+              <Heading level={2} size="lg" id="checkout-step" ref={stepHeading} tabIndex={-1} className="outline-none">{titles[step]}</Heading>
 
               {step === 'details' ? (
-                <form noValidate onSubmit={review} className="flex flex-col gap-6">
+                <SerupaProvider size="lg">
+<form noValidate onSubmit={review} className="flex flex-col gap-6">
                   {errors.length ? <ErrorSummary key={tries} errors={errors} headingLevel={3} /> : null}
                   <p className="m-0 text-sm text-fg-secondary">Fields marked * are required.</p>
+                  <div className="flex flex-col gap-4">
+                    <Heading level={3}>Contact</Heading>
+                    {text('email', 'Email', 'email', { type: 'email', spellCheck: false, autoCapitalize: 'none' }, 'For your receipt and delivery updates.')}
+                  </div>
                   <div className="flex flex-col gap-4 border-t border-separator pt-8">
                     <Heading level={3}>Delivery address</Heading>
                     {text('name', 'Full name', 'shipping name')}
@@ -332,19 +330,18 @@ export function Checkout({
                       <Select id={id('country')} name="country" autoComplete="shipping country" value={d.country} onChange={set('country')}
                         placeholder="Choose a country" options={COUNTRIES} />
                     </Field>
-                    {text('email', 'Email', 'email', { type: 'email', spellCheck: false, autoCapitalize: 'none' }, 'For the receipt and the delivery updates.')}
-                    {text('phone', 'Phone', 'tel', { type: 'tel' }, 'Only for the courier, if they can’t find the address.')}
+                    {text('phone', 'Phone', 'tel', { type: 'tel' }, 'In case the courier needs to reach you.')}
                   </div>
 
                   <div className="flex flex-col gap-4 border-t border-separator pt-8">
                     <Heading level={3}>Delivery</Heading>
-                    <Field label="Delivery speed" group>
+                    <Field label="Delivery method" group>
                       <RadioGroup name="delivery" variant="card" labelPlacement="start" value={d.delivery} onValueChange={(v) => setD({ ...d, delivery: v })}>
-                        <Radio value="standard" description="3 to 5 working days">Standard: free</Radio>
-                        <Radio value="express" description="Next working day, ordered before 2 pm">Express: {money(expressPrice)}</Radio>
+                        <Radio value="standard" description="3 to 5 working days">Standard, free</Radio>
+                        <Radio value="express" description="Next working day if you order by 2 pm">Express, {money(expressPrice)}</Radio>
                       </RadioGroup>
                     </Field>
-                    <Field label="Tip for the courier" hint="Every cent goes to the courier." optional>
+                    <Field label="Courier tip" hint="100% goes to your courier." optional>
                       <NumberInput id={id('tip')} name="tip" currency={currency} minorUnits min={0} max={10000} step={50} value={d.tip}
                         onValueChange={(tip) => setD({ ...d, tip })} className="max-w-48" />
                     </Field>
@@ -367,8 +364,9 @@ export function Checkout({
                       </>
                     )} />
                   </div>
-                  <div><Button type="submit">Review your order</Button></div>
+                  <div><Button type="submit">Review order</Button></div>
                 </form>
+</SerupaProvider>
               ) : step === 'review' ? (
                 <div className="flex flex-col gap-4">
                   {failed ? <p className="m-0 text-fg-danger">Your order wasn’t placed. Nothing was charged. Try again, or {method?.kind === 'card' ? 'use another card' : 'choose another way to pay'}.</p> : null}
@@ -384,7 +382,7 @@ export function Checkout({
                     <div className="flex min-w-0 flex-col gap-1 wrap-anywhere">
                       <Heading level={3}>Delivery</Heading>
                       <p className="m-0 text-sm">{d.delivery === 'express' ? 'Express, next working day' : 'Standard, 3 to 5 working days'}</p>
-                      {d.tip ? <p className="m-0 text-sm">Tip for the courier: {money(d.tip)}</p> : null}
+                      {d.tip ? <p className="m-0 text-sm">Courier tip: {money(d.tip)}</p> : null}
                     </div>
                     {change('delivery', 'the delivery')}
                   </div>
@@ -428,7 +426,7 @@ export function Checkout({
                   {promo ? <DescriptionItem term={`Discount (${promo.code})`}>−{money(discount)}</DescriptionItem> : null}
                   <DescriptionItem term="Delivery">{deliveryCost ? money(deliveryCost) : 'Free'}</DescriptionItem>
                   {d.tip ? <DescriptionItem term="Tip">{money(d.tip)}</DescriptionItem> : null}
-                  <DescriptionItem term="Total" emphasis>{money(total)}</DescriptionItem>
+                  <DescriptionItem term="Total" emphasis className="mt-2 border-t border-separator pt-3 text-lg">{money(total)}</DescriptionItem>
                 </DescriptionList>
                 {step === 'placed' ? null : <PromoCode applied={promo} locked={busy}
                   onApply={(code) => onApplyPromo(code, subtotal).then((p) => {
@@ -442,16 +440,15 @@ export function Checkout({
                 up the summary sits beside the review and this row under it. */}
             {step === 'review' ? (
               <div className="flex flex-wrap gap-3 lg:col-span-2">
-                <Button wrap loading={busy} loadingLabel="Placing your order" onClick={() => void place()}>
+                <Button size="lg" wrap loading={busy} loadingLabel="Placing your order" onClick={() => void place()}>
                   {method?.kind === 'wallet' ? <>Pay {money(total)} with {method.label}</> : <>Place order: pay {money(total)}</>}
                 </Button>
-                <Button variant="ghost" onClick={() => go('details')} disabled={busy} disabledReason={placing}>Back</Button>
+                <Button size="lg" variant="ghost" onClick={() => go('details')} disabled={busy} disabledReason={placing}>Back</Button>
               </div>
             ) : null}
           </div>
         </Stack>
-      </Container>
-    </div>
+    </FlowLayout>
   );
 }
 
@@ -521,7 +518,7 @@ function PromoCode({ applied, locked, onApply, onRemove }: {
   return (
     <div className="flex flex-col gap-2 border-t border-separator pt-3">
       <div>
-        <Button ref={opener} variant="link" size="sm" aria-expanded={open} aria-controls="checkout-promo" disabled={locked} disabledReason={locked ? 'Your order is being placed' : undefined}
+        <Button ref={opener} variant="link" size="sm" className="px-0" aria-expanded={open} aria-controls="checkout-promo" disabled={locked} disabledReason={locked ? 'Your order is being placed' : undefined}
           onClick={() => setOpen((o) => !o)}>Add promo code</Button>
       </div>
       {open ? (

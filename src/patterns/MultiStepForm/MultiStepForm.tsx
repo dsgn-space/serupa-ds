@@ -1,5 +1,7 @@
 'use client';
 import * as React from 'react';
+import { SerupaProvider } from '../../internal/provider';
+import { Group, Person } from '../../material/outlined';
 import { SkipLink } from '../../components/SkipLink/SkipLink';
 import { Heading } from '../../components/Heading/Heading';
 import { Button } from '../../components/Button/Button';
@@ -75,7 +77,7 @@ const COUNTRIES = [
 const CURRENCIES = [{ value: 'IDR', label: 'Indonesian rupiah (IDR)' }, { value: 'SGD', label: 'Singapore dollar (SGD)' }, { value: 'USD', label: 'US dollar (USD)' }];
 const TYPES: Record<BusinessType, string> = { sole: 'Sole trader', company: 'Limited company', partnership: 'Partnership' };
 const PAYMENTS = { few: 'Fewer than 50 a month', some: '50 to 500 a month', many: 'More than 500 a month' } as const;
-const STEPS = [{ title: 'Your business' }, { title: 'Contact person' }, { title: 'The account' }, { title: 'Check your answers' }];
+const STEPS = [{ title: 'Your business' }, { title: 'Contact person' }, { title: 'Account' }, { title: 'Review' }];
 const REVIEW = STEPS.length - 1;
 const EMAIL = /^[^\s@]+@[^\s@.]+(\.[^\s@.]+)+$/;
 
@@ -203,17 +205,18 @@ export function MultiStepForm({ initial, start = 0, failed: startFailed, sent: s
               <Link href="#home">Go to the home page</Link>
             </div>
           ) : (
-            <form noValidate onSubmit={submit}>
+            <SerupaProvider size="lg">
+<form noValidate onSubmit={submit}>
               <div className="flex flex-col gap-6">
                 <section {...s.panelProps(0)} className="flex flex-col gap-4">
                   {h2(0)}
                   {summary(0)}
-                  {text(0, 'business', 'Business name', 'organization', {}, 'As it’s registered, or your own name for a sole trader.')}
+                  {text(0, 'business', 'Business name', 'organization', {}, 'Your registered business name.')}
                   <Field label="Type of business" group required error={fieldError(0, 'apply-type-sole')}>
                     <RadioGroup name="type" variant="card" labelPlacement="start" value={a.type} onValueChange={(v) => set('type')(v)} invalid={!!fieldError(0, 'apply-type-sole')}>
-                      <Radio id="apply-type-sole" value="sole" icon="person" description="One person runs it and is the business.">{TYPES.sole}</Radio>
-                      <Radio value="company" icon="apartment" description="Registered with its own registration number.">{TYPES.company}</Radio>
-                      <Radio value="partnership" icon="group" description="Two or more people run it together.">{TYPES.partnership}</Radio>
+                      <Radio id="apply-type-sole" value="sole" icon={Person} description="Owned and run by one person">{TYPES.sole}</Radio>
+                      <Radio value="company" icon="apartment" description="A registered company">{TYPES.company}</Radio>
+                      <Radio value="partnership" icon={Group} description="Owned by two or more people">{TYPES.partnership}</Radio>
                     </RadioGroup>
                   </Field>
                   {a.type === 'company' ? text(0, 'registration', 'Company registration number', 'off', { spellCheck: false, autoCapitalize: 'characters', className: 'max-w-64' }, 'On the certificate of registration, like 8120001234567.') : null}
@@ -260,7 +263,7 @@ export function MultiStepForm({ initial, start = 0, failed: startFailed, sent: s
                 <section {...s.panelProps(2)} className="flex flex-col gap-4">
                   {h2(2)}
                   {summary(2)}
-                  <Field label="Currency" hint="The account holds money in this currency. You can add others once it’s open.">
+                  <Field label="Currency" hint="You can add more currencies later.">
                     <Select id={id('currency')} name="currency" value={a.currency} onChange={(e) => set('currency')(e.target.value)} options={CURRENCIES} />
                   </Field>
                   <Field label="About how many payments will the business make?" group required error={fieldError(2, 'apply-payments-few')}>
@@ -270,7 +273,7 @@ export function MultiStepForm({ initial, start = 0, failed: startFailed, sent: s
                       <Radio value="many">{PAYMENTS.many}</Radio>
                     </RadioGroup>
                   </Field>
-                  <Field label="Debit cards" hint="One for each person who pays for things, up to 20." required error={fieldError(2, id('cards'))}>
+                  <Field label="Debit cards" hint="Up to 20 cards." required error={fieldError(2, id('cards'))}>
                     <NumberInput id={id('cards')} name="cards" min={1} max={20} value={a.cards} onValueChange={(v) => set('cards')(v ?? 0)} className="max-w-40" />
                   </Field>
                 </section>
@@ -289,7 +292,7 @@ export function MultiStepForm({ initial, start = 0, failed: startFailed, sent: s
                       ['Name', a.role ? `${a.name}, ${a.role}` : a.name], ['Email', <bdi dir="ltr">{a.email}</bdi>], ['Phone', <bdi dir="ltr" className="whitespace-nowrap">{a.phone}</bdi>],
                       ['Cards posted to', a.sameAddress ? 'The business address' : address(a.cardLine1, a.cardLine2, a.cardCity, a.cardPostcode, country(a.cardCountry))],
                     ] },
-                    { step: 2, title: 'The account', what: 'the account', items: [
+                    { step: 2, title: 'Account', what: 'the account', items: [
                       ['Currency', CURRENCIES.find((c) => c.value === a.currency)?.label || a.currency],
                       ['Payments', a.payments ? PAYMENTS[a.payments] : ''], ['Debit cards', String(a.cards)],
                     ] },
@@ -308,6 +311,7 @@ export function MultiStepForm({ initial, start = 0, failed: startFailed, sent: s
                 {nav}
               </div>
             </form>
+</SerupaProvider>
           )}
           {/* The same help, in the same place, on every step (3.2.6). */}
           <aside aria-labelledby="apply-help" className="flex flex-col gap-1 rounded-lg bg-bg-sunken p-4 text-sm">

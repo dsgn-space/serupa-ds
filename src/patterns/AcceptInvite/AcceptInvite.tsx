@@ -5,7 +5,6 @@ import { Button } from '../../components/Button/Button';
 import { Alert } from '../../components/Alert/Alert';
 import { Avatar } from '../../components/Avatar/Avatar';
 import { AvatarGroup } from '../../components/AvatarGroup/AvatarGroup';
-import { DescriptionList, DescriptionItem } from '../../components/DescriptionList/DescriptionList';
 import { Link } from '../../components/Link/Link';
 import { formatNumber } from '../../components/FormattedNumber/formatNumber';
 import { FormattedDate } from '../../components/FormattedDate/FormattedDate';
@@ -19,7 +18,7 @@ import { Stack } from '../../components/Stack/Stack';
 /* Accept invite: the page a workspace invite links to. Who invited you, to what, as what, and Join or Decline; or
    why it can't be used any more and what to do. For an app to copy. What it carries (WCAG 2.2):
    - 1.3.1: who invited you is the first thing said, in the h1; the workspace, your role and when the invite ends are
-     named facts, so nothing hangs on a picture.
+     said in words, so nothing hangs on a picture.
    - 1.1.1: the members' pictures are one named group, each picture named by its person, with how many in words.
    - 3.3.4: the account you'd join with is said, with a way to switch, before Join, as the address the invite went to
      may not be the one signed in; a mismatch says so in words.
@@ -65,7 +64,7 @@ export interface AcceptInviteProps {
 // The members' pictures, by name; anyone else shows initials.
 const PHOTOS: Record<string, string> = { 'Dewi Lestari': DEWI, 'Chen Wei': CHEN, 'Eko Prasetyo': EKO, 'Sara Haddad': SARA };
 const demo: WorkspaceInvite = {
-  from: 'Dewi Lestari', workspace: 'Acme Design', role: 'Editor', roleCan: 'Edit files and comment; only admins invite people or change billing.',
+  from: 'Dewi Lestari', workspace: 'Acme Design', role: 'Editor', roleCan: 'Can view, comment on and edit every project.',
   email: 'ana@example.com', members: ['Dewi Lestari', 'Chen Wei', 'Eko Prasetyo', 'Sara Haddad', 'Lena Vogel', 'Tomás Ruiz', 'Kofi Mensah'],
   expires: '2099-03-20T17:00:00Z',
 };
@@ -111,13 +110,13 @@ export function AcceptInvite({ invite = demo, signedInAs = invite.email, now, on
       <Container as="main" size="prose" className="py-8 outline-none" id="main">
         <Stack gap={0}>
           <OfflineBanner online={online} placement="inline" className="mb-6">You can read the invitation; joining needs a connection.</OfflineBanner>
-          <div className="flex flex-col gap-6 pt-4 wrap-anywhere">
+          <div className="mx-auto flex w-full max-w-md flex-col gap-6 pt-8 wrap-anywhere">
             {done ? (
               <section aria-labelledby="invite-answer" className="flex flex-col items-start gap-3">
                 <h1 id="invite-answer" ref={answer} tabIndex={-1} className="m-0 text-3xl font-semibold outline-none">
                   {done === 'joined' ? `You’ve joined ${invite.workspace}` : 'Invite declined'}
                 </h1>
-                <p className="m-0">{done === 'joined' ? `Your role is ${invite.role}. ${invite.from} can see you’ve joined.` : `${invite.from} won’t be told. If you change your mind, ask them for a new invite.`}</p>
+                <p className="m-0">{done === 'joined' ? `Your role is ${invite.role}. Welcome to the team.` : `${invite.from} won’t be told. If you change your mind, ask them for a new invite.`}</p>
                 <Link href={done === 'joined' ? '#workspace' : '#home'}>{done === 'joined' ? `Open ${invite.workspace}` : 'Go to your home page'}</Link>
               </section>
             ) : state !== 'open' ? (
@@ -131,35 +130,34 @@ export function AcceptInvite({ invite = demo, signedInAs = invite.email, now, on
               </>
             ) : (
               <>
-                <div className="flex flex-col items-start gap-5">
+                <div className="flex flex-col items-center gap-4 text-center">
                   <Avatar name={invite.from} src={PHOTOS[invite.from]} size="xl" alt="" />
                   <h1 className="m-0 min-w-0 text-3xl font-semibold text-balance wrap-anywhere">{invite.from} invited you to join {invite.workspace}</h1>
+                  <div className="flex flex-wrap items-center justify-center gap-2 text-fg-secondary">
+                    <AvatarGroup size="sm" max={4} total={invite.members.length} aria-label={`Members of ${invite.workspace}`}>
+                      {shown.map((m, i) => <Avatar key={`${i}:${m}`} name={m} src={PHOTOS[m]} />)}
+                    </AvatarGroup>
+                    <span>{formatNumber(invite.members.length, locale)} {invite.members.length === 1 ? 'person' : 'people'}</span>
+                  </div>
                 </div>
-                <DescriptionList>
-                  <DescriptionItem term="Your role">{invite.role}: {invite.roleCan}</DescriptionItem>
-                  <DescriptionItem term="Members">
-                    <span className="flex flex-wrap items-center gap-2">
-                      <AvatarGroup size="sm" max={4} total={invite.members.length} aria-label={`Members of ${invite.workspace}`}>
-                        {shown.map((m, i) => <Avatar key={`${i}:${m}`} name={m} src={PHOTOS[m]} />)}
-                      </AvatarGroup>
-                      <span>{formatNumber(invite.members.length, locale)} {invite.members.length === 1 ? 'person' : 'people'}</span>
-                    </span>
-                  </DescriptionItem>
-                  <DescriptionItem term="Invite ends">{ends}</DescriptionItem>
-                </DescriptionList>
+                <div className="rounded-lg bg-bg-sunken p-4">
+                  <p className="m-0 font-medium">You’ll join as {invite.role}</p>
+                  <p className="m-0 text-sm text-fg-secondary">{invite.roleCan}</p>
+                </div>
                 {other ? (
                   <Alert tone="warning" title="You’re signed in with another account">
                     The invite went to {invite.email}, and you’re signed in as {signedInAs}. Joining adds {signedInAs}.
                   </Alert>
                 ) : null}
-                <p className="m-0 text-sm text-fg-secondary">
-                  Joining as <strong className="wrap-anywhere">{signedInAs}</strong>. <Link href="#switch">Use another account</Link>
+                <p className="m-0 text-center text-sm text-fg-secondary">
+                  Joining as <strong className="font-medium text-fg wrap-anywhere">{signedInAs}</strong>. <Link href="#switch">Use a different account</Link>
                 </p>
                 {failed ? <Alert tone="danger">Couldn’t join {invite.workspace}. Nothing has changed; try again.</Alert> : null}
-                <div className="flex flex-wrap gap-2">
-                  <Button size="lg" loading={busy} onClick={join}>Join {invite.workspace}</Button>
+                <div className="flex flex-col gap-2">
+                  <Button size="lg" wrap loading={busy} onClick={join}>Join {invite.workspace}</Button>
                   <Button size="lg" variant="ghost" disabled={busy} disabledReason={`Joining ${invite.workspace}`} onClick={decline}>Decline</Button>
                 </div>
+                <p className="m-0 text-center text-sm text-fg-secondary">Invitation expires {ends}.</p>
               </>
             )}
           </div>

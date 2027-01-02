@@ -1,5 +1,6 @@
 'use client';
 import * as React from 'react';
+import { EventBusy } from '../../material/outlined';
 import { SkipLink } from '../../components/SkipLink/SkipLink';
 import { Button } from '../../components/Button/Button';
 import { Alert } from '../../components/Alert/Alert';
@@ -219,8 +220,8 @@ export function Appointment({ service = demoService, slots = demoSlots, today = 
           <div className="pt-6">
             {loadFailed ? <EmptyLoadFailed title="Couldn’t load the times" onRetry={onRetry} headingLevel={2} />
               : loading ? <Card><Skeleton shape="text" lines={6} label="Loading times" /></Card>
-              : !first && !booked ? <EmptyState icon="event_busy" title="No free times" headingLevel={2}
-                  description={`${service.with} has no free times in the weeks ahead. New times open every Monday.`} />
+              : !first && !booked ? <EmptyState icon={EventBusy} title="No free times" headingLevel={2}
+                  description={`${service.with} is fully booked for the coming weeks. New times open every Monday.`} />
               : booked ? (
                 <section aria-labelledby="booked" className="flex flex-col items-start gap-3">
                   <IconTile icon="check_circle" tone="success" size="lg" />
@@ -238,7 +239,7 @@ export function Appointment({ service = demoService, slots = demoSlots, today = 
                           <Calendar ref={calendar} style={{ '--calendar-day-size': 'var(--spacing-10)' } as React.CSSProperties} className="mx-auto" aria-labelledby="day" aria-describedby="day-hint" value={picked} onValueChange={pickDay} min={today}
                             defaultMonth={day(first ?? today)} isDateDisabled={closed} />
                         </div>
-                        <p id="day-hint" className="m-0 text-sm text-fg-secondary">Days with no free times are struck through.</p>
+                        <p id="day-hint" className="m-0 text-sm text-fg-secondary">Crossed-out days are fully booked.</p>
                       </section>
                       <div className="flex min-w-0 flex-1 flex-col gap-4 bg-bg p-5">
                         {picked ? (<>
@@ -255,32 +256,32 @@ export function Appointment({ service = demoService, slots = demoSlots, today = 
                           <p id="free-times" className="m-0 text-sm text-fg-secondary">{freeWords(freeCount, picked)}</p>
                         </>) : first ? (
                           <div className="my-auto flex flex-col items-center gap-3 text-center">
-                            <p className="m-0 text-fg-secondary">Choose a day to see its free times.</p>
-                            <Button variant="secondary" size="sm" onClick={() => pickDay(day(first), { iso: first })}>First free: {dayName(first)}</Button>
+                            <p className="m-0 text-fg-secondary">Select a date to see available times.</p>
+                            <Button variant="secondary" size="sm" onClick={() => pickDay(day(first), { iso: first })}>Next available: {dayName(first)}</Button>
                           </div>
                         ) : null}
                       </div>
                     </div>
                     {pickProblem ? <Alert tone="danger">{pickProblem}</Alert> : null}
                     <section aria-labelledby="you" className="flex flex-col gap-4">
-                      <h2 id="you" className={h2}>Your details</h2>
+                      <h2 id="you" className={h2}>Contact details</h2>
                       <p className="m-0 text-sm text-fg-secondary">Fields marked * are required.</p>
                       <div className="grid gap-4 sm:grid-cols-2">
                       <Field label="Name" id="appointment-name" error={problems.name} required>
                         <Input autoComplete="name" value={details.name} onChange={(e) => edit({ name: e.target.value })} />
                       </Field>
-                      <Field label="Email" id="appointment-email" hint="We send the details and a reminder here." error={problems.email} required>
+                      <Field label="Email" id="appointment-email" hint="We’ll send your confirmation and a reminder here." error={problems.email} required>
                         <Input type="email" autoComplete="email" value={details.email} onChange={(e) => edit({ email: e.target.value })} />
                       </Field>
                       </div>
-                      <Field label="Anything we should know?" optional>
+                      <Field label="Notes for the optometrist" optional>
                         <Textarea rows={3} value={details.note} onChange={(e) => edit({ note: e.target.value })} />
                       </Field>
                     </section>
                   </div>
                   <Card className="top-6 lg:sticky">
                     <section aria-labelledby="summary" className="flex flex-col gap-4">
-                      <h2 id="summary" className={h2}>Your appointment</h2>
+                      <h2 id="summary" className={h2}>Summary</h2>
                       <div className="flex items-center gap-3">
                         <Avatar size="lg" name={service.with} src={service.photo} alt="" />
                         <p className="m-0 min-w-0"><span className="block font-semibold">{service.with}</span><span className="text-sm text-fg-secondary">{service.name}, {formatNumber(service.minutes, locale)} minutes</span></p>

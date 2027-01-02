@@ -1,5 +1,6 @@
 'use client';
 import * as React from 'react';
+import { Chat as ChatIcon, Forum } from '../../material/outlined';
 import { Heading } from '../../components/Heading/Heading';
 import { Button } from '../../components/Button/Button';
 import { Avatar, type AvatarStatus } from '../../components/Avatar/Avatar';
@@ -237,9 +238,9 @@ export function Messages({ conversations: start = demo, defaultOpen, onOpen, onS
           <div className="pt-6">
             {loadFailed ? <EmptyLoadFailed title="Couldn’t load your messages" onRetry={onRetry} headingLevel={2} />
               : loading ? <Skeleton shape="text" lines={6} label="Loading conversations" />
-              : !list.length ? <EmptyState icon="chat" title="No messages yet" headingLevel={2} description="When someone writes to you, the conversation shows here." />
+              : !list.length ? <EmptyState icon={ChatIcon} title="No messages yet" headingLevel={2} description="New conversations will appear here." />
               : wide ? <div className="grid min-h-96 grid-cols-3 rounded-lg border border-separator bg-bg-raised">{rows}{thread ?? (
-                <div className="col-span-2 grid place-items-center"><EmptyState icon="forum" title="Choose a conversation" headingLevel={2} description="Its messages show here, with a field to reply in." /></div>
+                <div className="col-span-2 grid place-items-center"><EmptyState icon={Forum} title="Choose a conversation" headingLevel={2} description="Select a conversation to read and reply." /></div>
               )}</div>
               : showing && thread ? thread : rows}
           </div>

@@ -1,7 +1,7 @@
 import type { Meta, StoryObj } from '@storybook/react-vite';
 import { StoreLocator } from './StoreLocator';
 
-/* Store locator: a search, your location, shops as a list with open or closed in words, hours and directions.
+/* Store locator: a search, your location, stores as a list with open or closed in words, hours and directions.
    StoreLocator.mdx says why each part is there and what stays the app's job. */
 const meta = {
   title: 'Patterns/Store locator',
@@ -12,7 +12,7 @@ const meta = {
 export default meta;
 type Story = StoryObj<typeof meta>;
 
-/** A Wednesday evening: three shops open, one closing soon. "Use my location" sorts them by distance. */
+/** A Wednesday evening: three stores open, one closing soon. "Use my location" sorts them by distance. */
 export const Default: Story = {};
 
 /** The browser won't share where you are. Press Use my location: it says so, and what to do instead. */

@@ -1,4 +1,5 @@
 import { BATHROOM, GARDEN, PAVILION, POOL, PORCH, REEF, SEA, SEA_BED, SUITE, TERRACE } from './stayPagePhotos';
+import { AcUnit, BeachAccess, ChildCare, FreeBreakfast, Landscape, LocalLaundryService, LocalParking, Pool, Restaurant, ScubaDiving, Sunny, TwoWheeler, Wifi } from '../../material/outlined';
 import type { StayPlace } from './stayRates';
 
 /* A demo villa: its photos, prices and words. Pass your own as `place`. */
@@ -24,9 +25,9 @@ export const demoPlace: StayPlace = {
   score: 4.9, count: 212, sleeps: 6, price: 2_900_000, weekendPrice: 3_400_000,
   taken: ['2026-03-20', '2026-03-21', '2026-03-22', '2026-03-28'],
   highlights: [
-    { icon: 'scuba_diving', title: 'The reef is ten steps away', text: 'Masks and fins are in the shed. Go early, when the turtles are feeding.' },
-    { icon: 'free_breakfast', title: 'Breakfast is made for you', text: 'Wayan comes at eight. Tell them what you like the night before.' },
-    { icon: 'sunny', title: 'Sunrise from bed', text: 'Amed faces east, with Mount Agung behind it.' },
+    { icon: ScubaDiving, title: 'Beachfront', text: 'House reef 10 steps from the villa, snorkel gear included.' },
+    { icon: FreeBreakfast, title: 'Breakfast included', text: 'Cooked fresh at the villa every morning.' },
+    { icon: Sunny, title: 'Sunrise views', text: 'East-facing bedrooms with views of Lombok Strait.' },
   ],
   bedrooms: [
     { name: 'Sea bedroom', beds: 'King bed', photo: seaBed },
@@ -34,26 +35,26 @@ export const demoPlace: StayPlace = {
     { name: 'Garden bedroom', beds: 'Queen bed, own bathroom', photo: gardenBed },
   ],
   offers: [
-    { icon: 'pool', text: 'Two pools, both yours' }, { icon: 'ac_unit', text: 'Air conditioning in every bedroom' }, { icon: 'wifi', text: 'Wifi, 95 Mbps' }, { icon: 'restaurant', text: 'Kitchen for eight' },
-    { icon: 'two_wheeler', text: 'Two scooters' }, { icon: 'local_laundry_service', text: 'Washing machine' }, { icon: 'local_parking', text: 'Parking for two cars' }, { icon: 'child_care', text: 'Cot and high chair' },
+    { icon: Pool, text: '2 private pools' }, { icon: AcUnit, text: 'Air conditioning in every bedroom' }, { icon: Wifi, text: 'Wifi, 95 Mbps' }, { icon: Restaurant, text: 'Full kitchen' },
+    { icon: TwoWheeler, text: '2 scooters' }, { icon: LocalLaundryService, text: 'Washing machine' }, { icon: LocalParking, text: 'Free parking for 2 cars' }, { icon: ChildCare, text: 'Cot and high chair' },
   ],
-  scores: [{ label: 'Clean', score: 4.9 }, { label: 'As described', score: 5 }, { label: 'Location', score: 4.8 }, { label: 'Worth the price', score: 4.7 }],
+  scores: [{ label: 'Clean', score: 4.9 }, { label: 'Accuracy', score: 5 }, { label: 'Location', score: 4.8 }, { label: 'Value', score: 4.7 }],
   reviews: [
-    { name: 'Maya Lindqvist', when: 'February 2026', stars: 5, text: 'We swam with a turtle before breakfast, ten steps from the gate. Then there were banana pancakes.' },
-    { name: 'Rizky Pratama', when: 'February 2026', stars: 5, text: 'The price on the page was the price we paid. Six of us, and nobody fought over a bedroom.' },
-    { name: 'Claire Dubois', when: 'January 2026', stars: 4, text: 'Beautiful, and Wayan is so kind. The road gets loud around seven, so take the sea side if you sleep late.' },
-    { name: 'Kenji Mori', when: 'January 2026', stars: 5, text: 'They kept our bags all day and lent us a room to shower in before the late flight.' },
+    { name: 'Maya Lindqvist', when: 'February 2026', stars: 5, text: 'We went snorkeling with turtles before breakfast. The reef really is right outside the gate.' },
+    { name: 'Rizky Pratama', when: 'February 2026', stars: 5, text: 'Plenty of space for six of us, and no hidden fees at checkout.' },
+    { name: 'Claire Dubois', when: 'January 2026', stars: 4, text: 'Beautiful villa and a very kind host. The road gets busy from 7 AM, so choose the sea-side bedroom.' },
+    { name: 'Kenji Mori', when: 'January 2026', stars: 5, text: 'They stored our bags and let us shower before a late flight.' },
   ],
-  where: 'On the coast road in Amed, East Bali. The airport is two and a half hours away, and we can send a car.',
+  where: 'Amed, East Bali. 2.5 hours from the airport, with transfers available.',
   near: [
-    { icon: 'scuba_diving', name: 'House reef', away: '10 steps' },
-    { icon: 'beach_access', name: 'Jemeluk Bay', away: '5 minutes on foot' },
-    { icon: 'restaurant', name: 'Warung Enak', away: '8 minutes on foot' },
-    { icon: 'landscape', name: 'Lempuyang Temple', away: '35 minutes by car' },
+    { icon: ScubaDiving, name: 'House reef', away: '10 steps' },
+    { icon: BeachAccess, name: 'Jemeluk Bay', away: '5 minutes on foot' },
+    { icon: Restaurant, name: 'Warung Enak', away: '8 minutes on foot' },
+    { icon: Landscape, name: 'Lempuyang Temple', away: '35 minutes by car' },
   ],
   rules: [
-    { title: 'Arrive and leave', lines: ['Arrive from 2:00 PM', 'Leave by 12:00 PM', 'We keep your bags before and after'] },
-    { title: 'At the villa', lines: ['No parties', 'Smoking outside only', 'The pool has no fence'] },
-    { title: 'Getting around', lines: ['The garden bedroom has no steps', 'The other two are up one flight', 'There’s no lift'] },
+    { title: 'Check-in and checkout', lines: ['Check-in after 2:00 PM', 'Checkout before 12:00 PM', 'Free luggage storage'] },
+    { title: 'House rules', lines: ['No parties', 'No smoking indoors', 'Unfenced pool'] },
+    { title: 'Accessibility', lines: ['Step-free garden bedroom', 'Two bedrooms upstairs', 'No elevator'] },
   ],
 };

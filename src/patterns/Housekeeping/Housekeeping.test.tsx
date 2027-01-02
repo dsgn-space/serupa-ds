@@ -13,8 +13,8 @@ const part = (fields: object) => expect.objectContaining(fields) as unknown;
 describe('Patterns/Housekeeping', () => {
   test('rooms come in the order guests arrive, and one with someone in it has no button', async () => {
     await render(<Housekeeping />);
-    const first = list('Guests are coming');
-    await expect.element(first.getByText('Ana Putri hasn’t left yet')).toBeInTheDocument();
+    const first = list('Arriving today');
+    await expect.element(first.getByText('Ana Putri hasn’t checked out')).toBeInTheDocument();
     expect([...first.element().querySelectorAll('li')].map((li) => li.dataset.room)).toEqual(['101', '201', '206', '205']);
     await expect.element(button('Start cleaning 101')).not.toBeInTheDocument();
   });
@@ -42,7 +42,7 @@ describe('Patterns/Housekeeping', () => {
     await expect.element(dialog.getByRole('textbox')).toHaveAccessibleDescription(/Say what’s wrong/);
     await dialog.getByRole('textbox').fill('The lamp is out');
     await dialog.getByRole('button', { name: 'Report it' }).click();
-    await expect.element(list('Waiting for a repair').getByText('The lamp is out')).toBeInTheDocument();
+    await expect.element(list('Out of service').getByText('The lamp is out')).toBeInTheDocument();
     await expect.element(button('Start cleaning 206')).toHaveFocus();
     expect(onChange).toHaveBeenCalledWith(part({ number: '205', problem: 'The lamp is out' }));
     await button('Fixed: 205').click();
@@ -68,6 +68,6 @@ describe('Patterns/Housekeeping', () => {
     await screen.rerender(<Housekeeping rooms={demoRooms.filter((r) => r.number === '201')} />);
     await button('Mark ready: 201').click();
     await expect.element(page.getByText('No guest is waiting for a room.')).toBeInTheDocument();
-    await expect.element(page.getByRole('heading', { name: 'Guests are coming' })).toHaveFocus();
+    await expect.element(page.getByRole('heading', { name: 'Arriving today' })).toHaveFocus();
   });
 });

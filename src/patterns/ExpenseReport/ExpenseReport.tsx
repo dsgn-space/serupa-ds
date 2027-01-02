@@ -1,5 +1,6 @@
 'use client';
 import * as React from 'react';
+import { BeachAccess, Delete, Draft as DraftIcon, Group, Home, ReceiptLong, Schedule } from '../../material/outlined';
 import { Button } from '../../components/Button/Button';
 import { SplitButton } from '../../components/SplitButton/SplitButton';
 import { MenuItem } from '../../components/Menu/Menu';
@@ -40,7 +41,7 @@ import { Workspace, type WorkspaceGroup } from '../../blocks/Workspace/Workspace
      "Receipt needed" in words in a badge, not by color.
    - 2.5.3, 2.4.3: each Remove names its expense ("Remove: Taxi"); removing moves focus to the next row's Remove,
      or the add form's first field when none are left.
-   - 3.3.4: Send for approval is checked first: the report's problems (no expenses, receipts missing) are said
+   - 3.3.4: Submit for approval is checked first: the report's problems (no expenses, receipts missing) are said
      next to the button before anything is sent; once sent, the answer's heading takes focus.
    Sending is the app's job: onSubmit gets the expenses; reject when it can't be sent. */
 
@@ -68,7 +69,7 @@ export interface ExpenseReportProps {
   today?: string | undefined;
   /** Sends the report. Reject when it can't be sent. */
   onSubmit?: ((expenses: Expense[]) => unknown) | undefined;
-  /** Keeps the report as a draft, from the menu beside Send for approval. Reject when it can't be saved. */
+  /** Keeps the report as a draft, from the menu beside Submit for approval. Reject when it can't be saved. */
   onSaveDraft?: ((expenses: Expense[]) => unknown) | undefined;
   /** The expenses are still loading: a placeholder in their place. Default: false. */
   loading?: boolean | undefined;
@@ -85,7 +86,7 @@ const CATEGORIES = [
   { value: 'travel', label: 'Travel' },
   { value: 'hotel', label: 'Hotel' },
   { value: 'meals', label: 'Meals' },
-  { value: 'other', label: 'Something else' },
+  { value: 'other', label: 'Other' },
 ];
 const demo: Expense[] = [
   { id: 'e1', date: '2026-02-03', category: 'travel', what: 'Train to Bandung', amount: 18 },
@@ -113,12 +114,12 @@ export const missingReceipts = (expenses: readonly Expense[], receiptOver: numbe
 /** The report's page: the app’s frame, then main with the h1, the add form, the expenses and Send. */
 // The places in this app. Yours go here.
 const PLACES: WorkspaceGroup[] = [{ links: [
-  { label: 'Home', href: '#home', icon: 'home' },
-  { label: 'Time off', href: '#time-off', icon: 'beach_access' },
-  { label: 'Timesheets', href: '#timesheets', icon: 'schedule' },
-  { label: 'Expenses', href: '#expenses', icon: 'receipt_long' },
+  { label: 'Home', href: '#home', icon: Home },
+  { label: 'Time off', href: '#time-off', icon: BeachAccess },
+  { label: 'Timesheets', href: '#timesheets', icon: Schedule },
+  { label: 'Expenses', href: '#expenses', icon: ReceiptLong },
   { label: 'Approvals', href: '#approvals', icon: 'task_alt' },
-  { label: 'Your team', href: '#team', icon: 'group' },
+  { label: 'Your team', href: '#team', icon: Group },
 ] }];
 
 /** The add form's parts, in the order they show. */
@@ -193,8 +194,8 @@ export function ExpenseReport({ title = 'Trip to Bandung, February', expenses = 
     <Workspace current="Expenses" product="Acme People" nav={PLACES} busy={loading && !loadFailed}>
         <Stack gap={0}>
           <OfflineBanner online={online} placement="inline" className="mb-6">Your expenses stay here. Sending the report needs a connection.</OfflineBanner>
-          <PageHeader breadcrumb={[{ label: 'Your reports', href: '#reports' }, { label: title }]} title={title}
-            description={`Add each thing you paid for, then send the report to your manager. Receipts are needed over ${money(receiptOver)}.`} />
+          <PageHeader breadcrumb={[{ label: 'Expense reports', href: '#reports' }, { label: title }]} title={title}
+            description={`Receipts are required for expenses over ${money(receiptOver)}.`} />
           {loadFailed ? <div className="pt-6"><EmptyLoadFailed title="Couldn’t load your expenses" onRetry={onRetry} headingLevel={2} /></div>
             : loading ? <Card className="mt-6"><Skeleton shape="text" lines={6} label="Loading expenses" /></Card> : (<>
           <div className="flex flex-col gap-8 pt-6">
@@ -202,7 +203,7 @@ export function ExpenseReport({ title = 'Trip to Bandung, February', expenses = 
               <section aria-labelledby="report-sent" className="flex flex-col items-start gap-3">
                 <IconTile icon="check_circle" tone="success" size="lg" />
                 <h2 id="report-sent" ref={answer} tabIndex={-1} className="m-0 text-2xl font-semibold outline-none">Sent for approval</h2>
-                <p className="m-0">{`${formatNumber(sent.length, locale)} ${sent.length === 1 ? 'expense' : 'expenses'}`}, {money(sent.reduce((s, e) => s + e.amount, 0))} in all. Once your manager approves it, it’s paid with your next salary; we’ll email you either way.</p>
+                <p className="m-0">{`${formatNumber(sent.length, locale)} ${sent.length === 1 ? 'expense' : 'expenses'}`}, {money(sent.reduce((s, e) => s + e.amount, 0))} total. Once approved, you’ll be reimbursed with your next paycheck.</p>
                 <Link href="#reports">Back to your reports</Link>
               </section>
             ) : (
@@ -231,8 +232,8 @@ export function ExpenseReport({ title = 'Trip to Bandung, February', expenses = 
                               </span>
                             </TableCell>
                             <TableCell className="text-end tabular-nums">{money(x.amount)}</TableCell>
-                            <TableCell>{x.receipt ? <span className="flex items-center gap-1 wrap-anywhere"><span className="hidden shrink-0 text-fg-secondary sm:inline-flex"><Icon name="attach_file" size="sm" /></span>{x.receipt}</span> : x.amount > receiptOver ? <Badge tone="warning">Receipt needed</Badge> : <span className="text-fg-secondary">Not needed</span>}</TableCell>
-                            <TableCell data-print="hide"><IconButton id={`expense-remove-${x.id}`} icon="delete" size="sm" variant="ghost" onClick={() => remove(x)} label={`Remove: ${x.what}`} /></TableCell>
+                            <TableCell>{x.receipt ? <span className="flex items-center gap-1 wrap-anywhere"><span className="hidden shrink-0 text-fg-secondary sm:inline-flex"><Icon name="attach_file" size="sm" /></span>{x.receipt}</span> : x.amount > receiptOver ? <Badge tone="warning">Receipt needed</Badge> : <span className="text-fg-secondary">Not required</span>}</TableCell>
+                            <TableCell data-print="hide"><IconButton id={`expense-remove-${x.id}`} icon={Delete} size="sm" variant="ghost" onClick={() => remove(x)} label={`Remove: ${x.what}`} /></TableCell>
                           </TableRow>
                         ))}
                       </TableBody>
@@ -256,10 +257,10 @@ export function ExpenseReport({ title = 'Trip to Bandung, February', expenses = 
                       <Field label="Date" error={problems.date} required>
                         <DateField id="expense-date" value={d.date} max={today} onValueChange={(v) => edit({ date: v })} />
                       </Field>
-                      <Field label="What for" id="expense-category" error={problems.category} required>
+                      <Field label="Category" id="expense-category" error={problems.category} required>
                         <Select placeholder="Choose one" options={CATEGORIES} value={d.category} onChange={(e) => edit({ category: e.target.value })} />
                       </Field>
-                      <Field label="What it was" id="expense-what" hint="As it says on the receipt." error={problems.what} required>
+                      <Field label="Description" id="expense-what" error={problems.what} required>
                         <Input value={d.what} onChange={(e) => edit({ what: e.target.value })} />
                       </Field>
                       <Field label="Amount" id="expense-amount" hint={`In ${currency}.`} error={problems.amount} required>
@@ -267,7 +268,7 @@ export function ExpenseReport({ title = 'Trip to Bandung, February', expenses = 
                       </Field>
                     </div>
                     <Field label="Receipt" error={problems.receipt} required={needsReceipt} optional={!needsReceipt}>
-                      <FileUpload id="expense-receipt" accept="image/*,.pdf" maxSize={10 * 1024 * 1024} hint={`A photo or PDF. Needed over ${money(receiptOver)}.`}
+                      <FileUpload id="expense-receipt" accept="image/*,.pdf" maxSize={10 * 1024 * 1024} hint={`A photo or PDF. Required over ${money(receiptOver)}.`}
                         files={d.receipt ? [d.receipt] : []} onFilesChange={(f) => edit({ receipt: f.at(-1) ?? null })} />
                     </Field>
                     <Button type="submit" variant="secondary" startIcon="add" className="self-start">Add expense</Button>
@@ -276,14 +277,14 @@ export function ExpenseReport({ title = 'Trip to Bandung, February', expenses = 
                 </div>
                 <Card className="top-6 lg:sticky">
                   <div className="flex items-center gap-3">
-                    <p className="m-0"><span className="block text-sm text-fg-secondary">To be paid back</span><span className="text-2xl font-semibold tabular-nums">{money(total)}</span></p>
+                    <p className="m-0"><span className="block text-sm text-fg-secondary">Total reimbursement</span><span className="text-2xl font-semibold tabular-nums">{money(total)}</span></p>
                   </div>
                   <div data-print="hide" className="flex flex-col items-start gap-3">
                   {reportProblem ? <Alert tone="danger">{reportProblem}</Alert> : null}
-                  {failed ? <Alert tone="danger">Couldn’t send the report. Try again; nothing is lost.</Alert> : null}
-                  {draftFailed ? <Alert tone="danger">Couldn’t save the draft. Try again; nothing is lost.</Alert> : null}
+                  {failed ? <Alert tone="danger">We couldn’t submit the report. Try again.</Alert> : null}
+                  {draftFailed ? <Alert tone="danger">We couldn’t save the draft. Try again.</Alert> : null}
                   <SplitButton loading={busy} onClick={send} menuLabel="More ways to save the report"
-                    menu={<MenuItem icon="draft" onSelect={saveDraft}>Save as draft</MenuItem>}>Send for approval</SplitButton>
+                    menu={<MenuItem icon={DraftIcon} onSelect={saveDraft}>Save as draft</MenuItem>}>Submit for approval</SplitButton>
                   </div>
                 </Card>
                 </div>

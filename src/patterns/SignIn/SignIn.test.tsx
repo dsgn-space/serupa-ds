@@ -107,9 +107,9 @@ describe('Patterns/Sign in', () => {
     const onPasskey = vi.fn();
     const screen = await render(<SignIn onPasskey={onPasskey} />);
     await expect.element(screen.getByRole('banner').getByText('Acme')).toBeVisible();
-    await screen.getByRole('button', { name: 'Use a passkey' }).click();
+    await screen.getByRole('button', { name: 'Sign in with a passkey' }).click();
     expect(onPasskey).toHaveBeenCalledTimes(1);
-    await expect.element(screen.getByRole('link', { name: 'Use your company account' })).toBeVisible();
+    await expect.element(screen.getByRole('link', { name: 'Sign in with SSO' })).toBeVisible();
     await expect.element(screen.getByRole('link', { name: 'Create an account' })).toHaveAttribute('href', '#sign-up');
   });
 });

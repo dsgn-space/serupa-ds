@@ -5,7 +5,7 @@ import * as Stories from './StayCheckout.stories';
 
 # Booking checkout
 
-The last page before a stay is booked. It asks for a name and an email, and the total on the button is the total on the bill.
+The last page before a stay is booked. It asks when to pay, a name and an email, and says the cancellation policy before the button.
 
 <Canvas of={Stories.Default} />
 
@@ -22,11 +22,13 @@ The last page before a stay is booked. It asks for a name and an email, and the 
 
 ## What each part is for
 
-- **The stay and its bill are open** beside the form, and first on a phone. The button says the total (3.3.4).
+- **The stay and its bill are open** beside the form, and first on a phone, with the photo, the rating, the dates and a Change link. The button that pays says the total (3.3.4).
 - **Two ways to pay, not six rates.** Each says its price and what happens if plans change, and neither is hidden (1.3.1).
 - **Two fields to fill**, both filled by the browser (1.3.5). A problem is said next to its field and in a summary that links to it (3.3.1).
 - **When booking fails**, the page says nothing was charged, keeps what was typed and gives a number to call.
-- **The booked page** opens with the day they arrive, and its heading takes focus (2.4.3).
+- **The cancellation policy sits above the button**, and changes with the way to pay.
+- **The [Flow layout block](?path=/docs/blocks-flow-layout--docs)** takes the site's menu away, and leaves Back and Close.
+- **The confirmation** shows the stay with its check-in and checkout times, the confirmation code and what's due, and its heading takes focus (2.4.3).
 
 ## What stays your app's job
 

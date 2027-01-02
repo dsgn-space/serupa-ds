@@ -22,10 +22,10 @@ describe('Patterns/Activity log', () => {
     expect(matchEvents(few, 'budi', 'security')).toEqual([]);
   });
 
-  test('one main and h1, a captioned table with What happened, Type and When, times in the reader\'s locale, the first page only', async () => {
+  test('one main and h1, a captioned table with Event, Type and When, times in the reader\'s locale, the first page only', async () => {
     const screen = await render(<SerupaProvider locale="en-GB"><ActivityLog /></SerupaProvider>);
     expect([document.querySelectorAll('main').length, document.querySelector('h1')?.textContent]).toEqual([1, 'Activity log']);
-    expect(screen.getByRole('columnheader').elements().map((e) => e.textContent)).toEqual(['What happened', 'Type', 'When']);
+    expect(screen.getByRole('columnheader').elements().map((e) => e.textContent)).toEqual(['Event', 'Type', 'When']);
     expect(rows()).toHaveLength(8);
     const first = rows()[0]!;
     expect(first.querySelector('time')?.getAttribute('dateTime')).toBe('2026-11-12T08:00:00.000Z');
@@ -48,7 +48,7 @@ describe('Patterns/Activity log', () => {
   test('a search or filter changes the count, which is a status, and starts from the first page; Export gets what matches', async () => {
     const onExport = vi.fn();
     const screen = await render(<ActivityLog onExport={onExport} pageSize={2} />);
-    await screen.getByRole('searchbox', { name: 'Search the log' }).fill('ana');
+    await screen.getByRole('searchbox', { name: 'Search events' }).fill('ana');
     await expect.poll(status).toBe('5 events');
     expect(rows()).toHaveLength(2);
     await screen.getByRole('combobox', { name: 'Type' }).selectOptions('members');
@@ -63,7 +63,7 @@ describe('Patterns/Activity log', () => {
 
   test('no matches says so, and Clear filters brings everything back', async () => {
     const screen = await render(<ActivityLog />);
-    await screen.getByRole('searchbox', { name: 'Search the log' }).fill('zebra');
+    await screen.getByRole('searchbox', { name: 'Search events' }).fill('zebra');
     await expect.element(screen.getByRole('heading', { level: 2, name: 'No events match “zebra”' })).toBeVisible();
     expect(status()).toBe('0 events');
     await screen.getByRole('button', { name: /Clear filters/ }).click();

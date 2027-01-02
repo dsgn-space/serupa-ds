@@ -26,7 +26,7 @@ describe('Patterns/Course overview', () => {
     const words = (n: number) => formatDuration(n, 'id', { unit: 'minute' });
     // Shown, a number and its unit are held together with a no-break space.
     const text = (t: string | null | undefined) => (t ?? '').replace(/\u00a0/g, ' ');
-    expect([text(document.body.textContent).includes(`${words(237)} in all`), text(document.querySelector('time[datetime="PT1H30M"]')?.textContent)]).toEqual([true, words(90)]);
+    expect([text(document.body.textContent).includes(`${words(237)}`), text(document.querySelector('time[datetime="PT1H30M"]')?.textContent)]).toEqual([true, words(90)]);
   });
 
   test('one main and h1, the skip link first, modules as headings, and the next one\'s lessons open', async () => {

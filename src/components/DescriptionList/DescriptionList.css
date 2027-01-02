@@ -15,7 +15,7 @@
   color: var(--description-list-text, var(--fg));
 }
 .srp-description-list__item { display: grid; gap: var(--description-list-term-gap, var(--spacing-1)); min-width: var(--spacing-0); }
-.srp-description-list__term { min-width: var(--spacing-0); overflow-wrap: anywhere; color: var(--description-list-term, var(--fg)); font-weight: var(--description-list-term-weight, var(--font-medium)); }
+.srp-description-list__term { min-width: var(--spacing-0); overflow-wrap: anywhere; color: var(--description-list-term, var(--fg-secondary)); font-weight: var(--description-list-term-weight, var(--font-normal)); }
 .srp-description-list__details { min-width: var(--spacing-0); margin: var(--spacing-0); overflow-wrap: anywhere; color: var(--description-list-details, var(--fg)); }
 /* Only inline measures the list. A container's content says nothing about its width, so in a box that takes its
    content's width (centered in a grid, a floating panel) the list would be 0 wide and break a letter a line: it asks
@@ -32,5 +32,6 @@
 .srp-description-list--dividers > .srp-description-list__item { padding-block: var(--description-list-gap, var(--spacing-3)); }
 .srp-description-list--dividers > .srp-description-list__item + .srp-description-list__item { border-top: var(--border-width-1) solid var(--description-list-divider, var(--separator)); }
 .srp-description-list__item--emphasis { font-size: var(--text-base); line-height: var(--text-base--line-height); }
+.srp-description-list__item--emphasis > .srp-description-list__term { color: var(--description-list-details, var(--fg)); }
 .srp-description-list__item--emphasis > :is(.srp-description-list__term, .srp-description-list__details) { font-weight: var(--font-semibold); }
 }

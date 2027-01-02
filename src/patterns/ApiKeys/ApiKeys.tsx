@@ -1,5 +1,6 @@
 'use client';
 import * as React from 'react';
+import { Key } from '../../material/outlined';
 import { Heading } from '../../components/Heading/Heading';
 import { Button } from '../../components/Button/Button';
 import { Badge } from '../../components/Badge/Badge';
@@ -204,7 +205,7 @@ export function ApiKeys({ keys = demo, onCreate, onRevoke, loading = false, load
     <Workspace current="Settings">
         <Stack gap={6}>
           <OfflineBanner online={online} placement="inline">These are the keys loaded before you went offline. Creating or revoking one needs a connection.</OfflineBanner>
-          <PageHeader title="API keys" description="Keys let your scripts and tools use this workspace. Keep each one secret, like a password."
+          <PageHeader title="API keys" description="Use API keys to access your workspace from scripts and integrations. Keep them secret."
             primary={loading || loadFailed ? undefined : { label: 'Create key', icon: 'add', onSelect: () => openCreate(true) }} />
 
           {loadFailed ? <EmptyLoadFailed title="Couldn’t load your API keys" onRetry={onRetry} headingLevel={2} /> : (
@@ -215,8 +216,8 @@ export function ApiKeys({ keys = demo, onCreate, onRevoke, loading = false, load
               {loading ? (
                 <Table caption="API keys" hideCaption loading pinStart pinEnd>{head}<TableLoadingRows columns={7} rows={3} label="Loading API keys" /></Table>
               ) : !shown.length ? (
-                <EmptyState icon="key" size="sm" title="No API keys yet" headingLevel={3}
-                  description="Create a key when a script or tool needs to use this workspace." />
+                <EmptyState icon={Key} size="sm" title="No API keys yet" headingLevel={3}
+                  description="Create an API key to connect scripts and tools to this workspace." />
               ) : (
                 <Table caption="API keys" hideCaption pinStart pinEnd>
                   {head}
@@ -257,7 +258,7 @@ export function ApiKeys({ keys = demo, onCreate, onRevoke, loading = false, load
               <form onSubmit={create} noValidate className="flex flex-col gap-4">
                 {createFailed ? <Alert tone="danger">Couldn’t create the key. Try again.</Alert> : null}
                 <p className="m-0 text-sm text-fg-secondary">Fields marked * are required.</p>
-                <Field label="Name" id="key-name" hint="What uses it, like “Deploy bot”." error={nameProblem ?? undefined} required>
+                <Field label="Name" id="key-name" hint="For example, “Deploy bot”." error={nameProblem ?? undefined} required>
                   <Input value={draft.name} autoComplete="off" onChange={(e) => { setDraft({ ...draft, name: e.target.value }); if (nameProblem) setNameProblem(null); }} />
                 </Field>
                 <Field label="Access" group>
@@ -265,7 +266,7 @@ export function ApiKeys({ keys = demo, onCreate, onRevoke, loading = false, load
                     {ACCESS.map((a) => <Radio key={a.value} value={a.value} description={a.hint}>{a.label}</Radio>)}
                   </RadioGroup>
                 </Field>
-                <Field label="Stops working" id="key-expiry" hint="A key that ends limits the harm if it leaks.">
+                <Field label="Stops working" id="key-expiry" hint="Keys that expire are more secure.">
                   <Select value={draft.expiry} options={EXPIRY} onChange={(e) => setDraft({ ...draft, expiry: e.target.value })} />
                 </Field>
                 <Button type="submit" className="self-start" loading={busy}>Create key</Button>
@@ -275,7 +276,7 @@ export function ApiKeys({ keys = demo, onCreate, onRevoke, loading = false, load
 
           <Dialog alert open={!!revoking} onOpenChange={(o) => { if (!o) askRevoke(null); }} finalFocus={afterRevoke}
             title={revoking ? `Revoke ${revoking.name}?` : 'Revoke this key?'}
-            description="Anything using this key stops working at once. You can’t undo this, but you can create a new key.">
+            description="Any integration using this key will stop working immediately. This can’t be undone.">
             <div className="flex flex-col gap-4">
               {revokeFailed ? <Alert tone="danger">Couldn’t revoke the key. It still works. Try again.</Alert> : null}
               <div className="flex flex-wrap gap-2">

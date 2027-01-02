@@ -1,5 +1,6 @@
 'use client';
 import * as React from 'react';
+import { Delete } from '../../material/outlined';
 import { Button } from '../../components/Button/Button';
 import { Dialog } from '../../components/Dialog/Dialog';
 import { Field } from '../../components/Field/Field';
@@ -261,7 +262,7 @@ export function TeamCalendar({ title = 'Team calendar', events: start = demo, de
             description={open ? whenWords(open, locale) + (open.repeating ? '. Repeats.' : '') : undefined}>
             {open ? (
               <div className="flex flex-wrap gap-2">
-                <Button variant="outline" destructive startIcon="delete" onClick={() => remove(open)}>Delete event</Button>
+                <Button variant="outline" destructive startIcon={Delete} onClick={() => remove(open)}>Delete event</Button>
               </div>
             ) : null}
           </Dialog>

@@ -79,7 +79,7 @@ describe('Patterns/Timesheet', () => {
   test('Send with problems: a summary takes focus and links to the day', async () => {
     const onSend = vi.fn();
     const screen = await render(<Timesheet defaultHours={{ web: [20, null, null, null, null, null, null], admin: [6, null, null, null, null, null, null] }} onSend={onSend} />);
-    await screen.getByRole('button', { name: 'Send for approval' }).click();
+    await screen.getByRole('button', { name: 'Submit for approval' }).click();
     await expect.poll(() => active().textContent).toMatch(/its hours add up to more than 24/);
     await screen.getByRole('link', { name: /^Check / }).click();
     await expect.poll(() => active().id).toBe('ts-web-0');
@@ -89,7 +89,7 @@ describe('Patterns/Timesheet', () => {
 
   test('an empty week links to Add when there are no projects', async () => {
     const screen = await render(<Timesheet defaultHours={{}} />);
-    await screen.getByRole('button', { name: 'Send for approval' }).click();
+    await screen.getByRole('button', { name: 'Submit for approval' }).click();
     await expect.poll(() => active().textContent).toMatch(/Enter your hours/);
     expect(screen.getByRole('link', { name: 'Enter your hours for at least one day.' }).element().getAttribute('href')).toBe('#ts-add');
   });
@@ -97,11 +97,11 @@ describe('Patterns/Timesheet', () => {
   test('a send that fails keeps every hour; sent, the answer\'s heading takes focus', async () => {
     const onSend = vi.fn().mockRejectedValueOnce(new Error('offline')).mockResolvedValueOnce(undefined);
     const screen = await render(<Timesheet onSend={onSend} />);
-    await screen.getByRole('textbox', { name: /^Note for your approver/ }).fill(' Off Friday ');
-    await screen.getByRole('button', { name: 'Send for approval' }).click();
+    await screen.getByRole('textbox', { name: /^Note/ }).fill(' Off Friday ');
+    await screen.getByRole('button', { name: 'Submit for approval' }).click();
     await expect.poll(alertText).toContain('Couldn’t send your timesheet.');
     expect(cell('web', 0).value).toMatch(/6|٦/);
-    await screen.getByRole('button', { name: 'Send for approval' }).click();
+    await screen.getByRole('button', { name: 'Submit for approval' }).click();
     await expect.poll(() => active().textContent).toBe('Sent to Maya Chen for approval');
     expect(onSend).toHaveBeenLastCalledWith({ web: [6, 5, null, null, null, null, null], admin: [2, 3, null, null, null, null, null] }, 'Off Friday');
     expect(document.body.textContent).toMatch(/(16|١٦) hours on (2|٢) projects/);
@@ -129,7 +129,7 @@ describe('Patterns/Timesheet: a second press while sending (Audit 5)', () => {
   test('sends once', async () => {
     const onSend = vi.fn(() => new Promise<void>(() => {}));
     const screen = await render(<Timesheet onSend={onSend} />);
-    const form = (screen.getByRole('button', { name: 'Send for approval' }).element() as HTMLButtonElement).form!;
+    const form = (screen.getByRole('button', { name: 'Submit for approval' }).element() as HTMLButtonElement).form!;
     form.requestSubmit(); form.requestSubmit();
     await new Promise((r) => setTimeout(r, 50));
     expect(onSend).toHaveBeenCalledTimes(1);
@@ -142,11 +142,11 @@ describe('Timesheet: Gemini, 24 December (1)', () => {
   const cell = (id: string, i: number) => document.getElementById(`ts-${id}-${i}`) as HTMLInputElement;
 
   describe('Timesheet', () => {
-    test('editing hours while Send for approval is in flight does not show unsent hours on Sent confirmation', async () => {
+    test('editing hours while Submit for approval is in flight does not show unsent hours on Sent confirmation', async () => {
       let finish!: () => void;
       const onSend = vi.fn(() => new Promise<void>((r) => { finish = r; }));
       const screen = await render(<Timesheet onSend={onSend} />);
-      await screen.getByRole('button', { name: 'Send for approval' }).click();
+      await screen.getByRole('button', { name: 'Submit for approval' }).click();
       await expect.poll(() => !!finish).toBe(true);
       await userEvent.fill(cell('web', 0), '10');
       await userEvent.tab();
@@ -165,7 +165,7 @@ describe('Timesheet: Gemini, 24 December (2)', () => {
     test('with no projects to add hours to, Send is off rather than pointing its error at a disabled field', async () => {
       const screen = await render(<Timesheet projects={[]} defaultHours={{}} />);
       // Off and still reachable, saying why: aria-disabled with a reason, not a button the Tab key skips.
-      const send = screen.getByRole('button', { name: 'Send for approval' });
+      const send = screen.getByRole('button', { name: 'Submit for approval' });
       await expect.element(send).toHaveAttribute('aria-disabled', 'true');
       await expect.element(send).toHaveAccessibleDescription('There are no projects to log hours on');
     });

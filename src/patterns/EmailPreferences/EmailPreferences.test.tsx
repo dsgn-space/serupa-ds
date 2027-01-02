@@ -24,8 +24,8 @@ describe('Patterns/Email preferences', () => {
     const screen = await render(<EmailPreferences email="ana@example.com" />);
     await userEvent.tab();
     expect(active().getAttribute('href')).toBe('#main');
-    expect([document.querySelectorAll('main').length, document.querySelector('h1')?.textContent]).toEqual([1, 'Emails from Acme']);
-    expect(document.body.textContent).toContain('Choose what comes to ana@example.com.');
+    expect([document.querySelectorAll('main').length, document.querySelector('h1')?.textContent]).toEqual([1, 'Email preferences']);
+    expect(document.body.textContent).toContain('Choose which emails we send to ana@example.com.');
     const news = screen.getByRole('switch', { name: 'News and offers' }).element();
     expect(document.getElementById(news.getAttribute('aria-describedby')!.split(' ')[0]!)?.textContent).toMatch(/^Weekly/);
     expect(screen.getByRole('switch').elements()).toHaveLength(4);
@@ -36,19 +36,19 @@ describe('Patterns/Email preferences', () => {
     const screen = await render(<EmailPreferences topics={topics} onSave={onSave} />);
     await screen.getByRole('switch', { name: 'News' }).click();
     await screen.getByRole('switch', { name: 'Surveys' }).click();
-    await screen.getByRole('button', { name: 'Save choices' }).click();
+    await screen.getByRole('button', { name: 'Save preferences' }).click();
     await expect.poll(alertText).toContain('Couldn’t save your choices.');
     expect((screen.getByRole('switch', { name: 'Surveys' }).element() as HTMLInputElement).checked).toBe(true);
-    await screen.getByRole('button', { name: 'Save choices' }).click();
+    await screen.getByRole('button', { name: 'Save preferences' }).click();
     await expect.poll(() => document.getElementById('email-saved')?.textContent).toBe('Saved. Turned on Surveys. Turned off News.');
     expect(document.getElementById('email-saved')?.getAttribute('role')).toBe('status');
     expect(onSave).toHaveBeenLastCalledWith({ news: false, survey: true });
   });
 
-  test('Stop all emails turns every one off at once, its heading takes focus, and "Turn them back on" restores them', async () => {
+  test('Unsubscribe from all turns every one off at once, its heading takes focus, and "Turn them back on" restores them', async () => {
     const onSave = vi.fn(() => Promise.resolve());
     const screen = await render(<EmailPreferences topics={topics} onSave={onSave} />);
-    await screen.getByRole('button', { name: 'Stop all emails' }).click();
+    await screen.getByRole('button', { name: 'Unsubscribe from all' }).click();
     await expect.poll(() => active().textContent).toBe('You won’t get these emails any more');
     // The same size as every pattern's confirmation (Message sent, You're booked): 2xl, 24px.
     expect(getComputedStyle(active()).fontSize).toBe('24px');
@@ -63,7 +63,7 @@ describe('Patterns/Email preferences', () => {
     const onSave = vi.fn(() => Promise.resolve());
     const screen = await render(<><EmailPreferences topics={topics} onSave={onSave} /><EmailPreferences topics={topics} onSave={onSave} /></>);
     const second = document.querySelectorAll('main')[1]!;
-    await screen.getByRole('button', { name: 'Stop all emails' }).nth(1).click();
+    await screen.getByRole('button', { name: 'Unsubscribe from all' }).nth(1).click();
     await screen.getByRole('button', { name: 'Turn them back on' }).click();
     await expect.poll(() => active().getAttribute('role')).toBe('switch');
     expect(second.contains(active())).toBe(true);
@@ -72,9 +72,9 @@ describe('Patterns/Email preferences', () => {
   test('a stop or a turn back on that fails says so', async () => {
     const onSave = vi.fn().mockRejectedValueOnce(new Error('offline')).mockResolvedValueOnce(undefined).mockRejectedValueOnce(new Error('offline')).mockResolvedValueOnce(undefined);
     const screen = await render(<EmailPreferences topics={topics} onSave={onSave} />);
-    await screen.getByRole('button', { name: 'Stop all emails' }).click();
+    await screen.getByRole('button', { name: 'Unsubscribe from all' }).click();
     await expect.poll(alertText).toContain('Couldn’t save your choices.');
-    await screen.getByRole('button', { name: 'Stop all emails' }).click();
+    await screen.getByRole('button', { name: 'Unsubscribe from all' }).click();
     await expect.poll(() => active().textContent).toBe('You won’t get these emails any more');
     await screen.getByRole('button', { name: 'Turn them back on' }).click();
     await expect.poll(alertText).toContain('Couldn’t turn them back on.');
@@ -90,7 +90,7 @@ describe('EmailPreferences: one save at a time', () => {
     const onSave = vi.fn(() => new Promise<void>(() => {}));
     const screen = await render(<EmailPreferences topics={topics} onSave={onSave} />);
     await screen.getByRole('switch', { name: 'News' }).click();
-    const form = (screen.getByRole('button', { name: 'Save choices' }).element() as HTMLButtonElement).form!;
+    const form = (screen.getByRole('button', { name: 'Save preferences' }).element() as HTMLButtonElement).form!;
     form.requestSubmit();
     form.requestSubmit();
     await expect.poll(() => onSave.mock.calls.length).toBe(1);

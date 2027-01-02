@@ -131,7 +131,7 @@ export function ConsentBanner({ initial, saveKey, onChange }: ConsentBannerProps
             <Heading level={2} size="lg" id={`${SETTINGS}-title`}>Cookie settings</Heading>
             <p className="m-0 text-sm">Essential cookies keep you signed in and remember what’s in your basket. They’re always on, because the site doesn’t work without them.</p>
             <form onSubmit={saveSettings} className="flex flex-col gap-4">
-              <Field label="Use analytics cookies?" hint="They tell us which pages are visited and for how long. Nothing that names you." group>
+              <Field label="Use analytics cookies?" hint="Help us understand how the site is used. We don’t collect personal information." group>
                 <RadioGroup name="analytics" variant="card" value={draft} onValueChange={(v) => setDraft(v)}>
                   <Radio value="accepted">Yes, use analytics cookies</Radio>
                   <Radio value="rejected">No, don’t use analytics cookies</Radio>

@@ -19,7 +19,7 @@ import { Stack } from '../../components/Stack/Stack';
      takes effect at once and the answer says how to undo it.
    - 4.1.3, 3.3.4: Save shows it's busy and says what changed once saved; one that fails says so next to the button
      and keeps the switches as set.
-   - 2.4.3: after "Stop all emails", the answer's heading takes focus, with "Turn them back on".
+   - 2.4.3: after "Unsubscribe from all", the answer's heading takes focus, with "Turn them back on".
    - The emails that can't be turned off (receipts, security) are named in a sentence, not as switches that can't be
      switched.
    Saving is the app's job: onSave gets every topic's choice; reject when it can't be saved. */
@@ -45,10 +45,10 @@ export interface EmailPreferencesProps {
 }
 
 const demo: EmailTopic[] = [
-  { id: 'news', label: 'News and offers', about: 'Weekly: what’s new in the shop, and sales before anyone else.', on: true },
-  { id: 'back', label: 'Back in stock', about: 'When something you saved can be bought again.', on: true },
-  { id: 'tips', label: 'Tips for what you bought', about: 'Now and then: how to look after it, and what goes with it.', on: false },
-  { id: 'survey', label: 'Surveys', about: 'A few times a year: tell us how we’re doing.', on: true },
+  { id: 'news', label: 'News and offers', about: 'Weekly updates on new products and early access to sales.', on: true },
+  { id: 'back', label: 'Back in stock', about: 'When a saved item is available again.', on: true },
+  { id: 'tips', label: 'Product tips', about: 'Care guides and recommendations for things you’ve bought.', on: false },
+  { id: 'survey', label: 'Surveys', about: 'A few times a year, to help us improve.', on: true },
 ];
 
 /** What changed between two sets of choices, as the names turned on and off. */
@@ -116,7 +116,7 @@ export function EmailPreferences({ email = 'ana@example.com', topics = demo, onS
       <Container as="main" size="prose" className="py-8 outline-none" ref={page} id="main">
         <Stack gap={0}>
           <OfflineBanner online={online} placement="inline" className="mb-6">Your choices stay here. Saving them needs a connection.</OfflineBanner>
-          <PageHeader title="Emails from Acme" description={`Choose what comes to ${email}. Changes take effect within a day.`} />
+          <PageHeader title="Email preferences" description={`Choose which emails we send to ${email}.`} />
           <div className="pt-6">
             {stopped ? (
               <section aria-labelledby="stopped" className="flex flex-col items-start gap-4">
@@ -127,7 +127,7 @@ export function EmailPreferences({ email = 'ana@example.com', topics = demo, onS
               </section>
             ) : (
               <form onSubmit={submit} aria-labelledby="choose" className="flex flex-col gap-6">
-                <h2 id="choose" className="sr-only">What we send</h2>
+                <h2 id="choose" className="sr-only">Email types</h2>
                 <div className="flex flex-col divide-y divide-separator border-y border-separator">
                   {topics.map((t) => (
                     <Switch key={t.id} size="lg" labelPlacement="start" className="w-full justify-between py-5" checked={!!choices[t.id]} description={t.about}
@@ -139,8 +139,8 @@ export function EmailPreferences({ email = 'ana@example.com', topics = demo, onS
                 <p className="m-0 text-sm text-fg-secondary">Receipts, delivery updates and security alerts always come, as they’re about your orders and your account.</p>
                 {failed ? <Alert tone="danger">Couldn’t save your choices. Try again; they’re still set as you left them.</Alert> : null}
                 <div className="flex flex-wrap gap-x-2 gap-y-3">
-                  <Button type="submit" loading={busy}>Save choices</Button>
-                  <Button variant="ghost" disabled={busy} disabledReason="Your choices are being saved" onClick={stopAll}>Stop all emails</Button>
+                  <Button type="submit" loading={busy}>Save preferences</Button>
+                  <Button variant="ghost" disabled={busy} disabledReason="Your choices are being saved" onClick={stopAll}>Unsubscribe from all</Button>
                   <p id="email-saved" role="status" className="m-0 self-center">{said ? `Saved. ${said}` : ''}</p>
                 </div>
               </form>

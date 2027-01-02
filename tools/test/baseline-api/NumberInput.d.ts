@@ -8,6 +8,7 @@ interface NumberInputProps extends Omit<InputProps, "actions" | "defaultValue" |
     defaultValue?: null | number | undefined;
     onValueChange?: ((value: null | number) => void) | undefined;
     onInvalidInput?: ((text: string, reason: "range" | "unreadable") => void) | undefined;
+    variant?: "display" | "field" | undefined;
     min?: number | undefined;
     max?: number | undefined;
     step?: number | undefined;

@@ -1,5 +1,6 @@
 'use client';
 import * as React from 'react';
+import { CalendarMonth, CleaningServices, Concierge, Group } from '../../material/outlined';
 import { Alert } from '../../components/Alert/Alert';
 import { Card } from '../../components/Card/Card';
 import { DescriptionItem, DescriptionList } from '../../components/DescriptionList/DescriptionList';
@@ -60,10 +61,10 @@ export interface RoomCalendarProps {
 
 // The places in this app. Yours go here.
 const PLACES: WorkspaceGroup[] = [{ links: [
-  { label: 'Front desk', href: '#front-desk', icon: 'concierge' },
-  { label: 'Room calendar', href: '#room-calendar', icon: 'calendar_month' },
-  { label: 'Housekeeping', href: '#housekeeping', icon: 'cleaning_services' },
-  { label: 'Guests', href: '#guests', icon: 'group' },
+  { label: 'Front desk', href: '#front-desk', icon: Concierge },
+  { label: 'Room calendar', href: '#room-calendar', icon: CalendarMonth },
+  { label: 'Housekeeping', href: '#housekeeping', icon: CleaningServices },
+  { label: 'Guests', href: '#guests', icon: Group },
   { label: 'Reports', href: '#reports', icon: 'bar_chart' },
 ] }];
 

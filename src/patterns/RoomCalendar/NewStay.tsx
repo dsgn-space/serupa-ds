@@ -53,7 +53,7 @@ export function NewStay({ today, from, rooms, stays, money, onClose, onBook }: N
   return (
     <Dialog open={from != null} onOpenChange={(o) => { if (!o) onClose(); }} title="New booking" unsaved={from != null && guest.trim() !== ''}>
       <form onSubmit={book} noValidate className="flex flex-col gap-4">
-        <Field label="Dates" id={`${ids}-dates`} hint="The day they arrive and the day they leave." error={tried ? problems.dates : undefined} required>
+        <Field label="Dates" id={`${ids}-dates`} error={tried ? problems.dates : undefined} required>
           <DateRangePicker min={today} startLabel="Arrive" endLabel="Leave" value={dates} onValueChange={(_, { iso }) => setDates(iso)} />
         </Field>
         {/* A room that stops being free is said at once: it's the dates that changed it, not what was typed here. */}

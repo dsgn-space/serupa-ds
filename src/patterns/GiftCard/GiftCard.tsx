@@ -15,7 +15,7 @@ import { RadioGroup, Radio } from '../../components/Radio/Radio';
 import { Textarea } from '../../components/Textarea/Textarea';
 import { ErrorSummary, type ErrorSummaryItem } from '../../components/ErrorSummary/ErrorSummary';
 import { formatNumber } from '../../components/FormattedNumber/formatNumber';
-import { useLocale } from '../../internal/provider';
+import { SerupaProvider, useLocale } from '../../internal/provider';
 import { PageHeader } from '../../blocks/PageHeader/PageHeader';
 import { formatDate } from '../../components/FormattedDate/FormattedDate';
 import { OfflineBanner } from '../../components/OfflineBanner/OfflineBanner';
@@ -27,7 +27,7 @@ import { CONFETTI, LEAVES, PLAIN } from './giftCardPictures';
 
 /* Gift card: choose an amount and a design, say who it's for and when to send it, see what they'll get, and add it to
    the bag. For an app to copy. What it carries (WCAG 2.2):
-   - 1.3.1: the amounts and the designs are groups of radios named by their question; Another amount brings a number
+   - 1.3.1: the amounts and the designs are groups of radios named by their question; Other amount brings a number
      field right after it.
    - 3.3.2, 1.3.5: each field says what it's for and which are optional; the amounts say the lowest and highest; the
      email says it's where the card goes.
@@ -51,7 +51,7 @@ export interface Gift {
 export interface GiftCardProps {
   /** The money it's in. Default: "USD". */
   currency?: string | undefined;
-  /** The amounts to choose from. Default: 25, 50 and 100. */
+  /** The amounts to choose from; the second is chosen to start with. Default: 25, 50 and 100. */
   amounts?: number[] | undefined;
   /** The lowest and highest amount. Default: 10 and 500. */
   min?: number | undefined;
@@ -81,7 +81,7 @@ const MESSAGE = 200;
 /** What's wrong with a gift card, by field, in the order of the form, or {} when it can be added. */
 export function giftProblems(d: Draft, today: string, min: number, max: number, money: (n: number) => string = String): Problems {
   const out: Problems = {};
-  if (!d.amount) out.amount = 'Choose an amount.';
+  if (!d.amount) out.amount = 'Select an amount.';
   else if (d.amount === 'other' && (d.other === null || d.other < min || d.other > max)) out.other = `Enter an amount from ${money(min)} to ${money(max)}.`;
   if (!d.to.trim()) out.to = 'Enter who it’s for.';
   if (!d.email.trim()) out.email = 'Enter their email address: that’s where it’s sent.';
@@ -100,7 +100,7 @@ export function GiftCard({ currency = 'USD', amounts = [25, 50, 100], min = 10, 
   const locale = useLocale();
   const money = (n: number) => formatNumber(n, locale, { style: 'currency', currency, maximumFractionDigits: 0 });
   const day = (s: string) => formatDate(s, locale, { dateStyle: 'long' });
-  const [d, setD] = React.useState<Draft>({ amount: '', other: null, design: 'confetti', to: '', email: '', message: '', send: today, from: '' });
+  const [d, setD] = React.useState<Draft>({ amount: amounts[1] === undefined ? '' : String(amounts[1]), other: null, design: 'confetti', to: '', email: '', message: '', send: today, from: '' });
   const [problems, setProblems] = React.useState<Problems>({});
   const [tries, setTries] = React.useState(0);
   const [busy, setBusy] = React.useState(false);
@@ -137,7 +137,7 @@ export function GiftCard({ currency = 'USD', amounts = [25, 50, 100], min = 10, 
         <Stack gap={0}>
           <OfflineBanner online={online} placement="inline" className="mb-6">Your choices stay here. Adding the card to your bag needs a connection.</OfflineBanner>
           <PageHeader breadcrumb={[{ label: 'Shop', href: '#shop' }, { label: 'Gift cards' }]} title="Send a gift card"
-            description="Sent by email on the day you choose. It never expires and works in our shops and online." />
+            description="Delivered by email. No expiry date, and valid online and in stores." />
           {added ? (
             <section aria-labelledby="gift-added" className="flex flex-col items-start gap-4 pt-6">
               <IconTile icon="check_circle" tone="success" size="lg" />
@@ -145,7 +145,7 @@ export function GiftCard({ currency = 'USD', amounts = [25, 50, 100], min = 10, 
               <DescriptionList layout="split" className="max-w-md">
                 <DescriptionItem term="Amount">{money(added.amount)}</DescriptionItem>
                 <DescriptionItem term="For">{added.to}, {added.email}</DescriptionItem>
-                <DescriptionItem term="Sent on">{added.send === today ? 'Today, once you’ve paid' : day(added.send)}</DescriptionItem>
+                <DescriptionItem term="Delivers">{added.send === today ? 'Today, once you’ve paid' : day(added.send)}</DescriptionItem>
               </DescriptionList>
               <div className="flex flex-wrap gap-3">
                 <Link href="#bag">Go to your bag</Link>
@@ -154,13 +154,14 @@ export function GiftCard({ currency = 'USD', amounts = [25, 50, 100], min = 10, 
             </section>
           ) : (
             <div className="grid gap-x-16 gap-y-8 pt-6 md:grid-cols-2">
-              <form onSubmit={add} noValidate aria-label="Gift card" className="flex flex-col gap-6">
+              <SerupaProvider size="lg">
+<form onSubmit={add} noValidate aria-label="Gift card" className="flex flex-col gap-6">
                 <ErrorSummary key={tries} errors={errors} />
                 <p className="m-0 text-sm text-fg-secondary">Fields marked * are required.</p>
                 <Field label="Amount" hint={`From ${money(min)} to ${money(max)}.`} group error={problems.amount} required>
                   <RadioGroup id="gift-amount" name="gift-amount" variant="tile" orientation="horizontal" value={d.amount} onValueChange={(v: string) => edit({ amount: v })}>
                     {amounts.map((a) => <Radio key={a} value={String(a)}>{money(a)}</Radio>)}
-                    <Radio value="other">Another amount</Radio>
+                    <Radio value="other">Other amount</Radio>
                   </RadioGroup>
                 </Field>
                 {d.amount === 'other' ? (
@@ -173,16 +174,16 @@ export function GiftCard({ currency = 'USD', amounts = [25, 50, 100], min = 10, 
                     {GIFT_DESIGNS.map((g) => <Radio key={g.id} value={g.id}><span className="flex flex-col gap-2"><img src={g.image} alt="" className="block h-12 w-20 rounded-md object-cover" />{g.label}</span></Radio>)}
                   </RadioGroup>
                 </Field>
-                <Field label="Who it’s for" id="gift-to" error={problems.to} required>
+                <Field label="Recipient name" id="gift-to" error={problems.to} required>
                   <Input autoComplete="off" value={d.to} onChange={(e) => edit({ to: e.target.value })} />
                 </Field>
-                <Field label="Their email" id="gift-email" hint="We send the card here." error={problems.email} required>
+                <Field label="Recipient email" id="gift-email" error={problems.email} required>
                   <Input type="email" autoComplete="off" value={d.email} onChange={(e) => edit({ email: e.target.value })} />
                 </Field>
-                <Field label="Message" id="gift-message" hint="Printed on the card." error={problems.message} optional>
+                <Field label="Message" id="gift-message" error={problems.message} optional>
                   <Textarea rows={3} maxLength={MESSAGE} showCount value={d.message} onChange={(e) => edit({ message: e.target.value })} />
                 </Field>
-                <Field label="Send on" hint="Today, or any day within a year." error={problems.send} required>
+                <Field label="Delivery date" hint="Up to one year ahead." error={problems.send} required>
                   <DateField id="gift-send" value={d.send} min={today} onValueChange={(v) => edit({ send: v })} />
                 </Field>
                 <Field label="From" id="gift-from" error={problems.from} required>
@@ -193,15 +194,16 @@ export function GiftCard({ currency = 'USD', amounts = [25, 50, 100], min = 10, 
                   <Button type="submit" size="lg" loading={busy}>Add to bag</Button>
                 </div>
               </form>
+</SerupaProvider>
               <section aria-labelledby="gift-preview" className="flex flex-col gap-4 top-6 md:sticky md:self-start">
-                <h2 id="gift-preview" className="sr-only">What they’ll get</h2>
+                <h2 id="gift-preview" className="sr-only">Preview</h2>
                 <Card padding="none" variant="elevated" className="overflow-hidden">
                   <Image src={design.image} alt={`The ${design.label} design`} ratio={1.6} />
                   <div className="flex flex-col gap-1 p-4">
-                    <p className="m-0 text-3xl font-semibold tabular-nums">{amount ? money(amount) : 'Choose an amount'}</p>
+                    <p className="m-0 text-3xl font-semibold tabular-nums">{amount ? money(amount) : 'Select an amount'}</p>
                     <p className="m-0">For {d.to.trim() || 'them'}, from {d.from.trim() || 'you'}</p>
                     {d.message.trim() ? <p className="m-0 text-fg-secondary wrap-break-word">{d.message.trim()}</p> : null}
-                    <p className="m-0 pt-2 text-sm text-fg-secondary">{d.send ? `Sent on ${day(d.send)}` : 'Choose a day to send it'}</p>
+                    <p className="m-0 pt-2 text-sm text-fg-secondary">{d.send ? `Delivers ${day(d.send)}` : 'Choose a day to send it'}</p>
                   </div>
                 </Card>
               </section>

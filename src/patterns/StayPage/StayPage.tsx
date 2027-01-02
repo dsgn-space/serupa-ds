@@ -17,6 +17,7 @@ import { OfflineBanner } from '../../components/OfflineBanner/OfflineBanner';
 import { Skeleton } from '../../components/Skeleton/Skeleton';
 import { SkipLink } from '../../components/SkipLink/SkipLink';
 import { EmptyLoadFailed } from '../../blocks/EmptyStates/EmptyStates';
+import { ActionBar } from '../../blocks/ActionBar/ActionBar';
 import { SiteHeader } from '../../blocks/SiteHeader/SiteHeader';
 import { useLocale } from '../../internal/provider';
 import { StayInside, StayOutside } from './StayAbout';
@@ -132,10 +133,10 @@ export function StayPage({ place = demoPlace, today = '2026-03-11', defaultDates
           <div className="lg:w-1/3 lg:shrink-0">
             <Card as="section" variant="elevated" aria-label="Your stay" ref={card} className="top-8 flex flex-col gap-5 lg:sticky">
               <p role="status" className="m-0 text-lg"><span className={dates && !free ? 'font-semibold' : 'text-2xl font-semibold tabular-nums'}>{amount}</span>{note ? ` ${note}` : null}</p>
-              <Field label="When are you coming?" id={`${ids}-dates`}>
+              <Field label="Dates" id={`${ids}-dates`}>
                 <DateRangePicker min={today} isDateDisabled={(d) => noChangeover(place, d)} startLabel="Arrive" endLabel="Leave" value={picked} onValueChange={(_, { iso }) => setPicked(iso)} />
               </Field>
-              <Field label="How many guests?"><NumberInput min={1} max={place.sleeps} value={guests} onValueChange={setGuests} /></Field>
+              <Field label="Guests"><NumberInput min={1} max={place.sleeps} value={guests} onValueChange={setGuests} /></Field>
               {dates && taken.length ? (near ? <Button size="lg" className="w-full" onClick={() => setPicked(near)}>{`Change to ${short(near)}`}</Button> : <Alert tone="info">Nothing as long is free within two weeks of these dates.</Alert>) : null}
               {tip ? (
                 <div className="flex flex-col items-start gap-2 rounded-lg bg-accent-subtle p-4 text-sm">
@@ -153,7 +154,7 @@ export function StayPage({ place = demoPlace, today = '2026-03-11', defaultDates
               {free || !dates ? (
                 <div className="flex flex-col gap-3">
                   <Button size="lg" className="w-full" onClick={reserve}>{dates ? 'Reserve' : 'Choose your dates'}</Button>
-                  <p className="m-0 text-center text-sm text-fg-secondary">{dates && cancelBy >= today ? `You don’t pay anything yet. Cancel for free until ${day(cancelBy)}.` : 'You don’t pay anything yet.'}</p>
+                  <p className="m-0 text-center text-sm text-fg-secondary">{dates && cancelBy >= today ? `You won’t be charged yet Cancel for free until ${day(cancelBy)}.` : 'You won’t be charged yet'}</p>
                 </div>
               ) : null}
             </Card>
@@ -162,12 +163,9 @@ export function StayPage({ place = demoPlace, today = '2026-03-11', defaultDates
         </Container>
         <div className="border-t border-separator"><Container size="xl" className="flex flex-col gap-16 py-16"><StayOutside place={place} /></Container></div>
         {away ? (
-          <section aria-label="Price" className="sticky bottom-0 z-sticky border-t border-separator bg-bg">
-            <Container size="xl" className="flex items-center justify-between gap-4 py-3">
-              <p className="m-0 min-w-0"><span className="block text-lg font-semibold tabular-nums">{amount}</span><span className="text-sm text-fg-secondary">{note || range(dates ?? { start: today, end: today })}</span></p>
-              <Button size="lg" className="shrink-0" onClick={free ? reserve : toDates}>{free ? 'Reserve' : dates ? 'Change dates' : 'Choose dates'}</Button>
-            </Container>
-          </section>
+          <ActionBar label="Price" sticky size="xl" action={<Button size="lg" onClick={free ? reserve : toDates}>{free ? 'Reserve' : dates ? 'Change dates' : 'Choose dates'}</Button>}>
+            <p className="m-0"><span className="block text-lg font-semibold tabular-nums">{amount}</span><span className="text-sm text-fg-secondary">{note || range(dates ?? { start: today, end: today })}</span></p>
+          </ActionBar>
         ) : null}
       </main>
     </div>

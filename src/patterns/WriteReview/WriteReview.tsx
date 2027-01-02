@@ -127,31 +127,31 @@ export function WriteReview({ product = demo, defaultName = 'Ana L.', onSend, on
               <form onSubmit={send} noValidate aria-label="Your review" className="flex flex-col gap-6">
                 <ErrorSummary key={tries} errors={errors} />
                 <p className="m-0 text-sm text-fg-secondary">Fields marked * are required.</p>
-                <Field label="How many stars?" error={problems.stars} required>
+                <Field label="Overall rating" error={problems.stars} required>
                   <Rating id="review-stars" size="lg" value={r.stars} onValueChange={(v) => edit({ stars: v })} />
                 </Field>
-                <Field label="Title" id="review-title" hint="A few words that sum it up." optional>
+                <Field label="Title" id="review-title" optional>
                   <Input maxLength={80} value={r.title} onChange={(e) => edit({ title: e.target.value })} />
                 </Field>
-                <Field label="Your review" id="review-body" hint={`At least ${MIN} characters. What did you like, and what didn’t you? How does it fit?`} error={problems.body} required>
+                <Field label="Your review" id="review-body" hint={`At least ${MIN} characters. Mention fit, quality and comfort.`} error={problems.body} required>
                   <Textarea rows={6} maxLength={MAX} showCount value={r.body} onChange={(e) => edit({ body: e.target.value })} />
                 </Field>
-                <Field label="Would you recommend it?" group optional>
+                <Field label="Would you recommend this product?" group optional>
                   <RadioGroup name="review-recommend" variant="tile" orientation="horizontal" value={r.recommend} onValueChange={(v: string) => edit({ recommend: v })}>
                     <Radio value="yes">Yes</Radio>
                     <Radio value="no">No</Radio>
                   </RadioGroup>
                 </Field>
                 <Field label="Photos" optional>
-                  <FileUpload id="review-photos" multiple maxFiles={4} maxSize={10 * 1024 * 1024} accept="image/*" thumbnails hint="Up to 4, 10 MB each. Leave out faces other than yours."
+                  <FileUpload id="review-photos" multiple maxFiles={4} maxSize={10 * 1024 * 1024} accept="image/*" thumbnails hint="Up to 4, 10 MB each. "
                     files={r.photos} onFilesChange={(f) => edit({ photos: f })} />
                 </Field>
-                <Field label="Show it as" id="review-name" hint="Your first name and an initial is enough." error={problems.name} required>
+                <Field label="Display name" id="review-name" hint="Shown publicly with your review." error={problems.name} required>
                   <Input autoComplete="nickname" value={r.name} onChange={(e) => edit({ name: e.target.value })} className="max-w-64" />
                 </Field>
                 <div className="flex flex-col items-start gap-3">
                   {failed ? <Alert tone="danger">Couldn’t send your review. Try again; everything, the photos too, is still here.</Alert> : null}
-                  <Button type="submit" loading={busy}>Send review</Button>
+                  <Button type="submit" loading={busy}>Submit review</Button>
                 </div>
               </form>
             )}

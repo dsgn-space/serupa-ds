@@ -21,7 +21,7 @@ export const Affordable: Story = { args: { application: affordableOne } };
 /** A payslip can't be read: nobody can decide, so the button asks for a new one. */
 export const PaperMissing: Story = { args: { application: paperMissing } };
 
-/** A check is a reason to say no. Say no shows the letter before it goes. */
+/** A check is a reason to say no. Decline shows the letter before it goes. */
 export const ReasonToSayNo: Story = { args: { application: lateElsewhere } };
 
 /** Answered, and not sent yet: it can still be taken back. */

@@ -10,7 +10,7 @@ import { Pricing, type PricingPlan } from './Pricing';
 const wait = () => new Promise((resolve) => { window.setTimeout(resolve, 600); });
 
 const plans: PricingPlan[] = [
-  { id: 'free', name: 'Free', description: 'For trying it out on your own.', monthly: 0, yearly: 0, features: ['3 projects', '1 GB of files', 'Community help'], current: true },
+  { id: 'free', name: 'Free', description: 'For trying it out on your own.', monthly: 0, yearly: 0, features: ['3 projects', '1 GB of files', 'Community support'], current: true },
   { id: 'pro', name: 'Pro', description: 'For small teams that ship every week.', monthly: 12, yearly: 120, features: ['Unlimited projects', '100 GB of files', 'Guest access', 'Email help'], recommended: true },
   { id: 'team', name: 'Team', description: 'For companies with many teams.', monthly: 24, yearly: 240, features: ['Everything in Pro', 'Single sign-on', 'Audit log', 'Help within a day'] },
 ];

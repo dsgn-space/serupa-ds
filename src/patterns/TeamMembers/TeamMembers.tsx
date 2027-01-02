@@ -1,5 +1,6 @@
 'use client';
 import * as React from 'react';
+import { PersonAdd, PersonRemove } from '../../material/outlined';
 import { Heading } from '../../components/Heading/Heading';
 import { Button } from '../../components/Button/Button';
 import { Avatar } from '../../components/Avatar/Avatar';
@@ -13,6 +14,7 @@ import { Toaster, toast } from '../../components/Toast/Toast';
 import { Skeleton } from '../../components/Skeleton/Skeleton';
 import { PageHeader } from '../../blocks/PageHeader/PageHeader';
 import { EmptyLoadFailed } from '../../blocks/EmptyStates/EmptyStates';
+import { formatDate } from '../../components/FormattedDate/FormattedDate';
 import { formatNumber } from '../../components/FormattedNumber/formatNumber';
 import { useLocale } from '../../internal/provider';
 import { announce } from '../../internal/announce';
@@ -39,7 +41,8 @@ import { ANA, BUDI, CHEN, DEWI } from './teamMembersPictures';
 
 export type TeamRole = 'admin' | 'member' | 'viewer';
 export interface TeamMember { id: string; name: string; email: string; role: TeamRole | 'owner'; avatar?: string | undefined; you?: boolean | undefined }
-export interface TeamInvite { email: string; role: TeamRole }
+/** An invite not accepted yet. `expires` is the day it stops working, "2026-12-08". */
+export interface TeamInvite { email: string; role: TeamRole; expires?: string | undefined }
 
 export interface TeamMembersProps {
   /** The people on the team. Default: a demo team. */
@@ -75,7 +78,7 @@ const demoMembers: TeamMember[] = [
   { id: 'u3', name: 'Chen Wei', email: 'chen@example.com', role: 'member', avatar: CHEN },
   { id: 'u4', name: 'Dewi Lestari', email: 'dewi@example.com', role: 'viewer', avatar: DEWI },
 ];
-const demoInvites: TeamInvite[] = [{ email: 'eko@example.com', role: 'member' }];
+const demoInvites: TeamInvite[] = [{ email: 'eko@example.com', role: 'member', expires: '2026-12-08' }];
 
 const ROLES: { value: TeamRole; label: string; hint: string }[] = [
   { value: 'admin', label: 'Admin', hint: 'can invite and remove people' },
@@ -101,7 +104,7 @@ export function inviteProblem(emails: readonly string[], taken: readonly string[
   return null;
 }
 
-/** The team page: the app’s frame, then main with the h1 and Invite people, the members, and the open invites. */
+/** The team page: the app’s frame, then main with the h1 and Invite members, the members, and the open invites. */
 export function TeamMembers({ members = demoMembers, invites = demoInvites, onInvite, onRoleChange, onRemove, onResend, onRevoke, loading = false, loadFailed = false, onRetry, invitesFailed = false, online }: TeamMembersProps) {
   const locale = useLocale();
   // A role changed here, with the role `members` had then: once `members` brings another role, that one is shown,
@@ -202,8 +205,8 @@ export function TeamMembers({ members = demoMembers, invites = demoInvites, onIn
     <Workspace current="Team">
         <Stack gap={8}>
           <OfflineBanner online={online} placement="inline">These are the members loaded before you went offline. Inviting and changing roles need a connection.</OfflineBanner>
-          <PageHeader title="Team" description="Who can see and change this workspace."
-            primary={{ label: 'Invite people', icon: 'person_add', onSelect: () => ask(true) }} />
+          <PageHeader title="Team" description="Manage who has access to this workspace."
+            primary={{ label: 'Invite members', icon: PersonAdd, onSelect: () => ask(true) }} />
 
           {loadFailed ? <EmptyLoadFailed title="Couldn’t load your team" onRetry={onRetry} headingLevel={2} /> : loading ? (
             <section className="flex flex-col gap-4">
@@ -216,7 +219,7 @@ export function TeamMembers({ members = demoMembers, invites = demoInvites, onIn
           ) : <>
           <section className="flex flex-col gap-4">
             <Heading level={2} size="lg" ref={membersHeading} tabIndex={-1} className="outline-none">Members ({formatNumber(shown.length, locale)})</Heading>
-            <p className="-mt-3 mb-0 text-sm text-fg-secondary">Admins can invite and remove people, members can edit projects, and viewers can only look.</p>
+            <p className="-mt-3 mb-0 text-sm text-fg-secondary">Admins can manage members, members can edit projects, and viewers have read-only access.</p>
             <ul role="list" className="m-0 flex list-none flex-col divide-y divide-separator border-y border-separator p-0">
               {shown.map((m) => {
                 const mine = roles[m.id];
@@ -229,12 +232,12 @@ export function TeamMembers({ members = demoMembers, invites = demoInvites, onIn
                       <span className="text-sm wrap-break-word text-fg-secondary">{m.email}</span>
                     </div>
                     {r === 'owner' ? (
-                      <span className="text-sm text-fg-secondary">Owner, can’t be removed</span>
+                      <span className="text-sm text-fg-secondary">Owner</span>
                     ) : (
                       <div className="flex items-center gap-3">
-                        <Select size="sm" aria-label={`Role for ${m.name}`} value={r} options={options}
+                        <Select aria-label={`Role for ${m.name}`} value={r} options={options}
                           onChange={(e) => change(m, e.target.value as TeamRole)} className="w-32" />
-                        <IconButton id={`remove-${m.id}`} size="sm" variant="ghost" icon="person_remove" label={`Remove ${m.name}`} onClick={() => remove(m)} />
+                        <IconButton id={`remove-${m.id}`} variant="ghost" icon={PersonRemove} label={`Remove ${m.name}`} onClick={() => remove(m)} />
                       </div>
                     )}
                   </li>
@@ -245,32 +248,33 @@ export function TeamMembers({ members = demoMembers, invites = demoInvites, onIn
 
           <section className="flex flex-col gap-4">
             <Heading level={2} size="lg" ref={invitesHeading} tabIndex={-1} className="outline-none">{invitesFailed ? 'Invites' : `Invites (${formatNumber(open.length, locale)})`}</Heading>
-            {invitesFailed ? <EmptyLoadFailed size="sm" headingLevel={3} title="Couldn’t load the invites" description="The members above are up to date." onRetry={onRetry} />
+            {invitesFailed ? <EmptyLoadFailed size="sm" headingLevel={3} title="Couldn’t load the invites" description="Your member list isn’t affected." onRetry={onRetry} />
             : open.length ? (
               <ul role="list" className="m-0 flex list-none flex-col divide-y divide-separator border-y border-separator p-0">
                 {open.map((i) => (
                   <li key={i.email} className="flex flex-wrap items-center gap-3 py-3">
+                    <Avatar size="md" alt="" />
                     <div className="flex min-w-0 grow basis-40 flex-col">
-                      <span className="font-medium wrap-break-word">{i.email}</span>
-                      <span className="text-sm text-fg-secondary">Invited as {roleName(i.role)}, not joined yet</span>
+                      <span className="font-medium wrap-break-word">{i.email} <Badge tone="warning" className="ms-1">Pending</Badge></span>
+                      <span className="text-sm text-fg-secondary">{roleName(i.role)}{i.expires ? `, expires ${formatDate(i.expires, locale, { options: { month: 'long', day: 'numeric' } })}` : ''}</span>
                     </div>
                     <div className="flex items-center gap-3">
-                      <Button size="sm" variant="outline" aria-label={`Resend the invite to ${i.email}`} onClick={() => resend(i)}>Resend</Button>
-                      <Button id={`revoke-${i.email}`} size="sm" variant="ghost" aria-label={`Revoke the invite to ${i.email}`} onClick={() => revoke(i)}>Revoke</Button>
+                      <Button variant="outline" aria-label={`Resend the invite to ${i.email}`} onClick={() => resend(i)}>Resend</Button>
+                      <Button id={`revoke-${i.email}`} variant="ghost" aria-label={`Revoke the invite to ${i.email}`} onClick={() => revoke(i)}>Revoke</Button>
                     </div>
                   </li>
                 ))}
               </ul>
-            ) : <p className="m-0 text-fg-secondary">No invites waiting.</p>}
+            ) : <p className="m-0 text-fg-secondary">No pending invites.</p>}
           </section>
 
           </>}
 
-          <Dialog open={inviting} onOpenChange={ask} title="Invite people" description="They get an email with a link to join. It works for 7 days.">
+          <Dialog open={inviting} onOpenChange={ask} title="Invite members" description="They’ll get an email invitation that expires in 7 days.">
             <form onSubmit={send} noValidate className="flex flex-col gap-4">
               {failed ? <Alert tone="danger">Couldn’t send the invites. Try again.</Alert> : null}
               <p className="m-0 text-sm text-fg-secondary">Fields marked * are required.</p>
-              <Field label="Email addresses" id="invite-emails" hint="Separate them with commas or new lines." error={problem ?? undefined} required>
+              <Field label="Email addresses" id="invite-emails" hint="Separate emails with commas or new lines." error={problem ?? undefined} required>
                 <Textarea rows={3} value={text} onChange={(e) => { setText(e.target.value); if (problem) setProblem(null); }} autoComplete="off" inputMode="email" autoCapitalize="off" autoCorrect="off" spellCheck={false} />
               </Field>
               <Field label="Role" id="invite-role" hint={ROLES.find((x) => x.value === role)!.hint.replace(/^./, (c) => c.toUpperCase()) + '.'}>

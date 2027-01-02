@@ -1,5 +1,6 @@
 'use client';
 import * as React from 'react';
+import { Dashboard, Group, Handshake, ReceiptLong, Settings } from '../../material/outlined';
 import { Heading } from '../../components/Heading/Heading';
 import { Button } from '../../components/Button/Button';
 import { Link } from '../../components/Link/Link';
@@ -136,16 +137,16 @@ const NOWRAP: Partial<Record<ImportField['key'], string>> = { phone: 'whitespace
 // reverse their runs ("+62 811 0000 1234" would come out "1234 0000 811 62+").
 const LTR: Partial<Record<ImportField['key'], true>> = { phone: true, email: true };
 const DEMO_EXISTING = ['ani@example.com', 'budi@example.com'];
-const STEPS = [{ title: 'Choose a file' }, { title: 'Match columns' }, { title: 'Check rows' }, { title: 'Done' }];
+const STEPS = [{ title: 'Choose a file' }, { title: 'Match columns' }, { title: 'Review' }, { title: 'Done' }];
 const ORDER: DataImportStep[] = ['upload', 'match', 'check', 'done'];
 
 // The places in this app. Yours go here.
 const PLACES: WorkspaceGroup[] = [{ links: [
-  { label: 'Dashboard', href: '#dashboard', icon: 'dashboard' },
-  { label: 'Customers', href: '#customers', icon: 'group' },
-  { label: 'Deals', href: '#deals', icon: 'handshake' },
-  { label: 'Invoices', href: '#invoices', icon: 'receipt_long' },
-  { label: 'Settings', href: '#settings', icon: 'settings' },
+  { label: 'Dashboard', href: '#dashboard', icon: Dashboard },
+  { label: 'Customers', href: '#customers', icon: Group },
+  { label: 'Deals', href: '#deals', icon: Handshake },
+  { label: 'Invoices', href: '#invoices', icon: ReceiptLong },
+  { label: 'Settings', href: '#settings', icon: Settings },
 ] }];
 
 /** The import page: a skip link, then main with the Stepper and the step's form. */
@@ -224,10 +225,10 @@ export function DataImport({ start = 'upload', file: given, existing = DEMO_EXIS
             {step === 'upload' ? (
               <>
                 {h2('Choose a file')}
-                <p className="m-0">A CSV file with a heading row, then one row for each customer. A spreadsheet can save one: File, then Download or Export, then CSV.</p>
+                <p className="m-0">Upload a CSV file with a header row and one customer per row.</p>
                 {summary}
                 <form noValidate onSubmit={(e) => { void read(e); }} className="flex flex-col gap-4">
-                  <Field label="Customer file" error={error('import-file')}>
+                  <Field label="CSV file" error={error('import-file')}>
                     <FileUpload id="import-file" accept=".csv,text/csv" maxSize={5 * 1024 * 1024} hint="CSV, up to 5 MB" files={files}
                       onFilesChange={(f) => { reading.current++; setFiles(f); if (!f.length) { setFile(undefined); setSkip(false); } }} />
                   </Field>
@@ -246,14 +247,14 @@ export function DataImport({ start = 'upload', file: given, existing = DEMO_EXIS
                     </Field>
                   ))}
                   <div className="flex flex-wrap gap-3">
-                    <Button type="submit">Check rows</Button>
+                    <Button type="submit">Review</Button>
                     <Button variant="secondary" onClick={() => go('upload')}>Back</Button>
                   </div>
                 </form>
               </>
             ) : step === 'check' ? (
               <>
-                {h2('Check rows')}
+                {h2('Review')}
                 <p className="m-0">
                   {plural(good.length, 'row is', 'rows are')} ready: {plural(good.length - updates, 'new customer', 'new customers')} and {plural(updates, 'update', 'updates')} to customers you have.
                   {bad.length ? ` ${plural(bad.length, 'row has', 'rows have')} problems, listed first.` : ''} Nothing is saved until you import.
@@ -283,7 +284,7 @@ export function DataImport({ start = 'upload', file: given, existing = DEMO_EXIS
                   {bad.length ? (
                     <Field error={error('import-skip')}>
                       <Checkbox id="import-skip" checked={skip} onCheckedChange={setSkip} invalid={!!error('import-skip')}
-                        description="They stay in your file, so you can fix them and import that file again.">
+                        description="Fix these rows in your file, then import it again.">
                         Skip the {plural(bad.length, 'row', 'rows')} with problems
                       </Checkbox>
                     </Field>

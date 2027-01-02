@@ -5,7 +5,7 @@ import * as Stories from './OrderStatus.stories';
 
 # Order status
 
-Where an order is after it's placed: its stage as a sentence, the steps it goes through, what happened and when, what's in it, and a way to cancel while that's still possible.
+When an order arrives, how far it has come, what's in it, and where to get help.
 
 <Canvas of={Stories.Default} />
 
@@ -22,17 +22,17 @@ Where an order is after it's placed: its stage as a sentence, the steps it goes 
 
 ## What each part is for
 
-- **The day it arrives comes first**: "Arriving Tuesday, March 4", then "On its way. The courier has it." It's what people open the page to check. Without a day, the stage leads. Nobody has to read the answer off a row of dots (1.4.1). It's the page's first h2, so it's the first thing after the order's number.
-- **The steps say which are done in words.** [Stepper](?path=/docs/components-navigation-stepper--docs) names each step with its number and state, and marks the current one (1.3.1, 4.1.2). They're a picture of the sentence above, never the only place the stage is.
+- **The day it arrives comes first**: "Arriving Tuesday, March 4", then "Shipped with JNE". It's what people open the page to check, so it's the largest text after the h1 and never only a row of dots (1.4.1). Without a day, the stage leads.
+- **The parcel and its items are one card.** "When" and "what" are one question. Each item has its `picture`, its `options` and the quantity, and they're a real list (1.3.1).
+- **The steps say which are done in words.** [Stepper](?path=/docs/components-navigation-stepper--docs) names each step with its state and marks the current one (4.1.2).
+- **Track package is the page's one main button**, from the day it ships. It opens the courier's page in a new tab. The tracking number is under Tracking history, with a button to copy it.
 - **A delay says so above the steps**, in a warning with the reason and the new day (1.4.1). The heading carries the new day too.
-- **What happened is an ordered list, newest first**, each event with a time a machine can read, written the way the reader's locale writes dates (1.3.1).
-- **The courier's page is the page's main button**, and it says where it goes: "Track the parcel with JNE", with an icon for a new tab (2.4.4). It shows once the parcel has shipped.
+- **The tracking history is an ordered list, newest first**, each event with a time a machine can read, written the way the reader's locale writes dates (1.3.1).
+- **The sums, the payment and the address are plain text beside it**, with lines between them and no cards: people look them up, they don't act on them. Free shipping is the word "Free", not 0.
+- **Help is always in the same place** (3.2.6), and says when an order can no longer be canceled.
 - **Canceling asks first.** The dialog names the order and says what happens to the money. Its buttons are "Cancel order" and "Keep order": a dialog whose way out is also called Cancel leaves people guessing which one cancels (3.3.4, 2.4.6).
 - **A cancel is shown only once it's done.** The button shows it's busy; a cancel that fails says so in the dialog, which stays open (3.3.1).
-- **After a cancel** the button is gone, so focus goes to the h1; the stage says "Canceled" with what happens to the money, the steps go, and a toast says so (2.4.3, 4.1.3).
-- **Once it has shipped there's no Cancel button**, and a sentence says why and what to do: send it back once it arrives. A button that's there one day and gone the next needs its reason on the page.
-- **The items are a list, each with its `picture`, and the totals a description list**, with free delivery as the word "Free", not 0 (1.3.1). From lg up they sit beside the progress, so what was bought is on the first screen.
-- **The h1 is the order**, "Order 1042", which is also how the breadcrumb and the dialog name it (2.4.6).
+- **After a cancel** the button is gone, so focus goes to the h1; the stage says "Canceled" with when the refund comes, the steps go, and a toast says so (2.4.3, 4.1.3).
 - **While the order loads**, set `loading`: one placeholder, named "Loading order". **A load that fails says so**: set `loadFailed` and pass `onRetry`.
 - **A skip link** first, into main, as on every page.
 

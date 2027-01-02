@@ -42,9 +42,9 @@ describe('Patterns/Onboarding', () => {
     expect(latin(document.querySelector('[role="progressbar"]')?.getAttribute('aria-valuetext'))).toBe('0 of 4 steps done');
   });
 
-  test('Take a quick tour walks the page: the checklist, the projects, then an end; Done puts focus back on the button', async () => {
+  test('Take a tour walks the page: the checklist, the projects, then an end; Done puts focus back on the button', async () => {
     const screen = await render(<Onboarding />);
-    const start = screen.getByRole('button', { name: 'Take a quick tour' });
+    const start = screen.getByRole('button', { name: 'Take a tour' });
     await start.click();
     await expect.element(screen.getByRole('dialog', { name: 'Your setup checklist' })).toBeVisible();
     await screen.getByRole('button', { name: 'Next' }).click();
@@ -116,7 +116,7 @@ describe('Patterns/Onboarding', () => {
 
   test('hiding the checklist moves focus to "Show the checklist", and showing it moves focus to its heading', async () => {
     const screen = await render(<Onboarding steps={steps} initial={{ done: ['a'] }} />);
-    await screen.getByRole('button', { name: 'Hide the checklist' }).click();
+    await screen.getByRole('button', { name: 'Dismiss' }).click();
     await vi.waitFor(() => expect(latin(active().textContent)).toBe('Show the checklist'));
     await expect.element(screen.getByRole('heading', { name: digits('Set up your workspace: 1 of 2 steps done'), level: 2 })).toBeVisible();
     expect(document.querySelector('main ol')).toBeNull();

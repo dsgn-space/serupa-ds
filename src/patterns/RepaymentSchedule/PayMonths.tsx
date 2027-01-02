@@ -20,7 +20,10 @@ export function PayMonths({ lines, money }: PayMonthsProps) {
   if (!last) return null;
   return (
     <section aria-labelledby={id} className="flex flex-col gap-4">
-      <Heading level={2} size="lg" id={id}>{`You’re done on ${date(last.day, { month: 'long', day: 'numeric' })}`}</Heading>
+      <div className="flex flex-wrap items-baseline justify-between gap-x-4 gap-y-1">
+        <Heading level={2} size="lg" id={id}>Upcoming payments</Heading>
+        <p className="m-0 text-fg-secondary">{`Last payment ${date(last.day, { month: 'long', day: 'numeric' })}`}</p>
+      </div>
       <Card padding="none">
         <ul role="list" className="m-0 list-none divide-y divide-separator p-0">
           {monthsOf(lines).map((m) => (

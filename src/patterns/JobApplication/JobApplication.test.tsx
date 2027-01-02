@@ -14,9 +14,9 @@ const fill = async (screen: Awaited<ReturnType<typeof render>>) => {
   await screen.getByRole('textbox', { name: /^Full name/ }).fill(' Ana Lima ');
   await screen.getByRole('textbox', { name: /^Email/ }).fill('ana@example.com');
   await userEvent.upload(document.getElementById('job-cv') as HTMLInputElement, [cv()]);
-  await screen.getByRole('textbox', { name: /^Why this job/ }).fill(' I’ve built two payment flows. ');
+  await screen.getByRole('textbox', { name: /^Cover letter/ }).fill(' I’ve built two payment flows. ');
   await screen.getByRole('radio', { name: 'Yes' }).click();
-  await screen.getByRole('checkbox', { name: /^Keep my application/ }).click();
+  await screen.getByRole('checkbox', { name: /^Keep my details/ }).click();
 };
 
 // Job application: the job's facts as a list, fields that say what they're for, a summary of what's missing that
@@ -38,7 +38,7 @@ describe('Patterns/Job application', () => {
     await userEvent.tab();
     expect(active().getAttribute('href')).toBe('#main');
     expect([document.querySelectorAll('main').length, document.querySelector('h1')?.textContent]).toEqual([1, 'Product designer']);
-    expect([...document.querySelectorAll('dt')].map((d) => d.textContent)).toEqual(['Team', 'Where', 'Hours', 'Pay']);
+    expect([...document.querySelectorAll('dt')].map((d) => d.textContent)).toEqual(['Location', 'Employment type', 'Pay']);
     expect(['job-name', 'job-email', 'job-phone'].map((id) => document.getElementById(id)?.getAttribute('autocomplete'))).toEqual(['name', 'email', 'tel']);
     expect(document.body.textContent).toContain('PDF or Word, up to 5 MB');
   });
@@ -47,7 +47,7 @@ describe('Patterns/Job application', () => {
     const onApply = vi.fn();
     const screen = await render(<JobApplication onApply={onApply} />);
     await screen.getByRole('textbox', { name: /^Phone/ }).fill('12');
-    await screen.getByRole('button', { name: 'Send application' }).click();
+    await screen.getByRole('button', { name: 'Submit application' }).click();
     await expect.poll(() => active().textContent).toMatch(/^There are \S+ problems/);
     expect(screen.getByRole('link', { name: /^Enter|^Choose|^Say|^Agree/ }).elements().map((e) => e.getAttribute('href')))
       .toEqual(['#job-name', '#job-email', '#job-phone', '#job-cv', '#job-rightToWork', '#job-consent']);
@@ -69,13 +69,13 @@ describe('Patterns/Job application', () => {
     await userEvent.keyboard('ana.design');
     await add.click();
     await add.click();
-    await screen.getByRole('button', { name: 'Send application' }).click();
+    await screen.getByRole('button', { name: 'Submit application' }).click();
     await expect.poll(() => active().textContent).toMatch(/^There is \S+ problem/);
     await screen.getByRole('link', { name: 'Enter link 1 as a full address, like https://example.com/work.' }).click();
     await expect.poll(() => active().id).toBe('job-link-0');
     expect(active().getAttribute('aria-invalid')).toBe('true');
     await userEvent.fill(active(), ' https://ana.design ');
-    await screen.getByRole('button', { name: 'Send application' }).click();
+    await screen.getByRole('button', { name: 'Submit application' }).click();
     await expect.poll(() => active().textContent).toBe('Application sent');
     expect((onApply.mock.calls[0] as unknown as [JobApplicationAnswers])[0].links).toEqual(['https://ana.design']);
   });
@@ -84,7 +84,7 @@ describe('Patterns/Job application', () => {
     const onApply = vi.fn(() => Promise.resolve());
     const screen = await render(<JobApplication onApply={onApply} />);
     await fill(screen);
-    await screen.getByRole('button', { name: 'Send application' }).click();
+    await screen.getByRole('button', { name: 'Submit application' }).click();
     await expect.poll(() => active().textContent).toBe('Application sent');
     expect(onApply).toHaveBeenCalledWith(expect.objectContaining({ name: 'Ana Lima', email: 'ana@example.com', letter: 'I’ve built two payment flows.', rightToWork: 'yes', consent: true }));
     expect((onApply.mock.calls[0] as unknown as [JobApplicationAnswers])[0].cv?.name).toBe('ana-lima-cv.pdf');
@@ -94,19 +94,19 @@ describe('Patterns/Job application', () => {
   test('an application that can\'t be sent says so next to the button and keeps every field and the CV', async () => {
     const screen = await render(<JobApplication onApply={() => Promise.reject(new Error('offline'))} />);
     await fill(screen);
-    await screen.getByRole('button', { name: 'Send application' }).click();
-    await expect.poll(alertText).toContain('Couldn’t send your application.');
+    await screen.getByRole('button', { name: 'Submit application' }).click();
+    await expect.poll(alertText).toContain('We couldn’t send your application.');
     expect((document.getElementById('job-name') as HTMLInputElement).value).toBe(' Ana Lima ');
     expect(document.body.textContent).toContain('ana-lima-cv.pdf');
   });
 });
 
 describe('JobApplication (bug hunt, 19 December)', () => {
-  test('double-clicking Send application sends only once', async () => {
+  test('double-clicking Submit application sends only once', async () => {
     const onApply = vi.fn(() => new Promise<void>(() => {}));
     const screen = await render(<JobApplication onApply={onApply} />);
     await fill(screen);
-    const btn = screen.getByRole('button', { name: 'Send application' }).element() as HTMLButtonElement;
+    const btn = screen.getByRole('button', { name: 'Submit application' }).element() as HTMLButtonElement;
     btn.click();
     btn.click();
     await expect.poll(() => onApply.mock.calls.length).toBeGreaterThanOrEqual(1);
@@ -119,7 +119,7 @@ describe('JobApplication (bug hunt, 19 December)', () => {
     await screen.getByRole('button', { name: 'Add a link' }).click();
     await expect.element(screen.getByRole('textbox', { name: 'Web address' })).toHaveFocus();   // the new row takes focus before anything is typed
     await userEvent.keyboard('not-a-url');
-    await screen.getByRole('button', { name: 'Send application' }).click();
+    await screen.getByRole('button', { name: 'Submit application' }).click();
     await expect.poll(() => active().textContent).toMatch(/^There is \S+ problem/);   // the summary is up, as in the links test above
     await expect.element(screen.getByRole('link', { name: /^Enter link 1 as a full address/ })).toHaveAttribute('href', '#job-link-0');
     await screen.getByRole('button', { name: 'Remove Link 1' }).click();
@@ -133,7 +133,7 @@ describe('JobApplication (bug hunt r4)', () => {
     const onApply = vi.fn((_a: JobApplicationAnswers) => new Promise<void>((r) => { done = r; }));
     const screen = await render(<JobApplication onApply={onApply} />);
     await fill(screen);
-    await screen.getByRole('button', { name: 'Send application' }).click();
+    await screen.getByRole('button', { name: 'Submit application' }).click();
     await expect.poll(() => onApply.mock.calls.length).toBe(1);
     await screen.getByRole('textbox', { name: /^Email/ }).fill('typo@example.com');
     done();

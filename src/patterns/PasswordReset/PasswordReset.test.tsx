@@ -36,11 +36,11 @@ describe('Patterns/Password reset', () => {
     expect([document.querySelectorAll('main').length, h1()?.textContent]).toEqual([1, 'Reset your password']);
     const email = page.getByLabelText('Email');
     expect(email.element().getAttribute('autocomplete')).toBe('email');
-    await screen.getByRole('button', { name: 'Send the link' }).click();
+    await screen.getByRole('button', { name: 'Send reset link' }).click();
     await expect.poll(() => shown('Enter the email address you sign in with.')).toBe(1);
     expect(active()).toBe(email.element());
     await email.fill('ana@example.com');
-    await screen.getByRole('button', { name: 'Send the link' }).click();
+    await screen.getByRole('button', { name: 'Send reset link' }).click();
     expect(onRequest).toHaveBeenCalledWith('ana@example.com');
     await expect.poll(() => h1()?.textContent).toBe('Check your email');
     await expect.poll(() => active()).toBe(h1());
@@ -49,7 +49,7 @@ describe('Patterns/Password reset', () => {
 
   test('a request that fails says so and keeps the email', async () => {
     const screen = await render(<PasswordReset onRequest={() => Promise.reject(new Error('down'))} email="ana@example.com" />);
-    await screen.getByRole('button', { name: 'Send the link' }).click();
+    await screen.getByRole('button', { name: 'Send reset link' }).click();
     await expect.element(screen.getByText('Couldn’t send the link. Check your connection and try again.')).toBeVisible();
     await expect.element(page.getByLabelText('Email')).toHaveValue('ana@example.com');
   });
@@ -78,7 +78,7 @@ describe('Patterns/Password reset', () => {
     await screen.getByRole('button', { name: 'Send it again' }).click();
     await screen.getByRole('button', { name: 'Use a different email' }).click();
     await expect.poll(() => h1()?.textContent).toBe('Reset your password');
-    const button = screen.getByRole('button', { name: 'Send the link' }).element();
+    const button = screen.getByRole('button', { name: 'Send reset link' }).element();
     const busyBefore = button.getAttribute('aria-busy');
     settle();
     await new Promise((r) => setTimeout(r, 30));
@@ -124,7 +124,7 @@ describe('Patterns/Password reset: a second press while sending (Audit 5)', () =
   test('sends the link once', async () => {
     const onRequest = vi.fn(() => new Promise<void>(() => {}));
     const screen = await render(<PasswordReset onRequest={onRequest} email="ana@example.com" />);
-    const form = (screen.getByRole('button', { name: 'Send the link' }).element() as HTMLButtonElement).form!;
+    const form = (screen.getByRole('button', { name: 'Send reset link' }).element() as HTMLButtonElement).form!;
     form.requestSubmit(); form.requestSubmit();
     await new Promise((r) => setTimeout(r, 50));
     expect(onRequest).toHaveBeenCalledTimes(1);

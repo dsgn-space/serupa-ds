@@ -1,5 +1,6 @@
 'use client';
 import * as React from 'react';
+import { AddCircle, Archive } from '../../material/outlined';
 import { Avatar } from '../../components/Avatar/Avatar';
 import { Badge, type BadgeTone } from '../../components/Badge/Badge';
 import { Button } from '../../components/Button/Button';
@@ -192,7 +193,7 @@ export function ListSearch({ projects = demo, search = '', onSearchChange, pageS
             onClearSelection={() => setPicked([])}
             matchingCount={pages > 1 ? found.length : undefined}
             onSelectAll={() => setPicked(found.map((p) => p.name))}
-            bulkActions={<><Button size="sm" variant="outline" startIcon="download" onClick={exportRows}>Export</Button><Button size="sm" variant="outline" startIcon="archive" onClick={archive}>Archive</Button></>}
+            bulkActions={<><Button size="sm" variant="outline" startIcon="download" onClick={exportRows}>Export</Button><Button size="sm" variant="outline" startIcon={Archive} onClick={archive}>Archive</Button></>}
           >
             {loadFailed ? (
               <EmptyLoadFailed title="Couldn’t load projects" onRetry={onRetry} headingLevel={2} />
@@ -231,12 +232,12 @@ export function ListSearch({ projects = demo, search = '', onSearchChange, pageS
               </Table>
             ) : !projects.length ? (
               // No projects at all is a first visit, not a search that missed: there's no filter to clear.
-              <EmptyState icon="add_circle" title="No projects yet" headingLevel={2}
-                description="A project holds the tasks, files and people for one piece of work. Start one, and it shows up here."
+              <EmptyState icon={AddCircle} title="No projects yet" headingLevel={2}
+                description="Create your first project to get started."
                 actions={<Button href="#new-project">New project</Button>} />
             ) : (
               <EmptyNoResults query={view.q} title={(text) => (text ? `No projects match “${text}”` : 'No projects match these filters')}
-                description="Check the spelling, or clear the filters to see every project." headingLevel={2} onClearFilters={() => {
+                description="Try a different search or clear the filters." headingLevel={2} onClearFilters={() => {
                 clear();
                 mainRef.current?.querySelector<HTMLInputElement>('form[role="search"] input')?.focus();
               }} />

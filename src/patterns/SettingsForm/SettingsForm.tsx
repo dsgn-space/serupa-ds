@@ -165,30 +165,30 @@ function Loaded({ initial = demo, onSave, onLeave, online }: Omit<SettingsFormPr
         <OfflineBanner online={online} placement="inline" className="mb-6">Your changes stay here. Saving them needs a connection.</OfflineBanner>
         <Link underline="hover" href="#dashboard" onClick={(e) => void leave(e)} className="mb-4 inline-flex items-center gap-1 text-sm"><Icon name="arrow_back" size="sm" />Back to the dashboard</Link>
         <PageHeader title="Settings" description="Fields marked * are required." />
-        <SettingsSection title="Profile" description="How you appear to your team." onSave={profile.save}
+        <SettingsSection title="Profile" description="This information is visible to your team." onSave={profile.save}
           errors={profile.errors} status={profile.status} savedAt={profile.savedAt} onRetry={profile.save} saveLabel="Save profile">
           <Field label="Name" error={err('name')} required>
             <Input id={id('name')} name="name" autoComplete="name" value={p.name} onChange={(e) => profile.set({ name: e.target.value })} />
           </Field>
-          <Field label="Email" hint="Where we send your notifications." error={err('email')} required>
+          <Field label="Email" error={err('email')} required>
             <Input id={id('email')} name="email" type="email" autoComplete="email" spellCheck={false} value={p.email}
               onChange={(e) => profile.set({ email: e.target.value })} />
           </Field>
-          <Field label="Bio" hint={`A line about you, up to ${BIO_MAX} characters.`} error={err('bio')} optional>
+          <Field label="Bio" hint={`Up to ${BIO_MAX} characters.`} error={err('bio')} optional>
             <Textarea id={id('bio')} name="bio" rows={3} showCount maxLength={BIO_MAX} value={p.bio} onChange={(e) => profile.set({ bio: e.target.value })} />
           </Field>
-          <Field label="Time zone" hint="For the times on comments and the weekly summary.">
+          <Field label="Time zone">
             <Select id={id('timeZone')} name="timeZone" value={p.timeZone} options={ZONES} onChange={(e) => profile.set({ timeZone: e.target.value })} />
           </Field>
-          <Field label="Initials color" hint="Behind your initials where there’s no photo. A color of your own is checked against the white letters.">
-            <ColorPicker swatches={COLORS} value={p.color ?? null} onValueChange={(color) => profile.set({ color })} custom contrastWith="#ffffff" minContrast={4.5} />
+          <Field label="Avatar color" hint="Shown when you don’t have a photo.">
+            <ColorPicker swatches={COLORS} value={p.color ?? null} onValueChange={(color) => profile.set({ color })} custom={false} />
           </Field>
         </SettingsSection>
-        <SettingsSection title="Notifications" description="What reaches you by email. Everything is in the app either way."
+        <SettingsSection title="Notifications" description="Choose which emails you receive."
           onSave={notes.save} status={notes.status} savedAt={notes.savedAt} onRetry={notes.save} saveLabel="Save notifications">
-          <Switch labelPlacement="start" className="w-full justify-between" checked={n.comments} onCheckedChange={(on) => notes.set({ comments: on })} description="When someone replies to you or mentions you.">Comments</Switch>
-          <Switch labelPlacement="start" className="w-full justify-between" checked={n.summary} onCheckedChange={(on) => notes.set({ summary: on })} description="Every Monday: what changed in your projects.">Weekly summary</Switch>
-          <Switch labelPlacement="start" className="w-full justify-between" checked={n.news} onCheckedChange={(on) => notes.set({ news: on })} description="New features, at most once a month.">Product news</Switch>
+          <Switch labelPlacement="start" className="w-full justify-between" checked={n.comments} onCheckedChange={(on) => notes.set({ comments: on })} description="Replies and mentions.">Comments</Switch>
+          <Switch labelPlacement="start" className="w-full justify-between" checked={n.summary} onCheckedChange={(on) => notes.set({ summary: on })} description="A summary of project activity every Monday.">Weekly summary</Switch>
+          <Switch labelPlacement="start" className="w-full justify-between" checked={n.news} onCheckedChange={(on) => notes.set({ news: on })} description="New features and updates, up to once a month.">Product news</Switch>
         </SettingsSection>
         {dialog}
     </Workspace>

@@ -17,8 +17,8 @@ describe('Patterns/Sign agreement', () => {
 
   test('one main and h1, the skip link first, and the agreement in a region the keyboard can reach and scroll', async () => {
     const screen = await render(<SignAgreement />);
-    expect([document.querySelectorAll('main').length, document.querySelector('h1')?.textContent]).toEqual([1, 'Design work agreement']);
-    const terms = screen.getByRole('region', { name: 'Design work agreement' });
+    expect([document.querySelectorAll('main').length, document.querySelector('h1')?.textContent]).toEqual([1, 'Design services agreement']);
+    const terms = screen.getByRole('region', { name: 'Design services agreement' });
     await expect.element(terms).toBeVisible();
     await expect.poll(() => terms.element().getAttribute('tabindex')).toBe('0');
     await userEvent.tab();
@@ -35,7 +35,7 @@ describe('Patterns/Sign agreement', () => {
     // Fixing a field takes its problem away at once, from the field and the summary.
     const problem = (text: string) => [...document.querySelectorAll('main a')].some((l) => l.textContent === text);
     expect(problem('Tick the box to say you agree.')).toBe(true);
-    await screen.getByRole('checkbox', { name: /I’ve read the agreement/ }).click();
+    await screen.getByRole('checkbox', { name: /I have read and agree/ }).click();
     await expect.poll(() => problem('Tick the box to say you agree.')).toBe(false);
     await screen.getByRole('radio', { name: 'Type' }).click();
     await screen.getByRole('textbox', { name: /Full name/ }).fill('Ana Lima');
@@ -56,12 +56,12 @@ describe('Patterns/Sign agreement', () => {
   test('ticking the box and typing a name signs; a send that fails says so and keeps both; then the answer takes focus', async () => {
     const onSign = vi.fn().mockRejectedValueOnce(new Error('offline')).mockResolvedValueOnce(undefined);
     const screen = await render(<SignAgreement onSign={onSign} />);
-    await screen.getByRole('checkbox', { name: /I’ve read the agreement/ }).click();
+    await screen.getByRole('checkbox', { name: /I have read and agree/ }).click();
     await screen.getByRole('radio', { name: 'Type' }).click();
     await screen.getByRole('textbox', { name: /Full name/ }).fill('Ana Lima');
     await screen.getByRole('button', { name: 'Sign the agreement' }).click();
-    await expect.element(screen.getByText('Couldn’t send your signature. Try again; nothing is lost.')).toBeVisible();
-    await expect.element(screen.getByRole('checkbox', { name: /I’ve read the agreement/ })).toBeChecked();
+    await expect.element(screen.getByText('We couldn’t submit your signature. Try again.')).toBeVisible();
+    await expect.element(screen.getByRole('checkbox', { name: /I have read and agree/ })).toBeChecked();
     await screen.getByRole('button', { name: 'Sign the agreement' }).click();
     await expect.poll(() => active().textContent).toBe('Signed');
     expect(onSign).toHaveBeenLastCalledWith(expect.objectContaining({ method: 'type', name: 'Ana Lima' }));
@@ -72,7 +72,7 @@ describe('Patterns/Sign agreement: a second press while signing (Audit 5)', () =
   test('signs once', async () => {
     const onSign = vi.fn(() => new Promise<void>(() => {}));
     const screen = await render(<SignAgreement onSign={onSign} />);
-    await screen.getByRole('checkbox', { name: /I’ve read the agreement/ }).click();
+    await screen.getByRole('checkbox', { name: /I have read and agree/ }).click();
     await screen.getByRole('radio', { name: 'Type' }).click();
     await screen.getByRole('textbox', { name: /Full name/ }).fill('Ana Lima');
     const form = (screen.getByRole('button', { name: 'Sign the agreement' }).element() as HTMLButtonElement).form!;

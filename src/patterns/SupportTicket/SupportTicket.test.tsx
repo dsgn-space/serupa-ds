@@ -30,8 +30,8 @@ describe('Patterns/Support ticket', () => {
     await userEvent.tab();
     expect(active().getAttribute('href')).toBe('#main');
     expect([document.querySelectorAll('main').length, document.querySelector('h1')?.textContent]).toEqual([1, 'Refund missing']);
-    expect(document.body.textContent).toContain('Waiting on you');
-    expect(document.body.textContent).toContain('We’ve asked you something.');
+    expect(document.body.textContent).toContain('Waiting for your reply');
+    expect(document.body.textContent).toContain('Our support team needs more information from you.');
     expect(screen.getByRole('article').elements()).toHaveLength(2);
     expect(screen.getByRole('article').elements()[1]!.getAttribute('aria-labelledby')).toBe('msg-b');
     expect(document.getElementById('msg-b')?.textContent).toMatch(/^Rina WijayaSupport, /);

@@ -6,7 +6,7 @@ import { ProductCompare, differingFeatures, valueWords, type CompareFeature, typ
 
 const active = () => document.activeElement as HTMLElement;
 const img = 'data:image/svg+xml,%3Csvg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1 1"/%3E';
-const features: CompareFeature[] = [{ key: 'battery', label: 'Battery', unit: 'hours' }, { key: 'noise', label: 'Noise cancelling' }, { key: 'wired', label: 'Works with a cable' }];
+const features: CompareFeature[] = [{ key: 'battery', label: 'Battery', unit: 'hours' }, { key: 'noise', label: 'Noise cancellation' }, { key: 'wired', label: 'Wired listening' }];
 const products: CompareProduct[] = [
   { id: 'a', name: 'Calm 300', href: '#a', image: img, price: 199, values: { battery: 30, noise: true, wired: true } },
   { id: 'b', name: 'Street One', href: '#b', image: img, price: 79, values: { battery: 40, noise: false, wired: true } },
@@ -18,7 +18,7 @@ const rowHeads = () => [...document.querySelectorAll('tbody th[scope="row"]')].m
 describe('Patterns/Product compare', () => {
   test('values in words, and the features that differ', () => {
     expect([valueWords(true, features[1]!), valueWords(false, features[1]!), valueWords(null, features[1]!), valueWords(30, features[0]!, 'en-US'), valueWords('Black', features[1]!)])
-      .toEqual(['Yes', 'No', 'Not said', '30 hours', 'Black']);
+      .toEqual(['Yes', 'No', 'Not specified', '30 hours', 'Black']);
     expect(differingFeatures(products, features).map((f) => f.key)).toEqual(['battery', 'noise']);
     expect(differingFeatures([products[0]!], features)).toEqual([]);
   });
@@ -30,21 +30,21 @@ describe('Patterns/Product compare', () => {
     expect([document.querySelectorAll('main').length, document.querySelector('h1')?.textContent]).toEqual([1, 'Compare headphones']);
     expect(document.querySelector('caption')?.textContent).toBe('The products side by side, a feature in each row');
     expect(document.querySelectorAll('thead th[scope="col"]')).toHaveLength(4);
-    expect(rowHeads().slice(0, 3)).toEqual(['Battery', 'Weight', 'Noise cancelling']);
-    expect(document.body.textContent).toContain('Not said');
+    expect(rowHeads().slice(0, 3)).toEqual(['Battery', 'Weight', 'Noise cancellation']);
+    expect(document.body.textContent).toContain('Not specified');
   });
 
-  test('"Only what differs" hides the rows that match and says how many are shown', async () => {
+  test('"Show differences only" hides the rows that match and says how many are shown', async () => {
     const screen = await render(<ProductCompare products={products} features={features} />);
     expect(document.getElementById('compare-rows')?.getAttribute('role')).toBe('status');
-    await screen.getByRole('switch', { name: 'Only what differs' }).click();
-    await expect.poll(() => rowHeads()).toEqual(['Battery', 'Noise cancelling', 'Actions']);
+    await screen.getByRole('switch', { name: 'Show differences only' }).click();
+    await expect.poll(() => rowHeads()).toEqual(['Battery', 'Noise cancellation', 'Actions']);
     expect(document.getElementById('compare-rows')?.textContent).toMatch(/ features differ$/);
   });
 
-  test('"Only what differs" on, then down to one product: every feature shows again, not none', async () => {
+  test('"Show differences only" on, then down to one product: every feature shows again, not none', async () => {
     const screen = await render(<ProductCompare products={products} features={features} />);
-    await screen.getByRole('switch', { name: 'Only what differs' }).click();
+    await screen.getByRole('switch', { name: 'Show differences only' }).click();
     while (screen.getByRole('button', { name: /^Remove: / }).elements().length > 1) await screen.getByRole('button', { name: /^Remove: / }).first().click();
     await expect.poll(() => rowHeads().length).toBeGreaterThan(features.length);
     // Digits as the locale writes them (٣ in Arabic), read back as 0-9.

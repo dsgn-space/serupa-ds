@@ -11,7 +11,7 @@ const today = '2026-03-10';
 const good = { amount: '50', other: null, design: 'leaves', to: 'Dewi', email: 'dewi@example.com', message: '', send: today, from: 'Ana' };
 const preview = () => document.querySelector('[aria-labelledby="gift-preview"]')!.textContent;
 
-// Gift card: amounts and designs as named groups, Another amount bringing a number field, a preview that follows the
+// Gift card: amounts and designs as named groups, Other amount bringing a number field, a preview that follows the
 // form, a summary of what's missing that takes focus, and an answer whose heading takes focus.
 describe('Patterns/Gift card', () => {
   test('what\'s wrong with a gift card', () => {
@@ -34,32 +34,33 @@ describe('Patterns/Gift card', () => {
     expect([document.querySelectorAll('main').length, document.querySelector('h1')?.textContent]).toEqual([1, 'Send a gift card']);
     expect(screen.getByRole('group', { name: /^Amount/ }).element().querySelectorAll('input[type="radio"]')).toHaveLength(4);
     expect(screen.getByRole('group', { name: /^Design/ }).element().querySelectorAll('input[type="radio"]')).toHaveLength(3);
-    expect(screen.getByRole('region', { name: 'What they’ll get' }).elements()).toHaveLength(1);
+    expect(screen.getByRole('region', { name: 'Preview' }).elements()).toHaveLength(1);
     expect(screen.getByRole('img', { name: 'The Confetti design' }).elements()).toHaveLength(1);
   });
 
-  test('the preview follows the form, and Another amount brings a number field', async () => {
+  test('the preview follows the form, and Other amount brings a number field', async () => {
     const screen = await render(<GiftCard today={today} />);
-    expect(preview()).toContain('Choose an amount');
+    expect(preview()).toMatch(/50/);   // the second amount is chosen to start with
     await screen.getByRole('radio', { name: 'Leaves' }).click();
     expect(screen.getByRole('img', { name: 'The Leaves design' }).elements()).toHaveLength(1);
-    await screen.getByRole('textbox', { name: /^Who it’s for/ }).fill('Dewi');
+    await screen.getByRole('textbox', { name: /^Recipient name/ }).fill('Dewi');
     await screen.getByRole('textbox', { name: /^Message/ }).fill('Happy birthday!');
     await screen.getByRole('textbox', { name: /^From/ }).fill('Ana');
     expect(preview()).toContain('For Dewi, from Ana');
     expect(preview()).toContain('Happy birthday!');
     expect(screen.getByRole('spinbutton').elements()).toHaveLength(0);
-    await screen.getByRole('radio', { name: 'Another amount' }).click();
+    await screen.getByRole('radio', { name: 'Other amount' }).click();
     expect(screen.getByRole('spinbutton', { name: /^Your amount/ }).elements()).toHaveLength(1);
   });
 
   test('Add with problems: a summary takes focus, and its first link lands on an amount', async () => {
     const onAdd = vi.fn();
-    const screen = await render(<GiftCard today={today} onAdd={onAdd} />);
+    const screen = await render(<GiftCard today={today} amounts={[25]} onAdd={onAdd} />);
+    expect(preview()).toContain('Select an amount');
     await screen.getByRole('button', { name: 'Add to bag' }).click();
     await expect.poll(() => active().textContent).toMatch(/^There are \S+ problems/);
-    expect(screen.getByRole('link', { name: /^Choose|^Enter/ }).elements().map((e) => e.getAttribute('href'))).toEqual(['#gift-amount', '#gift-to', '#gift-email', '#gift-from']);
-    await screen.getByRole('link', { name: 'Choose an amount.' }).click();
+    expect(screen.getByRole('link', { name: /^Select|^Choose|^Enter/ }).elements().map((e) => e.getAttribute('href'))).toEqual(['#gift-amount', '#gift-to', '#gift-email', '#gift-from']);
+    await screen.getByRole('link', { name: 'Select an amount.' }).click();
     await expect.poll(() => active().getAttribute('type')).toBe('radio');
     expect(onAdd).not.toHaveBeenCalled();
   });
@@ -67,14 +68,14 @@ describe('Patterns/Gift card', () => {
   test('adding that fails keeps everything; added, the answer\'s heading takes focus with what was added', async () => {
     const onAdd = vi.fn().mockRejectedValueOnce(new Error('offline')).mockResolvedValueOnce(undefined);
     const screen = await render(<GiftCard today={today} onAdd={onAdd} />);
-    await screen.getByRole('radio', { name: 'Another amount' }).click();
+    await screen.getByRole('radio', { name: 'Other amount' }).click();
     await screen.getByRole('spinbutton', { name: /^Your amount/ }).fill('75');
-    await screen.getByRole('textbox', { name: /^Who it’s for/ }).fill(' Dewi ');
-    await screen.getByRole('textbox', { name: /^Their email/ }).fill('dewi@example.com');
+    await screen.getByRole('textbox', { name: /^Recipient name/ }).fill(' Dewi ');
+    await screen.getByRole('textbox', { name: /^Recipient email/ }).fill('dewi@example.com');
     await screen.getByRole('textbox', { name: /^From/ }).fill('Ana');
     await screen.getByRole('button', { name: 'Add to bag' }).click();
     await expect.poll(alertText).toContain('Couldn’t add it to your bag.');
-    expect((screen.getByRole('textbox', { name: /^Who it’s for/ }).element() as HTMLInputElement).value).toBe(' Dewi ');
+    expect((screen.getByRole('textbox', { name: /^Recipient name/ }).element() as HTMLInputElement).value).toBe(' Dewi ');
     await screen.getByRole('button', { name: 'Add to bag' }).click();
     await expect.poll(() => active().textContent).toBe('Gift card added to your bag');
     expect(onAdd).toHaveBeenLastCalledWith({ amount: 75, design: 'confetti', to: 'Dewi', email: 'dewi@example.com', message: '', send: today, from: 'Ana' });
@@ -91,8 +92,8 @@ describe('Patterns/Gift card', () => {
     const onAdd = vi.fn();
     const screen = await render(<GiftCard today={today} amounts={[30]} onAdd={onAdd} />);
     await screen.getByRole('radio', { name: /30|٣٠/ }).click();
-    await screen.getByRole('textbox', { name: /^Who it’s for/ }).fill('Dewi');
-    await screen.getByRole('textbox', { name: /^Their email/ }).fill('dewi@example.com');
+    await screen.getByRole('textbox', { name: /^Recipient name/ }).fill('Dewi');
+    await screen.getByRole('textbox', { name: /^Recipient email/ }).fill('dewi@example.com');
     await screen.getByRole('textbox', { name: /^From/ }).fill('Ana');
     await userEvent.tripleClick(document.querySelector<HTMLInputElement>('#gift-send input[id$="-year"]')!);
     await userEvent.keyboard('2027');
@@ -108,10 +109,10 @@ describe('GiftCard: a second press before the first send settles sends nothing',
   test('pressing Add to bag twice adds once', async () => {
     const onAdd = vi.fn((..._a: unknown[]) => new Promise<never>(() => {}));
     const screen = await render(<GiftCard today={today} onAdd={onAdd} />);
-    await screen.getByRole('radio', { name: 'Another amount' }).click();
+    await screen.getByRole('radio', { name: 'Other amount' }).click();
     await screen.getByRole('spinbutton', { name: /^Your amount/ }).fill('75');
-    await screen.getByRole('textbox', { name: /^Who it’s for/ }).fill('Dewi');
-    await screen.getByRole('textbox', { name: /^Their email/ }).fill('dewi@example.com');
+    await screen.getByRole('textbox', { name: /^Recipient name/ }).fill('Dewi');
+    await screen.getByRole('textbox', { name: /^Recipient email/ }).fill('dewi@example.com');
     await screen.getByRole('textbox', { name: /^From/ }).fill('Ana');
     twice(screen.getByRole('button', { name: 'Add to bag' }));
     await expect.poll(() => onAdd.mock.calls.length).toBe(1);
@@ -120,9 +121,9 @@ describe('GiftCard: a second press before the first send settles sends nothing',
   });
 });
 
-test('choosing a set amount after Another amount was wrong takes its link out of the summary (Gemini 31 Dec)', async () => {
+test('choosing a set amount after Other amount was wrong takes its link out of the summary (Gemini 31 Dec)', async () => {
   const screen = await render(<SerupaProvider locale="en-US"><GiftCard today={today} /></SerupaProvider>);
-  await screen.getByRole('radio', { name: 'Another amount' }).click();
+  await screen.getByRole('radio', { name: 'Other amount' }).click();
   await screen.getByRole('button', { name: 'Add to bag' }).click();
   await expect.poll(() => [...document.querySelectorAll('a[href="#gift-other"]')].length).toBe(1);
   await screen.getByRole('radio').first().click();

@@ -1,5 +1,6 @@
 'use client';
 import * as React from 'react';
+import { CreditCardOff, Database, Notifications as NotificationsIcon, Settings } from '../../material/outlined';
 import { Avatar } from '../../components/Avatar/Avatar';
 import { Button } from '../../components/Button/Button';
 import { IconButton } from '../../components/IconButton/IconButton';
@@ -75,12 +76,12 @@ const ago = (minutes: number) => now - minutes * 60_000;
 const demo: InboxItem[] = [
   { id: 'n1', title: 'Ana Lima mentioned you in Website redesign', description: '“Can you check the new pricing copy?”', tone: 'info', time: ago(5), person: { name: 'Ana Lima', photo: ANA } },
   { id: 'n2', title: 'Your export is ready', description: 'projects-october.csv, 2.4 MB', tone: 'success', time: ago(42), icon: 'file_download_done', action: { label: 'Download', href: '#export' } },
-  { id: 'n3', title: 'A payment failed', description: 'The card ending 4242 was declined. Update it to keep your plan.', tone: 'danger', time: ago(180), icon: 'credit_card_off', action: { label: 'Update card', href: '#billing' } },
+  { id: 'n3', title: 'A payment failed', description: 'The card ending 4242 was declined. Update it to keep your plan.', tone: 'danger', time: ago(180), icon: CreditCardOff, action: { label: 'Update card', href: '#billing' } },
   { id: 'n4', title: 'Budi Santoso joined the team', tone: 'info', time: ago(60 * 20), read: true, person: { name: 'Budi Santoso', photo: BUDI } },
-  { id: 'n5', title: 'Storage is almost full', description: '8.6 GB of 10 GB used.', tone: 'warning', time: ago(60 * 23), read: true, icon: 'database' },
+  { id: 'n5', title: 'Storage is almost full', description: '8.6 GB of 10 GB used.', tone: 'warning', time: ago(60 * 23), read: true, icon: Database },
 ];
 
-const ICONS = { neutral: 'notifications', info: 'info', success: 'check_circle', warning: 'warning', danger: 'error' } as const;
+const ICONS = { neutral: NotificationsIcon, info: 'info', success: 'check_circle', warning: 'warning', danger: 'error' } as const;
 
 type Filter = 'all' | 'unread';
 
@@ -154,30 +155,30 @@ export function Notifications({ items = demo, onMarkRead, onMarkAllRead, setting
       leading={<span className="flex items-center gap-2"><span className={'srp-notification-center__dot' + (n.read ? ' invisible' : '')} aria-hidden="true" />
         {n.person ? <Avatar name={n.person.name} src={n.person.photo} alt="" /> : <IconTile shape="circle" tone={n.tone ?? 'neutral'} icon={n.icon ?? ICONS[n.tone ?? 'neutral']} />}</span>}
       title={<span className={n.read ? undefined : 'font-semibold'}>{n.title}{n.read ? null : <span className="sr-only">. Unread</span>}</span>}
-      description={n.action ? <span className="flex flex-col items-start gap-2">{n.description}<Button size="sm" variant="outline" href={n.action.href}>{n.action.label}</Button></span> : n.description}
+      description={n.action ? <span className="flex flex-col items-start gap-2">{n.description}<Button variant="outline" href={n.action.href}>{n.action.label}</Button></span> : n.description}
       // The time in a column of its own, short, so the ages line up; room for the check on read ones.
       trailing={<span className="flex flex-col items-end gap-1 sm:flex-row sm:items-center"><RelativeTime date={n.time ?? now} format="narrow" className="text-xs whitespace-nowrap text-fg-secondary" />
-        {n.read ? <span className="hidden size-6 sm:block" /> : <IconButton id={`read-${n.id}`} size="sm" icon="check" label={typeof n.title === 'string' ? `Mark as read: ${n.title}` : 'Mark as read'} onClick={() => markRead(n.id, true)} />}</span>} />
+        {n.read ? <span className="hidden size-8 sm:block" /> : <IconButton id={`read-${n.id}`} icon="check" label={typeof n.title === 'string' ? `Mark as read: ${n.title}` : 'Mark as read'} onClick={() => markRead(n.id, true)} />}</span>} />
   );
   const listName = filter === 'unread' ? 'Unread notifications' : 'All notifications';
   const bellName = unread ? `Notifications, ${formatNumber(unread, locale)} unread` : 'Notifications';
 
   return (
     <Workspace actions={(
-      <Button variant="ghost" startIcon="notifications" aria-label={bellName} onClick={() => setOpen(true)}>
+      <Button variant="ghost" startIcon={NotificationsIcon} aria-label={bellName} onClick={() => setOpen(true)}>
         {unread ? <Badge count={unread} /> : null}
       </Button>
     )}>
         <Stack gap={6}>
           <OfflineBanner online={online} placement="inline">These are the notifications loaded before you went offline. New ones show when you’re back.</OfflineBanner>
           <PageHeader title="Notifications" headingRef={heading}
-            secondary={[{ label: 'Notification settings', icon: 'settings', href: settingsHref }]} />
+            secondary={[{ label: 'Notification settings', icon: Settings, href: settingsHref }]} />
           <div className="flex flex-wrap items-center justify-between gap-3">
             <SegmentedControl aria-label="Show" value={filter} onValueChange={setFilter}
               options={[{ value: 'all', label: 'All' }, { value: 'unread', label: 'Unread' }]} />
             <div className="flex flex-wrap items-center gap-3">
             <p role="status" className="m-0 text-sm text-fg-secondary">{loadFailed ? '' : loading ? 'Loading notifications' : unread ? `${formatNumber(unread, locale)} unread` : 'All caught up'}</p>
-            <Button size="sm" variant="outline" startIcon="done_all" disabled={loading || loadFailed || !unread}
+            <Button variant="outline" startIcon="done_all" disabled={loading || loadFailed || !unread}
               disabledReason={loading || loadFailed ? 'Your notifications haven’t loaded' : 'Everything is read'} onClick={() => markAll(true)}>Mark all as read</Button>
             </div>
           </div>
@@ -189,8 +190,8 @@ export function Notifications({ items = demo, onMarkRead, onMarkAllRead, setting
               {[0, 1, 2].map((i) => <li key={i}><Skeleton shape="text" size="sm" lines={2} label="" /></li>)}
             </ul>
           ) : !items.length ? (
-            <EmptyState icon="notifications" title="No notifications yet" headingLevel={2}
-              description="When someone mentions you, an export finishes or a payment needs you, it shows up here."
+            <EmptyState icon={NotificationsIcon} title="No notifications yet" headingLevel={2}
+              description="Mentions, updates and alerts will appear here."
               actions={<Button variant="outline" href={settingsHref}>Choose what you hear about</Button>} />
           ) : shown.length ? (
             // A few show whole. ListVirtualItems: a year of them draws only the rows in view, in a box that scrolls by

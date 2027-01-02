@@ -80,7 +80,7 @@ const demoIncidents: Incident[] = [
   { id: 'i3', title: 'Webhooks delivered late', services: ['webhooks'], resolved: false, updates: [
     { at: '2026-03-12T10:40', status: 'Monitoring', text: 'The backlog is clearing; deliveries are about 2 minutes late and catching up.' },
     { at: '2026-03-12T09:55', status: 'Identified', text: 'A queue worker stopped after a deploy. We’ve restarted it and are adding more.' },
-    { at: '2026-03-12T09:20', status: 'Investigating', text: 'Some webhooks are arriving up to 20 minutes late. Nothing is lost.' },
+    { at: '2026-03-12T09:20', status: 'Investigating', text: 'Some webhooks are arriving up to 20 minutes late. No data is lost.' },
   ] },
   { id: 'i2', title: 'API down for 38 minutes', services: ['api', 'dashboard'], resolved: true, updates: [
     { at: '2026-02-06T15:12', status: 'Resolved', text: 'A database failover took longer than it should. Everything is back, and we’re changing how failover is tested.' },
@@ -88,14 +88,14 @@ const demoIncidents: Incident[] = [
   ] },
 ];
 const STATE: Record<ServiceState, { word: string; tone: 'success' | 'warning' | 'danger' }> = {
-  up: { word: 'Working', tone: 'success' },
-  degraded: { word: 'Slow or partly working', tone: 'warning' },
+  up: { word: 'Operational', tone: 'success' },
+  degraded: { word: 'Degraded performance', tone: 'warning' },
   down: { word: 'Not working', tone: 'danger' },
 };
 const TITLE: Record<ServiceState, string> = {
   up: 'Everything is working',
-  degraded: 'Some things are slow or partly working',
-  down: 'Some things aren’t working',
+  degraded: 'Some services are degraded',
+  down: 'Some services are down',
 };
 
 /** The status page: a skip link, a header, then main with the h1, the overall state, incidents, services and updates. */
@@ -149,12 +149,12 @@ export function StatusPage({ services = demoServices, incidents = demoIncidents,
       <Container as="main" size="md" className="py-8 outline-none" id="main" aria-busy={loading && !loadFailed ? true : undefined}>
         <Stack gap={0}>
           <OfflineBanner online={online} placement="inline" className="mb-6">This is the status from when the page loaded. It may have changed.</OfflineBanner>
-          <PageHeader title="Acme status" description="How our services are doing now and over the last 90 days." />
+          <PageHeader title="Acme status" />
           {loadFailed ? <div className="pt-6"><EmptyLoadFailed title="Couldn’t load the status" onRetry={onRetry} headingLevel={2} /></div>
             : loading ? <Card className="mt-6"><Skeleton shape="text" lines={6} label="Loading the status" /></Card> : (<>
           <div className="flex flex-col gap-12 pt-6">
             <Alert tone={STATE[overall].tone} title={TITLE[overall]}>
-              {open.length ? `${open.length === 1 ? 'An incident is' : `${formatNumber(open.length, locale)} incidents are`} open; the latest updates are below.` : 'No open incidents.'}
+              {open.length ? `${open.length === 1 ? '1 active incident' : `${formatNumber(open.length, locale)} active incidents`}. We’re working on a fix.` : 'No open incidents.'}
             </Alert>
             {open.length ? (
               <section aria-labelledby="status-now" className="flex flex-col gap-2">
@@ -183,9 +183,9 @@ export function StatusPage({ services = demoServices, incidents = demoIncidents,
               </section>
             ) : null}
             <section aria-labelledby="status-updates" className="flex flex-col gap-4">
-              <h2 id="status-updates" className="m-0 text-lg font-semibold">Get updates by email</h2>
+              <h2 id="status-updates" className="m-0 text-lg font-semibold">Subscribe to updates</h2>
               <form onSubmit={subscribe} noValidate className="flex max-w-md flex-col items-start gap-3" aria-labelledby="status-updates">
-                <Field label="Email" id="status-email" hint="We email when an incident starts, changes or ends. Unsubscribe from any email." error={problem || undefined} className="w-full">
+                <Field label="Email" id="status-email" hint="Get notified when incidents are opened, updated or resolved." error={problem || undefined} className="w-full">
                   <Input type="email" autoComplete="email" value={email} onChange={(e) => { setEmail(e.target.value); setProblem(''); }} />
                 </Field>
                 <Button type="submit" loading={busy}>Subscribe</Button>

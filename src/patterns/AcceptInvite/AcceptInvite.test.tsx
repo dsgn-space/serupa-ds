@@ -27,7 +27,8 @@ describe('Patterns/Accept invite', () => {
     await userEvent.tab();
     expect(active().getAttribute('href')).toBe('#main');
     expect([document.querySelectorAll('main').length, document.querySelector('h1')?.textContent]).toEqual([1, 'Dewi Lestari invited you to join Acme Design']);
-    expect([...document.querySelectorAll('dt')].map((d) => d.textContent)).toEqual(['Your role', 'Members', 'Invite ends']);
+    expect(document.body.textContent).toContain('You’ll join as Editor');
+    expect(document.body.textContent).toContain('Invitation expires March 20, 2026');
     expect(screen.getByRole('group', { name: 'Members of Acme Design' }).elements()).toHaveLength(1);
     expect(document.body.textContent).toContain('Joining as ana@example.com.');
     expect(alertText()).toBe('');

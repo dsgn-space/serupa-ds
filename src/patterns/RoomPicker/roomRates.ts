@@ -1,7 +1,7 @@
 /* Which rooms are free, and what a stay in each costs. A day is "yyyy-mm-dd",
    and a stay counts nights: from the 13th to the 16th is three. */
 
-import type { IconSource } from '../../components/Icon/Icon';
+import type { IconData } from '../../material/types';
 
 export interface RoomPhoto {
   src: string;
@@ -16,7 +16,7 @@ export interface RoomType {
   /** A sentence on what's different about it. */
   description: string;
   /** The facts people choose by: the bed, the view, the size. */
-  facts: readonly { icon: IconSource & string; text: string }[];
+  facts: readonly { icon: IconData; text: string }[];
   /** How many it sleeps. */
   sleeps: number;
   /** The first is on its card; they all open full size. */

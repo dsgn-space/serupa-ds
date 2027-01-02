@@ -16,6 +16,6 @@ export function reasonsFor(a: LoanApplication, locale: string): { id: string; le
   const over = affordable(a) < a.amount;
   return [
     ...a.checks.filter((c) => c.ok === false).map((c) => ({ id: c.label, letter: c.letter ?? `${c.label}: ${c.found}.` })),
-    ...(over ? [{ id: 'income', letter: `With this loan, ${percent(shareOf(a, a.amount), locale)} of your income would go to paying back loans. We stop at ${percent(MOST_OF_INCOME, locale)}, so you have enough to live on.` }] : []),
+    ...(over ? [{ id: 'income', letter: `With this loan, ${percent(shareOf(a, a.amount), locale)} of your income would go to loan repayments. Our limit is ${percent(MOST_OF_INCOME, locale)}.` }] : []),
   ];
 }

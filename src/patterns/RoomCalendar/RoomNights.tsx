@@ -102,7 +102,7 @@ export function RoomNights({ today, rooms, stays, onOpen, onBook }: RoomNightsPr
       <ul role="list" aria-label="What the colors mean" className="m-0 flex list-none flex-wrap gap-x-6 gap-y-2 p-0 text-sm text-fg-secondary">
         <Key look="bg-accent">Arriving or leaving today</Key>
         <Key look="border border-accent bg-bg-raised">Staying</Key>
-        <Key look="border border-border-strong bg-bg-raised">Booked, or already left</Key>
+        <Key look="border border-border-strong bg-bg-raised">Booked or departed</Key>
       </ul>
     </section>
   );
@@ -113,8 +113,8 @@ function Key({ look, children }: { look: string; children: React.ReactNode }) {
 }
 
 function RunCell({ run, room, today, locale, onOpen, onBook }: { run: Run; room: CalendarRoom; today: string; locale: string } & Pick<RoomNightsProps, 'onOpen' | 'onBook'>) {
-  if (run.kind === 'past') return <span className="sr-only">Was empty</span>;
-  if (run.kind === 'closed') return <p className="m-0 truncate rounded-sm bg-warning-subtle px-2 py-1 text-xs text-fg-warning">{`Closed: ${run.reason}`}</p>;
+  if (run.kind === 'past') return <span className="sr-only">Vacant</span>;
+  if (run.kind === 'closed') return <p className="m-0 truncate rounded-sm bg-warning-subtle px-2 py-1 text-xs text-fg-warning">{`Out of service: ${run.reason}`}</p>;
   if (run.kind === 'free') {
     const nights = nightsBetween(run.from, run.to);
     return (

@@ -1,5 +1,6 @@
 'use client';
 import * as React from 'react';
+import { CalendarMonth, CreditCard, Dashboard, Description, Extension, Folder, Group, Inbox, Settings, ViewKanban } from '../../material/outlined';
 import { AppShell } from '../../components/AppShell/AppShell';
 import { Avatar } from '../../components/Avatar/Avatar';
 import { Container, type ContainerSize } from '../../components/Container/Container';
@@ -67,18 +68,18 @@ export interface WorkspaceProps {
 const PRODUCT = 'Acme';
 const NAV: WorkspaceGroup[] = [
   { links: [
-    { label: 'Dashboard', href: '#dashboard', icon: 'dashboard' },
-    { label: 'Inbox', href: '#inbox', icon: 'inbox' },
-    { label: 'Projects', href: '#projects', icon: 'folder' },
-    { label: 'Boards', href: '#boards', icon: 'view_kanban' },
-    { label: 'Calendar', href: '#calendar', icon: 'calendar_month' },
-    { label: 'Files', href: '#files', icon: 'description' },
+    { label: 'Dashboard', href: '#dashboard', icon: Dashboard },
+    { label: 'Inbox', href: '#inbox', icon: Inbox },
+    { label: 'Projects', href: '#projects', icon: Folder },
+    { label: 'Boards', href: '#boards', icon: ViewKanban },
+    { label: 'Calendar', href: '#calendar', icon: CalendarMonth },
+    { label: 'Files', href: '#files', icon: Description },
   ] },
   { title: 'Workspace', links: [
-    { label: 'Team', href: '#team', icon: 'group' },
-    { label: 'Integrations', href: '#integrations', icon: 'extension' },
-    { label: 'Billing', href: '#billing', icon: 'credit_card' },
-    { label: 'Settings', href: '#settings', icon: 'settings' },
+    { label: 'Team', href: '#team', icon: Group },
+    { label: 'Integrations', href: '#integrations', icon: Extension },
+    { label: 'Billing', href: '#billing', icon: CreditCard },
+    { label: 'Settings', href: '#settings', icon: Settings },
   ] },
 ];
 const PERSON: WorkspacePerson = { name: 'Ana Lima', detail: 'Acme Design', src: ANA };

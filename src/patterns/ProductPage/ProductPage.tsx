@@ -39,7 +39,7 @@ import { ANA, CHEN, LINEN, LINEN_BACK, LINEN_NAVY } from './productPagePictures'
    - 1.3.1, 4.1.2: each choice is a group of radios named by its legend ("Size"). A choice that's sold out stays in
      the group, can't be picked, and says "Sold out" in words.
    - 3.3.1, 3.3.3: Add to bag with a choice missing says which ("Choose a size.") next to that group, and focus
-     goes to its first radio. Nothing is picked for the shopper.
+     goes to its first radio. Only the color in the picture is picked to start with, never a size.
    - 3.3.2, 3.3.4: the quantity is a NumberInput that keeps to what's in stock, and says how many are left when few.
    - 4.1.3: adding shows the button busy, then a toast says what was added, in full ("2 × Linen shirt, Sand, M"),
      and the bag link's name carries the new count. An add that fails says so above the button, and keeps every choice.
@@ -60,12 +60,18 @@ export interface ProductChoice {
   swatch?: string | undefined;
   /** Out of stock: it stays in the group and says "Sold out", but can't be picked. */
   soldOut?: boolean | undefined;
+  /** The picture to show once it's picked, counted from 0: the shirt in that color. */
+  picture?: number | undefined;
 }
 export interface ProductOption {
   id: string;
   /** The group's name: "Color", "Size". */
   label: string;
   choices: readonly ProductChoice[];
+  /** The choice made to start with: the color in the first picture. Left out, the shopper picks. */
+  defaultChoice?: string | undefined;
+  /** Where its guide is, such as a size guide: a link beside the group. */
+  guide?: { label: string; href: string } | undefined;
 }
 export interface ProductReview {
   id: string;
@@ -81,6 +87,8 @@ export interface ProductReview {
 }
 export interface ProductInfo {
   name: string;
+  /** What kind of thing it is, under the name: "Men’s shirt". */
+  category?: string | undefined;
   /** One or two sentences under the price. */
   summary: string;
   /** The price of one now, in the currency's main unit (39.5 is $39.50). */
@@ -128,8 +136,8 @@ export interface ProductPageProps {
 }
 
 const demo: ProductInfo = {
-  name: 'Linen shirt',
-  summary: 'A loose shirt in washed linen that softens with every wash. Cut straight, with a box pleat at the back.',
+  name: 'Linen shirt', category: 'Relaxed fit shirt',
+  summary: 'A relaxed shirt in washed linen that softens with every wear. Straight cut with a box pleat at the back.',
   price: 39, was: 52, rating: 4.5, left: 4,
   pictures: [
     { src: LINEN, alt: 'The front of the shirt in Sand, with a button placket' },
@@ -137,19 +145,19 @@ const demo: ProductInfo = {
     { src: LINEN_NAVY, alt: 'The front of the shirt in Navy' },
   ],
   options: [
-    { id: 'color', label: 'Color', choices: [{ value: 'sand', label: 'Sand', swatch: '#e8d5ae' }, { value: 'navy', label: 'Navy', swatch: '#2f55a4' }] },
-    { id: 'size', label: 'Size', choices: [{ value: 's', label: 'S' }, { value: 'm', label: 'M' }, { value: 'l', label: 'L' }, { value: 'xl', label: 'XL', soldOut: true }] },
+    { id: 'color', label: 'Color', defaultChoice: 'sand', choices: [{ value: 'sand', label: 'Sand', swatch: '#e8d5ae', picture: 0 }, { value: 'navy', label: 'Navy', swatch: '#2f55a4', picture: 2 }] },
+    { id: 'size', label: 'Size', guide: { label: 'Size guide', href: '#size-guide' }, choices: [{ value: 's', label: 'S' }, { value: 'm', label: 'M' }, { value: 'l', label: 'L' }, { value: 'xl', label: 'XL', soldOut: true }] },
   ],
   details: [
     { term: 'Fabric', value: '100% linen, 160 g/m²' },
-    { term: 'Fit', value: 'Loose. Take your usual size.' },
+    { term: 'Fit', value: 'Relaxed fit. True to size.' },
     { term: 'Care', value: 'Machine wash at 30 °C, dry on a line' },
     { term: 'Made in', value: 'Bandung, Indonesia' },
   ],
-  perks: ['Free delivery, 3 to 5 working days', 'Free returns for 30 days', 'Washed linen, made in Bandung'],
-  delivery: 'Free delivery in 3 to 5 working days. Send it back within 30 days, unworn, and the return is free.',
+  perks: ['Free delivery in 3 to 5 working days', 'Free returns within 30 days'],
+  delivery: 'Free delivery in 3 to 5 working days. Free returns within 30 days on unworn items.',
   reviews: [
-    { id: 'r1', author: 'Ana Lima', photo: ANA, rating: 5, date: '2025-02-18', title: 'Soft from the first wear', body: 'Lighter than I expected and it doesn’t cling. The M fits like my other shirts.' },
+    { id: 'r1', author: 'Ana Lima', photo: ANA, rating: 5, date: '2025-02-18', title: 'Soft from the first wear', body: 'Lighter than I expected, and the medium fits like my other shirts.' },
     { id: 'r2', author: 'Chen Wei', photo: CHEN, rating: 4, date: '2025-01-30', title: 'Good shirt, creases fast', body: 'It’s linen, so it creases by lunch. The color is exactly as in the pictures.' },
   ],
 };
@@ -180,10 +188,10 @@ export function ProductPage({ product = demo, currency = 'USD', cartCount = 0, o
   const soldOut = product.left === 0 || product.options.some((o) => o.choices.length > 0 && o.choices.every((c) => c.soldOut));
   const max = product.left != null && product.left > 0 ? product.left : undefined;
 
-  // A group with one choice in stock is already made; the others wait for the shopper.
+  // A group with one choice in stock, or with a defaultChoice, is already made; the others wait for the shopper.
   const [picked, setPicked] = React.useState<Record<string, string>>(() => {
     const only: Record<string, string> = {};
-    for (const o of product.options) { const open = o.choices.filter((c) => !c.soldOut); if (open.length === 1) only[o.id] = open[0]!.value; }
+    for (const o of product.options) { const open = o.choices.filter((c) => !c.soldOut); const made = open.length === 1 ? open[0] : open.find((c) => c.value === o.defaultChoice); if (made) only[o.id] = made.value; }
     return only;
   });
   const [quantity, setQuantity] = React.useState<number | null>(1);
@@ -202,6 +210,8 @@ export function ProductPage({ product = demo, currency = 'USD', cartCount = 0, o
 
   const pick = (id: string, value: string) => {
     setPicked({ ...picked, [id]: value });
+    const shows = product.options.find((o) => o.id === id)?.choices.find((c) => c.value === value)?.picture;
+    if (shows != null && shows < product.pictures.length) setPicture(shows);
     if (missing.includes(id)) setMissing(missing.filter((m) => m !== id));
   };
   const add = (e: React.FormEvent) => {
@@ -252,13 +262,16 @@ export function ProductPage({ product = demo, currency = 'USD', cartCount = 0, o
           </ul>
         ) : null}
         {product.pictures.length ? <>
-          <Button variant="ghost" size="sm" onClick={() => setViewing(true)}>View full size</Button>
+          <Button variant="link" size="sm" className="px-0" startIcon="zoom_in" onClick={() => setViewing(true)}>View full size</Button>
           <Lightbox items={product.pictures} open={viewing} onOpenChange={setViewing} index={picture} onIndexChange={setPicture} />
         </> : null}
       </div>
 
       <div className="flex min-w-0 flex-col gap-5">
-        <h1 className="m-0 text-4xl font-semibold text-balance">{product.name}</h1>
+        <div className="flex flex-col gap-1">
+          <h1 className="m-0 text-4xl font-semibold text-balance">{product.name}</h1>
+          {product.category ? <p className="m-0 text-fg-secondary">{product.category}</p> : null}
+        </div>
         {product.rating != null ? (
           <div className="flex flex-wrap items-center gap-2 text-sm">
             <Rating readOnly value={product.rating} size="sm" aria-label="Rating" />
@@ -277,15 +290,16 @@ export function ProductPage({ product = demo, currency = 'USD', cartCount = 0, o
 
         {soldOut ? <Alert tone="neutral" title="Sold out">None are left in any size or color.</Alert> : (
           <form onSubmit={add} noValidate className="flex flex-col gap-5">
-            {product.options.map((o) => (
-              <Field key={o.id} group label={o.label} required error={missing.includes(o.id) ? `Choose a ${o.label.toLowerCase()}.` : undefined}>
+            {product.options.map((o) => (<div key={o.id} className="flex flex-col items-start gap-2">
+              <Field group label={o.label} required error={missing.includes(o.id) ? `Choose a ${o.label.toLowerCase()}.` : undefined}>
                 <RadioGroup name={`option-${o.id}`} variant="tile" orientation="horizontal" value={picked[o.id] ?? null} onValueChange={(v) => pick(o.id, String(v))}>
                   {o.choices.map((c) => <Radio key={c.value} value={c.value} disabled={!!c.soldOut} description={c.soldOut ? 'Sold out' : undefined}>
                     {c.swatch ? <span aria-hidden="true" className="inline-block size-4 me-2 align-text-bottom rounded-full border border-border" style={{ backgroundColor: c.swatch }} /> : null}{c.label}
                   </Radio>)}
                 </RadioGroup>
               </Field>
-            ))}
+              {o.guide ? <Link href={o.guide.href} className="text-sm">{o.guide.label}</Link> : null}
+            </div>))}
             <Field label="Quantity" id={quantityId} hint={max != null && max <= 5 ? `Only ${formatNumber(max, locale)} left.` : undefined} className="max-w-40">
               <NumberInput name="quantity" value={quantity} onValueChange={setQuantity} min={1} max={max} steppers="split" />
             </Field>
@@ -302,7 +316,7 @@ export function ProductPage({ product = demo, currency = 'USD', cartCount = 0, o
     </div>
 
     <section aria-labelledby={aboutId} className="flex flex-col gap-4">
-      <h2 id={aboutId} className="m-0 text-lg font-semibold">About this product</h2>
+      <h2 id={aboutId} className="m-0 text-lg font-semibold">Product details</h2>
       <Accordion selectionMode="multiple" defaultValue={['details']} headingLevel={3}>
         <AccordionItem value="details" title="Details">
           <DescriptionList layout="inline">

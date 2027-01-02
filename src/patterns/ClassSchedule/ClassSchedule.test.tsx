@@ -26,7 +26,7 @@ describe('Patterns/Class schedule', () => {
     await show(<ClassSchedule onChange={onChange} />);
     await expect.element(page.getByText('Sunrise spin')).not.toBeInTheDocument();
     await button('Reserve: Lunch lift, 12:15').click();
-    const own = page.getByRole('region', { name: 'Your week' });
+    const own = page.getByRole('region', { name: 'Your reservations' });
     await expect.element(own.getByText('Lunch lift')).toBeInTheDocument();
     await button('Undo').click();
     await expect.element(own.getByText('Lunch lift')).not.toBeInTheDocument();
@@ -35,12 +35,12 @@ describe('Patterns/Class schedule', () => {
 
   test('a full class has a line, and one at the same time as yours can’t be taken', async () => {
     await show(<ClassSchedule />);
-    await expect.element(button('Get in line: Spin intervals')).toHaveAttribute('aria-disabled', 'true');
-    await expect.element(page.getByText('Same time as Barbell basics')).toBeInTheDocument();
-    await button('Get in line: Slow yoga').click();
+    await expect.element(button('Join waitlist: Spin intervals')).toHaveAttribute('aria-disabled', 'true');
+    await expect.element(page.getByText('Conflicts with Barbell basics')).toBeInTheDocument();
+    await button('Join waitlist: Slow yoga').click();
     await expect.element(page.getByText(/ahead of you/)).toBeInTheDocument();
     await button('Leave the line: Slow yoga').click();
-    await expect.element(button('Get in line: Slow yoga')).toBeInTheDocument();
+    await expect.element(button('Join waitlist: Slow yoga')).toBeInTheDocument();
   });
 
   test('another day and a kind show their own classes, and say when there are none', async () => {
@@ -50,7 +50,7 @@ describe('Patterns/Class schedule', () => {
     await expect.element(page.getByRole('heading', { name: 'Tomorrow' })).toBeInTheDocument();
     await expect.element(page.getByText('Kettlebells')).toBeInTheDocument();
     await page.getByRole('radio', { name: 'Cardio' }).click();
-    await expect.element(page.getByText('Nothing left that day')).toBeInTheDocument();
+    await expect.element(page.getByText('No classes available')).toBeInTheDocument();
   });
 
   test('a late cancel says what it costs first, and can be kept', async () => {

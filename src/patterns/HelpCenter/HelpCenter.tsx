@@ -1,5 +1,6 @@
 'use client';
 import * as React from 'react';
+import { AccountCircle, CreditCard, Database, RocketLaunch } from '../../material/outlined';
 import { SkipLink } from '../../components/SkipLink/SkipLink';
 import { Heading } from '../../components/Heading/Heading';
 import { Button } from '../../components/Button/Button';
@@ -28,7 +29,7 @@ const LINKS = [{ label: 'Product', href: '#product' }, { label: 'Pricing', href:
 /* Help center: the topics people come for, the common questions, one search over both, and a way to write to a person that
    says when they'll answer. For an app to copy. What it carries (WCAG 2.2):
    - 3.2.6: the way to reach a person is in the same place, last on the page, and every topic and the questions'
-     "Still stuck?" lead to it.
+     "Still have questions?" lead to it.
    - 1.3.1, 2.4.4: each topic is a heading whose link is named by its title, with what it covers under it, and the
      whole card takes the click.
    - 4.1.3: the search says how many topics and questions match, and points to a person when none do; a sent message is said with what happens next.
@@ -53,7 +54,7 @@ export interface HelpCenterProps {
   questions?: readonly FaqGroup[] | undefined;
   /** Where replies go, shown with the form and after sending. Default: "ana@example.com". */
   email?: string | undefined;
-  /** How soon a person answers, as the end of "We answer …". Default: "within one working day". */
+  /** How soon a person answers, as the end of "We answer …". Default: "within 1 business day". */
   replyTime?: string | undefined;
   /** Send was pressed with a topic and a message. Return its promise: a rejection says it wasn't sent. */
   onSend?: ((message: HelpMessage) => unknown) | undefined;
@@ -75,22 +76,22 @@ export interface HelpCenterProps {
 }
 
 const demoTopics: HelpTopic[] = [
-  { id: 'start', title: 'Getting started', description: 'Set up a workspace, invite your team and make a first project.', href: '#help-start', icon: 'rocket_launch' },
-  { id: 'account', title: 'Your account', description: 'Sign-in, two-step verification, and changing your email.', href: '#help-account', icon: 'account_circle' },
-  { id: 'billing', title: 'Billing', description: 'Plans, invoices, refunds and canceling.', href: '#help-billing', icon: 'credit_card' },
-  { id: 'data', title: 'Your data', description: 'Exports, imports, and where your data is kept.', href: '#help-data', icon: 'database' },
+  { id: 'start', title: 'Getting started', description: 'Set up your workspace and invite your team.', href: '#help-start', icon: RocketLaunch },
+  { id: 'account', title: 'Your account', description: 'Sign-in, security and profile settings.', href: '#help-account', icon: AccountCircle },
+  { id: 'billing', title: 'Billing', description: 'Plans, invoices and refunds.', href: '#help-billing', icon: CreditCard },
+  { id: 'data', title: 'Your data', description: 'Import, export and data storage.', href: '#help-data', icon: Database },
 ];
 const demoQuestions: FaqGroup[] = [
   { id: 'q-account', title: 'Your account', questions: [
     { id: 'change-email', question: 'How do I change my email address?', answer: 'Go to Settings, then Account, and choose Change email. We send a link to the new address; the change takes effect once you open it.' },
-    { id: 'two-step', question: 'How do I turn on two-step verification?', answer: 'Go to Settings, then Security, and choose Turn on. You need an authenticator app on your phone.', keywords: '2fa mfa authenticator' },
+    { id: 'two-step', question: 'How do I turn on two-factor authentication?', answer: 'Go to Settings, then Security, and choose Turn on. You need an authenticator app on your phone.', keywords: '2fa mfa authenticator' },
   ] },
   { id: 'q-billing', title: 'Billing', questions: [
     { id: 'cancel-plan', question: 'How do I cancel my plan?', answer: 'Go to Settings, then Billing, and choose Cancel plan. Your plan runs until the end of the period you paid for.', keywords: 'stop subscription' },
-    { id: 'refund', question: 'Can I get a refund?', answer: 'Yes, within 14 days of a payment, for any reason. Write to us below and we refund it to the card you paid with.', keywords: 'money back' },
+    { id: 'refund', question: 'Can I get a refund?', answer: 'Yes, within 14 days of a payment, for any reason. Contact support below and we refund it to the card you paid with.', keywords: 'money back' },
   ] },
 ];
-const TOPICS = ['Your account', 'Billing', 'Your data', 'Something else'];
+const TOPICS = ['Your account', 'Billing', 'Your data', 'Other'];
 
 /** What's missing from a message, by field, in the order of the form. */
 export function messageProblems(m: HelpMessage): { field: 'topic' | 'message'; text: string }[] {
@@ -112,7 +113,7 @@ export function findHelp(topics: readonly HelpTopic[], questions: readonly FaqGr
 }
 
 /** The help page: a skip link, a header, then main with the h1, the topics, the questions and the message form. */
-export function HelpCenter({ topics = demoTopics, questions = demoQuestions, email = 'ana@example.com', replyTime = 'within one working day', onSend,
+export function HelpCenter({ topics = demoTopics, questions = demoQuestions, email = 'ana@example.com', replyTime = 'within 1 business day', onSend,
   initial, start = 'form', failed, loading = false, loadFailed = false, onRetry, online }: HelpCenterProps) {
   const [value, setValue] = React.useState<HelpMessage>({ topic: '', message: '', ...initial });
   const [problems, setProblems] = React.useState(() => (failed === 'empty' ? messageProblems(value) : []));
@@ -153,15 +154,15 @@ export function HelpCenter({ topics = demoTopics, questions = demoQuestions, ema
       <Container as="main" size="lg" className="py-8 outline-none" id="main" aria-busy={loading && !loadFailed ? true : undefined}>
         <Stack gap={10}>
           <OfflineBanner online={online} placement="inline">You can read the answers already loaded. Searching for more and sending a question need a connection.</OfflineBanner>
-          <PageHeader title="Help" description={<>Find an answer, or <Link href="#contact">write to us</Link>. We answer {replyTime}.</>} />
+          <PageHeader title="How can we help?" description={<>Search our guides, or <Link href="#contact">contact support</Link>.</>} />
           {loadFailed ? <div><EmptyLoadFailed title="Couldn’t load the help articles" onRetry={onRetry} headingLevel={2} /></div>
             : loading ? <Card><Skeleton shape="text" lines={6} label="Loading help articles" /></Card> : (<>
 
           <div role="search" aria-label="Help" className="-mt-4 flex max-w-xl flex-col gap-2">
-            <Field label="Search for an answer" id="help-search">
-              <SearchInput size="lg" value={query} onChange={(e) => setQuery(e.target.value)} onClear={() => setQuery('')} />
+            <Field label="Search help articles" id="help-search">
+              <SearchInput size="lg" placeholder="Try “cancel plan”" value={query} onChange={(e) => setQuery(e.target.value)} onClear={() => setQuery('')} />
             </Field>
-            <p role="status" className={searching ? 'm-0 text-sm text-fg-secondary' : 'sr-only'}>{!searching ? '' : count ? `${formatNumber(count, locale)} ${count === 1 ? 'result' : 'results'}` : <>Nothing matches “{query.trim()}”. Try other words, or <Link href="#contact">write to us</Link>.</>}</p>
+            <p role="status" className={searching ? 'm-0 text-sm text-fg-secondary' : 'sr-only'}>{!searching ? '' : count ? `${formatNumber(count, locale)} ${count === 1 ? 'result' : 'results'}` : <>Nothing matches “{query.trim()}”. Try different words, or <Link href="#contact">contact support</Link>.</>}</p>
           </div>
 
           {found.topics.length ? <section aria-labelledby="help-topics" className="flex flex-col gap-4">
@@ -185,23 +186,23 @@ export function HelpCenter({ topics = demoTopics, questions = demoQuestions, ema
               <>
                 <IconTile icon="check_circle" tone="success" size="lg" />
                 <Heading level={2} size="lg" id="help-contact" ref={sentHeading} tabIndex={-1} className="outline-none">We got your message</Heading>
-                <p className="m-0">We answer {replyTime}, by email to <strong>{email}</strong>. You don’t need to do anything else.</p>
+                <p className="m-0">We’ll reply to <strong>{email}</strong> {replyTime}.</p>
               </>
             ) : (
               <>
-                <Heading level={2} size="lg" id="help-contact">Write to us</Heading>
-                <p className="m-0 text-fg-secondary">A person reads every message and answers {replyTime}, by email to {email}.</p>
+                <Heading level={2} size="lg" id="help-contact">Contact support</Heading>
+                <p className="m-0 text-fg-secondary">We reply to {email} {replyTime}.</p>
                 <form noValidate onSubmit={send} className="flex max-w-xl flex-col gap-4">
-                  {state === 'failed' ? <Alert tone="danger">Couldn’t send your message. Try again: your words are still here.</Alert> : null}
+                  {state === 'failed' ? <Alert tone="danger">We couldn’t send your message. Try again.</Alert> : null}
                   <p className="m-0 text-sm text-fg-secondary">Fields marked * are required.</p>
-                  <Field label="What is it about?" error={problem('topic')} required>
+                  <Field label="Topic" error={problem('topic')} required>
                     <Select id="help-topic" placeholder="Choose one" value={value.topic} options={TOPICS.map((t) => ({ value: t, label: t }))}
                       onChange={(e) => set({ topic: e.target.value })} />
                   </Field>
-                  <Field label="Your message" hint="What happened, and what you expected. Add the page or project name if it helps." error={problem('message')} required>
+                  <Field label="Message" hint="Describe the issue and what you expected to happen." error={problem('message')} required>
                     <Textarea id="help-message" rows={5} value={value.message} onChange={(e) => set({ message: e.target.value })} />
                   </Field>
-                  <Button type="submit" className="self-start" loading={state === 'sending'}>Send</Button>
+                  <Button type="submit" className="self-start" loading={state === 'sending'}>Send message</Button>
                 </form>
               </>
             )}

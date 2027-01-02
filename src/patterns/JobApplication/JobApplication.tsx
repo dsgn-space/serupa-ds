@@ -1,5 +1,6 @@
 'use client';
 import * as React from 'react';
+import { SerupaProvider } from '../../internal/provider';
 import { SkipLink } from '../../components/SkipLink/SkipLink';
 import { Button } from '../../components/Button/Button';
 import { Alert } from '../../components/Alert/Alert';
@@ -24,7 +25,7 @@ import { Stack } from '../../components/Stack/Stack';
 // The pages of this site. Yours go here.
 const LINKS = [{ label: 'All jobs', href: '#jobs' }, { label: 'Teams', href: '#teams' }, { label: 'Life at Acme', href: '#life' }];
 
-/* Job application: what the job is, then one short form to apply, and what happens next. For an app to copy. What it
+/* Job application: what the job is and what it asks for, then one short form to apply, and what happens next. For an app to copy. What it
    carries (WCAG 2.2):
    - 1.3.1: what the job is (team, place, hours, pay) is a list of named facts above the form, so it's read before
      applying.
@@ -61,6 +62,10 @@ export interface JobPosting {
   place: string;
   hours: string;
   pay: string;
+  /** What it's about, a paragraph each. */
+  about?: readonly string[] | undefined;
+  /** Lists under a heading each: what you'll do, what it asks for, what it offers. */
+  sections?: readonly { title: string; items: readonly string[] }[] | undefined;
 }
 
 export interface JobApplicationProps {
@@ -73,7 +78,13 @@ export interface JobApplicationProps {
   online?: boolean | undefined;
 }
 
-const demoJob: JobPosting = { title: 'Product designer', team: 'Payments', place: 'Jakarta or remote in UTC+7 to UTC+9', hours: 'Full time', pay: '$48,000 to $62,000 a year' };
+const demoJob: JobPosting = { title: 'Product designer', team: 'Payments', place: 'Jakarta or remote in UTC+7 to UTC+9', hours: 'Full-time', pay: '$48,000 to $62,000 a year',
+  about: ['The Payments team builds the checkout used by 12,000 shops across Southeast Asia. You’ll own how people pay, from the first tap to the receipt, with two engineers and a product manager.'],
+  sections: [
+    { title: 'What you’ll do', items: ['Design checkout and refunds for web and mobile', 'Run usability tests every two weeks and share what you learn', 'Contribute components and guidance to the design system'] },
+    { title: 'What you’ll bring', items: ['4 or more years designing digital products', 'A portfolio that shows how you work, from problem to release', 'Experience working closely with engineers', 'Fluent written English'] },
+    { title: 'Benefits', items: ['25 days of paid leave, plus public holidays', 'Health insurance for you and your family', '$1,500 a year for learning'] },
+  ] };
 const MB = 1024 * 1024;
 const LETTER = 2000;
 const FIELDS = ['name', 'email', 'phone', 'cv', 'links', 'letter', 'rightToWork', 'consent'] as const;
@@ -141,35 +152,48 @@ export function JobApplication({ job = demoJob, onApply, online }: JobApplicatio
         <Stack gap={0}>
           <OfflineBanner online={online} placement="inline" className="mb-6">Your answers stay here. Sending the application needs a connection.</OfflineBanner>
           <PageHeader breadcrumb={[{ label: 'Jobs', href: '#jobs' }, { label: job.title }]} title={job.title}
-            description="Applying takes about 5 minutes." />
+            description={`${job.team} team`} />
           <div className="grid items-start gap-x-16 gap-y-8 pt-6 lg:grid-cols-5">
             <Card className="top-6 lg:sticky lg:order-2 lg:col-span-2">
               <section aria-labelledby="about-job" className="flex flex-col gap-4">
-                <h2 id="about-job" className="m-0 text-lg font-semibold">About the job</h2>
+                <h2 id="about-job" className="m-0 text-lg font-semibold">Job details</h2>
                 <DescriptionList>
-                  <DescriptionItem term="Team">{job.team}</DescriptionItem>
-                  <DescriptionItem term="Where">{job.place}</DescriptionItem>
-                  <DescriptionItem term="Hours">{job.hours}</DescriptionItem>
+                  <DescriptionItem term="Location">{job.place}</DescriptionItem>
+                  <DescriptionItem term="Employment type">{job.hours}</DescriptionItem>
                   <DescriptionItem term="Pay">{job.pay}</DescriptionItem>
                 </DescriptionList>
+                {sent ? null : <Button href="#apply" size="lg" className="w-full">Apply now</Button>}
               </section>
             </Card>
-            <div className="min-w-0 lg:order-1 lg:col-span-3">
+            <div className="flex min-w-0 flex-col gap-10 lg:order-1 lg:col-span-3">
+            {!sent && job.about?.length ? (
+              <section aria-labelledby="job-about" className="flex flex-col gap-3">
+                <h2 id="job-about" className="m-0 text-lg font-semibold">About the role</h2>
+                {job.about.map((t) => <p key={t} className="m-0">{t}</p>)}
+              </section>
+            ) : null}
+            {sent ? null : job.sections?.map((x, i) => (
+              <section key={x.title} aria-labelledby={`job-section-${i}`} className="flex flex-col gap-3">
+                <h2 id={`job-section-${i}`} className="m-0 text-lg font-semibold">{x.title}</h2>
+                <ul className="m-0 flex flex-col gap-2 ps-5">{x.items.map((t) => <li key={t}>{t}</li>)}</ul>
+              </section>
+            ))}
             {sent ? (
               <section aria-labelledby="applied" className="flex flex-col items-start gap-3">
                 <IconTile icon="check_circle" tone="success" size="lg" />
                 <h2 id="applied" ref={answer} tabIndex={-1} className="m-0 text-2xl font-semibold outline-none">Application sent</h2>
                 <p className="m-0">Thank you, {sent.name}. We’ve sent a copy to {sent.email}. What happens next:</p>
                 <ol className="m-0 flex flex-col gap-1 ps-6">
-                  <li>Someone from the {job.team} team reads it within 10 working days.</li>
-                  <li>If it’s a match, we email you to book a 30-minute call.</li>
-                  <li>If it isn’t, we email you too, so you’re never left waiting.</li>
+                  <li>The {job.team} team reviews your application within 10 working days.</li>
+                  <li>If it’s a match, we’ll email you to book a 30-minute call.</li>
+                  <li>If it isn’t, we’ll let you know by email.</li>
                 </ol>
                 <Link href="#jobs">See other jobs</Link>
               </section>
             ) : (
-              <form onSubmit={apply} noValidate aria-labelledby="apply" className="flex flex-col gap-6">
-                <h2 id="apply" className="m-0 text-lg font-semibold">Apply</h2>
+              <SerupaProvider size="lg">
+<form onSubmit={apply} noValidate aria-labelledby="apply" className="flex flex-col gap-6 border-t border-separator pt-8">
+                <h2 id="apply" tabIndex={-1} className="m-0 text-lg font-semibold outline-none">Apply for this job</h2>
                 <ErrorSummary key={tries} errors={errors} />
                 <p className="m-0 text-sm text-fg-secondary">Fields marked * are required.</p>
                 <Field label="Full name" id="job-name" error={problems.name} required>
@@ -178,14 +202,14 @@ export function JobApplication({ job = demoJob, onApply, online }: JobApplicatio
                 <Field label="Email" id="job-email" error={problems.email} required>
                   <Input type="email" autoComplete="email" spellCheck={false} value={a.email} onChange={(e) => edit({ email: e.target.value })} />
                 </Field>
-                <Field label="Phone" id="job-phone" hint="Only to book a call, if email doesn’t reach you." error={problems.phone} optional>
+                <Field label="Phone" id="job-phone" error={problems.phone} optional>
                   <Input type="tel" autoComplete="tel" value={a.phone} onChange={(e) => edit({ phone: e.target.value })} className="max-w-64" />
                 </Field>
                 <Field label="CV" error={problems.cv} required>
                   <FileUpload id="job-cv" accept=".pdf,.doc,.docx,application/pdf" maxSize={5 * MB} hint="PDF or Word, up to 5 MB"
                     files={a.cv ? [a.cv] : []} onFilesChange={(f) => edit({ cv: f.at(-1) ?? null })} />
                 </Field>
-                <FieldList label="Links to your work" hint="Optional. A portfolio, a case study or a repository: up to 3." itemLabel={(i) => `Link ${i + 1}`}
+                <FieldList label="Portfolio links" hint="Optional. Add up to 3." itemLabel={(i) => `Link ${i + 1}`}
                   addLabel="Add a link" newItem={() => ''} min={0} max={3} value={a.links ?? []} onValueChange={(links) => edit({ links })}
                   errors={linkErrors}>
                   {(link, row) => (
@@ -194,25 +218,26 @@ export function JobApplication({ job = demoJob, onApply, online }: JobApplicatio
                     </Field>
                   )}
                 </FieldList>
-                <Field label="Why this job?" id="job-letter" hint={`A few lines are plenty. Up to ${LETTER} characters.`} error={problems.letter} optional>
+                <Field label="Cover letter" id="job-letter" hint={`Up to ${LETTER} characters.`} error={problems.letter} optional>
                   <Textarea rows={5} maxLength={LETTER} showCount value={a.letter} onChange={(e) => edit({ letter: e.target.value })} />
                 </Field>
-                <Field label="Are you allowed to work where the job is?" hint={job.place} error={problems.rightToWork} group required>
+                <Field label="Are you legally authorized to work in this location?" error={problems.rightToWork} group required>
                   <RadioGroup id="job-rightToWork" name="job-right-to-work" variant="card" value={a.rightToWork} onValueChange={(v: string) => edit({ rightToWork: v })}>
                     <Radio value="yes">Yes</Radio>
-                    <Radio value="no" description="We can sometimes help with a visa: say so in “Why this job?”.">Not yet</Radio>
+                    <Radio value="no" description="We sponsor visas for some roles.">No, I need sponsorship</Radio>
                   </RadioGroup>
                 </Field>
                 <Field error={problems.consent}>
                   <Checkbox id="job-consent" checked={a.consent} onCheckedChange={(on) => edit({ consent: on })} invalid={!!problems.consent}>
-                    Keep my application for 6 months, as the <Link href="#privacy">privacy notice</Link> says
+                    Keep my details for future roles for 6 months, as described in the <Link href="#privacy">privacy notice</Link>
                   </Checkbox>
                 </Field>
                 <div className="flex flex-col items-start gap-3">
-                  {failed ? <Alert tone="danger">Couldn’t send your application. Try again; everything, your CV too, is still here.</Alert> : null}
-                  <Button type="submit" size="lg" loading={busy}>Send application</Button>
+                  {failed ? <Alert tone="danger">We couldn’t send your application. Try again. Your answers and CV are still here.</Alert> : null}
+                  <Button type="submit" size="lg" loading={busy}>Submit application</Button>
                 </div>
               </form>
+</SerupaProvider>
             )}
             </div>
           </div>

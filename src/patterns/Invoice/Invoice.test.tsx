@@ -32,7 +32,7 @@ describe('Patterns/Invoice', () => {
     await userEvent.tab();
     expect(active().getAttribute('href')).toBe('#main');
     expect([document.querySelectorAll('main').length, document.querySelector('h1')?.textContent]).toEqual([1, 'Invoice INV-7']);
-    expect(document.getElementById('standing')?.textContent).toMatch(/to pay\s*Due$/);
+    expect(document.getElementById('standing')?.textContent).toMatch(/\d\s*Due$/);
     expect(document.body.textContent).toContain('Due on ');
     expect(screen.getByRole('link', { name: 'Download PDF of invoice INV-7' }).element().getAttribute('href')).toBe('#inv-7.pdf');
     expect(screen.getByRole('button', { name: /^Pay/ }).elements()).toHaveLength(0);
@@ -67,7 +67,7 @@ describe('Patterns/Invoice', () => {
     await screen.rerender(<Invoice key="today" invoice={inv()} today="2025-03-31" />);
     expect(document.body.textContent).toContain(', today.');
     await screen.rerender(<Invoice key="paid" invoice={inv({ paid: '2025-03-10' })} today="2025-04-05" />);
-    expect(document.getElementById('standing')?.textContent).toMatch(/paid\s*Paid$/);
+    expect(document.getElementById('standing')?.textContent).toMatch(/\d\s*Paid$/);
     expect(document.body.textContent).toContain('Paid on ');
   });
 

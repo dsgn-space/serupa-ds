@@ -68,12 +68,12 @@ export interface IntegrationsProps {
 }
 
 const demo: Integration[] = [
-  { id: 'slack', name: 'Slack', icon: SLACK, connected: true, account: 'acme.slack.com', description: 'Posts a message to a channel when a project changes.', stops: 'Messages stop going to your Slack channels.' },
-  { id: 'github', name: 'GitHub', icon: GITHUB, connected: true, account: 'acme-studio', description: 'Links pull requests and issues to projects.', stops: 'Pull requests and issues stop showing on your projects.' },
-  { id: 'calendar', name: 'Google Calendar', icon: GOOGLE_CALENDAR, description: 'Adds project due dates to a calendar.' },
-  { id: 'drive', name: 'Google Drive', icon: GOOGLE_DRIVE, description: 'Attaches files from Drive to projects.' },
-  { id: 'zapier', name: 'Zapier', icon: ZAPIER, description: 'Links thousands of other apps, without code.' },
-  { id: 'stripe', name: 'Stripe', icon: STRIPE, description: 'Shows payments next to customers.' },
+  { id: 'slack', name: 'Slack', icon: SLACK, connected: true, account: 'acme.slack.com', description: 'Get project updates in a channel.', stops: 'Messages stop going to your Slack channels.' },
+  { id: 'github', name: 'GitHub', icon: GITHUB, connected: true, account: 'acme-studio', description: 'Link pull requests and issues to tasks.', stops: 'Pull requests and issues stop showing on your projects.' },
+  { id: 'calendar', name: 'Google Calendar', icon: GOOGLE_CALENDAR, description: 'Sync due dates to your calendar.' },
+  { id: 'drive', name: 'Google Drive', icon: GOOGLE_DRIVE, description: 'Attach files from Drive.' },
+  { id: 'zapier', name: 'Zapier', icon: ZAPIER, description: 'Automate workflows with 7,000+ apps.' },
+  { id: 'stripe', name: 'Stripe', icon: STRIPE, description: 'See payments alongside customers.' },
 ];
 
 /** The apps whose name or description holds every word of the query. */
@@ -154,10 +154,10 @@ export function Integrations({ apps = demo, onConnect, onDisconnect, loading = f
           {connectedNow ? (
             <div className="flex flex-wrap items-center gap-3">
               <Badge tone="success">Connected</Badge>
-              <Button id={`disconnect-${a.id}`} size="sm" variant="outline" aria-label={`Disconnect ${a.name}`} onClick={() => ask(a)}>Disconnect</Button>
+              <Button id={`disconnect-${a.id}`} variant="outline" aria-label={`Disconnect ${a.name}`} onClick={() => ask(a)}>Disconnect</Button>
             </div>
           ) : (
-            <Button id={`connect-${a.id}`} size="sm" variant="outline" aria-label={`Connect ${a.name}`} loading={busy.has(a.id)} onClick={() => connect(a)}>Connect</Button>
+            <Button id={`connect-${a.id}`} variant="outline" aria-label={`Connect ${a.name}`} loading={busy.has(a.id)} onClick={() => connect(a)}>Connect</Button>
           )}
         </div>
         {failed === a.id ? <Alert tone="danger">Couldn’t connect {a.name}. Check that you allowed it on {a.name}’s page, then try again.</Alert> : null}
@@ -178,7 +178,7 @@ export function Integrations({ apps = demo, onConnect, onDisconnect, loading = f
     <Workspace current="Integrations">
         <Stack gap={6}>
           <OfflineBanner online={online} placement="inline">These are the apps loaded before you went offline. Connecting or disconnecting needs a connection.</OfflineBanner>
-          <PageHeader title="Integrations" description="Connect the other apps your team uses. Only admins can connect or disconnect them." />
+          <PageHeader title="Integrations" description="Connect the tools your team already uses." />
 
           {loadFailed ? <EmptyLoadFailed title="Couldn’t load your integrations" onRetry={onRetry} headingLevel={2} /> : loading ? (
             <ul role="list" aria-busy="true" className="m-0 grid list-none grid-cols-1 gap-6 p-0 md:grid-cols-2">
@@ -197,7 +197,7 @@ export function Integrations({ apps = demo, onConnect, onDisconnect, loading = f
               {list('Available', available, 'Every one of these is connected.', true)}
             </> : (
               <EmptyNoResults query={query.trim()} headingLevel={2} title={(q) => `No apps match “${q}”`}
-                description="Try another name, or what you want it to do." onClearFilters={() => { setQuery(''); search.current?.focus(); }} />
+                description="Try a different search." onClearFilters={() => { setQuery(''); search.current?.focus(); }} />
             )}
           </>}
 

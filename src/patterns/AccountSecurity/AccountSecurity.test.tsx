@@ -64,7 +64,7 @@ describe('Patterns/Account security', () => {
   test('two-step setup: a QR code of the key to scan, the key as text beside it', async () => {
     const screen = await render(<AccountSecurity setupKey="ABCD EFGH" />);
     await screen.getByRole('button', { name: 'Turn on' }).click();
-    const dialog = screen.getByRole('dialog', { name: 'Turn on two-step verification' });
+    const dialog = screen.getByRole('dialog', { name: 'Turn on two-factor authentication' });
     await expect.element(dialog.getByRole('img', { name: 'Code to scan with your authenticator app' })).toBeVisible();
     await expect.element(dialog.getByText('ABCD EFGH')).toBeVisible();
   });
@@ -72,7 +72,7 @@ describe('Patterns/Account security', () => {
     const onEnableTwoStep = vi.fn((code: string) => (code === '123456' ? Promise.resolve() : Promise.reject(new Error('no'))));
     const screen = await render(<AccountSecurity onEnableTwoStep={onEnableTwoStep} setupKey="ABCD EFGH" recoveryCodes={['aaaa-1111', 'bbbb-2222']} />);
     await screen.getByRole('button', { name: 'Turn on' }).click();
-    const dialog = screen.getByRole('dialog', { name: 'Turn on two-step verification' });
+    const dialog = screen.getByRole('dialog', { name: 'Turn on two-factor authentication' });
     await expect.element(dialog.getByText('ABCD EFGH')).toBeVisible();
     await expect.element(dialog.getByRole('button', { name: /^Copy the key/ })).toBeVisible();
     await dialog.getByRole('button', { name: 'Turn on' }).click();
@@ -92,7 +92,7 @@ describe('Patterns/Account security', () => {
     const h = (el: Element) => Math.round(el.getBoundingClientRect().height);
     expect(h(codes.getByRole('button', { name: /^Copy the codes/ }).element())).toBe(h(codes.getByRole('button', { name: 'I’ve saved them' }).element()));
     await codes.getByRole('button', { name: 'I’ve saved them' }).click();
-    await expect.poll(() => toasted('Two-step verification is on')).toBe(true);
+    await expect.poll(() => toasted('Two-factor authentication is on')).toBe(true);
     await expect.element(screen.getByRole('button', { name: 'Turn off' })).toBeVisible();
   });
 
@@ -108,53 +108,53 @@ describe('Patterns/Account security', () => {
     const onDisableTwoStep = vi.fn();
     const screen = await render(<AccountSecurity twoStep onDisableTwoStep={onDisableTwoStep} />);
     await screen.getByRole('button', { name: 'Turn off' }).click();
-    const dialog = screen.getByRole('alertdialog', { name: 'Turn off two-step verification?' });
+    const dialog = screen.getByRole('alertdialog', { name: 'Turn off two-factor authentication?' });
     await dialog.getByRole('button', { name: 'Keep it on' }).click();
     expect(onDisableTwoStep).not.toHaveBeenCalled();
     await screen.getByRole('button', { name: 'Turn off' }).click();
     await screen.getByRole('alertdialog').getByRole('button', { name: 'Turn off' }).click();
     expect(onDisableTwoStep).toHaveBeenCalledOnce();
-    await expect.poll(() => toasted('Two-step verification is off')).toBe(true);
+    await expect.poll(() => toasted('Two-factor authentication is off')).toBe(true);
     await expect.element(screen.getByRole('button', { name: 'Turn on' })).toBeVisible();
   });
 
   test('each Sign out is named with its device, this device has none, and focus moves on to the next one, then the heading', async () => {
     const onSignOut = vi.fn();
     const screen = await render(<AccountSecurity onSignOut={onSignOut} />);
-    expect(screen.getByRole('button', { name: /^Sign out of/ }).elements().map((e) => e.getAttribute('aria-label')))
+    expect(screen.getByRole('button', { name: /^Sign out of (?!all)/ }).elements().map((e) => e.getAttribute('aria-label')))
       .toEqual(['Sign out of Safari on an iPhone', 'Sign out of Firefox on a Windows PC']);
     await expect.element(screen.getByText('This device')).toBeVisible();
     await screen.getByRole('button', { name: 'Sign out of Safari on an iPhone' }).click();
     await expect.poll(() => active().getAttribute('aria-label')).toBe('Sign out of Firefox on a Windows PC');
     await expect.poll(() => toasted('Signed out of Safari on an iPhone')).toBe(true);
-    expect(screen.getByRole('button', { name: 'Sign out everywhere else' }).elements()).toHaveLength(0);
+    expect(screen.getByRole('button', { name: 'Sign out of all other sessions' }).elements()).toHaveLength(0);
     await screen.getByRole('button', { name: 'Sign out of Firefox on a Windows PC' }).click();
-    await expect.poll(() => latin(active().textContent)).toBe('Where you’re signed in');
+    await expect.poll(() => latin(active().textContent)).toBe('Active sessions');
     expect(onSignOut.mock.calls).toEqual([['d2'], ['d3']]);
   });
 
-  test('a device signed out on its own stays signed out after Sign out everywhere else', async () => {
+  test('a device signed out on its own stays signed out after Sign out of all other sessions', async () => {
     const t = Date.now();
     const devices = ['d1', 'd2', 'd3', 'd4'].map((id, i) => ({ id, name: 'Device ' + id, place: 'Jakarta, Indonesia', lastActive: t - i * 3600_000, current: i === 0 }));
     const screen = await render(<AccountSecurity devices={devices} />);
-    const others = () => screen.getByRole('button', { name: /^Sign out of/ }).elements().length;
+    const others = () => screen.getByRole('button', { name: /^Sign out of (?!all)/ }).elements().length;
     const before = others();
-    await screen.getByRole('button', { name: /^Sign out of/ }).first().click();
+    await screen.getByRole('button', { name: /^Sign out of (?!all)/ }).first().click();
     await expect.poll(others).toBe(before - 1);
-    await screen.getByRole('button', { name: 'Sign out everywhere else' }).click();
+    await screen.getByRole('button', { name: 'Sign out of all other sessions' }).click();
     await expect.poll(others).toBe(0);
     await new Promise((r) => setTimeout(r, 50));
     expect(others()).toBe(0);
   });
 
-  test('Sign out everywhere else ends every other session at once', async () => {
+  test('Sign out of all other sessions ends every other session at once', async () => {
     const onSignOutOthers = vi.fn();
     const screen = await render(<AccountSecurity onSignOutOthers={onSignOutOthers} />);
-    await screen.getByRole('button', { name: 'Sign out everywhere else' }).click();
+    await screen.getByRole('button', { name: 'Sign out of all other sessions' }).click();
     expect(onSignOutOthers).toHaveBeenCalledOnce();
-    expect(screen.getByRole('button', { name: /^Sign out of/ }).elements()).toHaveLength(0);
+    expect(screen.getByRole('button', { name: /^Sign out of (?!all)/ }).elements()).toHaveLength(0);
     await expect.poll(() => toasted('Signed out of 2 other devices')).toBe(true);
-    await expect.poll(() => latin(active().textContent)).toBe('Where you’re signed in');
+    await expect.poll(() => latin(active().textContent)).toBe('Active sessions');
   });
 
   test('deleting the account offers the data first, asks for the email, and a failure keeps the dialog open and says so', async () => {
@@ -163,7 +163,7 @@ describe('Patterns/Account security', () => {
     const screen = await render(<AccountSecurity email="ana@example.com" dataHref="#data" onDeleteAccount={onDeleteAccount} />);
     await expect.element(screen.getByRole('link', { name: 'Download your data' })).toHaveAttribute('href', '#data');
     await screen.getByRole('button', { name: 'Delete account' }).click();
-    const dialog = screen.getByRole('alertdialog', { name: 'Delete your account?' });
+    const dialog = screen.getByRole('alertdialog', { name: 'Delete account?' });
     await dialog.getByRole('textbox').fill('ana@example.co');
     await expect.element(dialog.getByRole('button', { name: 'Delete my account' })).toHaveAttribute('aria-disabled', 'true');
     await dialog.getByRole('textbox').fill('ana@example.com');
@@ -183,7 +183,7 @@ describe('Patterns/Account security', () => {
     expect(busy).not.toBeNull();
     await expect.element(screen.getByText('Loading where you’re signed in')).toBeInTheDocument();
     expect(screen.getByRole('button', { name: /^Sign out/ }).elements()).toHaveLength(0);
-    await expect.element(screen.getByRole('heading', { level: 2, name: 'Two-step verification' })).toBeVisible();
+    await expect.element(screen.getByRole('heading', { level: 2, name: 'Two-factor authentication' })).toBeVisible();
   });
 
   test('a failed load of the devices says so in their place, and Try again calls onRetry', async () => {
@@ -249,7 +249,7 @@ describe('Patterns/Account security', () => {
 
   test('counts follow the locale’s digits', async () => {
     const screen = await render(<SerupaProvider locale="ar-EG"><AccountSecurity /></SerupaProvider>);
-    await screen.getByRole('button', { name: 'Sign out everywhere else' }).click();
+    await screen.getByRole('button', { name: 'Sign out of all other sessions' }).click();
     await expect.poll(() => [...document.querySelectorAll('li')].some((e) => e.textContent?.includes('Signed out of ٢ other devices'))).toBe(true);
   });
 });
@@ -273,7 +273,7 @@ describe('AccountSecurity: Gemini, 25 December, AUD-001', () => {
   const start = async (onEnableTwoStep: ReturnType<typeof vi.fn<() => Promise<void>>>) => {
     const screen = await render(<SerupaProvider locale="en-US"><AccountSecurity onEnableTwoStep={onEnableTwoStep} /></SerupaProvider>);
     await screen.getByRole('button', { name: 'Turn on' }).click();
-    const dialog = screen.getByRole('dialog', { name: 'Turn on two-step verification' });
+    const dialog = screen.getByRole('dialog', { name: 'Turn on two-factor authentication' });
     await dialog.getByRole('textbox').first().click();
     await userEvent.keyboard('123456');
     await dialog.getByRole('button', { name: 'Turn on' }).click();
@@ -298,7 +298,7 @@ describe('AccountSecurity: Gemini, 25 December, AUD-001', () => {
     await new Promise((r) => setTimeout(r, 100));
     expect(document.querySelectorAll('dialog[open]').length).toBe(0);
     await screen.getByRole('button', { name: 'Turn on' }).click();
-    await expect.poll(() => document.body.textContent).toContain('Turn on two-step verification');
+    await expect.poll(() => document.body.textContent).toContain('Turn on two-factor authentication');
     expect(document.body.textContent).not.toContain('That code didn’t work');
   });
 
@@ -307,7 +307,7 @@ describe('AccountSecurity: Gemini, 25 December, AUD-001', () => {
     const onEnableTwoStep = vi.fn(() => new Promise<void>((r) => { first = r; }));
     const screen = await render(<SerupaProvider locale="en-US"><AccountSecurity onEnableTwoStep={onEnableTwoStep} /></SerupaProvider>);
     await screen.getByRole('button', { name: 'Turn on' }).click();
-    const dialog = screen.getByRole('dialog', { name: 'Turn on two-step verification' });
+    const dialog = screen.getByRole('dialog', { name: 'Turn on two-factor authentication' });
     await dialog.getByRole('textbox').first().click();
     await userEvent.keyboard('123456');
     await dialog.getByRole('button', { name: 'Turn on' }).click();
@@ -315,7 +315,7 @@ describe('AccountSecurity: Gemini, 25 December, AUD-001', () => {
     await userEvent.keyboard('{Escape}');
     await expect.poll(() => document.querySelectorAll('dialog[open]').length).toBe(0);
     await screen.getByRole('button', { name: 'Turn on' }).click();
-    const again = screen.getByRole('dialog', { name: 'Turn on two-step verification' });
+    const again = screen.getByRole('dialog', { name: 'Turn on two-factor authentication' });
     await expect.element(again.getByRole('button', { name: 'Turn on' })).not.toHaveAttribute('aria-busy', 'true');
     first();
   });
@@ -325,7 +325,7 @@ describe('AccountSecurity: Gemini, 25 December, AUD-001', () => {
     const onDeleteAccount = vi.fn(() => new Promise<void>((_, r) => { fail = r; }));
     const screen = await render(<SerupaProvider locale="en-US"><AccountSecurity email="ana@example.com" onDeleteAccount={onDeleteAccount} /></SerupaProvider>);
     await screen.getByRole('button', { name: 'Delete account' }).click();
-    const dialog = screen.getByRole('alertdialog', { name: 'Delete your account?' });
+    const dialog = screen.getByRole('alertdialog', { name: 'Delete account?' });
     await dialog.getByRole('textbox').fill('ana@example.com');
     await dialog.getByRole('button', { name: 'Delete my account' }).click();
     await expect.poll(() => onDeleteAccount.mock.calls.length).toBe(1);
@@ -334,10 +334,10 @@ describe('AccountSecurity: Gemini, 25 December, AUD-001', () => {
     fail(new Error('offline'));
     await new Promise((r) => setTimeout(r, 40));
     await screen.getByRole('button', { name: 'Delete account' }).click();
-    expect(screen.getByRole('alertdialog', { name: 'Delete your account?' }).element().textContent).not.toContain('Couldn’t delete your account');
+    expect(screen.getByRole('alertdialog', { name: 'Delete account?' }).element().textContent).not.toContain('Couldn’t delete your account');
   });
 
-  test('a second press of Turn off, Sign out or Sign out everywhere else before the page changes sends once', async () => {
+  test('a second press of Turn off, Sign out or Sign out of all other sessions before the page changes sends once', async () => {
     const onDisableTwoStep = vi.fn(), onSignOut = vi.fn(), onSignOutOthers = vi.fn();
     const screen = await render(<SerupaProvider locale="en-US"><AccountSecurity twoStep onDisableTwoStep={onDisableTwoStep} onSignOut={onSignOut} onSignOutOthers={onSignOutOthers} /></SerupaProvider>);
     await screen.getByRole('button', { name: 'Turn off' }).click();
@@ -345,7 +345,7 @@ describe('AccountSecurity: Gemini, 25 December, AUD-001', () => {
     off.click(); off.click();
     await expect.poll(() => screen.getByRole('button', { name: 'Turn on' }).elements().length).toBe(1);
     expect(onDisableTwoStep).toHaveBeenCalledTimes(1);
-    const all = screen.getByRole('button', { name: 'Sign out everywhere else' }).element() as HTMLElement;
+    const all = screen.getByRole('button', { name: 'Sign out of all other sessions' }).element() as HTMLElement;
     all.click(); all.click();
     await expect.poll(() => onSignOutOthers.mock.calls.length).toBe(1);
     const again = await render(<SerupaProvider locale="en-US"><AccountSecurity onSignOut={onSignOut} /></SerupaProvider>);

@@ -65,7 +65,7 @@ describe('Patterns/Profile', () => {
   test('editing shows the preview at once and offers Discard changes, which puts back what was saved', async () => {
     const screen = await render(<Profile profile={me} />);
     await screen.getByRole('textbox', { name: /^Bio/ }).fill('Maps and cats.');
-    const preview = screen.getByRole('region', { name: 'How others see it' });
+    const preview = screen.getByRole('region', { name: 'Preview' });
     await expect.poll(() => preview.element().textContent).toContain('Maps and cats.');
     await screen.getByRole('button', { name: 'Discard changes' }).click();
     expect((screen.getByRole('textbox', { name: /^Bio/ }).element() as HTMLTextAreaElement).value).toBe('Designer.');

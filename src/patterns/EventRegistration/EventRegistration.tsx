@@ -1,11 +1,12 @@
 'use client';
 import * as React from 'react';
+import { LocationOn } from '../../material/outlined';
 import { SkipLink } from '../../components/SkipLink/SkipLink';
 import { Button } from '../../components/Button/Button';
 import { Alert } from '../../components/Alert/Alert';
 import { Card } from '../../components/Card/Card';
-import { Meter } from '../../components/Meter/Meter';
-import { DescriptionList, DescriptionItem } from '../../components/DescriptionList/DescriptionList';
+import { Divider } from '../../components/Divider/Divider';
+import { Icon } from '../../components/Icon/Icon';
 import { Field } from '../../components/Field/Field';
 import { Input } from '../../components/Input/Input';
 import { NumberInput } from '../../components/NumberInput/NumberInput';
@@ -13,7 +14,7 @@ import { Textarea } from '../../components/Textarea/Textarea';
 import { RadioGroup, Radio } from '../../components/Radio/Radio';
 import { ErrorSummary, type ErrorSummaryItem } from '../../components/ErrorSummary/ErrorSummary';
 import { formatNumber } from '../../components/FormattedNumber/formatNumber';
-import { useLocale } from '../../internal/provider';
+import { SerupaProvider, useLocale } from '../../internal/provider';
 import { PageHeader } from '../../blocks/PageHeader/PageHeader';
 import { OfflineBanner } from '../../components/OfflineBanner/OfflineBanner';
 import { SiteHeader } from '../../blocks/SiteHeader/SiteHeader';
@@ -27,12 +28,13 @@ import { Stack } from '../../components/Stack/Stack';
 // The pages of this site. Yours go here.
 const LINKS = [{ label: 'All events', href: '#events' }, { label: 'Calendar', href: '#calendar' }, { label: 'Host one', href: '#host' }];
 
-/* Event registration: what, when and where an event is, how many places are left, and a short form to get tickets,
-   or to join the waiting list once it's full. For an app to copy. What it carries (WCAG 2.2):
-   - 1.3.1: when and where are named facts; the time says its time zone, so nobody turns up an hour out.
-   - 1.4.1, 1.3.1: places left are a meter with its number in words beside it, not a bar alone.
+/* Event registration: what, when and where an event is, who hosts it and who's going, the schedule, and a ticket card
+   with the spots left and a short form, or the waitlist once it's full. For an app to copy. What it carries (WCAG 2.2):
+   - 1.3.1: when and where are text beside their icons; the time says its time zone, so nobody turns up an hour out.
+     The schedule is an ordered list, each talk with its time.
+   - 1.4.1: spots left are said in words in the ticket card.
    - 3.3.2, 1.3.5: each ticket type says its price and who it's for; how many tickets says its limit, and the total
-     is worked out as you choose. Name and email say what they are for autofill. What would make it easier to come is
+     is worked out as you choose. The first ticket is chosen to start with. Name and email say what they are for autofill. What would make it easier to come is
      asked for, optional.
    - 3.3.1, 2.4.3: registering with problems shows a summary at the top that takes focus, each problem a link to its
      field.
@@ -53,6 +55,14 @@ export interface EventDetails {
   /** That time zone's name for people: "Jakarta time (UTC+7)". */
   zone: string;
   place: string;
+  /** What it is, in a paragraph or two. */
+  about?: readonly string[] | undefined;
+  /** Who runs it: a name, and a line on who they are. */
+  host?: { name: string; about?: string | undefined; photo?: string | undefined } | undefined;
+  /** What happens when: the time as an ISO date and time, what it is, and who gives it. */
+  schedule?: readonly { time: string; title: string; speaker?: { name: string; role: string; photo?: string | undefined } | undefined }[] | undefined;
+  /** How to get in for people who need a step-free way, or an interpreter. */
+  access?: string | undefined;
   /** A picture across the top, and some of the people going: a name and a photo each. */
   cover?: string | undefined;
   going?: readonly { name: string; photo?: string | undefined }[] | undefined;
@@ -88,10 +98,23 @@ export interface EventRegistrationProps {
 const demo: EventDetails = {
   title: 'Design systems meetup', start: '2026-03-12T18:30:00+07:00', end: '2026-03-12T21:00:00+07:00', timeZone: 'Asia/Jakarta', zone: 'Jakarta time (UTC+7)',
   place: 'Acme office, 5th floor, Jl. Sudirman 21, Jakarta', capacity: 60, taken: 47, cover: COVER,
+  about: [
+    'An evening of short talks on how design systems are built and kept useful: what to put in one, how to roll out a change, and how to know it’s working.',
+    'Talks are in English with live captions. Dinner is served afterwards, with vegetarian and halal options.',
+  ],
+  host: { name: 'Jakarta Design Systems', about: 'A community of 1,200 designers and engineers', photo: undefined },
+  schedule: [
+    { time: '2026-03-12T18:30:00+07:00', title: 'Doors open' },
+    { time: '2026-03-12T19:00:00+07:00', title: 'Naming tokens that last', speaker: { name: 'Dewi Lestari', role: 'Design systems lead, Acme', photo: DEWI } },
+    { time: '2026-03-12T19:25:00+07:00', title: 'Shipping a breaking change to 40 teams', speaker: { name: 'Kofi Mensah', role: 'Staff engineer, Northwind', photo: KOFI } },
+    { time: '2026-03-12T19:50:00+07:00', title: 'Measuring adoption', speaker: { name: 'Ana Lima', role: 'Product designer, Contoso', photo: ANA } },
+    { time: '2026-03-12T20:15:00+07:00', title: 'Dinner and networking' },
+  ],
+  access: 'Step-free entrance, with a lift to the 5th floor',
   going: [{ name: 'Ana Lima', photo: ANA }, { name: 'Chen Wei', photo: CHEN }, { name: 'Dewi Lestari', photo: DEWI }, { name: 'Kofi Mensah', photo: KOFI }],
   tickets: [
-    { value: 'general', label: 'General', price: 12, who: 'Talks, dinner and drinks' },
-    { value: 'student', label: 'Student', price: 5, who: 'The same, with a student card at the door' },
+    { value: 'general', label: 'General', price: 12, who: 'Includes dinner and drinks' },
+    { value: 'student', label: 'Student', price: 5, who: 'Bring your student ID' },
   ],
 };
 const MOST = 4;
@@ -107,10 +130,10 @@ const dateFormat = (locale: string | undefined, opts: Intl.DateTimeFormatOptions
 };
 type Problems = Partial<Record<'ticket' | 'count' | 'name' | 'email', string>>;
 
-/** Places left, in words: "13 places left", "1 place left", "Full". */
+/** Places left, in words: "13 spots left", "1 spot left", "Full". */
 export function placesWords(left: number, locale?: string): string {
   if (left <= 0) return 'Full';
-  return `${formatNumber(left, locale)} ${left === 1 ? 'place' : 'places'} left`;
+  return `${formatNumber(left, locale)} ${left === 1 ? 'spot' : 'spots'} left`;
 }
 
 /** What's wrong with the registration, by field, in the order of the form, or {} when it can be sent. */
@@ -136,12 +159,12 @@ export function icsFor(e: EventDetails): string {
     'END:VEVENT', 'END:VCALENDAR'].join('\r\n');
 }
 
-/** The event's page: a skip link, a header, then main with the h1, when and where, places left, and the form, or the answer. */
+/** The event's page: a skip link, a header, then main with the h1, when and where, spots left, and the form, or the answer. */
 export function EventRegistration({ event = demo, currency = 'USD', onRegister, online }: EventRegistrationProps) {
   const locale = useLocale();
   const left = Math.max(0, event.capacity - event.taken);
   const full = left === 0;
-  const [r, setR] = React.useState<Registration>({ ticket: '', count: 1, name: '', email: '', needs: '', waitlist: full });
+  const [r, setR] = React.useState<Registration>({ ticket: event.tickets[0]?.value ?? '', count: 1, name: '', email: '', needs: '', waitlist: full });
   const [problems, setProblems] = React.useState<Problems>({});
   const [tries, setTries] = React.useState(0);
   const [busy, setBusy] = React.useState(false);
@@ -154,7 +177,7 @@ export function EventRegistration({ event = demo, currency = 'USD', onRegister, 
   const ticket = event.tickets.find((t) => t.value === r.ticket);
   // The Gregorian day in Latin digits in every locale, as the calendar file and the rest of the page give it.
   const time = (iso: string, opts: Intl.DateTimeFormatOptions) => dateFormat(locale, { ...opts, timeZone: event.timeZone, calendar: 'gregory', numberingSystem: 'latn' }).format(new Date(iso));
-  const when = `${time(event.start, { dateStyle: 'full' })}, ${time(event.start, { timeStyle: 'short' })} to ${time(event.end, { timeStyle: 'short' })}`;
+  const clock = (iso: string) => time(iso, { timeStyle: 'short' });
   const errors: ErrorSummaryItem[] = (['ticket', 'count', 'name', 'email'] as const).filter((f) => problems[f]).map((f) => ({ field: `event-${f}`, message: problems[f] }));
 
   const register = (e: React.FormEvent) => {
@@ -181,49 +204,46 @@ export function EventRegistration({ event = demo, currency = 'USD', onRegister, 
       <SiteHeader product="Acme events" links={LINKS} current="All events" />
       <Container as="main" size="lg" className="py-8 outline-none" id="main">
         <Stack gap={0}>
-          <OfflineBanner online={online} placement="inline" className="mb-6">Your details stay here. Registering needs a connection, and the places left may have changed.</OfflineBanner>
-          <PageHeader breadcrumb={[{ label: 'Events', href: '#events' }, { label: event.title }]} title={event.title}
-            description="An evening of short talks on design systems, then dinner. Talks are in English, with live captions on the screen." />
-          {event.cover ? <img src={event.cover} alt="" className="mt-6 block h-64 w-full rounded-xl object-cover" /> : null}
-          <div className="grid items-start gap-x-16 gap-y-8 pt-8 lg:grid-cols-5">
-            <Card className="top-6 lg:sticky lg:order-2 lg:col-span-2">
-              <section aria-labelledby="event-facts" className="flex flex-col gap-4">
-                <h2 id="event-facts" className="m-0 text-lg font-semibold">When and where</h2>
+          <OfflineBanner online={online} placement="inline" className="mb-6">Your details stay here. Registering needs a connection, and the spots left may have changed.</OfflineBanner>
+          <div className="grid items-start gap-x-16 gap-y-8 lg:grid-cols-5">
+            <div className="flex min-w-0 flex-col gap-8 lg:col-span-3">
+              {event.cover ? <img src={event.cover} alt="" className="block h-64 w-full rounded-xl object-cover" /> : null}
+              <PageHeader title={event.title} />
+              <div className="flex flex-col gap-4">
                 <div className="flex items-center gap-4">
-                  <div aria-hidden="true" className="flex w-16 shrink-0 flex-col overflow-hidden rounded-lg border border-separator text-center">
-                    <span className="bg-accent py-1 text-xs font-semibold text-fg-on-accent">{time(event.start, { month: 'short' })}</span>
-                    <span className="py-1 text-2xl font-semibold tabular-nums">{time(event.start, { day: 'numeric' })}</span>
+                  <div aria-hidden="true" className="flex w-12 shrink-0 flex-col overflow-hidden rounded-lg border border-separator text-center">
+                    <span className="bg-fill-tertiary text-xs font-medium text-fg-secondary">{time(event.start, { month: 'short' })}</span>
+                    <span className="text-lg font-semibold tabular-nums">{time(event.start, { day: 'numeric' })}</span>
                   </div>
-                  <p className="m-0 font-medium"><time dateTime={event.start}>{when}</time>, {event.zone}</p>
+                  <p className="m-0"><time dateTime={event.start} className="block font-semibold">{time(event.start, { dateStyle: 'full' })}</time>
+                    <span className="block text-sm text-fg-secondary">{clock(event.start)} to {clock(event.end)}, {event.zone}</span></p>
                 </div>
-                <DescriptionList>
-                  <DescriptionItem term="Where">{event.place}</DescriptionItem>
-                  <DescriptionItem term="Getting in">Step-free, with a lift to the 5th floor</DescriptionItem>
-                </DescriptionList>
-                <Meter label="Places" value={event.taken} max={event.capacity} high={event.capacity * 0.8} optimum={0}
-                  formatValue={() => placesWords(left, locale)} showValue />
-                {event.going?.length ? (
-                  <div className="flex flex-wrap items-center gap-3">
-                    <AvatarGroup size="sm" max={4} total={event.taken} aria-label="Some of the people going">{event.going.map((g) => <Avatar key={g.name} name={g.name} src={g.photo} />)}</AvatarGroup>
-                    <span className="text-sm text-fg-secondary">{formatNumber(event.taken, locale)} {event.taken === 1 ? 'person is going' : 'people are going'}</span>
-                  </div>
-                ) : null}
-              </section>
-            </Card>
-            <div className="flex min-w-0 flex-col gap-8 lg:order-1 lg:col-span-3">
+                <div className="flex items-center gap-4">
+                  <span aria-hidden="true" className="flex h-12 w-12 shrink-0 items-center justify-center rounded-lg border border-separator text-fg-secondary"><Icon icon={LocationOn} size="md" /></span>
+                  <p className="m-0"><span className="block font-semibold">{event.place.split(',')[0]}</span>
+                    <span className="block text-sm text-fg-secondary">{event.place.split(',').slice(1).join(',').trim()}</span>
+                    {event.access ? <span className="block text-sm text-fg-secondary">{event.access}</span> : null}</p>
+                </div>
+              </div>
+            </div>
+            <Card className="top-6 row-span-2 lg:sticky lg:col-span-2">
             {done ? (
               <section aria-labelledby="registered" className="flex flex-col items-start gap-3">
                 <IconTile icon="check_circle" tone="success" size="lg" />
-                <h2 id="registered" ref={answer} tabIndex={-1} className="m-0 text-2xl font-semibold outline-none">{done.waitlist ? 'You’re on the waiting list' : 'You’re going'}</h2>
+                <h2 id="registered" ref={answer} tabIndex={-1} className="m-0 text-2xl font-semibold outline-none">{done.waitlist ? 'You’re on the waitlist' : 'You’re registered'}</h2>
                 {done.waitlist
-                  ? <p className="m-0">We’ll email {done.email} as soon as a place comes free, and hold it for you for 24 hours.</p>
-                  : <p className="m-0">{`${formatNumber(done.count, locale)} ${ticket!.label} ${done.count === 1 ? 'ticket' : 'tickets'}`}, {money(ticket!.price * done.count)} in all. The tickets are on their way to {done.email}; show them on your phone at the door.</p>}
+                  ? <p className="m-0">We’ll email {done.email} if a spot opens up, and hold it for 24 hours.</p>
+                  : <p className="m-0">{`${formatNumber(done.count, locale)} ${ticket!.label} ${done.count === 1 ? 'ticket' : 'tickets'}`}, {money(ticket!.price * done.count)}. We sent your tickets to {done.email}.</p>}
                 {done.waitlist ? null : <Button variant="secondary" href={`data:text/calendar;charset=utf-8,${encodeURIComponent(icsFor(event))}`} download="event.ics">Add to your calendar</Button>}
               </section>
             ) : (
-              <form onSubmit={register} noValidate aria-labelledby="register" className="flex flex-col gap-6">
-                <h2 id="register" className="m-0 text-lg font-semibold">{full ? 'Join the waiting list' : 'Get tickets'}</h2>
-                {full ? <p className="m-0">It’s full. Leave your name, and we’ll email you if a place comes free.</p> : null}
+              <SerupaProvider size="lg">
+<form onSubmit={register} noValidate aria-labelledby="register" className="flex flex-col gap-6">
+                <div className="flex flex-wrap items-baseline justify-between gap-x-4 gap-y-1">
+                  <h2 id="register" className="m-0 text-lg font-semibold">{full ? 'Join the waitlist' : 'Get tickets'}</h2>
+                  <p id="event-left" className="m-0 text-sm text-fg-secondary">{placesWords(left, locale)}</p>
+                </div>
+                {full ? <p className="m-0">This event is full. We’ll email you if a spot opens up.</p> : null}
                 <ErrorSummary key={tries} errors={errors} />
                 <p className="m-0 text-sm text-fg-secondary">Fields marked * are required.</p>
                 {full ? null : (
@@ -233,10 +253,10 @@ export function EventRegistration({ event = demo, currency = 'USD', onRegister, 
                         {event.tickets.map((t) => <Radio key={t.value} value={t.value} description={t.who}>{t.label}: {money(t.price)}</Radio>)}
                       </RadioGroup>
                     </Field>
-                    <Field label="How many tickets?" id="event-count" hint={`Up to ${formatNumber(Math.min(MOST, left), locale)}.`} error={problems.count} required>
+                    <Field label="Quantity" id="event-count" hint={`Up to ${formatNumber(Math.min(MOST, left), locale)}.`} error={problems.count} required>
                       <NumberInput min={1} max={Math.min(MOST, left)} value={r.count} onValueChange={(n) => edit({ count: n ?? 0 })} className="max-w-36" />
                     </Field>
-                    <p id="event-total" className="m-0" aria-live="polite">{ticket && r.count > 0 ? <>Total: <strong>{money(ticket.price * r.count)}</strong></> : 'Choose a ticket to see your total.'}</p>
+                    
                   </>
                 )}
                 <Field label="Your name" id="event-name" error={problems.name} required>
@@ -245,15 +265,64 @@ export function EventRegistration({ event = demo, currency = 'USD', onRegister, 
                 <Field label="Email" id="event-email" error={problems.email} required>
                   <Input type="email" autoComplete="email" spellCheck={false} value={r.email} onChange={(e) => edit({ email: e.target.value })} />
                 </Field>
-                <Field label="Anything that would make it easier to come?" id="event-needs" hint="Seating, food, a quiet room, a sign language interpreter. We’ll be in touch." optional>
+                <Field label="Accessibility or dietary needs" id="event-needs" hint="For example, step-free seating, a sign language interpreter or a vegan meal." optional>
                   <Textarea rows={3} maxLength={500} value={r.needs} onChange={(e) => edit({ needs: e.target.value })} />
                 </Field>
-                <div className="flex flex-col items-start gap-3">
-                  {failed ? <Alert tone="danger">Couldn’t register you. Try again; everything you entered is still here.</Alert> : null}
-                  <Button type="submit" size="lg" loading={busy}>{full ? 'Join the waiting list' : 'Register'}</Button>
+                {full ? null : (
+                  <>
+                    <Divider />
+                    <p id="event-total" className="m-0 flex justify-between gap-4 font-semibold" aria-live="polite">{ticket && r.count > 0 ? <><span>Total</span> <span className="tabular-nums">{money(ticket.price * r.count)}</span></> : 'Choose a ticket to see your total.'}</p>
+                  </>
+                )}
+                <div className="flex flex-col gap-3">
+                  {failed ? <Alert tone="danger">We couldn’t complete your registration. Try again.</Alert> : null}
+                  <Button type="submit" size="lg" className="w-full" loading={busy}>{full ? 'Join waitlist' : 'Register'}</Button>
                 </div>
               </form>
+</SerupaProvider>
             )}
+            </Card>
+            <div className="flex min-w-0 flex-col gap-8 lg:col-span-3">
+              {event.about?.length ? (
+                <section aria-labelledby="event-about" className="flex flex-col gap-3">
+                  <h2 id="event-about" className="m-0 text-lg font-semibold">About this event</h2>
+                  {event.about.map((t) => <p key={t} className="m-0">{t}</p>)}
+                </section>
+              ) : null}
+              {event.schedule?.length ? (
+                <section aria-labelledby="event-schedule" className="flex flex-col gap-4">
+                  <h2 id="event-schedule" className="m-0 text-lg font-semibold">Schedule</h2>
+                  <ol className="m-0 flex list-none flex-col gap-5 p-0">
+                    {event.schedule.map((x) => (
+                      <li key={x.time} className="flex gap-4">
+                        <time dateTime={x.time} className="w-20 shrink-0 text-fg-secondary tabular-nums">{clock(x.time)}</time>
+                        <div className="flex min-w-0 flex-col gap-2">
+                          <span className="font-medium">{x.title}</span>
+                          {x.speaker ? (
+                            <span className="flex items-center gap-2 text-sm text-fg-secondary"><Avatar name={x.speaker.name} src={x.speaker.photo} size="sm" alt="" /><span>{x.speaker.name}, {x.speaker.role}</span></span>
+                          ) : null}
+                        </div>
+                      </li>
+                    ))}
+                  </ol>
+                </section>
+              ) : null}
+              {event.host ? (
+                <section aria-labelledby="event-host" className="flex flex-col gap-3">
+                  <h2 id="event-host" className="m-0 text-lg font-semibold">Hosted by</h2>
+                  <div className="flex items-center gap-3">
+                    <Avatar name={event.host.name} src={event.host.photo} alt="" />
+                    <p className="m-0"><span className="block font-medium">{event.host.name}</span>
+                      {event.host.about ? <span className="block text-sm text-fg-secondary">{event.host.about}</span> : null}</p>
+                  </div>
+                </section>
+              ) : null}
+              {event.going?.length ? (
+                <section aria-labelledby="event-going" className="flex flex-col gap-3">
+                  <h2 id="event-going" className="m-0 text-lg font-semibold">{formatNumber(event.taken, locale)} going</h2>
+                  <AvatarGroup max={4} total={event.taken} aria-label="Some of the people going">{event.going.map((g) => <Avatar key={g.name} name={g.name} src={g.photo} />)}</AvatarGroup>
+                </section>
+              ) : null}
             </div>
           </div>
         </Stack>

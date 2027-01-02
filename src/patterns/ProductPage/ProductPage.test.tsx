@@ -35,7 +35,7 @@ describe('Patterns/Product page', () => {
   test('one main and h1 named by the product, the skip link first, every picture with its own alt, and the sale in words', async () => {
     const screen = await render(<ProductPage product={mug} />);
     expect([document.querySelectorAll('main').length, document.querySelector('h1')?.textContent]).toEqual([1, 'Mug']);
-    expect(screen.getByRole('heading', { level: 2 }).elements().map((h) => h.textContent)).toEqual(['About this product', 'Reviews']);
+    expect(screen.getByRole('heading', { level: 2 }).elements().map((h) => h.textContent)).toEqual(['Product details', 'Reviews']);
     expect([...document.querySelectorAll('main img')].filter((i) => !i.closest('dialog, button')).map((i) => i.getAttribute('alt'))).toEqual(['The mug from the side', 'The mug from above']);
     await expect.element(screen.getByRole('region', { name: 'Pictures of Mug' })).toBeVisible();
     expect(document.body.textContent).toContain('Was ');
@@ -140,6 +140,14 @@ describe('Patterns/Product page', () => {
     expect((screen.getByRole('radio', { name: 'Red' }).element() as HTMLInputElement).checked).toBe(true);
     expect((screen.getByRole('radio', { name: 'Small' }).element() as HTMLInputElement).checked).toBe(true);
     await expect.element(screen.getByRole('link', { name: 'Bag, empty' })).toBeVisible();
+  });
+
+  test('the color in the first picture is picked to start with, and picking another shows its picture; the size guide is a link', async () => {
+    const screen = await render(<ProductPage />);
+    expect((screen.getByRole('radio', { name: 'Sand' }).element() as HTMLInputElement).checked).toBe(true);
+    await screen.getByRole('radio', { name: 'Navy' }).click();
+    await expect.poll(() => document.querySelector('li button[aria-current]')?.getAttribute('aria-label')).toBe('The front of the shirt in Navy');
+    expect(screen.getByRole('link', { name: 'Size guide' }).element().getAttribute('href')).toBe('#size-guide');
   });
 
   test('a group with one choice in stock is already made', async () => {

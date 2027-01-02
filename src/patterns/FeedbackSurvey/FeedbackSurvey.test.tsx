@@ -15,7 +15,7 @@ describe('Patterns/Feedback survey', () => {
   test('what\'s missing from the answers', () => {
     expect(surveyProblems(none)).toEqual({ rating: 'Choose how it was.' });
     expect(surveyProblems({ ...none, rating: 4 })).toEqual({});
-    expect(surveyProblems({ ...none, rating: 4, contact: true })).toEqual({ email: 'Enter your email address, or untick “You may write back to me”.' });
+    expect(surveyProblems({ ...none, rating: 4, contact: true })).toEqual({ email: 'Enter your email address, or untick “You can contact me about my feedback”.' });
     expect(surveyProblems({ ...none, rating: 4, contact: true, email: 'ana' })).toEqual({ email: 'Enter an email address like name@example.com.' });
     expect(surveyProblems({ ...none, rating: 4, contact: true, email: 'ana@example.com' })).toEqual({});
   });
@@ -25,10 +25,10 @@ describe('Patterns/Feedback survey', () => {
     await userEvent.tab();
     expect(active().getAttribute('href')).toBe('#main');
     expect([document.querySelectorAll('main').length, document.querySelector('h1')?.textContent]).toEqual([1, 'How was your order?']);
-    await expect.element(screen.getByRole('group', { name: /How would you rate it/ })).toBeVisible();
+    await expect.element(screen.getByRole('group', { name: /How was your experience/ })).toBeVisible();
     expect(screen.getByRole('radio', { name: 'Great' }).elements()).toHaveLength(1);
-    expect(screen.getByRole('group', { name: /What did you come to do/ }).elements()).toHaveLength(1);
-    expect(screen.getByRole('group', { name: /What could be better/ }).elements()).toHaveLength(1);
+    expect(screen.getByRole('group', { name: /What brought you in today/ }).elements()).toHaveLength(1);
+    expect(screen.getByRole('group', { name: /What could we improve/ }).elements()).toHaveLength(1);
     expect(screen.getByRole('textbox', { name: /^Email/ }).elements()).toHaveLength(0);
   });
 
@@ -40,7 +40,7 @@ describe('Patterns/Feedback survey', () => {
     expect(active()).toBe(face(1));
     expect(onSend).not.toHaveBeenCalled();
     // Read from the group's own description: the live region may still be saying it.
-    const described = () => (screen.getByRole('group', { name: /How would you rate it/ }).element().getAttribute('aria-describedby') ?? '').split(' ').map((id) => document.getElementById(id)?.textContent ?? '').join(' ');
+    const described = () => (screen.getByRole('group', { name: /How was your experience/ }).element().getAttribute('aria-describedby') ?? '').split(' ').map((id) => document.getElementById(id)?.textContent ?? '').join(' ');
     expect(described()).toContain('Choose how it was.');
     await userEvent.click(face(4));
     await expect.poll(described).not.toContain('Choose a rating');
@@ -50,13 +50,13 @@ describe('Patterns/Feedback survey', () => {
     const onSend = vi.fn();
     const screen = await render(<FeedbackSurvey onSend={onSend} />);
     await userEvent.click(face(3));
-    await screen.getByRole('checkbox', { name: /You may write back to me/ }).click();
+    await screen.getByRole('checkbox', { name: /You can contact me about my feedback/ }).click();
     const email = screen.getByRole('textbox', { name: /^Email/ });
     expect(email.element().getAttribute('autocomplete')).toBe('email');
     await screen.getByRole('button', { name: 'Send' }).click();
     await expect.poll(() => active().id).toBe('survey-email');
     expect(active().getAttribute('aria-invalid')).toBe('true');
-    await screen.getByRole('checkbox', { name: /You may write back to me/ }).click();
+    await screen.getByRole('checkbox', { name: /You can contact me about my feedback/ }).click();
     expect(screen.getByRole('textbox', { name: /^Email/ }).elements()).toHaveLength(0);
     expect(onSend).not.toHaveBeenCalled();
   });
@@ -65,11 +65,11 @@ describe('Patterns/Feedback survey', () => {
     const onSend = vi.fn(() => Promise.resolve());
     const screen = await render(<FeedbackSurvey onSend={onSend} />);
     await userEvent.click(face(5));
-    await screen.getByRole('radio', { name: 'To ask a question' }).click();
+    await screen.getByRole('radio', { name: 'Help or advice' }).click();
     await screen.getByRole('checkbox', { name: 'Prices' }).click();
-    await screen.getByRole('checkbox', { name: 'Waiting time' }).click();
+    await screen.getByRole('checkbox', { name: 'Wait time' }).click();
     await screen.getByRole('textbox', { name: /^Anything else/ }).fill(' Friendly staff. ');
-    await screen.getByRole('checkbox', { name: /You may write back to me/ }).click();
+    await screen.getByRole('checkbox', { name: /You can contact me about my feedback/ }).click();
     await screen.getByRole('textbox', { name: /^Email/ }).fill(' ana@example.com ');
     await screen.getByRole('button', { name: 'Send' }).click();
     await expect.poll(() => active().textContent).toBe('Thank you');
@@ -101,7 +101,7 @@ describe('FeedbackSurvey: a second press before the first send settles sends not
     const onSend = vi.fn((..._a: unknown[]) => new Promise<never>(() => {}));
     const screen = await render(<FeedbackSurvey onSend={onSend} />);
     await userEvent.click(face(5));
-    await screen.getByRole('radio', { name: 'To ask a question' }).click();
+    await screen.getByRole('radio', { name: 'Help or advice' }).click();
     twice(screen.getByRole('button', { name: 'Send' }));
     await expect.poll(() => onSend.mock.calls.length).toBe(1);
     await new Promise((r) => setTimeout(r, 50));
@@ -116,7 +116,7 @@ test('a reply ticked while the answers are being sent: the thanks say what was s
   await userEvent.click(face(4));
   await screen.getByRole('button', { name: 'Send' }).click();
   await expect.poll(() => onSend.mock.calls.length).toBe(1);
-  await screen.getByRole('checkbox', { name: /You may write back to me/ }).click();
+  await screen.getByRole('checkbox', { name: /You can contact me about my feedback/ }).click();
   done();
   await expect.poll(() => active().textContent).toBe('Thank you');
   expect([onSend.mock.calls[0]![0].contact, document.body.textContent?.includes('You won’t hear from us about this.')]).toEqual([false, true]);

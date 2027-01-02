@@ -1,5 +1,6 @@
 'use client';
 import * as React from 'react';
+import { GridView } from '../../material/outlined';
 import { Button } from '../../components/Button/Button';
 import { Lightbox } from '../../components/Lightbox/Lightbox';
 import type { StayPhoto } from './stayRates';
@@ -36,7 +37,7 @@ export function StayGallery({ photos }: { photos: readonly StayPhoto[] }) {
           {rest.slice(0, 4).map((p, i) => <PhotoButton key={p.src} photo={p} shape="4 / 3" className="rounded-xl" onOpen={() => setOpen(i + 1)} />)}
         </div>
       </div>
-      <div className="absolute bottom-4 right-4 rounded-md bg-bg shadow-md"><Button variant="secondary" size="sm" startIcon="grid_view" aria-haspopup="dialog" onClick={() => setOpen(0)}>{`All ${photos.length} photos`}</Button></div>
+      <div className="absolute bottom-4 right-4 rounded-md bg-bg shadow-md"><Button variant="secondary" size="sm" startIcon={GridView} aria-haspopup="dialog" onClick={() => setOpen(0)}>{`All ${photos.length} photos`}</Button></div>
       <PhotoViewer photos={photos} index={open} onIndex={setOpen} />
     </div>
   );

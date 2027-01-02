@@ -48,9 +48,9 @@ describe('Patterns/Checkout', () => {
     }
   });
 
-  test('"Review your order" lists every problem at once, in an error summary that takes focus and links to each field', async () => {
+  test('"Review order" lists every problem at once, in an error summary that takes focus and links to each field', async () => {
     const screen = await render(<Checkout initial={{ email: 'ada', cardExpiry: '13/27' }} />);
-    await screen.getByRole('button', { name: 'Review your order' }).click();
+    await screen.getByRole('button', { name: 'Review order' }).click();
     await vi.waitFor(() => expect(active().textContent).toContain('There'));
     const summary = active();
     const links = [...summary.querySelectorAll('a')].map((a) => [a.textContent, a.getAttribute('href')]);
@@ -60,7 +60,7 @@ describe('Patterns/Checkout', () => {
     await expect.element(screen.getByLabelText('Full name', { exact: false })).toHaveAttribute('aria-invalid', 'true');
     // A second try with the same problems refocuses the summary.
     (screen.getByLabelText('Full name', { exact: false }).element() as HTMLElement).focus();
-    await screen.getByRole('button', { name: 'Review your order' }).click();
+    await screen.getByRole('button', { name: 'Review order' }).click();
     await vi.waitFor(() => expect(active().textContent).toContain('There'));
   });
 
@@ -69,15 +69,15 @@ describe('Patterns/Checkout', () => {
     await userEvent.fill(screen.getByLabelText('Address line 2', { exact: false }), 'Flat 3');
     await userEvent.selectOptions(screen.getByLabelText('Country', { exact: false }), 'Canada');
     await screen.getByRole('radio', { name: /Express/ }).click();
-    await userEvent.fill(screen.getByLabelText('Tip for the courier', { exact: false }), '2.50');
+    await userEvent.fill(screen.getByLabelText('Courier tip', { exact: false }), '2.50');
     await userEvent.tab();
     // The <data value> holds the amount in major units, whatever the locale writes.
     const total = () => [...document.querySelectorAll('aside dd data')].map((e) => e.getAttribute('value'));
     await vi.waitFor(() => expect(total()).toEqual(['20', '9', '2.5', '31.5']));
-    await screen.getByRole('button', { name: 'Review your order' }).click();
-    await vi.waitFor(() => expect(active().textContent).toBe('Check your order'));
+    await screen.getByRole('button', { name: 'Review order' }).click();
+    await vi.waitFor(() => expect(active().textContent).toBe('Review your order'));
     const main = document.querySelector('main')!.textContent;
-    for (const text of ['Flat 3', 'Canada', 'Express, next working day', 'Tip for the courier: ', 'Card ending in 4242']) expect(main).toContain(text);
+    for (const text of ['Flat 3', 'Canada', 'Express, next working day', 'Courier tip: ', 'Card ending in 4242']) expect(main).toContain(text);
   });
 
   test('"Change" goes back with every answer kept and focus on that part', async () => {
@@ -85,13 +85,13 @@ describe('Patterns/Checkout', () => {
     await screen.getByRole('button', { name: 'Change how you pay' }).click();
     await vi.waitFor(() => expect([active().getAttribute('name'), (active() as HTMLInputElement).value]).toEqual(['method', 'card']));
     await expect.element(screen.getByLabelText('Card number', { exact: false })).toHaveValue('4242 4242 4242 4242');
-    await screen.getByRole('button', { name: 'Review your order' }).click();
+    await screen.getByRole('button', { name: 'Review order' }).click();
     await screen.getByRole('button', { name: 'Change the delivery' }).click();
     await vi.waitFor(() => expect((active() as HTMLInputElement).value).toBe('standard'));
-    await screen.getByRole('button', { name: 'Review your order' }).click();
+    await screen.getByRole('button', { name: 'Review order' }).click();
     await screen.getByRole('button', { name: 'Change the delivery address' }).click();
     await vi.waitFor(() => expect(active().id).toBe('checkout-name'));
-    await screen.getByRole('button', { name: 'Review your order' }).click();
+    await screen.getByRole('button', { name: 'Review order' }).click();
     await screen.getByRole('button', { name: 'Back' }).click();
     await vi.waitFor(() => expect(active().textContent).toBe('Delivery and payment'));
     await expect.element(screen.getByLabelText('Full name', { exact: false })).toHaveValue('Ada Lovelace');
@@ -103,11 +103,11 @@ describe('Patterns/Checkout', () => {
     const screen = await render(<Checkout initial={filled} startAtReview onPlaceOrder={onPlaceOrder} />);
     await screen.getByRole('button', { name: /Place order/ }).click();
     await vi.waitFor(() => expect(said()).toContain('Your order wasn’t placed. Nothing was charged.'));
-    expect(document.querySelector('main')!.textContent).toContain('Check your order');
+    expect(document.querySelector('main')!.textContent).toContain('Review your order');
     expect(onPlaceOrder).toHaveBeenCalledWith(expect.objectContaining({ total: 2450 + 1800 * 2 }));
     fail = false;
     await screen.getByRole('button', { name: /Place order/ }).click();
-    await vi.waitFor(() => expect(active().textContent).toBe('Thank you, your order is placed'));
+    await vi.waitFor(() => expect(active().textContent).toBe('Order confirmed'));
     await vi.waitFor(() => expect(said()).toContain('Order placed'));
     expect(document.querySelector('main')!.textContent).toContain('We’ve sent the receipt to ada@example.com');
   });
@@ -121,9 +121,9 @@ describe('Patterns/Checkout', () => {
     const changes = [...document.querySelectorAll<HTMLButtonElement>('button[aria-label^="Change "]')];
     expect([back.getAttribute('aria-disabled'), changes.length > 0, changes.every((b) => b.getAttribute('aria-disabled') === 'true')]).toEqual(['true', true, true]);
     back.click(); changes[0]!.click();
-    expect(document.querySelector('main')!.textContent).toContain('Check your order');
+    expect(document.querySelector('main')!.textContent).toContain('Review your order');
     finish();
-    await vi.waitFor(() => expect(active().textContent).toBe('Thank you, your order is placed'));
+    await vi.waitFor(() => expect(active().textContent).toBe('Order confirmed'));
   });
 
   test('startAtReview with answers missing starts on the details', async () => {
@@ -133,13 +133,13 @@ describe('Patterns/Checkout', () => {
 
   test('failed starts on the review as after a failed try, and trying again places the order; placed starts on the confirmation', async () => {
     const screen = await render(<Checkout initial={filled} failed />);
-    await expect.element(screen.getByRole('heading', { name: 'Check your order' })).toBeVisible();
+    await expect.element(screen.getByRole('heading', { name: 'Review your order' })).toBeVisible();
     expect(document.querySelector('main')!.textContent).toContain('Your order wasn’t placed. Nothing was charged. Try again, or use another card.');
     await screen.getByRole('button', { name: /Place order/ }).click();
-    await vi.waitFor(() => expect(active().textContent).toBe('Thank you, your order is placed'));
+    await vi.waitFor(() => expect(active().textContent).toBe('Order confirmed'));
     await screen.unmount();
     const done = await render(<Checkout initial={filled} placed />);
-    await expect.element(done.getByRole('heading', { name: 'Thank you, your order is placed' })).toBeVisible();
+    await expect.element(done.getByRole('heading', { name: 'Order confirmed' })).toBeVisible();
     expect(document.querySelector('main')!.textContent).toContain('We’ve sent the receipt to ada@example.com');
   });
 
@@ -218,7 +218,7 @@ describe('Patterns/Checkout', () => {
     const email = 'muhammad.bin.abdullah.al-rashidi.kundendienst@beispielunternehmen-international.de';
     const screen = await render(<div style={{ width: 320 }}><Checkout initial={{ ...filled, email }} startAtReview /></div>);
     await screen.getByRole('button', { name: /Place order/ }).click();
-    await vi.waitFor(() => expect(active().textContent).toBe('Thank you, your order is placed'));
+    await vi.waitFor(() => expect(active().textContent).toBe('Order confirmed'));
     const main = document.querySelector('main') as HTMLElement;
     expect(main.scrollWidth).toBeLessThanOrEqual(main.clientWidth);
   });
@@ -227,17 +227,17 @@ describe('Patterns/Checkout', () => {
 describe('Patterns/Checkout: ways to pay', () => {
   const base: Partial<CheckoutDetails> = { ...filled, cardNumber: '', cardName: '', cardExpiry: '', cardCode: '' };
   const toReview = async (screen: Awaited<ReturnType<typeof render>>) => {
-    await screen.getByRole('button', { name: 'Review your order' }).click();
-    await vi.waitFor(() => expect(active().textContent).toBe('Check your order'));
+    await screen.getByRole('button', { name: 'Review order' }).click();
+    await vi.waitFor(() => expect(active().textContent).toBe('Review your order'));
   };
   const place = async (screen: Awaited<ReturnType<typeof render>>, name: RegExp = /^Place order/) => {
     await screen.getByRole('button', { name }).click();
-    await vi.waitFor(() => expect(document.querySelector('#checkout-step')?.textContent).toMatch(/order is placed/));
+    await vi.waitFor(() => expect(document.querySelector('#checkout-step')?.textContent).toMatch(/Order confirmed|Complete your payment/));
   };
 
   test('the methods are radio cards in one named group, each with a decorative icon and a second line; arrows move between them and the chosen one\'s questions show under the list', async () => {
     const screen = await render(<Checkout />);
-    const group = screen.getByRole('group', { name: 'How would you like to pay?', exact: false }).element();
+    const group = screen.getByRole('group', { name: 'Payment method', exact: false }).element();
     const radios = [...group.querySelectorAll('input[type="radio"]')] as HTMLInputElement[];
     const names = radios.map((r) => r.labels?.[0]?.textContent?.trim().split(/\s{2,}|(?=[A-Z][a-z]+ [a-z])/)[0]);
     expect(radios.map((r) => r.value)).toEqual(['card', 'apple-pay', 'google-pay', 'bank', 'ewallet', 'qris']);
@@ -262,7 +262,7 @@ describe('Patterns/Checkout: ways to pay', () => {
       { kind: 'card', id: 'card', label: 'Card' },
       { kind: 'qr', id: 'qris', label: 'QRIS', unavailable: 'Not for orders over Rp 10.000.000' },
     ]} />);
-    const radios = [...screen.getByRole('group', { name: 'How would you like to pay?', exact: false }).element().querySelectorAll('input')];
+    const radios = [...screen.getByRole('group', { name: 'Payment method', exact: false }).element().querySelectorAll('input')];
     expect(radios.map((r) => [r.value, r.disabled])).toEqual([['card', false], ['qris', true]]);
     expect(document.getElementById(radios[1]!.getAttribute('aria-describedby')!.split(' ')[0]!)?.textContent).toBe('Not for orders over Rp 10.000.000');
   });
@@ -290,7 +290,7 @@ describe('Patterns/Checkout: ways to pay', () => {
 
   test('a card past its month says it has expired, in the summary and at the field', async () => {
     const screen = await render(<Checkout initial={{ ...filled, cardExpiry: '01/20' }} />);
-    await screen.getByRole('button', { name: 'Review your order' }).click();
+    await screen.getByRole('button', { name: 'Review order' }).click();
     await vi.waitFor(() => expect(active().textContent).toContain('There'));
     expect([...active().querySelectorAll('a')].map((a) => [a.textContent, a.getAttribute('href')]))
       .toEqual([['This card has expired: check the date, or use another card', '#checkout-cardExpiry']]);
@@ -316,7 +316,7 @@ describe('Patterns/Checkout: ways to pay', () => {
     const methods = [{ kind: 'card' as const, id: 'card', label: 'Card', savedCards: [{ id: 'c-exp', brand: 'Mastercard', last4: '1111', expiry: '01/20' }, { id: 'c-ok', brand: 'Visa', last4: '4242', expiry: '12/99' }] }];
     for (const savedCard of ['c-exp', 'c-deleted']) {
       const screen = await render(<Checkout startAtReview initial={{ ...base, method: 'card', savedCard }} methods={methods} />);
-      expect(document.querySelector('main')!.textContent).not.toContain('Check your order');
+      expect(document.querySelector('main')!.textContent).not.toContain('Review your order');
       expect(screen.getByRole('button', { name: /^Place order/ }).elements()).toHaveLength(0);
       await screen.unmount();
     }
@@ -329,18 +329,18 @@ describe('Patterns/Checkout: ways to pay', () => {
     const total = [...document.querySelectorAll('aside dt')].find((t) => t.textContent === 'Total')!.nextElementSibling!.textContent;
     await expect.element(screen.getByRole('button', { name: `Pay ${total} with Apple Pay` })).toBeVisible();
     await place(screen, /with Apple Pay/);
-    expect(document.querySelector('#checkout-step')!.textContent).toBe('Thank you, your order is placed');
+    expect(document.querySelector('#checkout-step')!.textContent).toBe('Order confirmed');
   });
 
   test('bank transfer: the bank is asked for; after the order, the account number with a copy button, the amount and the time left; when time runs out it says so and goes back to choose again', async () => {
     const screen = await render(<Checkout initial={{ ...base, method: 'bank' }} onPlaceOrder={() => Promise.resolve({ accountNumber: '8808 0000 1111 2222', secondsLeft: 86400 })} />);
-    await screen.getByRole('button', { name: 'Review your order' }).click();
+    await screen.getByRole('button', { name: 'Review order' }).click();
     await vi.waitFor(() => expect([...active().querySelectorAll('a')].map((a) => a.textContent)).toEqual(['Choose the bank you’ll transfer from']));
     await screen.getByLabelText('Your bank', { exact: false }).selectOptions('mandiri');
     await toReview(screen);
     expect(document.querySelector('main')!.textContent).toContain('Bank transfer to a Mandiri virtual account');
     await place(screen);
-    expect(document.querySelector('#checkout-step')!.textContent).toBe('Your order is placed: now pay for it');
+    expect(document.querySelector('#checkout-step')!.textContent).toBe('Complete your payment');
     await vi.waitFor(() => expect(said()).toContain('Order placed. Pay to finish it'));
     const main = document.querySelector('main')!;
     expect(main.textContent).toContain('8808 0000 1111 2222');
@@ -360,7 +360,7 @@ describe('Patterns/Checkout: ways to pay', () => {
 
   test('e-wallet: which one and its phone number are asked for; after the order it says which app to approve in', async () => {
     const screen = await render(<Checkout initial={{ ...base, method: 'ewallet', phone: '' }} onPlaceOrder={() => Promise.resolve({ secondsLeft: 300 })} />);
-    await screen.getByRole('button', { name: 'Review your order' }).click();
+    await screen.getByRole('button', { name: 'Review order' }).click();
     await vi.waitFor(() => expect([...active().querySelectorAll('a')].map((a) => a.textContent)).toEqual(['Choose your e-wallet', 'Enter the phone number your e-wallet uses']));
     await screen.getByRole('radio', { name: 'OVO' }).click();
     await screen.getByLabelText('Phone number for the e-wallet', { exact: false }).fill('0812 3456 7890');
@@ -452,7 +452,7 @@ describe('Patterns/Checkout: promo code', () => {
   test('on the review each part sits beside its Change button, not above it', async () => {
     const sideBySide = (a: Element, b: Element) => { const r = a.getBoundingClientRect(), q = b.getBoundingClientRect(); return r.top < q.bottom && q.top < r.bottom && (r.right <= q.left || q.right <= r.left); };
     const screen = await render(<Checkout initial={filled} startAtReview />);
-    await expect.element(screen.getByRole('heading', { name: 'Check your order' })).toBeVisible();
+    await expect.element(screen.getByRole('heading', { name: 'Review your order' })).toBeVisible();
     for (const part of ['Delivery address', 'Delivery', 'Payment']) {
       const h = screen.getByRole('heading', { name: part, exact: true }).element();
       const button = h.parentElement!.parentElement!.querySelector('button, a')!   // the part's card: its text column, then the card;
@@ -462,7 +462,6 @@ describe('Patterns/Checkout: promo code', () => {
 
   test('counts follow the locale’s digits', async () => {
     await render(<SerupaProvider locale="ar-EG"><Checkout /></SerupaProvider>);
-    expect(document.body.textContent).toContain('Step ١ of ٢');
     expect(document.body.textContent).toMatch(/ × [٠-٩]/);
   });
 });
@@ -500,7 +499,7 @@ describe('Patterns/Checkout (audit, 19 December)', () => {
     await screen.getByLabelText('Promo code').fill('WELCOME10');
     await screen.getByRole('button', { name: 'Apply' }).click();
     await screen.getByRole('button', { name: /Place order/ }).click();
-    await expect.element(screen.getByRole('heading', { name: /Thank you, your order is placed/ })).toBeVisible();
+    await expect.element(screen.getByRole('heading', { name: /Order confirmed/ })).toBeVisible();
     finishPromo({ code: 'WELCOME10', discount: 605, label: '10% off' });
     await new Promise((r) => setTimeout(r, 30));
     expect(document.body.textContent).not.toContain('Discount (WELCOME10)');
@@ -558,10 +557,10 @@ describe('Patterns/Checkout (hunt r3)', () => {
   test('keyboard only: type a tip and press Enter in it; the review and the order carry the tip', async () => {
     const onPlaceOrder = vi.fn(async () => undefined);
     const screen = await render(<Checkout lines={[{ id: 'x', name: 'Mug', quantity: 1, price: 1000 }]} initial={filled} onPlaceOrder={onPlaceOrder} />);
-    (screen.getByLabelText('Tip for the courier', { exact: false }).element() as HTMLInputElement).focus();
+    (screen.getByLabelText('Courier tip', { exact: false }).element() as HTMLInputElement).focus();
     await userEvent.keyboard('3{Enter}');
-    await vi.waitFor(() => expect(active().textContent).toBe('Check your order'));
-    expect(document.querySelector('main')!.textContent).toContain('Tip for the courier: ');
+    await vi.waitFor(() => expect(active().textContent).toBe('Review your order'));
+    expect(document.querySelector('main')!.textContent).toContain('Courier tip: ');
     await userEvent.keyboard('{Tab}');
     await screen.getByRole('button', { name: /Place order/ }).click();
     await vi.waitFor(() => expect(onPlaceOrder).toHaveBeenCalledWith(expect.objectContaining({ total: 1300 })));
@@ -571,7 +570,7 @@ describe('Patterns/Checkout (hunt r3)', () => {
     const screen = await render(<Checkout lines={[{ id: 'x', name: 'Mug', quantity: 1, price: 10000 }]}
       initial={{ ...filled, cardNumber: '', cardName: '', cardExpiry: '', cardCode: '', method: 'qris' }} onPlaceOrder={onPlaceOrder}
       onApplyPromo={async () => ({ code: 'WELCOME10', discount: 1000, label: '10% off' })} />);
-    await screen.getByRole('button', { name: 'Review your order' }).click();
+    await screen.getByRole('button', { name: 'Review order' }).click();
     await screen.getByRole('button', { name: /^Place order/ }).click();
     await screen.getByRole('button', { name: 'Choose another way to pay' }).click();
     await vi.waitFor(() => expect(active().getAttribute('name')).toBe('method'));
@@ -579,7 +578,7 @@ describe('Patterns/Checkout (hunt r3)', () => {
     await screen.getByLabelText('Promo code').fill('WELCOME10');
     await userEvent.keyboard('{Enter}');
     await vi.waitFor(() => expect(said()).toContain('Promo code WELCOME10 applied'));
-    await screen.getByRole('button', { name: 'Review your order' }).click();
+    await screen.getByRole('button', { name: 'Review order' }).click();
     await screen.getByRole('button', { name: /^Place order/ }).click();
     await vi.waitFor(() => expect(onPlaceOrder).toHaveBeenCalledTimes(2));
     const order = onPlaceOrder.mock.calls[1]![0];

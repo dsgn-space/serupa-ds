@@ -21,10 +21,10 @@ import { Stack } from '../../components/Stack/Stack';
 // The pages of this site. Yours go here.
 const LINKS = [{ label: 'Help center', href: '#help' }, { label: 'Your requests', href: '#tickets' }];
 
-/* Support ticket: one request to a support team, as the person who asked sees it. Where it's got to, the
+/* Support ticket: one request to a support team, as the person who asked sees it. Status, the
    conversation so far, and a reply box; or a way to reopen it once solved. For an app to copy. What it carries
    (WCAG 2.2):
-   - 1.4.1, 1.3.1: where it's got to is a word in a badge ("Waiting on you"), with what that means in a sentence, not
+   - 1.4.1, 1.3.1: where it's got to is a word in a badge ("Waiting for your reply"), with what that means in a sentence, not
      a color alone. The reference, opened and priority are named facts.
    - 1.3.1: the conversation is a list, oldest first; each message is an article named by who wrote it and when, and
      says "Support" or "You" in words, besides its picture.
@@ -84,7 +84,7 @@ const demo: Ticket = {
 };
 const STATE: Record<TicketState, { label: string; tone: BadgeTone; means: string }> = {
   open: { label: 'Open', tone: 'info', means: 'We’re looking into it, and will reply here.' },
-  waiting: { label: 'Waiting on you', tone: 'warning', means: 'We’ve asked you something. Reply below, and we’ll pick it up again.' },
+  waiting: { label: 'Waiting for your reply', tone: 'warning', means: 'Our support team needs more information from you.' },
   solved: { label: 'Solved', tone: 'success', means: 'Closed. Reopen it within 30 days if it isn’t sorted.' },
 };
 const LIMIT = 4000;
@@ -151,7 +151,7 @@ export function SupportTicket({ ticket = demo, onReply, onSolve, onReopen, onlin
           <PageHeader breadcrumb={[{ label: 'Your requests', href: '#tickets' }, { label: ticket.reference }]} title={ticket.subject} />
           <div className="grid items-start gap-x-16 gap-y-8 pt-6 lg:grid-cols-3">
             <section aria-labelledby="ticket-state" className="flex flex-col items-start gap-4 lg:order-last">
-              <h2 id="ticket-state" className="sr-only">Where it’s got to</h2>
+              <h2 id="ticket-state" className="sr-only">Status</h2>
               <Badge tone={STATE[state].tone}>{STATE[state].label}</Badge>
               <p className="m-0 text-fg-secondary">{STATE[state].means}</p>
               <DescriptionList layout="split" className="w-full">
@@ -196,7 +196,7 @@ export function SupportTicket({ ticket = demo, onReply, onSolve, onReopen, onlin
             ) : (
               <form onSubmit={send} noValidate aria-labelledby="reply-heading" className="flex flex-col gap-5 border-t border-separator pt-8">
                 <h2 id="reply-heading" className="m-0 text-lg font-semibold">Reply</h2>
-                <Field label="Your reply" id="ticket-reply" hint="We reply within 1 working day." error={problem ?? undefined}>
+                <Field label="Your reply" id="ticket-reply" hint="We usually reply within 1 business day." error={problem ?? undefined}>
                   <Textarea ref={reply} rows={5} maxLength={LIMIT} value={body} onChange={(e) => { setBody(e.target.value); setProblem(null); setFailed(false); }} />
                 </Field>
                 <Field label="Files">

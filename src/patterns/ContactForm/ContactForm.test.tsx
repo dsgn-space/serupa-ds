@@ -13,7 +13,7 @@ const good: ContactMessage = { name: 'Ana', email: 'ana@example.com', topic: 'ac
 // order number asked for only for an order, and an answer whose heading takes focus once sent.
 // Picks a topic's path in the CascadeSelect: opens it, then each step by its name.
 const pick = async (...steps: string[]) => {
-  await page.getByRole('combobox', { name: /^What’s it about/ }).click();
+  await page.getByRole('combobox', { name: /^Topic/ }).click();
   for (const step of steps) await page.getByRole('option', { name: step, exact: true }).click();
   await expect.poll(() => document.getElementById('contact-topic')?.getAttribute('aria-expanded')).toBe('false');
 };
@@ -65,7 +65,7 @@ describe('Patterns/Contact form', () => {
     await pick('An order', 'It hasn’t arrived');
     await screen.getByRole('textbox', { name: /^Order number/ }).fill('a-10432');
     await screen.getByRole('textbox', { name: /^Message/ }).fill('My parcel hasn’t arrived yet.');
-    await screen.getByRole('checkbox', { name: 'Send me a copy' }).click();
+    await screen.getByRole('checkbox', { name: 'Email me a copy' }).click();
     await screen.getByRole('button', { name: 'Send message' }).click();
     await expect.poll(() => active().textContent).toBe('Message sent');
     expect(onSend).toHaveBeenCalledWith({ name: 'Ana Lima', email: 'ana@example.com', topic: 'order/late', order: 'A-10432', message: 'My parcel hasn’t arrived yet.', copy: true });
@@ -120,7 +120,7 @@ describe('ContactForm: a gone field’s error, the copy that was sent, long word
     expect(document.querySelectorAll('a[href="#contact-order"]')).toHaveLength(0);
   });
 
-  test('the answer says what was sent: checking Send me a copy while it sends doesn’t promise a copy', async () => {
+  test('the answer says what was sent: checking Email me a copy while it sends doesn’t promise a copy', async () => {
     let done!: (ref: string) => void;
     const onSend = vi.fn((_m: ContactMessage) => new Promise<string>((r) => { done = r; }));
     const screen = await render(<ContactForm onSend={onSend} />);
@@ -130,7 +130,7 @@ describe('ContactForm: a gone field’s error, the copy that was sent, long word
     await screen.getByRole('button', { name: 'Send message' }).click();
     await expect.poll(() => onSend.mock.calls.length).toBe(1);
     expect(onSend.mock.calls[0]![0].copy).toBe(false);
-    await screen.getByRole('checkbox', { name: 'Send me a copy' }).click();
+    await screen.getByRole('checkbox', { name: 'Email me a copy' }).click();
     done('CF-9999');
     await expect.poll(() => active().textContent).toBe('Message sent');
     expect(document.body.textContent).not.toContain('A copy of your message is on its way there too.');

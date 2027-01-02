@@ -15,7 +15,7 @@ import { useLocale } from '../../internal/provider';
    - 4.1.3: the search field filters the questions, and how many match is said politely (role="status").
      The words that matched are marked in each question (Highlight), so they show without color alone (1.4.1).
    - 2.4.3: a link to a question (#its-id, from a help article or a support reply) opens it and moves focus to it.
-   - 3.3.5: "Still stuck?" is always there, after the questions and in the no-match text, so help is never a dead end.
+   - 3.3.5: "Still have questions?" is always there, after the questions and in the no-match text, so help is never a dead end.
    - Each word is a prop or a label, English by default. */
 
 export interface FaqQuestion {
@@ -45,7 +45,7 @@ export interface FaqLabels {
   search: string;
   /** How many questions match, said and shown while searching: "3 of 12 questions", in the locale's digits. */
   results: (shown: number, total: number, locale: string) => string;
-  /** Shown when nothing matches. ask: there's a "Still stuck?" part (contact) to point to. */
+  /** Shown when nothing matches. ask: there's a "Still have questions?" part (contact) to point to. */
   noMatch: (query: string, ask: boolean) => string;
   /** The heading over the contact part. */
   stuck: string;
@@ -55,7 +55,7 @@ const EN: FaqLabels = {
   search: 'Search the questions',
   results: (shown, total, locale) => `${formatNumber(shown, locale)} of ${formatNumber(total, locale)} ${total === 1 ? 'question' : 'questions'}`,
   noMatch: (query, ask) => `No questions match “${query}”. Try other words${ask ? ', or ask us' : ''}.`,
-  stuck: 'Still stuck?',
+  stuck: 'Still have questions?',
 };
 
 export interface FaqProps {
@@ -66,7 +66,7 @@ export interface FaqProps {
   /** Shows the search field. Default: true when there are more than 6 questions, or a defaultQuery. Without the field,
       the questions aren't filtered. */
   searchable?: boolean | undefined;
-  /** How to reach a person, under "Still stuck?": a sentence and a Button or Link. Leave it out only when the
+  /** How to reach a person, under "Still have questions?": a sentence and a Button or Link. Leave it out only when the
       page already says how, next to the FAQ. */
   contact?: React.ReactNode;
   /** The questions open at first, by id. A link to #id opens one too. Default: none. */
@@ -81,7 +81,7 @@ const text = (q: FaqQuestion) => [q.question, typeof q.answer === 'string' ? q.a
 const terms = (query: string) => query.split(/\s+/).filter(Boolean);
 
 /** Questions and answers in groups: find-in-page reaches closed answers, a search filters them, a link opens one,
-    and "Still stuck?" is always there. */
+    and "Still have questions?" is always there. */
 export function Faq({ groups, headingLevel = 2, searchable, contact, defaultOpen, defaultQuery = '', labels }: FaqProps) {
   const locale = useLocale();
   const w = { ...EN, ...labels };

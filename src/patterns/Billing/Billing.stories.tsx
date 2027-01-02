@@ -17,12 +17,12 @@ export const Default: Story = {};
 /** The last payment failed: the page says so at the top, with the way to fix it, and the invoice says so too. */
 export const PaymentFailed: Story = {
   args: { invoices: [
-    { id: 'in4', date: '2026-11-01', amount: 24, status: 'failed', href: '#invoice-in4' },
-    { id: 'in3', date: '2026-10-01', amount: 24, status: 'paid', href: '#invoice-in3' },
+    { id: 'in4', number: 'INV-0032', date: '2026-11-01', amount: 24, status: 'failed', href: '#invoice-in4' },
+    { id: 'in3', number: 'INV-0031', date: '2026-10-01', amount: 24, status: 'paid', href: '#invoice-in3' },
   ] },
 };
 
-/** Paid by direct debit from a bank account: Change payment method in place of Update card. */
+/** Paid by direct debit from a bank account: Change payment method in place of Update. */
 export const DirectDebit: Story = { args: { paymentMethod: { kind: 'bank', bank: 'BCA', last4: '7781' } } };
 
 /** Paid from an e-wallet, named with the last digits of its phone number. */

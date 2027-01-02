@@ -62,7 +62,7 @@ export function passwordRules(password: string, email: string) {
   return [
     { text: `At least ${MIN} characters`, met: password.length >= MIN },
     // A name part of one or two letters can be in a good password by chance; the whole address can't.
-    { text: 'Not your email address or its name part', met: password.length > 0 && !(local.length > 2 && pw.includes(local)) && !(whole.includes('@') && pw.includes(whole)) },
+    { text: 'Doesn’t contain your email address', met: password.length > 0 && !(local.length > 2 && pw.includes(local)) && !(whole.includes('@') && pw.includes(whole)) },
   ];
 }
 /** What's wrong with the answers, in the order of the fields. */
@@ -152,10 +152,10 @@ export function SignUp({ start = 'form', initial, onSubmit, failed: startFailed,
                 <Field label="Name" error={error('sign-up-name')} required>
                   <Input id="sign-up-name" name="name" autoComplete="name" value={v.name} onChange={(e) => set('name')(e.target.value)} />
                 </Field>
-                <Field label="Email" hint="We’ll send a code here to check it’s yours." error={error('sign-up-email')} required>
+                <Field label="Email" hint="We’ll send a verification code." error={error('sign-up-email')} required>
                   <Input id="sign-up-email" name="email" type="email" autoComplete="username" spellCheck={false} autoCapitalize="none" value={v.email} onChange={(e) => set('email')(e.target.value)} />
                 </Field>
-                <Field label="Phone" optional hint="For signing in if you lose your password.">
+                <Field label="Phone" optional hint="For account recovery.">
                   <PhoneInput id="sign-up-phone" name="phone" autoComplete="tel" defaultCountry="ID" value={v.phone} onValueChange={(p) => set('phone')(p)} />
                 </Field>
                 <Field label="Password" error={error('sign-up-password')} required

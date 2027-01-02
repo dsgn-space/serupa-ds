@@ -15,7 +15,7 @@ type Story = StoryObj<typeof meta>;
 /** Four kinds of email, three on. */
 export const Default: Story = {};
 
-/** Saving fails. Change a switch and press Save choices: it says so, and the switches stay as set. */
+/** Saving fails. Change a switch and press Save preferences: it says so, and the switches stay as set. */
 export const SaveFails: Story = { tags: ['!visual'], args: { onSave: () => new Promise((_, no) => setTimeout(() => no(new Error('offline')), 500)) } };
 
 /** Offline: the page as it was loaded, with “You’re offline” at the top and what still works. */

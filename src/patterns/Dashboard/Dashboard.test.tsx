@@ -18,7 +18,7 @@ describe('Patterns/Dashboard', () => {
   test('one main and one h1, the skip link first, and each part a region named by its h2', async () => {
     await render(<Dashboard />);
     expect([document.querySelectorAll('main').length, document.querySelectorAll('h1').length]).toEqual([1, 1]);
-    expect(regions()).toEqual(['This month, compared with last', 'Tasks each week', 'Recent projects', 'Usage', 'Activity']);
+    expect(regions()).toEqual(['This month, compared with last', 'Tasks done each week', 'Recent projects', 'Usage', 'Activity']);
     const levels = [...document.querySelectorAll('main h1, main h2, main h3')].map((h) => Number(h.tagName[1]));
     levels.forEach((l, i) => { if (i > 0) expect(l - (levels[i - 1] ?? 1)).toBeLessThanOrEqual(1); });
     await userEvent.tab();
@@ -80,17 +80,17 @@ describe('Patterns/Dashboard', () => {
     const names = () => [...document.querySelectorAll('main [aria-label^="Loading"]')].map((e) => e.getAttribute('aria-label'));
     await expect.poll(names).toEqual(['Loading: This month, compared with last', 'Loading: Recent projects', 'Loading: Usage', 'Loading: Activity']);
     expect(screen.getByRole('table').elements()).toHaveLength(0);
-    expect(regions()).toEqual(['This month, compared with last', 'Tasks each week', 'Recent projects', 'Usage', 'Activity']);
+    expect(regions()).toEqual(['This month, compared with last', 'Tasks done each week', 'Recent projects', 'Usage', 'Activity']);
   });
 
-  test('the week chart: bars of tasks done and opened, named, with the numbers as a table one press away', async () => {
+  test('the week chart: bars of tasks done, named, with the numbers as a table one press away', async () => {
     const screen = await render(<Dashboard />);
-    const chart = screen.getByRole('figure', { name: 'Tasks each week' });
+    const chart = screen.getByRole('figure', { name: 'Tasks done each week' });
     await expect.element(chart).toBeVisible();
     await chart.getByRole('button', { name: /table/i }).click();
     const rows = [...chart.element().querySelectorAll('tbody tr')].map((r) => [...r.children].map((c) => latin(c.textContent ?? '')));
     // The counts follow the locale's digits; read them back as Latin to compare.
-    expect([rows.length, rows[5]]).toEqual([6, ['Nov 9', '40', '38']]);
+    expect([rows.length, rows[5]]).toEqual([6, ['Nov 9', '40']]);
   });
 
   test('each recent project shows who works on it, named; with no people given there is no People column', async () => {

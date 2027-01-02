@@ -16,7 +16,7 @@ export const en: StatusTrackerLabels = {
   statusDegraded: 'Degraded',
   statusDown: 'Down',
   statusNone: 'No data',
-  statusSummary: (percent, days, incidents) => percent + ' up over ' + (days === 1 ? '1 day' : days.toLocaleString('en') + ' days') + ', ' + (incidents === 0 ? 'no incidents' : incidents === 1 ? '1 incident' : incidents.toLocaleString('en') + ' incidents'),
+  statusSummary: (percent, days, incidents) => percent + ' uptime, ' + (incidents === 0 ? 'no incidents' : incidents === 1 ? '1 incident' : incidents.toLocaleString('en') + ' incidents') + ' in ' + (days === 1 ? '1 day' : days.toLocaleString('en') + ' days'),
   statusDay: (date, state) => date + ': ' + state,
 };
 export const id: StatusTrackerLabels = {

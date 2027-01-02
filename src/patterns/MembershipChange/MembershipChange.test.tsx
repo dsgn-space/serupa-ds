@@ -31,7 +31,7 @@ describe('Patterns/Membership change', () => {
     await button('Pause until June 5').click();
     await expect.element(title('Paused until June 5')).toHaveFocus();
     await button('Take it back').click();
-    await expect.element(title('Your membership')).toHaveFocus();
+    await expect.element(title('Manage membership')).toHaveFocus();
     expect(onChange.mock.calls).toEqual([[{ kind: 'pause', months: 2 }], [null]]);
   });
 
@@ -53,6 +53,6 @@ describe('Patterns/Membership change', () => {
     await button('Cancel my membership').click();
     await expect.element(page.getByText('Nothing has changed')).toBeInTheDocument();
     await button('Cancel my membership').click();
-    await expect.element(title('Your membership ends on April 4')).toHaveFocus();
+    await expect.element(title('Manage membership ends on April 4')).toHaveFocus();
   });
 });

@@ -1,5 +1,6 @@
 'use client';
 import * as React from 'react';
+import { Folder, Help as HelpIcon, MonitorHeart } from '../../material/outlined';
 import { Link } from '../../components/Link/Link';
 import { SkipLink } from '../../components/SkipLink/SkipLink';
 import { EmptyState } from '../../components/EmptyState/EmptyState';
@@ -35,7 +36,7 @@ export interface ErrorPageProps {
 }
 
 const SITE = 'Acme';
-const POPULAR = [{ label: 'Projects', href: '#projects', icon: 'folder' }, { label: 'Help center', href: '#help', icon: 'help' }, { label: 'Status', href: '#status', icon: 'monitor_heart' }] as const;
+const POPULAR = [{ label: 'Projects', href: '#projects', icon: Folder }, { label: 'Help center', href: '#help', icon: HelpIcon }, { label: 'Status', href: '#status', icon: MonitorHeart }] as const;
 const TITLES: Record<ErrorPageKind, string> = {
   'not-found': 'Page not found',
   offline: 'You’re offline',
@@ -67,7 +68,7 @@ export function ErrorPage({ kind, onRetry, home = '/', reference }: ErrorPagePro
   const body = {
     'not-found': {
       picture: 'search' as const,
-      why: 'The page may have moved, or the link you followed may have a typo in it. Check the address, or start again from the home page.',
+      why: 'The page may have moved or no longer exists. Check the address or go back to the home page.',
       actions: <>{toHome}<Button variant="secondary" startIcon="arrow_back" onClick={() => window.history.back()}>Go back</Button></>,
     },
     offline: {

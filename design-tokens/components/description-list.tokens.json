@@ -14,8 +14,8 @@
       },
       "term": {
         "$type": "color",
-        "$value": "{color.fg}",
-        "$description": "The terms (4.5:1 on surface).",
+        "$value": "{color.fg-secondary}",
+        "$description": "The terms, quieter than what they name (4.5:1 on surface). With `emphasis` a term takes the details' color.",
         "$extensions": {
           "com.serupa": {
             "cssVar": "--description-list-term"
@@ -46,8 +46,8 @@
     "typography": {
       "term-weight": {
         "$type": "fontWeight",
-        "$value": "{typography.font-medium}",
-        "$description": "The terms' weight in inline and stacked (500).",
+        "$value": "{typography.font-normal}",
+        "$description": "The terms' weight (400); `emphasis` sets its own.",
         "$extensions": {
           "com.serupa": {
             "cssVar": "--description-list-term-weight"

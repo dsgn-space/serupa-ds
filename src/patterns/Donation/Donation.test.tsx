@@ -32,21 +32,21 @@ describe('Patterns/Donation', () => {
     const screen = await render(<Donation />);
     await userEvent.tab();
     expect(active().getAttribute('href')).toBe('#main');
-    expect([document.querySelectorAll('main').length, document.querySelector('h1')?.textContent]).toEqual([1, 'Give to Acme Schools']);
-    expect(screen.getByRole('group', { name: /^How much/ }).element().querySelectorAll('input[type="radio"]')).toHaveLength(5);
-    expect(radioFor('A set of schoolbooks for a year').value).toBe('25');
-    expect(total()).toBe('Choose an amount to see your total.');
+    expect([document.querySelectorAll('main').length, document.querySelector('h1')?.textContent]).toEqual([1, 'Donate to Acme Schools']);
+    expect(screen.getByRole('group', { name: /^Amount/ }).element().querySelectorAll('input[type="radio"]')).toHaveLength(5);
+    expect(radioFor('A year of schoolbooks for one child').value).toBe('25');
+    expect(total()).toMatch(/^Total .*25/);   // the second amount is chosen to start with
   });
 
   test('the total and Give follow how often, how much and the fee', async () => {
     const screen = await render(<Donation />);
-    await userEvent.click(radioFor('A month of a teacher’s training'));
-    expect(total()).toMatch(/^You’ll give .*50.*\.$/);
-    await screen.getByRole('radio', { name: 'Every month' }).click();
+    await userEvent.click(radioFor('One month of teacher training'));
+    expect(total()).toMatch(/^Total .*50/);
+    await screen.getByRole('radio', { name: 'Monthly' }).click();
     await screen.getByRole('checkbox', { name: 'Cover the card fee' }).click();
-    expect(total()).toMatch(/51[.,]81.* a month, .*1[.,]81.* of it for the card fee\./);
-    expect(norm(screen.getByRole('button', { name: /^Give / }).element().textContent)).toMatch(/^Give .*51[.,]81.* a month$/);
-    await screen.getByRole('radio', { name: 'Another amount' }).click();
+    expect(total()).toMatch(/^Total.*1[.,]81.* card fee .*51[.,]81.* a month$/);
+    expect(norm(screen.getByRole('button', { name: /^Donate / }).element().textContent)).toMatch(/^Donate .*51[.,]81.* a month$/);
+    await screen.getByRole('radio', { name: 'Other amount' }).click();
     await screen.getByRole('spinbutton', { name: /^Your amount a month/ }).fill('20');
     await userEvent.tab();
     await expect.poll(total).toMatch(/20[.,]91.* a month/);
@@ -54,8 +54,9 @@ describe('Patterns/Donation', () => {
 
   test('Give with problems: a summary takes focus, and its first link lands on an amount', async () => {
     const onGive = vi.fn();
-    const screen = await render(<Donation onGive={onGive} />);
-    await screen.getByRole('button', { name: 'Give' }).click();
+    const screen = await render(<Donation amounts={[{ amount: 10, buys: 'Meals' }]} onGive={onGive} />);
+    expect(total()).toBe('Choose an amount to see your total.');   // no second amount, so nothing is chosen
+    await screen.getByRole('button', { name: 'Donate' }).click();
     await expect.poll(() => active().textContent).toMatch(/^There are \S+ problems/);
     await screen.getByRole('link', { name: 'Choose an amount.' }).click();
     await expect.poll(() => active().getAttribute('type')).toBe('radio');
@@ -65,16 +66,16 @@ describe('Patterns/Donation', () => {
   test('a gift that fails keeps everything; given, the thank-you\'s heading takes focus and says how to stop it', async () => {
     const onGive = vi.fn().mockRejectedValueOnce(new Error('declined')).mockResolvedValueOnce(undefined);
     const screen = await render(<Donation onGive={onGive} />);
-    await screen.getByRole('radio', { name: 'Every month' }).click();
-    await userEvent.click(radioFor('A week of school meals for one child'));
-    await screen.getByRole('textbox', { name: /^Your name/ }).fill(' Ana ');
-    await screen.getByRole('textbox', { name: /^Your email/ }).fill('ana@example.com');
-    await screen.getByRole('button', { name: /^Give / }).click();
-    await expect.poll(alertText).toContain('Couldn’t take your gift, and nothing was charged.');
-    await screen.getByRole('button', { name: /^Give / }).click();
+    await screen.getByRole('radio', { name: 'Monthly' }).click();
+    await userEvent.click(radioFor('School meals for one child for a week'));
+    await screen.getByRole('textbox', { name: /^Full name/ }).fill(' Ana ');
+    await screen.getByRole('textbox', { name: /^Email/ }).fill('ana@example.com');
+    await screen.getByRole('button', { name: /^Donate / }).click();
+    await expect.poll(alertText).toContain('Your donation didn’t go through, and nothing was charged.');
+    await screen.getByRole('button', { name: /^Donate / }).click();
     await expect.poll(() => active().textContent).toBe('Thank you, Ana');
     expect(onGive).toHaveBeenLastCalledWith({ amount: 10, fee: 0, monthly: true, name: 'Ana', email: 'ana@example.com' });
-    expect(document.body.textContent).toContain('change or stop your monthly gift');
+    expect(document.body.textContent).toContain('change or cancel your monthly donation');
   });
 });
 
@@ -83,10 +84,10 @@ describe('Donation: a second press before the first send settles sends nothing',
   test('pressing Give twice gives once', async () => {
     const onGive = vi.fn((..._a: unknown[]) => new Promise<never>(() => {}));
     const screen = await render(<Donation onGive={onGive} />);
-    await userEvent.click(radioFor('A week of school meals for one child'));
-    await screen.getByRole('textbox', { name: /^Your name/ }).fill('Ana');
-    await screen.getByRole('textbox', { name: /^Your email/ }).fill('ana@example.com');
-    twice(screen.getByRole('button', { name: /^Give / }));
+    await userEvent.click(radioFor('School meals for one child for a week'));
+    await screen.getByRole('textbox', { name: /^Full name/ }).fill('Ana');
+    await screen.getByRole('textbox', { name: /^Email/ }).fill('ana@example.com');
+    twice(screen.getByRole('button', { name: /^Donate / }));
     await expect.poll(() => onGive.mock.calls.length).toBe(1);
     await new Promise((r) => setTimeout(r, 50));
     expect(onGive).toHaveBeenCalledTimes(1);
@@ -99,9 +100,9 @@ describe('hunt r4', () => {
     const screen = await render(<SerupaProvider locale="ja-JP"><Donation currency="JPY" amounts={[{ amount: 1000, buys: 'School meals' }]} fee={{ rate: 0.036, fixed: 0 }} onGive={onGive} /></SerupaProvider>);
     await userEvent.click(radioFor('School meals'));
     await screen.getByRole('checkbox', { name: 'Cover the card fee' }).click();
-    await screen.getByRole('textbox', { name: /^Your name/ }).fill('Ana');
-    await screen.getByRole('textbox', { name: /^Your email/ }).fill('ana@example.com');
-    const give = screen.getByRole('button', { name: /^Give / });
+    await screen.getByRole('textbox', { name: /^Full name/ }).fill('Ana');
+    await screen.getByRole('textbox', { name: /^Email/ }).fill('ana@example.com');
+    const give = screen.getByRole('button', { name: /^Donate / });
     const shown = give.element().textContent;
     await give.click();
     await expect.poll(() => onGive.mock.calls.length).toBe(1);

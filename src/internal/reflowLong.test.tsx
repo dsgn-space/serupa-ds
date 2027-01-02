@@ -12,7 +12,6 @@ import { MenuItem } from '../components/Menu/Menu';
 import { Meter } from '../components/Meter/Meter';
 import { AcceptInvite } from '../patterns/AcceptInvite/AcceptInvite';
 import { AccountSecurity } from '../patterns/AccountSecurity/AccountSecurity';
-import { Agenda } from '../patterns/Agenda/Agenda';
 import { Article } from '../patterns/Article/Article';
 import { CourseOverview } from '../patterns/CourseOverview/CourseOverview';
 
@@ -81,12 +80,6 @@ describe('a long unbroken word, or 200% zoom, at 320 px (Gemini 1 Jan)', () => {
   test('AccountSecurity: the delete row at 200% zoom', async () => {
     await at320(true);
     await render(<SerupaProvider locale="en-US"><AccountSecurity /></SerupaProvider>);
-    expect(wide()).toBeLessThanOrEqual(320);
-  });
-
-  test('Agenda: a session title with no spaces wraps', async () => {
-    await at320();
-    await render(<SerupaProvider locale="en-US"><Agenda sessions={[{ id: 's1', day: '2026-11-12', start: '09:00', end: '10:00', title: longWord, speakers: longWord, room: longWord, track: 'Design' }]} /></SerupaProvider>);
     expect(wide()).toBeLessThanOrEqual(320);
   });
 

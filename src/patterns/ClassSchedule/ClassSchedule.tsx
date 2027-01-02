@@ -1,5 +1,6 @@
 'use client';
 import * as React from 'react';
+import { EventBusy } from '../../material/outlined';
 import { Badge } from '../../components/Badge/Badge';
 import { Button } from '../../components/Button/Button';
 import { Card } from '../../components/Card/Card';
@@ -86,7 +87,7 @@ export function ClassSchedule({ classes = DEMO, defaultMine = demoMine, now = NO
     drawn.current = false;
     const was = mine[item.id] ?? null, id = `class-${item.id}`;
     put(item, place);
-    const title = undo ? 'Undone' : place === 'in' ? `You’re in ${item.name}` : place === 'line' ? `You’re in line for ${item.name}` : was === 'line' ? `You left the line for ${item.name}` : `You gave up your place in ${item.name}`;
+    const title = undo ? 'Undone' : place === 'in' ? `Reserved ${item.name}` : place === 'line' ? `You’re on the waitlist for ${item.name}` : was === 'line' ? `You left the waitlist for ${item.name}` : `${item.name} canceled`;
     toast({ id, tone: 'success', title, description: undo ? undefined : place === 'line' ? 'We’ll message you when a place opens. You have an hour to say yes.' : cost ? `${fee} goes on your next bill.` : short(item.start).replace(/^./, (c) => c.toUpperCase()),
       action: undo || cost ? undefined : { label: 'Undo', onClick: () => change({ ...item }, was, 0, true) } });
     void Promise.resolve().then(() => onChange?.({ item, place, fee: cost })).catch(() => { put(item, was); toast({ id, tone: 'danger', title: 'That wasn’t saved', description: `${item.name} is as it was. Try again.` }); });
@@ -104,9 +105,9 @@ export function ClassSchedule({ classes = DEMO, defaultMine = demoMine, now = NO
       <main id="main" className="outline-none" aria-busy={loading && !loadFailed ? true : undefined}>
         <Container size="xl" className="flex flex-col gap-8 py-8">
           <OfflineBanner online={online} placement="inline">You can look at the week. Taking or giving up a place needs a connection.</OfflineBanner>
-          <Heading level={1}>Classes this week</Heading>
+          <Heading level={1}>Class schedule</Heading>
           {waitingToLoad ? (loadFailed ? <EmptyLoadFailed title="Couldn’t load the classes" onRetry={onRetry} headingLevel={2} /> : <Card><Skeleton shape="text" lines={8} label="Loading the classes" /></Card>)
-            : !classes.length ? <EmptyState icon="event_busy" headingLevel={2} title="No classes this week" description="The gym is open as usual. Next week’s classes show up here on Sunday." /> : (
+            : !classes.length ? <EmptyState icon={EventBusy} headingLevel={2} title="No classes this week" description="Next week’s schedule is published on Sunday." /> : (
               <div className="grid grid-cols-1 items-start gap-8 lg:grid-cols-3">
                 <div className="flex min-w-0 flex-col gap-8 lg:col-span-2">
                   <ul role="list" aria-label="Days" className="m-0 grid list-none grid-cols-7 gap-1 p-0">
@@ -141,13 +142,13 @@ export function ClassSchedule({ classes = DEMO, defaultMine = demoMine, now = NO
                               <li key={c.id} className="flex flex-wrap items-center gap-x-5 gap-y-3 py-5">
                                 <p className="m-0 w-24 shrink-0"><span className="block text-lg font-semibold tabular-nums">{time(c.start)}</span><span className="text-sm text-fg-secondary">{`${c.minutes} min`}</span></p>
                                 <div className="min-w-0 flex-1">
-                                  <p className="m-0 flex flex-wrap items-center gap-2"><span className="text-lg font-semibold">{c.name}</span>{place ? <Badge tone={place === 'in' ? 'success' : 'info'}>{place === 'in' ? 'You’re in' : 'In line'}</Badge> : null}</p>
+                                  <p className="m-0 flex flex-wrap items-center gap-2"><span className="text-lg font-semibold">{c.name}</span>{place ? <Badge tone={place === 'in' ? 'success' : 'info'}>{place === 'in' ? 'Reserved' : 'In line'}</Badge> : null}</p>
                                   <p className="m-0 text-fg-secondary">{`${c.coach}, ${c.room}`}</p>
                                 </div>
                                 <div className="flex w-full items-center justify-between gap-4 sm:w-auto">
-                                  <p className={`m-0 text-sm ${!place && free > 0 && free <= 3 ? 'font-semibold' : 'text-fg-secondary'}`}>{place === 'line' ? `${c.waiting ?? 0} ahead of you` : place ? `Free to cancel until ${time(before(c.start, freeUntil))}` : clash ? `Same time as ${clash.name}` : free ? `${free} ${free === 1 ? 'place' : 'places'} left` : 'Full'}</p>
+                                  <p className={`m-0 text-sm ${!place && free > 0 && free <= 3 ? 'font-semibold' : 'text-fg-secondary'}`}>{place === 'line' ? `${c.waiting ?? 0} ahead of you on the waitlist` : place ? `Cancel free until ${time(before(c.start, freeUntil))}` : clash ? `Conflicts with ${clash.name}` : free ? `${free} ${free === 1 ? 'spot' : 'spots'} left` : 'Full'}</p>
                                   {place ? <Button variant="secondary" aria-label={`${place === 'in' ? 'Cancel' : 'Leave the line'}: ${which}`} onClick={() => leave(c)}>{place === 'in' ? 'Cancel' : 'Leave the line'}</Button>
-                                    : <Button variant={free ? 'primary' : 'secondary'} disabled={!!clash} disabledReason={clash ? `You’re in ${clash.name} then` : undefined} aria-label={`${free ? 'Reserve' : 'Get in line'}: ${which}`} onClick={() => change(c, free ? 'in' : 'line')}>{free ? 'Reserve' : 'Get in line'}</Button>}
+                                    : <Button variant={free ? 'primary' : 'secondary'} disabled={!!clash} disabledReason={clash ? `Reserved ${clash.name} then` : undefined} aria-label={`${free ? 'Reserve' : 'Join waitlist'}: ${which}`} onClick={() => change(c, free ? 'in' : 'line')}>{free ? 'Reserve' : 'Join waitlist'}</Button>}
                                 </div>
                               </li>
                             );
@@ -155,10 +156,10 @@ export function ClassSchedule({ classes = DEMO, defaultMine = demoMine, now = NO
                         </ul>
                       </section>
                     ) : null;
-                  }) : <EmptyState icon="event_busy" headingLevel={3} title="Nothing left that day" description="Try another day, or another kind of class." />}
+                  }) : <EmptyState icon={EventBusy} headingLevel={3} title="No classes available" description="Try another day or class type." />}
                 </div>
                 <Card as="section" aria-labelledby={`${ids}-mine`} className="top-8 flex flex-col gap-4 lg:sticky">
-                  <Heading level={2} size="lg" id={`${ids}-mine`}>Your week</Heading>
+                  <Heading level={2} size="lg" id={`${ids}-mine`}>Your reservations</Heading>
                   {own.length ? (
                     <ul role="list" className="m-0 flex list-none flex-col gap-4 p-0">
                       {own.map((c) => (

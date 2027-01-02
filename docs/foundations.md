@@ -644,7 +644,7 @@ Give an app's main places the navigation that fits the window, and keep the same
 
 - Switch on the window's width, not the device: a narrow desktop window gets the rail too. BottomNav hides from `md` by itself (`hideFrom`); collapse the Sidebar below `lg` and hide it below `md`.
 - Let people still collapse the full Sidebar by hand, and keep their choice.
-- The [Page shell](?path=/docs/patterns-page-shell--docs) pattern's AdaptiveNavigation story does all three: resize the window to see it switch.
+- The [Workspace](?path=/docs/blocks-workspace--docs) block has both ends of this: a Sidebar on a wide screen, and a menu in the top bar below it.
 
 ### Containers
 

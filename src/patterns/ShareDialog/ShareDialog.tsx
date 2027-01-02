@@ -1,5 +1,6 @@
 'use client';
 import * as React from 'react';
+import { Lock, Public } from '../../material/outlined';
 import { SkipLink } from '../../components/SkipLink/SkipLink';
 import { Heading } from '../../components/Heading/Heading';
 import { Button } from '../../components/Button/Button';
@@ -209,7 +210,7 @@ export function ShareDialog({ name = 'Q3 plan', url = 'https://acme.example/d/q3
           <OfflineBanner online={online} placement="inline">Sharing and changing who has access need a connection.</OfflineBanner>
           <Stack gap={2}>
             <Heading level={1}>{name}</Heading>
-            <p className="m-0 flex items-center gap-2 text-sm text-fg-secondary"><Icon name={link === 'restricted' ? 'lock' : 'public'} size="sm" />{sharedWith(others.length, locale)} · {LINK[link]}</p>
+            <p className="m-0 flex items-center gap-2 text-sm text-fg-secondary"><Icon icon={link === 'restricted' ? Lock : Public} size="sm" />{sharedWith(others.length, locale)} · {LINK[link]}</p>
           </Stack>
           <p className="m-0 text-lg">Goals for the quarter, who owns each, and what we’ll stop doing to make room.</p>
           <Stack as="section" gap={3} aria-labelledby="doc-goals">
@@ -221,7 +222,7 @@ export function ShareDialog({ name = 'Q3 plan', url = 'https://acme.example/d/q3
                     <Avatar size="sm" name={g.owner} src={g.src} alt={g.owner} />
                     <span className="min-w-0 flex-1 font-medium">{g.title}</span>
                   </div>
-                  <Progress size="sm" value={g.done} showValue label="Done so far" />
+                  <Progress size="sm" value={g.done} showValue label="Progress" />
                 </Card>
               ))}
             </ul>
@@ -246,9 +247,9 @@ export function ShareDialog({ name = 'Q3 plan', url = 'https://acme.example/d/q3
               <Input type="email" multiple value={text} onChange={(e) => { setText(e.target.value); if (problem) setProblem(null); }} autoComplete="off" data-autofocus />
             </Field>
             <div className="flex flex-wrap items-center gap-3">
-              <Select size="sm" aria-label="Access for the people you add" value={access} options={ACCESS}
+              <Select aria-label="Access for the people you add" value={access} options={ACCESS}
                 onChange={(e) => setAccess(e.target.value as ShareAccess)} className="w-32" />
-              <Button type="submit" variant="secondary" size="sm" loading={busy}>Add</Button>
+              <Button type="submit" variant="secondary" loading={busy}>Add</Button>
             </div>
           </form>
 
@@ -260,7 +261,7 @@ export function ShareDialog({ name = 'Q3 plan', url = 'https://acme.example/d/q3
                   {removed.has(p.id) ? (
                     <>
                       <span className="min-w-0 flex-1 text-sm wrap-break-word text-fg-secondary">Removed {p.name}</span>
-                      <Button id={`undo-${p.id}`} size="sm" variant="ghost" aria-label={`Undo removing ${p.name}`} onClick={() => undo(p)}>Undo</Button>
+                      <Button id={`undo-${p.id}`} variant="ghost" aria-label={`Undo removing ${p.name}`} onClick={() => undo(p)}>Undo</Button>
                     </>
                   ) : (
                     <>
@@ -271,9 +272,9 @@ export function ShareDialog({ name = 'Q3 plan', url = 'https://acme.example/d/q3
                       </div>
                       {p.access === 'owner' ? <span className="text-sm text-fg-secondary">Owner</span> : (
                         <div className="flex items-center gap-3">
-                          <Select size="sm" aria-label={`Access for ${p.name}`} value={p.access} options={ACCESS}
+                          <Select aria-label={`Access for ${p.name}`} value={p.access} options={ACCESS}
                             onChange={(e) => change(p, e.target.value as ShareAccess)} className="w-32" />
-                          <Button id={`remove-${p.id}`} size="sm" variant="ghost" aria-label={`Remove ${p.name}`} onClick={() => remove(p)}>Remove</Button>
+                          <Button id={`remove-${p.id}`} variant="ghost" aria-label={`Remove ${p.name}`} onClick={() => remove(p)}>Remove</Button>
                         </div>
                       )}
                     </>

@@ -9,7 +9,6 @@ import { formatNumber } from '../components/FormattedNumber/formatNumber';
 import { Meter } from '../components/Meter/Meter';
 import { Progress } from '../components/Progress/Progress';
 import { labels as ar, locale as arLocale } from '../labels/ar';
-import { Agenda } from '../patterns/Agenda/Agenda';
 import { Billing } from '../patterns/Billing/Billing';
 import { Dashboard } from '../patterns/Dashboard/Dashboard';
 import { Timesheet } from '../patterns/Timesheet/Timesheet';
@@ -74,7 +73,7 @@ describe('the same digits in every engine', () => {
 
   test('the patterns server-rendered in "ar" write their times, dates, sizes and amounts the same where the engine defaults differently', () => {
     const text = (html: string) => { const d = document.createElement('div'); d.innerHTML = html; return d.textContent; };
-    for (const page of [<Agenda key="a" />, <Dashboard key="d" />, <Billing key="b" />, <Timesheet key="t" />]) {
+    for (const page of [<Dashboard key="d" />, <Billing key="b" />, <Timesheet key="t" />]) {
       const html = () => renderToString(<SerupaProvider locale={arLocale} labels={ar}>{page}</SerupaProvider>);
       const shown = text(html());
       expect(text(likeWebKit(html)), String(page.key)).toBe(shown);

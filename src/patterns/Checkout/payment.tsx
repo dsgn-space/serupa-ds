@@ -82,10 +82,10 @@ export const ICONS: Record<PaymentMethod['kind'], IconData> = {
 
 export const demoMethods: readonly PaymentMethod[] = [
   { kind: 'card', id: 'card', label: 'Card', description: 'Visa, Mastercard or American Express', takes: [VISA, MASTERCARD, AMEX] },
-  { kind: 'wallet', id: 'apple-pay', label: 'Apple Pay', logo: APPLE_PAY, description: 'Confirm with Face ID or Touch ID' },
-  { kind: 'wallet', id: 'google-pay', label: 'Google Pay', logo: GOOGLE_PAY, description: 'Confirm on your phone' },
+  { kind: 'wallet', id: 'apple-pay', label: 'Apple Pay', logo: APPLE_PAY, description: 'Pay with Face ID or Touch ID' },
+  { kind: 'wallet', id: 'google-pay', label: 'Google Pay', logo: GOOGLE_PAY, description: 'Pay with a saved card' },
   {
-    kind: 'bank', id: 'bank', label: 'Bank transfer', description: 'To a virtual account, from any bank’s app',
+    kind: 'bank', id: 'bank', label: 'Bank transfer', description: 'Pay to a virtual account number',
     banks: [{ id: 'bca', name: 'BCA' }, { id: 'mandiri', name: 'Mandiri' }, { id: 'bni', name: 'BNI' }, { id: 'bri', name: 'BRI' }, { id: 'permata', name: 'Permata' }],
   },
   {
@@ -150,7 +150,7 @@ export function MethodList({ methods, value, onChange, error }: {
   methods: readonly PaymentMethod[]; value: string; onChange: (id: string) => void; error?: React.ReactNode;
 }) {
   return (
-    <Field label="How would you like to pay?" group required error={error}>
+    <Field label="Payment method" group required error={error}>
       <RadioGroup id="checkout-method" name="method" variant="card" labelPlacement="start" value={value} onValueChange={(v) => onChange(String(v))}>
         {methods.map((m) => (
           <Radio key={m.id} value={m.id} disabled={!!m.unavailable} description={m.unavailable ?? m.description}

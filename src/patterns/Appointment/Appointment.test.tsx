@@ -57,6 +57,13 @@ describe('Patterns/Appointment', () => {
     expect([...document.querySelectorAll('dd')][0]!.textContent).toContain(' at ');
   });
 
+  test('Next available picks the first day with a free time and lists its times', async () => {
+    const screen = await render(page());
+    await screen.getByRole('button', { name: /^Next available: / }).click();
+    await expect.poll(() => screen.getByRole('group', { name: /^Times on/ }).elements().length).toBe(1);
+    expect(radio('09:00').disabled).toBe(false);
+  });
+
   test('Book with no day, then with no time, says what to choose and moves focus to the calendar, then the times', async () => {
     const onBook = vi.fn();
     const screen = await render(page({ onBook }));
@@ -94,7 +101,7 @@ describe('Patterns/Appointment', () => {
     await userEvent.click(day('2025-03-04'));
     await userEvent.click(radio('10:00'));
     await fill(screen, ' Ana Lima ', 'ana@example.com');
-    await screen.getByRole('textbox', { name: /^Anything we should know/ }).fill('Contacts ');
+    await screen.getByRole('textbox', { name: /^Notes for the optometrist/ }).fill('Contacts ');
     await screen.getByRole('button', { name: 'Book' }).click();
     await expect.poll(() => active().tagName).toBe('H2');
     expect(active().textContent).toMatch(/^You’re booked for /);

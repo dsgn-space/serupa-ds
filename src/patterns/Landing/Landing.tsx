@@ -37,7 +37,7 @@ import { Bolt, Groups, Lock, Sync } from '../../material/icons';
 
 export interface LandingFeature {
   id: string;
-  /** What it does, short: "Works offline". */
+  /** Features, short: "Works offline". */
   title: string;
   /** What that means for the person, in a sentence. */
   description: string;
@@ -60,7 +60,7 @@ export interface LandingProps {
   lead?: string | undefined;
   /** The call to action, the same everywhere it appears. Default: "Start free trial". */
   action?: string | undefined;
-  /** Under the call to action: what it costs to try. Default: "14 days free. No card needed." */
+  /** Under the call to action: what it costs to try. Default: "Free for 14 days. No credit card required." */
   actionNote?: string | undefined;
   /** What the product does, each with an icon, a title and a sentence. */
   features?: readonly LandingFeature[] | undefined;
@@ -83,19 +83,19 @@ export interface LandingProps {
 }
 
 const demoFeatures: LandingFeature[] = [
-  { id: 'fast', title: 'Fast on any connection', description: 'Pages open in under a second, even on a slow phone network.', icon: Bolt },
-  { id: 'offline', title: 'Works offline', description: 'Keep working on a plane. Changes sync when you’re back online.', icon: Sync },
-  { id: 'team', title: 'Made for teams', description: 'Share a project with a link, and see who changed what.', icon: Groups },
-  { id: 'private', title: 'Private by default', description: 'Your data is encrypted, and only your team can open it.', icon: Lock },
+  { id: 'fast', title: 'Fast on any connection', description: 'Pages load in under a second, even on mobile networks.', icon: Bolt },
+  { id: 'offline', title: 'Works offline', description: 'Keep working anywhere. Changes sync when you reconnect.', icon: Sync },
+  { id: 'team', title: 'Made for teams', description: 'Share projects, assign tasks and see every change.', icon: Groups },
+  { id: 'private', title: 'Private by default', description: 'Encrypted in transit and at rest.', icon: Lock },
 ];
 const demoPlans: PricingPlan[] = [
-  { id: 'free', name: 'Free', description: 'For trying it on your own.', monthly: 0, yearly: 0, features: ['1 project', '2 people', 'Community help'] },
-  { id: 'team', name: 'Team', description: 'For a team that ships every week.', monthly: 12, yearly: 120, features: ['Unlimited projects', 'Up to 20 people', 'Email help within a day'], recommended: true },
-  { id: 'business', name: 'Business', description: 'For a company with rules to follow.', monthly: 30, yearly: 300, features: ['Everything in Team', 'Sign-in with your company account', 'An audit log'] },
+  { id: 'free', name: 'Free', description: 'For personal projects.', monthly: 0, yearly: 0, features: ['1 project', '2 people', 'Community support'] },
+  { id: 'team', name: 'Team', description: 'For growing teams.', monthly: 12, yearly: 120, features: ['Unlimited projects', 'Up to 20 people', 'Email support within 24 hours'], recommended: true },
+  { id: 'business', name: 'Business', description: 'For companies that need more control.', monthly: 30, yearly: 300, features: ['Everything in Team', 'Single sign-on (SSO)', 'Audit log'] },
 ];
 const demoQuotes: LandingQuote[] = [
-  { id: 'q1', text: 'We stopped asking “where is this at?” in meetings. The board answers it.', author: 'Dewi Lestari', src: DEWI, source: 'Head of Product, Kopi Co' },
-  { id: 'q2', text: 'Set up on a Monday, the whole team was in it by Wednesday. Nobody needed training.', author: 'Chen Wei', src: CHEN, source: 'Engineering Manager, Orbit Labs' },
+  { id: 'q1', text: 'We cut our status meetings in half. Everyone can see where things stand.', author: 'Dewi Lestari', src: DEWI, source: 'Head of Product, Kopi Co' },
+  { id: 'q2', text: 'We had the whole team onboarded in two days.', author: 'Chen Wei', src: CHEN, source: 'Engineering Manager, Orbit Labs' },
 ];
 
 const demoQuestions: FaqGroup[] = [
@@ -158,8 +158,8 @@ function ProductPreview() {
 }
 
 /** A product's landing page: header, hero, features, pricing, what customers say, questions, a last call to action and the footer. */
-export function Landing({ product = 'Acme', logo, headline = 'Plan the work, and see it get done', lead = 'One place for your team’s projects, from the first idea to the release. No setup, no training.',
-  action = 'Start free trial', actionNote = '14 days free. No card needed.', features = demoFeatures, plans = demoPlans, currency = 'USD',
+export function Landing({ product = 'Acme', logo, headline = 'Plan projects and ship them on time', lead = 'Tasks, timelines and progress for the whole team, in one place.',
+  action = 'Start free trial', actionNote = 'Free for 14 days. No credit card required.', features = demoFeatures, plans = demoPlans, currency = 'USD',
   questions = demoQuestions, quotes = demoQuotes, footer = demoFooter, preview = <ProductPreview />, onStart, onChoose }: LandingProps) {
   const start = <Button onClick={onStart}>{action}</Button>;
   return (
@@ -184,7 +184,7 @@ export function Landing({ product = 'Acme', logo, headline = 'Plan the work, and
           <Stack gap={2} align="center">
             <Stack direction="row" wrap gap={3} justify="center">
               {start}
-              <Button variant="outline" href="#features">See what it does</Button>
+              <Button variant="outline" href="#features">Explore features</Button>
             </Stack>
             <p className="m-0 text-sm text-fg-secondary">{actionNote}</p>
           </Stack>
@@ -192,7 +192,7 @@ export function Landing({ product = 'Acme', logo, headline = 'Plan the work, and
         </PageSection>
 
         <PageSection id="features" tone="muted" divider size="lg" aria-labelledby="landing-features" className="scroll-mt-16">
-          <Heading level={2} size="2xl" id="landing-features">What it does</Heading>
+          <Heading level={2} size="2xl" id="landing-features">Features</Heading>
           <Grid as="ul" columns={{ base: 1, sm: 2 }} gap={6}>
             {features.map((f) => (
               <li key={f.id} className="flex flex-col gap-3">
@@ -209,14 +209,14 @@ export function Landing({ product = 'Acme', logo, headline = 'Plan the work, and
         <PageSection id="pricing" size="lg" aria-labelledby="landing-pricing" className="scroll-mt-16">
           <Stack gap={2}>
             <Heading level={2} size="2xl" id="landing-pricing">Pricing</Heading>
-            <p className="m-0 text-fg-secondary">Every plan has every feature above. Pay for the people and projects you need.</p>
+            <p className="m-0 text-fg-secondary">Start free and upgrade as your team grows.</p>
           </Stack>
           <Pricing plans={plans} currency={currency} headingLevel={3} onChoose={(id, period) => onChoose?.(id, period)} />
         </PageSection>
 
         {quotes.length ? (
           <PageSection tone="muted" divider size="lg" aria-labelledby="landing-quotes">
-            <Heading level={2} size="2xl" id="landing-quotes">What teams say</Heading>
+            <Heading level={2} size="2xl" id="landing-quotes">Trusted by product teams</Heading>
             <Grid columns={{ base: 1, md: 2 }} gap={6}>
               {quotes.map((q) => <Card key={q.id} padding="lg"><Quote author={q.author} source={q.source} avatar={<Avatar name={q.author} src={q.src} alt="" />}>{q.text}</Quote></Card>)}
             </Grid>
@@ -231,8 +231,8 @@ export function Landing({ product = 'Acme', logo, headline = 'Plan the work, and
         <PageSection tone="muted" divider size="lg" aria-labelledby="landing-last">
           <Card padding="none" className="grid overflow-hidden md:grid-cols-2">
             <div className="flex flex-col items-start justify-center gap-4 p-6 sm:p-10">
-              <Heading level={2} size="2xl" id="landing-last">Try it with your team</Heading>
-              <p className="m-0 text-fg-secondary">Bring one project and two people. You’ll know by Friday.</p>
+              <Heading level={2} size="2xl" id="landing-last">Get started today</Heading>
+              <p className="m-0 text-fg-secondary">Set up your first project in minutes.</p>
               {start}
               <p className="m-0 text-sm text-fg-secondary">{actionNote}</p>
             </div>

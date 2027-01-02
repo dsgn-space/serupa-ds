@@ -1,5 +1,6 @@
 'use client';
 import * as React from 'react';
+import { ThumbUp } from '../../material/outlined';
 import { SkipLink } from '../../components/SkipLink/SkipLink';
 import { Button } from '../../components/Button/Button';
 import { Field } from '../../components/Field/Field';
@@ -26,7 +27,7 @@ import { Stack } from '../../components/Stack/Stack';
    time, each one marked helpful or not. For an app to copy. What it carries (WCAG 2.2):
    - 1.1.1, 1.3.1: the average is stars named in words ("4.3 out of 5") with the count beside it; the split is a list of
      meters, each named by its stars, its value in words ("62 reviews, 55%").
-   - 1.3.1, 2.4.6: each review is an article named by its title, with its stars, who wrote it, when, and "Bought it"
+   - 1.3.1, 2.4.6: each review is an article named by its title, with its stars, who wrote it, when, and "Verified purchase"
      as a word.
    - 4.1.3: changing the filter or the order says how many reviews it shows.
    - 4.1.2: Helpful is a toggle button named by the review it's for, pressed or not; the count beside it follows.
@@ -138,7 +139,7 @@ export function Reviews({ product = 'Featherlight jacket', reviews = demo, pageS
               <Button href="#write" variant="secondary" className="self-start">Write a review</Button>
             </section>
             <section aria-labelledby="reviews-list" className="flex flex-col gap-6 md:col-span-2">
-              <h2 id="reviews-list" className="m-0 text-lg font-semibold">What people say</h2>
+              <h2 id="reviews-list" className="m-0 text-lg font-semibold">Customer reviews</h2>
               <div className="flex flex-wrap items-end gap-3">
                 <Field label="Show">
                   <Select value={stars} onChange={(e) => { setStars(e.target.value); setPages(1); }}
@@ -157,11 +158,11 @@ export function Reviews({ product = 'Featherlight jacket', reviews = demo, pageS
                     <Rating readOnly value={r.stars} size="sm" />
                     <h3 id={`review-${r.id}`} tabIndex={-1} className="m-0 text-lg font-semibold outline-none">{r.title}</h3>
                     <p className="m-0 flex flex-wrap items-center gap-2 text-sm text-fg-secondary">
-                      <Avatar size="sm" name={r.author} src={r.photo} alt="" /><span className="font-medium text-fg">{r.author}</span>·<FormattedDate value={r.date} dateStyle="long" />{r.bought ? <span>· Bought it</span> : null}
+                      <Avatar size="sm" name={r.author} src={r.photo} alt="" /><span className="font-medium text-fg">{r.author}</span>·<FormattedDate value={r.date} dateStyle="long" />{r.bought ? <span>· Verified purchase</span> : null}
                     </p>
                     <p className="m-0">{r.body}</p>
                     <div className="flex flex-wrap items-center gap-3">
-                      <ToggleButton size="sm" variant="outline" pressed={on} onPressedChange={(v) => press(r.id, v)} aria-label={`Helpful: ${r.title}`}><Icon name="thumb_up" size="sm" />Helpful</ToggleButton>
+                      <ToggleButton size="sm" variant="outline" pressed={on} onPressedChange={(v) => press(r.id, v)} aria-label={`Helpful: ${r.title}`}><Icon icon={ThumbUp} size="sm" />Helpful</ToggleButton>
                       <span className="text-sm text-fg-secondary">{helpfulWords(r.helpful + (on ? 1 : 0))}</span>
                     </div>
                   </article>

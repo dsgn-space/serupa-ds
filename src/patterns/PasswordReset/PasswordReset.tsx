@@ -34,7 +34,7 @@ export interface PasswordResetProps {
   start?: PasswordResetStep | undefined;
   /** The email it starts with: for 'choose', the account the link is for. Default: "". */
   email?: string | undefined;
-  /** Send the link to this email. Return its promise: a rejection stays on the step and says the link didn't go. */
+  /** Send reset link to this email. Return its promise: a rejection stays on the step and says the link didn't go. */
   onRequest?: ((email: string) => unknown) | undefined;
   /** Store the new password. Return its promise: a rejection stays on the step and says it wasn't changed. */
   onReset?: ((password: string) => unknown) | undefined;
@@ -134,14 +134,14 @@ export function PasswordReset({ start = 'request', email: email0 = '', onRequest
           {step === 'request' ? (
             <>
               {title('Reset your password')}
-              <p className="m-0">Enter the email you sign in with. We’ll send a link to choose a new password.</p>
+              <p className="m-0">Enter your email and we’ll send you a link to reset your password.</p>
               <form noValidate onSubmit={request} className="flex flex-col gap-4">
                 <Field label="Email" error={emailProblem ?? undefined}>
                   <Input id="reset-email" name="email" type="email" autoComplete="email" spellCheck={false} autoCapitalize="none" value={email}
                     onChange={(e) => { setEmail(e.target.value); if (emailProblem) setEmailProblem(null); }} />
                 </Field>
                 {failed ? <Alert tone="danger">Couldn’t send the link. Check your connection and try again.</Alert> : null}
-                <Button type="submit" loading={busy}>Send the link</Button>
+                <Button type="submit" loading={busy}>Send reset link</Button>
               </form>
               {back}
             </>

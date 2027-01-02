@@ -70,7 +70,7 @@ try {
     if (leftover.length) { broken.push(`${x.name}: ${leftover.join(', ')} still import from this repository`); continue; }
     try {
       await esbuild.build({ entryPoints: [path.join(out, `${x.name}.tsx`)], bundle: true, write: false, format: 'esm', logLevel: 'silent', jsx: 'automatic',
-        alias: { '@diki-stwn/serupa-ds/icons': path.join(PROJECT, 'dist', 'icons.js'), '@diki-stwn/serupa-ds': path.join(PROJECT, 'dist', 'index.js') }, external: ['react', 'react-dom', 'react/jsx-runtime'] });
+        alias: { '@diki-stwn/serupa-ds/icons/outlined': path.join(PROJECT, 'dist', 'icons-outlined.js'), '@diki-stwn/serupa-ds/icons': path.join(PROJECT, 'dist', 'icons.js'), '@diki-stwn/serupa-ds': path.join(PROJECT, 'dist', 'index.js') }, external: ['react', 'react-dom', 'react/jsx-runtime'] });
     } catch (e) { broken.push(`${x.name}: ${(e.errors || [e]).slice(0, 2).map((m) => m.text || m.message).join('; ')}`); }
   }
   t(`every one of the ${data.templates.length} compiles against the built package, as written`, !broken.length, broken.join(' | '));

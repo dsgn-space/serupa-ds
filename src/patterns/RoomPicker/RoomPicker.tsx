@@ -1,5 +1,6 @@
 'use client';
 import * as React from 'react';
+import { Group, PhotoLibrary } from '../../material/outlined';
 import { Badge } from '../../components/Badge/Badge';
 import { Button } from '../../components/Button/Button';
 import { Card } from '../../components/Card/Card';
@@ -15,6 +16,7 @@ import { OfflineBanner } from '../../components/OfflineBanner/OfflineBanner';
 import { Skeleton } from '../../components/Skeleton/Skeleton';
 import { SkipLink } from '../../components/SkipLink/SkipLink';
 import { EmptyLoadFailed } from '../../blocks/EmptyStates/EmptyStates';
+import { ActionBar } from '../../blocks/ActionBar/ActionBar';
 import { SiteHeader } from '../../blocks/SiteHeader/SiteHeader';
 import { useLocale } from '../../internal/provider';
 import { demoRooms } from './roomDemo';
@@ -92,12 +94,12 @@ export function RoomPicker({ rooms = demoRooms, today = '2026-03-11', defaultDat
             <Heading level={1}>Choose your room</Heading>
             <p role="status" className="m-0 text-fg-secondary">
               {!ready ? '' : !dates ? 'Choose your dates to see what the whole stay costs.'
-                : free.length ? `${plural(free.length, 'kind')} of room free for ${plural(nights, 'night')}. Breakfast, taxes and fees are in every price.` : 'Nothing is free for all of these nights. The nearest dates are on each room.'}
+                : free.length ? `${plural(free.length, 'kind')} of room free for ${plural(nights, 'night')}. Prices include breakfast, taxes and fees.` : 'Nothing is free for all of these nights. The nearest dates are on each room.'}
             </p>
           </div>
           <div className="grid grid-cols-1 gap-4 sm:grid-cols-3">
-            <div className="sm:col-span-2"><Field label="When are you coming?"><DateRangePicker min={today} startLabel="Arrive" endLabel="Leave" value={picked} onValueChange={(_, { iso }) => setPicked(iso)} /></Field></div>
-            <Field label="How many guests?"><NumberInput min={1} max={Math.max(...rooms.map((r) => r.sleeps), 1)} value={guestCount} onValueChange={setGuests} /></Field>
+            <div className="sm:col-span-2"><Field label="Dates"><DateRangePicker min={today} startLabel="Arrive" endLabel="Leave" value={picked} onValueChange={(_, { iso }) => setPicked(iso)} /></Field></div>
+            <Field label="Guests"><NumberInput min={1} max={Math.max(...rooms.map((r) => r.sleeps), 1)} value={guestCount} onValueChange={setGuests} /></Field>
           </div>
           {loadFailed ? <EmptyLoadFailed title="Couldn’t load the rooms" onRetry={onRetry} headingLevel={2} /> : loading ? <Card><Skeleton shape="text" lines={8} label="Loading the rooms" /></Card> : (
             <ul role="list" className="m-0 flex list-none flex-col gap-4 p-0">
@@ -110,7 +112,7 @@ export function RoomPicker({ rooms = demoRooms, today = '2026-03-11', defaultDat
                     {photo ? (
                       <div className="relative md:col-span-2">
                         <PhotoButton photo={photo} shape="4 / 3" className="md:h-full" onOpen={() => setViewing({ room: r, index: 0 })} />
-                        {r.photos.length > 1 ? <span aria-hidden="true" className="pointer-events-none absolute bottom-3 left-3 flex items-center gap-1 rounded-full bg-bg px-2 py-1 text-xs font-medium text-fg"><Icon name="photo_library" size="sm" />{r.photos.length}</span> : null}
+                        {r.photos.length > 1 ? <span aria-hidden="true" className="pointer-events-none absolute bottom-3 left-3 flex items-center gap-1 rounded-full bg-bg px-2 py-1 text-xs font-medium text-fg"><Icon icon={PhotoLibrary} size="sm" />{r.photos.length}</span> : null}
                       </div>
                     ) : null}
                     <div className="flex flex-col gap-5 p-6 md:col-span-3">
@@ -119,7 +121,7 @@ export function RoomPicker({ rooms = demoRooms, today = '2026-03-11', defaultDat
                         <p className="m-0 text-fg-secondary">{r.description}</p>
                       </div>
                       <ul role="list" className="m-0 grid list-none grid-cols-2 gap-x-4 gap-y-2 p-0 text-sm">
-                        {[{ icon: 'group' as const, text: `Sleeps ${r.sleeps}` }, ...r.facts].map((f) => <li key={f.text} className="flex items-center gap-2"><Icon name={f.icon} size="sm" className="text-fg-secondary" />{f.text}</li>)}
+                        {[{ icon: Group, text: `Sleeps ${r.sleeps}` }, ...r.facts].map((f) => <li key={f.text} className="flex items-center gap-2"><Icon icon={f.icon} size="sm" className="text-fg-secondary" />{f.text}</li>)}
                       </ul>
                       <div className="mt-auto flex flex-wrap items-end justify-between gap-3">
                         {small ? <Badge>{`Too small for ${guests}`}</Badge> : missing.length ? (
@@ -129,7 +131,7 @@ export function RoomPicker({ rooms = demoRooms, today = '2026-03-11', defaultDat
                           </>
                         ) : (
                           <>
-                            <p className="m-0"><span className="block text-2xl font-semibold tabular-nums">{money(dates ? stayTotal(r, dates) : r.price)}</span><span className="text-sm text-fg-secondary">{dates ? `for ${plural(nights, 'night')}, all in` : 'a night and up, all in'}</span></p>
+                            <p className="m-0"><span className="block text-2xl font-semibold tabular-nums">{money(dates ? stayTotal(r, dates) : r.price)}</span><span className="text-sm text-fg-secondary">{dates ? `for ${plural(nights, 'night')} total` : 'a night and up total'}</span></p>
                             {dates ? <Button variant={on ? 'primary' : 'secondary'} startIcon={on ? 'check' : undefined} aria-pressed={on} aria-label={`${on ? 'Chosen' : 'Choose'}: ${name}`} onClick={() => setChosen(r.id)}>{on ? 'Chosen' : 'Choose'}</Button> : null}
                           </>
                         )}
@@ -142,12 +144,9 @@ export function RoomPicker({ rooms = demoRooms, today = '2026-03-11', defaultDat
           )}
         </Container>
         {room && dates && ready ? (
-          <section aria-label="Your stay" className="sticky bottom-0 z-sticky border-t border-separator bg-bg">
-            <Container size="lg" className="flex items-center justify-between gap-4 py-3">
-              <p className="m-0 min-w-0"><span className="block text-lg font-semibold tabular-nums">{money(stayTotal(room, dates))}</span><span className="text-sm text-fg-secondary">{`${room.name}, ${range(dates)}`}</span></p>
-              <Button size="lg" className="shrink-0" onClick={() => onContinue?.({ ...dates, room: room.id, guests, total: stayTotal(room, dates) })}>Continue</Button>
-            </Container>
-          </section>
+          <ActionBar label="Your stay" sticky action={<Button size="lg" onClick={() => onContinue?.({ ...dates, room: room.id, guests, total: stayTotal(room, dates) })}>Continue</Button>}>
+            <p className="m-0"><span className="block text-lg font-semibold tabular-nums">{money(stayTotal(room, dates))}</span><span className="text-sm text-fg-secondary">{`${room.name}, ${range(dates)}`}</span></p>
+          </ActionBar>
         ) : null}
         <PhotoViewer photos={viewing?.room.photos ?? []} index={viewing?.index ?? null} onIndex={(index) => setViewing((v) => (v && index !== null ? { ...v, index } : null))} />
       </main>

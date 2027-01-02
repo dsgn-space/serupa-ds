@@ -12,13 +12,13 @@ const meta = {
 export default meta;
 type Story = StoryObj<typeof meta>;
 
-/** Nothing chosen yet. */
+/** The second amount is chosen to start with, so the button says what it takes. */
 export const Default: Story = {};
 
 /** In euros. */
 export const Euros: Story = { args: { currency: 'EUR', amounts: [{ amount: 15, buys: 'A school bag with books' }, { amount: 40, buys: 'A term of lunches' }] } };
 
-/** Giving fails. Choose an amount and press Give: it says so, nothing's charged, and everything stays. */
+/** Giving fails. Choose an amount and press Donate: it says so, nothing's charged, and everything stays. */
 export const GiveFails: Story = { tags: ['!visual'], args: { onGive: () => new Promise((_, no) => setTimeout(() => no(new Error('declined')), 600)) } };
 
 /** Offline: the page as it was loaded, with “You’re offline” at the top and what still works. */

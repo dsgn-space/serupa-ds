@@ -27,7 +27,7 @@ export interface StatusTrackerProps extends Omit<React.HTMLAttributes<HTMLDivEle
   days: StatusDay[];
   /** What it tracks ("API"): names the strip for screen readers. */
   label: string;
-  /** The line under the strip. Default: "99.8% up over 90 days, 2 incidents", worked out from days; null for none. */
+  /** The line under the strip. Default: "99.8% uptime, 2 incidents in 90 days", worked out from days; null for none. */
   summary?: React.ReactNode | null | undefined;
   /** A key to the four states under the strip. Default: true. */
   legend?: boolean | undefined;
@@ -79,7 +79,7 @@ function StatusTrackerRender({ ref, ...props }: StatusTrackerProps & React.RefAt
   const incidents = known.filter((d) => d.state !== 'up').length;
   // A day not up never rounds to 100% up: 99.95% says 99.9%.
   const percent = numberFormat(locale, { style: 'percent', maximumFractionDigits: 1 }).format(upShare < 1 ? Math.min(upShare, 0.999) : 1);
-  // With no days there's nothing to sum up, rather than "100% up over 0 days".
+  // With no days there's nothing to sum up, rather than "100% uptime in 0 days".
   const summary = props.summary === undefined ? (days.length ? L.statusSummary(percent, days.length, incidents) : null) : props.summary;
 
   const current = Math.min(Math.max(at ?? days.length - 1, 0), days.length - 1);

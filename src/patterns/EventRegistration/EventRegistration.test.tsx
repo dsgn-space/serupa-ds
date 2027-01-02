@@ -16,11 +16,11 @@ const event: EventDetails = {
 };
 const good: Registration = { ticket: 'general', count: 2, name: 'Ana Lima', email: 'ana@example.com', needs: '', waitlist: false };
 
-// Event registration: when (in the event's own time zone) and where, places left in words, tickets with a total,
-// a summary of what's missing that takes focus, an answer with a calendar file, and a waiting list once it's full.
+// Event registration: when (in the event's own time zone) and where, spots left in words, tickets with a total,
+// a summary of what's missing that takes focus, an answer with a calendar file, and a waitlist once it's full.
 describe('Patterns/Event registration', () => {
-  test('places left in words, what\'s wrong with a registration, and the calendar file', () => {
-    expect([placesWords(13, 'en-US'), placesWords(1, 'en-US'), placesWords(0, 'en-US')]).toEqual(['13 places left', '1 place left', 'Full']);
+  test('spots left in words, what\'s wrong with a registration, and the calendar file', () => {
+    expect([placesWords(13, 'en-US'), placesWords(1, 'en-US'), placesWords(0, 'en-US')]).toEqual(['13 spots left', '1 spot left', 'Full']);
     expect(registrationProblems(good, 13)).toEqual({});
     expect(Object.keys(registrationProblems({ ...good, ticket: '', count: 0, name: '', email: '' }, 13))).toEqual(['ticket', 'count', 'name', 'email']);
     expect(latin(registrationProblems({ ...good, count: 3 }, 2).count)).toBe('Choose from 1 to 2 tickets.');
@@ -32,15 +32,14 @@ describe('Patterns/Event registration', () => {
     expect(ics).toContain('LOCATION:Room 1\\; Floor 5\\, Jakarta');
   });
 
-  test('one main and h1, the skip link first, the time in the event\'s own zone, and places as a meter with words', async () => {
+  test('one main and h1, the skip link first, the time in the event\'s own zone, and the spots left in words', async () => {
     await render(<EventRegistration event={event} />);
     await userEvent.tab();
     expect(active().getAttribute('href')).toBe('#main');
     expect([document.querySelectorAll('main').length, document.querySelector('h1')?.textContent]).toEqual([1, 'Design systems meetup']);
     expect(document.querySelector('time')?.getAttribute('dateTime')).toBe('2026-03-12T18:30:00+07:00');
     expect(document.body.textContent).toContain('Jakarta time (UTC+7)');
-    const meter = document.querySelector('[role="meter"]')!;
-    expect(meter.getAttribute('aria-valuetext')).toMatch(/places left$/);
+    expect(document.getElementById('event-left')?.textContent).toMatch(/spots left$/);
   });
 
   test('the total follows the ticket and how many; Register with problems: a summary takes focus and its links reach each field', async () => {
@@ -48,15 +47,16 @@ describe('Patterns/Event registration', () => {
     const screen = await render(<EventRegistration event={event} onRegister={onRegister} />);
     await screen.getByRole('button', { name: 'Register' }).click();
     await expect.poll(() => active().textContent).toMatch(/^There are \S+ problems/);
-    expect(screen.getByRole('link', { name: /^Enter|^Choose/ }).elements().map((e) => e.getAttribute('href'))).toEqual(['#event-ticket', '#event-name', '#event-email']);
-    await screen.getByRole('link', { name: 'Choose a ticket.' }).click();
-    await expect.poll(() => active().getAttribute('type')).toBe('radio');
+    expect(screen.getByRole('link', { name: /^Enter|^Choose/ }).elements().map((e) => e.getAttribute('href'))).toEqual(['#event-name', '#event-email']);
+    await screen.getByRole('link', { name: /^Enter your name/ }).click();
+    await expect.poll(() => active().id).toBe('event-name');
     const total = () => document.getElementById('event-total')?.textContent;
-    expect(total()).toBe('Choose a ticket to see your total.');   // never an empty line, as in Donation
+    const general = total();   // the first ticket is chosen to start with, so there's always a total
+    expect(general).toMatch(/^Total /);
     await screen.getByRole('radio', { name: /^Student/ }).click();
-    await expect.poll(total).toMatch(/^Total: /);
+    await expect.poll(total).not.toBe(general);
     const one = total();
-    await screen.getByRole('spinbutton', { name: /^How many tickets/ }).click();
+    await screen.getByRole('spinbutton', { name: /^Quantity/ }).click();
     await userEvent.keyboard('{ArrowUp}');
     await expect.poll(() => document.getElementById('event-count')?.getAttribute('aria-valuenow')).toBe('2');
     await expect.poll(total).not.toBe(one);
@@ -69,27 +69,36 @@ describe('Patterns/Event registration', () => {
     await screen.getByRole('radio', { name: /^General/ }).click();
     await screen.getByRole('textbox', { name: /^Your name/ }).fill(' Ana Lima ');
     await screen.getByRole('textbox', { name: /^Email/ }).fill('ana@example.com');
-    await screen.getByRole('textbox', { name: /^Anything that would make/ }).fill('A seat near the front, please.');
+    await screen.getByRole('textbox', { name: /^Accessibility or dietary/ }).fill('A seat near the front, please.');
     await screen.getByRole('button', { name: 'Register' }).click();
-    await expect.poll(() => active().textContent).toBe('You’re going');
+    await expect.poll(() => active().textContent).toBe('You’re registered');
     expect(onRegister).toHaveBeenCalledWith({ ticket: 'general', count: 1, name: 'Ana Lima', email: 'ana@example.com', needs: 'A seat near the front, please.', waitlist: false });
     expect(screen.getByRole('link', { name: 'Add to your calendar' }).element().getAttribute('href')).toMatch(/^data:text\/calendar/);
   });
 
-  test('full: the waiting list, with no tickets to choose; a send that fails says so and keeps the fields', async () => {
+  test('full: the waitlist, with no tickets to choose; a send that fails says so and keeps the fields', async () => {
     const onRegister = vi.fn().mockRejectedValueOnce(new Error('offline')).mockResolvedValueOnce(undefined);
     const screen = await render(<EventRegistration event={{ ...event, taken: 60 }} onRegister={onRegister} />);
-    expect(document.querySelector('[role="meter"]')?.getAttribute('aria-valuetext')).toBe('Full');
+    expect(document.getElementById('event-left')?.textContent).toBe('Full');
     expect(document.querySelectorAll('input[type="radio"]')).toHaveLength(0);
     await screen.getByRole('textbox', { name: /^Your name/ }).fill('Ana');
     await screen.getByRole('textbox', { name: /^Email/ }).fill('ana@example.com');
-    await screen.getByRole('button', { name: 'Join the waiting list' }).click();
-    await expect.poll(alertText).toContain('Couldn’t register you.');
+    await screen.getByRole('button', { name: 'Join waitlist' }).click();
+    await expect.poll(alertText).toContain('We couldn’t complete your registration.');
     expect((document.getElementById('event-name') as HTMLInputElement).value).toBe('Ana');
-    await screen.getByRole('button', { name: 'Join the waiting list' }).click();
-    await expect.poll(() => active().textContent).toBe('You’re on the waiting list');
+    await screen.getByRole('button', { name: 'Join waitlist' }).click();
+    await expect.poll(() => active().textContent).toBe('You’re on the waitlist');
     expect(onRegister).toHaveBeenLastCalledWith({ ticket: '', count: 0, name: 'Ana', email: 'ana@example.com', needs: '', waitlist: true });
   });
+});
+
+test('about, the schedule with its speakers, the host and who\'s going show when given, and nothing stands in for them when not', async () => {
+  const screen = await render(<EventRegistration />);
+  const heads = () => screen.getByRole('heading', { level: 2 }).elements().map((h) => latin(h.textContent));
+  expect(heads()).toEqual(['Get tickets', 'About this event', 'Schedule', 'Hosted by', '47 going']);
+  expect(screen.getByRole('list').filter({ hasText: 'Doors open' }).getByRole('listitem').elements()).toHaveLength(5);
+  await screen.rerender(<EventRegistration event={event} />);
+  expect(heads()).toEqual(['Get tickets']);
 });
 
 describe('EventRegistration: a second press before the first send settles sends nothing', () => {
@@ -108,28 +117,28 @@ describe('EventRegistration: a second press before the first send settles sends 
 });
 
 describe('EventRegistration: Gemini, 24 December, AUD-003', () => {
-  test('an event that fills up while the form is open lets people join the waiting list', async () => {
+  test('an event that fills up while the form is open lets people join the waitlist', async () => {
     const onRegister = vi.fn(() => Promise.resolve());
     const screen = await render(<EventRegistration event={event} onRegister={onRegister} />);
     await screen.rerender(<EventRegistration event={{ ...event, taken: event.capacity }} onRegister={onRegister} />);
     await screen.getByRole('textbox', { name: /^Your name/ }).fill('Ana');
     await screen.getByRole('textbox', { name: /^Email/ }).fill('ana@example.com');
-    await screen.getByRole('button', { name: 'Join the waiting list' }).click();
-    await expect.poll(() => active().textContent).toBe('You’re on the waiting list');
+    await screen.getByRole('button', { name: 'Join waitlist' }).click();
+    await expect.poll(() => active().textContent).toBe('You’re on the waitlist');
     expect(onRegister).toHaveBeenCalledWith(expect.objectContaining({ waitlist: true, ticket: '', count: 0 }));
   });
-  test('a place coming free asks for a ticket again', async () => {
+  test('a spot opening up while the form is open registers with a ticket', async () => {
     const onRegister = vi.fn(() => Promise.resolve());
     const screen = await render(<EventRegistration event={{ ...event, taken: event.capacity }} onRegister={onRegister} />);
     await screen.rerender(<EventRegistration event={event} onRegister={onRegister} />);
     await screen.getByRole('textbox', { name: /^Your name/ }).fill('Ana');
     await screen.getByRole('textbox', { name: /^Email/ }).fill('ana@example.com');
     await screen.getByRole('button', { name: 'Register' }).click();
-    await expect.poll(() => document.body.textContent).toContain('Choose a ticket.');
-    expect(onRegister).not.toHaveBeenCalled();
+    await expect.poll(() => active().textContent).toBe('You’re registered');
+    expect(onRegister).toHaveBeenCalledWith(expect.objectContaining({ waitlist: false, ticket: 'general', count: 1 }));
   });
 
-  test('with one place left, the count asks for one ticket', () => {
+  test('with one spot left, the count asks for one ticket', () => {
     expect(latin(registrationProblems({ ...good, count: 2 }, 1).count)).toBe('Choose 1 ticket.');
     expect(latin(registrationProblems({ ...good, count: 9 }, 4).count)).toBe('Choose from 1 to 4 tickets.');
   });

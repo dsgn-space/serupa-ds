@@ -1,5 +1,6 @@
 'use client';
 import * as React from 'react';
+import { CalendarMonth, Group, HowToReg, Payments, PersonSearch } from '../../material/outlined';
 import { Avatar } from '../../components/Avatar/Avatar';
 import { Alert } from '../../components/Alert/Alert';
 import { Button } from '../../components/Button/Button';
@@ -24,7 +25,7 @@ import { demoMembers, findMembers, type GymMember } from './gymMembers';
 /* Member check-in: the desk at the gym's door. Scan a card or type three letters, press Enter, next. For an app to copy.
    What it carries (WCAG 2.2):
    - 2.1.1, 2.4.3: one field does it all. Enter lets the person in, and focus comes back.
-   - 1.4.1: whether someone can come in is a sentence and an icon with a name, not only a color.
+   - 1.4.1: whether someone active is a sentence and an icon with a name, not only a color.
    - 3.3.3: a stop says why, and what the desk can do about it.
    - 3.3.4: Enter never lets in someone with a stop, and every check-in can be undone.
    - 4.1.3: who was found, and who came in, are said without moving focus.
@@ -60,10 +61,10 @@ export interface MemberCheckInProps {
 
 // The places in this app. Yours go here.
 const PLACES: WorkspaceGroup[] = [{ links: [
-  { label: 'Check-in', href: '#check-in', icon: 'how_to_reg' },
-  { label: 'Members', href: '#members', icon: 'group' },
-  { label: 'Classes', href: '#classes', icon: 'calendar_month' },
-  { label: 'Payments', href: '#payments', icon: 'payments' },
+  { label: 'Check-in', href: '#check-in', icon: HowToReg },
+  { label: 'Members', href: '#members', icon: Group },
+  { label: 'Classes', href: '#classes', icon: CalendarMonth },
+  { label: 'Payments', href: '#payments', icon: Payments },
   { label: 'Reports', href: '#reports', icon: 'bar_chart' },
 ] }];
 
@@ -111,9 +112,9 @@ export function MemberCheckIn({ members: start = demoMembers, defaultSearch = ''
     <Workspace current="Check-in" product="Acme Gym" nav={PLACES} person={{ name: 'Rina Wulandari', detail: 'Front desk' }} busy={loading && !loadFailed}>
       <Stack gap={8}>
         <OfflineBanner online={online} placement="inline">You can find people in the list as it was. Letting them in is saved when you’re back.</OfflineBanner>
-        <Heading level={1}>Who’s here?</Heading>
+        <Heading level={1}>Member check-in</Heading>
         {waiting ? (loadFailed ? <EmptyLoadFailed title="Couldn’t load the members" onRetry={onRetry} headingLevel={2} /> : <Card><Skeleton shape="text" lines={8} label="Loading the members" /></Card>)
-          : !members.length ? <EmptyState icon="group" headingLevel={2} title="No members yet" description="People show up here when they join." /> : (
+          : !members.length ? <EmptyState icon={Group} headingLevel={2} title="No members yet" description="Members will appear here when they join." /> : (
             <div className="grid grid-cols-1 items-start gap-8 lg:grid-cols-3">
               <div className="flex min-w-0 flex-col gap-5 lg:col-span-2">
                 <form role="search" onSubmit={(e) => { e.preventDefault(); if (shown && !shown.stop && !shown.cameIn) save(shown, 'in'); }}>
@@ -121,7 +122,7 @@ export function MemberCheckIn({ members: start = demoMembers, defaultSearch = ''
                     <SearchInput ref={field} size="lg" autoComplete="off" value={text} onChange={(e) => type(e.target.value)} />
                   </Field>
                 </form>
-                <p role="status" className="sr-only">{welcome ? `${welcome.name} is in` : !text.trim() ? '' : shown ? `${shown.name}. ${shown.cameIn ? 'Already in' : shown.stop ? shown.stop.title : 'Can come in. Press Enter.'}${others.length ? ` ${others.length} more found` : ''}` : 'Nobody found'}</p>
+                <p role="status" className="sr-only">{welcome ? `${welcome.name} is in` : !text.trim() ? '' : shown ? `${shown.name}. ${shown.cameIn ? 'Already in' : shown.stop ? shown.stop.title : 'Active. Press Enter to check in.'}${others.length ? ` ${others.length} more found` : ''}` : 'Nobody found'}</p>
                 {shown ? (
                   <Card as="section" variant="elevated" aria-labelledby={`${ids}-who`} className="flex flex-col gap-6">
                     <div className="flex items-center gap-5">
@@ -133,34 +134,34 @@ export function MemberCheckIn({ members: start = demoMembers, defaultSearch = ''
                     </div>
                     {shown.cameIn ? <p className="m-0 flex items-center gap-2 text-lg"><Icon name="check_circle" className="text-success" aria-hidden="true" />{`Came in at ${time(shown.cameIn)}`}</p>
                       : shown.stop ? <Alert tone="warning" title={shown.stop.title}>{shown.stop.detail}</Alert>
-                        : <div className="flex flex-col gap-2"><p className="m-0 flex items-center gap-2 text-lg"><Icon name="check_circle" className="text-success" aria-hidden="true" />Can come in</p>{shown.note ? <p className="m-0 text-lg">{shown.note}</p> : null}</div>}
+                        : <div className="flex flex-col gap-2"><p className="m-0 flex items-center gap-2 text-lg"><Icon name="check_circle" className="text-success" aria-hidden="true" />Active</p>{shown.note ? <p className="m-0 text-lg">{shown.note}</p> : null}</div>}
                     <div className="flex flex-col gap-3 sm:flex-row">
                       {shown.cameIn ? <Button size="lg" variant="secondary" onClick={() => save(shown, 'undo')}>Undo the check-in</Button>
-                        : !shown.stop ? <Button size="lg" onClick={() => save(shown, 'in')}>Let them in</Button> : (
+                        : !shown.stop ? <Button size="lg" onClick={() => save(shown, 'in')}>Check in</Button> : (
                           <>
                             {shown.stop.owes ? <Button size="lg" onClick={() => save(shown, 'paid')}>{`They paid ${money(shown.stop.owes)}`}</Button> : null}
-                            <Button size="lg" variant="secondary" onClick={() => save(shown, 'once')}>Let them in this once</Button>
+                            <Button size="lg" variant="secondary" onClick={() => save(shown, 'once')}>Check in this once</Button>
                           </>
                         )}
                     </div>
                   </Card>
-                ) : text.trim() ? <EmptyState icon="person_search" headingLevel={2} title={`Nobody called “${text.trim()}”`} description="Try their phone number, or the number on their card." />
+                ) : text.trim() ? <EmptyState icon={PersonSearch} headingLevel={2} title={`Nobody called “${text.trim()}”`} description="Try a phone number or card number." />
                   : welcome ? (
                     <Card className="flex flex-row flex-wrap items-center gap-5 bg-success-subtle">
                       <Avatar size="xl" name={welcome.name} aria-hidden="true" />
                       <div className="min-w-0 flex-1"><Heading level={2} size="2xl">{`${welcome.name} is in`}</Heading>{welcome.note ? <p className="m-0 text-lg">{welcome.note}</p> : null}</div>
                       <Button variant="secondary" onClick={() => save(welcome, 'undo')}>Undo</Button>
                     </Card>
-                  ) : <Card variant="filled"><p className="m-0 text-fg-secondary">Ready for the next person. Press Enter to let in the one that shows up.</p></Card>}
+                  ) : <Card variant="filled"><p className="m-0 text-fg-secondary">Ready for the next person. Press Enter to check in to let in the one that shows up.</p></Card>}
                 {others.length ? (
                   <section aria-labelledby={`${ids}-others`} className="flex flex-col gap-3">
-                    <Heading level={2} size="base" id={`${ids}-others`} className="text-fg-secondary">Or is it</Heading>
+                    <Heading level={2} size="base" id={`${ids}-others`} className="text-fg-secondary">Other matches</Heading>
                     <ul role="list" className="m-0 flex list-none flex-wrap gap-3 p-0">{others.map((m) => <li key={m.id}><Button variant="secondary" onClick={() => { setPicked(m.id); field.current?.focus(); }}>{m.name}</Button></li>)}</ul>
                   </section>
                 ) : null}
               </div>
               <Card as="section" aria-labelledby={`${ids}-in`} className="flex flex-col gap-5">
-                <Heading level={2} size="lg" id={`${ids}-in`}>In the gym</Heading>
+                <Heading level={2} size="lg" id={`${ids}-in`}>Checked in now</Heading>
                 <Meter value={inside.now + extra} max={inside.most} label="People" showValue formatValue={(n) => `${n} of ${inside.most}`} />
                 {came.length ? (
                   <ul role="list" aria-label="Just came in" className="m-0 flex list-none flex-col gap-4 p-0">

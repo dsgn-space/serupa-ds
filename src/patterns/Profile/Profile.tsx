@@ -67,7 +67,7 @@ export interface ProfileProps {
   online?: boolean | undefined;
 }
 
-const demo: ProfileInfo = { name: 'Ana Lima', bio: 'Product designer. I draw interfaces, maps and the odd cat.', location: 'Bandung, Indonesia', website: 'https://ana.example.com', photo: ANA, timeZone: 'Asia/Jakarta' };
+const demo: ProfileInfo = { name: 'Ana Lima', bio: 'Product designer working on design systems and accessibility.', location: 'Bandung, Indonesia', website: 'https://ana.example.com', photo: ANA, timeZone: 'Asia/Jakarta' };
 
 /** What's wrong with the profile, by field, or {} when it can be saved. */
 export function profileProblems(p: Pick<ProfileInfo, 'name' | 'website' | 'bio'>, bioLimit = 160): Partial<Record<'name' | 'website' | 'bio', string>> {
@@ -152,7 +152,7 @@ export function Profile({ profile: start = demo, bioLimit = 160, onSave, loading
         <Stack gap={0}>
           <OfflineBanner online={online} placement="inline" className="mb-6">Your changes stay here. Saving them needs a connection.</OfflineBanner>
           <PageHeader breadcrumb={[{ label: 'Settings', href: '#settings' }, { label: 'Profile' }]} title="Profile"
-            description="What other people see of you." />
+            description="This information is visible to your team." />
 
           <div className="pt-6">
             {loadFailed ? <EmptyLoadFailed title="Couldn’t load your profile" onRetry={onRetry} headingLevel={2} />
@@ -164,13 +164,13 @@ export function Profile({ profile: start = demo, bioLimit = 160, onSave, loading
                     <p className="m-0 text-sm text-fg-secondary">Fields marked * are required.</p>
                     <div className="flex flex-wrap items-center gap-4">
                       <Avatar size="xl" name={draft.name || saved.name} src={photo || undefined} alt={photo ? `Photo of ${draft.name || saved.name}` : undefined} />
-                      {draft.photo && !files.length ? <Button variant="outline" size="sm" onClick={() => edit({ photo: '' })}>Remove photo</Button> : null}
+                      {draft.photo && !files.length ? <Button variant="outline" onClick={() => edit({ photo: '' })}>Remove photo</Button> : null}
                     </div>
-                    <Field label="Photo" hint="A square JPEG or PNG works best, up to 2 MB." optional>
+                    <Field label="Photo" hint="Square JPEG or PNG, up to 2 MB." optional>
                       <FileUpload id="profile-photo" accept="image/png,image/jpeg,image/webp" maxSize={2 * 1024 * 1024} files={files} onFilesChange={(f) => { setFiles(f.slice(-1)); setCrop(null); if (status !== 'saving') setStatus('idle'); }} />
                     </Field>
                     {preview ? (
-                      <Field label="Frame your photo" hint="Drag it, or use the arrow keys, to choose what shows in the circle; the slider zooms.">
+                      <Field label="Frame your photo" hint="Drag to reposition and use the slider to zoom.">
                         <ImageCropper key={preview} src={preview} aspect={1} shape="circle" onCropChange={setCrop} />
                       </Field>
                     ) : null}
@@ -198,7 +198,7 @@ export function Profile({ profile: start = demo, bioLimit = 160, onSave, loading
                   </form>
                   <Card>
                     <section aria-labelledby="preview" className="flex flex-col items-start gap-4">
-                      <h2 id="preview" className="m-0 text-lg font-semibold">How others see it</h2>
+                      <h2 id="preview" className="m-0 text-lg font-semibold">Preview</h2>
                       <Avatar size="xl" name={draft.name || saved.name} src={photo || undefined} alt="" />
                       <p className="m-0 text-base font-semibold">{draft.name.trim() || 'Your name'}</p>
                       {draft.bio ? <p className="m-0 wrap-break-word">{draft.bio}</p> : null}

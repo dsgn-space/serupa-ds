@@ -20,30 +20,30 @@ describe('Patterns/Help center', () => {
 
   test('one main and h1, topics linked by their titles, the questions, and the form last, saying who answers and when', async () => {
     const screen = await render(<HelpCenter email="budi@example.com" replyTime="within two hours" />);
-    expect([document.querySelectorAll('main').length, document.querySelector('h1')?.textContent]).toEqual([1, 'Help']);
+    expect([document.querySelectorAll('main').length, document.querySelector('h1')?.textContent]).toEqual([1, 'How can we help?']);
     await expect.element(screen.getByRole('link', { name: 'Billing' })).toHaveAttribute('href', '#help-billing');
     // The copy is in American spelling, like the rest of the library's.
-    await expect.element(screen.getByText('Plans, invoices, refunds and canceling.')).toBeVisible();
+    await expect.element(screen.getByText('Plans, invoices and refunds.')).toBeVisible();
     expect(screen.getByRole('heading', { level: 3 }).elements().map((h) => h.textContent).slice(0, 4))
       .toEqual(['Getting started', 'Your account', 'Billing', 'Your data']);
     await expect.element(screen.getByRole('button', { name: 'How do I cancel my plan?' })).toBeVisible();
     const h2s = screen.getByRole('heading', { level: 2 }).elements().map((h) => h.textContent);
-    expect(h2s.at(-1)).toBe('Write to us');
-    expect(document.querySelector('#contact')!.textContent).toContain('answers within two hours, by email to budi@example.com');
+    expect(h2s.at(-1)).toBe('Contact support');
+    expect(document.querySelector('#contact')!.textContent).toContain('We reply to budi@example.com within two hours.');
     await userEvent.tab();
     expect(active().getAttribute('href')).toBe('#main');
   });
 
   test('one search over the topics and the questions says how many match, and points to a person when none do', async () => {
     const screen = await render(<HelpCenter />);
-    const search = screen.getByRole('searchbox', { name: 'Search for an answer' });
+    const search = screen.getByRole('searchbox', { name: 'Search help articles' });
     const status = () => document.querySelector('main [role="search"] [role="status"]')!.textContent;
     await search.fill('billing');
     await expect.poll(status).toMatch(/^[2٢] results$/);
     expect(screen.getByRole('link', { name: 'Your account' }).elements()).toHaveLength(0);
     await search.fill('mfa');
     await expect.poll(status).toMatch(/^[1١] result$/);
-    await expect.element(screen.getByRole('button', { name: 'How do I turn on two-step verification?' })).toBeVisible();
+    await expect.element(screen.getByRole('button', { name: 'How do I turn on two-factor authentication?' })).toBeVisible();
     await search.fill('zebra');
     await expect.poll(status).toContain('Nothing matches “zebra”');
     await screen.getByRole('button', { name: 'Clear', exact: false }).click();
@@ -54,11 +54,11 @@ describe('Patterns/Help center', () => {
   test('Send names what\'s missing and focuses it; a fixed problem goes at once', async () => {
     const onSend = vi.fn();
     const screen = await render(<HelpCenter onSend={onSend} />);
-    await screen.getByRole('button', { name: 'Send' }).click();
+    await screen.getByRole('button', { name: 'Send message' }).click();
     await expect.poll(() => shown('Choose what your message is about.')).toBe(1);
     await expect.poll(() => shown('Write what happened, or what you’re trying to do.')).toBe(1);
     expect(active().id).toBe('help-topic');
-    await screen.getByRole('combobox', { name: /^What is it about/ }).selectOptions('Billing');
+    await screen.getByRole('combobox', { name: /^Topic/ }).selectOptions('Billing');
     expect(own('Choose what your message is about.')).toHaveLength(0);
     await expect.poll(() => shown('Write what happened, or what you’re trying to do.')).toBe(1);
     expect(onSend).not.toHaveBeenCalled();
@@ -68,16 +68,16 @@ describe('Patterns/Help center', () => {
     let fail = true;
     const onSend = vi.fn(() => (fail ? Promise.reject(new Error('offline')) : Promise.resolve()));
     const screen = await render(<HelpCenter onSend={onSend} />);
-    await screen.getByRole('combobox', { name: /^What is it about/ }).selectOptions('Billing');
-    await screen.getByRole('textbox', { name: /^Your message/ }).fill('I was charged twice.');
-    await screen.getByRole('button', { name: 'Send' }).click();
-    await expect.element(screen.getByText(/^Couldn’t send your message./)).toBeVisible();
-    await expect.element(screen.getByRole('textbox', { name: /^Your message/ })).toHaveValue('I was charged twice.');
+    await screen.getByRole('combobox', { name: /^Topic/ }).selectOptions('Billing');
+    await screen.getByRole('textbox', { name: /^Message/ }).fill('I was charged twice.');
+    await screen.getByRole('button', { name: 'Send message' }).click();
+    await expect.element(screen.getByText(/^We couldn’t send your message./)).toBeVisible();
+    await expect.element(screen.getByRole('textbox', { name: /^Message/ })).toHaveValue('I was charged twice.');
     fail = false;
-    await screen.getByRole('button', { name: 'Send' }).click();
+    await screen.getByRole('button', { name: 'Send message' }).click();
     await expect.poll(() => active().textContent).toBe('We got your message');
     expect(onSend.mock.calls.at(-1)).toEqual([{ topic: 'Billing', message: 'I was charged twice.' }]);
-    expect(screen.getByRole('textbox', { name: /^Your message/ }).elements()).toHaveLength(0);
+    expect(screen.getByRole('textbox', { name: /^Message/ }).elements()).toHaveLength(0);
   });
 
   test('it can open on any step: what\'s missing named, a failed send with the words kept, or sent without taking focus', async () => {
@@ -85,11 +85,11 @@ describe('Patterns/Help center', () => {
     await expect.poll(() => shown('Write what happened, or what you’re trying to do.')).toBe(1);
     expect(own('Choose what your message is about.')).toHaveLength(0);
     await screen.rerender(<HelpCenter key="send" failed="send" initial={{ topic: 'Billing', message: 'I was charged twice.' }} />);
-    await expect.element(screen.getByText(/^Couldn’t send your message./)).toBeVisible();
-    await expect.element(screen.getByRole('textbox', { name: /^Your message/ })).toHaveValue('I was charged twice.');
+    await expect.element(screen.getByText(/^We couldn’t send your message./)).toBeVisible();
+    await expect.element(screen.getByRole('textbox', { name: /^Message/ })).toHaveValue('I was charged twice.');
     await screen.rerender(<HelpCenter key="sent" start="sent" email="budi@example.com" />);
     await expect.element(screen.getByRole('heading', { name: 'We got your message' })).toBeVisible();
-    expect(document.querySelector('main')!.textContent).toContain('by email to budi@example.com');
+    expect(document.querySelector('main')!.textContent).toContain('We’ll reply to budi@example.com');
     expect(active().textContent).not.toBe('We got your message');
   });
 
@@ -109,9 +109,9 @@ describe('HelpCenter: one send at a time', () => {
   test('a second press before the first send settles sends nothing', async () => {
     const onSend = vi.fn(() => new Promise<void>(() => {}));
     const screen = await render(<HelpCenter onSend={onSend} />);
-    await screen.getByRole('combobox', { name: /^What is it about/ }).selectOptions('Billing');
-    await screen.getByRole('textbox', { name: /^Your message/ }).fill('I was charged twice.');
-    const form = (screen.getByRole('button', { name: 'Send' }).element() as HTMLButtonElement).form!;
+    await screen.getByRole('combobox', { name: /^Topic/ }).selectOptions('Billing');
+    await screen.getByRole('textbox', { name: /^Message/ }).fill('I was charged twice.');
+    const form = (screen.getByRole('button', { name: 'Send message' }).element() as HTMLButtonElement).form!;
     form.requestSubmit();
     form.requestSubmit();
     await expect.poll(() => onSend.mock.calls.length).toBe(1);

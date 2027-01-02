@@ -17,7 +17,7 @@ const small: InvoiceInfo = {
   lines: [{ id: 'l1', description: 'Logo refresh', quantity: 1, price: 650 }], taxRate: 0.11, pdf: '#inv-2038.pdf',
 };
 
-/** Due in 11 days: the amount to pay, "Due" in a badge and the day in a sentence, the lines as a table, Pay and Download. */
+/** Due in 11 days: the amount due, "Due" in a badge and the day in a sentence, the lines as a table, Pay and Download. */
 export const Default: Story = {};
 
 /** Overdue: the badge says so, and the sentence says by how long and when it was due. */

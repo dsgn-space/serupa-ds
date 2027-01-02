@@ -11,7 +11,7 @@ const meta = {
 export default meta;
 type Story = StoryObj<typeof meta>;
 
-/** Two letters found three people. Press Enter to let in the first, or keep typing. */
+/** Two letters found three people. Press Enter to check in to let in the first, or keep typing. */
 export const Default: Story = { args: { defaultSearch: 'an' } };
 
 /** The field on its own, ready for the next person. */

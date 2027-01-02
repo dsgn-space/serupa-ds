@@ -1,5 +1,6 @@
 'use client';
 import * as React from 'react';
+import { Event as EventIcon } from '../../material/outlined';
 import { Avatar } from '../../components/Avatar/Avatar';
 import { FormattedDate } from '../../components/FormattedDate/FormattedDate';
 import { Icon } from '../../components/Icon/Icon';
@@ -173,7 +174,7 @@ export function TaskBoard({ title = 'Sprint 42', columns: start = demo, onMove, 
       {t.assignee || t.tag || t.due ? (
         <span className="flex flex-wrap items-center gap-2 text-sm text-fg-secondary">
           {t.tag ? <Badge tone={t.tag === 'Bug' ? 'danger' : 'info'}>{t.tag}</Badge> : null}
-          {t.due ? <span className="inline-flex items-center gap-1"><Icon name="event" size="sm" /><FormattedDate value={t.due} options={{ month: 'short', day: 'numeric', timeZone: 'UTC' }} /></span> : null}
+          {t.due ? <span className="inline-flex items-center gap-1"><Icon icon={EventIcon} size="sm" /><FormattedDate value={t.due} options={{ month: 'short', day: 'numeric', timeZone: 'UTC' }} /></span> : null}
           {t.assignee ? <Avatar size="xs" name={t.assignee} src={t.photo} className="ms-auto" /> : null}
         </span>
       ) : null}
@@ -202,7 +203,7 @@ export function TaskBoard({ title = 'Sprint 42', columns: start = demo, onMove, 
             <form onSubmit={add} noValidate className="flex flex-col gap-4">
               {addFailed ? <Alert tone="danger">Couldn’t add the task. Try again.</Alert> : null}
               <p className="m-0 text-sm text-fg-secondary">Fields marked * are required.</p>
-              <Field label="Title" id="task-title" hint="A few words that say what’s to be done." error={titleError ?? undefined} required>
+              <Field label="Title" id="task-title" error={titleError ?? undefined} required>
                 <Input name="title" value={draft.title} autoComplete="off" onChange={(e) => { setDraft({ ...draft, title: e.target.value }); if (titleError) setTitleError(null); }} />
               </Field>
               <Field label="Column" id="task-column">

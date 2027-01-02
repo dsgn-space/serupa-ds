@@ -21,7 +21,7 @@ type Story = StoryObj<typeof meta>;
 /** The first visit: every field empty, with its autocomplete token so the browser can fill it. */
 export const Details: Story = {};
 
-/** A saved address and card already filled in: "Review your order" goes straight to the review. */
+/** A saved address and card already filled in: "Review order" goes straight to the review. */
 export const Prefilled: Story = { args: { initial: filled } };
 
 /** The review step: everything before it's placed, each part with a way back to change it. */
@@ -40,7 +40,7 @@ const saved: PaymentMethod[] = [
     kind: 'card', id: 'card', label: 'Card', description: 'Visa, Mastercard or American Express',
     savedCards: [{ id: 'visa', brand: 'Visa', last4: '4242', expiry: '08/39' }, { id: 'old', brand: 'Mastercard', last4: '5100', expiry: '01/20' }],
   },
-  { kind: 'wallet', id: 'google-pay', label: 'Google Pay', description: 'Confirm on your phone' },
+  { kind: 'wallet', id: 'google-pay', label: 'Google Pay', description: 'Pay with a saved card' },
   { kind: 'qr', id: 'qris', label: 'QRIS', unavailable: 'Not for orders over $5,000' },
 ];
 

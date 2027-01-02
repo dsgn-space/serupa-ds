@@ -1,5 +1,6 @@
 'use client';
 import * as React from 'react';
+import { BeachAccess, ContentCopy, Delete, Group, Home, ReceiptLong, Schedule } from '../../material/outlined';
 import { Alert } from '../../components/Alert/Alert';
 import { Button } from '../../components/Button/Button';
 import { Field } from '../../components/Field/Field';
@@ -96,12 +97,12 @@ export function weekProblems(week: Week, dayNames: string[]): Record<string, str
 
 // The places in this app. Yours go here.
 const PLACES: WorkspaceGroup[] = [{ links: [
-  { label: 'Home', href: '#home', icon: 'home' },
-  { label: 'Time off', href: '#time-off', icon: 'beach_access' },
-  { label: 'Timesheets', href: '#timesheets', icon: 'schedule' },
-  { label: 'Expenses', href: '#expenses', icon: 'receipt_long' },
+  { label: 'Home', href: '#home', icon: Home },
+  { label: 'Time off', href: '#time-off', icon: BeachAccess },
+  { label: 'Timesheets', href: '#timesheets', icon: Schedule },
+  { label: 'Expenses', href: '#expenses', icon: ReceiptLong },
   { label: 'Approvals', href: '#approvals', icon: 'task_alt' },
-  { label: 'Your team', href: '#team', icon: 'group' },
+  { label: 'Your team', href: '#team', icon: Group },
 ] }];
 
 /** The timesheet page: the app’s frame, then main with the h1, the week's table and Send, or the answer. */
@@ -182,7 +183,6 @@ export function Timesheet({ weekStart = '2026-02-09', projects = demoProjects, d
         <Stack gap={0}>
           <OfflineBanner online={online} placement="inline" className="mb-6">Your hours stay here. Sending the timesheet needs a connection.</OfflineBanner>
           <PageHeader breadcrumb={[{ label: 'Timesheets', href: '#timesheets' }, { label: range }]} title={`Week of ${range}`}
-            description={`${hoursWords(expected)} a week are expected. A day holds at most 24.`}
             secondary={[
               { label: 'Previous week', icon: 'chevron_left', href: weekHref(-7) },
               { label: 'Next week', icon: 'chevron_right', href: weekHref(7) },
@@ -228,7 +228,7 @@ export function Timesheet({ weekStart = '2026-02-09', projects = demoProjects, d
                         </TableCell>
                       ))}
                       <TableCell align="end" className="font-semibold">{num(hours[p.id]!.reduce<number>((a, b) => a + (b ?? 0), 0))}</TableCell>
-                      <TableCell><IconButton id={`ts-remove-${p.id}`} icon="delete" size="sm" variant="ghost" onClick={() => remove(p.id)} label={`Remove: ${p.name}`} /></TableCell>
+                      <TableCell><IconButton id={`ts-remove-${p.id}`} icon={Delete} size="sm" variant="ghost" onClick={() => remove(p.id)} label={`Remove: ${p.name}`} /></TableCell>
                     </TableRow>
                   ))}
                 </TableBody>
@@ -245,14 +245,14 @@ export function Timesheet({ weekStart = '2026-02-09', projects = demoProjects, d
                 <Menu trigger={<Button id="ts-add" variant="ghost" startIcon="add" disabled={!left.length} disabledReason={projects.length ? 'Every project is in the week' : 'There are no projects to add'}>Add project</Button>}>
                   {left.map((p) => <MenuItem key={p.id} onSelect={() => add(p.id)}>{p.name}</MenuItem>)}
                 </Menu>
-                <Button variant="ghost" startIcon="content_copy" onClick={copy}>Copy last week</Button>
+                <Button variant="ghost" startIcon={ContentCopy} onClick={copy}>Copy last week</Button>
               </div>
-              <Field label="Note for your approver" id="ts-note" hint="Anything they should know, like time off or overtime." optional>
+              <Field label="Note" id="ts-note" hint="Visible to your approver." optional>
                 <Textarea rows={3} value={note} onChange={(e) => { setNote(e.target.value); setFailed(false); }} />
               </Field>
               <div className="flex flex-col items-start gap-3">
                 {failed ? <Alert tone="danger">Couldn’t send your timesheet. Try again; every hour is still here.</Alert> : null}
-                <Button type="submit" loading={busy} disabled={!ids.length && !left.length} disabledReason="There are no projects to log hours on">Send for approval</Button>
+                <Button type="submit" loading={busy} disabled={!ids.length && !left.length} disabledReason="There are no projects to log hours on">Submit for approval</Button>
               </div>
             </form>
           )}

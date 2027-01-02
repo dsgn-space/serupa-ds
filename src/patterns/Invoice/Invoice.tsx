@@ -39,7 +39,7 @@ const shownDigits = (currency: string) => (formatNumber(0, 'en-US', { format: 'c
 
 export interface InvoiceLine {
   id: string;
-  /** What it's for: "Design system workshop, 2 days". */
+  /** Items: "Design system workshop, 2 days". */
   description: string;
   quantity: number;
   /** The price of one, in the currency's main unit. */
@@ -179,7 +179,7 @@ export function Invoice({ invoice: start = demo, currency = 'USD', today = '2025
                   <div className="flex flex-wrap items-center gap-4">
                     <div className="flex min-w-0 grow basis-60 flex-col gap-1">
                       <h2 id="standing" className="m-0 flex flex-wrap items-center gap-3 text-2xl font-semibold tabular-nums">
-                        {money(sums.total)} {inv.paid ? 'paid' : 'to pay'}
+                        {money(sums.total)}
                         <Badge tone={BADGE[where.state].tone}>{BADGE[where.state].label}</Badge>
                       </h2>
                       <p className="m-0 text-fg-secondary">{sentence}</p>
@@ -217,7 +217,7 @@ export function Invoice({ invoice: start = demo, currency = 'USD', today = '2025
                 </div>
 
                 <section aria-labelledby="lines" className="flex flex-col gap-4">
-                  <h2 id="lines" className={h2}>What it’s for</h2>
+                  <h2 id="lines" className={h2}>Items</h2>
                   <Table caption={`Lines of invoice ${inv.number}`} hideCaption>
                     <TableHead><TableRow>
                       {/* On a phone the quantity and the price go under each description ("2 × $1,200.00") rather than in

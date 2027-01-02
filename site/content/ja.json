@@ -295,7 +295,7 @@
     "/patterns/checkout": "購入手続き, 決済",
     "/patterns/settings-form": "設定",
     "/patterns/invoice": "請求書",
-    "/patterns/booking": "予約",
+    "/patterns/booking-checkout": "予約",
     "/patterns/password-reset": "パスワード再設定",
     "/patterns/profile": "プロフィール",
     "/patterns/error-pages": "エラーページ"

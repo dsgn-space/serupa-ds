@@ -1,5 +1,6 @@
 'use client';
 import * as React from 'react';
+import { Savings } from '../../material/outlined';
 import { Button } from '../../components/Button/Button';
 import { Card } from '../../components/Card/Card';
 import { Container } from '../../components/Container/Container';
@@ -23,7 +24,7 @@ import { addMonths, demoPlans, linesOf, payOff, type PayPlan } from './payPlans'
    carries (WCAG 2.2):
    - 3.3.4: every payment is confirmed with its amount and its bank account.
    - 1.3.1, 1.4.1: the months are a list, and a plan's progress is a number beside its bar.
-   - 2.4.3: closing the dialog gives focus back. After a payment it goes to the h1, which says what's next.
+   - 2.4.3: closing the dialog gives focus back. After a payment it goes to the h1, with the next payment right under it.
    - 4.1.3: what was paid is said in a toast.
    Money is the app's job: onPay gets what was agreed. Reject its promise when it fails. */
 
@@ -82,24 +83,29 @@ export function RepaymentSchedule({ plans: startPlans = demoPlans, bank = 'BCA, 
       <main id="main" className="outline-none" aria-busy={loading && !loadFailed ? true : undefined}>
         <Container size="lg" className="flex flex-col gap-12 py-8">
           <OfflineBanner online={online} placement="inline">Your payments are as they were when the page loaded. Paying needs a connection.</OfflineBanner>
-          {waiting ? (
-            <div className="flex flex-col gap-6">
-              <Heading level={1}>Your payments</Heading>
-              {loadFailed ? <EmptyLoadFailed title="Couldn’t load your payments" onRetry={onRetry} headingLevel={2} /> : <Card><Skeleton shape="text" lines={8} label="Loading your payments" /></Card>}
-            </div>
-          ) : (
-            <div className="flex flex-col items-start gap-4">
-              <Heading level={1} ref={title} tabIndex={-1} className="text-balance outline-none">{next ? `${money(next.amount)} on ${formatDate(next.day, locale, { options: { weekday: 'long', month: 'long', day: 'numeric' } })}` : 'You don’t owe anything'}</Heading>
-              {next ? <><p className="m-0 text-fg-secondary">{`For the ${next.plan.item.toLowerCase()}, payment ${next.n} of ${next.plan.of}. We take it from ${bank}.`}</p><Button size="lg" aria-haspopup="dialog" onClick={() => question(next.plan, false)}>Pay it now</Button></> : null}
-            </div>
-          )}
-          {waiting ? null : !next ? <EmptyState icon="savings" headingLevel={2} title="Nothing to pay back" description="When you borrow or pay a shop later, every payment shows up here, month by month." /> : (
+          <div className="flex flex-col gap-6">
+            <Heading level={1} ref={title} tabIndex={-1} className="outline-none">Payments</Heading>
+            {loadFailed ? <EmptyLoadFailed title="Couldn’t load your payments" onRetry={onRetry} headingLevel={2} />
+              : loading ? <Card><Skeleton shape="text" lines={8} label="Loading your payments" /></Card>
+              : next ? (
+                <Card as="section" aria-labelledby={id + 'next'} className="flex flex-col gap-5 md:flex-row md:items-center md:justify-between">
+                  <div className="flex flex-col gap-1">
+                    <Heading level={2} size="base" id={id + 'next'}>Next payment</Heading>
+                    <p className="m-0 text-4xl font-semibold tabular-nums">{money(next.amount)}</p>
+                    <p className="m-0 text-fg-secondary">{`Due ${formatDate(next.day, locale, { options: { weekday: 'long', month: 'long', day: 'numeric' } })}`}</p>
+                    <p className="m-0 text-sm text-fg-secondary">{`${next.plan.item}, payment ${next.n} of ${next.plan.of}. Autopay from ${bank}.`}</p>
+                  </div>
+                  <Button size="lg" aria-haspopup="dialog" onClick={() => question(next.plan, false)}>Pay now</Button>
+                </Card>
+              ) : <EmptyState icon={Savings} headingLevel={2} title="You’re all paid up" description="Your loans and upcoming payments will appear here." />}
+          </div>
+          {waiting || !next ? null : (
             <>
               <PayMonths lines={lines} money={money} />
               <section aria-labelledby={id} className="flex flex-col gap-4">
-                <div className="flex flex-col gap-1">
-                  <Heading level={2} size="lg" id={id}>What you’re paying for</Heading>
-                  <p className="m-0 text-fg-secondary">{`${money(owed)} left in all.`}</p>
+                <div className="flex flex-wrap items-baseline justify-between gap-x-4 gap-y-1">
+                  <Heading level={2} size="lg" id={id}>Active loans</Heading>
+                  <p className="m-0 text-fg-secondary">{`${money(owed)} remaining`}</p>
                 </div>
                 <Card padding="none">
                   <ul role="list" className="m-0 list-none divide-y divide-separator p-0">
@@ -110,7 +116,7 @@ export function RepaymentSchedule({ plans: startPlans = demoPlans, bank = 'BCA, 
                           <div className="min-w-0"><Heading level={3} size="lg">{p.item}</Heading><p className="m-0 text-sm text-fg-secondary">{p.from}</p></div>
                           <Progress value={p.paid} max={p.of} label={`${money(p.amount)} a month`} showValue formatValue={() => `${p.paid} of ${p.of} paid`} />
                           <div className="flex flex-col items-start gap-1 md:items-end">
-                            <Button variant="secondary" aria-haspopup="dialog" aria-label={`Pay it off: ${p.item.toLowerCase()}, ${money(off.amount)}`} onClick={() => question(p, true)}>Pay it off</Button>
+                            <Button variant="secondary" aria-haspopup="dialog" aria-label={`Pay off early: ${p.item.toLowerCase()}, ${money(off.amount)}`} onClick={() => question(p, true)}>Pay off early</Button>
                             <p className="m-0 text-sm text-fg-secondary md:text-end">{`${money(off.amount)} today${off.saves ? `, and you save ${money(off.saves)}` : ''}`}</p>
                           </div>
                         </li>

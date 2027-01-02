@@ -25,14 +25,14 @@ describe('Patterns/Write a review', () => {
     expect(active().getAttribute('href')).toBe('#main');
     expect([document.querySelectorAll('main').length, document.querySelector('h1')?.textContent]).toEqual([1, 'Write a review']);
     expect(document.body.textContent).toContain('Linen shirt, sand, size M');
-    expect(screen.getByRole('radiogroup', { name: /^How many stars/ }).elements()).toHaveLength(1);
+    expect(screen.getByRole('radiogroup', { name: /^Overall rating/ }).elements()).toHaveLength(1);
     expect((document.getElementById('review-name') as HTMLInputElement).value).toBe('Ana L.');
   });
 
   test('Send with problems: a summary takes focus, and the stars\' link lands on a star', async () => {
     const onSend = vi.fn();
     const screen = await render(<WriteReview onSend={onSend} />);
-    await screen.getByRole('button', { name: 'Send review' }).click();
+    await screen.getByRole('button', { name: 'Submit review' }).click();
     await expect.poll(() => active().textContent).toMatch(/^There are \S+ problems/);
     expect(screen.getByRole('link', { name: /^Choose|^Write/ }).elements().map((e) => e.getAttribute('href'))).toEqual(['#review-stars', '#review-body']);
     await screen.getByRole('link', { name: 'Choose how many stars.' }).click();
@@ -48,11 +48,11 @@ describe('Patterns/Write a review', () => {
     await screen.getByRole('textbox', { name: /^Your review/ }).fill(' Soft linen, fits true to size, a little long. ');
     await screen.getByRole('radio', { name: 'Yes' }).click();
     await userEvent.upload(document.getElementById('review-photos') as HTMLInputElement, [new File(['x'], 'me.jpg', { type: 'image/jpeg' })]);
-    await screen.getByRole('textbox', { name: /^Show it as/ }).fill('Ana');
-    await screen.getByRole('button', { name: 'Send review' }).click();
+    await screen.getByRole('textbox', { name: /^Display name/ }).fill('Ana');
+    await screen.getByRole('button', { name: 'Submit review' }).click();
     await expect.poll(alertText).toContain('Couldn’t send your review.');
     expect(star(4).checked).toBe(true);
-    await screen.getByRole('button', { name: 'Send review' }).click();
+    await screen.getByRole('button', { name: 'Submit review' }).click();
     await expect.poll(() => active().textContent).toBe('Thank you for your review');
     expect(onSend).toHaveBeenLastCalledWith({ stars: 4, title: 'Lovely shirt', body: 'Soft linen, fits true to size, a little long.', recommend: 'yes', name: 'Ana', photos: [expect.objectContaining({ name: 'me.jpg' })] });
     expect(document.body.textContent).toContain('It will show as Ana;');
@@ -61,15 +61,15 @@ describe('Patterns/Write a review', () => {
 
 describe('WriteReview: a second press before the first send settles sends nothing', () => {
   const twice = (l: { element: () => Element }) => { const b = l.element() as HTMLElement; b.click(); b.click(); };
-  test('pressing Send review twice sends once', async () => {
+  test('pressing Submit review twice sends once', async () => {
     const onSend = vi.fn((..._a: unknown[]) => new Promise<never>(() => {}));
     const screen = await render(<WriteReview onSend={onSend} />);
     await userEvent.click(star(4));
     await screen.getByRole('textbox', { name: /^Title/ }).fill('Lovely shirt');
     await screen.getByRole('textbox', { name: /^Your review/ }).fill('Soft linen, fits true to size, a little long.');
     await screen.getByRole('radio', { name: 'Yes' }).click();
-    await screen.getByRole('textbox', { name: /^Show it as/ }).fill('Ana');
-    twice(screen.getByRole('button', { name: 'Send review' }));
+    await screen.getByRole('textbox', { name: /^Display name/ }).fill('Ana');
+    twice(screen.getByRole('button', { name: 'Submit review' }));
     await expect.poll(() => onSend.mock.calls.length).toBe(1);
     await new Promise((r) => setTimeout(r, 50));
     expect(onSend).toHaveBeenCalledTimes(1);
@@ -83,9 +83,9 @@ describe('WriteReview: Gemini, 24 December, BUG-008', () => {
     const screen = await render(<WriteReview defaultName="Ana L." onSend={onSend} />);
     await userEvent.click(star(4));
     await screen.getByRole('textbox', { name: /^Your review/ }).fill('Soft linen, fits true to size, a little long.');
-    await screen.getByRole('button', { name: 'Send review' }).click();
+    await screen.getByRole('button', { name: 'Submit review' }).click();
     await expect.poll(() => onSend.mock.calls.length).toBe(1);
-    await screen.getByRole('textbox', { name: /^Show it as/ }).fill('Different Name');
+    await screen.getByRole('textbox', { name: /^Display name/ }).fill('Different Name');
     finish();
     await expect.poll(() => active().textContent).toBe('Thank you for your review');
     expect(document.body.textContent).toContain('It will show as Ana L.;');

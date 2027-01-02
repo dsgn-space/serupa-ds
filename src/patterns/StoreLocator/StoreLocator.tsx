@@ -1,5 +1,6 @@
 'use client';
 import * as React from 'react';
+import { Call, Directions, MyLocation } from '../../material/outlined';
 import { SkipLink } from '../../components/SkipLink/SkipLink';
 import { Button } from '../../components/Button/Button';
 import { Alert } from '../../components/Alert/Alert';
@@ -25,11 +26,11 @@ import { Stack } from '../../components/Stack/Stack';
    app to copy. What it carries (WCAG 2.2):
    - 1.3.1, 2.4.6: the search is a labelled landmark; the results are a list, each shop named by its heading.
    - 1.4.1: "Open now" or "Closed now" is said in words in a badge, with when it next opens or closes, not a color.
-   - 4.1.3: how many shops match, and in what order, is said in a status line as the search or the filter changes.
+   - 4.1.3: how many stores match, and in what order, is said in a status line as the search or the filter changes.
    - 3.3.1: when the browser can't give your location, it says so next to the button and what to do instead.
    - 2.5.3: each Directions link's name ends with its shop ("Directions: Acme Kemang").
    - A map is an extra the app can add beside the list; nothing here needs one.
-   Finding where someone is, and the shops, are the app's: locate stands in for the browser's location. */
+   Finding where someone is, and the stores, are the app's: locate stands in for the browser's location. */
 
 export interface Store {
   id: string;
@@ -45,10 +46,10 @@ export interface Store {
 }
 
 export interface StoreLocatorProps {
-  /** The shops. Default: demo shops in Jakarta. */
+  /** The stores. Default: demo stores in Jakarta. */
   stores?: Store[] | undefined;
   /** Now, for open or closed. Default: the visitor's clock, read in the browser and kept up to the minute (a server
-      renders the shops without open or closed, since its time and time zone aren't the visitor's). */
+      renders the stores without open or closed, since its time and time zone aren't the visitor's). */
   now?: Date | undefined;
   /** Where the person is. Default: the browser's geolocation. Reject when it can't be had. */
   locate?: (() => Promise<{ lat: number; lng: number }>) | undefined;
@@ -93,7 +94,7 @@ export function openState(store: Store, at: Date): { open: boolean; words: strin
   return { open: false, words: 'closed for now' };
 }
 
-/** The shops whose name or area has every word searched for. */
+/** The stores whose name or area has every word searched for. */
 export function matchStores(stores: readonly Store[], q: string): Store[] {
   const words = q.toLowerCase().split(/\s+/).filter(Boolean);
   return stores.filter((s) => words.every((w) => `${s.name} ${s.area} ${s.address}`.toLowerCase().includes(w)));
@@ -109,13 +110,13 @@ const everyMinute = (tick: () => void) => { const t = setInterval(tick, 60000); 
 const thisMinute = () => Math.floor(Date.now() / 60000);
 const noClock = () => null;
 
-/** Where the shops are beside each other, each pin with its number in the list. Drawn from the shops' own places, so it
+/** Where the stores are beside each other, each pin with its number in the list. Drawn from the stores' own places, so it
     loads nothing: put your map provider's map here. Hidden from screen readers, as the list says it all. */
 function StoreMap({ stores, here }: { stores: readonly Store[]; here: { lat: number; lng: number } | null }) {
   const locale = useLocale();
   const all = here ? [...stores, here] : stores;
   const lats = all.map((s) => s.lat), lngs = all.map((s) => s.lng);
-  // 12 to 88 percent of the box, so a pin at the edge isn't cut off; shops close together are spread a little.
+  // 12 to 88 percent of the box, so a pin at the edge isn't cut off; stores close together are spread a little.
   const along = (v: number, of: number[]) => { const a = Math.min(...of), b = Math.max(...of); return b - a < 0.0001 ? 50 : 12 + ((v - a) / (b - a)) * 76; };
   const at = (s: { lat: number; lng: number }) => ({ left: `${along(s.lng, lngs)}%`, top: `${100 - along(s.lat, lats)}%` });
   return (
@@ -142,8 +143,8 @@ function StoreActions({ store, today }: { store: Store; today: number | null }) 
   return (
     <>
       <div className="-ms-2 flex flex-wrap gap-1 pt-2">
-        <Button size="sm" variant="ghost" startIcon="directions" href={`https://www.openstreetmap.org/directions?to=${store.lat}%2C${store.lng}`} aria-label={`Directions: ${store.name}`}>Directions</Button>
-        <Button size="sm" variant="ghost" startIcon="call" href={`tel:${store.phone.replace(/\s/g, '')}`} aria-label={`Call ${store.phone}: ${store.name}`}>Call</Button>
+        <Button size="sm" variant="ghost" startIcon={Directions} href={`https://www.openstreetmap.org/directions?to=${store.lat}%2C${store.lng}`} aria-label={`Directions: ${store.name}`}>Directions</Button>
+        <Button size="sm" variant="ghost" startIcon={Call} href={`tel:${store.phone.replace(/\s/g, '')}`} aria-label={`Call ${store.phone}: ${store.name}`}>Call</Button>
         <Button size="sm" variant="ghost" endIcon={open ? 'expand_less' : 'expand_more'} aria-expanded={open} aria-controls={id} onClick={() => setOpen(!open)}>Opening hours</Button>
       </div>
       <div id={id} hidden={!open} className="pt-2">
@@ -157,7 +158,7 @@ function StoreActions({ store, today }: { store: Store; today: number | null }) 
   );
 }
 
-/** The store locator: a skip link, a header, then main with the h1, the search, and the shops. */
+/** The store locator: a skip link, a header, then main with the h1, the search, and the stores. */
 export function StoreLocator({ stores = demo, now, locate = fromBrowser, loading = false, loadFailed = false, onRetry, online }: StoreLocatorProps) {
   const locale = useLocale();
   const minute = React.useSyncExternalStore(everyMinute, thisMinute, noClock);
@@ -173,7 +174,7 @@ export function StoreLocator({ stores = demo, now, locate = fromBrowser, loading
 
   const findMe = () => {
     setLocating(true); setNoLocation(false);
-    // The search clears for the nearest shops, unless a town was typed while the location was found: that one stays.
+    // The search clears for the nearest stores, unless a town was typed while the location was found: that one stays.
     const typed = q;
     void locate().then((p) => { setHere(p); setQ((now) => (now === typed ? '' : now)); }, () => setNoLocation(true)).finally(() => setLocating(false));
   };
@@ -185,23 +186,23 @@ export function StoreLocator({ stores = demo, now, locate = fromBrowser, loading
       <Container as="main" size="lg" className="py-8 outline-none" id="main" aria-busy={loading && !loadFailed ? true : undefined}>
         <Stack gap={0}>
           <OfflineBanner online={online} placement="inline" className="mb-6">These stores and hours are from when the page loaded. Finding stores near you needs a connection.</OfflineBanner>
-          <PageHeader title="Find a shop" description="Collect an order, return something, or try it on first." />
+          <PageHeader title="Find a store" />
           {loadFailed ? <div className="pt-6"><EmptyLoadFailed title="Couldn’t load the stores" onRetry={onRetry} headingLevel={2} /></div>
             : loading ? <Card className="mt-6"><Skeleton shape="text" lines={6} label="Loading stores" /></Card> : (<>
           <div className="grid gap-x-8 pt-6 lg:grid-cols-5">
             <div className="flex min-w-0 flex-col gap-4 lg:col-span-2">
             <div role="search" aria-label="Shops" className="flex flex-col gap-3">
               <div className="flex flex-wrap items-end gap-3">
-                <Field label="Town or postcode" className="min-w-0 flex-1">
+                <Field label="City or postcode" className="min-w-0 flex-1">
                   <SearchInput value={q} onChange={(e) => setQ(e.target.value)} onClear={() => setQ('')} />
                 </Field>
-                <Button variant="secondary" startIcon="my_location" loading={locating} onClick={findMe}>Use my location</Button>
+                <Button variant="secondary" startIcon={MyLocation} loading={locating} onClick={findMe}>Use my location</Button>
               </div>
               {noLocation ? <Alert tone="warning">Couldn’t get your location. Your browser may have been asked not to share it; search by town or postcode instead.</Alert> : null}
               <Switch checked={openOnly} onCheckedChange={setOpenOnly}>Open now only</Switch>
             </div>
             <p id="store-count" role="status" className="m-0 text-sm text-fg-secondary">
-              {`${formatNumber(shown.length, locale)} ${shown.length === 1 ? 'shop' : 'shops'}`}{here && shown.length ? ', nearest first' : ''}
+              {`${formatNumber(shown.length, locale)} ${shown.length === 1 ? 'store' : 'stores'}`}{here && shown.length ? ', nearest first' : ''}
             </p>
             {shown.length ? (
               <ol role="list" className="m-0 flex list-none flex-col divide-y divide-separator border-t border-separator p-0">
@@ -229,7 +230,7 @@ export function StoreLocator({ stores = demo, now, locate = fromBrowser, loading
                 })}
               </ol>
             ) : (
-              <EmptyState icon="search_off" headingLevel={2} title="No shops match"
+              <EmptyState icon="search_off" headingLevel={2} title="No stores match"
                 description={openOnly ? 'None that match are open now. Turn off “Open now only” to see the rest.' : 'Try a town or a postcode near you, or use your location.'} />
             )}
             </div>

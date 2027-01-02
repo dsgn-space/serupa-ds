@@ -1,5 +1,6 @@
 'use client';
 import * as React from 'react';
+import { BeachAccess, Group, Home, ReceiptLong, Schedule } from '../../material/outlined';
 import { Button } from '../../components/Button/Button';
 import { Alert } from '../../components/Alert/Alert';
 import { Badge, type BadgeTone } from '../../components/Badge/Badge';
@@ -30,7 +31,7 @@ import { Workspace, type WorkspaceGroup } from '../../blocks/Workspace/Workspace
      calendar.
    - 3.3.4, 4.1.3: Send shows it's busy and adds the request only once the server says so; one that fails says so next
      to the button and keeps what was chosen.
-   - 4.1.3, 2.4.3: a sent request goes to the top of "Your requests" as waiting for approval, a toast says so, and focus
+   - 4.1.3, 2.4.3: a sent request goes to the top of "Recent requests" as waiting for approval, a toast says so, and focus
      goes to it.
    - 1.4.1: each request's state is a word (Waiting, Approved, Declined), not only a color.
    - 4.1.3, 3.3.1: while the balance loads, a placeholder named once; a failed load says so, with Try again.
@@ -95,8 +96,8 @@ const demoRequests: LeaveRequestItem[] = [
   { id: 'r1', kind: 'annual', start: '2025-02-03', end: '2025-02-04', days: 2, status: 'approved' },
 ];
 const KINDS: { value: LeaveKind; label: string; hint: string }[] = [
-  { value: 'annual', label: 'Annual leave', hint: 'Paid, and taken from what you have left.' },
-  { value: 'unpaid', label: 'Unpaid leave', hint: 'Not paid, and doesn’t touch what you have left.' },
+  { value: 'annual', label: 'Annual leave', hint: 'Paid. Deducted from your balance.' },
+  { value: 'unpaid', label: 'Unpaid leave', hint: 'Unpaid. Doesn’t affect your balance.' },
 ];
 const STATUS: Record<LeaveRequestItem['status'], { label: string; tone: BadgeTone }> = {
   waiting: { label: 'Waiting', tone: 'warning' }, approved: { label: 'Approved', tone: 'success' }, declined: { label: 'Declined', tone: 'danger' },
@@ -141,12 +142,12 @@ const dayWords = (locale: string | undefined, a: string, b?: string, weekday = f
 
 // The places in this app. Yours go here.
 const PLACES: WorkspaceGroup[] = [{ links: [
-  { label: 'Home', href: '#home', icon: 'home' },
-  { label: 'Time off', href: '#time-off', icon: 'beach_access' },
-  { label: 'Timesheets', href: '#timesheets', icon: 'schedule' },
-  { label: 'Expenses', href: '#expenses', icon: 'receipt_long' },
+  { label: 'Home', href: '#home', icon: Home },
+  { label: 'Time off', href: '#time-off', icon: BeachAccess },
+  { label: 'Timesheets', href: '#timesheets', icon: Schedule },
+  { label: 'Expenses', href: '#expenses', icon: ReceiptLong },
   { label: 'Approvals', href: '#approvals', icon: 'task_alt' },
-  { label: 'Your team', href: '#team', icon: 'group' },
+  { label: 'Your team', href: '#team', icon: Group },
 ] }];
 
 /** The leave page: the app’s frame, then main with the h1, the balance, the request form and the requests. */
@@ -223,14 +224,14 @@ export function LeaveRequest({ balance = 12, holidays = demoHolidays, weekend = 
               : loading ? <Card><Skeleton shape="text" lines={6} label="Loading leave" /></Card> : (
                 <div className="grid items-start gap-8 lg:grid-cols-3">
                   <div className="flex min-w-0 flex-col gap-10 lg:col-span-2">
-                    <Field label="Kind of leave" group>
+                    <Field label="Leave type" group>
                       <RadioGroup name={kindName} variant="card" orientation="horizontal" value={kind} onValueChange={(v: LeaveKind) => { setKind(v); setFailed(false); }}>
                         {KINDS.map((k) => <Radio key={k.value} value={k.value} description={k.hint}>{k.label}</Radio>)}
                       </RadioGroup>
                     </Field>
                     <section aria-labelledby={ids.dates} className="flex flex-col gap-4">
                       <h2 id={ids.dates} className={h2}>Dates</h2>
-                      <p className="m-0 text-sm text-fg-secondary">Choose your first day away, then your last. Weekends and holidays are struck through and aren’t counted.</p>
+                      <p className="m-0 text-sm text-fg-secondary">Select your first and last day off. Weekends and public holidays aren’t deducted.</p>
                       <div className="flex flex-col gap-5 rounded-lg border border-separator p-5">
                       <div className="-mx-3.5 sm:mx-0">
                         <RangeCalendar ref={calendar} style={{ '--calendar-day-size': 'var(--spacing-10)' } as React.CSSProperties} className="mx-auto" aria-labelledby={ids.dates} aria-describedby={shownProblem ? ids.problem : undefined} months={2}
@@ -268,14 +269,14 @@ export function LeaveRequest({ balance = 12, holidays = demoHolidays, weekend = 
                         <p className="m-0 flex items-baseline gap-2"><span className="text-4xl font-semibold tabular-nums">{formatNumber(left, locale)}</span><span className="text-fg-secondary">{left === 1 ? 'day left' : 'days left'}</span></p>
                         <Progress aria-labelledby={ids.balance} value={Math.max(0, left)} max={Math.max(balance, 1)} formatValue={() => count(left)} />
                         <DescriptionList layout="split">
-                          <DescriptionItem term="You have">{count(balance)}</DescriptionItem>
-                          <DescriptionItem term="Waiting for approval">{count(waiting)}</DescriptionItem>
-                          <DescriptionItem term="Left after those" emphasis>{count(left)}</DescriptionItem>
+                          <DescriptionItem term="Current balance">{count(balance)}</DescriptionItem>
+                          <DescriptionItem term="Pending approval">{count(waiting)}</DescriptionItem>
+                          <DescriptionItem term="Remaining" emphasis>{count(left)}</DescriptionItem>
                         </DescriptionList>
                       </section>
                     </Card>
                     <section aria-labelledby={ids.mine} className="flex flex-col gap-4">
-                      <h2 id={ids.mine} className={h2}>Your requests</h2>
+                      <h2 id={ids.mine} className={h2}>Recent requests</h2>
                       {requests.length ? (
                         <ul role="list" ref={list} aria-labelledby={ids.mine} className="m-0 flex list-none flex-col gap-2 p-0">
                           {requests.map((r) => (

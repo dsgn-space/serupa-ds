@@ -25,8 +25,8 @@ import { CALM_200, CALM_300, STREET_ONE } from './productComparePictures';
    differences. For an app to copy. What it carries (WCAG 2.2):
    - 1.3.1: it's a table with a caption: each product heads a column, each feature heads a row, so a screen reader
      says both for every cell. The first column stays put while the rest scroll on a phone (1.4.10).
-   - 1.4.1: yes and no are said in words, not by a tick or a cross alone; a missing value says "Not said".
-   - 4.1.3: "Only what differs" says how many rows are shown in a status line.
+   - 1.4.1: yes and no are said in words, not by a tick or a cross alone; a missing value says "Not specified".
+   - 4.1.3: "Show differences only" says how many rows are shown in a status line.
    - 2.5.3, 2.4.3: each Remove button's name ends with its product ("Remove: Linen shirt"); removing one moves focus to
      the next product's Remove, or the heading once none are left, and the empty state links back to the shop.
    - Add to bag says what was added in a toast (4.1.3).
@@ -76,9 +76,9 @@ export interface ProductCompareProps {
 const demoFeatures: CompareFeature[] = [
   { key: 'battery', label: 'Battery', unit: 'hours' },
   { key: 'weight', label: 'Weight', unit: 'g' },
-  { key: 'noise', label: 'Noise cancelling' },
-  { key: 'wired', label: 'Works with a cable' },
-  { key: 'fold', label: 'Folds flat' },
+  { key: 'noise', label: 'Noise cancellation' },
+  { key: 'wired', label: 'Wired listening' },
+  { key: 'fold', label: 'Foldable' },
   { key: 'colors', label: 'Colors' },
 ];
 const demo: CompareProduct[] = [
@@ -92,9 +92,9 @@ export function differingFeatures(products: readonly CompareProduct[], features:
   return features.filter((f) => new Set(products.map((p) => JSON.stringify(p.values[f.key] ?? null))).size > 1);
 }
 
-/** A value in words: "Yes", "No", "30 hours", "Not said". */
+/** A value in words: "Yes", "No", "30 hours", "Not specified". */
 export function valueWords(v: CompareValue | undefined, feature: CompareFeature, locale?: string): string {
-  if (v === null || v === undefined || v === '') return 'Not said';
+  if (v === null || v === undefined || v === '') return 'Not specified';
   if (typeof v === 'boolean') return v ? 'Yes' : 'No';
   if (typeof v === 'number') return `${formatNumber(v, locale)}${feature.unit ? ` ${feature.unit}` : ''}`;
   return v;
@@ -145,7 +145,7 @@ export function ProductCompare({ products = demo, features = demoFeatures, curre
         <Stack gap={0}>
           <OfflineBanner online={online} placement="inline" className="mb-6">These prices are from when the page loaded. Adding to your bag needs a connection.</OfflineBanner>
           <PageHeader breadcrumb={[{ label: 'Headphones', href: '#shop' }, { label: 'Compare' }]} title="Compare headphones"
-            description="Up to four side by side. Add more from any product page." />
+            description="Compare up to four products." />
           {loadFailed ? <div className="pt-6"><EmptyLoadFailed title="Couldn’t load the products" onRetry={onRetry} headingLevel={2} /></div>
             : loading ? <Card className="mt-6"><Skeleton shape="text" lines={6} label="Loading the products" /></Card> : (
           <section aria-labelledby="compare-table" className="flex flex-col gap-4 pt-6">
@@ -153,7 +153,7 @@ export function ProductCompare({ products = demo, features = demoFeatures, curre
               <h2 id="compare-table" ref={heading} tabIndex={-1} className="m-0 text-lg font-semibold outline-none">
                 {`${formatNumber(list.length, locale)} ${list.length === 1 ? 'product' : 'products'}`}
               </h2>
-              {list.length > 1 ? <Switch checked={onlyDiff} onCheckedChange={setOnlyDiff}>Only what differs</Switch> : null}
+              {list.length > 1 ? <Switch checked={onlyDiff} onCheckedChange={setOnlyDiff}>Show differences only</Switch> : null}
             </div>
             {list.length ? (
               <>
@@ -163,12 +163,12 @@ export function ProductCompare({ products = demo, features = demoFeatures, curre
                 <Table caption="The products side by side, a feature in each row" hideCaption layout="fixed" pinStart>
                   <TableHead>
                     <TableRow>
-                      <TableHeaderCell scope="col" width={160}>Feature</TableHeaderCell>
+                      <TableHeaderCell scope="col" width={160}><span className="sr-only">Feature</span></TableHeaderCell>
                       {list.map((p) => (
                         <TableHeaderCell key={p.id} scope="col" width={200}>
                           <span className="flex flex-col gap-2 font-normal">
                             <Image src={p.image} alt="" ratio="square" rounded />
-                            <Link href={p.href} className="font-semibold">{p.name}</Link>
+                            <Link href={p.href} underline="hover" className="text-base font-semibold">{p.name}</Link>
                             <span className="text-xl font-semibold text-fg tabular-nums">{money(p.price)}</span>
                           </span>
                         </TableHeaderCell>
@@ -192,8 +192,8 @@ export function ProductCompare({ products = demo, features = demoFeatures, curre
                       {list.map((p) => (
                         <TableCell key={p.id}>
                           <span className="flex flex-col items-start gap-2">
-                            <Button size="sm" loading={adding.has(p.id)} onClick={() => add(p)} aria-label={`Add to bag: ${p.name}`}>Add to bag</Button>
-                            <Button id={`compare-remove-${p.id}`} size="sm" variant="ghost" onClick={() => remove(p)} aria-label={`Remove: ${p.name}`}>Remove</Button>
+                            <Button loading={adding.has(p.id)} onClick={() => add(p)} aria-label={`Add to bag: ${p.name}`}>Add to bag</Button>
+                            <Button id={`compare-remove-${p.id}`} variant="ghost" onClick={() => remove(p)} aria-label={`Remove: ${p.name}`}>Remove</Button>
                           </span>
                         </TableCell>
                       ))}
@@ -203,7 +203,7 @@ export function ProductCompare({ products = demo, features = demoFeatures, curre
               </>
             ) : (
               <EmptyState icon="compare_arrows" headingLevel={3} title="Nothing to compare"
-                description="Choose Compare on two or more products to see them side by side." actions={<Link href="#shop">Back to headphones</Link>} />
+                description="Add at least two products to compare them." actions={<Link href="#shop">Back to headphones</Link>} />
             )}
           </section>
           )}

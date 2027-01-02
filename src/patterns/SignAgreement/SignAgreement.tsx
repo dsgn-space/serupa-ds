@@ -47,16 +47,16 @@ export interface SignAgreementProps {
 
 const demoTerms = (
   <>
-    <h2>1. The work</h2>
-    <p>You design the screens set out in the brief, in two rounds of changes, and hand over the files when they’re approved.</p>
+    <h2>1. Scope of work</h2>
+    <p>The designer delivers the screens described in the brief, with two rounds of revisions, and hands over the files on approval.</p>
     <h2>2. Payment</h2>
-    <p>Acme pays half when this is signed and half when the files are handed over, within 14 days of each invoice.</p>
-    <h2>3. Who owns what</h2>
-    <p>Once paid for, the designs belong to Acme. You can show them in your portfolio after the product launches.</p>
-    <h2>4. Keeping things private</h2>
-    <p>Neither of us shares what we learn about the other’s business, during the work or after it.</p>
-    <h2>5. Ending early</h2>
-    <p>Either of us can end this with 14 days’ notice in writing. Acme pays for the work done up to then.</p>
+    <p>Acme pays 50% on signing and 50% on delivery, within 14 days of each invoice.</p>
+    <h2>3. Intellectual property</h2>
+    <p>The designs belong to Acme once paid in full. The designer may show them in a portfolio after launch.</p>
+    <h2>4. Confidentiality</h2>
+    <p>Both parties keep each other’s business information confidential during and after the project.</p>
+    <h2>5. Termination</h2>
+    <p>Either party may end this agreement with 14 days’ written notice. Acme pays for work completed up to that date.</p>
   </>
 );
 
@@ -69,7 +69,7 @@ export function signProblems(agreed: boolean, signature: SignatureValue | null):
 }
 
 /** The signing page: a skip link, a header, then main with the h1, the agreement, and the signature. */
-export function SignAgreement({ title = 'Design work agreement', children = demoTerms, signer = 'Ana Lima', onSign, online }: SignAgreementProps) {
+export function SignAgreement({ title = 'Design services agreement', children = demoTerms, signer = 'Ana Lima', onSign, online }: SignAgreementProps) {
   const [agreed, setAgreed] = React.useState(false);
   const [signature, setSignature] = React.useState<SignatureValue | null>(null);
   const [errors, setErrors] = React.useState<ErrorSummaryItem[]>([]);
@@ -106,7 +106,7 @@ export function SignAgreement({ title = 'Design work agreement', children = demo
         <Stack gap={6}>
           <OfflineBanner online={online} placement="inline">You can read the agreement. Signing it needs a connection.</OfflineBanner>
           <PageHeader breadcrumb={[{ label: 'Documents', href: '#documents' }, { label: title }]} title={title}
-            description={`For ${signer} to sign. Read it through, then sign at the end.`} />
+            description={`Prepared for ${signer}. Review the agreement, then sign below.`} />
           {signed ? (
             <section aria-labelledby="sign-done" className="flex flex-col items-start gap-3">
               <IconTile icon="check_circle" tone="success" size="lg" />
@@ -123,15 +123,15 @@ export function SignAgreement({ title = 'Design work agreement', children = demo
                 <ErrorSummary key={tries} errors={errors} {...(editedAt === tries ? { autoFocus: false } : null)} />
                 <Field error={problem('sign-agree')}>
                   <Checkbox id="sign-agree" checked={agreed} onCheckedChange={(on) => { setAgreed(on); setEditedAt(tries); setErrors((x) => x.filter((p) => p.field !== 'sign-agree')); }}>
-                    I’ve read the agreement and I agree to it
+                    I have read and agree to this agreement
                   </Checkbox>
                 </Field>
                 <Field label="Your signature" id="sign-signature" error={problem('sign-signature')} required>
                   <SignaturePad value={signature} onValueChange={(v) => { setSignature(v); setEditedAt(tries); if (v) setErrors((x) => x.filter((p) => p.field !== 'sign-signature')); }} />
                 </Field>
                 <div className="flex flex-col items-start gap-3">
-                  {failed ? <Alert tone="danger">Couldn’t send your signature. Try again; nothing is lost.</Alert> : null}
-                  <p className="m-0 text-sm text-fg-secondary">Signing here is the same as signing on paper.</p>
+                  {failed ? <Alert tone="danger">We couldn’t submit your signature. Try again.</Alert> : null}
+                  <p className="m-0 text-sm text-fg-secondary">Your electronic signature is legally binding.</p>
                   <Button type="submit" size="lg" loading={busy}>Sign the agreement</Button>
                 </div>
               </form>

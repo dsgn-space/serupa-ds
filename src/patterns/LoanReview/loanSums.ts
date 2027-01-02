@@ -61,7 +61,7 @@ const fine = (income: string): LoanCheck[] => [
   { label: 'Payslips', ok: true, found: income },
   { label: 'Past payments', ok: true, found: 'Always on time' },
 ];
-/** Asks for more than fits. */
+/** Requested more than fits. */
 export const tooMuch: LoanApplication = { id: 'a2', person: 'Raka Pratama', amount: 20_000_000, months: 12, purpose: 'a new kitchen', income: 7_200_000, owes: 900_000, answerBy: '2026-03-25T16:00', checks: fine('Three months, same employer') };
 /** Everything fits. */
 export const affordableOne: LoanApplication = { id: 'a1', person: 'Nadia Rahma', amount: 12_000_000, months: 12, purpose: 'a motorbike for deliveries', income: 7_400_000, owes: 450_000, answerBy: '2026-03-25T15:00', checks: fine('Three months, same employer') };

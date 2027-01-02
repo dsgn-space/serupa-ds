@@ -76,7 +76,7 @@ describe('Patterns/Stay page', () => {
   test('once the card has scrolled away, a bar carries the price', async () => {
     await render(<Page defaultDates={dates} />);
     await expect.element(page.getByRole('region', { name: 'Price' })).not.toBeInTheDocument();
-    page.getByRole('heading', { name: 'Good to know' }).element().scrollIntoView();
+    page.getByRole('heading', { name: 'Things to know' }).element().scrollIntoView();
     await expect.element(page.getByRole('region', { name: 'Price' }).getByRole('button', { name: 'Reserve' })).toBeInTheDocument();
   });
 

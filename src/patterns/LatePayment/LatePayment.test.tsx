@@ -26,7 +26,7 @@ describe('Patterns/Late payment', () => {
     const onSettle = vi.fn<(answer: LateAnswer) => unknown>();
     await show(<LatePayment onSettle={onSettle} />);
     await choose('Pay half today');
-    await expect.element(page.getByRole('region', { name: 'What happens next' }).getByText('April 16')).toBeInTheDocument();
+    await expect.element(page.getByRole('region', { name: 'Payment plan' }).getByText('April 16')).toBeInTheDocument();
     await button(/^Pay Rp\s324,500/).click();
     await expect.element(title('You’re set until April 16')).toBeInTheDocument();
     expect(onSettle).toHaveBeenCalledWith({ kind: 'split', today: 324_500, later: { amount: 324_500, day: '2026-04-16' } });

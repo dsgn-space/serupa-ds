@@ -1,13 +1,15 @@
 import type { Meta, StoryObj } from '@storybook/react-vite';
+import { TOTE } from './orderStatusPictures';
 import { OrderStatus, type OrderInfo } from './OrderStatus';
 
 /* Order status: where an order is, what happened to it, what's in it, and a way to cancel while that's possible.
    OrderStatus.mdx says why each part is there and what stays the app's job. The links go nowhere here. */
 const placed: OrderInfo = {
   number: '1043', stage: 'placed', arriving: 'Thursday, March 6',
-  events: [{ id: 'e1', at: '2025-03-02T09:30:00', title: 'Order placed', detail: 'Paid by card ending 4242' }],
-  items: [{ id: 'i1', name: 'Canvas tote', quantity: 1, price: 18 }],
+  events: [{ id: 'e1', at: '2025-03-02T09:30:00', title: 'Order placed' }],
+  items: [{ id: 'i1', name: 'Canvas tote', options: 'Natural', quantity: 1, price: 18, picture: TOTE }],
   delivery: 4,
+  payment: 'Visa ending in 4242',
   address: ['Ana Lima', 'Jl. Braga No. 12', 'Bandung 40111', 'Indonesia'],
 };
 const meta = {
@@ -18,7 +20,7 @@ const meta = {
 export default meta;
 type Story = StoryObj<typeof meta>;
 
-/** An order on its way: the stage in words, the steps, what happened, and the courier's page. It can't be canceled now, and says why. */
+/** An order on its way: the day it arrives, the steps, the items and the tracking history, with the sums and the address beside them. */
 export const Default: Story = {};
 
 /** Just placed, so it can still be cancelled: Cancel order asks first, and "Keep order" is the way out. */
@@ -26,7 +28,7 @@ export const CanCancel: Story = { args: { order: placed, onCancel: () => new Pro
 
 /** Running late: a warning above the steps says why and when it's due now. */
 export const Delayed: Story = {
-  args: { order: { ...placed, number: '1040', stage: 'shipped', arriving: 'Friday, March 7', delay: 'The courier is a day behind after flooding in Jakarta. It’s now due on Friday, March 7.', carrier: { name: 'JNE', href: '#jne' } } },
+  args: { order: { ...placed, number: '1040', stage: 'shipped', arriving: 'Friday, March 7', delay: 'Flooding in Jakarta has delayed deliveries by a day. Your order is now due on Friday, March 7.', carrier: { name: 'JNE', href: '#jne' } } },
 };
 
 /** Delivered: every step is done. */

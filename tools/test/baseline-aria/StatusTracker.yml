@@ -90,7 +90,7 @@
   - 'listitem "Nov 4, 2026: Up"'
   - 'listitem "Nov 5, 2026: Up"'
   - 'listitem "Nov 6, 2026: Up"'
-- paragraph: 100% up over 90 days, no incidents
+- paragraph: 100% uptime, no incidents in 90 days
 - list:
   - listitem: Up
   - listitem: Degraded
@@ -222,7 +222,7 @@
   - 'listitem "Nov 4, 2026: Up"'
   - 'listitem "Nov 5, 2026: Up"'
   - 'listitem "Nov 6, 2026: Up"'
-- paragraph: 96.7% up over 30 days, 1 incident
+- paragraph: 96.7% uptime, 1 incident in 30 days
 - list:
   - listitem: Up
   - listitem: Degraded
@@ -794,7 +794,7 @@
   - 'listitem "Nov 4, 2026: Up"'
   - 'listitem "Nov 5, 2026: Up"'
   - 'listitem "Nov 6, 2026: Up"'
-- paragraph: 96.5% up over 90 days, 3 incidents
+- paragraph: 96.5% uptime, 3 incidents in 90 days
 - list:
   - listitem: Up
   - listitem: Degraded
@@ -833,7 +833,7 @@
   - 'listitem "Nov 4, 2026: Up"'
   - 'listitem "Nov 5, 2026: Up"'
   - 'listitem "Nov 6, 2026: Up"'
-- paragraph: 96% up over 30 days, 1 incident
+- paragraph: 96% uptime, 1 incident in 30 days
 - list:
   - listitem: Up
   - listitem: Degraded

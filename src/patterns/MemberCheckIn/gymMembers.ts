@@ -26,7 +26,7 @@ export function findMembers(members: readonly GymMember[], text: string): GymMem
 export const demoMembers: readonly GymMember[] = [
   { id: 'm1', name: 'Ana Putri', card: '40021', phone: '0812 555 0142', plan: 'Anytime', note: 'Spin intervals at 6:00 PM, Studio 2' },
   { id: 'm2', name: 'Andi Wijaya', card: '40318', phone: '0813 555 0177', plan: 'Anytime', stop: { title: 'The last payment didn’t go through', detail: 'The card ran out on March 20.', owes: 450_000 } },
-  { id: 'm3', name: 'Anisa Rahman', card: '40552', phone: '0857 555 0110', plan: 'Off-peak', stop: { title: 'Off-peak ends at 4:00 PM', detail: 'The next time they can come in is tomorrow at 9:00 AM.' } },
+  { id: 'm3', name: 'Anisa Rahman', card: '40552', phone: '0857 555 0110', plan: 'Off-peak', stop: { title: 'Off-peak ends at 4:00 PM', detail: 'The next time they active is tomorrow at 9:00 AM.' } },
   { id: 'm4', name: 'Kenji Tanaka', card: '41007', phone: '0811 555 0163', plan: 'Anytime', note: 'First visit. Show them round.' },
   { id: 'm5', name: 'Maya Kusuma', card: '40877', phone: '0822 555 0129', plan: 'Classes', cameIn: '17:41' },
   { id: 'm6', name: 'Tom Baker', card: '40199', phone: '0813 555 0101', plan: 'Anytime', cameIn: '17:38' },

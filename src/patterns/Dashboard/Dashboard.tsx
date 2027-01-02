@@ -1,5 +1,6 @@
 'use client';
 import * as React from 'react';
+import { CreateNewFolder, PersonAdd } from '../../material/outlined';
 import { Heading } from '../../components/Heading/Heading';
 import { Avatar } from '../../components/Avatar/Avatar';
 import { AvatarGroup } from '../../components/AvatarGroup/AvatarGroup';
@@ -49,8 +50,8 @@ export interface RecentProject {
 export interface DashboardData {
   /** The key numbers, two to four (StatsRow). */
   stats: readonly Stat[];
-  /** Tasks opened and done each week, oldest first, for the chart. Leave it out and the chart isn't shown. */
-  weekly?: { weeks: readonly string[]; opened: readonly (number | null)[]; done: readonly (number | null)[] } | undefined;
+  /** Tasks done each week, oldest first, for the chart. Leave it out and the chart isn't shown. */
+  weekly?: { weeks: readonly string[]; done: readonly (number | null)[] } | undefined;
   /** Storage used and the plan's limit, in GB. */
   storage: { used: number; limit: number };
   /** A goal for the period: "Launch checklist", 3 of 5 done. */
@@ -103,7 +104,7 @@ const demo: DashboardData = {
     { label: 'Open issues', value: '23', change: { amount: '3%', direction: 'down', good: true }, trend: [31, 28, 29, 26, 24, 23] },
     { label: 'Spend', value: '$3,240', change: { amount: '8%', direction: 'up', good: false }, trend: [2700, 2850, 2790, 2940, 3000, 3240] },
   ],
-  weekly: { weeks: ['Oct 5', 'Oct 12', 'Oct 19', 'Oct 26', 'Nov 2', 'Nov 9'], opened: [30, 34, 28, 36, 31, 38], done: [24, 29, 31, 30, 35, 40] },
+  weekly: { weeks: ['Oct 5', 'Oct 12', 'Oct 19', 'Oct 26', 'Nov 2', 'Nov 9'], done: [24, 29, 31, 30, 35, 40] },
   storage: { used: 8.6, limit: 10 },
   goal: { label: 'Launch checklist', done: 3, total: 5 },
   projects: [
@@ -153,8 +154,8 @@ export function Dashboard({ data = demo, loading = false, loadFailed = false, on
               hides: New project is in the header, and the rest are on their own pages. */}
           {firstRun || loading || loadFailed ? null : (
             <FabMenu label="Create" icon="add" extended className="md:hidden" actions={[
-              { label: 'New project', icon: 'create_new_folder', onSelect: () => onCreateProject?.() },
-              { label: 'Invite someone', icon: 'person_add', onSelect: () => onInvite?.() },
+              { label: 'New project', icon: CreateNewFolder, onSelect: () => onCreateProject?.() },
+              { label: 'Invite someone', icon: PersonAdd, onSelect: () => onInvite?.() },
               { label: 'Upload a file', icon: 'upload', onSelect: () => onUpload?.() },
             ]} />
           )}
@@ -163,7 +164,7 @@ export function Dashboard({ data = demo, loading = false, loadFailed = false, on
             <EmptyLoadFailed title="Couldn’t load your dashboard" onRetry={onRetry} headingLevel={2} />
           ) : firstRun ? (
             <EmptyFirstRun title="No projects yet" headingLevel={2} createLabel="New project" onCreate={() => onCreateProject?.()}
-              description="A project holds the tasks, files and people for one piece of work. Start one, and its numbers show up here."
+              description="Create your first project to start tracking progress."
               learnHref="#guide" learnLabel="How projects work" />
           ) : (
             <>
@@ -174,18 +175,18 @@ export function Dashboard({ data = demo, loading = false, loadFailed = false, on
                 <div className="flex min-w-0 flex-col gap-6 lg:col-span-2">
               {data.weekly || loading ? (
                 <section aria-labelledby="dash-weekly" className="flex min-w-0 flex-col gap-4">
-                  <Heading level={2} size="lg" id="dash-weekly">Tasks each week</Heading>
+                  <Heading level={2} size="lg" id="dash-weekly">Tasks done each week</Heading>
                   <Card>
-                    <Chart aria-label="Tasks each week" type="bar" height={200} categoryLabel="Week" loading={loading} loadingLabel="Loading: Tasks each week"
+                    <Chart aria-label="Tasks done each week" type="bar" hideLegend height={200} categoryLabel="Week" loading={loading} loadingLabel="Loading: Tasks done each week"
                       categories={loading ? [] : [...(data.weekly?.weeks ?? [])]}
-                      series={loading ? [] : [{ name: 'Done', values: [...(data.weekly?.done ?? [])] }, { name: 'Opened', values: [...(data.weekly?.opened ?? [])] }]} />
+                      series={loading ? [] : [{ name: 'Tasks done', values: [...(data.weekly?.done ?? [])] }]} />
                   </Card>
                 </section>
               ) : null}
                 <section aria-labelledby="dash-projects" className="flex min-w-0 flex-col gap-4">
                   <div className="flex flex-wrap items-baseline justify-between gap-3">
                     <Heading level={2} size="lg" id="dash-projects">Recent projects</Heading>
-                    <Link href="#projects">All projects</Link>
+                    <Link href="#projects" underline="hover">All projects</Link>
                   </div>
                   <Card padding="none" className="min-w-0 overflow-x-auto">
                     {loading ? (
@@ -197,7 +198,7 @@ export function Dashboard({ data = demo, loading = false, loadFailed = false, on
                         </TableRow></TableHead>
                         <TableBody>{data.projects.map((p) => (
                           <TableRow key={p.href}>
-                            <TableCell><Link href={p.href}>{p.name}</Link></TableCell>
+                            <TableCell><Link href={p.href} underline="hover" className="font-medium">{p.name}</Link></TableCell>
                             <TableCell><Badge dot tone={p.statusTone ?? 'neutral'}>{p.status}</Badge></TableCell>
                             {staffed ? <TableCell>{p.people?.length ? <AvatarGroup size="xs" max={4} aria-label={`People on ${p.name}`}>{p.people.map((x) => <Avatar key={x.name} name={x.name} src={x.avatar} />)}</AvatarGroup> : null}</TableCell> : null}
                             <TableCell className="whitespace-nowrap"><time dateTime={p.updated}>{shortDay(p.updated, locale)}</time></TableCell>
@@ -229,7 +230,7 @@ export function Dashboard({ data = demo, loading = false, loadFailed = false, on
                 <Card>
                   <section aria-labelledby="dash-activity" className="flex flex-col gap-4">
                     <Heading level={2} size="lg" id="dash-activity">Activity</Heading>
-                    <EmptyLoadFailed size="sm" headingLevel={3} title="Couldn’t load the activity" description="The rest of the dashboard is up to date." onRetry={onRetry} />
+                    <EmptyLoadFailed size="sm" headingLevel={3} title="Couldn’t load the activity" description="The rest of the dashboard isn’t affected." onRetry={onRetry} />
                   </section>
                 </Card>
               ) : <Card>

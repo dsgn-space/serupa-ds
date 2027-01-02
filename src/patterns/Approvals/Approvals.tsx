@@ -1,5 +1,7 @@
 'use client';
 import * as React from 'react';
+import { BeachAccess, Event as EventIcon, Group, Home, ReceiptLong, Schedule, ShoppingBag } from '../../material/outlined';
+import type { IconData } from '../../material/types';
 import { Badge } from '../../components/Badge/Badge';
 import { Button } from '../../components/Button/Button';
 import { Card } from '../../components/Card/Card';
@@ -75,12 +77,12 @@ export interface ApprovalsProps {
 }
 
 const demo: ApprovalRequest[] = [
-  { id: 'r1', who: 'Dewi Lestari', photo: DEWI, kind: 'expense', what: 'Taxi to the Jakarta client visit', amount: 46.5, asked: '2026-11-14', note: 'The train wasn’t running.', context: '$1,240 left for travel', file: { name: 'taxi-receipt.pdf', href: '#taxi-receipt' } },
+  { id: 'r1', who: 'Dewi Lestari', photo: DEWI, kind: 'expense', what: 'Taxi to the Jakarta client visit', amount: 46.5, asked: '2026-11-14', note: 'Train service was canceled.', context: '$1,240 left for travel', file: { name: 'taxi-receipt.pdf', href: '#taxi-receipt' } },
   { id: 'r2', who: 'Kofi Mensah', photo: KOFI, kind: 'leave', what: 'Annual leave, 22 to 26 December', days: 5, asked: '2026-11-13', context: '12 days left this year' },
-  { id: 'r3', who: 'Lena Vogel', photo: LENA, kind: 'purchase', what: 'A second monitor for design work', amount: 329, asked: '2026-11-12', note: 'The one on the approved list.', context: 'Within the team’s budget' },
+  { id: 'r3', who: 'Lena Vogel', photo: LENA, kind: 'purchase', what: 'A second monitor for design work', amount: 329, asked: '2026-11-12', note: 'Same model as the rest of the team.', context: 'Within the team’s budget' },
 ];
 const KIND: Record<RequestKind, string> = { expense: 'Expense', leave: 'Leave', purchase: 'Purchase' };
-const KIND_ICON: Record<RequestKind, string> = { expense: 'receipt_long', leave: 'event', purchase: 'shopping_bag' };
+const KIND_ICON: Record<RequestKind, IconData> = { expense: ReceiptLong, leave: EventIcon, purchase: ShoppingBag };
 
 /** The id whose heading takes focus once one is decided: the next waiting one, else the one before, else none. */
 export function nextAfter(ids: string[], id: string): string | null {
@@ -92,12 +94,12 @@ export function nextAfter(ids: string[], id: string): string | null {
 
 // The places in this app. Yours go here.
 const PLACES: WorkspaceGroup[] = [{ links: [
-  { label: 'Home', href: '#home', icon: 'home' },
-  { label: 'Time off', href: '#time-off', icon: 'beach_access' },
-  { label: 'Timesheets', href: '#timesheets', icon: 'schedule' },
-  { label: 'Expenses', href: '#expenses', icon: 'receipt_long' },
+  { label: 'Home', href: '#home', icon: Home },
+  { label: 'Time off', href: '#time-off', icon: BeachAccess },
+  { label: 'Timesheets', href: '#timesheets', icon: Schedule },
+  { label: 'Expenses', href: '#expenses', icon: ReceiptLong },
   { label: 'Approvals', href: '#approvals', icon: 'task_alt' },
-  { label: 'Your team', href: '#team', icon: 'group' },
+  { label: 'Your team', href: '#team', icon: Group },
 ] }];
 
 /** The approvals page: the app’s frame, then main with the h1, Waiting or Decided, and the requests. */
@@ -157,7 +159,7 @@ export function Approvals({ requests = demo, currency = 'USD', onDecide, loading
             <Heading level={3} size="base" id={`approval-${r.id}`} tabIndex={-1} aria-label={title(r)} className="outline-none wrap-anywhere">
               <span className="block text-sm font-normal text-fg-secondary">{r.who}</span>{r.what}
             </Heading>
-            <p className="m-0 flex items-center gap-1.5 text-sm text-fg-secondary"><Icon name={KIND_ICON[r.kind]} size="sm" className="shrink-0" /><span>{KIND[r.kind]} · Asked {day(r.asked)}</span></p>
+            <p className="m-0 flex items-center gap-1.5 text-sm text-fg-secondary"><Icon icon={KIND_ICON[r.kind]} size="sm" className="shrink-0" /><span>{KIND[r.kind]} · Asked {day(r.asked)}</span></p>
           </div>
           <div className="flex flex-col gap-1 sm:items-end">
             {r.amount !== undefined ? <p className="m-0 text-lg font-semibold tabular-nums"><span className="sr-only">Amount: </span>{money(r.amount)}</p> : null}
@@ -194,8 +196,8 @@ export function Approvals({ requests = demo, currency = 'USD', onDecide, loading
               waiting.length ? waiting.map((r) => (
                 <Card key={r.id} as="article" aria-labelledby={`approval-${r.id}`}>
                   {summary(r, <div className="flex flex-wrap gap-2 pt-2">
-                    <Button size="sm" onClick={() => approve(r)} aria-label={`Approve ${title(r)}`}>Approve</Button>
-                    <Button size="sm" variant="outline" onClick={() => { after.current = null; setReason(''); setReasonError(''); setDeclining(r); }} aria-label={`Decline ${title(r)}`}>Decline</Button>
+                    <Button onClick={() => approve(r)} aria-label={`Approve ${title(r)}`}>Approve</Button>
+                    <Button variant="outline" onClick={() => { after.current = null; setReason(''); setReasonError(''); setDeclining(r); }} aria-label={`Decline ${title(r)}`}>Decline</Button>
                   </div>)}
                 </Card>
               )) : <p className="m-0 text-fg-secondary">You’re all caught up. New requests show here.</p>

@@ -33,7 +33,7 @@ describe('Patterns/Team members', () => {
     const screen = await render(<TeamMembers />);
     expect([document.querySelectorAll('main').length, document.querySelector('h1')?.textContent]).toEqual([1, 'Team']);
     expect(screen.getByRole('combobox').elements().map((e) => e.getAttribute('aria-label'))).toEqual(['Role for Budi Santoso', 'Role for Chen Wei', 'Role for Dewi Lestari']);
-    await expect.element(screen.getByText('Owner, can’t be removed')).toBeVisible();
+    await expect.element(screen.getByText('Owner', { exact: true })).toBeVisible();
     expect(screen.getByRole('button', { name: 'Remove Ana Lima' }).elements()).toHaveLength(0);
     await userEvent.tab();
     expect(active().getAttribute('href')).toBe('#main');
@@ -73,23 +73,23 @@ describe('Patterns/Team members', () => {
   test('an invite that answers after its dialog was closed leaves the next one open, with what is typed there', async () => {
     let done: () => void = () => {};
     const screen = await render(<TeamMembers onInvite={() => new Promise<void>((resolve) => { done = resolve; })} />);
-    await screen.getByRole('button', { name: 'Invite people' }).click();
-    await userEvent.type(screen.getByRole('dialog', { name: 'Invite people' }).getByRole('textbox', { name: /Email addresses/ }), 'rina@example.com');
-    await screen.getByRole('dialog', { name: 'Invite people' }).getByRole('button', { name: 'Send invites' }).click();
+    await screen.getByRole('button', { name: 'Invite members' }).click();
+    await userEvent.type(screen.getByRole('dialog', { name: 'Invite members' }).getByRole('textbox', { name: /Email addresses/ }), 'rina@example.com');
+    await screen.getByRole('dialog', { name: 'Invite members' }).getByRole('button', { name: 'Send invites' }).click();
     await userEvent.keyboard('{Escape}');
-    await screen.getByRole('button', { name: 'Invite people' }).click();
-    const box = screen.getByRole('dialog', { name: 'Invite people' }).getByRole('textbox', { name: /Email addresses/ });
+    await screen.getByRole('button', { name: 'Invite members' }).click();
+    const box = screen.getByRole('dialog', { name: 'Invite members' }).getByRole('textbox', { name: /Email addresses/ });
     await userEvent.fill(box, 'joko@example.com');
     done();
     await new Promise((r) => setTimeout(r, 50));
-    expect([screen.getByRole('dialog', { name: 'Invite people' }).elements().length, box.elements().map((e) => (e as HTMLTextAreaElement).value)]).toEqual([1, ['joko@example.com']]);
+    expect([screen.getByRole('dialog', { name: 'Invite members' }).elements().length, box.elements().map((e) => (e as HTMLTextAreaElement).value)]).toEqual([1, ['joko@example.com']]);
   });
 
   test('an invite revoked and then sent again is listed once, with the new role, and isn\'t revoked when the toast closes', async () => {
     const onRevoke = vi.fn(), onInvite = vi.fn();
     const screen = await render(<TeamMembers onRevoke={onRevoke} onInvite={onInvite} />);
     await screen.getByRole('button', { name: 'Revoke the invite to eko@example.com' }).click();
-    await screen.getByRole('button', { name: 'Invite people' }).click();
+    await screen.getByRole('button', { name: 'Invite members' }).click();
     await screen.getByRole('textbox', { name: /^Email addresses/ }).fill('eko@example.com');
     await screen.getByRole('dialog').getByRole('combobox', { name: /^Role/ }).selectOptions('viewer');
     await screen.getByRole('button', { name: 'Send invites' }).click();
@@ -110,7 +110,7 @@ describe('Patterns/Team members', () => {
     await page.elementLocator(toastOf('Sent the invite to eko@example.com again')).getByRole('button', { name: 'Dismiss' }).click();
     await screen.getByRole('button', { name: 'Revoke the invite to eko@example.com' }).click();
     await expect.poll(() => latin(active().textContent)).toBe('Invites (0)');
-    await expect.element(screen.getByText('No invites waiting.')).toBeVisible();
+    await expect.element(screen.getByText('No pending invites.')).toBeVisible();
     await page.elementLocator(toastOf('Revoked the invite to eko@example.com')).getByRole('button', { name: 'Dismiss' }).click();
     await expect.poll(() => onRevoke.mock.calls).toEqual([['eko@example.com']]);
   });
@@ -126,7 +126,7 @@ describe('Patterns/Team members', () => {
   test('the invite form names bad and taken addresses and keeps them typed; good ones are invited with the role and listed', async () => {
     const onInvite = vi.fn();
     const screen = await render(<TeamMembers onInvite={onInvite} />);
-    await screen.getByRole('button', { name: 'Invite people' }).click();
+    await screen.getByRole('button', { name: 'Invite members' }).click();
     const box = screen.getByRole('textbox', { name: /^Email addresses/ });
     await screen.getByRole('button', { name: 'Send invites' }).click();
     await expect.poll(() => shown('Enter at least one email address.')).toBe(1);
@@ -149,7 +149,7 @@ describe('Patterns/Team members', () => {
     let fail = true;
     const onInvite = vi.fn(() => (fail ? Promise.reject(new Error('offline')) : Promise.resolve()));
     const screen = await render(<TeamMembers onInvite={onInvite} />);
-    await screen.getByRole('button', { name: 'Invite people' }).click();
+    await screen.getByRole('button', { name: 'Invite members' }).click();
     await screen.getByRole('textbox', { name: /^Email addresses/ }).fill('fay@example.com');
     await screen.getByRole('button', { name: 'Send invites' }).click();
     await expect.element(screen.getByRole('alert')).toHaveTextContent('Couldn’t send the invites. Try again.');
@@ -162,11 +162,11 @@ describe('Patterns/Team members', () => {
 
   test('closing the dialog forgets its problem', async () => {
     const screen = await render(<TeamMembers />);
-    await screen.getByRole('button', { name: 'Invite people' }).click();
+    await screen.getByRole('button', { name: 'Invite members' }).click();
     await screen.getByRole('button', { name: 'Send invites' }).click();
     await expect.poll(() => shown('Enter at least one email address.')).toBe(1);
     await userEvent.keyboard('{Escape}');
-    await screen.getByRole('button', { name: 'Invite people' }).click();
+    await screen.getByRole('button', { name: 'Invite members' }).click();
     // In the dialog: the page's polite live region moves into it and may still be saying the old problem for its
     // hold (announce.ts), so only the form's own text counts.
     await expect.element(screen.getByRole('dialog')).toBeVisible();
@@ -194,7 +194,7 @@ describe('Patterns/Team members', () => {
     await expect.element(screen.getByRole('heading', { level: 2, name: digits('Members (4)') })).toBeVisible();
     await expect.element(screen.getByRole('heading', { level: 2, name: 'Invites' })).toBeVisible();
     await expect.element(screen.getByRole('heading', { level: 3, name: 'Couldn’t load the invites' })).toBeVisible();
-    expect(screen.getByText('No invites waiting.').elements()).toHaveLength(0);
+    expect(screen.getByText('No pending invites.').elements()).toHaveLength(0);
     await screen.getByRole('button', { name: 'Try again' }).click();
     expect(onRetry).toHaveBeenCalledOnce();
   });
@@ -204,7 +204,7 @@ describe('Patterns/Team members', () => {
     const screen = await render(<SerupaProvider locale="ar-EG"><TeamMembers /></SerupaProvider>);
     expect(bodyText()).toMatch(/Members \([٠-٩]+\)/);
     expect(bodyText()).toMatch(/Invites \([٠-٩]+\)/);
-    await screen.getByRole('button', { name: 'Invite people' }).click();
+    await screen.getByRole('button', { name: 'Invite members' }).click();
     await screen.getByRole('textbox', { name: /^Email addresses/ }).fill('fay@example.com, gus@example.com');
     await screen.getByRole('button', { name: 'Send invites' }).click();
     await expect.poll(() => [...document.querySelectorAll('li')].some((e) => e.textContent?.includes('Invited ٢ people'))).toBe(true);
@@ -233,7 +233,7 @@ describe('TeamMembers (bug hunt, 24 December)', () => {
       let finish!: () => void;
       const onInvite = vi.fn(() => new Promise<void>((r) => { finish = r; }));
       const screen = await render(<TeamMembers onInvite={onInvite} />);
-      await screen.getByRole('button', { name: 'Invite people' }).click();
+      await screen.getByRole('button', { name: 'Invite members' }).click();
       await screen.getByRole('textbox', { name: /^Email addresses/ }).fill('fay@example.com');
       const sendBtn = screen.getByRole('button', { name: 'Send invites' }).element() as HTMLButtonElement;
       sendBtn.click();
@@ -248,7 +248,7 @@ describe('TeamMembers (bug hunt, 24 December)', () => {
       let finish!: () => void;
       const onInvite = vi.fn(() => new Promise<void>((r) => { finish = r; }));
       const screen = await render(<TeamMembers onInvite={onInvite} />);
-      await screen.getByRole('button', { name: 'Invite people' }).click();
+      await screen.getByRole('button', { name: 'Invite members' }).click();
       await screen.getByRole('textbox', { name: /^Email addresses/ }).fill('fay@example.com');
       await screen.getByRole('button', { name: 'Send invites' }).click();
       await expect.poll(() => !!finish).toBe(true);

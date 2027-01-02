@@ -44,9 +44,9 @@ describe('StatusTracker', () => {
 
   test('a summary worked out from the days: the share of days with data that were up, and how many were not', async () => {
     await render(<Days />);
-    await expect.element(page.getByText('96.5% up over 90 days, 3 incidents')).toBeVisible();
+    await expect.element(page.getByText('96.5% uptime, 3 incidents in 90 days')).toBeVisible();
     await render(<Days id="b" days={sampleDays(5)} />);
-    await expect.element(page.getByText('100% up over 5 days, no incidents')).toBeVisible();
+    await expect.element(page.getByText('100% uptime, no incidents in 5 days')).toBeVisible();
   });
 
   test('summary replaces the line or, null, leaves it out; legend={false} leaves out the key', async () => {
@@ -241,16 +241,16 @@ describe('StatusTracker (bug hunt, 23 December)', () => {
     });
   });
 
-  describe('StatusTracker — Empty days={[]} claims "100% up over 0 days, no incidents"', () => {
+  describe('StatusTracker — Empty days={[]} claims "100% uptime, no incidents in 0 days"', () => {
     const root = () => document.getElementById('st')!;
 
-    test('empty days does not claim 100% up over 0 days', async () => {
+    test('empty days does not claim 100% uptime in 0 days', async () => {
       await render(<SerupaProvider locale="en-US"><StatusTracker id="st" label="API" days={[]} /></SerupaProvider>);
-      expect(root().textContent).not.toContain('100% up over 0 days');
+      expect(root().textContent).not.toContain('100% uptime in 0 days');
     });
   });
 
-  describe('StatusTracker — 2000 days with 1 down day rounds 99.95% to "100% up over 2000 days, 1 incident"', () => {
+  describe('StatusTracker — 2000 days with 1 down day rounds 99.95% to "100% uptime, 1 incident in 2000 days"', () => {
     function sampleDays(count = 90): StatusDay[] {
       const end = new Date(2026, 10, 6);
       return Array.from({ length: count }, (_, i) => {
@@ -335,7 +335,7 @@ describe('StatusTracker: quick keys', () => {
 describe('StatusTracker: the summary\'s counts', () => {
   test('a long history writes its day count with the language\'s grouping, in English and Indonesian', async () => {
     const { rerender } = await render(<SerupaProvider locale="en-US"><StatusTracker label="API" days={sampleDays(1200)} /></SerupaProvider>);
-    expect(document.querySelector('[data-component="status-tracker"] p')!.textContent).toContain('over 1,200 days');
+    expect(document.querySelector('[data-component="status-tracker"] p')!.textContent).toContain('in 1,200 days');
     await rerender(<SerupaProvider locale="id-ID" labels={idLabels}><StatusTracker label="API" days={sampleDays(1200)} /></SerupaProvider>);
     expect(document.querySelector('[data-component="status-tracker"] p')!.textContent).toContain('selama 1.200 hari');
   });

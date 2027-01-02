@@ -3,6 +3,7 @@ import { Avatar } from '../../components/Avatar/Avatar';
 import { Link } from '../../components/Link/Link';
 import { Logo, type LogoProps } from '../../components/Logo/Logo';
 import { SkipLink } from '../../components/SkipLink/SkipLink';
+import { SerupaProvider } from '../../internal/provider';
 import { Brand } from '../AppHeader/AppHeader';
 import { DEWI, DUSK } from './authLayoutPictures';
 
@@ -32,7 +33,7 @@ export interface AuthLayoutProps {
   children?: React.ReactNode;
 }
 
-const QUOTE: AuthQuote = { text: 'We stopped asking “where is this at?” in meetings. The board answers it.', name: 'Dewi Lestari', detail: 'Head of Product, Kopi Co', src: DEWI };
+const QUOTE: AuthQuote = { text: 'Every project, owner and deadline is in one place. Our weekly status meeting is now ten minutes.', name: 'Dewi Lestari', detail: 'Head of Product, Kopi Co', src: DEWI };
 const SAYS = 'What customers say';
 const LINKS = [{ label: 'Help', href: '#help' }, { label: 'Privacy', href: '#privacy' }, { label: 'Terms', href: '#terms' }];
 
@@ -43,7 +44,7 @@ export function AuthLayout({ product = 'Acme', logo, picture = DUSK, quote = QUO
       <SkipLink />
       <div className="flex min-w-0 flex-col gap-8 px-4 py-6 sm:px-8">
         <header>{logo ? <Logo {...logo} alt={product} /> : <p className="m-0 flex text-lg font-semibold"><Brand product={product} /></p>}</header>
-        <main id="main" className="mx-auto my-auto flex w-full max-w-md flex-col gap-6 outline-none">{children}</main>
+        <main id="main" className="mx-auto my-auto flex w-full max-w-md flex-col gap-6 outline-none"><SerupaProvider size="lg">{children}</SerupaProvider></main>
         {links.length ? (
           <footer className="flex flex-wrap justify-center gap-4 text-sm">
             {links.map((l) => <Link key={l.label} href={l.href} tone="neutral">{l.label}</Link>)}

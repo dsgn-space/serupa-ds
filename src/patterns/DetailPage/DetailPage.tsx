@@ -228,6 +228,9 @@ export function DetailPage({ project = demo, onRename, onTaskDone, onRemoveTask,
                           validate={(v) => (v.trim() ? null : 'Enter a name for the project.')} />
                       </DescriptionItem>
                       <DescriptionItem term="Description"><InlineEdit label="Description" value={description} onValueChange={save('description', setDescription)} /></DescriptionItem>
+                    </DescriptionList>
+                    {/* The facts nobody edits here: the label at the start, the answer at the end. */}
+                    <DescriptionList layout="split" className="border-t border-separator pt-4">
                       <DescriptionItem term="Owner"><span className="flex items-center gap-2"><Avatar size="xs" name={project.owner} src={project.ownerPhoto} alt="" />{project.owner}</span></DescriptionItem>
                       {project.due ? <DescriptionItem term="Due"><time dateTime={project.due}>{day(project.due, locale)}</time></DescriptionItem> : null}
                       <DescriptionItem term="Created"><time dateTime={project.created}>{day(project.created, locale)}</time></DescriptionItem>

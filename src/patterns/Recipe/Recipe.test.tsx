@@ -28,13 +28,13 @@ describe('Patterns/Recipe', () => {
     expect(active().getAttribute('href')).toBe('#main');
     expect([document.querySelectorAll('main').length, document.querySelector('h1')?.textContent]).toEqual([1, 'Red lentil soup']);
     expect(screen.getByRole('img', { name: /^A bowl of orange lentil soup/ }).elements()).toHaveLength(1);
-    expect(spaced(document.querySelector('dl')?.textContent)).toBe(`Prep${mins(10)}Cook${mins(35)}Ready in${mins(45)}`);
+    expect(spaced(document.querySelector('dl')?.textContent)).toBe(`Prep${mins(10)}Cook${mins(35)}Total${mins(45)}`);
     expect(document.querySelectorAll('[aria-labelledby="recipe-steps"] ol > li')).toHaveLength(4);
   });
 
   test('the times read in the page\'s language, as Indonesian writes them: "10 mnt", not "10 min"', async () => {
     await render(<SerupaProvider locale="id"><Recipe /></SerupaProvider>);
-    expect([spaced(document.querySelector('dl')?.textContent), document.querySelector('dl time')?.getAttribute('datetime')]).toEqual([`Prep${mins(10, 'id')}Cook${mins(35, 'id')}Ready in${mins(45, 'id')}`, 'PT10M']);
+    expect([spaced(document.querySelector('dl')?.textContent), document.querySelector('dl time')?.getAttribute('datetime')]).toEqual([`Prep${mins(10, 'id')}Cook${mins(35, 'id')}Total${mins(45, 'id')}`, 'PT10M']);
   });
 
   test('Servings rescales every amount and says so', async () => {

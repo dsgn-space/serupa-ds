@@ -37,7 +37,7 @@ describe('Patterns/Transactions', () => {
     const dl = norm(document.querySelector('main dl')!.textContent);
     expect(dl).toMatch(/Money in.*3[.,]?479[.,]99/);
     expect(dl).toMatch(/Money out.*1[.,]?372[.,]55/);
-    expect(dl).toMatch(/You kept.*2[.,]?107[.,]44/);
+    expect(dl).toMatch(/Net.*2[.,]?107[.,]44/);
     expect(screen.getByRole('rowheader', { name: /Corner Café/ }).elements()).toHaveLength(1);
     expect(rows()).toHaveLength(6);
     expect(rows()[0]![1]).toBe('Corner CaféPending');
@@ -67,7 +67,7 @@ describe('Patterns/Transactions', () => {
     expect(norm(document.querySelector('main dl')!.textContent)).toMatch(/You spent more by.*500/);
     await screen.getByRole('combobox', { name: 'Month' }).selectOptions('2026-10');
     await expect.poll(() => rows().length).toBe(1);
-    expect(norm(document.querySelector('main dl')!.textContent)).toMatch(/You kept.*400/);
+    expect(norm(document.querySelector('main dl')!.textContent)).toMatch(/Net.*400/);
   });
 
   test('transactions that arrive after loading show the newest month, not every month at once', async () => {

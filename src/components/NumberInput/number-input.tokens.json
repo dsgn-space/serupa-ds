@@ -51,6 +51,16 @@
             "cssVar": "--number-input-text-disabled"
           }
         }
+      },
+      "display-border": {
+        "$type": "color",
+        "$value": "{color.border}",
+        "$description": "The line under a display amount.",
+        "$extensions": {
+          "com.serupa": {
+            "cssVar": "--number-input-display-border"
+          }
+        }
       }
     },
     "radius": {
@@ -83,6 +93,38 @@
         "$extensions": {
           "com.serupa": {
             "cssVar": "--number-input-stepper-gap"
+          }
+        }
+      },
+      "display-height": {
+        "$type": "dimension",
+        "$value": "{spacing.spacing-16}",
+        "$description": "The height of a display amount (64px).",
+        "$extensions": {
+          "com.serupa": {
+            "cssVar": "--number-input-display-height"
+          }
+        }
+      }
+    },
+    "typography": {
+      "display-font-size": {
+        "$type": "dimension",
+        "$value": "{fontSize.text-4xl}",
+        "$description": "The size of a display amount.",
+        "$extensions": {
+          "com.serupa": {
+            "cssVar": "--number-input-display-font-size"
+          }
+        }
+      },
+      "display-font-weight": {
+        "$type": "fontWeight",
+        "$value": "{typography.font-semibold}",
+        "$description": "The weight of a display amount.",
+        "$extensions": {
+          "com.serupa": {
+            "cssVar": "--number-input-display-font-weight"
           }
         }
       }

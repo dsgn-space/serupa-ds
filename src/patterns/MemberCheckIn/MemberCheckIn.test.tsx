@@ -42,7 +42,7 @@ describe('Patterns/Member check-in', () => {
     await button('Kenji Tanaka').click();
     await expect.element(heading('Kenji Tanaka')).toBeInTheDocument();
     await expect.element(field()).toHaveFocus();
-    await button('Let them in').click();
+    await button('Check in').click();
     await expect.element(page.getByText('First visit. Show them round.')).toBeInTheDocument();
   });
 
@@ -56,7 +56,7 @@ describe('Patterns/Member check-in', () => {
     await button(/^They paid Rp\s450,000/).click();
     await expect.element(heading('Andi Wijaya is in')).toBeInTheDocument();
     await field().fill('anisa');
-    await button('Let them in this once').click();
+    await button('Check in this once').click();
     await expect.element(heading('Anisa Rahman is in')).toBeInTheDocument();
     expect(onChange.mock.calls).toEqual([[{ kind: 'paid', member: part({ name: 'Andi Wijaya', stop: undefined }) }], [part({ kind: 'once' })]]);
   });

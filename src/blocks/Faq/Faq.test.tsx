@@ -28,7 +28,7 @@ const answer = (id: string) => document.querySelector(`[id="${id}"] [hidden]`) a
 afterEach(() => { history.replaceState(null, '', location.pathname + location.search); });
 
 // FAQ (RU17): a region named by its heading, groups and questions as headings, find-in-page reaching closed
-// answers, a search that filters and says how many match, a link that opens a question, and "Still stuck?".
+// answers, a search that filters and says how many match, a link that opens a question, and "Still have questions?".
 describe('Blocks/FAQ', () => {
   test('a named region; each group and each question is a heading at the next level; answers start closed', async () => {
     await render(<Faq groups={groups} contact={contact} />);
@@ -65,11 +65,11 @@ describe('Blocks/FAQ', () => {
     expect([...document.querySelectorAll('mark')].map((m) => m.textContent)).toEqual(['delete', 'account']);
   });
 
-  test('nothing matches: it says so and points to "Still stuck?", which stays', async () => {
+  test('nothing matches: it says so and points to "Still have questions?", which stays', async () => {
     await render(<Faq groups={groups} contact={contact} defaultQuery="shipping" />);
     await expect.element(page.getByText('No questions match “shipping”. Try other words, or ask us.')).toBeVisible();
     await expect.poll(count).toBe('0 of 7 questions');
-    await expect.element(page.getByRole('region', { name: 'Still stuck?' })).toBeVisible();
+    await expect.element(page.getByRole('region', { name: 'Still have questions?' })).toBeVisible();
     await expect.element(page.getByRole('button', { name: 'Contact support' })).toBeVisible();
   });
 
@@ -103,7 +103,7 @@ describe('Blocks/FAQ', () => {
     await expect.element(page.getByRole('heading', { level: 3, name: 'Frequently asked questions' })).toBeVisible();
     expect(page.getByRole('heading', { level: 4 }).elements()).toHaveLength(2);
     expect(page.getByRole('searchbox').elements()).toHaveLength(0);
-    expect(page.getByRole('region', { name: 'Still stuck?' }).elements()).toHaveLength(0);
+    expect(page.getByRole('region', { name: 'Still have questions?' }).elements()).toHaveLength(0);
     await expect.element(page.getByText('30 days')).toBeVisible();
   });
 
@@ -146,11 +146,11 @@ describe('Faq: Gemini, 26 December', () => {
     expect((await narrow(<SerupaProvider locale="en-US"><Faq groups={groups} contact={<p>{'xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx'}</p>} /></SerupaProvider>)).width).toBe(320);
   });
 
-  // Site review 1752 SITE-004: without contact there is no "Still stuck?" to ask, so the no-match text doesn't send people there.
+  // Site review 1752 SITE-004: without contact there is no "Still have questions?" to ask, so the no-match text doesn't send people there.
   test('nothing matches and there is no contact: the text says to try other words, not to ask', async () => {
     await render(<SerupaProvider locale="en-US"><Faq groups={groups} defaultQuery="shipping" /></SerupaProvider>);
     await expect.element(page.getByText('No questions match “shipping”. Try other words.')).toBeVisible();
-    expect(page.getByRole('region', { name: 'Still stuck?' }).elements()).toHaveLength(0);
+    expect(page.getByRole('region', { name: 'Still have questions?' }).elements()).toHaveLength(0);
   });
 });
 

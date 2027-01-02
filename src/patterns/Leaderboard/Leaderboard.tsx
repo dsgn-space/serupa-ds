@@ -1,5 +1,6 @@
 'use client';
 import * as React from 'react';
+import { Group, Leaderboard as LeaderboardIcon, Trophy } from '../../material/outlined';
 import { Avatar } from '../../components/Avatar/Avatar';
 import { Badge } from '../../components/Badge/Badge';
 import { SegmentedControl } from '../../components/SegmentedControl/SegmentedControl';
@@ -14,13 +15,14 @@ import { OfflineBanner } from '../../components/OfflineBanner/OfflineBanner';
 import { EmptyState } from '../../components/EmptyState/EmptyState';
 import { Icon } from '../../components/Icon/Icon';
 import { Stack } from '../../components/Stack/Stack';
+import { MEDALS } from './medals';
 import { ANA, CHEN, DEWI, KOFI, LENA, SARA } from './leaderboardPictures';
 import { Workspace, type WorkspaceGroup } from '../../blocks/Workspace/Workspace';
 
 /* Leaderboard: who's ahead this week, this month or of all time, where you are, and who's moving. For an app to copy.
    What it carries (WCAG 2.2):
    - 1.3.1: the board is a table with a caption; each row's name is its row header, so every cell is read with it.
-   - 1.3.1: a tie shares its place, said as "Joint 3rd", not left to the numbers to show.
+   - 1.3.1: a tie shares its place, said as "Joint 3rd" to a screen reader, and its medal or number is drawn for the eye.
    - 1.4.1: your row says "You" in a badge, as well as being shaded; a move up or down is said in words ("Up 2"),
      never only an arrow or a color.
    - 4.1.3: switching the period says which period the board shows.
@@ -85,8 +87,8 @@ export function ordinal(n: number) {
 // The places in this app. Yours go here.
 const PLACES: WorkspaceGroup[] = [{ links: [
   { label: 'Today', href: '#today', icon: 'directions_walk' },
-  { label: 'Challenges', href: '#challenges', icon: 'trophy' },
-  { label: 'Friends', href: '#friends', icon: 'group' },
+  { label: 'Challenges', href: '#challenges', icon: Trophy },
+  { label: 'Friends', href: '#friends', icon: Group },
   { label: 'History', href: '#history', icon: 'bar_chart' },
 ] }];
 
@@ -120,21 +122,22 @@ export function Leaderboard({ players = demo, me = 'ana', top = 5, loading = fal
   const row = (r: (typeof ranked)[number]) => (
     <TableRow key={r.id} selected={r.id === me}>
       <TableCell className="whitespace-nowrap">
-        <span className="flex items-center gap-2">
-          {r.place <= 3 ? <span className="hidden sm:inline-flex"><Icon name="trophy" size="sm" className={r.place === 1 ? 'text-accent' : 'text-fg-secondary'} /></span> : null}
-          {placeWords(r)}
+        {/* The medal or the number for the eye, "Joint 3rd" for a screen reader. */}
+        <span className="sr-only">{placeWords(r)}</span>
+        <span aria-hidden="true" className="flex size-8 items-center justify-center font-medium tabular-nums">
+          {MEDALS[r.place - 1] ? <img src={MEDALS[r.place - 1]} alt="" className="size-7" /> : num(r.place)}
         </span>
       </TableCell>
       <TableHeaderCell scope="row" className="font-normal">
-        <span className="flex items-center gap-2">
-          <Avatar name={r.name} src={r.photo} alt="" size="sm" />
+        <span className="flex items-center gap-3">
+          <Avatar name={r.name} src={r.photo} alt="" />
           <span className="flex min-w-0 flex-wrap items-center gap-x-2">
-            <span className="min-w-0 font-medium wrap-break-word">{r.name}</span>
+            <span className="min-w-0 text-base font-medium wrap-break-word">{r.name}</span>
             {r.id === me ? <Badge tone="primary">You</Badge> : null}
           </span>
         </span>
       </TableHeaderCell>
-      <TableCell align="end" className="font-semibold tabular-nums">{num(r.points[period])}</TableCell>
+      <TableCell align="end" className="text-base font-semibold tabular-nums">{num(r.points[period])}</TableCell>
       <TableCell className="text-fg-secondary">{period === 'all' ? '' : <Moved by={r.moved?.[period] ?? 0} words={movedWords(r.moved?.[period])} short={r.moved?.[period] ? num(Math.abs(r.moved[period])) : ''} />}</TableCell>
     </TableRow>
   );
@@ -147,8 +150,8 @@ export function Leaderboard({ players = demo, me = 'ana', top = 5, loading = fal
             description={loading || loadFailed || !players.length ? undefined : mine ? `You’re ${placeWords(mine).toLowerCase()} of ${num(players.length)} ${long}, with ${num(mine.points[period])} ${mine.points[period] === 1 ? 'point' : 'points'}.` : `${num(players.length)} ${players.length === 1 ? 'person' : 'people'} taking part.`} />
           {loadFailed ? <div className="pt-6"><EmptyLoadFailed title="Couldn’t load the leaderboard" onRetry={onRetry} headingLevel={2} /></div>
             : loading ? <Card className="mt-6"><Skeleton shape="text" lines={6} label="Loading the leaderboard" /></Card>
-            : !players.length ? <div className="pt-6"><EmptyState icon="leaderboard" title="No scores yet" headingLevel={2}
-                description="Every step you log earns points. The first people to log theirs show here." /></div> : (<>
+            : !players.length ? <div className="pt-6"><EmptyState icon={LeaderboardIcon} title="No scores yet" headingLevel={2}
+                description="Log your steps to start earning points." /></div> : (<>
           <div className="flex flex-wrap items-center justify-between gap-3 pt-6">
             <SegmentedControl aria-label="Period" value={period} onValueChange={setPeriod} options={PERIODS.map(({ value, label }) => ({ value, label }))} />
             <p role="status" id="board-period" className="sr-only">Showing points {long}</p>
@@ -156,7 +159,7 @@ export function Leaderboard({ players = demo, me = 'ana', top = 5, loading = fal
           <div className="pt-6">
             <Table caption={`Leaderboard, points ${long}`} hideCaption>
               <TableHead><TableRow>
-                <TableHeaderCell>Place</TableHeaderCell>
+                <TableHeaderCell className="w-20">Place</TableHeaderCell>
                 <TableHeaderCell>Name</TableHeaderCell>
                 <TableHeaderCell align="end">Points</TableHeaderCell>
                 <TableHeaderCell>{period === 'all' ? <span className="sr-only">Change</span> : 'Change'}</TableHeaderCell>
@@ -167,7 +170,7 @@ export function Leaderboard({ players = demo, me = 'ana', top = 5, loading = fal
                   <>
                     {between ? (
                       <TableRow>
-                        <TableCell colSpan={4} className="text-center text-sm text-fg-secondary">{`${num(between)} ${between === 1 ? 'more person' : 'more people'}`} between</TableCell>
+                        <TableCell colSpan={4} className="text-center text-sm text-fg-secondary">{`${num(between)} more ${between === 1 ? 'member' : 'members'}`}</TableCell>
                       </TableRow>
                     ) : null}
                     {row(apart)}

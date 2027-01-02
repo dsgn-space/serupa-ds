@@ -9,6 +9,7 @@ import { RadioGroup, Radio } from '../../components/Radio/Radio';
 import { CheckboxGroup, Checkbox } from '../../components/Checkbox/Checkbox';
 import { formatNumber } from '../../components/FormattedNumber/formatNumber';
 import { useLocale } from '../../internal/provider';
+import { ActionBar } from '../../blocks/ActionBar/ActionBar';
 import { AppHeader } from '../../blocks/AppHeader/AppHeader';
 import { Icon } from '../../components/Icon/Icon';
 import { EmptyLoadFailed } from '../../blocks/EmptyStates/EmptyStates';
@@ -83,7 +84,7 @@ export function scoreQuiz(questions: readonly QuizQuestion[], answers: QuizAnswe
 }
 
 /** The quiz page: a skip link, a header, then main with the lesson as its h1, one question at a time, and the score. */
-export function Quiz({ title = 'Accessible forms: a quick check', questions = demo, pass = Math.ceil(questions.length * 0.8), saved = {}, onCheck, loading = false, loadFailed = false, onRetry, online }: QuizProps) {
+export function Quiz({ title = 'Accessible forms quiz', questions = demo, pass = Math.ceil(questions.length * 0.8), saved = {}, onCheck, loading = false, loadFailed = false, onRetry, online }: QuizProps) {
   const locale = useLocale();
   const [answers, setAnswers] = React.useState<QuizAnswers>(saved);
   const [at, setAt] = React.useState(() => { const i = questions.findIndex((x) => !saved[x.id]?.length); return i < 0 ? questions.length : i; });
@@ -164,8 +165,8 @@ export function Quiz({ title = 'Accessible forms: a quick check', questions = de
             <form key={q.id} onSubmit={check} noValidate aria-label="Quiz" className="flex grow flex-col">
               <Container size="prose" className="flex grow flex-col gap-6 py-10">
               <div className="flex flex-col gap-2">
-                <Heading level={2} size="2xl" id="quiz-question" ref={heading} tabIndex={-1} className="text-balance outline-none">{q.question}{q.answer.length > 1 ? <span className="sr-only"> Choose all that apply.</span> : null}</Heading>
-                <p className="m-0 text-fg-secondary" aria-hidden={q.answer.length > 1 ? true : undefined}>{q.answer.length > 1 ? 'Choose all that apply.' : 'Choose one.'}</p>
+                <Heading level={2} size="2xl" id="quiz-question" ref={heading} tabIndex={-1} className="text-balance outline-none">{q.question}{q.answer.length > 1 ? <span className="sr-only"> Select all that apply.</span> : null}</Heading>
+                <p className="m-0 text-fg-secondary" aria-hidden={q.answer.length > 1 ? true : undefined}>{q.answer.length > 1 ? 'Select all that apply.' : 'Select one answer.'}</p>
               </div>
               <div ref={group} className="flex flex-col gap-3">
                 {q.answer.length > 1 ? (
@@ -180,22 +181,19 @@ export function Quiz({ title = 'Accessible forms: a quick check', questions = de
                 {missing ? <p id="quiz-error" role="alert" className="m-0 flex items-center gap-2 text-sm font-medium text-danger"><Icon name="error" size="sm" />Choose an answer.</p> : null}
               </div>
               </Container>
-              {/* One bar across the page's foot: the action stays in the same place from question to question, and what
-                  happened shows there too. Not sticky, so it never covers an answer that has focus (2.4.11). */}
-              <div className={`border-t ${checked ? (isRight(q) ? 'border-success bg-success-subtle' : 'border-danger bg-danger-subtle') : 'border-separator'}`}>
-                <Container size="prose" className="flex flex-col gap-4 py-5 sm:flex-row sm:items-center sm:justify-between sm:gap-8">
-                  {checked ? (<>
-                    <div className="flex min-w-0 flex-col gap-1">
-                      <h3 ref={verdict} tabIndex={-1} className="m-0 text-lg font-semibold outline-none">{isRight(q) ? 'Right' : 'Not quite'}</h3>
-                      <p className="m-0">{isRight(q) ? '' : `The answer: ${answer(q)}. `}{q.why}</p>
-                    </div>
-                    <Button key="next" size="lg" className="shrink-0" onMouseDown={(e) => { if (e.detail > 1) e.preventDefault(); }} onClick={next}>{at + 1 < questions.length ? 'Next question' : 'See your score'}</Button>
-                  </>) : (<>
-                    <p className="m-0 text-sm text-fg-secondary">No time limit. Get {n(pass)} right to pass.</p>
-                    <Button key="check" type="submit" size="lg" className="shrink-0">Check answer</Button>
-                  </>)}
-                </Container>
-              </div>
+              {/* The action stays in the same place from question to question, and what happened shows there too. Not
+                  sticky, so it never covers an answer that has focus (2.4.11). */}
+              {checked ? (
+                <ActionBar size="prose" tone={isRight(q) ? 'success' : 'danger'}
+                  action={<Button key="next" size="lg" onMouseDown={(e) => { if (e.detail > 1) e.preventDefault(); }} onClick={next}>{at + 1 < questions.length ? 'Next question' : 'See your score'}</Button>}>
+                  <h3 ref={verdict} tabIndex={-1} className="m-0 text-lg font-semibold outline-none">{isRight(q) ? 'Right' : 'Not quite'}</h3>
+                  <p className="m-0">{isRight(q) ? '' : `The answer: ${answer(q)}. `}{q.why}</p>
+                </ActionBar>
+              ) : (
+                <ActionBar size="prose" action={<Button key="check" type="submit" size="lg">Check answer</Button>}>
+                  <p className="m-0 text-sm text-fg-secondary">{n(pass)} correct answers to pass</p>
+                </ActionBar>
+              )}
             </form>
           ) : done ? (
             <Container size="prose" className="flex flex-col gap-10 py-10">

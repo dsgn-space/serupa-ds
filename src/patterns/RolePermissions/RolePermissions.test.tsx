@@ -32,7 +32,7 @@ describe('Patterns/Roles and permissions', () => {
     await userEvent.tab();
     expect(active().getAttribute('href')).toBe('#main');
     expect([document.querySelectorAll('main').length, document.querySelector('h1')?.textContent]).toEqual([1, 'Roles and permissions']);
-    expect(screen.getByRole('rowheader', { name: /Delete projects/ }).element().textContent).toContain('Needs Edit projects.');
+    expect(screen.getByRole('rowheader', { name: /Delete projects/ }).element().textContent).toContain('Requires Edit projects.');
     expect(screen.getByRole('columnheader', { name: 'Guest' }).elements()).toHaveLength(1);
     await expect.element(screen.getByRole('checkbox', { name: 'Member: Edit projects' })).toBeChecked();
     await expect.element(screen.getByRole('checkbox', { name: 'Guest: Edit projects' })).not.toBeChecked();
@@ -40,8 +40,8 @@ describe('Patterns/Roles and permissions', () => {
     await expect.element(owner).toHaveAttribute('aria-readonly', 'true');
     await owner.click();
     await expect.element(owner).toBeChecked();
-    expect(document.body.textContent).toContain('Owner can do everything');
-    expect(document.getElementById('roles-changes')!.textContent).toBe('Everything is saved.');
+    expect(document.body.textContent).toContain('Owner has full access');
+    expect(document.getElementById('roles-changes')!.textContent).toBe('All changes saved');
   });
 
   test('a permission brings what it needs, takes what needs it, and says so', async () => {
@@ -63,7 +63,7 @@ describe('Patterns/Roles and permissions', () => {
     const screen = await render(<RolePermissions onSave={onSave} />);
     await screen.getByRole('checkbox', { name: 'Member: Invite people' }).click();
     await screen.getByRole('button', { name: /^Save [1١] change$/ }).click();
-    await expect.poll(() => document.getElementById('roles-changes')!.textContent).toBe('Everything is saved.');
+    await expect.poll(() => document.getElementById('roles-changes')!.textContent).toBe('All changes saved');
     expect(onSave.mock.calls[0]![0].member).toEqual(['view', 'comment', 'edit', 'invite']);
     await screen.getByRole('checkbox', { name: 'Admin: Edit projects' }).click();
     expect(norm(screen.getByRole('button', { name: /^Save/ }).element().textContent)).toBe('Save 2 changes');
@@ -150,11 +150,11 @@ test('clicking Discard while Save is in flight does not re-create unsaved change
   await screen.getByRole('button', { name: /^Save [1١] change$/ }).click();
   await expect.poll(() => onSave.mock.calls.length).toBe(1);
   await screen.getByRole('button', { name: 'Discard changes' }).click();
-  await expect.poll(() => document.getElementById('roles-changes')!.textContent).toBe('Everything is saved.');
+  await expect.poll(() => document.getElementById('roles-changes')!.textContent).toBe('All changes saved');
   finish();
   await expect.poll(() => settled).toBe(true);
   await new Promise<void>((r) => requestAnimationFrame(() => requestAnimationFrame(() => r())));
-  expect(document.getElementById('roles-changes')!.textContent).toBe('Everything is saved.');
+  expect(document.getElementById('roles-changes')!.textContent).toBe('All changes saved');
 });
 
 });
@@ -206,6 +206,6 @@ describe('hunt r4 s5', () => {
     const screen = await render(<RolePermissions roles={[...roles, { id: 'guest', name: 'Guest' }]} permissions={perms} grants={{ ...grants, guest: ['view'] }} />);
     await screen.getByRole('checkbox', { name: 'Guest: Billing' }).click();
     await screen.rerender(<RolePermissions roles={roles} permissions={perms} grants={grants} />);
-    await expect.element(screen.getByText('Everything is saved.')).toBeInTheDocument();
+    await expect.element(screen.getByText('All changes saved')).toBeInTheDocument();
   });
 });

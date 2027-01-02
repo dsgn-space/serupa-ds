@@ -295,7 +295,7 @@
     "/patterns/checkout": "pembayaran, checkout",
     "/patterns/settings-form": "pengaturan",
     "/patterns/invoice": "faktur, tagihan",
-    "/patterns/booking": "pemesanan",
+    "/patterns/booking-checkout": "pemesanan",
     "/patterns/password-reset": "atur ulang kata sandi",
     "/patterns/profile": "profil",
     "/patterns/error-pages": "halaman kesalahan"

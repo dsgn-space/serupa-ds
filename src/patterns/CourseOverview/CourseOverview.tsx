@@ -1,6 +1,8 @@
 'use client';
 import * as React from 'react';
+import { Home, MenuBook, School, WorkspacePremium } from '../../material/outlined';
 import { Accordion, AccordionItem } from '../../components/Accordion/Accordion';
+import { Badge } from '../../components/Badge/Badge';
 import { Avatar } from '../../components/Avatar/Avatar';
 import { Button } from '../../components/Button/Button';
 import { Card } from '../../components/Card/Card';
@@ -27,7 +29,7 @@ import { Workspace, type WorkspaceGroup } from '../../blocks/Workspace/Workspace
    - 1.3.1, 4.1.3: progress is a progress bar named "Course progress", its value in words ("4 of 12 lessons"),
      and a change to it is said.
    - 2.4.4: Continue names the lesson it opens; once every lesson is done, it's the certificate instead.
-   - 4.1.2: each lesson's Done box is named by the lesson ("Done: Kerning").
+   - 4.1.2: each lesson's checkbox, before its title, is named by the lesson ("Done: Kerning").
    - 2.4.3: the module with the next lesson starts open, so its lessons are where Tab goes.
    Saving progress is the app's job: onDoneChange gets the lesson and whether it's done. */
 
@@ -88,14 +90,14 @@ export function courseProgress(modules: CourseModule[], done: string[]) {
 
 // The places in this app. Yours go here.
 const PLACES: WorkspaceGroup[] = [{ links: [
-  { label: 'Home', href: '#home', icon: 'home' },
-  { label: 'Your courses', href: '#courses', icon: 'school' },
-  { label: 'Library', href: '#library', icon: 'menu_book' },
-  { label: 'Certificates', href: '#certificates', icon: 'workspace_premium' },
+  { label: 'Home', href: '#home', icon: Home },
+  { label: 'Your courses', href: '#courses', icon: School },
+  { label: 'Library', href: '#library', icon: MenuBook },
+  { label: 'Certificates', href: '#certificates', icon: WorkspacePremium },
 ] }];
 
 /** The course page: the app’s frame, then main with the h1, progress, Continue, and the modules. */
-export function CourseOverview({ title = 'Typography for the screen', description = 'Choose, set and pair type so that it reads well on any screen.',
+export function CourseOverview({ title = 'Typography for the screen', description = 'Learn to choose, set and pair typefaces that read well on any screen.',
   teacher = 'Lena Vogel', teacherPhoto = teacher === 'Lena Vogel' ? LENA : undefined, modules = demoModules, defaultDone = ['l1', 'l2', 'l3', 'l4'], onDoneChange, loading = false, loadFailed = false, onRetry, online }: CourseOverviewProps) {
   const locale = useLocale();
   const num = (n: number) => formatNumber(n, locale);
@@ -123,12 +125,12 @@ export function CourseOverview({ title = 'Typography for the screen', descriptio
           <PageHeader breadcrumb={[{ label: 'Your courses', href: '#courses' }, { label: title }]} title={title} description={description} />
           {loadFailed ? <div className="pt-6"><EmptyLoadFailed title="Couldn’t load the course" onRetry={onRetry} headingLevel={2} /></div>
             : loading ? <Card className="mt-6"><Skeleton shape="text" lines={6} label="Loading the course" /></Card>
-            : !p.total ? <div className="pt-6"><EmptyState icon="school" title="No lessons yet" headingLevel={2}
-                description="The lessons show here once they’re published. You’ll keep your place in the course." /></div> : (<>
+            : !p.total ? <div className="pt-6"><EmptyState icon={School} title="No lessons yet" headingLevel={2}
+                description="Lessons will appear here once they’re published." /></div> : (<>
           <div className="flex flex-col gap-6 pt-6">
             <p className="m-0 flex flex-wrap items-center gap-2 text-fg-secondary">
               <Avatar name={teacher} src={teacherPhoto} alt="" size="sm" />
-              <span className="min-w-0 wrap-anywhere">With {teacher} · {num(p.total)} {p.total === 1 ? 'lesson' : 'lessons'} · {total} in all</span>
+              <span className="min-w-0 wrap-anywhere">With {teacher} · {num(p.total)} {p.total === 1 ? 'lesson' : 'lessons'} · {total}</span>
             </p>
             <Card className="flex flex-col gap-4">
               <Progress label="Course progress" value={p.done} max={p.total} showValue tone={p.next ? 'primary' : 'success'}
@@ -160,11 +162,12 @@ export function CourseOverview({ title = 'Typography for the screen', descriptio
                     <ol role="list" className="m-0 flex list-none flex-col divide-y divide-separator p-0">
                       {m.lessons.map((l) => (
                         <li key={l.id} className="flex items-center gap-3 py-3">
-                          <span className="min-w-0 grow">
-                            <Link href={`#lesson-${l.id}`} className="font-medium">{l.title}</Link>
-                            <span className="block text-sm text-fg-secondary"><Duration value={l.minutes} unit="minute" />{l.id === p.next?.id ? ' · Up next' : ''}</span>
+                          <Checkbox aria-label={`Done: ${l.title}`} checked={isDone.has(l.id)} onCheckedChange={(on) => mark(l.id, on)} />
+                          <span className="flex min-w-0 grow flex-wrap items-center gap-x-2">
+                            <Link href={`#lesson-${l.id}`} underline="hover" className="font-medium">{l.title}</Link>
+                            {l.id === p.next?.id ? <Badge tone="primary">Up next</Badge> : null}
                           </span>
-                          <Checkbox aria-label={`Done: ${l.title}`} checked={isDone.has(l.id)} onCheckedChange={(on) => mark(l.id, on)}>Done</Checkbox>
+                          <span className="shrink-0 text-sm tabular-nums text-fg-secondary"><Duration value={l.minutes} unit="minute" /></span>
                         </li>
                       ))}
                     </ol>

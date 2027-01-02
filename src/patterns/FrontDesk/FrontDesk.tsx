@@ -1,5 +1,6 @@
 'use client';
 import * as React from 'react';
+import { CalendarMonth, CleaningServices, Concierge, Group, StickyNote2 } from '../../material/outlined';
 import { Badge } from '../../components/Badge/Badge';
 import { Button } from '../../components/Button/Button';
 import { Card } from '../../components/Card/Card';
@@ -63,10 +64,10 @@ const swap = <T extends { id: string }>(list: readonly T[], one: T | undefined) 
 
 // The places in this app. Yours go here.
 const PLACES: WorkspaceGroup[] = [{ links: [
-  { label: 'Front desk', href: '#front-desk', icon: 'concierge' },
-  { label: 'Room calendar', href: '#room-calendar', icon: 'calendar_month' },
-  { label: 'Housekeeping', href: '#housekeeping', icon: 'cleaning_services' },
-  { label: 'Guests', href: '#guests', icon: 'group' },
+  { label: 'Front desk', href: '#front-desk', icon: Concierge },
+  { label: 'Room calendar', href: '#room-calendar', icon: CalendarMonth },
+  { label: 'Housekeeping', href: '#housekeeping', icon: CleaningServices },
+  { label: 'Guests', href: '#guests', icon: Group },
   { label: 'Reports', href: '#reports', icon: 'bar_chart' },
 ] }];
 
@@ -131,7 +132,7 @@ export function FrontDesk({ today = '2026-03-13', arrivals: startArrivals = demo
           description={waiting ? undefined : notReady ? `${plural(notReady, 'guest')} can’t have ${notReady === 1 ? 'their room' : 'their rooms'} yet.` : toCome.length ? 'Every room that’s needed is ready.' : undefined} />
         {loadFailed ? <EmptyLoadFailed title="Couldn’t load today’s guests" onRetry={onRetry} headingLevel={2} /> : loading ? <Card><Skeleton shape="text" lines={8} label="Loading today’s guests" /></Card> : (
           <div className="grid grid-cols-1 items-start gap-8 lg:grid-cols-2">
-            <DeskList title="Arriving" left={toCome.length} total={arrivals.length} word="checked in" none="Nobody arrives today.">
+            <DeskList title="Arrivals" left={toCome.length} total={arrivals.length} word="checked in" none="Nobody arrives today.">
               {toCome.map((a) => (
                 <DeskRow key={a.id} id={a.id} room={a.room.number} guest={a.guest} note={a.note}
                   line={[a.eta ? time(a.eta) : '', plural(a.nights, 'night'), plural(a.people, 'guest')].filter(Boolean).join(' · ')}
@@ -140,12 +141,12 @@ export function FrontDesk({ today = '2026-03-13', arrivals: startArrivals = demo
                     : a.other ? <Button variant="secondary" aria-label={`Move to ${a.other.number}, a ${a.other.type.toLowerCase()} that’s ready: ${a.guest}`} onClick={() => move(a)}>{`Move to ${a.other.number}`}</Button> : null} />
               ))}
             </DeskList>
-            <DeskList title="Leaving" left={toGo.length} total={departures.length} word="checked out" none="Nobody leaves today.">
+            <DeskList title="Departures" left={toGo.length} total={departures.length} word="checked out" none="Nobody leaves today.">
               {toGo.map((d) => {
                 const due = dueOn(d);
                 return (
                   <DeskRow key={d.id} id={d.id} room={d.room} guest={d.guest} note={d.note}
-                    badge={due > 0 ? <Badge dot tone="warning">{`${money(due)} to pay`}</Badge> : null}
+                    badge={due > 0 ? <Badge dot tone="warning">{`${money(due)} due`}</Badge> : null}
                     action={due > 0 ? <Button variant="secondary" aria-haspopup="dialog" aria-label={`Open bill for ${d.guest}`} onClick={() => { afterBill.current = null; setBillId(d.id); }}>Open bill</Button>
                       : <Button aria-label={`Check out ${d.guest}`} onClick={() => checkOut(d)}>Check out</Button>} />
                 );
@@ -194,7 +195,7 @@ function DeskRow({ id, room, guest, line, note, badge, action }: { id: string; r
         <div className="flex min-w-0 flex-col items-start gap-1">
           <Heading level={3} size="base">{guest}</Heading>
           {line ? <p className="m-0 text-sm text-fg-secondary">{line}</p> : null}
-          {note ? <p className="m-0 flex items-start gap-2 text-sm"><Icon name="sticky_note_2" size="sm" className="mt-0.5 text-fg-secondary" />{note}</p> : null}
+          {note ? <p className="m-0 flex items-start gap-2 text-sm"><Icon icon={StickyNote2} size="sm" className="mt-0.5 text-fg-secondary" />{note}</p> : null}
           {badge ? <div className="mt-1">{badge}</div> : null}
         </div>
         {action}

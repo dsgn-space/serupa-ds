@@ -1,5 +1,6 @@
 'use client';
 import * as React from 'react';
+import { ReceiptLong } from '../../material/outlined';
 import { SkipLink } from '../../components/SkipLink/SkipLink';
 import { Button } from '../../components/Button/Button';
 import { Link } from '../../components/Link/Link';
@@ -31,7 +32,7 @@ import { BEANIE, DENIM, FLANNEL, HEADPHONES, LINEN, OXFORD, POUR_OVER, TOTE } fr
      24") and, for a screen reader, its number, so no two headings are the same.
    - 1.3.1: its number, date, total and items are said in words.
    - 1.1.1: the pictures of what was in it are for the eye: the items are named beside them, so they aren't read twice.
-   - 1.4.1: where an order has got to is said in its heading and, while it's still going, a badge ("On the way"), never by
+   - 1.4.1: where an order has got to is said in its heading and, while it's still going, a badge ("Shipped"), never by
      a color or an icon alone.
    - 2.4.4, 2.4.6: each link and button names its order ("View order A-10432", "Buy again: order A-10432").
    - 4.1.3: how many orders match is a status, read out as the search or the filter changes.
@@ -85,8 +86,8 @@ export interface OrderHistoryProps {
 }
 
 export const STATES: Record<OrderState, { label: string; tone: BadgeTone }> = {
-  processing: { label: 'Being packed', tone: 'neutral' },
-  shipped: { label: 'On the way', tone: 'info' },
+  processing: { label: 'Processing', tone: 'neutral' },
+  shipped: { label: 'Shipped', tone: 'info' },
   delivered: { label: 'Delivered', tone: 'success' },
   cancelled: { label: 'Canceled', tone: 'danger' },
   returned: { label: 'Returned', tone: 'warning' },
@@ -178,15 +179,15 @@ export function OrderHistory({ orders = demo, currency = 'USD', pageSize = 5, on
       <Container as="main" size="lg" className="py-8 outline-none" ref={mainRef} id="main" aria-busy={loading && !loadFailed ? true : undefined}>
         <Stack gap={0}>
           <OfflineBanner online={online} placement="inline" className="mb-6">These are the orders loaded before you went offline. Buying again needs a connection.</OfflineBanner>
-          <PageHeader breadcrumb={[{ label: 'Account', href: '#account' }, { label: 'Orders' }]} title="Orders" description="Every order you’ve placed, newest first." />
+          <PageHeader breadcrumb={[{ label: 'Account', href: '#account' }, { label: 'Orders' }]} title="Orders" description="View, track and return your orders." />
           <div className="flex flex-col gap-5 pt-6">
             {loadFailed ? <EmptyLoadFailed title="Couldn’t load your orders" onRetry={onRetry} headingLevel={2} />
               : loading ? <Card><Skeleton shape="text" lines={6} label="Loading orders" /></Card>
-              : !orders.length ? <EmptyState icon="receipt_long" title="No orders yet" description="What you buy shows here, with where it’s got to." headingLevel={2}
+              : !orders.length ? <EmptyState icon={ReceiptLong} title="No orders yet" description="When you place an order, it will appear here." headingLevel={2}
                   actions={<Link href="#shop">Start shopping</Link>} />
               : <>
                 <div role="search" aria-label="Orders" className="flex flex-wrap items-start gap-3">
-                  <Field label="Search orders" hint="By order number or what was in it." className="min-w-0 flex-1">
+                  <Field label="Search orders" hint="Order number or product" className="min-w-0 flex-1">
                     <SearchInput ref={search} value={q} onChange={(e) => filter({ q: e.target.value })} onClear={() => filter({ q: '' })} />
                   </Field>
                   <Field label="Show">
@@ -199,7 +200,7 @@ export function OrderHistory({ orders = demo, currency = 'USD', pageSize = 5, on
                 </p>
                 {!found.length ? (
                   <EmptyNoResults query={q.trim()} title={(text) => (text ? `No orders match “${text}”` : 'No orders match this filter')}
-                    description="Check the spelling, or clear the search to see every order." headingLevel={2} onClearFilters={() => { filter({ q: '', state: '' }); search.current?.focus(); }} />
+                    description="Try a different search or clear the filters." headingLevel={2} onClearFilters={() => { filter({ q: '', state: '' }); search.current?.focus(); }} />
                 ) : (
                   <ul role="list" className="m-0 flex list-none flex-col gap-3 p-0">
                     {page.map((o) => (
@@ -227,9 +228,9 @@ export function OrderHistory({ orders = demo, currency = 'USD', pageSize = 5, on
                               <p className="m-0 min-w-0 grow basis-40 text-sm wrap-break-word">{itemWords(o.items, (k) => `${n(k)} more`)}</p>
                             </div>
                             <div className="flex flex-wrap items-center gap-2">
-                              <Button href={o.href ?? '#'} size="sm" variant="outline" aria-label={`View order ${o.number}`}>View order</Button>
-                              {o.trackHref ? <Button href={o.trackHref} size="sm" aria-label={`Track order ${o.number}`}>Track</Button> : o.state === 'cancelled' ? null : (
-                                <Button size="sm" variant="outline" loading={buying.has(o.number)} aria-label={`Buy again: order ${o.number}`} onClick={() => buyAgain(o)}>Buy again</Button>
+                              <Button href={o.href ?? '#'} variant="outline" aria-label={`View order ${o.number}`}>View order</Button>
+                              {o.trackHref ? <Button href={o.trackHref} aria-label={`Track order ${o.number}`}>Track</Button> : o.state === 'cancelled' ? null : (
+                                <Button variant="outline" loading={buying.has(o.number)} aria-label={`Buy again: order ${o.number}`} onClick={() => buyAgain(o)}>Buy again</Button>
                               )}
                             </div>
                           </div>

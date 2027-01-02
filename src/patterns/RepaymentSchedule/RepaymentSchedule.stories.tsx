@@ -30,5 +30,5 @@ export const LoadFailed: Story = { args: { loadFailed: true, onRetry: () => {} }
 /** Offline: the payments as they were loaded, with “You’re offline” at the top and what needs the connection. */
 export const Offline: Story = { args: { online: false } };
 
-/** A payment that fails: the dialog says nothing was paid. Press Pay it now. */
+/** A payment that fails: the dialog says nothing was paid. Press Pay now. */
 export const PaymentFails: Story = { tags: ['!visual'], args: { onPay: () => Promise.reject(new Error('offline')) } };

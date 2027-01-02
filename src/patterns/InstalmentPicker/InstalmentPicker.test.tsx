@@ -22,20 +22,20 @@ describe('Patterns/Instalment picker', () => {
   test('a choice changes what next month comes to, and agreeing says what was agreed', async () => {
     const onAgree = vi.fn<(plan: InstalmentPlan) => unknown>();
     await show(<InstalmentPicker onAgree={onAgree} />);
-    await expect.element(page.getByText(/^With what you pay already, April comes to Rp\s5,795,000/)).toBeInTheDocument();
-    await page.getByRole('radio', { name: /3 payments of Rp\s1,484,000/ }).click();
-    await expect.element(page.getByText(/April comes to Rp\s3,079,000/)).toBeInTheDocument();
-    await agree(/^Agree to pay Rp\s4,452,000/).click();
-    await expect.element(page.getByRole('heading', { level: 1, name: 'Rumah Terang has your order' })).toHaveFocus();
+    await expect.element(page.getByText(/^Including your other plans, you’ll pay Rp\s5,795,000 in April/)).toBeInTheDocument();
+    await page.getByRole('radio', { name: /3 monthly payments of Rp\s1,484,000/ }).click();
+    await expect.element(page.getByText(/you’ll pay Rp\s3,079,000 in April/)).toBeInTheDocument();
+    await agree(/^Confirm plan$/).click();
+    await expect.element(page.getByRole('heading', { level: 1, name: 'Your order is confirmed' })).toHaveFocus();
     expect(onAgree).toHaveBeenCalledWith({ months: 3, each: 1_484_000, total: 4_452_000, days: ['2026-04-25', '2026-05-25', '2026-06-25'] });
   });
 
   test('an order that can’t go through says nothing is owed, and can be tried again', async () => {
     const onAgree = vi.fn<(plan: InstalmentPlan) => unknown>().mockRejectedValueOnce(new Error('offline'));
     await show(<InstalmentPicker owed={{}} onAgree={onAgree} />);
-    await agree(/^Agree to pay/).click();
+    await agree(/^Confirm plan$/).click();
     await expect.element(page.getByText('The order didn’t go through')).toBeInTheDocument();
-    await agree(/^Agree to pay/).click();
-    await expect.element(page.getByRole('heading', { level: 1, name: /has your order/ })).toBeInTheDocument();
+    await agree(/^Confirm plan$/).click();
+    await expect.element(page.getByRole('heading', { level: 1, name: /order is confirmed/ })).toBeInTheDocument();
   });
 });

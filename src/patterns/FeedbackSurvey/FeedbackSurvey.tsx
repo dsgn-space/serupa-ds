@@ -1,5 +1,6 @@
 'use client';
 import * as React from 'react';
+import { SentimentDissatisfied, SentimentNeutral, SentimentSatisfied, SentimentVeryDissatisfied, SentimentVerySatisfied } from '../../material/outlined';
 import { Heading } from '../../components/Heading/Heading';
 import { SkipLink } from '../../components/SkipLink/SkipLink';
 import { Button } from '../../components/Button/Button';
@@ -55,22 +56,22 @@ export interface FeedbackSurveyProps {
 }
 
 const FACES = [
-  { value: 1, label: 'Terrible', icon: 'sentiment_very_dissatisfied' },
-  { value: 2, label: 'Bad', icon: 'sentiment_dissatisfied' },
-  { value: 3, label: 'Okay', icon: 'sentiment_neutral' },
-  { value: 4, label: 'Good', icon: 'sentiment_satisfied' },
-  { value: 5, label: 'Great', icon: 'sentiment_very_satisfied' },
+  { value: 1, label: 'Terrible', icon: SentimentVeryDissatisfied },
+  { value: 2, label: 'Bad', icon: SentimentDissatisfied },
+  { value: 3, label: 'Okay', icon: SentimentNeutral },
+  { value: 4, label: 'Good', icon: SentimentSatisfied },
+  { value: 5, label: 'Great', icon: SentimentVerySatisfied },
 ];
 const REASONS = [
-  { value: 'buy', label: 'To buy something' },
-  { value: 'return', label: 'To return or change something' },
-  { value: 'ask', label: 'To ask a question' },
-  { value: 'browse', label: 'Just to look around' },
+  { value: 'buy', label: 'Shopping' },
+  { value: 'return', label: 'A return or exchange' },
+  { value: 'ask', label: 'Help or advice' },
+  { value: 'browse', label: 'Just browsing' },
 ];
 const BETTER = [
-  { value: 'wait', label: 'Waiting time' },
-  { value: 'staff', label: 'Help from staff' },
-  { value: 'stock', label: 'What was in stock' },
+  { value: 'wait', label: 'Wait time' },
+  { value: 'staff', label: 'Staff service' },
+  { value: 'stock', label: 'Product availability' },
   { value: 'price', label: 'Prices' },
 ];
 const empty: SurveyAnswers = { rating: null, reason: '', better: [], comments: '', contact: false, email: '' };
@@ -80,7 +81,7 @@ export function surveyProblems(a: SurveyAnswers): Partial<Record<'rating' | 'ema
   const out: Partial<Record<'rating' | 'email', string>> = {};
   if (!a.rating) out.rating = 'Choose how it was.';
   if (a.contact) {
-    if (!a.email.trim()) out.email = 'Enter your email address, or untick “You may write back to me”.';
+    if (!a.email.trim()) out.email = 'Enter your email address, or untick “You can contact me about my feedback”.';
     else if (!/^[^\s@]+@[^\s@.]+(\.[^\s@.]+)+$/.test(a.email.trim())) out.email = 'Enter an email address like name@example.com.';
   }
   return out;
@@ -134,19 +135,19 @@ export function FeedbackSurvey({ about = 'your visit', onSend, online }: Feedbac
               <form onSubmit={send} noValidate aria-label="Survey" className="flex flex-col gap-10">
                 <div className="flex flex-col gap-2">
                   <Heading level={1} size="3xl">{`How was ${about}?`}</Heading>
-                  <p className="m-0 text-fg-secondary">Four quick questions. Only the first is needed.</p>
+                  <p className="m-0 text-fg-secondary">It takes about a minute.</p>
                 </div>
-                <Field label="How would you rate it?" error={problems.rating} required group>
+                <Field label="How was your experience?" error={problems.rating} required group>
                   <RadioGroup ref={rating} name="survey-rating" variant="tile" size="lg" className="grid grid-cols-5" value={answers.rating} onValueChange={(v: number) => { edit({ rating: v }); setProblems((p) => ({ ...p, rating: undefined })); }} invalid={!!problems.rating}>
-                    {FACES.map((f) => <Radio key={f.value} value={f.value} className="px-1"><span className="flex flex-col items-center gap-2 text-sm"><Icon name={f.icon} size="xl" />{f.label}</span></Radio>)}
+                    {FACES.map((f) => <Radio key={f.value} value={f.value} className="px-1"><span className="flex flex-col items-center gap-2 text-sm"><Icon icon={f.icon} size="xl" />{f.label}</span></Radio>)}
                   </RadioGroup>
                 </Field>
-                <Field label="What did you come to do?" optional group>
+                <Field label="What brought you in today?" optional group>
                   <RadioGroup name="survey-reason" variant="tile" orientation="horizontal" value={answers.reason || null} onValueChange={(v: string) => edit({ reason: v })}>
                     {REASONS.map((r) => <Radio key={r.value} value={r.value}>{r.label}</Radio>)}
                   </RadioGroup>
                 </Field>
-                <Field label="What could be better?" hint="Choose any." optional group>
+                <Field label="What could we improve?" hint="Select all that apply." optional group>
                   <CheckboxGroup name="survey-better" variant="tile" orientation="horizontal" value={answers.better} onValueChange={(v: string[]) => edit({ better: v })}>
                     {BETTER.map((b) => <Checkbox key={b.value} value={b.value}>{b.label}</Checkbox>)}
                   </CheckboxGroup>
@@ -154,8 +155,7 @@ export function FeedbackSurvey({ about = 'your visit', onSend, online }: Feedbac
                 <Field label="Anything else?" optional>
                   <Textarea rows={4} value={answers.comments} onChange={(e) => edit({ comments: e.target.value })} />
                 </Field>
-                <Checkbox checked={answers.contact} onCheckedChange={(on) => { edit({ contact: on }); if (!on) setProblems((p) => ({ ...p, email: undefined })); }}
-                  description="Only about what you wrote here.">You may write back to me</Checkbox>
+                <Checkbox checked={answers.contact} onCheckedChange={(on) => { edit({ contact: on }); if (!on) setProblems((p) => ({ ...p, email: undefined })); }}>You can contact me about my feedback</Checkbox>
                 {answers.contact ? (
                   <Field label="Email" id="survey-email" error={problems.email} required>
                     <Input type="email" autoComplete="email" value={answers.email} onChange={(e) => edit({ email: e.target.value })} />

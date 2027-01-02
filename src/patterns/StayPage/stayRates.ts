@@ -1,4 +1,4 @@
-import type { IconSource } from '../../components/Icon/Icon';
+import type { IconData } from '../../material/types';
 
 /* What a stay is, which nights it's free and what they cost. A day is "yyyy-mm-dd", and a stay counts nights: from the
    13th to the 16th is three. */
@@ -27,15 +27,15 @@ export interface StayPlace {
   /** Nights someone else has. */
   taken: readonly string[];
   /** The three reasons to pick it, each with an icon. */
-  highlights: readonly { icon: IconSource & string; title: string; text: string }[];
+  highlights: readonly { icon: IconData; title: string; text: string }[];
   bedrooms: readonly { name: string; beds: string; photo: StayPhoto }[];
-  offers: readonly { icon: IconSource & string; text: string }[];
+  offers: readonly { icon: IconData; text: string }[];
   scores: readonly { label: string; score: number }[];
   reviews: readonly { name: string; when: string; stars: number; text: string }[];
   /** The address, and how to get there. */
   where: string;
   /** What is near, and how far. */
-  near: readonly { icon: IconSource & string; name: string; away: string }[];
+  near: readonly { icon: IconData; name: string; away: string }[];
   rules: readonly { title: string; lines: readonly string[] }[];
 }
 export interface StayDates { start: string; end: string }

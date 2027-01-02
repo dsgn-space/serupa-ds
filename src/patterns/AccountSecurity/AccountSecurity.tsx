@@ -27,7 +27,7 @@ import { OfflineBanner } from '../../components/OfflineBanner/OfflineBanner';
 import { Stack } from '../../components/Stack/Stack';
 import { Workspace } from '../../blocks/Workspace/Workspace';
 
-/* Account security: changing the password, turning two-step verification on and off, and the devices signed in, each
+/* Account security: changing the password, turning two-factor authentication on and off, and the devices signed in, each
    with Sign out. For an app to copy. What it carries (WCAG 2.2):
    - 3.3.8, 1.3.5: the password fields say what they hold (current-password, new-password), so password managers fill
      and suggest them, and paste works; the rules are shown before typing, not after a failure.
@@ -63,7 +63,7 @@ export interface SignedInDevice {
 }
 
 export interface AccountSecurityProps {
-  /** Two-step verification is on at first. Default: false. */
+  /** Two-factor authentication is on at first. Default: false. */
   twoStep?: boolean | undefined;
   /** The key to add to an authenticator app, shown during setup. Default: a demo key. */
   setupKey?: string | undefined;
@@ -75,11 +75,11 @@ export interface AccountSecurityProps {
   onChangePassword?: ((current: string, next: string) => unknown) | undefined;
   /** A 6-digit code was entered during setup. Return its promise: a rejection says the code didn't work. */
   onEnableTwoStep?: ((code: string) => unknown) | undefined;
-  /** Turning two-step verification off was confirmed. */
+  /** Turning two-factor authentication off was confirmed. */
   onDisableTwoStep?: (() => void) | undefined;
   /** Sign out was pressed for one device. */
   onSignOut?: ((id: string) => void) | undefined;
-  /** Sign out everywhere else was pressed. */
+  /** Sign out of all other sessions was pressed. */
   onSignOutOthers?: (() => void) | undefined;
   /** The account's email, typed to confirm deleting it. Default: "ana@example.com". */
   email?: string | undefined;
@@ -172,7 +172,7 @@ export function AccountSecurity({ twoStep: on0 = false, setupKey = 'JBSW Y3DP EH
     }, () => setStatus('error')));
   };
 
-  // Two-step verification: setting up is a code step, then the recovery codes.
+  // Two-factor authentication: setting up is a code step, then the recovery codes.
   const [on, setOn] = React.useState(on0);
   const [setup, setSetup] = React.useState<'closed' | 'code' | 'codes'>('closed');
   const [code, setCode] = React.useState('');
@@ -187,7 +187,7 @@ export function AccountSecurity({ twoStep: on0 = false, setupKey = 'JBSW Y3DP EH
     // A check still running from a round that was closed doesn't keep this one's Turn on busy.
     if (o) { setCode(''); setCodeError(null); setChecking(false); setSetup('code'); return; }
     // Closing after the codes were shown ends setup; closing before it leaves two-step off.
-    if (setup === 'codes') toast({ title: 'Two-step verification is on', tone: 'success' });
+    if (setup === 'codes') toast({ title: 'Two-factor authentication is on', tone: 'success' });
     setSetup('closed');
   };
   const verify = (e: React.FormEvent) => {
@@ -200,7 +200,7 @@ export function AccountSecurity({ twoStep: on0 = false, setupKey = 'JBSW Y3DP EH
       setOn(true);
       done.current.delete('off');
       // Closed while it was checked: two-step is on, and says so, without opening the dialog again.
-      if (mine === round.current) setSetup('codes'); else toast({ title: 'Two-step verification is on', tone: 'success' });
+      if (mine === round.current) setSetup('codes'); else toast({ title: 'Two-factor authentication is on', tone: 'success' });
     },
       () => {
         if (mine !== round.current) return;
@@ -211,7 +211,7 @@ export function AccountSecurity({ twoStep: on0 = false, setupKey = 'JBSW Y3DP EH
       })
       .finally(() => { if (mine === round.current) setChecking(false); }));
   };
-  const turnOff = () => { if (!first('off')) return; setOn(false); setAsking(false); onDisableTwoStep?.(); toast({ title: 'Two-step verification is off' }); };
+  const turnOff = () => { if (!first('off')) return; setOn(false); setAsking(false); onDisableTwoStep?.(); toast({ title: 'Two-factor authentication is off' }); };
 
   // Devices
   const [gone, setGone] = React.useState<ReadonlySet<string>>(new Set());
@@ -296,7 +296,7 @@ export function AccountSecurity({ twoStep: on0 = false, setupKey = 'JBSW Y3DP EH
             </Alert>
           ) : null}
 
-          <SettingsSection title="Password" description={`At least ${MIN} characters. A long phrase is easier to remember than symbols.`}
+          <SettingsSection title="Password" description={`Use at least ${MIN} characters.`}
             onSave={save} errors={errors} status={status} savedAt={savedAt} onRetry={save} saveLabel="Change password">
             <Field label="Current password" id="password-current" error={err('password-current')} required>
               <PasswordInput name="current-password" autoComplete="current-password" value={current} onChange={(e) => setCurrent(e.target.value)} />
@@ -308,12 +308,12 @@ export function AccountSecurity({ twoStep: on0 = false, setupKey = 'JBSW Y3DP EH
 
           <section aria-labelledby="two-step" className={part}>
             <div className="flex flex-col gap-1">
-              <Heading level={2} size="lg" id="two-step">Two-step verification</Heading>
-              <p className="m-0 text-sm text-fg-secondary">A code from an app on your phone, as well as your password, when you sign in on a new device.</p>
+              <Heading level={2} size="lg" id="two-step">Two-factor authentication</Heading>
+              <p className="m-0 text-sm text-fg-secondary">Require a code from an authenticator app when you sign in on a new device.</p>
             </div>
             <div className="flex flex-wrap items-center justify-between gap-3 self-start md:col-span-2">
               <div className="flex items-center gap-3">
-                <p className="m-0">{on ? <><Badge tone="success">On</Badge> With an authenticator app.</> : <><Badge>Off</Badge> Only your password protects this account.</>}</p>
+                <p className="m-0">{on ? <><Badge tone="success">On</Badge> With an authenticator app.</> : <><Badge>Off</Badge> Your account is protected by a password only.</>}</p>
               </div>
               {on ? <Button ref={twoStepButton} variant="outline" onClick={() => setAsking(true)}>Turn off</Button>
                 : <Button ref={twoStepButton} onClick={() => openSetup(true)}>Turn on</Button>}
@@ -322,8 +322,8 @@ export function AccountSecurity({ twoStep: on0 = false, setupKey = 'JBSW Y3DP EH
 
           <section aria-labelledby="devices" className={part}>
             <div className="flex flex-col gap-1">
-              <Heading level={2} size="lg" id="devices" ref={devicesHeading} tabIndex={-1} className="outline-none">Where you’re signed in</Heading>
-              <p className="m-0 text-sm text-fg-secondary">If you don’t know a device, sign it out and change your password.</p>
+              <Heading level={2} size="lg" id="devices" ref={devicesHeading} tabIndex={-1} className="outline-none">Active sessions</Heading>
+              <p className="m-0 text-sm text-fg-secondary">Sign out of any device you don’t recognize, then change your password.</p>
             </div>
             <div className="flex min-w-0 flex-col gap-3 md:col-span-2">
               {loadFailed ? <EmptyLoadFailed title="Couldn’t load where you’re signed in" onRetry={onRetry} headingLevel={3} /> : loading ? (
@@ -339,18 +339,18 @@ export function AccountSecurity({ twoStep: on0 = false, setupKey = 'JBSW Y3DP EH
                       <span className="font-medium">{d.name}{d.current ? <Badge tone="primary" className="ms-2">This device</Badge> : null}</span>
                       <span className="text-sm text-fg-secondary">{d.place}, {d.current ? 'active now' : <>last active <RelativeTime date={d.lastActive} /></>}</span>
                     </div>
-                    {d.current ? null : <Button id={`sign-out-${d.id}`} size="sm" variant="outline" aria-label={`Sign out of ${d.name}`} onClick={() => signOut(d)}>Sign out</Button>}
+                    {d.current ? null : <Button id={`sign-out-${d.id}`} variant="outline" aria-label={`Sign out of ${d.name}`} onClick={() => signOut(d)}>Sign out</Button>}
                   </li>
                 ))}
               </ul>
-              {others.length > 1 ? <Button variant="outline" className="self-start" onClick={signOutOthers}>Sign out everywhere else</Button> : null}
+              {others.length > 1 ? <Button variant="outline" className="self-start" onClick={signOutOthers}>Sign out of all other sessions</Button> : null}
               </>}
             </div>
           </section>
 
           <section aria-labelledby="delete-account" className={part}>
             <div className="flex flex-col gap-1">
-              <Heading level={2} size="lg" id="delete-account">Delete your account</Heading>
+              <Heading level={2} size="lg" id="delete-account">Delete account</Heading>
               <p className="m-0 text-sm text-fg-secondary">{scheduled ? 'You can still keep it.' : deleteAfter == null ? 'This can’t be undone.'
                 : `You have ${deleteAfter} ${deleteAfter === 1 ? 'day' : 'days'} to change your mind.`}</p>
             </div>
@@ -366,7 +366,7 @@ export function AccountSecurity({ twoStep: on0 = false, setupKey = 'JBSW Y3DP EH
           </section>
 
           <Dialog open={setup !== 'closed'} onOpenChange={openSetup} finalFocus={twoStepButton}
-            title={setup === 'codes' ? 'Save your recovery codes' : 'Turn on two-step verification'}
+            title={setup === 'codes' ? 'Save your recovery codes' : 'Turn on two-factor authentication'}
             description={setup === 'codes'
               ? 'If you lose your phone, each of these signs you in once. Keep them somewhere safe: they’re shown only now.'
               : 'Scan the code with your authenticator app, or type or paste the key, then enter the 6-digit code the app shows.'}>
@@ -395,15 +395,15 @@ export function AccountSecurity({ twoStep: on0 = false, setupKey = 'JBSW Y3DP EH
             )}
           </Dialog>
 
-          <Dialog alert open={asking} onOpenChange={setAsking} title="Turn off two-step verification?"
-            description="Then only your password protects this account. You can turn it on again at any time.">
+          <Dialog alert open={asking} onOpenChange={setAsking} title="Turn off two-factor authentication?"
+            description="You’ll only need your password to sign in. You can turn it back on at any time.">
             <div className="flex flex-wrap gap-2">
               <Button variant="outline" onClick={() => setAsking(false)}>Keep it on</Button>
               <Button variant="outline" destructive onClick={turnOff}>Turn off</Button>
             </div>
           </Dialog>
 
-          <Dialog alert open={deleting} onOpenChange={askDelete} title="Delete your account?"
+          <Dialog alert open={deleting} onOpenChange={askDelete} title="Delete account?"
             description={deleteSays}>
             <div className="flex flex-col gap-4">
               {deleteFailed ? <Alert tone="danger">Couldn’t delete your account. Try again.</Alert> : null}

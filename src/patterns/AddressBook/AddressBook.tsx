@@ -1,5 +1,6 @@
 'use client';
 import * as React from 'react';
+import { Delete, LocationOn } from '../../material/outlined';
 import { SkipLink } from '../../components/SkipLink/SkipLink';
 import { Button } from '../../components/Button/Button';
 import { ErrorSummary, type ErrorSummaryItem } from '../../components/ErrorSummary/ErrorSummary';
@@ -27,7 +28,7 @@ import { Stack } from '../../components/Stack/Stack';
 /* Address book: the addresses you've saved for delivery, one of them the default, each edited, removed or made the
    default in place. For an app to copy. What it carries (WCAG 2.2):
    - 1.3.1: the addresses are a list, each an <address>; the default one says so in words in a badge.
-   - 2.4.6: every button names the address it acts on ("Edit Home", "Remove Office", "Make default: Office", each starting with the words it shows).
+   - 2.4.6: every button names the address it acts on ("Edit Home", "Remove Office", "Set as default: Office", each starting with the words it shows).
    - 1.3.5, 3.3.2: the form's fields say what they are for autofill (name, address lines, city, postal code,
      country, phone) and which are optional.
    - 3.3.1, 2.4.3: saving with fields missing shows a summary that takes focus, each problem a link to its field, and
@@ -121,9 +122,9 @@ export function AddressBook({ addresses: start = demo, defaultId, countries = CO
 
   const open = (a: Draft) => { setDraft(a); setMakeDefault(false); setProblems({}); setFailed(false); };
   const edit = (patch: Partial<Draft>) => { setDraft((d) => (d ? { ...d, ...patch } : d)); setFailed(false); };
-  // Make default and Remove act once: a second press before the list changes sends nothing more. Undo frees a remove.
+  // Set as default and Remove act once: a second press before the list changes sends nothing more. Undo frees a remove.
   const acting = React.useRef({ def: null as string | null, removed: new Set<string>() });
-  React.useEffect(() => { acting.current.def = null; }, [def]);   // once it's the default, Make default can come back later
+  React.useEffect(() => { acting.current.def = null; }, [def]);   // once it's the default, Set as default can come back later
   const makeDef = (a: SavedAddress) => { if (acting.current.def === a.id) return; acting.current.def = a.id; setDef(a.id); onDefaultChange?.(a.id); announce(`${a.label} is now your default address`); later(focusId(`edit-${a.id}`)); };
 
   const save = (e: React.FormEvent) => {
@@ -170,13 +171,13 @@ export function AddressBook({ addresses: start = demo, defaultId, countries = CO
         <Stack gap={0}>
           <OfflineBanner online={online} placement="inline" className="mb-6">These are your saved addresses. Saving a change needs a connection.</OfflineBanner>
           <PageHeader breadcrumb={[{ label: 'Account', href: '#account' }, { label: 'Addresses' }]} title="Addresses"
-            description="Where we deliver. The default one is chosen for you at checkout."
+            description="Your default address is preselected at checkout."
             primary={loading || loadFailed ? undefined : { label: 'Add address', icon: 'add', onSelect: () => open(blank) }} />
           <section aria-labelledby="saved" className="flex flex-col gap-4 pt-6">
             <h2 id="saved" ref={heading} tabIndex={-1} className="m-0 text-lg font-semibold outline-none">Saved addresses ({formatNumber(shown.length, locale)})</h2>
             {loadFailed ? <EmptyLoadFailed title="Couldn’t load your addresses" onRetry={onRetry} headingLevel={3} />
               : loading ? <Card><Skeleton shape="text" lines={5} label="Loading addresses" /></Card>
-              : !shown.length ? <EmptyState icon="location_on" title="No addresses yet" description="Add one, and it’s ready at checkout." headingLevel={3} />
+              : !shown.length ? <EmptyState icon={LocationOn} title="No addresses yet" description="Save an address for faster checkout." headingLevel={3} />
               : (
                 <ul role="list" className="m-0 grid list-none gap-6 p-0 md:grid-cols-2">
                   {shown.map((a) => {
@@ -193,11 +194,11 @@ export function AddressBook({ addresses: start = demo, defaultId, countries = CO
                             <div>{a.city} {a.postalCode}</div><div>{a.country}</div>
                             {a.phone ? <div>{a.phone}</div> : null}
                           </address>
-                          {isDef && shown.length > 1 ? <p className="m-0 text-sm text-fg-secondary">To remove it, make another address the default first.</p> : null}
+                          {isDef && shown.length > 1 ? <p className="m-0 text-sm text-fg-secondary">Set another default address to remove this one.</p> : null}
                           <div className="mt-auto flex flex-wrap gap-2">
-                            <Button id={`edit-${a.id}`} size="sm" variant="outline" aria-label={`Edit ${a.label}`} onClick={() => open(a)}>Edit</Button>
-                            {isDef && shown.length > 1 ? null : <Button id={`remove-${a.id}`} size="sm" variant="ghost" startIcon="delete" aria-label={`Remove ${a.label}`} onClick={() => remove(a)}>Remove</Button>}
-                            {isDef ? null : <Button size="sm" variant="ghost" aria-label={`Make default: ${a.label}`} onClick={() => makeDef(a)}>Make default</Button>}
+                            <Button id={`edit-${a.id}`} variant="outline" aria-label={`Edit ${a.label}`} onClick={() => open(a)}>Edit</Button>
+                            {isDef && shown.length > 1 ? null : <Button id={`remove-${a.id}`} variant="ghost" startIcon={Delete} aria-label={`Remove ${a.label}`} onClick={() => remove(a)}>Remove</Button>}
+                            {isDef ? null : <Button variant="ghost" aria-label={`Set as default: ${a.label}`} onClick={() => makeDef(a)}>Set as default</Button>}
                           </div>
                         </Card>
                       </li>
@@ -235,7 +236,7 @@ export function AddressBook({ addresses: start = demo, defaultId, countries = CO
                 <Field label="Country" id="address-country" error={problems.country} required>
                   <Select autoComplete="shipping country-name" placeholder="Choose a country" options={countries} value={draft.country} onChange={(e) => edit({ country: e.target.value })} />
                 </Field>
-                <Field label="Phone" id="address-phone" hint="For the courier, if they can’t find you." optional>
+                <Field label="Phone" id="address-phone" hint="In case the courier needs to reach you." optional>
                   <Input type="tel" autoComplete="shipping tel" value={draft.phone ?? ''} onChange={(e) => edit({ phone: e.target.value })} />
                 </Field>
                 {draft.id === def || !shown.length ? null : <Checkbox checked={makeDefault} onCheckedChange={setMakeDefault}>Make this my default address</Checkbox>}

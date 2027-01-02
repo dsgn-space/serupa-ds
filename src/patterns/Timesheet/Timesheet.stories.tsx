@@ -18,7 +18,7 @@ export const Default: Story = {};
 /** A new week, nothing in it yet. */
 export const Empty: Story = { args: { defaultHours: {} } };
 
-/** Sending fails. Press Send for approval: it says so, and every hour stays. */
+/** Sending fails. Press Submit for approval: it says so, and every hour stays. */
 export const SendFails: Story = { tags: ['!visual'], args: { onSend: () => new Promise((_, no) => setTimeout(() => no(new Error('offline')), 600)) } };
 
 /** While the week’s hours load: one placeholder. */

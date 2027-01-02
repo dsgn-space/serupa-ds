@@ -88,27 +88,27 @@ describe('Patterns/Multi-step form', () => {
     await userEvent.fill(input('apply-cardPostcode'), '238801');
     await userEvent.selectOptions(input('apply-cardCountry'), 'Singapore');
     await userEvent.click(page.getByRole('button', { name: 'Continue' }));
-    await expect.poll(() => active().textContent).toBe('The account');
+    await expect.poll(() => active().textContent).toBe('Account');
     await userEvent.selectOptions(input('apply-currency'), 'US dollar (USD)');
     await userEvent.click(page.getByRole('radio', { name: '50 to 500 a month' }));
     await userEvent.fill(input('apply-cards'), '5');
     await userEvent.click(page.getByRole('button', { name: 'Continue' }));
-    await expect.poll(() => active().textContent).toBe('Check your answers');
-    const review = latin(page.getByRole('region', { name: 'Check your answers' }).element().textContent);
+    await expect.poll(() => active().textContent).toBe('Review');
+    const review = latin(page.getByRole('region', { name: 'Review' }).element().textContent);
     for (const said of ['Malaysia', 'Orchard Road 1', 'Singapore', 'US dollar (USD)', '50 to 500 a month']) expect(review).toContain(said);
     expect(review).toMatch(/Debit cards\s*5/);
   });
 
   test('the review shows every answer; Change opens that step, and its button comes back to the answers', async () => {
     await render(<MultiStepForm start={3} initial={ANSWERS} />);
-    const review = () => page.getByRole('region', { name: 'Check your answers' }).element().textContent;
+    const review = () => page.getByRole('region', { name: 'Review' }).element().textContent;
     expect(review()).toMatch(/Kopi Senja/);
     expect(review()).toMatch(/Cards posted toThe business address/);
     await userEvent.click(page.getByRole('button', { name: 'Change the contact person' }));
     await expect.poll(() => active().textContent).toBe('Contact person');
     await userEvent.fill(input('apply-email'), 'budi@example.com');
     await userEvent.click(page.getByRole('button', { name: 'Save and go back to your answers' }));
-    await expect.poll(() => active().textContent).toBe('Check your answers');
+    await expect.poll(() => active().textContent).toBe('Review');
     expect(review()).toMatch(/budi@example\.com/);
   });
 
@@ -211,8 +211,8 @@ describe('MultiStepForm: going back to change an answer (bug hunt r3)', () => {
     await userEvent.click(page.getByRole('button', { name: 'Change your business’s details' }));
     await userEvent.click(page.getByRole('radio', { name: /Sole trader/ }));
     await userEvent.click(page.getByRole('button', { name: 'Save and go back to your answers' }));
-    await expect.poll(() => active().textContent).toBe('Check your answers');
-    expect(page.getByRole('region', { name: 'Check your answers' }).element().textContent).not.toMatch(/AB123456/);
+    await expect.poll(() => active().textContent).toBe('Review');
+    expect(page.getByRole('region', { name: 'Review' }).element().textContent).not.toMatch(/AB123456/);
     await userEvent.click(page.getByRole('button', { name: 'Send application' }));
     await expect.poll(() => onSubmit.mock.calls.length).toBe(1);
     expect(onSubmit.mock.calls[0]![0].registration).toBe('');

@@ -1,5 +1,6 @@
 'use client';
 import * as React from 'react';
+import { Explore, FolderOpen } from '../../material/outlined';
 import { Heading } from '../../components/Heading/Heading';
 import { Card } from '../../components/Card/Card';
 import { Button } from '../../components/Button/Button';
@@ -76,10 +77,10 @@ export interface OnboardingProps {
 }
 
 const demoSteps: SetupStep[] = [
-  { id: 'profile', title: 'Add your photo and job title', description: 'Your team sees them next to everything you write.', action: { label: 'Edit your profile', href: '#profile' } },
-  { id: 'team', title: 'Invite your team', description: 'Projects are more use with the people you work with.', action: { label: 'Invite people', href: '#invite' } },
-  { id: 'project', title: 'Create your first project', description: 'A project holds tasks, files and the talk about them.', action: { label: 'Create a project', href: '#new-project' } },
-  { id: 'notifications', title: 'Choose your notifications', description: 'Pick what reaches you by email and what waits in the app.', action: { label: 'Open notification settings', href: '#notifications' } },
+  { id: 'profile', title: 'Add your photo and job title', description: 'Help your team recognize you.', action: { label: 'Edit your profile', href: '#profile' } },
+  { id: 'team', title: 'Invite your team', description: 'Collaborate on projects together.', action: { label: 'Invite people', href: '#invite' } },
+  { id: 'project', title: 'Create your first project', description: 'Keep tasks, files and discussions in one place.', action: { label: 'Create a project', href: '#new-project' } },
+  { id: 'notifications', title: 'Choose your notifications', description: 'Choose what you get by email and in the app.', action: { label: 'Open notification settings', href: '#notifications' } },
 ];
 
 function load(key: string | undefined): Partial<OnboardingState> | null {
@@ -106,7 +107,7 @@ const no = () => false;
 const TOUR: TourStep[] = [
   { target: '#setup-title', title: 'Your setup checklist', content: 'A few steps that get your workspace ready. Tick each one off as you go; we keep your place.' },
   { target: '#projects-title', title: 'Your projects', content: 'Each project holds a piece of work: its tasks, its files and the talk about them.' },
-  { title: 'That’s the tour', content: 'Take it again any time from Take a quick tour at the top of this page.' },
+  { title: 'That’s the tour', content: 'Take it again any time from Take a tour at the top of this page.' },
 ];
 
 export function Onboarding({ name = 'Ana', steps = demoSteps, initial, saveKey, onChange, dashboardHref = '#dashboard', loading = false, loadFailed = false, onRetry, online }: OnboardingProps) {
@@ -156,8 +157,8 @@ export function Onboarding({ name = 'Ana', steps = demoSteps, initial, saveKey, 
     <Workspace current="Dashboard" busy={loading && !loadFailed}>
         <Stack gap={6}>
           <OfflineBanner online={online} placement="inline">Your progress is kept on this device. Some steps need a connection.</OfflineBanner>
-          <PageHeader title={`Welcome to Acme, ${name}`} description="A few steps, in any order. We keep your place."
-            primary={{ label: 'Take a quick tour', icon: 'explore', variant: 'secondary', onSelect: () => setTouring(true) }} />
+          <PageHeader title={`Welcome to Acme, ${name}`} description="Finish setting up your workspace."
+            primary={{ label: 'Take a tour', icon: Explore, variant: 'secondary', onSelect: () => setTouring(true) }} />
           <Tour open={touring} onOpenChange={setTouring} steps={TOUR} />
 
           {loadFailed ? <EmptyLoadFailed title="Couldn’t load your setup checklist" onRetry={onRetry} headingLevel={2} />
@@ -172,14 +173,14 @@ export function Onboarding({ name = 'Ana', steps = demoSteps, initial, saveKey, 
               <>
                 <div className="flex flex-wrap items-center justify-between gap-3">
                   <Heading level={2} size="lg" id="setup-title" ref={heading} tabIndex={-1} className="outline-none">Set up your workspace</Heading>
-                  <Button variant="ghost" size="sm" onClick={() => setHidden(true)}>Hide the checklist</Button>
+                  <Button variant="ghost" size="sm" onClick={() => setHidden(true)}>Dismiss</Button>
                 </div>
                 {steps.length ? <Progress label="Setup progress" value={doneIds.length} max={steps.length} showValue tone={finished ? 'success' : 'primary'}
                   formatValue={(v) => count(v)} /> : null}
                 {finished ? (
                   <Card>
                     <EmptyState icon="check_circle" size="sm" headingLevel={3} title="You’re all set"
-                      description="Your workspace is ready. Everything here stays where you left it."
+                      description="Your workspace is ready to go."
                       actions={<Button href={dashboardHref}>Go to your dashboard</Button>} />
                   </Card>
                 ) : null}
@@ -212,8 +213,8 @@ export function Onboarding({ name = 'Ana', steps = demoSteps, initial, saveKey, 
           <section aria-labelledby="projects-title" className="flex flex-col gap-4">
             <Heading level={2} size="lg" id="projects-title">Your projects</Heading>
             <Card variant="filled">
-              <EmptyState icon="folder_open" size="sm" headingLevel={3} title="No projects yet"
-                description="A project holds a piece of work: its tasks, its files and the talk about them. Start with one you’re doing now."
+              <EmptyState icon={FolderOpen} size="sm" headingLevel={3} title="No projects yet"
+                description="Create a project to organize tasks, files and discussions."
                 actions={<Button variant="outline" startIcon="add" href="#new-project">Create a project</Button>} />
             </Card>
           </section>

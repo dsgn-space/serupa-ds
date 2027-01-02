@@ -22,7 +22,7 @@ export function StayInside({ place }: { place: StayPlace }) {
   return (
     <>
       <ul role="list" className="m-0 flex list-none flex-col gap-6 p-0">
-        {place.highlights.map((h) => <li key={h.title} className="flex items-start gap-4"><Icon name={h.icon} size="lg" className="text-accent" /><div><p className="m-0 font-semibold">{h.title}</p><p className="m-0 text-fg-secondary">{h.text}</p></div></li>)}
+        {place.highlights.map((h) => <li key={h.title} className="flex items-start gap-4"><Icon icon={h.icon} size="lg" /><div><p className="m-0 font-semibold">{h.title}</p><p className="m-0 text-fg-secondary">{h.text}</p></div></li>)}
       </ul>
       <Part title="Where you’ll sleep">
         <ul role="list" className="-m-1 flex list-none snap-x gap-4 overflow-x-auto p-1 sm:grid sm:grid-cols-3">
@@ -35,9 +35,9 @@ export function StayInside({ place }: { place: StayPlace }) {
         </ul>
         <PhotoViewer photos={place.bedrooms.map((b) => b.photo)} index={open} onIndex={setOpen} />
       </Part>
-      <Part title="What’s here">
+      <Part title="What this place offers">
         <ul role="list" className="m-0 grid list-none grid-cols-1 gap-4 p-0 sm:grid-cols-2">
-          {place.offers.map((o) => <li key={o.text} className="flex items-center gap-3"><Icon name={o.icon} className="text-fg-secondary" />{o.text}</li>)}
+          {place.offers.map((o) => <li key={o.text} className="flex items-center gap-3"><Icon icon={o.icon} className="text-fg-secondary" />{o.text}</li>)}
         </ul>
       </Part>
     </>
@@ -48,7 +48,7 @@ export function StayInside({ place }: { place: StayPlace }) {
 export function StayOutside({ place }: { place: StayPlace }) {
   return (
     <>
-      <Part title="What guests say" id="reviews">
+      <Part title="Reviews" id="reviews">
         <div className="grid grid-cols-1 items-center gap-8 md:grid-cols-3">
           <div className="flex flex-col gap-1">
             <p className="m-0 text-6xl font-semibold tabular-nums">{place.score}</p>
@@ -69,13 +69,13 @@ export function StayOutside({ place }: { place: StayPlace }) {
           ))}
         </ul>
       </Part>
-      <Part title="Where you’ll be">
+      <Part title="Location">
         <p className="m-0 text-fg-secondary">{place.where}</p>
         <ul role="list" className="m-0 grid list-none grid-cols-1 gap-4 p-0 sm:grid-cols-2 lg:grid-cols-4">
-          {place.near.map((n) => <li key={n.name} className="flex items-center gap-3"><Icon name={n.icon} className="text-fg-secondary" /><span><span className="block font-medium">{n.name}</span><span className="text-sm text-fg-secondary">{n.away}</span></span></li>)}
+          {place.near.map((n) => <li key={n.name} className="flex items-center gap-3"><Icon icon={n.icon} className="text-fg-secondary" /><span><span className="block font-medium">{n.name}</span><span className="text-sm text-fg-secondary">{n.away}</span></span></li>)}
         </ul>
       </Part>
-      <Part title="Good to know">
+      <Part title="Things to know">
         <div className="grid grid-cols-1 gap-8 md:grid-cols-3">
           {place.rules.map((r) => <div key={r.title} className="flex flex-col gap-2"><Heading level={3} size="base">{r.title}</Heading><ul role="list" className="m-0 flex list-none flex-col gap-1 p-0 text-fg-secondary">{r.lines.map((l) => <li key={l}>{l}</li>)}</ul></div>)}
         </div>

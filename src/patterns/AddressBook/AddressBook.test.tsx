@@ -27,15 +27,15 @@ describe('Patterns/Address book', () => {
     expect([document.querySelectorAll('main').length, document.querySelector('h1')?.textContent]).toEqual([1, 'Addresses']);
     expect(document.querySelectorAll('main address')).toHaveLength(2);
     expect(card('Home').textContent).toContain('Default');
-    expect(card('Home').textContent).toContain('To remove it, make another address the default first.');
+    expect(card('Home').textContent).toContain('Set another default address to remove this one.');
     expect(screen.getByRole('button', { name: 'Remove Home' }).elements()).toHaveLength(0);
     expect(screen.getByRole('button', { name: 'Remove Office' }).elements()).toHaveLength(1);
   });
 
-  test('Make default moves the badge and says so; then the old default can be removed', async () => {
+  test('Set as default moves the badge and says so; then the old default can be removed', async () => {
     const onDefaultChange = vi.fn();
     const screen = await render(<AddressBook onDefaultChange={onDefaultChange} />);
-    await screen.getByRole('button', { name: 'Make default: Office' }).click();
+    await screen.getByRole('button', { name: 'Set as default: Office' }).click();
     expect(onDefaultChange).toHaveBeenCalledWith('a2');
     await expect.poll(said).toContain('Office is now your default address');
     await expect.poll(() => active().getAttribute('aria-label')).toBe('Edit Office');
@@ -196,10 +196,10 @@ describe('AddressBook: Gemini, 25 December, AUD-002', () => {
     await expect.poll(() => !!card('Office')).toBe(true);
   });
 
-  test('a second press of Remove or Make default before the list changes sends once', async () => {
+  test('a second press of Remove or Set as default before the list changes sends once', async () => {
     const onRemove = vi.fn(), onDefaultChange = vi.fn();
     const screen = await render(<AddressBook onRemove={onRemove} onDefaultChange={onDefaultChange} />);
-    const def = screen.getByRole('button', { name: 'Make default: Office' }).element() as HTMLElement;
+    const def = screen.getByRole('button', { name: 'Set as default: Office' }).element() as HTMLElement;
     def.click(); def.click();
     await expect.poll(() => onDefaultChange.mock.calls.length).toBe(1);
     await expect.element(screen.getByRole('button', { name: 'Remove Home' })).toBeVisible();

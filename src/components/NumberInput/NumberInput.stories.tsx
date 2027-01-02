@@ -53,6 +53,14 @@ export const Currency: Story = {
   },
 };
 
+/** The amount is the page's main figure: large over one line, for a transfer, a top-up or a donation. */
+export const Display: Story = {
+  render: () => <div className="max-w-sm grid gap-6">
+    <Field label="You send" hint="$1,240.50 available"><NumberInput variant="display" currency="USD" defaultValue={100} min={0} /></Field>
+    <Field label="You send" error="Enter an amount up to $1,240.50."><NumberInput variant="display" currency="USD" defaultValue={2000} min={0} /></Field>
+  </div>,
+};
+
 /** Text that's longer than there's room for. */
 export const LongValue: Story = {
   args: { defaultValue: 123456789012, max: undefined },

@@ -49,7 +49,7 @@ const meta = {
 export default meta;
 type Story = StoryObj<typeof meta>;
 
-/** Groups of questions with a search field, and "Still stuck?" at the end. Find-in-page reaches the closed answers too. */
+/** Groups of questions with a search field, and "Still have questions?" at the end. Find-in-page reaches the closed answers too. */
 export const Default: Story = {};
 
 /** One question open: its answer has two paragraphs and a link. */
@@ -61,7 +61,7 @@ export const Searching: Story = { args: { defaultQuery: 'money' } };
 /** Searching two words marks each one where it is in the questions. */
 export const SearchingWords: Story = { args: { defaultQuery: 'account delete' } };
 
-/** Nothing matches: the no-match text points to "Still stuck?", which stays. */
+/** Nothing matches: the no-match text points to "Still have questions?", which stays. */
 export const NoMatch: Story = { args: { defaultQuery: 'shipping' } };
 
 /** A short FAQ in one group: no group heading, and no search field (six questions or fewer). */

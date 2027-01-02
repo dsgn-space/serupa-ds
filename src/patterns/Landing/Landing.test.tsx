@@ -12,7 +12,7 @@ describe('Patterns/Landing page', () => {
     expect([document.querySelectorAll('main').length, document.querySelectorAll('h1').length, document.querySelector('h1')?.textContent]).toEqual([1, 1, 'Plan the work']);
     const regions = [...document.querySelectorAll('main section[aria-labelledby]')].filter((s) => !s.parentElement?.closest('section'))
       .map((s) => document.getElementById(s.getAttribute('aria-labelledby')!)?.textContent);
-    expect(regions).toEqual(['Plan the work', 'What it does', 'Pricing', 'What teams say', 'Questions', 'Try it with your team']);
+    expect(regions).toEqual(['Plan the work', 'Features', 'Pricing', 'Trusted by product teams', 'Questions', 'Get started today']);
     await userEvent.keyboard('{Tab}');
     expect(document.activeElement?.getAttribute('href')).toBe('#main');
     expect(document.querySelector('footer')).not.toBeNull();
@@ -26,12 +26,12 @@ describe('Patterns/Landing page', () => {
     for (const b of buttons) await userEvent.click(b);
     expect(onStart).toHaveBeenCalledTimes(3);
     // The second button only moves down the page, so it's a link, not another call to action.
-    expect(page.getByRole('link', { name: 'See what it does' }).element().getAttribute('href')).toBe('#features');
+    expect(page.getByRole('link', { name: 'Explore features' }).element().getAttribute('href')).toBe('#features');
   });
 
   test('each feature is a heading with its sentence, and its icon isn\'t read out', async () => {
     await render(<Landing />);
-    const features = page.getByRole('region', { name: 'What it does' });
+    const features = page.getByRole('region', { name: 'Features' });
     expect(features.getByRole('heading', { level: 3 }).elements().map((h) => h.textContent)).toEqual(['Fast on any connection', 'Works offline', 'Made for teams', 'Private by default']);
     for (const svg of features.element().querySelectorAll('svg')) expect(svg.closest('[aria-hidden="true"]') ?? svg.getAttribute('aria-hidden')).toBeTruthy();
   });
@@ -54,7 +54,7 @@ describe('Patterns/Landing page', () => {
     await page.viewport(320, 640);
     await render(<Landing />);
     expect(document.documentElement.scrollWidth).toBeLessThanOrEqual(320);
-    const items = [...page.getByRole('region', { name: 'What it does' }).element().querySelectorAll('li')].map((li) => li.getBoundingClientRect().left);
+    const items = [...page.getByRole('region', { name: 'Features' }).element().querySelectorAll('li')].map((li) => li.getBoundingClientRect().left);
     expect(new Set(items.map(Math.round)).size).toBe(1);
     await page.viewport(1280, 800);
   });
@@ -69,10 +69,10 @@ describe('Patterns/Landing page', () => {
 
   test('what customers say: each Quote with who said it and their role; quotes={[]} leaves the section out', async () => {
     const screen = await render(<Landing />);
-    const region = screen.getByRole('region', { name: 'What teams say' });
+    const region = screen.getByRole('region', { name: 'Trusted by product teams' });
     const figures = [...region.element().querySelectorAll('figure')].map((f) => [f.querySelector('blockquote') !== null, f.querySelector('figcaption')?.textContent]);
     expect(figures).toEqual([[true, expect.stringContaining('Dewi Lestari')], [true, expect.stringContaining('Chen Wei')]]);
     await screen.rerender(<Landing quotes={[]} />);
-    expect(screen.getByRole('region', { name: 'What teams say' }).elements()).toHaveLength(0);
+    expect(screen.getByRole('region', { name: 'Trusted by product teams' }).elements()).toHaveLength(0);
   });
 });

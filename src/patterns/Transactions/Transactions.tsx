@@ -1,5 +1,8 @@
 'use client';
 import * as React from 'react';
+import { AccountBalance, CreditCard, DirectionsBus, Home, LocalGroceryStore, Mail, Payments, ReceiptLong, Restaurant, Savings, Settings, ShoppingBag } from '../../material/outlined';
+import type { IconData } from '../../material/types';
+import { IconTile } from '../../components/IconTile/IconTile';
 import { Badge } from '../../components/Badge/Badge';
 import { Button } from '../../components/Button/Button';
 import { Card } from '../../components/Card/Card';
@@ -51,6 +54,8 @@ export interface TransactionsProps {
 }
 
 const T = (id: string, date: string, description: string, category: string, amount: number, pending?: boolean): Transaction => ({ id, date, description, category, amount, pending });
+// An icon for each category, so a row is known before it's read. Yours go here; one without gets a receipt.
+const CATEGORY_ICON: Record<string, IconData> = { 'Eating out': Restaurant, Transport: DirectionsBus, Groceries: LocalGroceryStore, Shopping: ShoppingBag, Home, Income: Payments };
 const demo: Transaction[] = [
   T('t12', '2026-11-14', 'Corner Café', 'Eating out', -6.4, true),
   T('t11', '2026-11-13', 'City Transit', 'Transport', -32),
@@ -86,12 +91,12 @@ export function findTx(tx: Transaction[], month: string, query: string, category
 
 // The places in this app. Yours go here.
 const PLACES: WorkspaceGroup[] = [{ links: [
-  { label: 'Home', href: '#home', icon: 'home' },
-  { label: 'Accounts', href: '#accounts', icon: 'account_balance' },
+  { label: 'Home', href: '#home', icon: Home },
+  { label: 'Accounts', href: '#accounts', icon: AccountBalance },
   { label: 'Payments', href: '#payments', icon: 'swap_horiz' },
-  { label: 'Cards', href: '#cards', icon: 'credit_card' },
-  { label: 'Savings', href: '#savings', icon: 'savings' },
-] }, { title: 'You', links: [{ label: 'Messages', href: '#messages', icon: 'mail' }, { label: 'Settings', href: '#settings', icon: 'settings' }] }];
+  { label: 'Cards', href: '#cards', icon: CreditCard },
+  { label: 'Savings', href: '#savings', icon: Savings },
+] }, { title: 'You', links: [{ label: 'Messages', href: '#messages', icon: Mail }, { label: 'Settings', href: '#settings', icon: Settings }] }];
 
 /** The page: the app’s frame, then main with the h1, the month and its totals, the filters, and the table. */
 export function Transactions({ transactions = demo, currency = 'USD', account = 'Everyday account', loading = false, loadFailed = false, onRetry, online }: TransactionsProps) {
@@ -123,8 +128,8 @@ export function Transactions({ transactions = demo, currency = 'USD', account = 
           <PageHeader breadcrumb={[{ label: 'Accounts', href: '#accounts' }, { label: account }]} title={`${account}: transactions`} />
           {loadFailed ? <div className="pt-6"><EmptyLoadFailed title="Couldn’t load your transactions" onRetry={onRetry} headingLevel={2} /></div>
             : loading ? <Card className="mt-6"><Skeleton shape="text" lines={6} label="Loading transactions" /></Card>
-            : !transactions.length ? <div className="pt-6"><EmptyState icon="receipt_long" title="No transactions yet" headingLevel={2}
-                description="Money in and out of this account shows here, by month, as soon as it moves." /></div> : (<>
+            : !transactions.length ? <div className="pt-6"><EmptyState icon={ReceiptLong} title="No transactions yet" headingLevel={2}
+                description="Transactions will appear here as soon as they’re processed." /></div> : (<>
           <section aria-labelledby="tx-sums" className="flex flex-col gap-4 pt-6">
             <div className="flex flex-wrap items-end justify-between gap-3">
               <h2 id="tx-sums" className="m-0 text-lg font-semibold">{name}</h2>
@@ -136,7 +141,7 @@ export function Transactions({ transactions = demo, currency = 'USD', account = 
               {[
                 { term: 'Money in', value: sum.into },
                 { term: 'Money out', value: sum.out },
-                { term: sum.into >= sum.out ? 'You kept' : 'You spent more by', value: Math.abs(sum.into - sum.out) },
+                { term: sum.into >= sum.out ? 'Net' : 'You spent more by', value: Math.abs(sum.into - sum.out) },
               ].map((x) => (
                 <div key={x.term} className="bg-bg p-5">
                   <dt className="text-sm text-fg-secondary">{x.term}</dt>
@@ -176,6 +181,7 @@ export function Transactions({ transactions = demo, currency = 'USD', account = 
                       <TableCell className="hidden whitespace-nowrap sm:table-cell">{day(t.date)}</TableCell>
                       <TableHeaderCell scope="row" className="font-normal">
                         <span className="flex items-center gap-3">
+                          <IconTile icon={CATEGORY_ICON[t.category] ?? ReceiptLong} shape="circle" size="sm" tone={t.amount > 0 ? 'success' : 'neutral'} />
                           <span className="min-w-0">
                             <span className="flex flex-wrap items-center gap-2">
                               <span className="min-w-0 font-medium wrap-break-word">{t.description}</span>

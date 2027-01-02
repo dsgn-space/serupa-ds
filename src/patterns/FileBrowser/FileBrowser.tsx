@@ -1,5 +1,7 @@
 'use client';
 import * as React from 'react';
+import { Delete, Description, Draft, DriveFileMove, Edit, Folder, FolderOpen, Image as ImageIcon, PictureAsPdf, TableChart } from '../../material/outlined';
+import type { IconData } from '../../material/types';
 import { IconTile, type IconTileTone } from '../../components/IconTile/IconTile';
 import { Button } from '../../components/Button/Button';
 import { IconButton } from '../../components/IconButton/IconButton';
@@ -106,14 +108,14 @@ const demoFiles: BrowserFile[] = [
 const demoFolders: BrowserFolder[] = [{ id: 'd1', name: 'Archive' },
   { id: 'd2', name: 'Marketing', children: [{ id: 'd4', name: 'Campaigns' }, { id: 'd5', name: 'Social' }] }, { id: 'd3', name: 'Shared with clients' }];
 /** The folders as the tree's items, and every folder by id at any depth. */
-const toItems = (list: readonly BrowserFolder[]): TreeViewItem[] => list.map((d) => ({ id: d.id, label: d.name, icon: 'folder', ...(d.children?.length ? { children: toItems(d.children) } : null) }));
+const toItems = (list: readonly BrowserFolder[]): TreeViewItem[] => list.map((d) => ({ id: d.id, label: d.name, icon: Folder, ...(d.children?.length ? { children: toItems(d.children) } : null) }));
 const findFolder = (list: readonly BrowserFolder[], id: string): BrowserFolder | undefined => {
   for (const d of list) { const hit = d.id === id ? d : d.children && findFolder(d.children, id); if (hit) return hit; }
   return undefined;
 };
 /** Each kind's color, so a folder of mixed files scans by shape and by color; its name's ending says the kind in words. */
 const TONE: Record<FileKind, IconTileTone> = { folder: 'primary', image: 'info', pdf: 'danger', doc: 'neutral', sheet: 'success', other: 'neutral' };
-const ICON: Record<FileKind, string> = { folder: 'folder', image: 'image', pdf: 'picture_as_pdf', doc: 'description', sheet: 'table_chart', other: 'draft' };
+const ICON: Record<FileKind, IconData> = { folder: Folder, image: ImageIcon, pdf: PictureAsPdf, doc: Description, sheet: TableChart, other: Draft };
 
 /** "1 file" or "3 files": English's rule, since the words are English; an app translating them uses its own. */
 export const countFiles = (n: number, locale = 'en-US'): string => `${formatNumber(n, locale)} ${n === 1 ? 'file' : 'files'}`;
@@ -230,15 +232,15 @@ export function FileBrowser({ folder = 'Brand assets', path = [{ label: 'Files',
           <div className="flex flex-col gap-3 pt-6">
             {loadFailed ? <EmptyLoadFailed title="Couldn’t load the files" onRetry={onRetry} headingLevel={2} />
               : !loading && !files.length ? (
-                <EmptyState icon="folder_open" title="This folder is empty" headingLevel={2} description="Upload files to keep them here, or move some in from another folder."
+                <EmptyState icon={FolderOpen} title="This folder is empty" headingLevel={2} description="Upload files or move them here from another folder."
                   actions={<Button startIcon="upload" onClick={() => onUpload?.()}>Upload files</Button>} />
               ) : <>
                 {loading ? null : (
                   <div className="flex min-h-10 flex-wrap items-center gap-3">
                     <ListSelectAll values={files.map((f) => f.id)} selected={chosen} onSelectedChange={setPicked} />
                     <TableActionBar count={chosen.length} onClear={() => setPicked([])} className="flex-1">
-                      <Button size="sm" variant="outline" startIcon="drive_file_move" onClick={() => askMove(chosen)}>Move</Button>
-                      <Button size="sm" variant="outline" destructive startIcon="delete" onClick={() => remove(chosen)}>Delete</Button>
+                      <Button variant="outline" startIcon={DriveFileMove} onClick={() => askMove(chosen)}>Move</Button>
+                      <Button variant="outline" destructive startIcon={Delete} onClick={() => remove(chosen)}>Delete</Button>
                     </TableActionBar>
                   </div>
                 )}
@@ -248,10 +250,10 @@ export function FileBrowser({ folder = 'Brand assets', path = [{ label: 'Files',
                     <ListItem key={f.id} value={f.id} href={f.href} leading={<IconTile icon={ICON[f.kind ?? 'other']} tone={TONE[f.kind ?? 'other']} />} title={f.name}
                       description={<>{f.kind === 'folder' ? 'Folder' : f.bytes != null ? formatFileSize(f.bytes, locale) : null}{f.kind === 'folder' || f.bytes != null ? ', ' : null}<span className="whitespace-nowrap">changed <RelativeTime date={f.modified} /></span></>}
                       trailing={(
-                        <Menu placement="bottom-end" trigger={<IconButton id={`more-${f.id}`} icon="more_vert" label={`More for ${f.name}`} size="sm" variant="ghost" hideTitle />}>
-                          <MenuItem icon="edit" onSelect={() => askRename(f)}>Rename</MenuItem>
-                          <MenuItem icon="drive_file_move" onSelect={() => askMove([f.id])}>Move</MenuItem>
-                          <MenuItem icon="delete" destructive onSelect={() => remove([f.id])}>Delete</MenuItem>
+                        <Menu placement="bottom-end" trigger={<IconButton id={`more-${f.id}`} icon="more_vert" label={`More for ${f.name}`} variant="ghost" hideTitle />}>
+                          <MenuItem icon={Edit} onSelect={() => askRename(f)}>Rename</MenuItem>
+                          <MenuItem icon={DriveFileMove} onSelect={() => askMove([f.id])}>Move</MenuItem>
+                          <MenuItem icon={Delete} destructive onSelect={() => remove([f.id])}>Delete</MenuItem>
                         </Menu>
                       )} />
                   ))}
@@ -260,7 +262,7 @@ export function FileBrowser({ folder = 'Brand assets', path = [{ label: 'Files',
           </div>
 
           <Dialog open={moving != null} onOpenChange={(o) => { if (!o) setMoving(null); }} title={`Move ${moving ? said(moving) : ''}`}
-            description="Choose the folder to move to.">
+            description="Select a destination folder.">
             <form onSubmit={move} noValidate className="flex flex-col gap-4">
               {moveFailed ? <Alert tone="danger">Couldn’t move {moving ? said(moving) : ''}. Try again.</Alert> : null}
               <p className="m-0 text-sm text-fg-secondary">Fields marked * are required.</p>

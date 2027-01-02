@@ -33,7 +33,6 @@ describe('Patterns/Quiz', () => {
     expect(screen.getByRole('radiogroup', { name: 'Pick one' }).elements()).toHaveLength(1);
     expect(document.body.textContent).not.toContain('Pick two');
     expect(latin(document.querySelector('main')!.textContent)).toContain('Question 1 of 2');
-    expect(document.body.textContent).toContain('No time limit.');
   });
 
   test('Check answer with nothing chosen says so beside the answers and puts focus on the first', async () => {
@@ -58,7 +57,7 @@ describe('Patterns/Quiz', () => {
     expect(document.querySelector<HTMLInputElement>('input[value="x"]')?.checked).toBe(true);
     await screen.getByRole('button', { name: 'Next question' }).click();
     await expect.poll(() => active().id).toBe('quiz-question');
-    expect(screen.getByRole('group', { name: 'Pick two Choose all that apply.' }).element().querySelectorAll('input[type="checkbox"]')).toHaveLength(3);
+    expect(screen.getByRole('group', { name: 'Pick two Select all that apply.' }).element().querySelectorAll('input[type="checkbox"]')).toHaveLength(3);
     await pick(screen, 'checkbox', 'Pea');
     await check(screen);
     await expect.poll(() => active().textContent).toBe('Not quite');

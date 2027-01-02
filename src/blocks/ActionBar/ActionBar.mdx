@@ -1,0 +1,35 @@
+import { Meta, Canvas, Stories as Examples } from '@storybook/addon-docs/blocks';
+import * as Stories from './ActionBar.stories';
+
+<Meta of={Stories} />
+
+# Action bar
+
+A bar across the foot of a page with the one thing to do next, and what it's about beside it.
+
+<Canvas of={Stories.Default} />
+
+## When to use it
+
+- A choice is made up the page and the way on should stay in reach: a room and its price, then Continue.
+- A page that moves one step at a time, so the button is in the same place on every step: a quiz, a lesson.
+
+## When not to use it
+
+- Not for a form on a page that scrolls: its button goes right after its last field.
+- Not for what to do with rows picked in a table: that's the [Table toolbar block](?path=/docs/blocks-table-toolbar--docs).
+
+<Examples title="Examples" includePrimary={false} />
+
+## What each part is for
+
+- **One button.** A second choice belongs up the page, next to what it's about.
+- **What it's about**, at the start: a price and its dates, or what just happened and why.
+- **In the page's flow by default**, so it never covers what has focus (2.4.11). Set `sticky` to keep it at the foot of the window, and keep its words to a line or two.
+- **A name when it stands alone**: `label` makes it a region, "Your stay" (1.3.1). Inside a form, leave it out.
+- **`tone` tints it** for right or wrong; say which in words too (1.4.1).
+
+## What stays your app's job
+
+- **Placing it last in main**, outside the page's Container, so it reaches both edges. For a bar in the flow, let main grow (`flex grow flex-col`) to keep it at the foot of a short page.
+- **Moving focus** to what the bar says, when it says something new.

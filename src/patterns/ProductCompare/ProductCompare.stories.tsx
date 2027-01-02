@@ -1,7 +1,7 @@
 import type { Meta, StoryObj } from '@storybook/react-vite';
 import { ProductCompare } from './ProductCompare';
 
-/* Product compare: products in columns, features in rows, values in words, and "Only what differs".
+/* Product compare: products in columns, features in rows, values in words, and "Show differences only".
    ProductCompare.mdx says why each part is there and what stays the app's job. */
 const meta = {
   title: 'Patterns/Product compare',
@@ -12,7 +12,7 @@ const meta = {
 export default meta;
 type Story = StoryObj<typeof meta>;
 
-/** Three headphones: one value missing, said as "Not said". */
+/** Three headphones: one value missing, said as "Not specified". */
 export const Default: Story = {};
 
 /** Nothing left to compare. */

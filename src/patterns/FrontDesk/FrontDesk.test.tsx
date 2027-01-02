@@ -19,7 +19,7 @@ describe('Patterns/Front desk', () => {
     await show(<FrontDesk onChange={onChange} />);
     await button('Check in Chen Wei').click();
     await expect.element(button('Check in Chen Wei')).not.toBeInTheDocument();
-    await expect.element(list('Arriving').getByText('2 of 6 checked in')).toBeInTheDocument();
+    await expect.element(list('Arrivals').getByText('2 of 6 checked in')).toBeInTheDocument();
     await expect.poll(() => document.activeElement?.textContent).toBe('Move to 104');
     expect(onChange).toHaveBeenCalledWith({ kind: 'check-in', undo: false, arrival: part({ guest: 'Chen Wei', done: true }) });
   });
@@ -49,7 +49,7 @@ describe('Patterns/Front desk', () => {
     await expect.element(page.getByText('1 guest can’t have their room yet.')).toBeInTheDocument();
   });
 
-  test('the bill says what’s left to pay, and taking it checks the guest out', async () => {
+  test('the bill says what’s left due, and taking it checks the guest out', async () => {
     const onChange = vi.fn<(change: FrontDeskChange) => unknown>();
     await show(<FrontDesk onChange={onChange} />);
     await button('Open bill for Ana Putri').click();
@@ -73,7 +73,7 @@ describe('Patterns/Front desk', () => {
     await screen.rerender(<FrontDesk arrivals={demoArrivals.slice(0, 1)} departures={[]} />);
     await button('Check in Chen Wei').click();
     await expect.element(page.getByText('Everyone is checked in.')).toBeInTheDocument();
-    await expect.element(page.getByRole('heading', { name: 'Arriving' })).toHaveFocus();
+    await expect.element(page.getByRole('heading', { name: 'Arrivals' })).toHaveFocus();
     await expect.element(page.getByText('Nobody leaves today.')).toBeInTheDocument();
   });
 });

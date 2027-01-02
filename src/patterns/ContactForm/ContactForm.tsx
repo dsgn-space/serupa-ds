@@ -1,5 +1,6 @@
 'use client';
 import * as React from 'react';
+import { SerupaProvider } from '../../internal/provider';
 import { SkipLink } from '../../components/SkipLink/SkipLink';
 import { Button } from '../../components/Button/Button';
 import { Alert } from '../../components/Alert/Alert';
@@ -45,7 +46,7 @@ export interface ContactMessage {
 export interface ContactFormProps {
   /** Sends the message. Resolve with its reference ("CF-2041"); reject when it can't be sent. */
   onSend?: ((message: ContactMessage) => unknown) | undefined;
-  /** How soon you answer, for the answer page: "within 2 working days". Default: that. */
+  /** How soon you answer, for the answer page: "within 2 business days". Default: that. */
   replyTime?: string | undefined;
   /** Whether the app can reach its server. Left out, it follows the browser; false shows “You’re offline” at the top of
       the page, with what still works. */
@@ -85,13 +86,13 @@ export function contactProblems(m: ContactMessage): Problems {
 
 // Faster ways to an answer, beside the form. Yours go here.
 const WAYS = [
-  { title: 'Help center', text: 'Most answers are already here.', href: '#help' },
-  { title: 'Call +62 21 555 0142', text: 'Monday to Friday, 9:00 to 18:00.', href: 'tel:+62215550142' },
-  { title: 'Visit a shop', text: 'Four in Jakarta, open every day.', href: '#shops' },
+  { title: 'Help center', text: 'Browse guides and answers.', href: '#help' },
+  { title: 'Call +62 21 555 0142', text: 'Monday to Friday, 9 AM to 6 PM', href: 'tel:+62215550142' },
+  { title: 'Visit a store', text: '4 locations in Jakarta, open daily', href: '#shops' },
 ];
 
 /** The contact page: a skip link, a header, then main with the h1 and the form, or the answer once sent. */
-export function ContactForm({ onSend, replyTime = 'within 2 working days', online }: ContactFormProps) {
+export function ContactForm({ onSend, replyTime = 'within 2 business days', online }: ContactFormProps) {
   const [m, setM] = React.useState<ContactMessage>(blank);
   const [problems, setProblems] = React.useState<Problems>({});
   const [tries, setTries] = React.useState(0);
@@ -127,7 +128,7 @@ export function ContactForm({ onSend, replyTime = 'within 2 working days', onlin
       <Container as="main" size="lg" className="py-8 outline-none" id="main">
         <Stack gap={0}>
           <OfflineBanner online={online} placement="inline" className="mb-6">Your message stays here. Sending it needs a connection.</OfflineBanner>
-          <PageHeader title="Contact us" description={`We read every message and reply ${replyTime}.`} />
+          <PageHeader title="Contact us" description={`We’ll get back to you ${replyTime}.`} />
           <div className="grid items-start gap-8 pt-6 md:grid-cols-3">
             <div className="min-w-0 md:col-span-2">
             {sent ? (
@@ -139,17 +140,18 @@ export function ContactForm({ onSend, replyTime = 'within 2 working days', onlin
                 <Link href="#help">Back to the help center</Link>
               </section>
             ) : (
-              <form onSubmit={send} noValidate aria-label="Contact us" className="flex flex-col gap-4">
+              <SerupaProvider size="lg">
+<form onSubmit={send} noValidate aria-label="Contact us" className="flex flex-col gap-4">
                 <ErrorSummary key={tries} errors={errors} />
                 <p className="m-0 text-sm text-fg-secondary">Fields marked * are required.</p>
                 <Field label="Name" id="contact-name" error={problems.name} required>
                   <Input autoComplete="name" value={m.name} onChange={(e) => edit({ name: e.target.value })} />
                 </Field>
-                <Field label="Email" id="contact-email" hint="We only use it to reply." error={problems.email} required>
+                <Field label="Email" id="contact-email" error={problems.email} required>
                   <Input type="email" autoComplete="email" value={m.email} onChange={(e) => edit({ email: e.target.value })} />
                 </Field>
-                <Field label="What’s it about?" id="contact-topic" error={problems.topic} required>
-                  <CascadeSelect aria-label="What’s it about?" placeholder="Choose a topic" levels={['Kind', 'About']} options={TOPICS} value={m.topic ? m.topic.split('/') : []} onValueChange={(v) => edit({ topic: v.join('/') })} />
+                <Field label="Topic" id="contact-topic" error={problems.topic} required>
+                  <CascadeSelect aria-label="Topic" placeholder="Choose a topic" levels={['Kind', 'About']} options={TOPICS} value={m.topic ? m.topic.split('/') : []} onValueChange={(v) => edit({ topic: v.join('/') })} />
                 </Field>
                 {aboutOrder(m.topic) ? (
                   <Field label="Order number" id="contact-order" hint="On your receipt and order email, like A-10432." error={problems.order} optional>
@@ -159,16 +161,17 @@ export function ContactForm({ onSend, replyTime = 'within 2 working days', onlin
                 <Field label="Message" id="contact-message" hint={`Up to ${LIMIT} characters.`} error={problems.message} required>
                   <Textarea rows={6} maxLength={LIMIT} showCount value={m.message} onChange={(e) => edit({ message: e.target.value })} />
                 </Field>
-                <Checkbox checked={m.copy} onCheckedChange={(on) => edit({ copy: on })}>Send me a copy</Checkbox>
+                <Checkbox checked={m.copy} onCheckedChange={(on) => edit({ copy: on })}>Email me a copy</Checkbox>
                 <div className="flex flex-col items-start gap-3">
                   {failed ? <Alert tone="danger">Couldn’t send your message. Try again; everything you wrote is still here.</Alert> : null}
                   <Button type="submit" loading={busy}>Send message</Button>
                 </div>
               </form>
+</SerupaProvider>
             )}
             </div>
             <section aria-labelledby="contact-other" className="flex flex-col gap-4 rounded-lg bg-bg-sunken p-5">
-              <Heading level={2} size="lg" id="contact-other">Other ways to reach us</Heading>
+              <Heading level={2} size="lg" id="contact-other">Other ways to get help</Heading>
               <ul role="list" className="m-0 flex list-none flex-col gap-5 p-0">
                 {WAYS.map((w) => (
                   <li key={w.title}>

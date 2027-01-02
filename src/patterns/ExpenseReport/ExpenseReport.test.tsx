@@ -38,7 +38,7 @@ describe('Patterns/Expense report', () => {
     expect(document.querySelector('caption')?.textContent).toBe('Expenses in this report, with the total');
     expect(document.querySelectorAll('tfoot td')[1]?.textContent).toBe('Total');
     expect(document.querySelector('tfoot')?.textContent).toMatch(/82|٨٢/);
-    expect([...document.querySelectorAll('tbody tr')].map((r) => r.querySelectorAll('td')[3]?.textContent)).toEqual(['Not needed', 'Receipt needed']);
+    expect([...document.querySelectorAll('tbody tr')].map((r) => r.querySelectorAll('td')[3]?.textContent)).toEqual(['Not required', 'Receipt needed']);
   });
 
   test('Add with problems: a summary takes focus and links to each field, which says its own problem; a good one joins the table', async () => {
@@ -50,8 +50,8 @@ describe('Patterns/Expense report', () => {
     await links.first().click();
     await expect.poll(() => active().id).toBe('expense-category');
     expect(described(active())).toContain('Choose what it was for.');
-    await screen.getByRole('combobox', { name: /^What for/ }).selectOptions('travel');
-    await screen.getByRole('textbox', { name: /^What it was/ }).fill(' Taxi to the client ');
+    await screen.getByRole('combobox', { name: /^Category/ }).selectOptions('travel');
+    await screen.getByRole('textbox', { name: /^Description/ }).fill(' Taxi to the client ');
     await screen.getByRole('spinbutton', { name: /^Amount/ }).fill('40');
     await screen.getByRole('button', { name: 'Add expense' }).click();
     await expect.poll(() => document.body.textContent).toContain('Add the receipt: it’s needed over 25.');
@@ -85,7 +85,7 @@ describe('Patterns/Expense report', () => {
   test('Send is checked first: no expenses, then a missing receipt; a send that fails says so; sent, the answer takes focus', async () => {
     const onSubmit = vi.fn().mockRejectedValueOnce(new Error('offline')).mockResolvedValueOnce(undefined);
     const { rerender } = await render(<ExpenseReport expenses={[]} today={today} onSubmit={onSubmit} />);
-    const sendButton = () => [...document.querySelectorAll('button')].find((b) => b.textContent === 'Send for approval')!;
+    const sendButton = () => [...document.querySelectorAll('button')].find((b) => b.textContent === 'Submit for approval')!;
     sendButton().click();
     await expect.poll(alertText).toContain('Add at least one expense first.');
     await rerender(<ExpenseReport key="2" expenses={expenses} today={today} onSubmit={onSubmit} />);
@@ -93,7 +93,7 @@ describe('Patterns/Expense report', () => {
     await expect.poll(alertText).toContain('Add the receipt for Dinner');
     await rerender(<ExpenseReport key="3" expenses={[expenses[0]!]} today={today} onSubmit={onSubmit} />);
     sendButton().click();
-    await expect.poll(alertText).toContain('Couldn’t send the report.');
+    await expect.poll(alertText).toContain('We couldn’t submit the report.');
     sendButton().click();
     await expect.poll(() => active().textContent).toBe('Sent for approval');
     expect(onSubmit).toHaveBeenLastCalledWith([expenses[0]]);
@@ -105,11 +105,11 @@ describe('Patterns/Expense report', () => {
     const more = screen.getByRole('button', { name: 'More ways to save the report' });
     await more.click();
     await screen.getByRole('menuitem', { name: 'Save as draft' }).click();
-    await expect.poll(alertText).toContain('Couldn’t save the draft.');
+    await expect.poll(alertText).toContain('We couldn’t save the draft.');
     await more.click();
     await screen.getByRole('menuitem', { name: 'Save as draft' }).click();
     await expect.poll(() => document.body.textContent).toContain('Draft saved');
-    expect(alertText()).not.toContain('Couldn’t save the draft.');
+    expect(alertText()).not.toContain('We couldn’t save the draft.');
     expect(onSaveDraft).toHaveBeenLastCalledWith([expenses[0]]);
   });
 
@@ -149,10 +149,10 @@ describe('ExpenseReport on a phone', () => {
 });
 
 describe('ExpenseReport printed', () => {
-  test('printed, the report leaves out the add form, each Remove and Send for approval, and keeps the expenses', async () => {
+  test('printed, the report leaves out the add form, each Remove and Submit for approval, and keeps the expenses', async () => {
     await render(<ExpenseReport />);
     // Found before printing: a role query skips what's hidden.
-    const hidden: Element[] = [page.getByRole('heading', { name: 'Add an expense' }).element(), page.getByRole('button', { name: /^Remove/ }).first().element(), page.getByRole('button', { name: 'Send for approval' }).element()];
+    const hidden: Element[] = [page.getByRole('heading', { name: 'Add an expense' }).element(), page.getByRole('button', { name: /^Remove/ }).first().element(), page.getByRole('button', { name: 'Submit for approval' }).element()];
     const kept: Element[] = [page.getByRole('table').element()];
     await commands.printMedia(true);
     try {
@@ -164,10 +164,10 @@ describe('ExpenseReport printed', () => {
 
 describe('ExpenseReport: a second press before the first send settles sends nothing', () => {
   const twice = (l: { element: () => Element }) => { const b = l.element() as HTMLElement; b.click(); b.click(); };
-  test('pressing Send for approval twice sends once', async () => {
+  test('pressing Submit for approval twice sends once', async () => {
     const onSubmit = vi.fn((..._a: unknown[]) => new Promise<never>(() => {}));
     await render(<ExpenseReport expenses={[expenses[0]!]} today={today} onSubmit={onSubmit} />);
-    twice({ element: () => [...document.querySelectorAll('button')].find((b) => b.textContent === 'Send for approval')! });
+    twice({ element: () => [...document.querySelectorAll('button')].find((b) => b.textContent === 'Submit for approval')! });
     await expect.poll(() => onSubmit.mock.calls.length).toBe(1);
     await new Promise((r) => setTimeout(r, 50));
     expect(onSubmit).toHaveBeenCalledTimes(1);
@@ -179,10 +179,10 @@ describe('ExpenseReport (bug hunt r4)', () => {
     let done!: () => void;
     const onSubmit = vi.fn((..._a: unknown[]) => new Promise<void>((r) => { done = r; }));
     const screen = await render(<ExpenseReport expenses={[expenses[0]!]} today={today} onSubmit={onSubmit} />);
-    await screen.getByRole('button', { name: 'Send for approval' }).click();
+    await screen.getByRole('button', { name: 'Submit for approval' }).click();
     await expect.poll(() => onSubmit.mock.calls.length).toBe(1);
-    await screen.getByRole('combobox', { name: /^What for/ }).selectOptions('travel');
-    await screen.getByRole('textbox', { name: /^What it was/ }).fill('Taxi');
+    await screen.getByRole('combobox', { name: /^Category/ }).selectOptions('travel');
+    await screen.getByRole('textbox', { name: /^Description/ }).fill('Taxi');
     await screen.getByRole('spinbutton', { name: /^Amount/ }).fill('12');
     await screen.getByRole('button', { name: 'Add expense' }).click();
     await expect.poll(rows).toEqual(['Train', 'Taxi']);

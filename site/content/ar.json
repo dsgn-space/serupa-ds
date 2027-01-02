@@ -295,7 +295,7 @@
     "/patterns/checkout": "الدفع، إتمام الشراء",
     "/patterns/settings-form": "إعدادات",
     "/patterns/invoice": "فاتورة",
-    "/patterns/booking": "حجز",
+    "/patterns/booking-checkout": "حجز",
     "/patterns/password-reset": "إعادة تعيين كلمة المرور",
     "/patterns/profile": "ملف شخصي",
     "/patterns/error-pages": "صفحات الخطأ"

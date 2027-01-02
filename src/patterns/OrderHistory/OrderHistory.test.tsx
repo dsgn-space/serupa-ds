@@ -30,7 +30,7 @@ describe('Patterns/Order history', () => {
     await userEvent.tab();
     expect(active().getAttribute('href')).toBe('#main');
     expect([document.querySelectorAll('main').length, document.querySelector('h1')?.textContent]).toEqual([1, 'Orders']);
-    expect(heads()).toEqual(['Delivered, order A-1', 'On the way, order A-2', 'Canceled, order A-3']);
+    expect(heads()).toEqual(['Delivered, order A-1', 'Shipped, order A-2', 'Canceled, order A-3']);
     expect(document.querySelectorAll('main ul > li')[1]?.textContent).toContain('Order A-2');
     expect(document.body.textContent).toContain('Linen shirt, Notebook and');
     expect(screen.getByRole('link', { name: 'View order A-2' }).elements()).toHaveLength(1);
@@ -56,7 +56,7 @@ describe('Patterns/Order history', () => {
     const screen = await render(<OrderHistory orders={[{ number: 'B-1', placed: '2025-12-20', total: 10, state: 'shipped', items: ['Linen shirt'], pictures: ['data:,'], arrives: '2025-12-23', trackHref: '#track' }]} />);
     await expect.element(screen.getByRole('link', { name: 'Track order B-1' })).toHaveAttribute('href', '#track');
     expect(screen.getByRole('button', { name: /^Buy again/ }).elements()).toHaveLength(0);
-    expect(document.querySelector('main ul > li')!.textContent).toMatch(/^Arriving .*, order B-1On the way/);
+    expect(document.querySelector('main ul > li')!.textContent).toMatch(/^Arriving .*, order B-1Shipped/);
     expect(document.querySelector('main ul > li img')!.closest('[aria-hidden="true"]')).not.toBeNull();
   });
 

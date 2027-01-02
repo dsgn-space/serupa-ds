@@ -30,7 +30,7 @@ describe('Patterns/Sign-up', () => {
     const ac = (id: string) => input(id).getAttribute('autocomplete');
     // The email is the account's username: password managers save it with the new password (autofill-sign-up-form).
     expect([ac('sign-up-name'), ac('sign-up-email'), ac('sign-up-phone'), ac('sign-up-password')]).toEqual(['name', 'username', 'tel', 'new-password']);
-    expect(rules()).toEqual(['At least 12 characters, not yet', 'Not your email address or its name part, not yet']);
+    expect(rules()).toEqual(['At least 12 characters, not yet', 'Doesn’t contain your email address, not yet']);
     // The rules are part of the password field's description, so a screen reader reads them with it.
     const described = (input('sign-up-password').getAttribute('aria-describedby') || '').split(' ').map((d) => document.getElementById(d)?.textContent || '').join(' ');
     expect(described).toMatch(/At least 12 characters/);
@@ -66,13 +66,13 @@ describe('Patterns/Sign-up', () => {
     await render(<SignUp initial={{ email: 'ana@example.com' }} />);
     await userEvent.click(input('sign-up-password'));
     await userEvent.keyboard('ana-and-the-sea');
-    expect(rules()).toEqual(['At least 12 characters, done', 'Not your email address or its name part, not yet']);
+    expect(rules()).toEqual(['At least 12 characters, done', 'Doesn’t contain your email address, not yet']);
     await userEvent.keyboard('{Control>}a{/Control}blue whales sing');
-    expect(rules()).toEqual(['At least 12 characters, done', 'Not your email address or its name part, done']);
+    expect(rules()).toEqual(['At least 12 characters, done', 'Doesn’t contain your email address, done']);
     // A new email checks the password again.
     await userEvent.click(input('sign-up-email'));
     await userEvent.keyboard('{Control>}a{/Control}blue@example.com');
-    expect(rules()).toEqual(['At least 12 characters, done', 'Not your email address or its name part, not yet']);
+    expect(rules()).toEqual(['At least 12 characters, done', 'Doesn’t contain your email address, not yet']);
   });
 
   test('a rule not yet met shows an empty ring, a met one a filled check: the ring\'s middle is a hole, not a solid dot', async () => {
@@ -234,7 +234,7 @@ describe('SignUp (bug hunt r3 s2)', () => {
   test('a password holding the email\'s name part is turned down when the email has a space before it (autofill, a paste)', async () => {
     const onSubmit = vi.fn(() => Promise.resolve());
     const screen = await render(<SignUp onSubmit={onSubmit} initial={{ name: 'Ana Lima', email: ' ana@example.com', password: 'ana-and-the-sea', terms: true }} />);
-    expect(rules()).toContain('Not your email address or its name part, not yet');
+    expect(rules()).toContain('Doesn’t contain your email address, not yet');
     await screen.getByRole('button', { name: 'Create account' }).click();
     await expect.poll(() => active().textContent || '').toMatch(/^There is a problem.*Choose a password/);
     expect(onSubmit).not.toHaveBeenCalled();

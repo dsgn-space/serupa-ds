@@ -18,7 +18,7 @@ import { payDays, quote } from './instalments';
 
 /* Instalment picker: paying for one thing later, in one payment or several. For an app to copy. What it carries
    (WCAG 2.2):
-   - 3.3.2, 3.3.4: each choice says what it costs in all before anyone agrees, and the button says what's agreed to.
+   - 3.3.2, 3.3.4: each choice says what it costs in all before anyone agrees, with the total above the button.
    - 1.3.1: the choices are a named group of radios, each with its payment and its cost.
    - 4.1.3: what the first month comes to is said again when the choice changes it.
    - 2.4.3: once it's ordered, the new page's h1 takes focus.
@@ -78,43 +78,43 @@ export function InstalmentPicker({ purchase = { item: 'Washing machine, 8 kg', s
         {done ? (
           <Container size="md" className="flex flex-col gap-8">
             <div className="flex flex-col gap-2">
-              <Heading level={1} ref={title} tabIndex={-1} className="text-balance outline-none">{`${purchase.shop} has your order`}</Heading>
-              <p className="m-0 text-fg-secondary">You’ve paid nothing today. We’ll remind you three days before each payment.</p>
+              <Heading level={1} ref={title} tabIndex={-1} className="text-balance outline-none">Your order is confirmed</Heading>
+              <p className="m-0 text-fg-secondary">Nothing is due today. We’ll remind you three days before each payment.</p>
             </div>
             <DescriptionList dividers>
-              <DescriptionItem term="You bought">{purchase.item}</DescriptionItem>
-              <DescriptionItem term="You’ll pay">{months === 1 ? money(q.total) : `${money(q.total)} in ${months} payments of ${money(q.each)}`}</DescriptionItem>
-              <DescriptionItem term={months === 1 ? 'On' : 'First payment'}>{day(first)}</DescriptionItem>
-              <DescriptionItem term="Changed your mind?">Send it back to the shop, and the plan ends with it.</DescriptionItem>
+              <DescriptionItem term="Item">{purchase.item}</DescriptionItem>
+              <DescriptionItem term="Payment plan">{months === 1 ? money(q.total) : `${money(q.total)} in ${months} payments of ${money(q.each)}`}</DescriptionItem>
+              <DescriptionItem term={months === 1 ? 'Due' : 'First payment'}>{day(first)}</DescriptionItem>
+              <DescriptionItem term="Returns">Return the item to cancel your plan.</DescriptionItem>
             </DescriptionList>
           </Container>
         ) : (
           <Container size="lg" className="flex flex-col gap-8">
             <OfflineBanner online={online} placement="inline">You can compare the choices. Ordering needs a connection.</OfflineBanner>
             <div className="flex flex-col gap-2">
-              <Heading level={1} className="text-balance">How would you like to pay?</Heading>
-              <p className="m-0 text-fg-secondary">{`${purchase.item} from ${purchase.shop}, ${money(purchase.price)}. Nothing to pay today.`}</p>
+              <Heading level={1} className="text-balance">Choose a payment plan</Heading>
+              <p className="m-0 text-fg-secondary">{`${purchase.item} from ${purchase.shop}, ${money(purchase.price)}. Nothing due today.`}</p>
             </div>
             <div className="grid grid-cols-1 items-start gap-8 lg:grid-cols-5">
-              <Field group label="Pay it back" className="lg:col-span-3">
+              <Field group label="Payment plan" className="lg:col-span-3">
                 <RadioGroup variant="card" value={String(months)} onValueChange={(v) => setMonths(Number(v))}>
                   {choices.map((n) => {
                     const o = quote(purchase.price, n);
-                    return <Radio key={n} value={String(n)} description={n === 1 ? 'Free. You pay the shop’s price and nothing more.' : `${money(o.cost)} more than the price, ${money(o.total)} in all.`}>{n === 1 ? `All of it on ${day(payDays(today, 1)[0] ?? today)}` : `${n} payments of ${money(o.each)}`}</Radio>;
+                    return <Radio key={n} value={String(n)} description={n === 1 ? 'No interest' : `Total ${money(o.total)}, including ${money(o.cost)} in interest and fees`}>{n === 1 ? `Pay in full on ${day(payDays(today, 1)[0] ?? today)}` : `${n} monthly payments of ${money(o.each)}`}</Radio>;
                   })}
                 </RadioGroup>
               </Field>
-              <Card as="section" variant="elevated" aria-label="What you agree to" className="top-8 flex flex-col gap-5 lg:sticky lg:col-span-2">
+              <Card as="section" variant="elevated" aria-label="Plan summary" className="top-8 flex flex-col gap-5 lg:sticky lg:col-span-2">
                 <DescriptionList layout="split">
-                  <DescriptionItem term="The price">{money(purchase.price)}</DescriptionItem>
-                  <DescriptionItem term="Paying later">{q.cost ? money(q.cost) : 'Free'}</DescriptionItem>
-                  <DescriptionItem term="You pay in all" emphasis>{money(q.total)}</DescriptionItem>
+                  <DescriptionItem term="Price">{money(purchase.price)}</DescriptionItem>
+                  <DescriptionItem term="Interest and fees">{money(q.cost)}</DescriptionItem>
+                  <DescriptionItem term="Total" emphasis>{money(q.total)}</DescriptionItem>
                   <DescriptionItem term={months === 1 ? 'Due' : 'First and last payment'}>{months === 1 ? day(first) : `${day(first)}, ${day(last)}`}</DescriptionItem>
                 </DescriptionList>
-                {owedFirst ? <p role="status" className="m-0 border-t border-separator pt-5">{`With what you pay already, ${formatDate(first, locale, { options: { month: 'long' } })} comes to ${money(owedFirst + q.each)}.`}</p> : null}
+                {owedFirst ? <p role="status" className="m-0 border-t border-separator pt-5">{`Including your other plans, you’ll pay ${money(owedFirst + q.each)} in ${formatDate(first, locale, { options: { month: 'long' } })}.`}</p> : null}
                 {failed ? <Alert tone="danger" title="The order didn’t go through">Something went wrong on our side, and you owe nothing new. Try again.</Alert> : null}
-                <Button size="lg" className="w-full" loading={busy} onClick={agree}>{`Agree to pay ${money(q.total)}`}</Button>
-                <p className="m-0 text-sm text-fg-secondary">{`A late payment costs ${money(lateFee.perDay)} a day, never more than ${money(lateFee.atMost)}. Pay early and you pay less.`}</p>
+                <Button size="lg" className="w-full" loading={busy} onClick={agree}>{'Confirm plan'}</Button>
+                <p className="m-0 text-sm text-fg-secondary">{`Late payments cost ${money(lateFee.perDay)} a day, up to ${money(lateFee.atMost)}. You can pay early at any time.`}</p>
               </Card>
             </div>
           </Container>

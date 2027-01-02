@@ -5,6 +5,7 @@ import { OfflineBanner } from '../../components/OfflineBanner/OfflineBanner';
 import { Button } from '../../components/Button/Button';
 import { Divider } from '../../components/Divider/Divider';
 import { Link } from '../../components/Link/Link';
+import { Domain, Passkey } from '../../material/outlined';
 import { AuthLayout } from '../../blocks/AuthLayout/AuthLayout';
 
 /* Sign-in: email and password, then a one-time code, as a page of its own, for an app to copy. The card is the
@@ -27,7 +28,7 @@ export interface SignInProps {
   /** Whether the app can reach its server. Left out, it follows the browser; false shows “You’re offline” at the top of
       the page, with what still works. */
   online?: boolean | undefined;
-  /** “Use a passkey” was pressed: ask the browser for one (navigator.credentials.get). */
+  /** “Sign in with a passkey” was pressed: ask the browser for one (navigator.credentials.get). */
   onPasskey?: (() => void) | undefined;
 }
 
@@ -39,8 +40,8 @@ export function SignIn({ start = 'password', failed, check = demoCheck, verify =
   const more = (
     <div className="flex flex-col gap-3">
       <Divider label="or" />
-      <Button variant="secondary" startIcon="passkey" onClick={onPasskey}>Use a passkey</Button>
-      <Button variant="secondary" startIcon="domain" href="#company-sign-in">Use your company account</Button>
+      <Button variant="secondary" startIcon={Passkey} onClick={onPasskey}>Sign in with a passkey</Button>
+      <Button variant="secondary" startIcon={Domain} href="#company-sign-in">Sign in with SSO</Button>
       <p className="m-0 pt-2 text-center text-sm text-fg-secondary">New to Acme? <Link href="#sign-up">Create an account</Link></p>
     </div>
   );

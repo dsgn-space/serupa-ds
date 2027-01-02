@@ -85,7 +85,7 @@ const REASONS = [
 
 /** What's missing from a return, by field id ("return-items", "reason-<item>"), in the order of the form. */
 export function returnProblems(chosen: readonly string[], reasons: Readonly<Record<string, string>>): Record<string, string> {
-  if (!chosen.length) return { 'return-items': 'Choose at least one item to return.' };
+  if (!chosen.length) return { 'return-items': 'Select at least one item to return.' };
   const out: Record<string, string> = {};
   for (const id of chosen) if (!reasons[id]) out[`reason-${id}`] = 'Choose why you’re returning it.';
   return out;
@@ -151,7 +151,7 @@ export function ReturnRequest({ order = 'A-10432', items = demo, currency = 'USD
         <Stack gap={0}>
           <OfflineBanner online={online} placement="inline" className="mb-6">Your choices stay here. Sending the request needs a connection.</OfflineBanner>
           <PageHeader breadcrumb={[{ label: 'Orders', href: '#orders' }, { label: `Order ${order}`, href: `#order-${order}` }, { label: 'Return' }]}
-            title={`Return items from order ${order}`} description={`Send them back by ${until}. Choose what, why, and how.`} />
+            title={`Return items from order ${order}`} description={`Return eligible until ${until}.`} />
           <div className="pt-6">
             {sent != null ? (
               <section aria-labelledby="next" className="flex flex-col items-start gap-3">
@@ -169,7 +169,7 @@ export function ReturnRequest({ order = 'A-10432', items = demo, currency = 'USD
                 <ErrorSummary key={tries} errors={errors} {...(editedAt === tries ? { autoFocus: false } : null)} className="md:col-span-3" />
                 <div className="flex flex-col gap-10 md:col-span-2">
                   <p className="m-0 text-sm text-fg-secondary">Fields marked * are required.</p>
-                  <Field label="What are you returning?" id="return-items" error={problems['return-items']} group required>
+                  <Field label="Select items to return" id="return-items" error={problems['return-items']} group required>
                     <div id="return-items" className="flex flex-col divide-y divide-separator border-y border-separator">
                       {items.map((i) => (
                         <div key={i.id} className="flex items-start gap-4 py-5">
@@ -191,33 +191,33 @@ export function ReturnRequest({ order = 'A-10432', items = demo, currency = 'USD
                       ))}
                     </div>
                   </Field>
-                  <Field label="How will you send it back?" group>
+                  <Field label="Return method" group>
                     <RadioGroup name="return-method" variant="card" value={method} onValueChange={(v: string) => setMethod(v as ReturnChoice['method'])}>
-                      <Radio value="dropoff" description="At any post office or parcel locker.">Drop it off, free</Radio>
-                      <Radio value="pickup" description="Free when it arrived damaged or wasn’t what you ordered.">
-                        Have it picked up, {money(pickupFee)} off the refund
+                      <Radio value="dropoff" description="At any post office or parcel locker.">Drop-off, free</Radio>
+                      <Radio value="pickup" description="Free for damaged or incorrect items.">
+                        Home pickup, {money(pickupFee)}
                       </Radio>
                     </RadioGroup>
                   </Field>
-                  <Field label="Where should the money go?" group>
+                  <Field label="Refund method" group>
                     <RadioGroup name="return-refund" variant="card" value={refundTo} onValueChange={(v: string) => setRefundTo(v as ReturnChoice['refund'])}>
-                      <Radio value="original" description="Up to 5 working days after it’s back.">Back to how you paid</Radio>
-                      <Radio value="credit" description="The same day it’s back, to spend here.">Store credit</Radio>
+                      <Radio value="original" description="Within 5 business days of receiving your return.">Original payment method</Radio>
+                      <Radio value="credit" description="Available as soon as we receive your return.">Store credit</Radio>
                     </RadioGroup>
                   </Field>
                 </div>
                 <Card className="top-6 md:sticky">
                   <section aria-labelledby="refund" className="flex flex-col gap-4">
-                    <h2 id="refund" className="m-0 text-lg font-semibold">Your refund</h2>
+                    <h2 id="refund" className="m-0 text-lg font-semibold">Refund summary</h2>
                     {chosen.length ? (
                       <DescriptionList layout="split">
                         <DescriptionItem term="Items">{money(sums.value)}</DescriptionItem>
                         {sums.cost ? <DescriptionItem term="Pickup">−{money(sums.cost)}</DescriptionItem> : null}
                         <DescriptionItem term="Refund" emphasis>{money(sums.refund)}</DescriptionItem>
                       </DescriptionList>
-                    ) : <p className="m-0 text-fg-secondary">Choose an item to see what comes back.</p>}
+                    ) : <p className="m-0 text-fg-secondary">Select an item to see your refund.</p>}
                     {failed ? <Alert tone="danger">Couldn’t start the return. Try again; your choices are still here.</Alert> : null}
-                    <Button type="submit" size="lg" className="w-full" loading={busy}>Start return</Button>
+                    <Button type="submit" size="lg" className="w-full" loading={busy}>Submit return</Button>
                   </section>
                 </Card>
               </form>

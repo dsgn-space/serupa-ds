@@ -26,7 +26,7 @@ describe('Patterns/Referral', () => {
     await userEvent.tab();
     expect(active().getAttribute('href')).toBe('#main');
     expect([document.querySelectorAll('main').length, document.querySelector('h1')?.textContent]).toEqual([1, 'Invite friends']);
-    expect(document.body.textContent).toMatch(/A friend gets .+ off their first order, and you get .+ in credit once it ships\./);
+    expect(document.body.textContent).toMatch(/Your friend gets .+ off their first order, and you get .+ in credit\./);
     const link = screen.getByRole('textbox', { name: 'Your invite link' }).element() as HTMLInputElement;
     expect([link.readOnly, link.value]).toEqual([true, 'https://acme.example/r/ana-7k2']);
     expect(screen.getByRole('button', { name: 'Copy link' }).elements()).toHaveLength(1);
@@ -34,7 +34,7 @@ describe('Patterns/Referral', () => {
     const copy = screen.getByRole('button', { name: 'Copy link' }).element();
     expect(Math.round(copy.getBoundingClientRect().height)).toBe(Math.round(link.parentElement!.getBoundingClientRect().height));   // the field's frame, around the input
     expect(screen.getByRole('table', { name: 'Friends you’ve invited, newest first' }).elements()).toHaveLength(1);
-    expect(document.querySelector('main tbody tr')?.textContent).toMatch(/Earned you/);
+    expect(document.querySelector('main tbody tr')?.textContent).toMatch(/You earned/);
   });
 
   test('a bad or repeated address is named next to the box, with focus there, before anything is sent', async () => {

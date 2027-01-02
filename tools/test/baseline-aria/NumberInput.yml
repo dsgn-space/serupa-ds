@@ -34,6 +34,13 @@
 - button "Decrease"
 - button "Increase"
 
+# Display
+- text: You send
+- spinbutton "You send": $100.00
+- text: $1,240.50 available You send
+- spinbutton "You send" [invalid]: $2,000.00
+- text: Enter an amount up to $1,240.50.
+
 # DoUnitInLabel
 - text: Weight (kg)
 - spinbutton "Weight (kg)": "2.5"

@@ -1,5 +1,6 @@
 'use client';
 import * as React from 'react';
+import { Person, ShoppingBag } from '../../material/outlined';
 import { Avatar } from '../../components/Avatar/Avatar';
 import { Button } from '../../components/Button/Button';
 import type { ContainerSize } from '../../components/Container/Container';
@@ -54,9 +55,9 @@ export function SiteHeader({ product = 'Acme', mark, links = SHOP, current, sear
           {search ? <IconButton icon="search" label="Search" variant="ghost" /> : null}
           {person ? (
             <a href="#account" className="flex items-center rounded-full p-1"><Avatar size="sm" name={person.name} src={person.src} alt={account} /></a>
-          ) : <IconButton href="#account" icon="person" label="Account" variant="ghost" />}
-          {bag == null ? null : bag === 0 ? <IconButton href="#bag" icon="shopping_bag" label={many} variant="ghost" />
-            : <Button href="#bag" variant="ghost" startIcon="shopping_bag" aria-label={many}>{bag}</Button>}
+          ) : <IconButton href="#account" icon={Person} label="Account" variant="ghost" />}
+          {bag == null ? null : bag === 0 ? <IconButton href="#bag" icon={ShoppingBag} label={many} variant="ghost" />
+            : <Button href="#bag" variant="ghost" startIcon={ShoppingBag} aria-label={many}>{bag}</Button>}
           {children}
         </>
       )}>

@@ -27,8 +27,8 @@ describe('Patterns/Status page', () => {
     await userEvent.tab();
     expect(active().getAttribute('href')).toBe('#main');
     expect([document.querySelectorAll('main').length, document.querySelector('h1')?.textContent]).toEqual([1, 'Acme status']);
-    expect(document.querySelector('main [role="alert"], main [role="status"]')?.textContent).toMatch(/^Some things are slow or partly working/);
-    expect(screen.getByRole('heading', { level: 3, name: 'Webhooks' }).element().closest('li')?.textContent).toContain('Slow or partly working');
+    expect(document.querySelector('main [role="alert"], main [role="status"]')?.textContent).toMatch(/^Some services are degraded/);
+    expect(screen.getByRole('heading', { level: 3, name: 'Webhooks' }).element().closest('li')?.textContent).toContain('Degraded performance');
     expect(screen.getByRole('article', { name: 'Webhooks delivered late' }).element().querySelectorAll('ol li')).toHaveLength(3);
     expect(screen.getByRole('article', { name: digits('API down for 38 minutes') }).elements()).toHaveLength(1);
   });
@@ -43,8 +43,8 @@ describe('Patterns/Status page', () => {
   test('an outage says so, and two open incidents are counted', async () => {
     const inc = (id: string) => ({ id, title: id, services: ['a'], resolved: false, updates: [{ at: '2026-03-12T10:00', status: 'Investigating', text: 'x' }] });
     await render(<StatusPage incidents={[inc('one'), inc('two')]} services={[{ id: 'a', name: 'API', state: 'down', days: serviceDays('2026-03-12', 30) }]} />);
-    expect(latin(document.body.textContent)).toContain('Some things aren’t working');
-    expect(latin(document.body.textContent)).toContain('2 incidents are open');
+    expect(latin(document.body.textContent)).toContain('Some services are down');
+    expect(latin(document.body.textContent)).toContain('2 active incidents');
   });
 
   test('subscribing: a wrong email says so and keeps focus there; a failure says so; then it says it worked', async () => {
@@ -68,7 +68,7 @@ describe('Patterns/Status page', () => {
     const bodyText = () => document.body.textContent ?? '';
     const open = (id: string) => ({ id, title: `Incident ${id}`, services: ['api'], resolved: false, updates: [{ at: '2026-11-16T03:00:00Z', status: 'Investigating', text: 'Looking into it.' }] });
     await render(<SerupaProvider locale="ar-EG"><StatusPage incidents={[open('a'), open('b')]} /></SerupaProvider>);
-    expect(bodyText()).toContain('٢ incidents are open');
+    expect(bodyText()).toContain('٢ active incidents');
   });
 
   test('while loading, one placeholder; a failed load says so, with Try again', async () => {

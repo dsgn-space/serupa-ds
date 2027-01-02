@@ -13,7 +13,7 @@ export default meta;
 type Story = StoryObj<typeof meta>;
 
 const invite = {
-  from: 'Dewi Lestari', workspace: 'Acme Design', role: 'Editor', roleCan: 'Edit files and comment; only admins invite people or change billing.',
+  from: 'Dewi Lestari', workspace: 'Acme Design', role: 'Editor', roleCan: 'Can view, comment on and edit every project.',
   email: 'ana@example.com', members: ['Dewi Lestari', 'Chen Wei', 'Eko Prasetyo', 'Sara Haddad', 'Lena Vogel', 'Tomás Ruiz', 'Kofi Mensah'],
   expires: '2099-03-20T17:00:00Z',
 };

@@ -37,11 +37,6 @@ function inline(root: Element): string[] {
 }
 const frame = () => new Promise((r) => requestAnimationFrame(() => requestAnimationFrame(r)));
 
-// Blocks and patterns whose stories break the policy, until their lane fixes them (each with its reason). PageShell's
-// stories write an inline <style> for the sticky side bar and the phone layout (found 13 Nov 2026 when the blocks and
-// patterns joined this check).
-const KNOWN = new Set(['PageShell']);
-
 describe('strict Content Security Policy', () => {
   for (const [name, list] of hydrationToRun()) {
     test(`${name} stories work under a strict policy`, async () => {
@@ -63,7 +58,6 @@ describe('strict Content Security Policy', () => {
         seen.disconnect();
         for (const v of violations) problems.push(`${exportName}: ${v}`);
       }
-      if (KNOWN.has(name)) return;
       expect(problems).toEqual([]);
     });
   }

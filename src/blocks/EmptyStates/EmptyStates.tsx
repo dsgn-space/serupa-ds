@@ -1,5 +1,6 @@
 'use client';
 import * as React from 'react';
+import { AddCircle, CloudOff, Lock } from '../../material/outlined';
 import { Button } from '../../components/Button/Button';
 import { EmptyState } from '../../components/EmptyState/EmptyState';
 import { Link } from '../../components/Link/Link';
@@ -36,7 +37,7 @@ export interface EmptyFirstRunProps {
 /** The first visit: nothing made yet, and the one button that makes the first. */
 export function EmptyFirstRun({ title = 'Nothing here yet', description, createLabel, onCreate, learnHref, learnLabel = 'How it works', headingLevel, size }: EmptyFirstRunProps) {
   return (
-    <EmptyState icon="add_circle" title={title} description={description} headingLevel={headingLevel} size={size}
+    <EmptyState icon={AddCircle} title={title} description={description} headingLevel={headingLevel} size={size}
       actions={<><Button onClick={onCreate}>{createLabel}</Button>{learnHref ? <Link href={learnHref}>{learnLabel}</Link> : null}</>} />
   );
 }
@@ -112,7 +113,7 @@ export function EmptyNoAccess({ title = 'You don’t have access', description, 
     announce(requestedLabel);
   };
   return (
-    <EmptyState icon="lock" title={title} headingLevel={headingLevel} size={size}
+    <EmptyState icon={Lock} title={title} headingLevel={headingLevel} size={size}
       description={failed ? <>{description}<br /><span className="text-fg-danger">{requestFailedLabel}</span></> : description}
       actions={<>{onRequest ? <Button onClick={request} aria-disabled={sent || undefined}>{sent ? requestedLabel : requestLabel}</Button> : null}{backHref ? <Link href={backHref}>{backLabel}</Link> : null}</>} />
   );
@@ -157,7 +158,7 @@ export function EmptyLoadFailed({ title = 'Couldn’t load this', description = 
     h.focus();
   }, []);
   return (
-    <EmptyState icon="cloud_off" announce title={title} headingLevel={headingLevel} size={size}
+    <EmptyState icon={CloudOff} announce title={title} headingLevel={headingLevel} size={size}
       description={reference ? <>{description}<br />{referenceLabel}: <span className="font-mono">{reference}</span></> : description}
       actions={onRetry ? <Button ref={retry} onClick={() => onRetry()}>{retryLabel}</Button> : undefined} />
   );
